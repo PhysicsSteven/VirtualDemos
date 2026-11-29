@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.1 (blackbody radiation). Ac
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Human skin; Light bulb; Sun; Betelgeuse; Rigel; Cosmic background. This worksheet uses the **U B V filters** view (the switch above the chart).
+**Setups in the demo:** "Human skin"; "Light bulb"; "Sun"; "Betelgeuse"; "Rigel"; "Cosmic background". This worksheet uses the **U B V filters** view (the switch above the chart).
 
 **Using the demo.**
 

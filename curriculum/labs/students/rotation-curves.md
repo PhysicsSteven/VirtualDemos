@@ -8,12 +8,12 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§13.4 and 13.5 (circular orb
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Solar system (Kepler); Visible matter only; Add a dark matter halo; Milky Way; Measure with Doppler; NGC 3198.
+**Setups in the demo:** "Solar system (Kepler)"; "Visible matter only"; "Add a dark matter halo"; "Milky Way"; "Measure with Doppler"; "NGC 3198".
 
 **Using the demo.**
 
 - The galaxy is drawn face on or edge on, beside its rotation curve: the orbital speed of stars and gas against distance from the center. Choose the radius on the galaxy, on the plot or in the rail. The Solar system setup does the same for the planets.
-- The galaxy model has a bulge, a stellar disk, a gas disk and a dark matter halo, each with its own mass and size, and each can be turned off. The circles are approximate measured speeds for the Milky Way (the fit of Eilers et al. 2019) or NGC 3198 (rounded from Begeman 1989).
+- The galaxy model has a bulge, a stellar disk, a gas disk and a dark matter halo, each with its own mass and size, and each can be turned off. The circles are approximate measured speeds for the Milky Way (the fit of Eilers et al. 2019) or "NGC 3198" (rounded from Begeman 1989).
 - The readouts give the orbital speed at the chosen radius, the speed the visible matter alone would give, the mass inside the radius from the curve, $$v^2r/G$$, the visible mass inside it, the share of $$v^2$$ due to dark matter and the orbital period.
 - In the edge on view a slit along the disk records a spectral line, blueshifted on one side and redshifted on the other. The rail gives the shift of the line's outer edge at the chosen radius and the speed it implies, for the 21 cm line of neutral hydrogen or Hα. The demo's Hα gas ends at four disk scale lengths.
 - Orbits are circles in the disk's plane. The disks are infinitely thin, and $$v^2r/G$$ is exact only for spherical mass: for a disk it reads high, by up to about 35%.
@@ -50,11 +50,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The solar system.** Press the **Solar system (Kepler)** setup. Set the **Radius r** slider (under At the selected radius) to the distance of each planet, 0.39, 0.72, 1.00, 1.52, 5.20, 9.54, 19.19 and 30.07 AU, and press **Record reading** at each. To set a value exactly, click the readout beside the slider, type the distance and press Enter. Then press **Export to worksheet** and **Clear**.
+**The solar system.** Press the **"Solar system (Kepler)"** setup. Set the **Radius r** slider (under At the selected radius) to the distance of each planet, 0.39, 0.72, 1.00, 1.52, 5.20, 9.54, 19.19 and 30.07 AU, and press **Record reading** at each. To set a value exactly, click the readout beside the slider, type the distance and press Enter. Then press **Export to worksheet** and **Clear**.
 
-**The Milky Way.** Press the **Milky Way** setup. Set **Radius r** to 1, 2, 4, 6, 8.2, 10, 12, 15, 20, 25 and 30 kpc (click its readout and type each value) and press **Record reading** at each. Press **Export to worksheet** and **Clear**.
+**The Milky Way.** Press the **"Milky Way"** setup. Set **Radius r** to 1, 2, 4, 6, 8.2, 10, 12, 15, 20, 25 and 30 kpc (click its readout and type each value) and press **Record reading** at each. Press **Export to worksheet** and **Clear**.
 
-**Doppler.** Press the **Measure with Doppler** setup; it turns on the **Edge on, Doppler** view with the **21 cm** line chosen under Doppler measurement. Set **Radius r** to 4, 8, 12, 16 and 20 kpc and press **Record reading** at each. Then press **Hα 656.28 nm** and record at 4, 8 and 12 kpc. Press **Export to worksheet** (all eight readings).
+**Doppler.** Press the **"Measure with Doppler"** setup; it turns on the **Edge on, Doppler** view with the **21 cm** line chosen under Doppler measurement. Set **Radius r** to 4, 8, 12, 16 and 20 kpc and press **Record reading** at each. Then press **Hα 656.28 nm** and record at 4, 8 and 12 kpc. Press **Export to worksheet** (all eight readings).
 
 ## Data
 

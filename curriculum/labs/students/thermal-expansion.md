@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §1.3. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Rod in a water bath; Water near 4 °C (these two use the Expansion view, the subject of this worksheet); Hot metal, cool water; Mystery block; Gas thermometer; House wall in winter (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
+**Setups in the demo:** "Rod in a water bath"; "Water near 4 °C" (these two use the Expansion view, the subject of this worksheet); "Hot metal, cool water"; "Mystery block"; "Gas thermometer"; "House wall in winter" (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
 
 **Using the demo.**
 
@@ -51,13 +51,13 @@ Hot water jackets and baths can scald, and glassware can crack when heated or co
 
 ## Procedure
 
-**The aluminum rod.** Press the Rod in a water bath setup (aluminum, 1.000 m at 20.0 °C). Set the Bath temperature slider to 0, 10, 20 and so on to 100 °C, and at each press Record reading, which stores the Dial gauge ΔL readout.
+**The aluminum rod.** Press the "Rod in a water bath" setup (aluminum, 1.000 m at 20.0 °C). Set the Bath temperature slider to 0, 10, 20 and so on to 100 °C, and at each press Record reading, which stores the Dial gauge ΔL readout.
 
 **One more rod.** Press Export to worksheet, then Clear. Pick another rod from the Rod (1.000 m long at 20.0 °C) menu, for example Copper, and repeat the eleven readings. The rod goes to its own copy of the table.
 
 **Mystery rod.** Press Export to worksheet, then Clear. Pick Mystery rod in the rod menu and record at least five readings from 0 °C to 100 °C, for example every 20 °C.
 
-**Water near 4 °C.** Press Export to worksheet, then Clear. Press the Water near 4 °C setup and record the Level above the 20 °C mark readout every 1 °C from 0 °C to 10 °C, then every 5 °C up to 40 °C.
+**Water near 4 °C.** Press Export to worksheet, then Clear. Press the "Water near 4 °C" setup and record the Level above the 20 °C mark readout every 1 °C from 0 °C to 10 °C, then every 5 °C up to 40 °C.
 
 **Another liquid.** Press Export to worksheet, then Clear. Pick Ethyl alcohol or Glycerin from the Liquid (5.000 mL at 20.0 °C) menu and record from 0 °C to 40 °C every 5 °C. Press Export to worksheet.
 

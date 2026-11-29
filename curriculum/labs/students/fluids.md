@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§14.1–14.6. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pressure grows with depth; Floating and sinking; Iceberg; Weighing in water (Archimedes); Mystery blocks: name the metal; Venturi tube; Torricelli's tank.
+**Setups in the demo:** "Pressure grows with depth"; "Floating and sinking"; "Iceberg"; "Weighing in water (Archimedes)"; "Mystery blocks: name the metal"; "Venturi tube"; "Torricelli's tank".
 
 **Using the demo.**
 
@@ -61,13 +61,13 @@ Keep water away from electrical equipment. Secure real pressure tubing and hangi
 
 ## Procedure
 
-**Pressure.** Press the **Pressure grows with depth** setup, press **Gauge** so the gauge shows gauge pressure, and pick **Water** under Liquid. Set the probe with the **Probe depth** slider (drag close, then arrow keys, 0.01 m a press) and press **Record reading** under Readings at five depths spread over the liquid (for example 0.20, 0.60, 1.00, 1.40 and 1.80 m). Also compare absolute and gauge pressure at one depth: read the gauge after pressing **Absolute**, then **Gauge**.
+**Pressure.** Press the **"Pressure grows with depth"** setup, press **Gauge** so the gauge shows gauge pressure, and pick **Water** under Liquid. Set the probe with the **Probe depth** slider (drag close, then arrow keys, 0.01 m a press) and press **Record reading** under Readings at five depths spread over the liquid (for example 0.20, 0.60, 1.00, 1.40 and 1.80 m). Also compare absolute and gauge pressure at one depth: read the gauge after pressing **Absolute**, then **Gauge**.
 
-**Flow.** Press the **Venturi tube** setup (a horizontal pipe). Hold **Pipe diameter D₁** and **Inlet speed v₁** fixed; set the **Throat diameter D₂** slider to at least five settings. At each, press **Record reading**: it stores the two diameters, the flow meter $$Q$$ and both standpipe heads $$h_1$$ and $$h_2$$. If the demo says No reading, widen the throat. Avoid settings where cavitation or an empty standpipe prevents the required pressure measurement.
+**Flow.** Press the **"Venturi tube"** setup (a horizontal pipe). Hold **Pipe diameter D₁** and **Inlet speed v₁** fixed; set the **Throat diameter D₂** slider to at least five settings. At each, press **Record reading**: it stores the two diameters, the flow meter $$Q$$ and both standpipe heads $$h_1$$ and $$h_2$$. If the demo says No reading, widen the throat. Avoid settings where cavitation or an empty standpipe prevents the required pressure measurement.
 
 **Using the virtual apparatus.** Tick **Blind: hide predictions and answers** (in the Lab fold); the instruments stay visible. For pressure, read the depth ruler and the gauge at each depth, and read both gauge and absolute pressure at one depth. For flow, keep the pipe diameter $$D_1$$ and the inlet speed $$v_1$$ fixed while you change the throat diameter $$D_2$$, and read the flow meter and both standpipes. Press **Export to worksheet** when you finish each investigation, then **Clear**, so each one gets its own copy of the Data table.
 
-**Density by displacement.** Press the **Mystery blocks: name the metal** setup and use the blocks as it opens them (**New mystery set** changes every block). Tick **Spring scale** and **Overflow can**. For each of the blocks A to E (pick it with its letter button), drag the scale down until the block is completely under the water in the full overflow can, let the reading settle, and press **Record reading**: the row stores its weight in air, the scale reading and the water caught in the beaker. Export the five readings; they go to Table 2.
+**Density by displacement.** Press the **"Mystery blocks: name the metal"** setup and use the blocks as it opens them (**New mystery set** changes every block). Tick **Spring scale** and **Overflow can**. For each of the blocks A to E (pick it with its letter button), drag the scale down until the block is completely under the water in the full overflow can, let the reading settle, and press **Record reading**: the row stores its weight in air, the scale reading and the water caught in the beaker. Export the five readings; they go to Table 2.
 
 ## Data
 

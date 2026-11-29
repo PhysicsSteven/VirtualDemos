@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§11.2 and 11.4. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A Λ decay (practice); Mystery V events (these two use the Detector view, the subject of this worksheet); Standard Model (the Particles view); Neutron decay; Making strange particles; Making an upsilon (the Reactions worksheet); A proton from quarks; Omega minus (the Quark model worksheet).
+**Setups in the demo:** "A Λ decay (practice)"; "Mystery V events" (these two use the Detector view, the subject of this worksheet); "Standard Model" (the Particles view); "Neutron decay"; "Making strange particles"; "Making an upsilon" (the Reactions worksheet); "A proton from quarks"; "Omega minus" (the Quark model worksheet).
 
 **Using the demo.**
 
@@ -55,9 +55,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Practice event.** Click the A Λ decay (practice) setup under Setups; it labels the tracks and has no bubble scatter. (1) Choose Fit a circle and Track +, and click at least five points spread along the proton track. (2) Choose Track − and do the same on the π⁻ track. (3) Choose Measure an angle and click the vertex, then a point on each track close to it. (4) Press Record reading. Then press Clear marks and measure the same event twice more, from scratch, recording each time. Press Export to worksheet to send these three readings to the first copy of the table.
+**Practice event.** Click the "A Λ decay (practice)" setup under Setups; it labels the tracks and has no bubble scatter. (1) Choose Fit a circle and Track +, and click at least five points spread along the proton track. (2) Choose Track − and do the same on the π⁻ track. (3) Choose Measure an angle and click the vertex, then a point on each track close to it. (4) Press Record reading. Then press Clear marks and measure the same event twice more, from scratch, recording each time. Press Export to worksheet to send these three readings to the first copy of the table.
 
-**Mystery events.** Press Clear under Readings and click Mystery V events (bubble scatter 0.3 mm, no labels). Go through events 1 to 4 with Next event (or type the number in Event number). For every V, fit both tracks (Track + for the positive one), measure the opening angle and press Record reading; the event number is recorded with it. An event can have two V's, or one: after recording the first V, press Clear marks and measure the second. When done, press Export to worksheet.
+**Mystery events.** Press Clear under Readings and click "Mystery V events" (bubble scatter 0.3 mm, no labels). Go through events 1 to 4 with Next event (or type the number in Event number). For every V, fit both tracks (Track + for the positive one), measure the opening angle and press Record reading; the event number is recorded with it. An event can have two V's, or one: after recording the first V, press Clear marks and measure the second. When done, press Export to worksheet.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §21.1 (star formation). Access for free at h
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Cold and dense, with A cold dense core: 10 K; The same core at 10,000 K; A giant molecular cloud; Warm thin gas between clouds. Protostar and disk, with A core turning once in 5 million years; Once a million years, to 100 AU. Ignition, with A star like the Sun; A red dwarf, 0.1 M☉; Right at the limit; A brown dwarf, 50 Jupiters; Jupiter.
+**Setups in the demo:** Cold and dense, with "A cold dense core: 10 K"; "The same core at 10,000 K"; "A giant molecular cloud"; "Warm thin gas between clouds". Protostar and disk, with "A core turning once in 5 million years"; "Once a million years, to 100 AU". Ignition, with "A star like the Sun"; "A red dwarf, 0.1 M☉"; "Right at the limit"; "A brown dwarf, 50 Jupiters"; "Jupiter".
 
 **Using the demo.**
 
@@ -59,13 +59,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Cold and dense.** The demo opens in **Cold and dense** with **A cold dense core: 10 K** chosen. Press **Record reading**. Now set the temperature: click the readout beside **Temperature T** and type 20, then press **Record reading**. Do the same for 40, 80 and 160 K. Each new temperature restarts the cloud; the density stays at 10,000 particles per cm³. That makes five readings. Press **Export to worksheet**: they go into Table 1.
+**Part 1. Cold and dense.** The demo opens in **Cold and dense** with **"A cold dense core: 10 K"** chosen. Press **Record reading**. Now set the temperature: click the readout beside **Temperature T** and type 20, then press **Record reading**. Do the same for 40, 80 and 160 K. Each new temperature restarts the cloud; the density stays at 10,000 particles per cm³. That makes five readings. Press **Export to worksheet**: they go into Table 1.
 
-Now watch two cores. Press **A cold dense core: 10 K**, then **Play**, and watch the cloud and the graph of its radius below it until it stops. Then press the setup **The same core at 10,000 K**: the same density and mass, a thousand times warmer. Write down its readouts **Pressure P = nkT**, **Jeans mass M_J**, **Cloud mass M/M_J** and **Who wins?**, then press **Play**. Write a sentence on what each cloud does.
+Now watch two cores. Press **"A cold dense core: 10 K"**, then **Play**, and watch the cloud and the graph of its radius below it until it stops. Then press the setup **"The same core at 10,000 K"**: the same density and mass, a thousand times warmer. Write down its readouts **Pressure P = nkT**, **Jeans mass M_J**, **Cloud mass M/M_J** and **Who wins?**, then press **Play**. Write a sentence on what each cloud does.
 
-**Part 2. Spin.** Press **Clear**. Switch to **Protostar and disk** and press the setup **A core turning once in 5 million years**: a core 10,000 AU across, of 1 $$M_\odot$$. The slider **Collapse so far** says how far it has shrunk toward the size of the Sun. Click its readout and type 0, then press **Record reading**. Do the same at 20, 30, 40, 50 and 60%. That makes six readings. Press **Export to worksheet**: they go into Table 2. Then press **Play** and watch the gas settle into a disk with two jets. Write down the readout **Disk edge, where spin holds the gas in orbit**.
+**Part 2. Spin.** Press **Clear**. Switch to **Protostar and disk** and press the setup **"A core turning once in 5 million years"**: a core 10,000 AU across, of 1 $$M_\odot$$. The slider **Collapse so far** says how far it has shrunk toward the size of the Sun. Click its readout and type 0, then press **Record reading**. Do the same at 20, 30, 40, 50 and 60%. That makes six readings. Press **Export to worksheet**: they go into Table 2. Then press **Play** and watch the gas settle into a disk with two jets. Write down the readout **Disk edge, where spin holds the gas in orbit**.
 
-**Part 3. Ignition.** Press **Clear**. Switch to **Ignition**. Press each setup in turn: **A star like the Sun**, **A red dwarf, 0.1 M☉**, **Right at the limit**, **A brown dwarf, 50 Jupiters** and **Jupiter**. For each, press **Play** and watch the core temperature on the graph until it stops, then press **Record reading**. Last, with Jupiter still chosen, click the readout beside **Fusion holds the star up once its core reaches**, type 5 and press **Record reading**. That makes six readings. Press **Export to worksheet**: they go into Table 3.
+**Part 3. Ignition.** Press **Clear**. Switch to **Ignition**. Press each setup in turn: **"A star like the Sun"**, **"A red dwarf, 0.1 M☉"**, **"Right at the limit"**, **"A brown dwarf, 50 Jupiters"** and **"Jupiter"**. For each, press **Play** and watch the core temperature on the graph until it stops, then press **Record reading**. Last, with Jupiter still chosen, click the readout beside **Fusion holds the star up once its core reaches**, type 5 and press **Record reading**. That makes six readings. Press **Export to worksheet**: they go into Table 3.
 
 ## Data
 
@@ -103,7 +103,7 @@ Now watch two cores. Press **A cold dense core: 10 K**, then **Play**, and watch
 
 ## Questions
 
-1. Switch back to **Cold and dense** and press **A giant molecular cloud**. How many Jeans masses does it hold (**Cloud mass M/M_J**)? What does that mean for how many stars it can make, and why are stars born in clusters?
+1. Switch back to **Cold and dense** and press **"A giant molecular cloud"**. How many Jeans masses does it hold (**Cloud mass M/M_J**)? What does that mean for how many stars it can make, and why are stars born in clusters?
 2. In **Protostar and disk**, the readout **Cocoon glow peaks at (Wien)** gives the wavelength where the dusty cocoon around the young star glows brightest. What is it, and in what part of the spectrum? Why do astronomers use infrared telescopes, such as the James Webb Space Telescope, to watch stars form?
 3. In your own words, why can a brown dwarf never become a star, even if you wait a very long time?
 4. Look back at your prediction in Before the lab 4. In Part 1, what did the 10 K core do, and what did the 10,000 K core do? Use the pressures and the values of $$M/M_J$$ you recorded to explain why heating a cloud works against its collapse, and say whether your prediction held up. Table 1 shows how quickly it happens: at which temperature does pressure already win?

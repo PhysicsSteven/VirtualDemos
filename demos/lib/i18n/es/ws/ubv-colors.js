@@ -14,8 +14,8 @@ VDI18N.add('es', 'ws/ubv-colors', {
   "Colores de las estrellas a través de los filtros U, B y V",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (blackbody radiation). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
   "Libro de texto: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (radiación de cuerpo negro). Acceso gratuito en https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Setups in the demo:</strong> Human skin; Light bulb; Sun; Betelgeuse; Rigel; Cosmic background. This worksheet uses the <strong>U B V filters</strong> view (the switch above the chart).":
-  "<strong>Configuraciones en la demo:</strong> Piel humana; Foco; Sol; Betelgeuse; Rigel; Fondo cósmico. Esta hoja de trabajo usa la vista <strong>Filtros U B V</strong> (el selector arriba de la gráfica).",
+"<strong>Setups in the demo:</strong> “Human skin”; “Light bulb”; “Sun”; “Betelgeuse”; “Rigel”; “Cosmic background”. This worksheet uses the <strong>U B V filters</strong> view (the switch above the chart).":
+  "<strong>Configuraciones en la demo:</strong> “Piel humana”; “Foco”; “Sol”; “Betelgeuse”; “Rigel”; “Fondo cósmico”. Esta hoja de trabajo usa la vista <strong>Filtros U B V</strong> (el selector arriba de la gráfica).",
 "The chart shows the spectrum of an ideal blackbody from {#} to {#} nm, scaled to {#} at its highest point there, with the three standard astronomical filters drawn dashed: U (ultraviolet), B (blue) and V (visual, yellow green), each scaled to {#} at its peak. The shaded area under each filter is the light that filter lets through.":
   "La gráfica muestra el espectro de un cuerpo negro ideal de {#} a {#} nm, escalado a {#} en su punto más alto ahí, con los tres filtros astronómicos estándar dibujados con línea punteada: U (ultravioleta), B (azul) y V (visual, amarillo verdoso), cada uno escalado a {#} en su pico. El área sombreada bajo cada filtro es la luz que deja pasar ese filtro.",
 "Change the temperature with the temperature slider ({#} K to {#} K), the star setups, or the arrow keys on the chart ({#}% a press).":

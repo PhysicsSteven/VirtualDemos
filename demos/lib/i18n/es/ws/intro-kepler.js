@@ -14,8 +14,8 @@ VDI18N.add('es', 'ws/intro-kepler', {
   "Las leyes de Kepler de la Tierra a Plutón | VirtualDemos",
 "Kepler’s Laws from Earth to Pluto":
   "Las leyes de Kepler de la Tierra a Plutón",
-"<strong>Setups in the demo:</strong> Earth; Mars; Mercury; Halley’s comet; Vesta; Ceres; Apophis; Pluto; Binary star; Circular orbit; Escape; Bound and unbound; Sandbox.":
-  "<strong>Configuraciones en la demo:</strong> Tierra; Marte; Mercurio; Cometa Halley; Vesta; Ceres; Apofis; Plutón; Estrella binaria; Órbita circular; Escape; Ligadas y no ligadas; Caja de arena.",
+"<strong>Setups in the demo:</strong> “Earth”; “Mars”; “Mercury”; “Halley’s comet”; “Vesta”; “Ceres”; “Apophis”; “Pluto”; “Binary star”; “Circular orbit”; “Escape”; “Bound and unbound”; “Sandbox”.":
+  "<strong>Configuraciones en la demo:</strong> “Tierra”; “Marte”; “Mercurio”; “Cometa Halley”; “Vesta”; “Ceres”; “Apofis”; “Plutón”; “Estrella binaria”; “Órbita circular”; “Escape”; “Ligadas y no ligadas”; “Caja de arena”.",
 "The view shows an object orbiting the Sun, drawn to scale, with its path traced behind it. Each setup starts the object on its real orbit: the planets, Pluto and the comet from standard values, and Vesta, Ceres and Apophis from their orbits in the JPL Small Body Database.":
   "La vista muestra un objeto que orbita el Sol, dibujado a escala, con su camino trazado detrás. Cada configuración inicia el objeto en su órbita real: los planetas, Plutón y el cometa con valores estándar, y Vesta, Ceres y Apofis con sus órbitas de la JPL Small Body Database.",
 "The timer runs on simulated time, so it only counts while the demo is playing. Reset puts the object back where it started, with the clock at zero.":
@@ -110,8 +110,8 @@ VDI18N.add('es', 'ws/intro-kepler', {
   "Vesta y Ceres orbitan ambas en el cinturón de asteroides entre Marte y Júpiter. ¿Cuál tarda más en dar la vuelta al Sol, por cuánto y por qué?",
 "Neptune orbits the Sun at an average distance of {#} AU. Compare that with Pluto’s perihelion distance. What does this tell you about the two orbits?":
   "Neptuno orbita el Sol a una distancia media de {#} UA. Compárala con la distancia de Plutón en el perihelio. ¿Qué te dice esto sobre las dos órbitas?",
-"Untick Blind, choose Mars and then Pluto, and read the demo’s Semi major axis a, Eccentricity e and Period P readouts for each. By what percentage does each of your values differ from the demo’s?":
-  "Desmarca A ciegas, elige Marte y luego Plutón, y lee las lecturas Semieje mayor a, Excentricidad e y Periodo P de la demo para cada uno. ¿En qué porcentaje difiere cada uno de tus valores de los de la demo?",
+"Untick Blind, choose “Mars” and then “Pluto”, and read the demo’s Semi major axis a, Eccentricity e and Period P readouts for each. By what percentage does each of your values differ from the demo’s?":
+  "Desmarca A ciegas, elige “Marte” y luego “Plutón”, y lee las lecturas Semieje mayor a, Excentricidad e y Periodo P de la demo para cada uno. ¿En qué porcentaje difiere cada uno de tus valores de los de la demo?",
 "From your Earth reading, how much farther from the Sun is the aphelion than the perihelion, as a percentage of the perihelion distance? Check it against your guess in Before the lab {#}. Using your eccentricities, explain why Earth’s orbit drawn to scale looks like a circle. Kepler found the first law by studying the orbit of Mars: explain why Mars showed that orbits are ellipses more clearly than Earth’s orbit did.":
   "A partir de tu lectura de la Tierra, ¿cuánto más lejos del Sol está el afelio que el perihelio, como porcentaje de la distancia del perihelio? Compáralo con tu suposición de Antes del laboratorio {#}. Usando tus excentricidades, explica por qué la órbita de la Tierra dibujada a escala parece un círculo. Kepler encontró la primera ley estudiando la órbita de Marte: explica por qué Marte mostró que las órbitas son elipses con más claridad que la órbita de la Tierra.",
 "A spacecraft going to Mars can coast on an orbit around the Sun whose perihelion is at Earth’s orbit ({#} AU) and whose aphelion is at Mars’s orbit ({#} AU). Find the semi major axis and period of that orbit. How many days does the trip from Earth to Mars, half of one orbit, take?":

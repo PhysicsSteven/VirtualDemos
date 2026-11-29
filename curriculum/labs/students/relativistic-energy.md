@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§5.8 and 5.9. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Bertozzi's electrons; Mystery particle (these two use the Electron flight view, the subject of this worksheet); Rocket fires a probe, Rocket fires light and Mystery rocket (the velocity worksheet); Electron, steady force (the momentum worksheet).
+**Setups in the demo:** "Bertozzi's electrons"; "Mystery particle" (these two use the Electron flight view, the subject of this worksheet); "Rocket fires a probe", "Rocket fires light" and "Mystery rocket" (the velocity worksheet); "Electron, steady force" (the momentum worksheet).
 
 **Using the demo.**
 
@@ -54,9 +54,9 @@ None for the virtual apparatus. Real electron beams of MeV energies produce X-ra
 
 ## Procedure
 
-**Electrons.** Start with the Bertozzi's electrons setup (electron, Magnet field B at 0.05 T). The **Accelerating voltage V** slider moves through fixed values: 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10 and 20 MV here. At each of these 11 voltages press **Fire a bunch**, then **Record reading**, which stores the flight time and the bend radius. Press Export to worksheet before you clear the readings.
+**Electrons.** Start with the "Bertozzi's electrons" setup (electron, Magnet field B at 0.05 T). The **Accelerating voltage V** slider moves through fixed values: 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10 and 20 MV here. At each of these 11 voltages press **Fire a bunch**, then **Record reading**, which stores the flight time and the bend radius. Press Export to worksheet before you clear the readings.
 
-**Mystery particle.** Press Clear and choose the Mystery particle setup (Magnet field B at 0.50 T). Fire and record at every voltage from 50 MV to 10,000 MV (50, 100, 200, 500, 1000, 2000, 5000 and 10,000 MV). Do not press New mystery particle partway through. Press Export to worksheet; this run goes into a new copy of the table.
+**Mystery particle.** Press Clear and choose the "Mystery particle" setup (Magnet field B at 0.50 T). Fire and record at every voltage from 50 MV to 10,000 MV (50, 100, 200, 500, 1000, 2000, 5000 and 10,000 MV). Do not press New mystery particle partway through. Press Export to worksheet; this run goes into a new copy of the table.
 
 Fill in the last four columns yourself: $$v = L/t$$ in units of c, $$v^2$$, $$\gamma$$ from $$v$$, and $$pc$$ from the radius and the run's field B.
 

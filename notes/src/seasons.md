@@ -36,7 +36,7 @@ Students should know that Earth orbits the Sun in a year and spins in a day. Ask
 
 **Q5.** At the June solstice the daily insolation at 70° N is 493 W/m², more than at the equator on the same date. Use the demo to explain how, with a noon Sun only 43° high. Then explain why the Arctic is still much colder than the tropics in June.
 
-**Q6.** Set the tilt to 98°, like Uranus. How far from the celestial equator can the Sun get now? Which latitudes have at least one day without sunset during the year? Check at Ruston with the **Day length** readout.
+**Q6.** Set the tilt to 98°, like Uranus. How far from the celestial equator can the Sun get now? Which latitudes have at least one day without sunset during the year? Check in Ruston with the **Day length** readout.
 
 ## Common misconceptions
 

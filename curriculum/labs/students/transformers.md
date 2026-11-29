@@ -8,14 +8,14 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§14.1 and 15.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Step down, 120 V to 12 V; Step up, 12 V to 120 V; Doorbell transformer (Check Your Understanding 15.9); Utility pole, 12 kV to 240 V (Example 15.6); Real transformer, no load; Power line (Example 15.6 again).
+**Setups in the demo:** "Step down, 120 V to 12 V"; "Step up, 12 V to 120 V"; "Doorbell transformer" (Check Your Understanding 15.9); "Utility pole, 12 kV to 240 V" (Example 15.6); "Real transformer, no load"; "Power line" (Example 15.6 again).
 
 **Using the demo.**
 
 - The **Transformer** view has an AC source on the primary coil, a laminated iron core, and a load resistor on the secondary coil. You choose the source voltage $$V_P$$ and frequency, both turn counts, the load (or none), the core size and the model.
 - Meters read rms values to four significant figures. The oscilloscope below shows two cycles of $$v_P$$ and $$v_S$$ (left) and $$i_P$$ and $$i_S$$ (right); each trace is scaled to its own peak, so compare their timing, not their heights. The animation is slowed to one cycle every 2 s.
 - The **ideal** model is the textbook's: all the flux stays in the core and nothing is lost. The **real** model treats the coils as coupled inductors on an iron core of relative permeability 4000, wound with copper wire, with a coupling $$k$$ you set (below 1, some flux misses the other coil). It leaves out core losses and saturation.
-- The **Power line** view sends power $$P$$ from a 12 kV generator, stepped up to the transmission voltage $$V$$, down a line of resistance $$R$$ (both wires together), then steps it down to 240 V for a town. Its transformers are ideal, and the line and town are purely resistive.
+- The **"Power line"** view sends power $$P$$ from a 12 kV generator, stepped up to the transmission voltage $$V$$, down a line of resistance $$R$$ (both wires together), then steps it down to 240 V for a town. Its transformers are ideal, and the line and town are purely resistive.
 - Record reading stores the meter values with the settings. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
 - Blind hides the ratios, powers and efficiency, and the loss curve, so you can work them out.
 
@@ -58,9 +58,9 @@ Real transformers on the mains carry dangerous voltages, and a secondary with ma
 
 **Part 1: turns ratio.** Start with the Step down setup (120 V, 60 Hz, 400 primary turns, ideal) and set the Load resistance R slider to 100 Ω. With the Secondary turns $$N_S$$ slider, record a reading (Record reading, Readings section) for each secondary turn count of 40, 120, 200 and 400. Press Export to worksheet.
 
-**Part 2: a real transformer.** Clear the readings and pick Real transformer, no load (120 V on 400 turns, 40 secondary turns, coupling 0.980). Record a reading with no load (the setup opens with the Load resistance R slider at its right end, no load), then with loads of 100, 20, 10, 5 and 2 Ω. For each, note the Phase of $$i_P$$ from $$v_P$$ readout (Readouts section). Send the readings to a new copy of the table, then type each phase into the last column of its row (the demo does not send it).
+**Part 2: a real transformer.** Clear the readings and pick "Real transformer, no load" (120 V on 400 turns, 40 secondary turns, coupling 0.980). Record a reading with no load (the setup opens with the Load resistance R slider at its right end, no load), then with loads of 100, 20, 10, 5 and 2 Ω. For each, note the Phase of $$i_P$$ from $$v_P$$ readout (Readouts section). Send the readings to a new copy of the table, then type each phase into the last column of its row (the demo does not send it).
 
-**Part 3: the power line.** Clear the readings and press Power line above the picture to switch views. Set the Power sent P slider to 10 MW and the Line resistance R (both wires) slider to 10 Ω, then record a reading at each Transmission voltage V from 69 kV to 765 kV (69, 115, 138, 230, 345, 500, 765 kV). Send them to a new copy of the table. Then pick the Power line setup (Example 15.6: 24 kW, 12 kV, 200 Ω), set the Transmission voltage V slider to 240 V and write down what the readouts say.
+**Part 3: the power line.** Clear the readings and press "Power line" above the picture to switch views. Set the Power sent P slider to 10 MW and the Line resistance R (both wires) slider to 10 Ω, then record a reading at each Transmission voltage V from 69 kV to 765 kV (69, 115, 138, 230, 345, 500, 765 kV). Send them to a new copy of the table. Then pick the "Power line" setup (Example 15.6: 24 kW, 12 kV, 200 Ω), set the Transmission voltage V slider to 240 V and write down what the readouts say.
 
 ## Data
 
@@ -70,7 +70,7 @@ Real transformers on the mains carry dangerous voltages, and a secondary with ma
 | | | | | | | | | | | | | | |
 | | | | | | | | | | | | | | |
 
-In the Power line rows, $$V_P$$ is the 12 kV generator, $$V_S$$ is the transmission voltage, $$I_S$$ is the line current, Power in is the power sent and Power out the power delivered. Fill the $$1/V_S^2$$ column yourself for Part 3, and type the phase column for Part 2.
+In the "Power line" rows, $$V_P$$ is the 12 kV generator, $$V_S$$ is the transmission voltage, $$I_S$$ is the line current, Power in is the power sent and Power out the power delivered. Fill the $$1/V_S^2$$ column yourself for Part 3, and type the phase column for Part 2.
 
 ## Analysis
 

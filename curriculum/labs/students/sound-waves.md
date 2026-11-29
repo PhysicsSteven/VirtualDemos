@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §17.1 and §17.2. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A sound wave in air; The same note in helium; Time a clap, 1.00 m apart; A cold day, −10 °C; Unknown gas; Race through materials.
+**Setups in the demo:** "A sound wave in air"; "The same note in helium"; "Time a clap, 1.00 m apart"; "A cold day, −10 °C"; "Unknown gas"; "Race through materials".
 
 **Using the demo.** The Sound wave view shows a tube of air as dots that swing back and forth, with graphs of the displacement and the pressure change along the tube. The Time of flight view has a clap, two microphones on a bench and a two channel recorder. Frequency, amplitude, the microphone positions, the gas and its temperature are on the Set up card on the picture; the microphones can also be dragged. The Race view lays out up to six lanes of different materials, each 3 m wide, side by side on a course 100 m, 1 km or 10 km long, with a 1.75 m person at the start for scale. A hammer strikes a steel plate across the start of every lane at the same instant, and the pulse in each lane runs to the finish; the board lists each lane's speed and arrival time. It runs in real time, or 10, 100 or 1000 times slower, in 3D or as a flat drawing with the lengths to scale. Blind hides $$v$$, $$\lambda$$ and the predictions; an unknown gas and a mystery material always hide their own values.
 
@@ -71,9 +71,9 @@ On a real bench, keep claps and starter pistols away from ears, and use a clappe
 
 **Using the virtual apparatus.**
 
-1. Part 1: choose **A sound wave in air** (500 Hz, 1.0 μm, 20 °C), then **The same note in helium**. Copy **Speed of sound v = √(γRT/M)**, **Wavelength λ = v/f** and **Pressure amplitude Δp\_max = ρvω s\_max** from Readouts into the Wave table. Leave Blind off for this part.
-2. Parts 2 and 3: choose **Time a clap, 1.00 m apart** (Part 2) or **A cold day, −10 °C** (Part 3); each keeps the clap 0.50 m from microphone A. For Part 2 tick **Blind: hide v, λ and the predictions** under Lab. Set **Distance between the microphones d** (0.01 m steps, or the d −1 cm and d +1 cm buttons), press **Clap**, read **Timer Δt (last clap)** and press **Record reading**.
-3. Part 4: choose **Race through materials** (the six lanes, 1 km, real time) and press **Strike**; copy each lane's speed and arrival time from the board into the Race table.
+1. Part 1: choose **"A sound wave in air"** (500 Hz, 1.0 μm, 20 °C), then **"The same note in helium"**. Copy **Speed of sound v = √(γRT/M)**, **Wavelength λ = v/f** and **Pressure amplitude Δp\_max = ρvω s\_max** from Readouts into the Wave table. Leave Blind off for this part.
+2. Parts 2 and 3: choose **"Time a clap, 1.00 m apart"** (Part 2) or **"A cold day, −10 °C"** (Part 3); each keeps the clap 0.50 m from microphone A. For Part 2 tick **Blind: hide v, λ and the predictions** under Lab. Set **Distance between the microphones d** (0.01 m steps, or the d −1 cm and d +1 cm buttons), press **Clap**, read **Timer Δt (last clap)** and press **Record reading**.
+3. Part 4: choose **"Race through materials"** (the six lanes, 1 km, real time) and press **Strike**; copy each lane's speed and arrival time from the board into the Race table.
 
 At the end of each of Parts 2 and 3 press **Export to worksheet**, then **Clear**, so each part gets its own copy of the Data table. The Wave and Race tables are yours to fill.
 

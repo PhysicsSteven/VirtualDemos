@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§11.3 and 11.7. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** No field: a straight beam; A circle; More voltage, bigger circle; More current, smaller circle; Tilt the tube: a helix; Measure e/m (this one fills the table with seven simulated readings of its own, marked with an asterisk, so don't use it for your own data).
+**Setups in the demo:** "No field: a straight beam"; "A circle"; "More voltage, bigger circle"; "More current, smaller circle"; "Tilt the tube: a helix"; "Measure e/m" (this one fills the table with seven simulated readings of its own, marked with an asterisk, so don't use it for your own data).
 
 **Using the demo.**
 

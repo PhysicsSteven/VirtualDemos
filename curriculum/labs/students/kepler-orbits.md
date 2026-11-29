@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§13.1 and 13.3–13.5. Acces
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Earth; Mars; Mercury; Halley's comet; Vesta; Ceres; Apophis; Pluto; Circular orbit; Escape; Bound and unbound; Sandbox.
+**Setups in the demo:** "Earth"; "Mars"; "Mercury"; "Halley's comet"; "Vesta"; "Ceres"; "Apophis"; "Pluto"; "Circular orbit"; "Escape"; "Bound and unbound"; "Sandbox".
 
 **Using the demo.**
 
@@ -58,9 +58,9 @@ For an analogous real rotating apparatus, follow the instructor's speed limits a
 3. Timing: press **Pause**, then **Reset** (the planet goes back to the launch point), **Zero timer** and **Start timer**, then **Play**. When the planet comes back to the launch point, press **Pause**; the timer runs on simulated time, so it stops with the planet. The **Time speed** slider (under Time and star) opens at 0.03 yr/s, so a 1 year orbit takes about 33 s; for an orbit longer than about 2 years (such as Halley's comet or Pluto), raise Time speed first so one revolution takes under a minute. Slow it near the end if you overshoot.
 4. Press **Record reading**. The $$a$$ recorded with each reading is half your ruler distance, not the demo's orbital element.
 
-**Third law scan.** Make four distinct bound orbits around the same central mass: start from the **Earth**, **Mars** and **Mercury** setups, then change the launch (drag the arrow tip) to make a fourth bound orbit that differs clearly from these. For each, measure the full major axis length and time one complete revolution between passages of the same reference point (the launch point) in the same direction, as above. Press **Export to worksheet**, then **Clear**, so each scan gets its own copy of the Data table.
+**Third law scan.** Make four distinct bound orbits around the same central mass: start from the **"Earth"**, **"Mars"** and **"Mercury"** setups, then change the launch (drag the arrow tip) to make a fourth bound orbit that differs clearly from these. For each, measure the full major axis length and time one complete revolution between passages of the same reference point (the launch point) in the same direction, as above. Press **Export to worksheet**, then **Clear**, so each scan gets its own copy of the Data table.
 
-**Eccentric orbit.** Press the **Mercury** setup, a clear ellipse. Pause the planet as close as you can to its nearest and to its farthest point and write **Distance now r** and **Speed now** at each in the table's notes. Then check **Sweep wedges** and compare the areas swept in equal time intervals (the areas listed under Second law: equal areas).
+**Eccentric orbit.** Press the **"Mercury"** setup, a clear ellipse. Pause the planet as close as you can to its nearest and to its farthest point and write **Distance now r** and **Speed now** at each in the table's notes. Then check **Sweep wedges** and compare the areas swept in equal time intervals (the areas listed under Second law: equal areas).
 
 **Central mass.** Check **Keep the orbit's shape when M changes**, so each orbit keeps its size and only the period changes. Change the **Star mass M** slider (under Time and star) to a new value, for example 2, only between scans. Then retime three of your orbits from the first scan at the new $$M$$ (the major axis keeps its size, so reuse your ruler distances and skip the ruler), and export them to a new copy of the table. Compare the fitted slopes and inferred mass ratio.
 

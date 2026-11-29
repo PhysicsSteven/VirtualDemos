@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §1.5 (and §1.4). Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Where it is in the demo:** the Optics Bench, Prism setup. Click the prism to open its editor.
+**Where it is in the demo:** the Optics Bench, "Prism" setup. Click the prism to open its editor.
 
 **Using the demo.** A narrow beam of white light meets a 60° prism and spreads into colors. Every glass element (Glass block, Prism, Semicircle) has material chips at the top of its editor: Adjustable n, Crown, Flint, Fused silica, Water and Diamond. The editor lists the index at 400, 589 and 700 nm and, for a prism, how far 400 nm and 700 nm light is turned at minimum deviation and the spread between them. Drag the prism or the source, or rotate them, to follow the rays.
 
@@ -47,7 +47,7 @@ There are no hazards in the simulation. Never look at the Sun through a prism or
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: white light through a prism.** Press the Prism setup and click the prism to open its editor; leave the material chip on Adjustable n. Follow the white beam through the prism. Which color is bent most? Write it in your answer to Question 1. Move the prism's Rotate slider slowly (or press [ and ]) and watch the spectrum move on the far side: describe where it stops and turns back. (Nothing is recorded in the table.)
+**Part 1: white light through a prism.** Press the "Prism" setup and click the prism to open its editor; leave the material chip on Adjustable n. Follow the white beam through the prism. Which color is bent most? Write it in your answer to Question 1. Move the prism's Rotate slider slowly (or press [ and ]) and watch the spectrum move on the far side: describe where it stops and turns back. (Nothing is recorded in the table.)
 
 **Part 2: real materials.** With the prism selected, press the Crown chip in its editor and press Record reading once: it adds eight rows, one per wavelength from 400 to 700 nm. Press Export to worksheet, then Clear. Repeat with the Flint, Fused silica and Water chips.
 

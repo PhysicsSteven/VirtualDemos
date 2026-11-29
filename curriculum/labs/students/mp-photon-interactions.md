@@ -6,7 +6,7 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Water at 100 keV; Lead at 1 MeV; Bone against soft tissue, 30 keV; Iodine K edge; Lead K edge; Pair production in lead; Where Compton wins in water; Lead from 1 keV to 100 MeV; Cs 137 through water; Co 60 through lead; Co 60 through a concrete wall; 60 keV through water; 80 kVp diagnostic beam; 120 kVp with copper.
+**Setups in the demo:** "Water at 100 keV"; "Lead at 1 MeV"; "Bone against soft tissue, 30 keV"; "Iodine K edge"; "Lead K edge"; "Pair production in lead"; "Where Compton wins in water"; "Lead from 1 keV to 100 MeV"; "Cs 137 through water"; "Co 60 through lead"; "Co 60 through a concrete wall"; "60 keV through water"; "80 kVp diagnostic beam"; "120 kVp with copper".
 
 **Using the demo.**
 

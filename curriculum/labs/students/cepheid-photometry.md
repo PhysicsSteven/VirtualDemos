@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §11.6 (the distance ladder beh
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** 1 Parallax; Spectroscopic parallax; Main sequence fitting; 2 Cepheids; Cepheid photometry; 3 Type Ia; 4 Hubble's law; Whole ladder. This worksheet uses **Cepheid photometry**.
+**Setups in the demo:** "1 Parallax"; "Spectroscopic parallax"; "Main sequence fitting"; "2 Cepheids"; "Cepheid photometry"; "3 Type Ia"; "4 Hubble's law"; "Whole ladder". This worksheet uses **Cepheid photometry**.
 
 **Using the demo.**
 
@@ -52,7 +52,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. The light curve.** Press the **Cepheid photometry** setup. It opens on Cepheid **C3**, night 1 of 39, with the comparison aperture on S1 and the **Aperture radius** at 6 px (check the readouts). Press **Record reading**, then **Next night**, and repeat until you have recorded every night from 1 to 26. Press **Export to worksheet**.
+**Part 1. The light curve.** Press the **"Cepheid photometry"** setup. It opens on Cepheid **C3**, night 1 of 39, with the comparison aperture on S1 and the **Aperture radius** at 6 px (check the readouts). Press **Record reading**, then **Next night**, and repeat until you have recorded every night from 1 to 26. Press **Export to worksheet**.
 
 **Part 2. The aperture size.** Press **Clear**. With the comparison aperture still on S1, set the **Night** slider to 5. Record a reading at each whole aperture radius from 2 to 9 px (2, 3, 4, 5, 6, 7, 8 and 9 px, set with the **Aperture radius** slider). Export the readings; they fill the second table.
 

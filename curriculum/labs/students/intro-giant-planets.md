@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Four giants to scale; Saturn would float; Uranus on its side; Saturn's rings and the Roche limit; A moon torn into a ring; A rock moon survives; Rings shear; Gaps, shepherds and Mimas; Io, Europa, Ganymede 1:2:4; Europa stretches Io's orbit; Enceladus and Dione 2:1; Triton goes backward; Mars weighed by Phobos; Pluto and Charon; Io's tides heat it; Io on a circle; Jupiter's three cloud decks; Where the Galileo probe fell; Saturn's clouds lie deeper; Uranus has no ammonia cloud; Neptune's methane clouds; A wetter Jupiter.
+**Setups in the demo:** "Four giants to scale"; "Saturn would float"; "Uranus on its side"; "Saturn's rings and the Roche limit"; "A moon torn into a ring"; "A rock moon survives"; "Rings shear"; "Gaps, shepherds and Mimas"; "Io, Europa, Ganymede 1:2:4"; "Europa stretches Io's orbit"; "Enceladus and Dione 2:1"; "Triton goes backward"; "Mars weighed by Phobos"; "Pluto and Charon"; "Io's tides heat it"; "Io on a circle"; "Jupiter's three cloud decks"; "Where the Galileo probe fell"; "Saturn's clouds lie deeper"; "Uranus has no ammonia cloud"; "Neptune's methane clouds"; "A wetter Jupiter".
 
 **Using the demo.**
 
@@ -109,7 +109,7 @@ No hazards in the virtual lab.
 ## Questions
 
 1. Find Jupiter and Neptune in your Planets table. Which is denser, and is that what you guessed in Before the lab 4? Using what the giants are made of, explain why the most massive planet is not the densest. Saturn's mean density is less than water's, yet near its center the gas is squeezed to many times the density of water: how can both be true?
-2. Press the setup Europa stretches Io's orbit, where the moons pull on each other and Io starts on a perfect circle. It runs at 4 days a second; let it go for about 500 days (about two minutes) while you watch the graph of Io's eccentricity. Then tick Take Europa away (the clock starts again from day 0) and run it for another 500 days. What does Io's eccentricity do each time? Is the middle of the swing close to Io's measured 0.0041, and why does the graph climb well above it? Use this to explain where the oval orbit of Part 4 comes from.
+2. Press the setup "Europa stretches Io's orbit", where the moons pull on each other and Io starts on a perfect circle. It runs at 4 days a second; let it go for about 500 days (about two minutes) while you watch the graph of Io's eccentricity. Then tick Take Europa away (the clock starts again from day 0) and run it for another 500 days. What does Io's eccentricity do each time? Is the middle of the swing close to Io's measured 0.0041, and why does the graph climb well above it? Use this to explain where the oval orbit of Part 4 comes from.
 
 ## Uncertainty
 

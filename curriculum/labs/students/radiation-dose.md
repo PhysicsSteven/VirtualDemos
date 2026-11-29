@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §10.7. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** ¹³⁷Cs source; ⁹⁹ᵐTc patient (these two use the Dose view, the subject of this worksheet); Rutherford 1919; Fission of ²³⁵U (the Nuclear Reactions worksheet); Bare ²³⁵U sphere; Generations (the Critical Size worksheet); The Sun's core; D–T reactor (the Fusion worksheet).
+**Setups in the demo:** "¹³⁷Cs source"; "⁹⁹ᵐTc patient" (these two use the Dose view, the subject of this worksheet); "Rutherford 1919"; "Fission of ²³⁵U" (the Nuclear Reactions worksheet); "Bare ²³⁵U sphere"; "Generations" (the Critical Size worksheet); "The Sun's core"; "D–T reactor" (the Fusion worksheet).
 
 **Using the demo.**
 
@@ -45,13 +45,13 @@ No hazards in the virtual lab. With real sources: keep your distance, keep your 
 
 ## Procedure
 
-**Distance.** Start with the ¹³⁷Cs source setup (1 GBq, no shield, narrow beam). Set each distance on the **Distance to the meter r** slider (0.05 m steps) and press **Record reading**, which stores the meter's dose rate: 0.5, 1, 2, 3, 4, 6 and 8 m.
+**Distance.** Start with the "¹³⁷Cs source" setup (1 GBq, no shield, narrow beam). Set each distance on the **Distance to the meter r** slider (0.05 m steps) and press **Record reading**, which stores the meter's dose rate: 0.5, 1, 2, 3, 4, 6 and 8 m.
 
 **Lead.** Press Export to worksheet, then Clear. Set r back to 1.00 m and press lead under Shield. Tick Blind (in the Lab fold) now, so the attenuation coefficient and half value layer you find in Analysis 2 and 3 stay hidden; the meter still reads and records. Set each thickness on the **Shield thickness x** slider (0.1 cm steps; click the number beside it to type a value) and record a reading: 0, 0.5, 1.0, 1.5, 2.0, 3.0 and 4.0 cm.
 
 **Concrete.** Press Export to worksheet, then Clear, and repeat at 1 m with concrete under Shield, for thicknesses of 0, 5, 10, 15, 20 and 25 cm.
 
-**A patient.** Press Export to worksheet, then Clear, then pick the ⁹⁹ᵐTc patient setup (1 m, Time spent at the meter 8 h). Record a reading with no shield, then press water under Shield and record at 10 and 20 cm (water stands in for the patient's own body). For each, write the Dose in 8 h (source decaying) readout in the answer box under Analysis 4. Press Export to worksheet at the end.
+**A patient.** Press Export to worksheet, then Clear, then pick the "⁹⁹ᵐTc patient" setup (1 m, Time spent at the meter 8 h). Record a reading with no shield, then press water under Shield and record at 10 and 20 cm (water stands in for the patient's own body). For each, write the Dose in 8 h (source decaying) readout in the answer box under Analysis 4. Press Export to worksheet at the end.
 
 ## Data
 

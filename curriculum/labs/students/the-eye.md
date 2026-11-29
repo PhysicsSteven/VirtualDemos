@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §2.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Normal eye, near point; Nearsighted (Example 2.8); Nearsighted, with glasses; Farsighted (Example 2.9); Farsighted, with glasses; Older eye, reading.
+**Setups in the demo:** "Normal eye, near point"; "Nearsighted (Example 2.8)"; "Nearsighted, with glasses"; "Farsighted (Example 2.9)"; "Farsighted, with glasses"; "Older eye, reading".
 
 **Using the demo.** An eye looks at an object, with or without glasses. Eye chooses a normal, nearsighted, farsighted or older eye. Object distance from the eye moves the object from 10 cm to 10 m on a log scale, and then far away (dragging the object on the scale or the arrow keys on the picture move it too). Glasses: Wear glasses, Power of the glasses, and two buttons that set the prescription for distance or for reading at 25 cm. Readouts say whether the object is seen sharp or blurred (with the size of the blur spot on the retina), the near and far points, the eye's range of power, the power it uses now, where the image forms, and the two prescriptions. Blind hides whether it is sharp, the power used, the image and the prescriptions.
 

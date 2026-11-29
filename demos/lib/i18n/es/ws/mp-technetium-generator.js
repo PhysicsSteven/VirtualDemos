@@ -28,8 +28,8 @@ VDI18N.add('es', 'ws/mp-technetium-generator', {
   "Un generador de tecnecio | VirtualDemos",
 "A Technetium Generator":
   "Un generador de tecnecio",
-"<strong>Setups in the demo:</strong> ⁹⁹Mo generator (this worksheet); Technetium 99m; Fluorine {#} (PET); Iridium {#}; Cobalt {#}; the chains and single isotopes of the Modern Physics worksheets.":
-  "<strong>Configuraciones en la demo:</strong> Generador de ⁹⁹Mo (esta hoja de trabajo); Tecnecio 99m; Flúor {#} (PET); Iridio {#}; Cobalto {#}; las cadenas y los isótopos individuales de las hojas de trabajo de Física moderna.",
+"<strong>Setups in the demo:</strong> “⁹⁹Mo generator” (this worksheet); “Technetium 99m”; “Fluorine {#} (PET)”; “Iridium {#}”; “Cobalt {#}”; the chains and single isotopes of the Modern Physics worksheets.":
+  "<strong>Configuraciones en la demo:</strong> “Generador de ⁹⁹Mo” (esta hoja de trabajo); “Tecnecio 99m”; “Flúor {#} (PET)”; “Iridio {#}”; “Cobalto {#}”; las cadenas y los isótopos individuales de las hojas de trabajo de Física moderna.",
 "The tray shows every nucleus: ⁹⁹Mo as large balls, ⁹⁹ᵐTc as slightly smaller balls in a second color, ⁹⁹Tc as small gray balls. Choose {#}, {#}, {#} or {#} nuclei.":
   "La bandeja muestra cada núcleo: el ⁹⁹Mo como esferas grandes, el ⁹⁹ᵐTc como esferas un poco más pequeñas de un segundo color, el ⁹⁹Tc como esferas grises pequeñas. Elige {#}, {#}, {#} o {#} núcleos.",
 "Half lives are the evaluated values (ENSDF; Browne and Tuli, Nucl. Data Sheets {#}, {#} ({#})): ⁹⁹Mo {#} h, ⁹⁹ᵐTc {#} h. A share B = {#} of the ⁹⁹Mo decays feed ⁹⁹ᵐTc (the value in the prescribing information of the Ultra‑TechneKow V4 generator; nuclear data compilations give {#} to {#}%); the rest go straight to ⁹⁹Tc, whose {#} × {#}⁵ yr half life makes it stable on this scale.":

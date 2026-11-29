@@ -56,13 +56,13 @@ There is no physical apparatus. Real rocket motors, even model rocket motors, mu
 
 Tick **Blind: hide predictions and answers** before you start. For each flight press **Launch**, wait until the engine stops, then press **Record reading**; the demo fills every column of the Data table. To send a series, press **Export to worksheet**, then **Clear** before the next part.
 
-**Part 1: fuel scan, deep space.** Press the **In deep space** preset (no gravity, dry mass 1000 kg, $$u = 2500\ \text{m/s}$$, burn rate 200 kg/s). Set the **Fuel mass** slider to 1000, 2000, 4000, 9000 and 19,000 kg in turn, and fly and record each. Export this series, then clear.
+**Part 1: fuel scan, deep space.** Press the **"In deep space"** preset (no gravity, dry mass 1000 kg, $$u = 2500\ \text{m/s}$$, burn rate 200 kg/s). Set the **Fuel mass** slider to 1000, 2000, 4000, 9000 and 19,000 kg in turn, and fly and record each. Export this series, then clear.
 
-**Part 2: burn rate, deep space.** Press **In deep space** again (9000 kg of fuel), and set the **Burn rate** slider to 50, 200 and 500 kg/s in turn, flying and recording each. Export this series, then clear.
+**Part 2: burn rate, deep space.** Press **"In deep space"** again (9000 kg of fuel), and set the **Burn rate** slider to 50, 200 and 500 kg/s in turn, flying and recording each. Export this series, then clear.
 
-**Part 3: launch from the ground.** Press the **Launch from the ground** preset (gravity on, dry mass 1000 kg, fuel 9000 kg, $$u = 2500\ \text{m/s}$$). Set the **Burn rate** slider to 50, 100, 150, 200, 300 and 500 kg/s in turn, flying and recording each. Export this series, then clear.
+**Part 3: launch from the ground.** Press the **"Launch from the ground"** preset (gravity on, dry mass 1000 kg, fuel 9000 kg, $$u = 2500\ \text{m/s}$$). Set the **Burn rate** slider to 50, 100, 150, 200, 300 and 500 kg/s in turn, flying and recording each. Export this series, then clear.
 
-**Part 4: too heavy at first.** Press the **Too heavy at first** preset (gravity on, dry mass 1000 kg, 18,000 kg of fuel, $$u = 2500\ \text{m/s}$$, burn rate 70 kg/s), launch it and watch the first part of the burn. Record the flight and export it; the time it left the pad goes in the Lift off at column.
+**Part 4: too heavy at first.** Press the **"Too heavy at first"** preset (gravity on, dry mass 1000 kg, 18,000 kg of fuel, $$u = 2500\ \text{m/s}$$, burn rate 70 kg/s), launch it and watch the first part of the burn. Record the flight and export it; the time it left the pad goes in the Lift off at column.
 
 ## Data
 

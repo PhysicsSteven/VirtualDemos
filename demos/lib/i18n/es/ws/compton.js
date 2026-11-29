@@ -16,8 +16,8 @@ VDI18N.add('es', 'ws/compton', {
   "Dispersión de Compton | VirtualDemos",
 "Compton Scattering":
   "Dispersión de Compton",
-"<strong>Setups in the demo:</strong> Compton’s {#} experiment; Backscatter: biggest shift; Visible light: no visible shift; Gamma ray from cesium {#}; Klein–Nishina: forward peaking; Compton edge.":
-  "<strong>Configuraciones en la demo:</strong> El experimento de Compton de {#}; Retrodispersión: el mayor corrimiento; Luz visible: ningún corrimiento visible; Rayo gamma del cesio {#}; Klein–Nishina: pico hacia adelante; Borde Compton.",
+"<strong>Setups in the demo:</strong> “Compton’s {#} experiment”; “Backscatter: biggest shift”; “Visible light: no visible shift”; “Gamma ray from cesium {#}”; “Klein–Nishina: forward peaking”; “Compton edge”.":
+  "<strong>Configuraciones en la demo:</strong> “El experimento de Compton de {#}”; “Retrodispersión: el mayor corrimiento”; “Luz visible: ningún corrimiento visible”; “Rayo gamma del cesio {#}”; “Klein–Nishina: pico hacia adelante”; “Borde Compton”.",
 "A photon of energy \\(E\\) scatters off a free electron at rest. You set the photon’s energy (or pick a source: green laser, molybdenum Kα X-rays at {#} pm, {#} keV, or the {#} keV gamma ray of cesium {#}) and its scattering angle \\(\\theta\\), in {#}° steps. You can also drag the scattered photon in the picture.":
   "Un fotón de energía \\(E\\) se dispersa en un electrón libre en reposo. Fijas la energía del fotón (o eliges una fuente: láser verde, rayos X Kα de molibdeno a {#} pm, {#} keV, o el rayo gamma de {#} keV del cesio {#}) y su ángulo de dispersión \\(\\theta\\), en pasos de {#}°. También puedes arrastrar el fotón dispersado en la imagen.",
 "The readouts act as two detectors: a spectrometer that reads the incoming and scattered wavelengths \\(\\lambda\\) and \\(\\lambda'\\) ({#} significant figures), and an electron detector that reads the recoil electron’s kinetic energy \\(T\\) ({#} significant figures) and its angle \\(\\phi\\) from the beam ({#}°).":
@@ -56,8 +56,8 @@ VDI18N.add('es', 'ws/compton', {
   "Ninguna para el aparato virtual. Los tubos de rayos X reales y las fuentes de cesio {#} requieren blindaje y un curso de seguridad radiológica.",
 "Open the Model section (in the side panel) and check Blind.":
   "Abre la sección Modelo (en el panel lateral) y marca A ciegas.",
-"<strong>Molybdenum X-rays.</strong> The link opens Compton’s {#} experiment (Mo Kα X-ray under Incoming photon). Set the Photon angle θ slider under Scattering to {#}°, {#}°, {#}°, {#}°, {#}°, {#}° and {#}° (click the readout beside the slider, type the angle and press Enter) and press Record reading at each. Press Export to worksheet, then Clear.":
-  "<strong>Rayos X de molibdeno.</strong> El enlace abre el experimento de Compton de {#} (rayos X Kα del Mo en Fotón incidente). Fija el deslizador Ángulo del fotón θ, en Dispersión, en {#}°, {#}°, {#}°, {#}°, {#}°, {#}° y {#}° (haz clic en la lectura junto al deslizador, escribe el ángulo y pulsa Enter) y pulsa Registrar lectura en cada uno. Pulsa Exportar a la hoja y luego Borrar.",
+"<strong>Molybdenum X-rays.</strong> The link opens “Compton’s {#} experiment” (Mo Kα X-ray under Incoming photon). Set the Photon angle θ slider under Scattering to {#}°, {#}°, {#}°, {#}°, {#}°, {#}° and {#}° (click the readout beside the slider, type the angle and press Enter) and press Record reading at each. Press Export to worksheet, then Clear.":
+  "<strong>Rayos X de molibdeno.</strong> El enlace abre el “experimento de Compton de {#}” (rayos X Kα del Mo en Fotón incidente). Fija el deslizador Ángulo del fotón θ, en Dispersión, en {#}°, {#}°, {#}°, {#}°, {#}°, {#}° y {#}° (haz clic en la lectura junto al deslizador, escribe el ángulo y pulsa Enter) y pulsa Registrar lectura en cada uno. Pulsa Exportar a la hoja y luego Borrar.",
 "<strong>Cesium gamma rays.</strong> Press ¹³⁷Cs gamma under Incoming photon. Record a reading at the same seven angles. Export this run to a new copy of the table.":
   "<strong>Rayos gamma de cesio.</strong> Pulsa Gamma del ¹³⁷Cs en Fotón incidente. Registra una lectura en los mismos siete ángulos. Exporta esta corrida a una copia nueva de la tabla.",
 "<span>B</span>Angle \\(\\theta\\) (°)":

@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Make a crater: Meteor Crater, Tycho, Copernicus, Chicxulub, Mead, Orientale, Caloris, Hellas, a 500 m asteroid. Count craters: lunar highlands, Mare Tranquillitatis, Alphonsus floor, Copernicus floor, Tycho floor, four Martian surfaces and a Mystery surface. Cooling: Just formed, When the lunar maria erupted, Today.
+**Setups in the demo:** Make a crater: Meteor Crater, Tycho, Copernicus, Chicxulub, Mead, Orientale, Caloris, Hellas, a 500 m asteroid. Count craters: lunar highlands, "Mare Tranquillitatis", "Alphonsus floor", "Copernicus floor", "Tycho floor", four Martian surfaces and a "Mystery surface". Cooling: "Just formed", "When the lunar maria erupted", "Today".
 
 **Using the demo.**
 
@@ -45,11 +45,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: craters on the Moon.** (1) In Make a crater, choose the setup A 500 m asteroid (Moon): Target Moon, Asteroid made of Dense rock (3000 kg/m³), Speed v 18 km/s, Angle from the ground 45°. (2) Change only the Asteroid diameter L slider: set it to 0.1, 0.5, 1 and 10 km in turn (click the number beside the slider and type the value in km, or drag close and fine tune with the arrow keys; the readout shows 100 m, 500 m, 1.00 km and 10.0 km) and press Record reading at each. The crater redraws as soon as you change a setting; Drop it plays the impact, and then wait for the crater to finish forming before you record. (3) Set Asteroid diameter L to 1 km, choose Earth as the Target, then set Speed v back to 18 km/s (choosing a target resets the speed) and record. (4) Choose the setup Chicxulub (Earth) and record. (5) Press Export to worksheet (the first Data table), then Clear. (6) Choose the setup A 500 m asteroid (Moon) again and set the Angle from the ground slider to 20°. Press Flat above the picture to see the crater from above, and read Final crater D. Write it in your answer to Question 3, next to your 0.5 km reading at 45° from the first Data table.
+**Part 1: craters on the Moon.** (1) In Make a crater, choose the setup "A 500 m asteroid (Moon)": Target Moon, Asteroid made of Dense rock (3000 kg/m³), Speed v 18 km/s, Angle from the ground 45°. (2) Change only the Asteroid diameter L slider: set it to 0.1, 0.5, 1 and 10 km in turn (click the number beside the slider and type the value in km, or drag close and fine tune with the arrow keys; the readout shows 100 m, 500 m, 1.00 km and 10.0 km) and press Record reading at each. The crater redraws as soon as you change a setting; Drop it plays the impact, and then wait for the crater to finish forming before you record. (3) Set Asteroid diameter L to 1 km, choose Earth as the Target, then set Speed v back to 18 km/s (choosing a target resets the speed) and record. (4) Choose the setup "Chicxulub (Earth)" and record. (5) Press Export to worksheet (the first Data table), then Clear. (6) Choose the setup "A 500 m asteroid (Moon)" again and set the Angle from the ground slider to 20°. Press Flat above the picture to see the crater from above, and read Final crater D. Write it in your answer to Question 3, next to your 0.5 km reading at 45° from the first Data table.
 
 **Part 2: dating the Moon's surfaces.** (1) In Count craters, choose each of these four setups in turn: Mare Tranquillitatis, Highlands, Copernicus floor and Tycho floor. Leave Count craters at least this wide where the setup puts it. (2) In the Flat view, click every crater at least as wide as the purple circle whose center lies inside the square (click again to unmark; Craters you marked counts them; + zooms in on small craters, a drag or two fingers on a phone moves the view, and Reset view shows the whole square), then press Record reading. (3) After all four, press Export to worksheet (the second Data table), then Clear.
 
-**Part 3: three planets cooling.** In Cooling, choose the setup When the lunar maria erupted (1.0 billion years after the planets formed) and press Record reading, then choose Today and record again. Each reading adds one row for each planet, six rows in all. Press Export to worksheet (the third Data table).
+**Part 3: three planets cooling.** In Cooling, choose the setup "When the lunar maria erupted" (1.0 billion years after the planets formed) and press Record reading, then choose "Today" and record again. Each reading adds one row for each planet, six rows in all. Press Export to worksheet (the third Data table).
 
 ## Data
 
@@ -79,7 +79,7 @@ No hazards in the virtual lab.
 4. For each surface in Part 2, check the Craters per km² column: divide your count N by the area. The setups count craters down to different sizes, so these numbers cannot be compared from one surface to the next. Put the four surfaces in order from youngest to oldest using the age from the clock.
 5. The maria are dark lava plains that fill huge old basins. Using your ages, did the lava come before or after the highlands formed? About how long after?
 6. Copernicus and Tycho are bright, rayed craters. What do your ages say about how long the rays on the Moon last?
-7. Choose Highlands again and press Show the right count. Compare its Set age of this surface with the Age from the clock in your table. Which is larger? Explain the difference using saturation.
+7. Choose "Highlands" again and press Show the right count. Compare its Set age of this surface with the Age from the clock in your table. Which is larger? Explain the difference using saturation.
 8. From Part 3, today: by how many times is the Moon's cold lid thicker than Earth's? How does this connect with the Moon's maria all being billions of years old?
 
 ## Questions
@@ -93,7 +93,7 @@ No hazards in the virtual lab.
 For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
 {: .ws-assigned}
 
-A count of N craters is uncertain by about √N, because where the asteroids land is random. Take your Mare Tranquillitatis count, work out √N, and find the age the clock gives for N + √N and for N − √N craters. Do this right after you record that count, before you choose the next surface, or choose Mare Tranquillitatis again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. How many million years is the age uncertain by?
+A count of N craters is uncertain by about √N, because where the asteroids land is random. Take your Mare Tranquillitatis count, work out √N, and find the age the clock gives for N + √N and for N − √N craters. Do this right after you record that count, before you choose the next surface, or choose "Mare Tranquillitatis" again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. How many million years is the age uncertain by?
 
 ## What to hand in
 

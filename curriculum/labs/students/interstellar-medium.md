@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §20.1 to §20.3 (the interstellar medium, in
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Dust, with A star behind a dust lane; Dust lets through 1/10; Dust lets through 1/100; Toward the Galaxy's center; Sunset: the Sun through air. Nebulae, with A hot O star: emission; Same cloud, a cooler B star: reflection; No star nearby: a dark nebula; A star like the Sun. 21 cm line, with One atom; A thousand atoms; A cloud moving away at 50 km/s; Warm gas behind thick dust; All the Milky Way's hydrogen.
+**Setups in the demo:** Dust, with "A star behind a dust lane"; "Dust lets through 1/10"; "Dust lets through 1/100"; "Toward the Galaxy's center"; "Sunset: the Sun through air". Nebulae, with "A hot O star: emission"; "Same cloud, a cooler B star: reflection"; "No star nearby: a dark nebula"; "A star like the Sun". 21 cm line, with "One atom"; "A thousand atoms"; "A cloud moving away at 50 km/s"; "Warm gas behind thick dust"; "All the Milky Way's hydrogen".
 
 **Using the demo.**
 
@@ -55,15 +55,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Dust.** The demo opens in **Dust** with the setup **A star behind a dust lane**: a star like Sirius seen through 3,000 ly of gas at one atom per cm³. Press **Record reading**. Then click the readout beside **Path through it L**, type 1000, and press **Record reading**. Do the same for 8000. Then press the setups **Dust lets through 1/10** and **Dust lets through 1/100**, and press **Record reading** after each. That makes five readings. Press **Export to worksheet**: they go into Table 1.
+**Part 1. Dust.** The demo opens in **Dust** with the setup **"A star behind a dust lane"**: a star like Sirius seen through 3,000 ly of gas at one atom per cm³. Press **Record reading**. Then click the readout beside **Path through it L**, type 1000, and press **Record reading**. Do the same for 8000. Then press the setups **"Dust lets through 1/10"** and **"Dust lets through 1/100"**, and press **Record reading** after each. That makes five readings. Press **Export to worksheet**: they go into Table 1.
 
 Look at the graph below the picture for the last setup: the star's light without dust (dashed), through the dust (solid) and the share let through at each wavelength (green). Write down where hydrogen's two dark lines, Hβ near 486 nm and Hα near 656 nm, are without dust and through it.
 
-Last, press the setup **Sunset: the Sun through air** and write down the readouts **Blue let through (440 nm)**, **Visible light let through (550 nm)** and **Red let through (700 nm)**. Do not record this one: it is air, not interstellar dust, and you need it for Question 1.
+Last, press the setup **"Sunset: the Sun through air"** and write down the readouts **Blue let through (440 nm)**, **Visible light let through (550 nm)** and **Red let through (700 nm)**. Do not record this one: it is air, not interstellar dust, and you need it for Question 1.
 
-**Part 2. Nebulae.** Press **Clear**. Switch to **Nebulae**. Press each setup in turn, **A hot O star: emission**, **Same cloud, a cooler B star: reflection**, **No star nearby: a dark nebula** and **A star like the Sun**, and press **Record reading** after each. Then press **Same cloud, a cooler B star: reflection** again, click the readout beside **Star temperature**, type 25000 and press **Record reading**. That makes five readings. Press **Export to worksheet**: they go into Table 2.
+**Part 2. Nebulae.** Press **Clear**. Switch to **Nebulae**. Press each setup in turn, **"A hot O star: emission"**, **"Same cloud, a cooler B star: reflection"**, **"No star nearby: a dark nebula"** and **"A star like the Sun"**, and press **Record reading** after each. Then press **"Same cloud, a cooler B star: reflection"** again, click the readout beside **Star temperature**, type 25000 and press **Record reading**. That makes five readings. Press **Export to worksheet**: they go into Table 2.
 
-**Part 3. The 21 cm line.** Press **Clear**. Switch to **21 cm line**. Press **One atom** and **Play**, and watch for about 20 seconds (20 million years): count its flips. Then press each setup in turn, **One atom**, **A thousand atoms**, **All the Milky Way's hydrogen**, **A cloud moving away at 50 km/s** and **Warm gas behind thick dust**, and press **Record reading** after each. That makes five readings. Press **Export to worksheet**: they go into Table 3. For the last setup, write down the readouts **Starlight through the dust (550 nm)** and **21 cm through the dust**.
+**Part 3. The 21 cm line.** Press **Clear**. Switch to **21 cm line**. Press **"One atom"** and **Play**, and watch for about 20 seconds (20 million years): count its flips. Then press each setup in turn, **"One atom"**, **"A thousand atoms"**, **"All the Milky Way's hydrogen"**, **"A cloud moving away at 50 km/s"** and **"Warm gas behind thick dust"**, and press **Record reading** after each. That makes five readings. Press **Export to worksheet**: they go into Table 3. For the last setup, write down the readouts **Starlight through the dust (550 nm)** and **21 cm through the dust**.
 
 ## Data
 
@@ -103,7 +103,7 @@ Last, press the setup **Sunset: the Sun through air** and write down the readout
 
 1. In Part 1 you wrote down the shares of blue and of visible light that get through the air at sunset. Compare them. Why is the setting Sun orange, and why is the sky blue?
 2. Why are dark nebulae, the cold dense clouds with no star near, where new stars form?
-3. In **Warm gas behind thick dust**, what share of the starlight gets through, and how much of the 21 cm radio line? Why do astronomers map the hydrogen of the whole Galaxy, even its far side, in the 21 cm line instead of in visible light? How many flips did you count for one atom in Part 3, and why does the Galaxy still glow steadily?
+3. In **"Warm gas behind thick dust"**, what share of the starlight gets through, and how much of the 21 cm radio line? Why do astronomers map the hydrogen of the whole Galaxy, even its far side, in the 21 cm line instead of in visible light? How many flips did you count for one atom in Part 3, and why does the Galaxy still glow steadily?
 4. Look back at your prediction in Before the lab 4. Where were the Hβ and Hα lines without dust and through it in Part 1? Explain why dust makes a star look redder without moving its lines, and how that lets astronomers tell a reddened star from one that is moving away.
 
 ## Uncertainty
@@ -111,7 +111,7 @@ Last, press the setup **Sunset: the Sun through air** and write down the readout
 For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
 {: .ws-assigned}
 
-For your Analysis 1 fit, report the intercept with its uncertainty and say whether it is zero within that uncertainty. The conversion from gas to dimming, $$2.21\times10^{21}$$ atoms per cm² for each magnitude, is measured to about 4%. For **Dust lets through 1/100** ($$A_V = 5$$ mag), how many magnitudes is 4% of the dimming? Each magnitude changes the light by a factor of 2.512; by about what factor could the light let through be off?
+For your Analysis 1 fit, report the intercept with its uncertainty and say whether it is zero within that uncertainty. The conversion from gas to dimming, $$2.21\times10^{21}$$ atoms per cm² for each magnitude, is measured to about 4%. For **"Dust lets through 1/100"** ($$A_V = 5$$ mag), how many magnitudes is 4% of the dimming? Each magnitude changes the light by a factor of 2.512; by about what factor could the light let through be off?
 
 ## What to hand in
 

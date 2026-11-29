@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §10.5. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Bare ²³⁵U sphere; Generations (these two use the Chain reaction view, the subject of this worksheet); Rutherford 1919; Fission of ²³⁵U (the Nuclear Reactions worksheet); The Sun's core; D–T reactor (the Fusion worksheet); ¹³⁷Cs source; ⁹⁹ᵐTc patient (the Radiation Dose worksheet).
+**Setups in the demo:** "Bare ²³⁵U sphere"; "Generations" (these two use the Chain reaction view, the subject of this worksheet); "Rutherford 1919"; "Fission of ²³⁵U" (the Nuclear Reactions worksheet); "The Sun's core"; "D–T reactor" (the Fusion worksheet); "¹³⁷Cs source"; "⁹⁹ᵐTc patient" (the Radiation Dose worksheet).
 
 **Using the demo.**
 
@@ -45,9 +45,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Generations.** On the card titled Neutrons from each fission go on to cause more fissions, choose Generations with factor k under Model and 1000 under Neutrons to start. Set the Multiplication factor k slider to 0.95 (click it; each arrow key press moves it 0.01), press Reset, then press One generation twenty times, writing Neutrons now from the readouts at Generation 0, 10 and 20 in the second table. Repeat for k = 1.00 and 1.05. Then choose 10 under Neutrons to start with k = 1.00 and press Play; a run stops by itself when the chain dies out (Neutrons now reads 0) or after 80 generations. Do five runs (Reset, then Play, for each) and write in your answer to Question 2 how many of the five died out.
+**Generations.** On the card titled Neutrons from each fission go on to cause more fissions, choose "Generations" with factor k under Model and 1000 under Neutrons to start. Set the Multiplication factor k slider to 0.95 (click it; each arrow key press moves it 0.01), press Reset, then press One generation twenty times, writing Neutrons now from the readouts at Generation 0, 10 and 20 in the second table. Repeat for k = 1.00 and 1.05. Then choose 10 under Neutrons to start with k = 1.00 and press Play; a run stops by itself when the chain dies out (Neutrons now reads 0) or after 80 generations. Do five runs (Reset, then Play, for each) and write in your answer to Question 2 how many of the five died out.
 
-**Critical size of ²³⁵U.** Choose Sphere of metal under Model, ²³⁵U under Material and 4000 under Neutrons followed per generation. For each Radius of the sphere R from 6 cm to 11 cm in 1 cm steps (each arrow key press moves the slider 0.05 cm; a new radius starts a new run), press Play, let Generations run reach at least 30, press Pause and press Record reading.
+**Critical size of ²³⁵U.** Choose Sphere of metal under Model, ²³⁵U under Material and 4000 under Neutrons followed per generation. For each Radius of the sphere R from 6 cm to 11 cm in 1 cm steps (each arrow key press moves the slider 0.05 cm; a new radius starts a new run), press Play, let "Generations" run reach at least 30, press Pause and press Record reading.
 
 **Critical size of ²³⁹Pu.** Press Export to worksheet and Clear, choose ²³⁹Pu, and repeat for radii from 3.5 cm to 6.5 cm in 0.5 cm steps. Export to worksheet: this goes to a new copy of the first table.
 

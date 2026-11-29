@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.1 (blackbody radiation and 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** 1 Parallax; Spectroscopic parallax; Main sequence fitting; 2 Cepheids; Cepheid photometry; 3 Type Ia; 4 Hubble's law; Whole ladder. This worksheet uses **Main sequence fitting** and **Spectroscopic parallax**.
+**Setups in the demo:** "1 Parallax"; "Spectroscopic parallax"; "Main sequence fitting"; "2 Cepheids"; "Cepheid photometry"; "3 Type Ia"; "4 Hubble's law"; "Whole ladder". This worksheet uses **Main sequence fitting** and **Spectroscopic parallax**.
 
 **Using the demo.**
 
@@ -50,11 +50,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Fitting a cluster.** The link opens **Main sequence fitting** with **Cluster A** chosen. Drag the cluster up or down on the plot, or move the **Shift m − M** slider, until its stars lie along the ridge line (the readout **Mean offset from the line** is then near 0). Then record readings at five shifts spread evenly over 0.8 magnitudes around it, for example every 0.2 mag from 0.4 below to 0.4 above. For each: (1) set the shift on the slider (drag close, then the arrow keys move it 0.01 at a time; the value shows beside the slider); (2) press **Record reading**. Press **Export to worksheet**, then **Clear**. Do the same for **Cluster B** (press its button); each cluster gets its own copy of the first table. Leave **Show the true distance** unpressed until you have fitted both clusters and the mystery cluster.
+**Part 1. Fitting a cluster.** The link opens **"Main sequence fitting"** with **Cluster A** chosen. Drag the cluster up or down on the plot, or move the **Shift m − M** slider, until its stars lie along the ridge line (the readout **Mean offset from the line** is then near 0). Then record readings at five shifts spread evenly over 0.8 magnitudes around it, for example every 0.2 mag from 0.4 below to 0.4 above. For each: (1) set the shift on the slider (drag close, then the arrow keys move it 0.01 at a time; the value shows beside the slider); (2) press **Record reading**. Press **Export to worksheet**, then **Clear**. Do the same for **Cluster B** (press its button); each cluster gets its own copy of the first table. Leave **Show the true distance** unpressed until you have fitted both clusters and the mystery cluster.
 
 **Part 2. A mystery cluster.** Press **Mystery cluster** and fit it the same way (five shifts), then press **Export to worksheet** and **Clear**. Write down your distance, then press **Show the true distance** and write down the mystery cluster's **True distance (simulated)** too: pressing **Mystery cluster** again would draw a new cluster.
 
-**Part 3. Spectroscopic parallax.** Press the **Spectroscopic parallax** setup at the top. Press each of the ten star buttons in turn. For each star, first write down its **Spectroscopic distance d**, then press **Show the parallax distance** (it stays shown for the next stars) and press **Record reading**. Press **Export to worksheet**; star readings fill the second table.
+**Part 3. Spectroscopic parallax.** Press the **"Spectroscopic parallax"** setup at the top. Press each of the ten star buttons in turn. For each star, first write down its **Spectroscopic distance d**, then press **Show the parallax distance** (it stays shown for the next stars) and press **Record reading**. Press **Export to worksheet**; star readings fill the second table.
 
 ## Data
 

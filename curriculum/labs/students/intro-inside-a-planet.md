@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Layers: Earth: core and mantle; Earth if it were rock all through; Mercury: a huge core; Venus; Mars; Moon: a tiny core. Convection: Earth: moving plates; Venus: one stiff lid; Venus: a lid that holds, then breaks; Mars: plumes that stay put; Rock equally runny hot or cold; Heated only from inside; Benchmark: one steady roll. Floating crust: Continent and ocean floor; A high plateau with a deep root; A stretched, thin continent.
+**Setups in the demo:** "Layers: Earth: core and mantle"; "Earth if it were rock all through"; "Mercury: a huge core"; "Venus"; "Mars"; "Moon: a tiny core". Convection: "Earth: moving plates"; "Venus: one stiff lid"; "Venus: a lid that holds, then breaks"; "Mars: plumes that stay put"; "Rock equally runny hot or cold"; "Heated only from inside"; "Benchmark: one steady roll". Floating crust: "Continent and ocean floor"; "A high plateau with a deep root"; "A stretched, thin continent".
 
 **Using the demo.**
 
@@ -48,13 +48,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: weigh the core of Mars.** (1) Choose Layers and the setup Mars. Leave Core density and Mantle density as they are. (2) Set Core radius to 0, 500, 1000, 1500, 1830 and 2200 km in turn (click its readout to type the value, then press Enter) and press Record reading at each. (3) Press Export to worksheet (the first Data table), then Clear.
+**Part 1: weigh the core of Mars.** (1) Choose Layers and the setup "Mars". Leave Core density and Mantle density as they are. (2) Set Core radius to 0, 500, 1000, 1500, 1830 and 2200 km in turn (click its readout to type the value, then press Enter) and press Record reading at each. (3) Press Export to worksheet (the first Data table), then Clear.
 
-**Part 2: five worlds.** (1) Choose each of the setups Mercury: a huge core, Venus, Earth: core and mantle, Mars and Moon: a tiny core in turn, and press Record reading once for each without changing anything. (2) Press Export to worksheet (the second Data table), then Clear.
+**Part 2: five worlds.** (1) Choose each of the setups "Mercury: a huge core", "Venus", "Earth: core and mantle", "Mars" and "Moon: a tiny core" in turn, and press Record reading once for each without changing anything. (2) Press Export to worksheet (the second Data table), then Clear.
 
-**Part 3: plates or a lid.** (1) Choose Convection and the setup Earth: moving plates, set Steps a frame to 4 (it runs faster), and press Play. (2) Watch the clock above the picture (t = … Myr). When it passes 3000 Myr, press Pause (the Play button), then Record reading, then Play again; do the same at about 3600 Myr. (3) Do the same for the setups Venus: one stiff lid and Mars: plumes that stay put; their clocks run much faster, reaching 3000 Myr within a few seconds, so be ready to pause. While each runs, watch the orange arrows at the surface and where the hot rock rises. (4) Press Export to worksheet to send the six readings to the third Data table, then Clear.
+**Part 3: plates or a lid.** (1) Choose Convection and the setup "Earth: moving plates", set Steps a frame to 4 (it runs faster), and press Play. (2) Watch the clock above the picture (t = … Myr). When it passes 3000 Myr, press Pause (the Play button), then Record reading, then Play again; do the same at about 3600 Myr. (3) Do the same for the setups "Venus: one stiff lid" and "Mars: plumes that stay put"; their clocks run much faster, reaching 3000 Myr within a few seconds, so be ready to pause. While each runs, watch the orange arrows at the surface and where the hot rock rises. (4) Press Export to worksheet to send the six readings to the third Data table, then Clear.
 
-**Part 4: floating crust.** (1) Choose Floating crust and the setup Continent and ocean floor, and press Record reading (it records a row for each block). (2) Set Continent: crust thickness to 20, 50 and 70 km in turn (click its readout to type the value) and record a reading at each. (3) Press Export to worksheet (the fourth Data table).
+**Part 4: floating crust.** (1) Choose Floating crust and the setup "Continent and ocean floor", and press Record reading (it records a row for each block). (2) Set Continent: crust thickness to 20, 50 and 70 km in turn (click its readout to type the value) and record a reading at each. (3) Press Export to worksheet (the fourth Data table).
 
 ## Data
 

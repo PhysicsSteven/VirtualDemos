@@ -18,7 +18,7 @@ require('./lib.cjs')({ demo: 'seasons', title: 'Sunlight Through the Year' }, as
     await r.tick(6); await p.mouse.up(); state.down = false; await r.tick(); return r.text(out);
   };
 
-  state.caption = 'Sample reading: the Sun at Ruston, 32.5° N, on January 21';
+  state.caption = 'Sample reading: the Sun in Ruston, 32.5° N, on January 21';
   await r.secs(2.6);
 
   state.caption = 'Pause the demo, so the date stays put';

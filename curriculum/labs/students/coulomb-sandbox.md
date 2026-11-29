@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§5.3–5.4 and 7.2–7.5. Ac
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Dipole; Like pair; +3 and −1; Triangle; Quadrupole; Rod; Ring; Disk; Arc; Ring in the map.
+**Setups in the demo:** "Dipole"; "Like pair"; "+3 and −1"; "Triangle"; "Quadrupole"; "Rod"; "Ring"; "Disk"; "Arc"; "Ring in the map".
 
 **Using the demo.**
 
@@ -57,7 +57,7 @@ For a real electrostatics apparatus, follow the instructor's charging and discha
 
 **Potential gradient.** Choose a point away from either charge. Measure $$V$$ at equal small distances $$h$$ to its left and right (for example $$h$$ = 1.0 cm, using the probe's arrow keys, 0.1 cm a press). Use the central difference to estimate $$E_x$$. Repeat with a smaller separation, then compare with the measured field component $$E_x = E\cos(\text{direction})$$ at the point itself.
 
-**Using the virtual apparatus.** Choose **2D map**, keep **1 cm grid** on (under Layers), and turn on **Blind: hide predictions and answers** (under Lab). Start from **Dipole**, select one charge and press **Remove** for the single charge scan; set the remaining charge to +1 nC with **Selected charge**. Place it at the grid origin and record its actual position. Click the map to place the probe, or press P on the map and use the arrow keys (0.1 cm a press); read V, the field magnitude, the direction and the position from the Probe panel. Stay at least 0.5 cm from a charge. Use **Record reading** at every point and **Export to worksheet** after each configuration, then **Clear**. Use **Dipole** and **Like pair** for the two charge scans. Inspect the saved charge positions/settings in each export rather than assuming a preset survived your edits. Turn Blind off and **Equipotentials** on for the final comparison.
+**Using the virtual apparatus.** Choose **2D map**, keep **1 cm grid** on (under Layers), and turn on **Blind: hide predictions and answers** (under Lab). Start from **"Dipole"**, select one charge and press **Remove** for the single charge scan; set the remaining charge to +1 nC with **Selected charge**. Place it at the grid origin and record its actual position. Click the map to place the probe, or press P on the map and use the arrow keys (0.1 cm a press); read V, the field magnitude, the direction and the position from the Probe panel. Stay at least 0.5 cm from a charge. Use **Record reading** at every point and **Export to worksheet** after each configuration, then **Clear**. Use **"Dipole"** and **"Like pair"** for the two charge scans. Inspect the saved charge positions/settings in each export rather than assuming a preset survived your edits. Turn Blind off and **Equipotentials** on for the final comparison.
 
 ## Data
 

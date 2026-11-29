@@ -53,7 +53,7 @@ No hazards in the virtual lab. With a real battery, never connect a wire straigh
 
 ## Procedure
 
-The link at the top opens the Circuits demo in its DC analysis mode. In the Lab fold, tick **Blind: hide predictions and answers**.
+The link at the top opens the "Circuits" demo in its DC analysis mode. In the Lab fold, tick **Blind: hide predictions and answers**.
 
 **Part 1: series.** Press **Series bulbs** under Setups. Read A1 and A2 and compare them with your guess in Before the lab 4. Then add a voltmeter beside each bulb: put V1 beside L1 first, then V2 beside L2. To add one, pick **Wire** from the tools and draw a short wire from each end of the bulb, one grid step away from it on the side with nothing on it; then pick **Voltmeter** (V) and drag from the end of one short wire to the end of the other. (A meter dropped straight on top of the bulb would replace the bulb.) Press **Record reading**. Then pick **Select** (the arrow), click bulb L2, type 20 in the **Resistance R** box under Selected and press Enter, and record another reading. Press **Export to worksheet**, then **Clear**: each meter of each reading becomes a row of the Data table.
 

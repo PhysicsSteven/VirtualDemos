@@ -6,13 +6,13 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** V79 in air and without oxygen; OER at a high dose; A little oxygen goes a long way; Human kidney cells; A curve with a shoulder; Clonogenic assay of V79; A mystery cell line; 60 Gy in 30 fractions; 60 Gy at once; Five fractions, same late effect; Prostate in 20 fractions; Protons at low LET; End of range, low α/β; Smaller fractions, higher RBE.
+**Setups in the demo:** "V79 in air and without oxygen"; "OER at a high dose"; "A little oxygen goes a long way"; "Human kidney cells"; "A curve with a shoulder"; "Clonogenic assay of V79"; "A mystery cell line"; "60 Gy in 30 fractions"; "60 Gy at once"; "Five fractions, same late effect"; "Prostate in 20 fractions"; "Protons at low LET"; "End of range, low α/β"; "Smaller fractions, higher RBE".
 
 **Using the demo.**
 
 - The strip across the top switches between four views: Survival and oxygen, Clonogenic assay, Fractionation, and Proton RBE.
 - **Survival and oxygen** draws the surviving fraction of a cell line against the dose of low LET radiation given at once, in air and without oxygen, with the α and β parts of the curve in air. Two cell lines are built in, V79 hamster lung cells and T1 human kidney cells, or you can set your own α and β. Below are the effect of oxygen against its pressure at the chosen dose, and the oxygen enhancement ratio against dose. Drag across the top chart, or type a dose, to read the curves.
-- **Clonogenic assay** simulates the classic experiment: seed a known number of cells into each of three flasks, irradiate them, and count the colonies that grow. The counts carry the random scatter of counting (Poisson), so each experiment gives slightly different numbers; New experiment repeats the whole assay. A mystery cell line has hidden α, β and plating efficiency, set by its code.
+- **Clonogenic assay** simulates the classic experiment: seed a known number of cells into each of three flasks, irradiate them, and count the colonies that grow. The counts carry the random scatter of counting (Poisson), so each experiment gives slightly different numbers; New experiment repeats the whole assay. "A mystery cell line" has hidden α, β and plating efficiency, set by its code.
 - **Fractionation** splits a total dose into 1 to 40 equal fractions, five a week, and gives the biologically effective dose and the EQD2 for tumors and early responding tissue (α/β 10 Gy), late responding normal tissue (3 Gy), prostate cancer (1.5 Gy) and a tissue of your choosing. Keep the late effect fixed makes the total dose follow the number of fractions so that late responding tissue always gets the same effect.
 - **Proton RBE** gives the relative biological effectiveness of protons against the dose averaged LET and the dose per fraction, from a published model fitted to cell experiments, and compares it with the constant 1.1 used in the clinic.
 - Record reading stores the numbers for the view on show. Export to worksheet sends the readings to the matching Data table below; Clear starts a new series, which goes into a new copy of the table.
@@ -48,7 +48,7 @@ No hazards in the virtual lab. In a real radiobiology lab, irradiators are radia
 
 **Part 2: how much oxygen it takes.** Choose V79 (hamster lung) and set Dose D to 4 Gy. Click the Oxygen pO₂ value and type 0, 0.5, 1, 2, 4, 8, 16, 40, 100 and 160 mmHg in turn, recording a reading at each. Export the readings to the worksheet (they go to the oxygen table) and clear them.
 
-**Part 3: a clonogenic assay.** In the Clonogenic assay view, choose A mystery cell line and set Mystery line code to the code your instructor gives you (code 7 if none). Do not press New experiment. Set Dose D to 0 Gy and Cells seeded per flask to 200, press Plate and count, and record a reading. Then do the same at 1 Gy with 200 cells, 2 Gy with 400, 4 Gy with 1000, 6 Gy with 4000 and 8 Gy with 20,000 cells per flask. Export the readings to the worksheet and clear them.
+**Part 3: a clonogenic assay.** In the Clonogenic assay view, choose "A mystery cell line" and set Mystery line code to the code your instructor gives you (code 7 if none). Do not press New experiment. Set Dose D to 0 Gy and Cells seeded per flask to 200, press Plate and count, and record a reading. Then do the same at 1 Gy with 200 cells, 2 Gy with 400, 4 Gy with 1000, 6 Gy with 4000 and 8 Gy with 20,000 cells per flask. Export the readings to the worksheet and clear them.
 
 ## Data
 

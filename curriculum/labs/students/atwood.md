@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§5.3, 5.4, 5.6, 6.1 and 10.7
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Atwood's machine (the worksheet opens the demo in it). The other setups belong to the friction worksheet.
+**Setups in the demo:** "Atwood's machine" (the worksheet opens the demo in it). The other setups belong to the friction worksheet.
 
 **Using the demo.**
 

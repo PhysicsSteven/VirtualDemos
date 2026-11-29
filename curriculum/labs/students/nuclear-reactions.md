@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.4, 10.5 and 10.6. Access
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Rutherford 1919; Fission of ²³⁵U (these two use the Reactions view, the subject of this worksheet); Bare ²³⁵U sphere; Generations (the Critical Size worksheet); The Sun's core; D–T reactor (the Fusion worksheet); ¹³⁷Cs source; ⁹⁹ᵐTc patient (the Radiation Dose worksheet).
+**Setups in the demo:** "Rutherford 1919"; "Fission of ²³⁵U" (these two use the Reactions view, the subject of this worksheet); "Bare ²³⁵U sphere"; "Generations" (the Critical Size worksheet); "The Sun's core"; "D–T reactor" (the Fusion worksheet); "¹³⁷Cs source"; "⁹⁹ᵐTc patient" (the Radiation Dose worksheet).
 
 **Using the demo.**
 
@@ -52,7 +52,7 @@ No hazards in the virtual lab.
 
 **Energy from mass.** Choose each of these reactions in turn from the Famous reactions list and press Record reading at the Projectile kinetic energy K it is set to (Fire is not needed to record): Cockcroft and Walton 1932, Chadwick 1932, D–T fusion, both D–D fusion entries, the three Fission: n + ²³⁵U entries, and α decay (Example 10.7) of ²³⁹Pu. For the ²³⁹Pu decay, also write down the energy in the box labeled "detector" (the α particle's kinetic energy) for Analysis 5.
 
-**A threshold.** Click the Rutherford 1919 setup and record a reading at 7.69 MeV. Then lower the Projectile kinetic energy K slider (drag, then the arrow keys for 0.01 MeV steps) until the reaction no longer goes (the detector shows —). Find the lowest energy at which it still goes, to 0.01 MeV, and record a reading there and one 0.01 MeV below. Do the same for A neutron source: p + ³H → n + ³He from the Famous reactions list.
+**A threshold.** Click the "Rutherford 1919" setup and record a reading at 7.69 MeV. Then lower the Projectile kinetic energy K slider (drag, then the arrow keys for 0.01 MeV steps) until the reaction no longer goes (the detector shows —). Find the lowest energy at which it still goes, to 0.01 MeV, and record a reading there and one 0.01 MeV below. Do the same for A neutron source: p + ³H → n + ³He from the Famous reactions list.
 
 **Your own.** Build n + ¹⁴N → p + ? yourself: pick the projectile, the target element and its A, the light product and the product nucleus with its element list and A box (find it by balancing Z and A; the ΣZ and ΣA checks turn to ✓). Set K to 0 (thermal neutrons) and record it. Then build one reaction of your own choice that balances and record it. Press Export to worksheet at the end.
 

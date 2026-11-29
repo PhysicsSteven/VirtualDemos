@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §24.7 (gravitational wave astronomy). Access
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** GW150914: two black holes; Equal masses; Heavy pair, lower pitch; GW170817: two neutron stars (these use the Inspiral view); Arms stretching, How small? The peak, A wave the arms miss and Livingston first, 6.9 ms (the Detector view); The real signal and Weigh the black holes (the GW150914 data view); Gravity against light and If gravity were slower (the Race with light view). This worksheet uses **GW150914**, **Equal masses**, **Heavy pair, lower pitch**, **How small? The peak**, **Gravity against light** and **If gravity were slower**.
+**Setups in the demo:** "GW150914: two black holes"; "Equal masses"; "Heavy pair, lower pitch"; "GW170817: two neutron stars" (these use the Inspiral view); "Arms stretching", "How small? The peak", "A wave the arms miss" and "Livingston first, 6.9 ms" (the Detector view); "The real signal" and "Weigh the black holes" (the GW150914 data view); "Gravity against light" and "If gravity were slower" (the Race with light view). This worksheet uses **GW150914**, **Equal masses**, **Heavy pair, lower pitch**, **How small? The peak**, **Gravity against light** and **If gravity were slower**.
 
 **Using the demo.**
 
@@ -60,17 +60,17 @@ No hazards in the virtual lab.
 
 Leave **Distance** at 410 Mpc and **Start at frequency f₀** at 20 Hz for the whole of Part 1 (each setup sets them so).
 
-**Part 1. Six pairs.** The link opens the **GW150914: two black holes** setup in the Inspiral view. Press **Play** and watch the orbit shrink and the wave speed up (about half a minute in slow motion; the **Wave frequency f** readout climbs as it goes). Press **Record reading**. Then press **Equal masses** and record, and **Heavy pair, lower pitch** and record.
+**Part 1. Six pairs.** The link opens the **"GW150914: two black holes"** setup in the Inspiral view. Press **Play** and watch the orbit shrink and the wave speed up (about half a minute in slow motion; the **Wave frequency f** readout climbs as it goes). Press **Record reading**. Then press **"Equal masses"** and record, and **"Heavy pair, lower pitch"** and record.
 
 Now type the masses yourself: click the **Mass m₁** readout, type 10 and press Enter; do the same for **Mass m₂**. Record. Repeat for 20 + 20 and for 50 + 50 solar masses (six readings in all). Press **Export to worksheet**: the readings fill the first Data table.
 
-Press **Heavy pair, lower pitch** again and press **Play**. Watch how high the **Wave frequency f** readout gets before the merger, and compare it with what you saw for GW150914. Your Last stable orbit readings for these two rows settle the guess you made in Before the lab 4.
+Press **"Heavy pair, lower pitch"** again and press **Play**. Watch how high the **Wave frequency f** readout gets before the merger, and compare it with what you saw for GW150914. Your Last stable orbit readings for these two rows settle the guess you made in Before the lab 4.
 
 **Part 2. How small, how fast.** Type each readout into the Readouts table.
 
-- Press **How small? The peak** (the Detector view). Read **ΔL at the peak** and **Peak ΔL ÷ proton diameter**.
-- Press **Gravity against light** (the Race with light view). Read **Travel time D/c**, **Measured gap** and **δ that the measured gap alone would allow**.
-- Press **If gravity were slower** (δ = 10⁻³, that is 0.1% slower). Read **Extra lag of the waves, δD/c**.
+- Press **"How small? The peak"** (the Detector view). Read **ΔL at the peak** and **Peak ΔL ÷ proton diameter**.
+- Press **"Gravity against light"** (the Race with light view). Read **Travel time D/c**, **Measured gap** and **δ that the measured gap alone would allow**.
+- Press **"If gravity were slower"** (δ = 10⁻³, that is 0.1% slower). Read **Extra lag of the waves, δD/c**.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§8.1 (A Single Population Me
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A pendulum's period: 95 % z intervals; 90, 95 or 99 %: the same samples; n = 4: t against z with s; Skewed decay times, t at n = 5; Heights, t intervals, n = 25; Width shrinks as 1/√n; Photons through a polarizer at 60°; A rare event, n = 15: plus four.
+**Setups in the demo:** "A pendulum's period: 95 % z intervals"; "90, 95 or 99 %: the same samples"; "n = 4: t against z with s"; "Skewed decay times, t at n = 5"; "Heights, t intervals, n = 25"; "Width shrinks as 1/√n"; "Photons through a polarizer at 60°"; "A rare event, n = 15: plus four".
 
 **Using the demo.**
 
@@ -59,13 +59,13 @@ All these error bounds have √n in the denominator, so the width of an interval
 
 ## Procedure
 
-**A. One set of samples, three confidence levels.** In the right panel, under Setups, press **A pendulum's period: 95 % z intervals** (z, σ known, n = 10). Press **Play** and watch about ten intervals join the stack, then press Play again to pause. Press **Reset**, then **Draw 100**. Press **Record reading** in the Readings section. Press **90** beside Confidence level and press Record reading; press **99** and press Record reading. (The 100 samples stay the same; only the intervals change.)
+**A. One set of samples, three confidence levels.** In the right panel, under Setups, press **"A pendulum's period: 95 % z intervals"** (z, σ known, n = 10). Press **Play** and watch about ten intervals join the stack, then press Play again to pause. Press **Reset**, then **Draw 100**. Press **Record reading** in the Readings section. Press **90** beside Confidence level and press Record reading; press **99** and press Record reading. (The 100 samples stay the same; only the intervals change.)
 
-**B. Small n: t against z with s.** Press the setup **n = 4: t against z with s**. Press **Draw 100** and press **Record reading** (it records two rows: t with s and z with s). Then press **Draw 1,000** (1,100 samples in all) and press Record reading again.
+**B. Small n: t against z with s.** Press the setup **"n = 4: t against z with s"**. Press **Draw 100** and press **Record reading** (it records two rows: t with s and z with s). Then press **Draw 1,000** (1,100 samples in all) and press Record reading again.
 
-**C. A proportion.** Press the setup **Photons through a polarizer at 60°** (p = 0.25, n = 50). Press Draw 100 and Record reading. Then press **A rare event, n = 15: plus four** (θ = 72°, Normal approximation). Press Draw 100 and Record reading. Press **Plus four** in the Interval switch and press Record reading (the same 100 samples). Press **Export to worksheet** (Table 1), then **Clear**.
+**C. A proportion.** Press the setup **"Photons through a polarizer at 60°"** (p = 0.25, n = 50). Press Draw 100 and Record reading. Then press **"A rare event, n = 15: plus four"** (θ = 72°, Normal approximation). Press Draw 100 and Record reading. Press **Plus four** in the Interval switch and press Record reading (the same 100 samples). Press **Export to worksheet** (Table 1), then **Clear**.
 
-**D. Width against n.** Press the setup **Width shrinks as 1/√n** (z, σ known, 95 %). For n = 10, 20, 40, 80, 160 and 320: type n in **Sample size n** (press Enter or click away), press **Draw 100** and press **Record reading**. Export to worksheet (Table 2). Then press **t with s** and read **Mean width** at n = 320, and type n = 10, press Draw 100 and read Mean width again.
+**D. Width against n.** Press the setup **"Width shrinks as 1/√n"** (z, σ known, 95 %). For n = 10, 20, 40, 80, 160 and 320: type n in **Sample size n** (press Enter or click away), press **Draw 100** and press **Record reading**. Export to worksheet (Table 2). Then press **t with s** and read **Mean width** at n = 320, and type n = 10, press Draw 100 and read Mean width again.
 
 ## Data
 

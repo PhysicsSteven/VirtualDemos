@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§4.2 to 4.6. Access for free
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A real engine; Beats Carnot?; Perfect engine; Perfect refrigerator (these four use the Second law view, the subject of this worksheet); Four molecules; A hundred molecules (the Free expansion worksheet); Small solids; Hot solid meets cold (the Einstein solids worksheet).
+**Setups in the demo:** "A real engine"; "Beats Carnot?"; "Perfect engine"; "Perfect refrigerator" (these four use the Second law view, the subject of this worksheet); "Four molecules"; "A hundred molecules" (the Free expansion worksheet); "Small solids"; "Hot solid meets cold" (the Einstein solids worksheet).
 
 **Using the demo.**
 
@@ -49,13 +49,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Engines.** Press the A real engine setup (600 K and 300 K, $$Q_h$$ = 500 J). Set the Work done by the engine W slider (5 J steps) to 0, 50, 100 and so on to 500 J, and press Record reading at each. Press Export to worksheet.
+**Engines.** Press the "A real engine" setup (600 K and 300 K, $$Q_h$$ = 500 J). Set the Work done by the engine W slider (5 J steps) to 0, 50, 100 and so on to 500 J, and press Record reading at each. Press Export to worksheet.
 
 **Another temperature.** Press Clear, set the Hot reservoir T<sub>h</sub> slider to 900 K, keep $$Q_h$$ at 500 J, and repeat with $$W$$ = 0, 100, 200 and so on to 500 J (six readings). Press Export to worksheet, which sends this run to a new copy of the table.
 
-**Refrigerators.** Press Clear, then press the Perfect refrigerator setup (Refrigerator, 300 K and 270 K, $$Q_c$$ = 400 J). Set the Work done on the refrigerator W slider to 0, 10, 20 and so on to 100 J and record each. At 100 J, read the ΔS bars of the hot reservoir, the cold reservoir and the device in the entropy change chart, and write all three in your answer to Question 3. Press Export to worksheet.
+**Refrigerators.** Press Clear, then press the "Perfect refrigerator" setup (Refrigerator, 300 K and 270 K, $$Q_c$$ = 400 J). Set the Work done on the refrigerator W slider to 0, 10, 20 and so on to 100 J and record each. At 100 J, read the ΔS bars of the hot reservoir, the cold reservoir and the device in the entropy change chart, and write all three in your answer to Question 3. Press Export to worksheet.
 
-**The pairing argument.** Press Clear. (1) Press the Beats Carnot? setup, check Pair it with a Carnot refrigerator that returns all of Q<sub>c</sub>, and press Record reading; write what the pair does. (2) Press the Perfect refrigerator setup, set Work done on the refrigerator W to 20 J (a COP above the Carnot value), check Pair it with a Carnot engine that supplies its work W, and record it the same way. Press Export to worksheet.
+**The pairing argument.** Press Clear. (1) Press the "Beats Carnot?" setup, check Pair it with a Carnot refrigerator that returns all of Q<sub>c</sub>, and press Record reading; write what the pair does. (2) Press the "Perfect refrigerator" setup, set Work done on the refrigerator W to 20 J (a COP above the Carnot value), check Pair it with a Carnot engine that supplies its work W, and record it the same way. Press Export to worksheet.
 
 ## Data
 

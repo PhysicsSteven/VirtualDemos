@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §17.3. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Inverse square law; Two equal sources; A loud and a quiet source; Background noise; Mystery source.
+**Setups in the demo:** "Inverse square law"; "Two equal sources"; "A loud and a quiet source"; "Background noise"; "Mystery source".
 
 **Using the demo.** A loudspeaker stands at the end of a measuring tape in an open field, with a sound level meter on a tripod. Drag the meter along the tape, or set its distance on the Set up card (with steps of 0.1 m, halving and doubling). The card also sets the power of source A (10 μW to 1 W in 1, 2, 5 steps), a second source B beside A, and a steady background of 35, 45 or 55 dB. Blind hides the intensities and the predicted levels; the mystery source always hides its power.
 
@@ -55,10 +55,10 @@ On a real sound level meter bench, keep levels moderate (below about 85 dB at an
 
 **Using the virtual apparatus.** Set the distance with **Distance r, speaker to meter** on the Set up card; the **r ÷ 2** and **r × 2** buttons halve and double it. At each distance read **Level β on the meter** under Sound level meter and press **Record reading**. At the end of each part press **Export to worksheet**, then **Clear**, so each part gets its own copy of the Data table. Fill the last two columns yourself: $$\log_2 r$$, and the intensity worked out from the level.
 
-1. Part 1: choose **Inverse square law** (10 mW, no background, r = 1 m). Press r ÷ 2 once for 0.5 m, then r × 2 after each reading up to 32 m.
-2. Part 2: choose **Two equal sources** (r = 4 m). Untick **Source B, beside A** and record A alone, then tick it and record both. Then choose **A loud and a quiet source** (10 mW and 1 mW, r = 4 m) and record.
-3. Part 3: choose **Background noise** (55 dB), tick **Blind** (under Lab) so the source's own level, which Analysis 3 asks you to work out, stays hidden, and record at the seven distances of Part 1. The meter still reads and records. Untick Blind afterwards.
-4. Part 4: choose **Mystery source** once and record at five or more distances, such as 0.5, 1, 2, 4, 8 and 16 m.
+1. Part 1: choose **"Inverse square law"** (10 mW, no background, r = 1 m). Press r ÷ 2 once for 0.5 m, then r × 2 after each reading up to 32 m.
+2. Part 2: choose **"Two equal sources"** (r = 4 m). Untick **Source B, beside A** and record A alone, then tick it and record both. Then choose **"A loud and a quiet source"** (10 mW and 1 mW, r = 4 m) and record.
+3. Part 3: choose **"Background noise"** (55 dB), tick **Blind** (under Lab) so the source's own level, which Analysis 3 asks you to work out, stays hidden, and record at the seven distances of Part 1. The meter still reads and records. Untick Blind afterwards.
+4. Part 4: choose **"Mystery source"** once and record at five or more distances, such as 0.5, 1, 2, 4, 8 and 16 m.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §13.6. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Total pull vs tidal pull; Two bulges; A day at the beach; Spring and neap; Moon closer (1/d³); Sun vs Moon.
+**Setups in the demo:** "Total pull vs tidal pull"; "Two bulges"; "A day at the beach"; "Spring and neap"; "Moon closer (1/d³)"; "Sun vs Moon".
 
 **Using the demo.**
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§12.1 and 12.2. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Seesaw; Plank on two supports; Sign on a strut and cable; Ladder against a wall; Sandbox.
+**Setups in the demo:** "Seesaw"; "Plank on two supports"; "Sign on a strut and cable"; "Ladder against a wall"; "Sandbox".
 
 **Using the demo.**
 
@@ -61,9 +61,9 @@ There is no physical apparatus. On a real bench, keep feet clear of a loaded pla
 
 Leave Blind off: with Blind on, Record reading records nothing. Record reading fills every column except $$1/\sin\theta$$.
 
-**Part 1: plank scan.** Press the **Plank on two supports** setup: a 4.0 m, 20 kg plank on supports at 0.50 m and 2.50 m, with a 60 kg painter. Set the **Painter position** slider (0.05 m steps) to 0, 0.50, 1.00 and so on up to 2.50 m, pressing **Record reading** at each. Then move the painter farther out, 0.05 m at a time, until the verdict under the picture says the plank tips; record that first tipping position too. Press **Export to worksheet**, then **Clear**.
+**Part 1: plank scan.** Press the **"Plank on two supports"** setup: a 4.0 m, 20 kg plank on supports at 0.50 m and 2.50 m, with a 60 kg painter. Set the **Painter position** slider (0.05 m steps) to 0, 0.50, 1.00 and so on up to 2.50 m, pressing **Record reading** at each. Then move the painter farther out, 0.05 m at a time, until the verdict under the picture says the plank tips; record that first tipping position too. Press **Export to worksheet**, then **Clear**.
 
-**Part 2: sign and cable.** Press the **Sign on a strut and cable** setup: a 2.0 m, 5.0 kg strut and a 25 kg sign hanging 1.80 m from the wall. Set the **Cable anchor height above the strut** slider to 0.40, 0.60, 0.80, 1.00, 1.50, 2.00 and 3.00 m, pressing Record reading at each; it stores the tension, the cable angle and the hinge forces. Export this series, which goes into a new copy of the table.
+**Part 2: sign and cable.** Press the **"Sign on a strut and cable"** setup: a 2.0 m, 5.0 kg strut and a 25 kg sign hanging 1.80 m from the wall. Set the **Cable anchor height above the strut** slider to 0.40, 0.60, 0.80, 1.00, 1.50, 2.00 and 3.00 m, pressing Record reading at each; it stores the tension, the cable angle and the hinge forces. Export this series, which goes into a new copy of the table.
 
 ## Data
 

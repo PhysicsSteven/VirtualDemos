@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Toy planet, 4 days a year; Toy planet, 10 days a year; Always faces the Sun; Earth; Mars; Mercury; Venus; Jupiter; The Moon; Earth: sundial and clock; The ellipse alone (no tilt); The tilt alone (circular orbit); A much more stretched orbit.
+**Setups in the demo:** "Toy planet, 4 days a year"; "Toy planet, 10 days a year"; "Always faces the Sun"; "Earth"; "Mars"; "Mercury"; "Venus"; "Jupiter"; "The Moon"; "Earth: sundial and clock"; "The ellipse alone (no tilt)"; "The tilt alone (circular orbit)"; "A much more stretched orbit".
 
 **Using the demo.**
 
@@ -45,11 +45,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Counting days on toy planets.** Switch modes to Sidereal and solar days (the worksheet link opens there) and choose the setup Toy planet, 4 days a year. Press Next solar day again and again, watching the red arc each time, until the orbits counter in the corner of the picture reads 1.000; then press Record reading. Choose Toy planet, 10 days a year and do the same, then press Record reading. Choose Toy planet, 4 days a year again, tick Spin backward (retrograde, like Venus), do the same again, then press Record reading. Press Export to worksheet, then Clear.
+**Part 1. Counting days on toy planets.** Switch modes to Sidereal and solar days (the worksheet link opens there) and choose the setup "Toy planet, 4 days a year". Press Next solar day again and again, watching the red arc each time, until the orbits counter in the corner of the picture reads 1.000; then press Record reading. Choose "Toy planet, 10 days a year" and do the same, then press Record reading. Choose "Toy planet, 4 days a year" again, tick Spin backward (retrograde, like Venus), do the same again, then press Record reading. Press Export to worksheet, then Clear.
 
-**Part 2. Real planets.** Choose the setup Earth, press Next solar day once, then press Record reading. Do the same for the setups Mars, Mercury and Venus (choosing a setup starts its clock again from zero). Press Export to worksheet.
+**Part 2. Real planets.** Choose the setup "Earth", press Next solar day once, then press Record reading. Do the same for the setups "Mars", "Mercury" and "Venus" (choosing a setup starts its clock again from zero). Press Export to worksheet.
 
-**Part 3. Sundial and clock.** Switch modes to Sundial and clock and choose the setup Earth: sundial and clock, which opens on 11 February. Press Record reading. Then set the Date slider to each of these dates and press Record reading each time: 15 April, 14 May, 13 June, 26 July, 1 September, 3 November and 22 December (eight readings in all; drag close, then use the arrow keys to move one day at a time). Press Export to worksheet.
+**Part 3. Sundial and clock.** Switch modes to Sundial and clock and choose the setup "Earth: sundial and clock", which opens on 11 February. Press Record reading. Then set the Date slider to each of these dates and press Record reading each time: 15 April, 14 May, 13 June, 26 July, 1 September, 3 November and 22 December (eight readings in all; drag close, then use the arrow keys to move one day at a time). Press Export to worksheet.
 
 ## Data
 

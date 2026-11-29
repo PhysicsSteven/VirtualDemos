@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Calibration scan, 120 kV; Same phantom, 80 kV; Both curves; Bone on the substitute curve; Substitute curve without Teflon; Mystery tissue; Brain, 3.5 % + 1 mm; Prostate through the femoral head; Lung tumor; Lung, CT numbers 10 HU high; Prostate, tissue I values 10 % low; Prostate planned on the substitute curve; Brain, no margin. This worksheet uses the Brain, 3.5 % + 1 mm; Prostate through the femoral head; Lung tumor; Lung, CT numbers 10 HU high; Prostate, tissue I values 10 % low; Prostate planned on the substitute curve; and Brain, no margin setups.
+**Setups in the demo:** "Calibration scan, 120 kV"; "Same phantom, 80 kV"; "Both curves"; "Bone on the substitute curve"; "Substitute curve without Teflon"; "Mystery tissue"; "Brain, 3.5 % + 1 mm"; "Prostate through the femoral head"; "Lung tumor"; "Lung, CT numbers 10 HU high"; "Prostate, tissue I values 10 % low"; "Prostate planned on the substitute curve"; "Brain, no margin". This worksheet uses the "Brain, 3.5 % + 1 mm"; "Prostate through the femoral head"; "Lung tumor"; "Lung, CT numbers 10 HU high"; "Prostate, tissue I values 10 % low"; "Prostate planned on the substitute curve"; and "Brain, no margin" setups.
 
 **Using the demo.**
 
@@ -59,7 +59,7 @@ No hazards in the virtual lab. A real CT scan gives the patient a dose of ionizi
 
 ## Procedure
 
-**Part 1: Range and margins.** Each plan: press Deliver, then Record reading. (1) Choose Brain, 3.5 % + 1 mm (CT number error 0), deliver and record. Set the CT number error slider to −20, −10, +10 and +20 HU, delivering and recording each. (2) Choose Lung tumor and record it at 0 HU; the Lung, CT numbers 10 HU high setup is the +10 HU point; then set CT number error to −20, −10 and +20 HU, recording each. (3) Choose Prostate through the femoral head and record it (I values off by 0 %). Choose Prostate, tissue I values 10 % low and record it. (4) Choose Prostate planned on the substitute curve and record it; then Brain, no margin, and record it. Export the readings to the worksheet.
+**Part 1: Range and margins.** Each plan: press Deliver, then Record reading. (1) Choose "Brain, 3.5 % + 1 mm" (CT number error 0), deliver and record. Set the CT number error slider to −20, −10, +10 and +20 HU, delivering and recording each. (2) Choose "Lung tumor" and record it at 0 HU; the "Lung, CT numbers 10 HU high" setup is the +10 HU point; then set CT number error to −20, −10 and +20 HU, recording each. (3) Choose "Prostate through the femoral head" and record it (I values off by 0 %). Choose "Prostate, tissue I values 10 % low" and record it. (4) Choose "Prostate planned on the substitute curve" and record it; then "Brain, no margin", and record it. Export the readings to the worksheet.
 
 ## Data
 
@@ -87,7 +87,7 @@ No hazards in the virtual lab. A real CT scan gives the patient a dose of ionizi
 ## Analysis
 
 1. Graph the range error against the CT number error for the brain and for the lung, and fit each with a straight line (with an intercept). Fill in the fits table. Predict the brain's slope: a CT number error changes the stopping power ratio of soft tissue by about $$6 \times 10^{-4}$$ per HU (the slope of the stoichiometric curve there), so the plan's water equivalent depth changes by that times the WET of the skin and brain from Before the lab 2, times the margin's factor 1.035; divide by the RSP where the beam stops to get millimeters in the patient, and compare with your fit.
-2. Compare the prostate on the substitute curve with the margin. Would a margin of 3.5 % + 1 mm protect against using the wrong calibration method? Look at Brain, no margin: by how much is the target missed, and why is no margin at all never used?
+2. Compare the prostate on the substitute curve with the margin. Would a margin of 3.5 % + 1 mm protect against using the wrong calibration method? Look at "Brain, no margin": by how much is the target missed, and why is no margin at all never used?
 3. Fill in the budget table from the Range uncertainty budget (Paganetti 2012) table in the demo's Lab fold (each line is one standard deviation), and combine the percentage terms in quadrature, with and without the term for local lateral inhomogeneities. Multiply by 1.5 to give the totals at 1.5 standard deviations, as Paganetti does, and compare with 3.5 % + 1 mm. Which of the errors you measured in Part 1 (the CT number error, the 10 % low I value reading and the substitute curve) are in the budget, and which would a margin never be meant to cover?
 
 ## Uncertainty

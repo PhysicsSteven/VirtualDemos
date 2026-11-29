@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§1.4–1.5. Access for free 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Heat a crystal; Higher pressure; Cool a vapor (these three use the Atoms view, the subject of the second worksheet); Ice to steam; Boil ethanol (Beaker view).
+**Setups in the demo:** "Heat a crystal"; "Higher pressure"; "Cool a vapor" (these three use the Atoms view, the subject of the second worksheet); "Ice to steam"; "Boil ethanol" (Beaker view).
 
 **Using the demo.**
 
@@ -54,13 +54,13 @@ A real hot plate and boiling water can burn. Use tongs or heat resistant gloves,
 
 ## Procedure
 
-**Ice to steam.** (1) Press the Ice to steam setup (Beaker view): 200 g of ice at −20 °C on a 500 W hot plate. (2) Pick the 5× speed and press Play. Press Record reading while it runs (or press Play again to pause first) about every 5 s of timer time while the ice warms, about every 20 s while it melts and while the water warms, and about every 50 s while it boils, until the beaker is empty; switch to 20× or 50× for the long stages if you like, since the timer shows the experiment's time. (3) Write the stage (ice warming, melting, water warming, boiling) beside each reading in the Stage column.
+**Ice to steam.** (1) Press the "Ice to steam" setup (Beaker view): 200 g of ice at −20 °C on a 500 W hot plate. (2) Pick the 5× speed and press Play. Press Record reading while it runs (or press Play again to pause first) about every 5 s of timer time while the ice warms, about every 20 s while it melts and while the water warms, and about every 50 s while it boils, until the beaker is empty; switch to 20× or 50× for the long stages if you like, since the timer shows the experiment's time. (3) Write the stage (ice warming, melting, water warming, boiling) beside each reading in the Stage column.
 
 **One copy of the table for each stage.** At the end of each stage, pause with Play, press Record reading, then Export to worksheet and Clear, and press Record reading once more before you play on. That puts the reading at each end of a stage in both copies, and gives four copies of the Data table: ice warming, melting, water warming and boiling.
 
 **A second run.** Change Sample mass to 100 g (or Heater power to 1000 W), which starts the run again, and press Record reading only where melting and boiling begin and end: when the temperature reaches 0 °C, when it starts to rise above 0 °C, when it reaches 100 °C, and when the balance reads 0.
 
-**Ethanol.** Press the Boil ethanol setup (200 g at 20 °C, 500 W) and record only its boiling stage: press Record reading about every 50 s from when the thermometer stops rising until the balance reads 0, then Export to worksheet. The flat part of its curve is its boiling point.
+**Ethanol.** Press the "Boil ethanol" setup (200 g at 20 °C, 500 W) and record only its boiling stage: press Record reading about every 50 s from when the thermometer stops rising until the balance reads 0, then Export to worksheet. The flat part of its curve is its boiling point.
 
 ## Data
 

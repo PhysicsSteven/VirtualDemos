@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§1.1 and 5.1. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The bench at rest; Spinning at 1000 rev/s; Slow motion: why the beam comes back crooked; CW then CCW; Longer path (D = 20 m); Measure c (this one fills the table with simulated readings for you, so don't use it for your own data).
+**Setups in the demo:** "The bench at rest"; "Spinning at 1000 rev/s"; "Slow motion: why the beam comes back crooked"; "CW then CCW"; "Longer path (D = 20 m)"; "Measure c" (this one fills the table with simulated readings for you, so don't use it for your own data).
 
 **Using the demo.**
 
@@ -58,11 +58,11 @@ None for the virtual apparatus. A real bench uses a laser: keep the beam below e
 
 Open the Instrument fold, type the bench seed your instructor gives you into Bench seed (the demo starts with 2718), and check Blind there.
 
-**Rest position.** Press The bench at rest ($$D = 12.00$$ m, $$B = 0.500$$ m, motor stopped). Write down the A, S to L2 readout. Under Measuring microscope, use the micrometer buttons (−0.01, −.001, +.001, +0.01) to put the crosshair on the middle of the spot, then press Record reading (under Readings).
+**Rest position.** Press "The bench at rest" ($$D = 12.00$$ m, $$B = 0.500$$ m, motor stopped). Write down the A, S to L2 readout. Under Measuring microscope, use the micrometer buttons (−0.01, −.001, +.001, +0.01) to put the crosshair on the middle of the spot, then press Record reading (under Readings).
 
 **Both directions.** Press CW above the picture and set the Motor speed slider to 500 and 1000 rev/s. At each speed center the crosshair on the spot with the micrometer buttons and press Record reading. Press CCW and do the same two speeds. Press Export to worksheet, then Clear.
 
-**Longer path.** Press Longer path (D = 20 m), which sets $$D = 20.00$$ m with $$B = 0.500$$ m, and write down the new A, S to L2. Set Motor speed to 0 and record the rest position, then record at 1000 rev/s with CW and with CCW, centering the crosshair each time. Press Export to worksheet; this run goes into a new copy of the table.
+**Longer path.** Press "Longer path (D = 20 m)", which sets $$D = 20.00$$ m with $$B = 0.500$$ m, and write down the new A, S to L2. Set Motor speed to 0 and record the rest position, then record at 1000 rev/s with CW and with CCW, centering the crosshair each time. Press Export to worksheet; this run goes into a new copy of the table.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§7.3, 7.4, 7.5 and 7.6. Acce
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Square well, with infinite or finite walls; Oscillator; Double well (these use this worksheet); Step and Barrier (the tunneling worksheet); Free particle (the uncertainty principle worksheet).
+**Setups in the demo:** "Square well", with infinite or finite walls; "Oscillator"; "Double well" (these use this worksheet); "Step" and "Barrier" (the tunneling worksheet); "Free particle" (the uncertainty principle worksheet).
 
 **Using the demo.**
 
@@ -55,13 +55,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The infinite box.** The link opens the Square well setup with Walls set to Infinite. Under Potential, set the Box width L slider to 0.50, 1.00, 1.50, 2.00 and 3.00 nm in turn and press Record reading at each; each reading records every level listed under Energy eigenstates, one row per level. Press Export to worksheet.
+**The infinite box.** The link opens the "Square well" setup with Walls set to Infinite. Under Potential, set the Box width L slider to 0.50, 1.00, 1.50, 2.00 and 3.00 nm in turn and press Record reading at each; each reading records every level listed under Energy eigenstates, one row per level. Press Export to worksheet.
 
-**The oscillator.** Press Clear and pick the Oscillator setup. With Level spacing ħω at 0.200 eV (where the setup opens), press Record reading, then Export to worksheet. This run goes to a new copy of the table.
+**The oscillator.** Press Clear and pick the "Oscillator" setup. With Level spacing ħω at 0.200 eV (where the setup opens), press Record reading, then Export to worksheet. This run goes to a new copy of the table.
 
-**The finite well.** Press Clear, pick Square well and set Walls to Finite. Set Well depth V₀ to 0.50 eV and Well width a to 2.00 nm and press Record reading. Then set Well depth V₀ to 0.20 eV and record again. Export this run to a third copy.
+**The finite well.** Press Clear, pick "Square well" and set Walls to Finite. Set Well depth V₀ to 0.50 eV and Well width a to 2.00 nm and press Record reading. Then set Well depth V₀ to 0.20 eV and record again. Export this run to a third copy.
 
-**Motion of a superposition.** (1) Pick Square well with Walls on Infinite and Box width L at 1.00 nm, and choose levels n = 1 and n = 2 under Energy eigenstates (the setup opens with them chosen). (2) Press the 1× speed button and Play. Note the clock (t, in fs, above the picture) when the packet is at one side, let it swing over and back ten times, note the clock again, and divide the difference by ten: that is the Period measured. (3) Pick Double well (levels 1 and 2 are chosen when it opens), play it and time one full trip of the electron from the left well to the right well and back. (4) Write both periods, and ΔE from the two energies under Energy eigenstates, in the second table.
+**Motion of a superposition.** (1) Pick "Square well" with Walls on Infinite and Box width L at 1.00 nm, and choose levels n = 1 and n = 2 under Energy eigenstates (the setup opens with them chosen). (2) Press the 1× speed button and Play. Note the clock (t, in fs, above the picture) when the packet is at one side, let it swing over and back ten times, note the clock again, and divide the difference by ten: that is the Period measured. (3) Pick "Double well" (levels 1 and 2 are chosen when it opens), play it and time one full trip of the electron from the left well to the right well and back. (4) Write both periods, and ΔE from the two energies under Energy eigenstates, in the second table.
 
 ## Data
 

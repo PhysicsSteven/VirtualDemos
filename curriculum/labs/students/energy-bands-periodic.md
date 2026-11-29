@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §9.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Levels become bands; Filling the bands (the Energy Bands in a Chain of Atoms worksheet); Periodic potential; Deep wells, narrow bands (these use the Bands view with its Model switch on a periodic potential, the subject of this worksheet); Rock salt; Cesium chloride (the Lattice energy worksheet); Pure silicon; n type silicon (the Doping worksheet); Diode; LED colors (the pn junction worksheet).
+**Setups in the demo:** "Levels become bands"; "Filling the bands" (the Energy Bands in a Chain of Atoms worksheet); "Periodic potential"; "Deep wells, narrow bands" (these use the Bands view with its Model switch on a periodic potential, the subject of this worksheet); "Rock salt"; "Cesium chloride" (the Lattice energy worksheet); "Pure silicon"; "n type silicon" (the Doping worksheet); "Diode"; "LED colors" (the pn junction worksheet).
 
 **Using the demo.**
 
@@ -40,7 +40,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A periodic potential.** (1) The link opens the Periodic potential setup, with the Model switch on Periodic potential (Kronig–Penney). Keep Blind (under Lab) unticked. (2) Set Well width w to 0.250 nm and Barrier width b to 0.050 nm, and record a reading at Barrier height V₀ of 0, 1, 2, 5, 10, 20 and 30 eV; export them. (3) Clear, set V₀ to 10 eV with w still 0.250 nm, and record a reading at b = 0.020, 0.050, 0.100, 0.150 and 0.200 nm; export them too. Both series go to the table, each in its own copy.
+**A periodic potential.** (1) The link opens the "Periodic potential" setup, with the Model switch on Periodic potential (Kronig–Penney). Keep Blind (under Lab) unticked. (2) Set Well width w to 0.250 nm and Barrier width b to 0.050 nm, and record a reading at Barrier height V₀ of 0, 1, 2, 5, 10, 20 and 30 eV; export them. (3) Clear, set V₀ to 10 eV with w still 0.250 nm, and record a reading at b = 0.020, 0.050, 0.100, 0.150 and 0.200 nm; export them too. Both series go to the table, each in its own copy.
 
 ## Data
 

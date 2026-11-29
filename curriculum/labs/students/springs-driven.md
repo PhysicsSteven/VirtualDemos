@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§15.5 and 15.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple harmonic motion; Hanging spring; Three kinds of damping; Resonance; Normal modes; Beats. The Sandbox has its own ready made rigs: Two in series; Two in parallel; Series and parallel; One spring; Two blocks; Start empty; and, between two walls, One block; Two blocks; Side by side; Empty track.
+**Setups in the demo:** "Simple harmonic motion"; "Hanging spring"; "Three kinds of damping"; "Resonance"; "Normal modes"; "Beats". The Sandbox has its own ready made rigs: Two in series; "Two in parallel"; "Series and parallel"; "One spring"; "Two blocks"; "Start empty"; and, between two walls, One block; "Two blocks"; "Side by side"; "Empty track".
 
 **Using the demo.**
 
@@ -49,7 +49,7 @@ Secure a real spring support and keep clear of falling masses. Do not stretch th
 
 ## Procedure
 
-**Driven oscillator.** Press the **Resonance** setup and use it as it opens: $$m = 1.00$$ kg, $$k = 40.0$$ N/m, $$b = 0.632$$ kg/s and $$F_0 = 0.50$$ N. Set the **Drive frequency ω** slider (0.05 rad/s steps; the arrow keys move it one step) to 3.00, 5.00, 5.80, 6.10, 6.30, 6.50, 6.80, 7.50 and 9.00 rad/s in turn. After each change of $$\omega$$, wait until the readout **Measured, last cycle** stops changing (about 20 s of simulated time; raise the **Playback rate** under Time and plots if you like), then press **Record reading**; it stores that amplitude. Press **Export to worksheet**; the readings go into the Data table.
+**Driven oscillator.** Press the **"Resonance"** setup and use it as it opens: $$m = 1.00$$ kg, $$k = 40.0$$ N/m, $$b = 0.632$$ kg/s and $$F_0 = 0.50$$ N. Set the **Drive frequency ω** slider (0.05 rad/s steps; the arrow keys move it one step) to 3.00, 5.00, 5.80, 6.10, 6.30, 6.50, 6.80, 7.50 and 9.00 rad/s in turn. After each change of $$\omega$$, wait until the readout **Measured, last cycle** stops changing (about 20 s of simulated time; raise the **Playback rate** under Time and plots if you like), then press **Record reading**; it stores that amplitude. Press **Export to worksheet**; the readings go into the Data table.
 
 ## Data
 

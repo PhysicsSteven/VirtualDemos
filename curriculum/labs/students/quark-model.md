@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§11.3 and 11.5. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A proton from quarks; Omega minus (these two use the Quarks view, the subject of this worksheet); Standard Model (the Particles view); Neutron decay; Making strange particles; Making an upsilon (the Reactions worksheet); A Λ decay (practice); Mystery V events (the Invariant mass worksheet).
+**Setups in the demo:** "A proton from quarks"; "Omega minus" (these two use the Quarks view, the subject of this worksheet); "Standard Model" (the Particles view); "Neutron decay"; "Making strange particles"; "Making an upsilon" (the Reactions worksheet); "A Λ decay (practice)"; "Mystery V events" (the Invariant mass worksheet).
 
 **Using the demo.**
 

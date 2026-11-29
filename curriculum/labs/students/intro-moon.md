@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** New moon; First quarter; Full moon; Waning crescent; Eclipse season; Sidereal vs synodic.
+**Setups in the demo:** "New moon"; "First quarter"; "Full moon"; "Waning crescent"; "Eclipse season"; "Sidereal vs synodic".
 
 **Using the demo.**
 
@@ -47,9 +47,9 @@ No hazards in the virtual lab. In the real sky, never look at the Sun without pr
 
 ## Procedure
 
-**A month of phases.** Choose the New moon setup. Press Record reading at 0, 3.69, 7.38, 11.07, 14.77, 18.46, 22.15 and 25.84 days since new moon, eight evenly spaced points through the month. To set each value, drag the Days since new moon slider (under Time) close to it, then, with the slider still selected, use the arrow keys until its readout shows the value: each press moves it 0.01 d. (Full moon itself falls at 14.765 days, so the 14.77 day reading is a few minutes past full: its elongation reads a little over 180°.) Press Export to worksheet, then Clear.
+**A month of phases.** Choose the "New moon" setup. Press Record reading at 0, 3.69, 7.38, 11.07, 14.77, 18.46, 22.15 and 25.84 days since new moon, eight evenly spaced points through the month. To set each value, drag the Days since new moon slider (under Time) close to it, then, with the slider still selected, use the arrow keys until its readout shows the value: each press moves it 0.01 d. (Full moon itself falls at 14.765 days, so the 14.77 day reading is a few minutes past full: its elongation reads a little over 180°.) Press Export to worksheet, then Clear.
 
-**New moons, full moons and eclipses.** Choose the Eclipse season setup, which starts at a new moon with the eclipse view on. Press Record reading. Then, in the Eclipses section, press Next full and record a reading, press Next new and record a reading, and keep going, Next full then Next new, until you have 14 readings (7 new moons and 7 full moons). Press Export to worksheet.
+**New moons, full moons and eclipses.** Choose the "Eclipse season" setup, which starts at a new moon with the eclipse view on. Press Record reading. Then, in the Eclipses section, press Next full and record a reading, press Next new and record a reading, and keep going, Next full then Next new, until you have 14 readings (7 new moons and 7 full moons). Press Export to worksheet.
 
 ## Data
 

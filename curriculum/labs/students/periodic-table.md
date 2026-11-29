@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §8.4. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Fill up to neon; Chromium breaks the rule (these two use the Shells view, the subject of this worksheet); Copper tube, 30 kV; Below the K edge; Mystery target (the X-ray spectra worksheet).
+**Setups in the demo:** "Fill up to neon"; "Chromium breaks the rule" (these two use the Shells view, the subject of this worksheet); "Copper tube, 30 kV"; "Below the K edge"; "Mystery target" (the X-ray spectra worksheet).
 
 **Using the demo.**
 
@@ -51,11 +51,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The first twenty elements.** Start with Fill up to neon, which opens on neon. Open the Lab section and tick Blind (the checkbox that starts "Blind: hide the ionization graph"); leave it on for the whole worksheet. Click H in the periodic table and press Record reading, then press + electron and Record reading again for each element up to calcium (Z = 20), 20 rows in all. Press Export to worksheet before you go on.
+**The first twenty elements.** Start with "Fill up to neon", which opens on neon. Open the Lab section and tick Blind (the checkbox that starts "Blind: hide the ionization graph"); leave it on for the whole worksheet. Click H in the periodic table and press Record reading, then press + electron and Record reading again for each element up to calcium (Z = 20), 20 rows in all. Press Export to worksheet before you go on.
 
 **The alkali metals and noble gases.** Press Clear. Click each element in the periodic table and press Record reading: lithium, sodium, potassium, rubidium, cesium and francium, then helium, neon, argon, krypton, xenon and radon. Press Export to worksheet; this run goes into a new copy of the table.
 
-**Exceptions.** Pick Chromium breaks the rule and switch between the two Fill buttons, Measured ground state (NIST) and By the n + l rule, to see which boxes change. Do the same for copper (Z = 29) and palladium (Z = 46), picked in the periodic table. Copy both configurations of each into the second table from the readouts Configuration (measured) and By the n + l rule; nothing is recorded here.
+**Exceptions.** Pick "Chromium breaks the rule" and switch between the two Fill buttons, Measured ground state (NIST) and By the n + l rule, to see which boxes change. Do the same for copper (Z = 29) and palladium (Z = 46), picked in the periodic table. Copy both configurations of each into the second table from the readouts Configuration (measured) and By the n + l rule; nothing is recorded here.
 
 ## Data
 

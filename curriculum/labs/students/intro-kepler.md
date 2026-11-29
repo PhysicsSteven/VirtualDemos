@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Earth; Mars; Mercury; Halley's comet; Vesta; Ceres; Apophis; Pluto; Binary star; Circular orbit; Escape; Bound and unbound; Sandbox.
+**Setups in the demo:** "Earth"; "Mars"; "Mercury"; "Halley's comet"; "Vesta"; "Ceres"; "Apophis"; "Pluto"; "Binary star"; "Circular orbit"; "Escape"; "Bound and unbound"; "Sandbox".
 
 **Using the demo.**
 
@@ -81,7 +81,7 @@ Press Export to worksheet to send all five readings. They fill the perihelion, a
 3. Fill in the $$a^3$$ and $$T^2$$ columns and graph $$T^2$$ (vertical axis) against $$a^3$$ (horizontal axis). Pluto's point is so far out that the other four crowd together near zero, so also look at the graph with Log scales on, which spreads all five out. The third law says the points fall on a straight line through the origin with a slope of 1. What slope and intercept does your graph give?
 4. Vesta and Ceres both orbit in the asteroid belt between Mars and Jupiter. Which one takes longer to go around the Sun, by how much, and why?
 5. Neptune orbits the Sun at an average distance of 30.07 AU. Compare that with Pluto's perihelion distance. What does this tell you about the two orbits?
-6. Untick Blind, choose Mars and then Pluto, and read the demo's Semi major axis a, Eccentricity e and Period P readouts for each. By what percentage does each of your values differ from the demo's?
+6. Untick Blind, choose "Mars" and then "Pluto", and read the demo's Semi major axis a, Eccentricity e and Period P readouts for each. By what percentage does each of your values differ from the demo's?
 
 ## Questions
 

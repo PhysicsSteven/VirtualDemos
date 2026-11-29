@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.2. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Blue on sodium; Red light, no luck; Brighter, not faster; Stopping voltage; UV on zinc; Measure h (this one records six sodium points for you, so don't use it for your own data).
+**Setups in the demo:** "Blue on sodium"; "Red light, no luck"; "Brighter, not faster"; "Stopping voltage"; "UV on zinc"; "Measure h" (this one records six sodium points for you, so don't use it for your own data).
 
 **Using the demo.**
 

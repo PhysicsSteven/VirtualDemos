@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §2.1 to §2.3. Access for free
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Where it is in the demo:** the Optics Bench, with the Concave mirror, Refracting surface and Apparent depth setups.
+**Where it is in the demo:** the Optics Bench, with the Concave mirror, Refracting surface and "Apparent depth" setups.
 
 **Using the demo.** An object arrow sends a fan of rays toward a mirror or a refracting surface. Click an element to open its editor: a mirror can be concave, convex or plane with a radius $$R$$; a refracting surface has indices $$n_1$$ (object side) and $$n_2$$ (far side), a radius and an aperture. The object's editor sets its height and the half angle and aim of its fan of rays. Drag the object to change its distance. The Image section gives the object distance, the image distance and magnification found from the traced rays, and the image's kind; it uses the signs below.
 
@@ -54,7 +54,7 @@ There are no hazards in the simulation. A concave mirror facing the Sun focuses 
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: plane mirror.** (1) Press the Concave mirror setup, click the mirror on the bench to open its editor, and press Plane. (2) Move the object by dragging it, or click it and use the arrow keys (0.5 cm a press, 0.1 cm with Shift), until Object distance d<sub>o</sub> in the Image section reads about 10 cm. (3) Press Record reading.
+**Part 1: plane mirror.** (1) Press the "Concave mirror" setup, click the mirror on the bench to open its editor, and press Plane. (2) Move the object by dragging it, or click it and use the arrow keys (0.5 cm a press, 0.1 cm with Shift), until Object distance d<sub>o</sub> in the Image section reads about 10 cm. (3) Press Record reading.
 
 **Part 2: concave mirror.** In the mirror's editor press Concave and set the Radius R slider to 24 cm. Keep the rays close to the axis: click the object and set its Height to 0.5 cm and its Fan half angle to 4°. Record with the object about 34, 24, 18, 15 and 6 cm from the mirror.
 
@@ -62,9 +62,9 @@ Before each part, predict what you will see. Then measure.
 
 **Part 4: rays far from the axis.** Make the mirror concave again ($$R = 24$$ cm), with the object 30 cm away and the same 4° fan. Record with the object's Height at 0.5 and 3.0 cm.
 
-**Part 5: refracting surface.** In the Refracting surface setup (air to glass, $$n_2 = 1.50$$, $$R = +4.0$$ cm), click the surface and set its Aperture height to 1.0 cm, then click the object and set its Height to 0.5 cm. Record with the object about 20, 16, 12, 10 and 6 cm from the surface.
+**Part 5: refracting surface.** In the "Refracting surface" setup (air to glass, $$n_2 = 1.50$$, $$R = +4.0$$ cm), click the surface and set its Aperture height to 1.0 cm, then click the object and set its Height to 0.5 cm. Record with the object about 20, 16, 12, 10 and 6 cm from the surface.
 
-**Part 6: apparent depth.** In the Apparent depth setup (water, $$n_1 = 1.33$$, under air), keep the rays close to the axis: make the object 0.5 cm tall with a fan half angle of 4°. Record with the object 4, 8 and 12 cm from the surface.
+**Part 6: apparent depth.** In the "Apparent depth" setup (water, $$n_1 = 1.33$$, under air), keep the rays close to the axis: make the object 0.5 cm tall with a fan half angle of 4°. Record with the object 4, 8 and 12 cm from the surface.
 
 **Using the virtual apparatus.** If the Image section asks for more rays, aim the object's fan at the mirror or surface. Distances are recorded as the demo measures them, so "about 30 cm" is fine; use the recorded value. After each part press Export to worksheet, then Clear, so each part gets its own copy of the Data table. The last two columns are for you to fill in.
 

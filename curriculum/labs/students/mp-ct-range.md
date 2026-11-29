@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Calibration scan, 120 kV; Same phantom, 80 kV; Both curves; Bone on the substitute curve; Substitute curve without Teflon; Mystery tissue; Brain, 3.5 % + 1 mm; Prostate through the femoral head; Lung tumor; Lung, CT numbers 10 HU high; Prostate, tissue I values 10 % low; Prostate planned on the substitute curve; Brain, no margin. This worksheet uses the Calibration scan, 120 kV; Same phantom, 80 kV; Both curves; Bone on the substitute curve; Substitute curve without Teflon; and Mystery tissue setups.
+**Setups in the demo:** "Calibration scan, 120 kV"; "Same phantom, 80 kV"; "Both curves"; "Bone on the substitute curve"; "Substitute curve without Teflon"; "Mystery tissue"; "Brain, 3.5 % + 1 mm"; "Prostate through the femoral head"; "Lung tumor"; "Lung, CT numbers 10 HU high"; "Prostate, tissue I values 10 % low"; "Prostate planned on the substitute curve"; "Brain, no margin". This worksheet uses the "Calibration scan, 120 kV"; "Same phantom, 80 kV"; "Both curves"; "Bone on the substitute curve"; "Substitute curve without Teflon"; and "Mystery tissue" setups.
 
 **Using the demo.**
 
@@ -61,11 +61,11 @@ No hazards in the virtual lab. A real CT scan gives the patient a dose of ionizi
 
 ## Procedure
 
-**Part 1: The calibration scan.** (1) Choose the Calibration scan, 120 kV setup, press Scan, and when the scan is done press Record reading (it stores all nine regions at once). (2) Press Scan again and record the second scan. (3) Choose Same phantom, 80 kV, press Scan and record. Press Export to worksheet before you clear the readings.
+**Part 1: The calibration scan.** (1) Choose the "Calibration scan, 120 kV" setup, press Scan, and when the scan is done press Record reading (it stores all nine regions at once). (2) Press Scan again and record the second scan. (3) Choose "Same phantom, 80 kV", press Scan and record. Press Export to worksheet before you clear the readings.
 
-**Part 2: The two curves.** (1) Choose the Both curves setup and press Record reading (it stores all eighteen reference tissues). (2) Choose Bone on the substitute curve and look at the readouts for the two curves' values for cortical bone (nothing to record). (3) Choose Substitute curve without Teflon (it unchecks Teflon in the tissue substitute curve) and record a reading. Export the readings to the worksheet before you clear them.
+**Part 2: The two curves.** (1) Choose the "Both curves" setup and press Record reading (it stores all eighteen reference tissues). (2) Choose "Bone on the substitute curve" and look at the readouts for the two curves' values for cortical bone (nothing to record). (3) Choose "Substitute curve without Teflon" (it unchecks Teflon in the tissue substitute curve) and record a reading. Export the readings to the worksheet before you clear them.
 
-**Part 3: The mystery tissue.** (1) Choose the Mystery tissue setup (a 5 cm slab), press Measure the range shift, and record a reading (it stores the range in the tank without the slab and with it). Do not press Show the answer until Analysis 4. (2) Set Slab thickness to 2 cm, measure and record; then 6 cm. (3) Set Slab thickness back to 5 cm, press New mystery, measure and record. Do the same for each of the five mysteries (New mystery goes through them in turn). Export the readings to the worksheet.
+**Part 3: The mystery tissue.** (1) Choose the "Mystery tissue" setup (a 5 cm slab), press Measure the range shift, and record a reading (it stores the range in the tank without the slab and with it). Do not press Show the answer until Analysis 4. (2) Set Slab thickness to 2 cm, measure and record; then 6 cm. (3) Set Slab thickness back to 5 cm, press New mystery, measure and record. Do the same for each of the five mysteries (New mystery goes through them in turn). Export the readings to the worksheet.
 
 ## Data
 

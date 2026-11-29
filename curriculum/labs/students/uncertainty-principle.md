@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§7.1, 7.2 and 7.3. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Free particle (this worksheet); Step and Barrier (the tunneling worksheet); Square well, Oscillator and Double well (the energy levels worksheet).
+**Setups in the demo:** "Free particle" (this worksheet); "Step" and "Barrier" (the tunneling worksheet); "Square well", "Oscillator" and "Double well" (the energy levels worksheet).
 
 **Using the demo.**
 
@@ -52,9 +52,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**At launch.** Press the Free particle setup, then press Pause above the picture. On the card over the picture, set the Width σ slider (0.01 nm steps) to about 0.30, 0.50, 0.75, 1.0, 1.5, 2.0 and 3.0 nm; each change puts a fresh packet at t = 0. Press Record reading (under Readings) at each, then Export to worksheet. (Launch packet starts the packet moving, so don't use it here.)
+**At launch.** Press the "Free particle" setup, then press Pause above the picture. On the card over the picture, set the Width σ slider (0.01 nm steps) to about 0.30, 0.50, 0.75, 1.0, 1.5, 2.0 and 3.0 nm; each change puts a fresh packet at t = 0. Press Record reading (under Readings) at each, then Export to worksheet. (Launch packet starts the packet moving, so don't use it here.)
 
-**Spreading.** Press Clear (under Readings). With the demo paused, set Width σ to 0.50 nm and record a reading at t = 0. Then press ¼× and Play (or press Step), pause when the clock over the picture reads about 5, 10, 15, 20, 25, 30 and 40 fs, and record a reading each time. Press Export to worksheet; this run goes into a new copy of the table.
+**Spreading.** Press Clear (under Readings). With the demo paused, set Width σ to 0.50 nm and record a reading at t = 0. Then press ¼× and Play (or press "Step"), pause when the clock over the picture reads about 5, 10, 15, 20, 25, 30 and 40 fs, and record a reading each time. Press Export to worksheet; this run goes into a new copy of the table.
 
 **Measuring position.** Move Width σ off 0.50 nm and back to start a fresh packet, play it to about 20 fs and pause. Under Measure position, press Measure 200 copies a few times and compare the histogram with $$\lvert\psi\rvert^2$$. Then press Measure x once, and note what happens to the packet and to the Spread Δx and Spread Δp readouts under Measurements.
 

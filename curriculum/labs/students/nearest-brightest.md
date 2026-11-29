@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.1 (blackbody radiation) and
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The Sun; Red dwarf; Sirius A; Massive star; White dwarf cooling; Cluster; Nearest and brightest. This worksheet uses **Nearest and brightest**.
+**Setups in the demo:** "The Sun"; "Red dwarf"; "Sirius A"; "Massive star"; "White dwarf cooling"; "Cluster"; "Nearest and brightest". This worksheet uses **Nearest and brightest**.
 
 **Using the demo.**
 
@@ -50,7 +50,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. The nearest stars.** The link opens the **Nearest and brightest** setup with **Nearest** chosen. Pick each star in the **Pick a star** menu and press **Record reading**: the ten nearest stars that have a B − V (the menu runs nearest first; skip any marked "no B − V"), then 61 Cyg A and Procyon. Copy the set's numbers into the Nearest row of the second table: the readout **Stars in this set** gives the first two (the total, then how many have a B − V and are plotted), then **More luminous than the Sun**, **Less luminous than the Sun**, **Median M<sub>V</sub>** and **Median distance**. Press **Export to worksheet**, then **Clear**.
+**Part 1. The nearest stars.** The link opens the **"Nearest and brightest"** setup with **Nearest** chosen. Pick each star in the **Pick a star** menu and press **Record reading**: the ten nearest stars that have a B − V (the menu runs nearest first; skip any marked "no B − V"), then 61 Cyg A and Procyon. Copy the set's numbers into the Nearest row of the second table: the readout **Stars in this set** gives the first two (the total, then how many have a B − V and are plotted), then **More luminous than the Sun**, **Less luminous than the Sun**, **Median M<sub>V</sub>** and **Median distance**. Press **Export to worksheet**, then **Clear**.
 
 **Part 2. The brightest stars.** Press **Brightest**. Pick each of the ten brightest stars in the **Pick a star** menu (it runs brightest first), then Deneb, and press **Record reading** for each. Copy the same readouts into the Brightest row of the second table. Press **Export to worksheet**: these readings go into a second copy of the first table.
 

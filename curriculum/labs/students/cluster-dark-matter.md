@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §28.3 (the distribution of galaxies in space
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** four views, chosen above the picture. Zwicky's speeds: Zwicky's puzzle: only the stars; Add the unseen mass; Stars and gas are not enough; The book's cluster: 800 km/s. Hot gas: Gas at 100 million K; Hot gas without dark matter. Lensing: Arcs from a background galaxy; An Einstein ring; Lensing by the stars and gas alone. The Bullet Cluster: The Bullet Cluster today; The Bullet Cluster with no dark matter; Before the collision. This worksheet uses all four views.
+**Setups in the demo:** four views, chosen above the picture. Zwicky's speeds: "Zwicky's puzzle: only the stars"; "Add the unseen mass"; "Stars and gas are not enough"; "The book's cluster: 800 km/s". Hot gas: "Gas at 100 million K"; "Hot gas without dark matter". Lensing: "Arcs from a background galaxy"; "An Einstein ring"; "Lensing by the stars and gas alone". The Bullet Cluster: "The Bullet Cluster today"; "The Bullet Cluster with no dark matter"; "Before the collision". This worksheet uses all four views.
 
 **Using the demo.**
 
@@ -53,15 +53,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Zwicky's puzzle.** The page opens with **Zwicky's puzzle: only the stars**: only the stars, 2% of the mass, pull. Press **Play** and watch the galaxies for a few seconds, then press **Reset**.
+**Part 1. Zwicky's puzzle.** The page opens with **"Zwicky's puzzle: only the stars"**: only the stars, 2% of the mass, pull. Press **Play** and watch the galaxies for a few seconds, then press **Reset**.
 
-**Part 2. Weighing with speeds.** Press **Add the unseen mass** (all the mass pulls, $$1.00\times10^{15}$$ M☉). Press **Record reading** before you press Play. Set **Total mass inside 2,000 kpc** to $$2\times10^{14}$$ (click its readout, type 2e14 and press Enter) and record. Do the same at $$5\times10^{14}$$, $$1.5\times10^{15}$$ and $$2\times10^{15}$$ M☉. Press **Export to worksheet**, then fill the last column, σ², yourself.
+**Part 2. Weighing with speeds.** Press **"Add the unseen mass"** (all the mass pulls, $$1.00\times10^{15}$$ M☉). Press **Record reading** before you press Play. Set **Total mass inside 2,000 kpc** to $$2\times10^{14}$$ (click its readout, type 2e14 and press Enter) and record. Do the same at $$5\times10^{14}$$, $$1.5\times10^{15}$$ and $$2\times10^{15}$$ M☉. Press **Export to worksheet**, then fill the last column, σ², yourself.
 
-**Part 3. Hot gas.** Press **Hot gas** above the picture, then **Gas at 100 million K**. In the second Data table write the **Gas temperature T**, the **Glow peaks at (Wien)**, the **Mass inside 2,000 kpc from the gas**, the **Mass of the gas itself** and the **Mass in the stars**. Then press **Hot gas without dark matter** and **Play**, and watch what the gas does.
+**Part 3. Hot gas.** Press **Hot gas** above the picture, then **"Gas at 100 million K"**. In the second Data table write the **Gas temperature T**, the **Glow peaks at (Wien)**, the **Mass inside 2,000 kpc from the gas**, the **Mass of the gas itself** and the **Mass in the stars**. Then press **"Hot gas without dark matter"** and **Play**, and watch what the gas does.
 
-**Part 4. Bent light.** Press **Lensing** above the picture, then **An Einstein ring**. Write the **Einstein ring radius**, the **Mass inside the ring (lensing)** and the **Stars and gas inside it** in Analysis 5. Press **Lensing by the stars and gas alone** and look at the ring.
+**Part 4. Bent light.** Press **Lensing** above the picture, then **"An Einstein ring"**. Write the **Einstein ring radius**, the **Mass inside the ring (lensing)** and the **Stars and gas inside it** in Analysis 5. Press **"Lensing by the stars and gas alone"** and look at the ring.
 
-**Part 5. The Bullet Cluster.** Press **The Bullet Cluster** above the picture, then **The Bullet Cluster today**. Read **The mass map peaks on**, and look at where the green lines circle compared with the pink gas and the yellow galaxies: how does that compare with your prediction in Before the lab 4? Write the **Distance between the clusters' galaxies** and the **Small cluster's gas left behind its galaxies** in Analysis 6. Then press **The Bullet Cluster with no dark matter** and read where its map peaks.
+**Part 5. The Bullet Cluster.** Press **The Bullet Cluster** above the picture, then **"The Bullet Cluster today"**. Read **The mass map peaks on**, and look at where the green lines circle compared with the pink gas and the yellow galaxies: how does that compare with your prediction in Before the lab 4? Write the **Distance between the clusters' galaxies** and the **Small cluster's gas left behind its galaxies** in Analysis 6. Then press **"The Bullet Cluster with no dark matter"** and read where its map peaks.
 
 ## Data
 

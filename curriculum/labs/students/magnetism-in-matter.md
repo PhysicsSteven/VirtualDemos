@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §12.7. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Aluminum core; Bismuth core; Liquid oxygen; Floating water; Iron, Example 12.10; Iron hysteresis loop.
+**Setups in the demo:** "Aluminum core"; "Bismuth core"; "Liquid oxygen"; "Floating water"; "Iron, Example 12.10"; "Iron hysteresis loop".
 
 **Using the demo.** A long solenoid with a core of one material. The Core material list has the materials of OpenStax Table 12.2 and a model iron. The Coil section sets the current (−1 to +1 A, in steps of 5 mA) and the turns per centimeter, and has Sweep the current (between +1 and −1 A, over and over), Demagnetize (iron only) and Clear the trace. The plot shows $$B$$ against $$B_0$$. Readouts give $$B_0$$, $$B$$ and $$B - B_0$$, the susceptibility of a linear material, and for iron the magnetization, the field left when the current last crossed zero, and the reverse current that last brought $$B$$ to zero. Blind hides $$B$$, $$B - B_0$$ and the plot.
 
@@ -42,7 +42,7 @@ Real solenoids carrying a few amperes get warm; let them cool before handling. L
 
 ## Procedure
 
-**Part 1: linear materials.** Choose the setup Aluminum core and check that the Coil section shows Turns per centimeter 20 and Current I 1.00 A. Press each button under Core material in turn (Empty, Aluminum, Tungsten, Liquid oxygen, 90 K, Copper, Water, Bismuth) and press Record reading for each. Export to worksheet, then Clear.
+**Part 1: linear materials.** Choose the setup "Aluminum core" and check that the Coil section shows Turns per centimeter 20 and Current I 1.00 A. Press each button under Core material in turn (Empty, Aluminum, Tungsten, Liquid oxygen, 90 K, Copper, Water, Bismuth) and press Record reading for each. Export to worksheet, then Clear.
 
 **Part 2: field against current.** With Bismuth as the core, set the Current I slider to −1.00, −0.50, 0, +0.50 and +1.00 A and record at each (the arrow keys move it 5 mA). Export to worksheet, then Clear.
 

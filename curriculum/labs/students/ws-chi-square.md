@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§11.1 (Facts About the Chi-S
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A loaded die (simulated); A fair die (simulated); Mendel's peas; Decay counts against Poisson (simulated); A counter with dead time (simulated); Two coins (book Example 11.4); Absent days (book Example 11.2); Streaming services (book Example 11.3); Volunteer hours (book Example 11.6); Anxiety and need to succeed (book Example 11.7); A die and a coin (simulated); Living arrangements (book Example 11.8); Counselors (book Example 11.9); Post office lines (book Example 11.11); Stopwatch timings (simulated).
+**Setups in the demo:** "A loaded die (simulated)"; "A fair die (simulated)"; "Mendel's peas"; "Decay counts against Poisson (simulated)"; "A counter with dead time (simulated)"; "Two coins (book Example 11.4)"; "Absent days (book Example 11.2)"; "Streaming services (book Example 11.3)"; "Volunteer hours (book Example 11.6)"; "Anxiety and need to succeed (book Example 11.7)"; "A die and a coin (simulated)"; "Living arrangements (book Example 11.8)"; "Counselors (book Example 11.9)"; "Post office lines (book Example 11.11)"; "Stopwatch timings (simulated)".
 
 **Using the demo.**
 
@@ -54,15 +54,15 @@ with variance equal to its mean. The demo estimates μ from the data as the aver
 
 ## Procedure
 
-**A. A loaded die, 60 rolls.** In the right panel, under Setups, press **A loaded die (simulated)**. Check that the right panel says Draw set 1 (if not, press **Reset all** at the top of the page and press the setup again). Rolls is 60 and Chance of a six is 0.25. Press **Record reading** in the Readings section, then **Export to worksheet** (the rows go to Table 1), then **Clear**. Press **Simulate 1,000** once: Simulated data sets reads 1,000. Copy **Chi square χ²**, **Degrees of freedom df**, **p value** and **Simulated p value** into Table 5.
+**A. A loaded die, 60 rolls.** In the right panel, under Setups, press **"A loaded die (simulated)"**. Check that the right panel says Draw set 1 (if not, press **Reset all** at the top of the page and press the setup again). Rolls is 60 and Chance of a six is 0.25. Press **Record reading** in the Readings section, then **Export to worksheet** (the rows go to Table 1), then **Clear**. Press **Simulate 1,000** once: Simulated data sets reads 1,000. Copy **Chi square χ²**, **Degrees of freedom df**, **p value** and **Simulated p value** into Table 5.
 
 **B. The same die, 300 rolls.** Set **Rolls** to 300 (the data are drawn again and the simulation clears). Record reading, Export to worksheet (Table 2) and Clear. Press **Simulate 1,000** once and copy the four readouts into Table 5.
 
-**C. Decay counts.** Press **Decay counts against Poisson (simulated)**: 100 intervals of 1 s at 4 counts a second, no dead time. Copy **Mean count per interval**. Record reading, Export to worksheet (Table 3) and Clear. Press **Simulate 1,000** once and copy the four readouts into Table 5.
+**C. Decay counts.** Press **"Decay counts against Poisson (simulated)"**: 100 intervals of 1 s at 4 counts a second, no dead time. Copy **Mean count per interval**. Record reading, Export to worksheet (Table 3) and Clear. Press **Simulate 1,000** once and copy the four readouts into Table 5.
 
-**D. A test of independence.** Press **Volunteer hours (book Example 11.6)**. These are the book's data, not simulated. Record reading, Export to worksheet (Table 4) and Clear. Press **Simulate 1,000** once and copy the four readouts into Table 5.
+**D. A test of independence.** Press **"Volunteer hours (book Example 11.6)"**. These are the book's data, not simulated. Record reading, Export to worksheet (Table 4) and Clear. Press **Simulate 1,000** once and copy the four readouts into Table 5.
 
-**E. A counter with dead time.** Press **A counter with dead time (simulated)**: 200 intervals at 25 arrivals a second, and the counter is blind for 20 ms after each count. Copy Mean count per interval, then press **Simulate 1,000** once and copy the four readouts into the last row of Table 5.
+**E. A counter with dead time.** Press **"A counter with dead time (simulated)"**: 200 intervals at 25 arrivals a second, and the counter is blind for 20 ms after each count. Copy Mean count per interval, then press **Simulate 1,000** once and copy the four readouts into the last row of Table 5.
 
 ## Data
 
@@ -124,7 +124,7 @@ The die and the counter are simulated, so their data scatter only as random samp
 ## Questions
 
 1. Look back at your predictions in Before the lab 3. Which were right? Use parts A and B to explain why "do not reject H₀" is not the same as "H₀ is true".
-2. Mendel's peas: in the demo, press **Mendel's peas**. Mendel counted 315, 108, 101 and 32 seeds of four kinds and his theory predicts the ratio 9 : 3 : 3 : 1. The demo gives χ² = 0.47 with df = 3. What is unusual about such a small χ²? Use the p value to say how often a true model would fit this well or better.
+2. Mendel's peas: in the demo, press **"Mendel's peas"**. Mendel counted 315, 108, 101 and 32 seeds of four kinds and his theory predicts the ratio 9 : 3 : 3 : 1. The demo gives χ² = 0.47 with df = 3. What is unusual about such a small χ²? Use the p value to say how often a true model would fit this well or better.
 3. A physics student counts a source for 100 intervals and finds χ² = 11.9 with df = 6 against a Poisson distribution. Does this show the source is not random? What would you do next?
 4. Why does the test of independence use the observed row and column totals to compute the expected counts, and how does that set the df?
 

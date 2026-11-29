@@ -8,7 +8,7 @@ Textbook: OpenStax *College Physics 2e*, §20.7 (nerve conduction and electrocar
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Used here:** the Axon view with the setups Myelinated against bare, Thin bare fiber (C fiber), Below threshold, Squid giant axon and Myelin lost, and the Heart and ECG view with Normal heart, Left axis deviation and Right axis deviation. The Resting potential view is not used.
+**Used here:** the Axon view with the setups "Myelinated against bare", "Thin bare fiber (C fiber)", "Below threshold", "Squid giant axon" and "Myelin lost", and the Heart and ECG view with Normal heart, Left axis deviation and Right axis deviation. The Resting potential view is not used.
 
 **Using the demo.**
 
@@ -78,7 +78,7 @@ None for the virtual apparatus. A real ECG connects electrodes on a person's ski
 
 ## Procedure
 
-**Set up.** Open the demo with the link above: it starts in the Axon view with the setup **Myelinated against bare**. Open **Lab** (under the Readings) and tick **Blind: hide predictions**. Leave Blind ticked until Part 6 says to untick it.
+**Set up.** Open the demo with the link above: it starts in the Axon view with the setup **"Myelinated against bare"**. Open **Lab** (under the Readings) and tick **Blind: hide predictions**. Leave Blind ticked until Part 6 says to untick it.
 
 **Part 1. Myelinated against bare.** Write your prediction from Before the lab 2 if you have not. Press **Play** and watch the two impulses on the axons and on the oscilloscope. When both have passed electrode B, read **Speed Δx/Δt** for the myelinated and the bare axon in the Readouts and note them for Questions 1.
 
@@ -91,18 +91,18 @@ None for the virtual apparatus. A real ECG connects electrodes on a person's ski
 
 **Part 3. Distance and time on a bare axon.** Press **Bare** (in the Set up card). The electrodes stay where they were. Repeat Part 2 with B at about 16, 22, 28 and 33 mm, then Export to worksheet and Clear. The readings go into a second copy of the Data table.
 
-**Part 4. Speed against diameter.** Press the setup **Thin bare fiber (C fiber)**: a bare axon 1 µm across, with the electrodes at 30 % and 70 % of its length.
+**Part 4. Speed against diameter.** Press the setup **"Thin bare fiber (C fiber)"**: a bare axon 1 µm across, with the electrodes at 30 % and 70 % of its length.
 
 1. Move the **Axon diameter d** slider to 2.0 µm (the arrow keys move it one step at a time). Press **Play**, and when the Delay appears press **Record reading**. The electrodes keep their places as fractions of the axon's length, so you need not move them.
 2. Repeat at 5.0, 10, 15 and 20 µm. Export to worksheet (a third copy of the table) and Clear.
 3. Press **Myelinated** and repeat at 2.0, 5.0, 10, 15 and 20 µm. Export to worksheet (a fourth copy) and Clear.
 
-**Part 5. Threshold.** Press the setup **Below threshold**: a bare 10 µm axon given a kick of 10 mV. Press **Play** and watch the traces at A and B on the oscilloscope. Raise **Kick ΔV at the left end** by 1 mV at a time, pressing **Play** after each change, until an impulse reaches B. Note the smallest kick that fires and the peak voltage of the trace at B. Then set the kick to 40 mV, press **Play**, and note the peak at B again. Record nothing in this part; your notes go into Questions 3.
+**Part 5. Threshold.** Press the setup **"Below threshold"**: a bare 10 µm axon given a kick of 10 mV. Press **Play** and watch the traces at A and B on the oscilloscope. Raise **Kick ΔV at the left end** by 1 mV at a time, pressing **Play** after each change, until an impulse reaches B. Note the smallest kick that fires and the peak voltage of the trace at B. Then set the kick to 40 mV, press **Play**, and note the peak at B again. Record nothing in this part; your notes go into Questions 3.
 
-**Part 6. The heart's axis.** Switch to **Heart and ECG** (above the picture); the setup **Normal heart** opens. Keep Blind ticked.
+**Part 6. The heart's axis.** Switch to **Heart and ECG** (above the picture); the setup **"Normal heart"** opens. Keep Blind ticked.
 
 1. Press **Play** and watch a few beats. Press **Pause**, then press **Step** (beside Play; each press moves the paper on by 0.02 s) until a wave is being drawn and **Lead II now** reads more than 0.1 mV. Copy **Lead I now**, **Lead II now** and **Lead III now** for Questions 4.
-2. Press **Record reading**. Then press the setup **Left axis deviation** and **Record reading**, then **Right axis deviation** and **Record reading**.
+2. Press **Record reading**. Then press the setup **"Left axis deviation"** and **Record reading**, then **"Right axis deviation"** and **Record reading**.
 3. Press **Export to worksheet**: the three rows go into the ECG table below. Type each row's setup name.
 4. Untick **Blind**. Press each of the three setups again and copy the **Mean QRS axis** readout into the Axis set column.
 
@@ -137,10 +137,10 @@ One copy of this table for each of Parts 2, 3 and 4 (bare) and 4 (myelinated). T
 ## Questions
 
 1. Part 1: which impulse reached B first, and what speeds did you read? How many times faster was the myelinated one, and how does that compare with your prediction and with your answer to Analysis 1? Explain why wrapping an axon in an insulator makes the impulse faster.
-2. Press the setup **Squid giant axon** (Blind still on) and press **Play**. Read its speed. Compare it with your prediction from Analysis 2 and with the 18.8 m/s that Hodgkin and Huxley computed from their model and the 21.2 m/s they measured. Why does a squid need such a thick axon, and why are all the model's speeds lower than those of human nerve fibers?
+2. Press the setup **"Squid giant axon"** (Blind still on) and press **Play**. Read its speed. Compare it with your prediction from Analysis 2 and with the 18.8 m/s that Hodgkin and Huxley computed from their model and the 21.2 m/s they measured. Why does a squid need such a thick axon, and why are all the model's speeds lower than those of human nerve fibers?
 3. Part 5: what was the smallest kick that sent an impulse to B? What happened at B to a smaller kick? Did the 40 mV kick give a taller impulse at B than the kick just above threshold? Explain what *all or none* means, using what the sodium channels do.
 4. Part 6: give the three leads you copied at one instant. Does lead II equal lead I plus lead III? Why must that hold at every instant?
-5. Switch back to **Axon** and press the setup **Myelin lost**, in which internodes 12 to 14 have lost their myelin. Press **Play**. What happens to the impulse there? Which disease does this model, and why does a patient lose sensation or movement?
+5. Switch back to **Axon** and press the setup **"Myelin lost"**, in which internodes 12 to 14 have lost their myelin. Press **Play**. What happens to the impulse there? Which disease does this model, and why does a patient lose sensation or movement?
 
 ## Uncertainty
 

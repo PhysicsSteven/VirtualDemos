@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §15.1 and §15.2 (the solar photosphere, sun
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** four modes, chosen above the picture. Spots: A sunspot, 4,000 K; A warmer spot, 4,500 K; A darker spot, 3,800 K; The spot alone in the sky; No field: no spot. Rotation: Equator against 60°; One year of winding; If the Sun were solid. Cycle: Cycle 19, the biggest; Cycle 24; Now, cycle 25; The 1870s. Space weather: four CMEs. This worksheet uses **Cycle** and **Spots**.
+**Setups in the demo:** four modes, chosen above the picture. Spots: "A sunspot, 4,000 K"; "A warmer spot, 4,500 K"; "A darker spot, 3,800 K"; "The spot alone in the sky"; "No field: no spot". Rotation: "Equator against 60°"; "One year of winding"; "If the Sun were solid". Cycle: "Cycle 19, the biggest"; "Cycle 24"; "Now, cycle 25"; "The 1870s". Space weather: four CMEs. This worksheet uses **Cycle** and **Spots**.
 
 **Using the demo.**
 
@@ -25,7 +25,7 @@ Measure the length of the solar cycle from 130 years of sunspot counts, predict 
 
 ## Background
 
-**Sunspots.** The Sun's visible surface, the photosphere, is about 5,772 K. Sunspots are patches where bundles of strong magnetic field, thousands of times Earth's, break through the surface and choke off the boiling motions that carry heat up from below. The dark center of a spot, the umbra, is about 4,000 K (spots differ: the textbook quotes a typical 3,800 K, which the demo has as the setup **A darker spot, 3,800 K**). Each square meter of a hot surface gives off light in proportion to the fourth power of its temperature, so a cooler patch gives off
+**Sunspots.** The Sun's visible surface, the photosphere, is about 5,772 K. Sunspots are patches where bundles of strong magnetic field, thousands of times Earth's, break through the surface and choke off the boiling motions that carry heat up from below. The dark center of a spot, the umbra, is about 4,000 K (spots differ: the textbook quotes a typical 3,800 K, which the demo has as the setup **"A darker spot, 3,800 K"**). Each square meter of a hot surface gives off light in proportion to the fourth power of its temperature, so a cooler patch gives off
 
 $$\frac{\text{light from the spot}}{\text{light from the surface}} = \left(\frac{T_\text{spot}}{T_\text{surface}}\right)^4$$
 
@@ -58,9 +58,9 @@ No hazards in the virtual lab.
 2. Do the same for the minima that start cycles 15, 17, 19, 21, 23 and 25, near the years 1913, 1934, 1954, 1976, 1996 and 2019.
 3. Press **Export to worksheet**. The seven readings fill Table 1 below.
 
-**Part 2. The peaks.** Find the highest value of the smoothed curve in cycles 19, 24 and 25 (the setups **Cycle 19, the biggest**, **Cycle 24** and **Now, cycle 25** take you close; then step month by month). Type each peak's date and smoothed sunspot number into Table 2.
+**Part 2. The peaks.** Find the highest value of the smoothed curve in cycles 19, 24 and 25 (the setups **"Cycle 19, the biggest"**, **"Cycle 24"** and **"Now, cycle 25"** take you close; then step month by month). Type each peak's date and smoothed sunspot number into Table 2.
 
-**Part 3. How dark is a spot?** Choose **Spots** above the picture and press **A sunspot, 4,000 K**. In Table 3, record the **Light per m², spot ÷ surface** readout. Then tick **Cut the spot out and hang it in the night sky** and record **Spot alone, seen from Earth** (its magnitude) and **Spot ÷ full Moon**. Set the **Spot temperature** to 4,500 K (click its readout to type it) and record the same three readouts on the second row.
+**Part 3. How dark is a spot?** Choose **Spots** above the picture and press **"A sunspot, 4,000 K"**. In Table 3, record the **Light per m², spot ÷ surface** readout. Then tick **Cut the spot out and hang it in the night sky** and record **Spot alone, seen from Earth** (its magnitude) and **Spot ÷ full Moon**. Set the **Spot temperature** to 4,500 K (click its readout to type it) and record the same three readouts on the second row.
 
 The full Moon is magnitude −12.74, and in magnitudes a smaller number means brighter. Read Table 3 for the 4,000 K spot: is its magnitude above or below the Moon's, and how many times the Moon's light does it give?
 

@@ -5,7 +5,7 @@ VDI18N.add('en', 'ws/e-over-m', [
 "% error",
 "Charge to Mass Ratio of the Electron | VirtualDemos",
 "Charge to Mass Ratio of the Electron",
-"<strong>Setups in the demo:</strong> No field: a straight beam; A circle; More voltage, bigger circle; More current, smaller circle; Tilt the tube: a helix; Measure e/m (this one fills the table with seven simulated readings of its own, marked with an asterisk, so don’t use it for your own data).",
+"<strong>Setups in the demo:</strong> “No field: a straight beam”; “A circle”; “More voltage, bigger circle”; “More current, smaller circle”; “Tilt the tube: a helix”; “Measure e/m” (this one fills the table with seven simulated readings of its own, marked with an asterisk, so don’t use it for your own data).",
 "The apparatus is the PASCO SE-{#} e/m tube between a pair of Helmholtz coils, with the supplies and meters in front. The accelerating voltage \\(U\\) (labeled V on the supply) runs from {#} to {#} V in {#} V steps, and the coil current \\(I\\) from {#} to {#} A through both coils in series. The voltmeter and ammeter jitter a little, about {#} V and {#} mA, as real meters do.",
 "The tube turns in its socket by up to {#}° either way. At any angle but {#}° part of the velocity lies along the field and the beam winds into a helix.",
 "The coils have \\(N = 130\\) turns each. Their mean radius \\(a\\) is half the average of the inner and outer diameters of the winding. These open at {#} and {#} cm, which give the manual’s \\(a = 158\\) mm; measuring them yourself is a check. The demo shows \\(B/I\\) at the center and \\(B\\) from the ammeter.",

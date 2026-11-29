@@ -6,11 +6,11 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The whole story; Follow Earth; Follow Jupiter; Our solar nebula; Slow spin; Fast spin; No spin; Frost line, today's Sun; Frost line, bright young Sun; Minimum mass disk; Three times heavier disk; Gas gone early; Early planetesimal melts; Late planetesimal stays solid; Small planetesimal stays solid; Vesta sized.
+**Setups in the demo:** "The whole story"; "Follow Earth"; "Follow Jupiter"; "Our solar nebula"; "Slow spin"; "Fast spin"; "No spin"; "Frost line, today's Sun"; "Frost line, bright young Sun"; "Minimum mass disk"; "Three times heavier disk"; "Gas gone early"; "Early planetesimal melts"; "Late planetesimal stays solid"; "Small planetesimal stays solid"; "Vesta sized".
 
 **Using the demo.**
 
-- The demo opens on The whole story, which plays every step for one cloud, from the collapse to the giant impact that made the Moon (Follow Earth and Follow Jupiter keep one planet's material in view). It records no readings. The four stages beside it along the top of the picture, 1 Collapse, 2 Frost line, 3 Planets grow and 4 Iron cores, are the stages of the demo; this worksheet takes readings in the first three. Each of the other setups opens its own stage. Every stage has a 3D view (drag to turn it) and a Flat view with graphs.
+- The demo opens on "The whole story", which plays every step for one cloud, from the collapse to the giant impact that made the Moon (Follow Earth and Follow Jupiter keep one planet's material in view). It records no readings. The four stages beside it along the top of the picture, 1 Collapse, 2 Frost line, 3 Planets grow and 4 Iron cores, are the stages of the demo; this worksheet takes readings in the first three. Each of the other setups opens its own stage. Every stage has a 3D view (drag to turn it) and a Flat view with graphs.
 - **Collapse.** A cloud of gas, shown as 1400 parcels, falls toward the young Sun at its center. One parcel at the cloud's edge, on its equator, is tracked with an orange ring. The readouts give its distance from the spin axis and how long it takes to go around once. The run ends when every parcel has landed in the disk or fallen onto the Sun; To the end skips ahead.
 - **Frost line.** The disk's temperature at each distance from the Sun, and the solids that can form there. Drag the orange probe (or use its slider) to read the temperature at a distance. The Sun's brightness can be changed.
 - **Planets grow.** 900 planetesimals spread through the disk join into bigger bodies over 100 million years. Brown bodies are rocky, blue ones are icy, and gold rings mark giant planets: cores that reached 10 Earth masses while the disk still had gas. The Flat view plots each body's mass against its distance, with today's planets as gray circles.
@@ -46,13 +46,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-The demo opens on The whole story. Watch it once to see where each part fits, then choose the setup each part names before you record.
+The demo opens on "The whole story". Watch it once to see where each part fits, then choose the setup each part names before you record.
 
-**Part 1: Collapse.** (1) Choose the setup Our solar nebula; the collapse plays by itself (press Play if it does not). When the collapse ends (or after you press To the end), press Record reading. (2) Do the same with Slow spin and with Fast spin (the same cloud turning once every 16 and every 2 million years). (3) Choose No spin, watch where the tracked parcel (the orange ring) goes, and write down what happens; this one cannot be recorded. (4) Press Export to worksheet to send the three readings to the first Data table, then press Clear.
+**Part 1: Collapse.** (1) Choose the setup "Our solar nebula"; the collapse plays by itself (press Play if it does not). When the collapse ends (or after you press To the end), press Record reading. (2) Do the same with Slow spin and with Fast spin (the same cloud turning once every 16 and every 2 million years). (3) Choose "No spin", watch where the tracked parcel (the orange ring) goes, and write down what happens; this one cannot be recorded. (4) Press Export to worksheet to send the three readings to the first Data table, then press Clear.
 
-**Part 2: The frost line.** (1) Choose Frost line, today's Sun. (2) Put the probe at 1, 2, 4 and 5.2 AU in turn (where Earth, the inner asteroid belt, the outer asteroid belt and Jupiter are today) and press Record reading at each. To set a distance, drag the Probe distance r slider (or the orange probe in the picture) close to it, then click the slider and use the arrow keys until its readout shows the value (1.00 AU, 2.00 AU and so on). (3) Press Export to worksheet (the second Data table), then Clear. (4) Choose Frost line, bright young Sun, record a reading at 1 AU, then Export to worksheet and Clear.
+**Part 2: The frost line.** (1) Choose "Frost line, today's Sun". (2) Put the probe at 1, 2, 4 and 5.2 AU in turn (where Earth, the inner asteroid belt, the outer asteroid belt and Jupiter are today) and press Record reading at each. To set a distance, drag the Probe distance r slider (or the orange probe in the picture) close to it, then click the slider and use the arrow keys until its readout shows the value (1.00 AU, 2.00 AU and so on). (3) Press Export to worksheet (the second Data table), then Clear. (4) Choose "Frost line, bright young Sun", record a reading at 1 AU, then Export to worksheet and Clear.
 
-**Part 3: Planets grow.** (1) Choose Minimum mass disk; it plays by itself. When the clock reaches 100 million years (or after you press To the end), press Record reading. (2) Do the same with Three times heavier disk and with Gas gone early. (3) Press Export to worksheet (the third Data table), then Clear.
+**Part 3: Planets grow.** (1) Choose "Minimum mass disk"; it plays by itself. When the clock reaches 100 million years (or after you press To the end), press Record reading. (2) Do the same with "Three times heavier disk" and with Gas gone early. (3) Press Export to worksheet (the third Data table), then Clear.
 
 ## Data
 

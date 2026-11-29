@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §16.3 and §16.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Sweep the frequency, 200 g; Add masses at 60 Hz; Third harmonic; Unknown string, sweep; Unknown string, add masses.
+**Setups in the demo:** "Sweep the frequency, 200 g"; "Add masses at 60 Hz"; "Third harmonic"; "Unknown string, sweep"; "Unknown string, add masses".
 
 **Using the demo.**
 
@@ -44,11 +44,11 @@ On a real vibrator and pulley bench, secure the pulley, check the string's load 
 
 First open the Lab fold at the bottom of the side panel and tick Blind: hide μ and the predictions, so the Readouts panel does not give the resonance away.
 
-**Frequency scan.** Press the Sweep the frequency, 200 g setup (String B, $$L$$ = 1.20 m, 200 g hanging with the hanger). Raise the Driver frequency f from 10 Hz with the Coarse knob or the +1 Hz button, watching the Largest amplitude readout; near a peak use +0.1 Hz and −0.1 Hz to find the frequency where it is largest. Find the first five resonances, $$n$$ = 1 to 5 (check Loops seen), and press Record reading at each. Press Export to worksheet, then Clear.
+**Frequency scan.** Press the "Sweep the frequency, 200 g" setup (String B, $$L$$ = 1.20 m, 200 g hanging with the hanger). Raise the Driver frequency f from 10 Hz with the Coarse knob or the +1 Hz button, watching the Largest amplitude readout; near a peak use +0.1 Hz and −0.1 Hz to find the frequency where it is largest. Find the first five resonances, $$n$$ = 1 to 5 (check Loops seen), and press Record reading at each. Press Export to worksheet, then Clear.
 
-**Tension scan.** Press the Add masses at 60 Hz setup (String B, 1.20 m, only the 50 g hanger). Click slotted masses in the tray below the string to add them (Take off the last mass undoes one), and find the masses that give the patterns with 5, 4, 3 and 2 loops: go up in 10 g and 5 g pieces, then fine tune with 1 g and 2 g for the largest amplitude. Record each, then Export to worksheet and Clear.
+**Tension scan.** Press the "Add masses at 60 Hz" setup (String B, 1.20 m, only the 50 g hanger). Click slotted masses in the tray below the string to add them (Take off the last mass undoes one), and find the masses that give the patterns with 5, 4, 3 and 2 loops: go up in 10 g and 5 g pieces, then fine tune with 1 g and 2 g for the largest amplitude. Record each, then Export to worksheet and Clear.
 
-**Unknown string.** Press the Unknown string, sweep setup and repeat the frequency scan for $$n$$ = 1 to 4, then Export. Work out its linear density before revealing its value: once your scan is sent, choosing a named string makes the demo state the unknown string's density. Do not choose a new unknown string during a scan, because that changes the specimen.
+**Unknown string.** Press the "Unknown string, sweep" setup and repeat the frequency scan for $$n$$ = 1 to 4, then Export. Work out its linear density before revealing its value: once your scan is sent, choosing a named string makes the demo state the unknown string's density. Do not choose a new unknown string during a scan, because that changes the specimen.
 
 **Using the virtual apparatus.** Record reading stores the vibrating length, string, total suspended mass, tension, frequency and loop count for each resonance; if the loop count is wrong, correct $$n$$ in the demo's table before you export. Collect readings for one consistent scan and send them to the worksheet before clearing, so each scan has its own Data table.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §15.4, with the rotational dyn
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple pendulum; Does mass matter?; Large swings; Swinging rod; On the Moon. These are in the **Photogate lab** scene of the Pendulums demo, the scene it opens on; its other two scenes (**Exact period** and **Double pendulum**) go with the Normal Modes and Chaos worksheet.
+**Setups in the demo:** "Simple pendulum"; "Does mass matter?"; "Large swings"; "Swinging rod"; "On the Moon". These are in the **Photogate lab** scene of the Pendulums demo, the scene it opens on; its other two scenes (**Exact period** and **Double pendulum**) go with the Normal Modes and Chaos worksheet.
 
 **Using the demo.**
 
@@ -60,7 +60,7 @@ On a real bench, secure the pivot and keep people and fragile equipment out of t
 
 **Distributed mass.** Compare a uniform rod with a point bob at the same nominal length, small release angle and gravity. Use the rod's full length, not pivot to center distance, in its formula.
 
-**Using the virtual apparatus.** Press the **Simple pendulum** setup: a bob on a string on Earth (**Bob on a string** and **Earth** in the Set up card). It opens at 8°, so set **Release angle θ₀** to 5° (slider, or the θ₀ −1° and θ₀ +1° buttons). Leave **Air drag (slow decay)** unchecked and check **Blind: hide predictions and answers** (under Lab). Set lengths with the **Length L** slider and the L −1 cm and L +1 cm buttons, and the mass by clicking a bob in the Mass rack. For each trial:
+**Using the virtual apparatus.** Press the **"Simple pendulum"** setup: a bob on a string on Earth (**Bob on a string** and **Earth** in the Set up card). It opens at 8°, so set **Release angle θ₀** to 5° (slider, or the θ₀ −1° and θ₀ +1° buttons). Leave **Air drag (slow decay)** unchecked and check **Blind: hide predictions and answers** (under Lab). Set lengths with the **Length L** slider and the L −1 cm and L +1 cm buttons, and the mass by clicking a bob in the Mass rack. For each trial:
 
 1. Press **Hold at release angle** (pausing alone does not reset the motion), change the setting, then press **Release**.
 2. Wait until **Photogate period (last full swing)** shows a period, after at least three bottom crossings, and press **Record reading**.

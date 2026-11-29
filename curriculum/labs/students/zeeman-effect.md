@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§8.2 and 8.3. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Zeeman: cadmium red line (the Zeeman effect view, the subject of this worksheet); Orbit as a current loop; 3d electron in a field (the orbital magnetic moment worksheet); Stern and Gerlach, 1922; Silver at one speed; Mystery atom (the Stern–Gerlach worksheet).
+**Setups in the demo:** "Zeeman: cadmium red line" (the Zeeman effect view, the subject of this worksheet); "Orbit as a current loop"; "3d electron in a field" (the orbital magnetic moment worksheet); "Stern and Gerlach, 1922"; "Silver at one speed"; "Mystery atom" (the Stern–Gerlach worksheet).
 
 **Using the demo.**
 
@@ -53,7 +53,7 @@ No hazards in the virtual lab. Real discharge lamps run at high voltage, and som
 
 ## Procedure
 
-**Cadmium across the field.** The link opens Zeeman: cadmium red line, across the field at 1.00 T. Open Lab and tick Blind (the checkbox that starts "Blind: hide the computed moments"). Set the Field B slider (0.05 T a step) to each field from 0 to 2.00 T in steps of 0.50 T. At each one, put the cursor on the center of the component at the longest wavelength (the one furthest right), and press Record reading. Drag the cursor on the spectrum, or click it and use the arrow keys (0.01 pm a step, Shift for 0.1 pm); the Cursor shift readout shows where it is. At 1.00 T, also count the components you see on the spectrum and write the number in your answer to Question 3. Press Export to worksheet, then Clear under Readings.
+**Cadmium across the field.** The link opens "Zeeman: cadmium red line", across the field at 1.00 T. Open Lab and tick Blind (the checkbox that starts "Blind: hide the computed moments"). Set the Field B slider (0.05 T a step) to each field from 0 to 2.00 T in steps of 0.50 T. At each one, put the cursor on the center of the component at the longest wavelength (the one furthest right), and press Record reading. Drag the cursor on the spectrum, or click it and use the arrow keys (0.01 pm a step, Shift for 0.1 pm); the Cursor shift readout shows where it is. At 1.00 T, also count the components you see on the spectrum and write the number in your answer to Question 3. Press Export to worksheet, then Clear under Readings.
 
 **Along the field.** Set Field B to 1.00 T and press Along the field (beside Look). Note which components are left, and record the one at the longest wavelength.
 

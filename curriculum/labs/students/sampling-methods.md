@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§1.2 (Data, Sampling, and Va
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple random: pocket change; Stratified: 5 from each section; Cluster: two blocks of seats; Systematic: every 20th seat; Convenience: the ones by the door; Self selected: who chooses the videos?; Randomized: a coin decides; Means of skewed reaction times, n = 5; Pocket change: sums of n = 10; Uniform seconds: n = 2 makes a triangle; Bimodal commutes: n = 30; n = 1: the means are the population.
+**Setups in the demo:** "Simple random: pocket change"; "Stratified: 5 from each section"; "Cluster: two blocks of seats"; "Systematic: every 20th seat"; "Convenience: the ones by the door"; "Self selected: who chooses the videos?"; "Randomized: a coin decides"; "Means of skewed reaction times, n = 5"; "Pocket change: sums of n = 10"; "Uniform seconds: n = 2 makes a triangle"; "Bimodal commutes: n = 30"; "n = 1: the means are the population".
 
 **Using the demo.**
 
@@ -53,11 +53,11 @@ For a simple random sample of n from a population of N, the spread of x̄ is $$\
 
 ## Procedure
 
-**A. One sample by each method.** In the right panel, under Setups, press **Simple random: pocket change** (it opens the Sampling methods view with the population Coins in pockets). Press **Draw a sample** and look at who is ringed in the hall. Press each button of the **Sampling method** switch in turn (Stratified, Cluster, Systematic, Convenience) and press **Draw a sample** once for each. Write one line for each method describing where its 20 students sit.
+**A. One sample by each method.** In the right panel, under Setups, press **"Simple random: pocket change"** (it opens the Sampling methods view with the population Coins in pockets). Press **Draw a sample** and look at who is ringed in the hall. Press each button of the **Sampling method** switch in turn (Stratified, Cluster, Systematic, Convenience) and press **Draw a sample** once for each. Write one line for each method describing where its 20 students sit.
 
 **B. 100 samples by each method.** Press **Reset** (in the strip above the hall) so every method starts from zero. With **Simple random** chosen, press **Draw 100**. Then choose Stratified and press Draw 100; then Cluster, Systematic and Convenience, Draw 100 each. Each method now has exactly 100 samples (**Samples drawn** in the Readouts). Look at the five rows of dots in the lower graph. Press **Record reading** once: it records one row for each method. Press **Export to worksheet** (Table 1), then **Clear**.
 
-**C. The self selected study.** Press the setup **Self selected: who chooses the videos?** (true effect 0: the videos do nothing). Press **Run the study** and look at the hall: orange students watched. Read **Difference, this study**. Press **Run it 100 times**. Then press **Randomized** in the switch beside Self selected and press **Run it 100 times** again. Press **Record reading** (one row for each design).
+**C. The self selected study.** Press the setup **"Self selected: who chooses the videos?"** (true effect 0: the videos do nothing). Press **Run the study** and look at the hall: orange students watched. Read **Difference, this study**. Press **Run it 100 times**. Then press **Randomized** in the switch beside Self selected and press **Run it 100 times** again. Press **Record reading** (one row for each design).
 
 **D. A real effect.** Move **True effect of the videos** to 5 points and press **Record reading** again (the same studies, now with the videos adding 5 points to every score that watched). Export to worksheet (Table 2). Then tick **Show study hours** and look at the hall with the Self selected design: the inner dot of each seat is that student's study hours.
 

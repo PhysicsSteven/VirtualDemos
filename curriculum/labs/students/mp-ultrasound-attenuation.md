@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Attenuation in muscle (this worksheet): muscle of adjustable depth over 3 cm of bone, with absorption on; the echo, layer and Doppler setups of the Acoustics worksheet.
+**Setups in the demo:** "Attenuation in muscle" (this worksheet): muscle of adjustable depth over 3 cm of bone, with absorption on; the echo, layer and Doppler setups of the Acoustics worksheet.
 
 **Using the demo.**
 
@@ -44,7 +44,7 @@ No hazards in the virtual lab. The energy absorbed in tissue heats it; scanners 
 
 ## Procedure
 
-The link opens the Attenuation in muscle setup (under Setups): muscle over bone, at 2 MHz, with Absorption in the tissue checked in the Lab section. The Set up card (Transducer frequency f₀ and the Muscle depth, transducer to the bone slider) fades away while the scanner runs, and Record reading works only while it runs, so for each reading: (1) press Stop the scanner; (2) set the Muscle depth slider, using the −1 mm and +1 mm buttons to land on a whole centimeter; (3) press Start the scanner; (4) put the cursor on the peak of the bone echo, by dragging on the scanner screen and then using the cursor step buttons (±0.1 µs, ±0.01 µs) until Echo level at the cursor, under Readouts, is largest (Zoom: 20 μs around the cursor helps); (5) press Record reading.
+The link opens the "Attenuation in muscle" setup (under Setups): muscle over bone, at 2 MHz, with Absorption in the tissue checked in the Lab section. The Set up card (Transducer frequency f₀ and the Muscle depth, transducer to the bone slider) fades away while the scanner runs, and Record reading works only while it runs, so for each reading: (1) press Stop the scanner; (2) set the Muscle depth slider, using the −1 mm and +1 mm buttons to land on a whole centimeter; (3) press Start the scanner; (4) put the cursor on the peak of the bone echo, by dragging on the scanner screen and then using the cursor step buttons (±0.1 µs, ±0.01 µs) until Echo level at the cursor, under Readouts, is largest (Zoom: 20 μs around the cursor helps); (5) press Record reading.
 
 At 2 MHz record depths of 2, 6 and 10 cm, then press Export to worksheet and Clear. Choose 3.5 MHz under Transducer frequency f₀ and repeat, then 5 MHz, each series into its own copy of Table 1. At 7.5 MHz record depths of 2, 4 and 6 cm. Do not press the Setups button again between series: it resets the frequency, the depth and the cursor.
 

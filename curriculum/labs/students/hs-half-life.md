@@ -8,7 +8,7 @@ Textbook: OpenStax *Physics* (high school), §22.3, and OpenStax *College Physic
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups used here:** Coin flip nuclei and Carbon 14 dating, chosen with the buttons under Setups.
+**Setups used here:** "Coin flip nuclei" and "Carbon 14 dating", chosen with the buttons under Setups.
 
 **Using the demo.**
 
@@ -51,13 +51,13 @@ No hazards in the virtual lab. Real radioactive sources are handled only by trai
 
 ## Procedure
 
-The link at the top opens the demo with the Coin flip nuclei setup. The demo starts running as soon as it opens, and whenever you choose a setup or a number of nuclei, so before each series press **Pause** and then **Reset** to go back to $$t = 0$$.
+The link at the top opens the demo with the "Coin flip nuclei" setup. The demo starts running as soon as it opens, and whenever you choose a setup or a number of nuclei, so before each series press **Pause** and then **Reset** to go back to $$t = 0$$.
 
 **Part 1: coin flip nuclei.** Choose **400** under Nuclei, then press Pause and Reset. Press **Record reading** under Readings (this is $$t = 0$$). Press **Step** once and record a reading, and repeat until 8 steps have passed (9 readings), or until every nucleus has decayed, if that comes first (the clock then stops). Watch the Parents count after 2 steps and after 8 steps: these are the numbers to compare with your guess in Before the lab 4. Press **Export to worksheet**, then **Clear**: the readings fill the Data table.
 
 **Part 2: a bigger sample.** Choose **10,000** under Nuclei, press Pause and Reset, and repeat Part 1: record at $$t = 0$$ and after each step up to 8 steps. Press Export to worksheet, then Clear: these readings go to a second copy of the table.
 
-**Part 3: carbon 14.** Press **Carbon 14 dating** under Setups, choose 10,000 under Nuclei, and press Pause and Reset. Record a reading at $$t = 0$$. Then press **20 steps** once (each press moves the clock 2000 yr) and record, and repeat until $$t$$ = 22,000 yr (12 readings). Press Export to worksheet: these readings go to a third copy of the table, and its graph is the one for Analysis 3.
+**Part 3: carbon 14.** Press **"Carbon 14 dating"** under Setups, choose 10,000 under Nuclei, and press Pause and Reset. Record a reading at $$t = 0$$. Then press **20 steps** once (each press moves the clock 2000 yr) and record, and repeat until $$t$$ = 22,000 yr (12 readings). Press Export to worksheet: these readings go to a third copy of the table, and its graph is the one for Analysis 3.
 
 For each reading, fill in the last two columns: the fraction left $$N/N_0$$, and the number of half lives that have passed, $$t/T_{1/2}$$ (one step for the coin flips, 5700 yr for carbon 14).
 
@@ -82,7 +82,7 @@ The time unit is in the Setup column. Give $$N/N_0$$ to three decimal places and
 ## Questions
 
 1. Look back at your guesses in Before the lab 4. How many of the 400 nuclei were left after 2 steps and after 8 steps? Use the meaning of half life to explain why the sample was not gone after 2 half lives. The expected number $$N_0/2^n$$ halves again and again but never reaches zero; a real sample of 400 still runs out after some number of steps. Explain why, thinking about how many nuclei are left by then.
-2. Carbon 14 dating is used for samples up to about 50,000 yr old. Find how many half lives that is and what fraction of the carbon 14 is left. Why is it hard to date a sample much older than that with carbon 14? Why is potassium 40 used for rocks billions of years old instead?
+2. "Carbon 14 dating" is used for samples up to about 50,000 yr old. Find how many half lives that is and what fraction of the carbon 14 is left. Why is it hard to date a sample much older than that with carbon 14? Why is potassium 40 used for rocks billions of years old instead?
 
 ## Uncertainty
 

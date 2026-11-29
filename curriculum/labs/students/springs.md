@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§15.1 to 15.3. Access for fr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple harmonic motion; Hanging spring; Three kinds of damping; Resonance; Normal modes; Beats. The Sandbox has its own ready made rigs: Two in series; Two in parallel; Series and parallel; One spring; Two blocks; Start empty; and, between two walls, One block; Two blocks; Side by side; Empty track.
+**Setups in the demo:** "Simple harmonic motion"; "Hanging spring"; "Three kinds of damping"; "Resonance"; "Normal modes"; "Beats". The Sandbox has its own ready made rigs: Two in series; "Two in parallel"; "Series and parallel"; "One spring"; "Two blocks"; "Start empty"; and, between two walls, One block; "Two blocks"; "Side by side"; "Empty track".
 
 **Using the demo.**
 
@@ -55,7 +55,7 @@ Secure a real spring support and keep clear of falling masses. Do not stretch th
 
 ## Procedure
 
-**Mass scan.** Press the **Simple harmonic motion** setup (free block on a horizontal track, no damping), then open the **Lab** fold and tick **Unknown spring: hide k** (it turns Blind on). Keep the same unknown spring for the whole scan: **New unknown spring** changes the hidden $$k$$. Set the **Mass m** slider to 0.20, 0.40, 0.60, 0.80 and 1.00 kg in turn. For each, drag the block about 10 cm out and let go, wait a few oscillations, then press **Record reading**. The readout **Period, measured between upward zero crossings** (under Measurements) goes in the Automatic measured $$T$$ column, and the ruler peak in the Release amplitude column. Use the automatic periods for the main fit and square them yourself in the $$T^2$$ column; the export fills $$T^2$$ only from a stopwatch time (the demo's own graph uses stopwatch readings). If you also time with **Stopwatch** (set **Oscillations counted, N** under **Stopwatch and ruler** first), count complete oscillations and keep those results distinct. Press **Export to worksheet**, then **Clear**.
+**Mass scan.** Press the **"Simple harmonic motion"** setup (free block on a horizontal track, no damping), then open the **Lab** fold and tick **Unknown spring: hide k** (it turns Blind on). Keep the same unknown spring for the whole scan: **New unknown spring** changes the hidden $$k$$. Set the **Mass m** slider to 0.20, 0.40, 0.60, 0.80 and 1.00 kg in turn. For each, drag the block about 10 cm out and let go, wait a few oscillations, then press **Record reading**. The readout **Period, measured between upward zero crossings** (under Measurements) goes in the Automatic measured $$T$$ column, and the ruler peak in the Release amplitude column. Use the automatic periods for the main fit and square them yourself in the $$T^2$$ column; the export fills $$T^2$$ only from a stopwatch time (the demo's own graph uses stopwatch readings). If you also time with **Stopwatch** (set **Oscillations counted, N** under **Stopwatch and ruler** first), count complete oscillations and keep those results distinct. Press **Export to worksheet**, then **Clear**.
 
 **Amplitude check.** At one mass, release the block from three different distances (for example 5, 10 and 15 cm). Press **Reset peak** (under Stopwatch and ruler) before each release, so the ruler peak is that release's amplitude, and record each. Compare periods and explain any difference. Export, then clear.
 

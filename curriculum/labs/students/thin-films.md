@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §3.4 (with §1.2 and §3.1). A
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Two reflections; Soap bubble colors; Black film; Air wedge fringes; Anti reflection coating; Oil on water.
+**Setups in the demo:** "Two reflections"; "Soap bubble colors"; "Black film"; "Air wedge fringes"; "Anti reflection coating"; "Oil on water".
 
 **Using the demo.**
 
@@ -55,11 +55,11 @@ This is a virtual activity. With a real lamp and soap films, keep soap solution 
 
 Set the wavelength with the Wavelength λ₀ slider (One wavelength section, 1 nm steps). Set the thickness with the Film thickness t slider, or click the picture and press the up and down arrow keys (1 nm a press, 10 nm with Shift). Read the reflectance from the R, all reflections readout. Press Record reading for each reading, Export to worksheet at the end of each part, and Clear before the next. Before Part 1, tick **Blind: hide predictions and answers** (in the Lab section) and keep it ticked for the whole lab: it hides the brightest and darkest wavelengths, the quarter wave thickness and the fringe spacing, which are what you are finding.
 
-**Part 1: soap film, strongest reflection.** Start from the Black film setup: a soap film in air, light at normal incidence, unpolarized. It opens with the film 10 nm thick and $$\lambda_0$$ at 550 nm: before you change anything, read R, all reflections and write it in your answer to Question 1 (press Black film again if you already have). Then, for each wavelength $$\lambda_0$$ = 400, 500, 600 and 700 nm, start from a very thin film and thicken it slowly until the reflectance $$R$$ at $$\lambda_0$$ is as large as it gets (the first maximum), and record a reading there. Send the four readings to the worksheet.
+**Part 1: soap film, strongest reflection.** Start from the "Black film" setup: a soap film in air, light at normal incidence, unpolarized. It opens with the film 10 nm thick and $$\lambda_0$$ at 550 nm: before you change anything, read R, all reflections and write it in your answer to Question 1 (press "Black film" again if you already have). Then, for each wavelength $$\lambda_0$$ = 400, 500, 600 and 700 nm, start from a very thin film and thicken it slowly until the reflectance $$R$$ at $$\lambda_0$$ is as large as it gets (the first maximum), and record a reading there. Send the four readings to the worksheet.
 
-**Part 2: anti reflection coating.** Clear the readings and pick the Anti reflection coating setup (magnesium fluoride on glass, normal incidence). Set $$\lambda_0$$ = 550 nm, find the thinnest coating at which $$R$$ is least, record a reading there and send it. Then, keeping that thickness, write down $$R$$ at 450 nm and at 650 nm (no need to record them), and the reflectance of bare glass, the R with no film, normal incidence readout in the Anti reflection coating section.
+**Part 2: anti reflection coating.** Clear the readings and pick the "Anti reflection coating" setup (magnesium fluoride on glass, normal incidence). Set $$\lambda_0$$ = 550 nm, find the thinnest coating at which $$R$$ is least, record a reading there and send it. Then, keeping that thickness, write down $$R$$ at 450 nm and at 650 nm (no need to record them), and the reflectance of bare glass, the R with no film, normal incidence readout in the Anti reflection coating section.
 
-**Part 3: air wedge.** Clear the readings and pick the Air wedge fringes setup (sodium light, 589 nm, spacer 10.0 μm, slides 50 mm long). Put the probe line on the edge where the slides touch ($$x$$ = 0) and record a reading, then move it to the middle of each dark fringe in turn (where $$R$$ is least, in the readouts under Pattern). Drag the probe line, or click the picture and use the up and down arrow keys (each press adds 10 nm of gap) and record a reading at each, up to the eighth dark fringe. Send them, and type the order $$m$$ of each fringe (0 at the edge) into the last column.
+**Part 3: air wedge.** Clear the readings and pick the "Air wedge fringes" setup (sodium light, 589 nm, spacer 10.0 μm, slides 50 mm long). Put the probe line on the edge where the slides touch ($$x$$ = 0) and record a reading, then move it to the middle of each dark fringe in turn (where $$R$$ is least, in the readouts under Pattern). Drag the probe line, or click the picture and use the up and down arrow keys (each press adds 10 nm of gap) and record a reading at each, up to the eighth dark fringe. Send them, and type the order $$m$$ of each fringe (0 at the edge) into the last column.
 
 ## Data
 

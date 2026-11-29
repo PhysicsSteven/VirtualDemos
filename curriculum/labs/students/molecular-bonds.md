@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §9.1. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** NaCl molecule; Pull the ions apart (these two use the Ionic bond view); H₂ bond; H₂ spins parallel (the Covalent bond view); H₂⁺ bonding orbital; H₂⁺ antibonding orbital (the H₂⁺ orbitals view); HCl levels (the Energy levels view); HCl band; Two isotopes; Hot gas (the HCl spectrum worksheet).
+**Setups in the demo:** "NaCl molecule"; "Pull the ions apart" (these two use the Ionic bond view); "H₂ bond"; "H₂ spins parallel" (the Covalent bond view); "H₂⁺ bonding orbital"; "H₂⁺ antibonding orbital" (the H₂⁺ orbitals view); "HCl levels" (the Energy levels view); "HCl band"; "Two isotopes"; "Hot gas" (the HCl spectrum worksheet).
 
 **Using the demo.**
 
@@ -52,11 +52,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The ionic bond.** Click the NaCl molecule setup (Ionic bond view, Repulsion exponent n at 19). Set each separation exactly: click the Separation r readout (beside the slider), type the value in nm and press Enter, then press Record reading. Record the energy at separations of 0.20, 0.22, 0.236, 0.25, 0.28, 0.35, 0.40, 0.60, 0.80, 1.00 and 1.20 nm.
+**The ionic bond.** Click the "NaCl molecule" setup (Ionic bond view, Repulsion exponent n at 19). Set each separation exactly: click the Separation r readout (beside the slider), type the value in nm and press Enter, then press Record reading. Record the energy at separations of 0.20, 0.22, 0.236, 0.25, 0.28, 0.35, 0.40, 0.60, 0.80, 1.00 and 1.20 nm.
 
 **A softer repulsion.** Press Export to worksheet, then Clear. Set the Repulsion exponent n slider to 9 and record the energy at 0.22, 0.236 and 0.25 nm. Then untick Exclusion principle repulsion A/rⁿ and record the energy at 0.236, 0.20 and 0.15 nm. Export: both sets go into one new copy of the table.
 
-**The covalent bond of H₂.** Export, Clear and click the H₂ bond setup (Covalent bond view, Electron spins Opposite (bonding)). Typing each value into the Separation r readout, record the energy at separations from 0.040 to 0.100 nm in steps of 0.010 nm, then at 0.140, 0.200 and 0.280 nm. Find the minimum to 0.001 nm and record it. Then click Parallel (antibonding) under Electron spins and record the energy at 0.060, 0.074, 0.100 and 0.150 nm.
+**The covalent bond of H₂.** Export, Clear and click the "H₂ bond" setup (Covalent bond view, Electron spins Opposite (bonding)). Typing each value into the Separation r readout, record the energy at separations from 0.040 to 0.100 nm in steps of 0.010 nm, then at 0.140, 0.200 and 0.280 nm. Find the minimum to 0.001 nm and record it. Then click Parallel (antibonding) under Electron spins and record the energy at 0.060, 0.074, 0.100 and 0.150 nm.
 
 **Other molecules.** Export, Clear, and click Opposite (bonding) again. For HCl (button under Molecule), find with the Separation r slider the separation with the lowest energy (to 0.001 nm) and record it, with one more reading at twice that separation.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §1.6. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** House wall in winter (the Conduction view, the subject of this worksheet); Hot metal, cool water; Mystery block; Gas thermometer; Rod in a water bath; Water near 4 °C (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
+**Setups in the demo:** "House wall in winter" (the Conduction view, the subject of this worksheet); "Hot metal, cool water"; "Mystery block"; "Gas thermometer"; "Rod in a water bath"; "Water near 4 °C" (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
 
 **Using the demo.**
 
@@ -51,7 +51,7 @@ No hazards in the virtual lab. In a real one, the hot side of a conduction appar
 
 ## Procedure
 
-**The house wall.** Press the House wall in winter button under Setups (Conduction view: 13 mm plasterboard, 90 mm glass wool, 100 mm brick). Move the probe with the Probe position slider or by dragging it; the Probe readout gives its temperature and depth, and each arrow key press moves it 0.1 % of the wall's thickness (about 0.2 mm). Press Record reading at the inside surface (0 mm), at each boundary between layers (13 and 103 mm, as near as the slider allows), at the outside surface (203 mm), and at two or three depths inside each layer. Each row also stores the Heat flow P.
+**The house wall.** Press the "House wall in winter" button under Setups (Conduction view: 13 mm plasterboard, 90 mm glass wool, 100 mm brick). Move the probe with the Probe position slider or by dragging it; the Probe readout gives its temperature and depth, and each arrow key press moves it 0.1 % of the wall's thickness (about 0.2 mm). Press Record reading at the inside surface (0 mm), at each boundary between layers (13 and 103 mm, as near as the slider allows), at the outside surface (203 mm), and at two or three depths inside each layer. Each row also stores the Heat flow P.
 
 **Without insulation.** Press Export to worksheet and Clear, then set the Layer 2 Thickness slider (the glass wool) to 0 and repeat. Export these readings too.
 

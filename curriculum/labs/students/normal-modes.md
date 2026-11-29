@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§15.1 and 16.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** this worksheet uses the Sandbox of the Springs and Oscillations demo. Between two walls, on a level track: One block; Two blocks; Side by side; Chain of ten; Empty track. On an air table, in a plane: 3 by 3 grid; 5 by 5 grid (the number of pucks along each side can be set from 2 to 6). The link above opens the Sandbox on Chain of ten.
+**Setups in the demo:** this worksheet uses the Sandbox of the Springs and Oscillations demo. Between two walls, on a level track: One block; "Two blocks"; "Side by side"; "Chain of ten"; Empty track. On an air table, in a plane: 3 by 3 grid; 5 by 5 grid (the number of pucks along each side can be set from 2 to 6). The link above opens the Sandbox on "Chain of ten".
 
 **Using the demo.**
 

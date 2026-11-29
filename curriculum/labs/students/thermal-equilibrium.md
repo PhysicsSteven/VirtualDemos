@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§1.1, 1.4 and 1.6. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hot metal, cool water; Mystery block (these two use the Equilibrium view, the subject of this worksheet); Gas thermometer; Rod in a water bath; Water near 4 °C; House wall in winter (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
+**Setups in the demo:** "Hot metal, cool water"; "Mystery block" (these two use the Equilibrium view, the subject of this worksheet); "Gas thermometer"; "Rod in a water bath"; "Water near 4 °C"; "House wall in winter" (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
 
 **Using the demo.**
 
@@ -51,11 +51,11 @@ Hot metal blocks and hot water can burn. In a real lab use tongs and an insulate
 
 ## Procedure
 
-**Hot metal, cool water.** (1) Press the Hot metal, cool water setup (Block A is 0.50 kg of aluminum at 90 °C, Block B is 0.25 kg of water at 20 °C, joined by a 10 cm copper bar). (2) Press Record reading at $$t$$ = 0, pick the 1× speed and press Play. (3) Press Record reading about every 60 s of clock time for the first two minutes, then switch to 10× and record about every 240 s until $$T_A - T_B$$ is below about 1 °C (about 1,100 s), and once more when the two thermometers agree to 0.01 °C. Record reading works while the clock runs. (4) Press Export to worksheet.
+**Hot metal, cool water.** (1) Press the "Hot metal, cool water" setup (Block A is 0.50 kg of aluminum at 90 °C, Block B is 0.25 kg of water at 20 °C, joined by a 10 cm copper bar). (2) Press Record reading at $$t$$ = 0, pick the 1× speed and press Play. (3) Press Record reading about every 60 s of clock time for the first two minutes, then switch to 10× and record about every 240 s until $$T_A - T_B$$ is below about 1 °C (about 1,100 s), and once more when the two thermometers agree to 0.01 °C. Record reading works while the clock runs. (4) Press Export to worksheet.
 
 **A longer bar.** Press Clear. Press the setup again, set the bar's Length slider (under Bar between them) to 0.20 m, and repeat the readings at twice the spacing (every 120 s for the first four minutes, then every 480 s) until $$T_A - T_B$$ is below about 1 °C, and once more at equilibrium. Press Export to worksheet, which sends this run to a new copy of the table.
 
-**Mystery block.** (1) Press Clear, then the Mystery block setup (0.50 kg of an unknown metal at 95 °C, 0.50 kg of water at 20 °C). (2) Press Record reading at $$t$$ = 0, play it at 60× until the two temperatures agree to 0.01 °C, and record the final temperature. (3) Repeat with a different water mass (Block B Mass) or starting temperature to check your result. (4) If your specific heat sits close to two values in Table 1.3, repeat with much less water, such as 0.10 kg: the block then warms the water more, and the two metals give final temperatures you can tell apart.
+**Mystery block.** (1) Press Clear, then the "Mystery block" setup (0.50 kg of an unknown metal at 95 °C, 0.50 kg of water at 20 °C). (2) Press Record reading at $$t$$ = 0, play it at 60× until the two temperatures agree to 0.01 °C, and record the final temperature. (3) Repeat with a different water mass (Block B Mass) or starting temperature to check your result. (4) If your specific heat sits close to two values in Table 1.3, repeat with much less water, such as 0.10 kg: the block then warms the water more, and the two metals give final temperatures you can tell apart.
 
 ## Data
 
@@ -69,7 +69,7 @@ Record each body's material, mass and starting temperature, and the bar's materi
 
 ## Analysis
 
-1. Compare the final temperature of the Hot metal, cool water run with your prediction from Before the lab question 2.
+1. Compare the final temperature of the "Hot metal, cool water" run with your prediction from Before the lab question 2.
 2. Using your final temperature, work out the heat the aluminum lost and the heat the water gained. How well do they agree?
 3. Fit $$\ln(T_A - T_B)$$ against $$t$$. From the slope find the time constant $$\tau$$, and compare it with $$\tau$$ worked out from the formula in the Background (the bar is 2.00 cm across).
 4. Find $$\tau$$ for the longer bar the same way. By what factor did it change, and why?
@@ -78,7 +78,7 @@ Record each body's material, mass and starting temperature, and the bar's materi
 ## Questions
 
 1. A thermometer is put in a cup of coffee. Why must you wait before reading it, and what is the thermometer in equilibrium with when you do?
-2. Look back at your guess in Before the lab 1 and at the final temperature of your Hot metal, cool water run. Which body's temperature changed more? Explain why from $$mc$$ for each body and the heat each gave or took, and use the same idea to say why coastal towns have milder temperature swings than inland towns.
+2. Look back at your guess in Before the lab 1 and at the final temperature of your "Hot metal, cool water" run. Which body's temperature changed more? Explain why from $$mc$$ for each body and the heat each gave or took, and use the same idea to say why coastal towns have milder temperature swings than inland towns.
 
 ## Uncertainty
 

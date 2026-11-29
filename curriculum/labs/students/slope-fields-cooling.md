@@ -8,7 +8,7 @@ Textbook: OpenStax *Calculus*, Vol. 2, §§4.1 to 4.4 (differential equations, d
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Newton's cooling: a cup of coffee; Radioactive decay; A capacitor discharging (RC); A capacitor charging (RC); Falling with linear drag; A skydiver: quadratic drag; Logistic growth; Logistic growth with harvesting; Overdamped motion in a double well; dy/dt = t − y: isoclines; Euler's method and the number e; Mystery: a cooling cup; Mystery: a growing culture.
+**Setups in the demo:** "Newton's cooling: a cup of coffee"; "Radioactive decay"; "A capacitor discharging (RC)"; "A capacitor charging (RC)"; "Falling with linear drag"; "A skydiver: quadratic drag"; "Logistic growth"; "Logistic growth with harvesting"; "Overdamped motion in a double well"; "dy/dt = t − y: isoclines"; "Euler's method and the number e"; "Mystery: a cooling cup"; "Mystery: a growing culture".
 
 **Using the demo.**
 
@@ -16,7 +16,7 @@ Textbook: OpenStax *Calculus*, Vol. 2, §§4.1 to 4.4 (differential equations, d
 - The orange dot is the start point (t₀, y₀). Type it in the **Start point** card (t₀ and y₀), drag the dot, or click the field to start a new curve there. The orange curve is the accurate solution through the start point; the dashed line with dots is Euler's method with the **Step size h** in the **Euler's method** card, taken in whole steps up to **Run to t**. **Play** draws Euler's steps one at a time; **Step** takes one.
 - The Readouts show the equation, the start point and **Slope there, dy/dt** (the slope of the field at the start point), then Euler's last step: **Euler ends at t**, **Euler y there**, **Accurate y there** and **Error, Euler − accurate**.
 - The strip at the right of the picture is the phase line, drawn when f depends on y only: arrows show whether y rises or falls, a filled dot is a stable equilibrium, an open dot an unstable one.
-- The mystery setups hide the equation: the field is drawn from a model with values you do not know, picked at random when the page opens (or when you press **New mystery**). The cup's dots and the **Thermometer readings (simulated)** readout are readings every 5 minutes, simulated from the same model and rounded to 0.1 °C.
+- The mystery setups hide the equation: the field is drawn from a model with values you do not know, picked at random when the page opens (or when you press **"New mystery"**). The cup's dots and the **Thermometer readings (simulated)** readout are readings every 5 minutes, simulated from the same model and rounded to 0.1 °C.
 - **Record reading** stores the setup, the start point, the slope there, h, and Euler's last step with the accurate value and the error. **Export to worksheet** fills the Data tables below; **Clear** starts a new series.
 - These are computed values, not measurements: the accurate solution is good to about ten significant figures.
 
@@ -52,15 +52,15 @@ Now the slope is a parabola in P. It is zero at P = 0 (unstable) and at P = K (s
 
 ## Procedure
 
-**A. The mystery cup.** In the right panel, under Setups, press **Mystery: a cooling cup**. Do not press **New mystery** after this, or the cup changes. In the **Start point** card under the picture, type t₀ = 0 and y₀ = 90 (press Enter or click away after typing), then press **Record reading** in the Readings section. Repeat with y₀ = 80, 70, 60, 50, 40 and 30, recording each time; **Slope there, dy/dt** in the Readouts is the slope you are reading. Press **Export to worksheet** (the readings go to Table 1), then **Clear**. Copy the 40 min value from the **Thermometer readings (simulated)** readout into your notes.
+**A. The mystery cup.** In the right panel, under Setups, press **"Mystery: a cooling cup"**. Do not press **"New mystery"** after this, or the cup changes. In the **Start point** card under the picture, type t₀ = 0 and y₀ = 90 (press Enter or click away after typing), then press **Record reading** in the Readings section. Repeat with y₀ = 80, 70, 60, 50, 40 and 30, recording each time; **Slope there, dy/dt** in the Readouts is the slope you are reading. Press **Export to worksheet** (the readings go to Table 1), then **Clear**. Copy the 40 min value from the **Thermometer readings (simulated)** readout into your notes.
 
-**B. Your model of the cup.** After you have done Analysis 1 (the fit of Table 1), type your model into the dy/dt = box, with your values of k and the room temperature, for example `-0.06(y - 22)`. The dots stay. Type t₀ = 0 and y₀ = 92 in the Start point card and 40 in **Run to t**, and read **Accurate y there** in the Readouts (your model's temperature at 40 min). Write it down beside the thermometer reading at 40 min. Press **Mystery: a cooling cup** again to bring the hidden field back.
+**B. Your model of the cup.** After you have done Analysis 1 (the fit of Table 1), type your model into the dy/dt = box, with your values of k and the room temperature, for example `-0.06(y - 22)`. The dots stay. Type t₀ = 0 and y₀ = 92 in the Start point card and 40 in **Run to t**, and read **Accurate y there** in the Readouts (your model's temperature at 40 min). Write it down beside the thermometer reading at 40 min. Press **"Mystery: a cooling cup"** again to bring the hidden field back.
 
-**C. The mystery culture.** Press **Mystery: a growing culture**. In the Start point card type t₀ = 0 and y₀ = 10, and press **Record reading**. Repeat for y₀ = 30, 50, 70, 90, 110, 130, 150, 170 and 190. Export to worksheet (Table 2), then Clear. Look at the phase line: write down where its filled dot sits on the y axis.
+**C. The mystery culture.** Press **"Mystery: a growing culture"**. In the Start point card type t₀ = 0 and y₀ = 10, and press **Record reading**. Repeat for y₀ = 30, 50, 70, 90, 110, 130, 150, 170 and 190. Export to worksheet (Table 2), then Clear. Look at the phase line: write down where its filled dot sits on the y axis.
 
 **D. The culture's S curve.** Still on the mystery culture, type t₀ = 0 and y₀ = 5, and set **Step size h** to 0.5. Type **Run to t** = 2 and record a reading. Repeat for Run to t = 4, 6, 8, 10, 12, 14, 16, 18 and 20. Each row's accurate y is the culture at that time. Export to worksheet (Table 3), then Clear.
 
-**E. Euler's step size.** Press **Newton's cooling: a cup of coffee** (h = 5 min, Run to t = 30). Press **Play** and watch the steps follow the field. Press **Record reading**. Press **Halve h** and record again; repeat until h = 0.625 min (four readings). Export to worksheet (Table 4).
+**E. Euler's step size.** Press **"Newton's cooling: a cup of coffee"** (h = 5 min, Run to t = 30). Press **Play** and watch the steps follow the field. Press **Record reading**. Press **Halve h** and record again; repeat until h = 0.625 min (four readings). Export to worksheet (Table 4).
 
 ## Data
 

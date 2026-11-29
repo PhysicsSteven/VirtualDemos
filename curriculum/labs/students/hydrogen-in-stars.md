@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.4 (Bohr's model of the hydr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Cool M star, 3000 K; M star, 3500 K; The Sun, 5772 K; A star, 9500 K; B star, 20,000 K. This worksheet uses the **Hydrogen in stars** mode.
+**Setups in the demo:** "Cool M star, 3000 K"; "M star, 3500 K"; "The Sun, 5772 K"; "A star, 9500 K"; "B star, 20,000 K". This worksheet uses the **Hydrogen in stars** mode.
 
 **Using the demo.**
 

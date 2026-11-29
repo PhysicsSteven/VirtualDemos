@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§11.6 and 11.7. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hubble's law today; Half the size; Matter only universe (these three use the Expansion view, the subject of this worksheet); Proton pairs stop; Atoms form (the Thermal history worksheet); First three minutes (the Helium worksheet); Glow at decoupling; Microwave sky today (the Microwave background view).
+**Setups in the demo:** "Hubble's law today"; "Half the size"; "Matter only universe" (these three use the Expansion view, the subject of this worksheet); "Proton pairs stop"; "Atoms form" (the Thermal history worksheet); "First three minutes" (the Helium worksheet); "Glow at decoupling"; "Microwave sky today" (the Microwave background view).
 
 **Using the demo.**
 
@@ -59,13 +59,13 @@ No hazards in the virtual lab.
 
 Open the Lab section and check Blind before you start, so the readouts do not give the speeds, H or the ages. Each press of Record reading stores five rows, one for each marked galaxy A to E. Step the time with the −0.1 Gyr, +0.1 Gyr and Today buttons on the model universe card (beside Model and the Time from today t slider).
 
-**Today, from the Milky Way.** The link opens the Hubble's law today setup (Planck ΛCDM, home the Milky Way, t = 0). Press Record reading, press +0.1 Gyr and press Record reading again. Press Export to worksheet (ten rows).
+**Today, from the Milky Way.** The link opens the "Hubble's law today" setup (Planck ΛCDM, home the Milky Way, t = 0). Press Record reading, press +0.1 Gyr and press Record reading again. Press Export to worksheet (ten rows).
 
 **From another galaxy.** Press Clear, press Today, and click any other galaxy in the picture to make it home. Record at t = 0 and t = +0.1 Gyr as before, and export to a new copy of the table.
 
 **Other universes.** Press Clear and Today, choose Matter only under Model, and record at t = 0 and t = +0.1 Gyr; export. Then do the same for Empty. Each goes to its own copy.
 
-**The past.** Clear, press the Half the size setup (Planck ΛCDM, about 7.95 Gyr ago), record at that time, press +0.1 Gyr and record again; export.
+**The past.** Clear, press the "Half the size" setup (Planck ΛCDM, about 7.95 Gyr ago), record at that time, press +0.1 Gyr and record again; export.
 
 Before you turn Blind off, write down your own estimate of each model's age from your slopes. Then uncheck Blind, choose each model under Model and note the Age today readout.
 

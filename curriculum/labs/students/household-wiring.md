@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §10.6. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A lamp; Toaster and kettle; Short circuit; Worn cord, grounded case; No ground, dry hand; No ground, wet hand.
+**Setups in the demo:** "A lamp"; "Toaster and kettle"; "Short circuit"; "Worn cord, grounded case"; "No ground, dry hand"; "No ground, wet hand".
 
 **Using the demo.** One 120 V branch circuit runs from the service panel to a kitchen outlet in three wires: hot, neutral and ground. Appliances (a 100 W lamp, a 1200 W toaster, a 1500 W kettle and a 1500 W space heater) plug in from the Appliances list. Wiring sets the copper wire (14 or 12 gauge), the breaker (15, 20 or 30 A), the length of the run, a GFCI outlet and whether the ground wire is connected. Faults and people adds a fault (hot touching neutral, or hot touching the toaster's metal case), a person touching the case with dry or wet skin, and a button to reset the breaker and the GFCI. Readouts show the currents in each wire and through the person, the voltage at the outlet, the power and the heat in the wire. Blind hides the currents and what the protection will do until a device trips.
 
@@ -44,13 +44,13 @@ Never open a service panel or work on household wiring; this lab is done entirel
 
 Before each part, predict what the currents will be and whether the breaker or the GFCI will trip. Then measure.
 
-**Part 1: appliances in parallel.** Press the A lamp setup (it sets 15 m of 14 gauge wire and a 15 A breaker). Turn appliances on and off with the buttons under Appliances (120 V ratings), and press Record reading with the lamp alone, the toaster alone, the lamp and the toaster together, and the toaster and the kettle together. Each reading stores the currents, the outlet voltage and the power.
+**Part 1: appliances in parallel.** Press the "A lamp" setup (it sets 15 m of 14 gauge wire and a 15 A breaker). Turn appliances on and off with the buttons under Appliances (120 V ratings), and press Record reading with the lamp alone, the toaster alone, the lamp and the toaster together, and the toaster and the kettle together. Each reading stores the currents, the outlet voltage and the power.
 
 **Part 2: the wires.** With Space heater 1500 W the only appliance on, record the outlet voltage and the heat in the wire with 14 gauge wire and the Wire run, panel to outlet slider at 5, 10, 15, 20 and 30 m, then with the 12 gauge button pressed at 30 m.
 
-**Part 3: sizing the breaker.** Press the Toaster and kettle setup (15 m of 14 gauge wire) and record with the 15 A, 20 A and 30 A breaker buttons under Wiring; the Protection column says which trip. Then record with 12 gauge wire and the 20 A breaker.
+**Part 3: sizing the breaker.** Press the "Toaster and kettle" setup (15 m of 14 gauge wire) and record with the 15 A, 20 A and 30 A breaker buttons under Wiring; the Protection column says which trip. Then record with 12 gauge wire and the 20 A breaker.
 
-**Part 4: faults.** Record one reading in each fault setup: Short circuit; Worn cord, grounded case (the person already touches the case); No ground, dry hand; No ground, wet hand; and No ground, wet hand again with GFCI outlet ticked under Wiring.
+**Part 4: faults.** Record one reading in each fault setup: "Short circuit"; "Worn cord, grounded case" (the person already touches the case); "No ground, dry hand"; "No ground, wet hand"; and "No ground, wet hand" again with GFCI outlet ticked under Wiring.
 
 **Using the virtual apparatus.** A tripped breaker or GFCI stays open until you press Reset the breaker and GFCI (in the Faults and people fold); press it before each new reading. A reading taken after a trip records the currents just before the device opened. Blind hides the currents until something trips, so leave Blind: hide predictions and answers unticked to record. Press Export to worksheet, then Clear, at the end of each part, so each part gets its own copy of the Data table.
 

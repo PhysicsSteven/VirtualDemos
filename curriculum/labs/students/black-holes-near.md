@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §13.7 (Einstein's theory of gr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Einstein ring; Two images; Microlensing event; Close to a stellar black hole; Sagittarius A\*; M87\*.
+**Setups in the demo:** "Einstein ring"; "Two images"; "Microlensing event"; "Close to a stellar black hole"; "Sagittarius A\*"; "M87\*".
 
 **Using the demo.**
 
@@ -55,9 +55,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Clocks near a stellar black hole.** Press the **Close to a stellar black hole** setup (Near the hole view, 10 $$M_\odot$$). With the **Distance from the center r** slider, record readings at six distances from 1.1 $$r_s$$ out to 100 $$r_s$$: 1.1, 2, 3, 5, 10 and 100 $$r_s$$. Export to worksheet and Clear. Then, at any one distance, set **Mass M** to five values from about 1 $$M_\odot$$ to $$10^{9}$$ $$M_\odot$$ (for example 1, 100, $$10^4$$, $$10^6$$ and $$10^9$$; keep $$10^6$$, the black hole of Before the lab 4) and record one reading at each, for the stretch at the horizon. Export these too, then Clear.
+**Clocks near a stellar black hole.** Press the **"Close to a stellar black hole"** setup (Near the hole view, 10 $$M_\odot$$). With the **Distance from the center r** slider, record readings at six distances from 1.1 $$r_s$$ out to 100 $$r_s$$: 1.1, 2, 3, 5, 10 and 100 $$r_s$$. Export to worksheet and Clear. Then, at any one distance, set **Mass M** to five values from about 1 $$M_\odot$$ to $$10^{9}$$ $$M_\odot$$ (for example 1, 100, $$10^4$$, $$10^6$$ and $$10^9$$; keep $$10^6$$, the black hole of Before the lab 4) and record one reading at each, for the stretch at the horizon. Export these too, then Clear.
 
-**The shadow.** Press the **M87\*** setup (Ray traced view). With the **Observer distance r<sub>o</sub>** slider, record the view from five distances from 2 $$r_s$$ out to 100 $$r_s$$: 2, 5, 10, 20 and 100 $$r_s$$, and export the readings to the worksheet.
+**The shadow.** Press the **"M87\*"** setup (Ray traced view). With the **Observer distance r<sub>o</sub>** slider, record the view from five distances from 2 $$r_s$$ out to 100 $$r_s$$: 2, 5, 10, 20 and 100 $$r_s$$, and export the readings to the worksheet.
 
 ## Data
 

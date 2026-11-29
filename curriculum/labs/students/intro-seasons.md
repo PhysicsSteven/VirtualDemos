@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** June solstice; December solstice; Equinox; No tilt; Uranus like tilt; Arctic summer.
+**Setups in the demo:** "June solstice"; "December solstice"; "Equinox"; "No tilt"; "Uranus like tilt"; "Arctic summer".
 
 **Using the demo.**
 
@@ -42,11 +42,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The year at Ruston.** Press Pause. Leave Observer latitude at 32.5° N and Axial tilt ε at 23.44° (where the demo opens). Set the Date slider to each of these six dates and press Record reading each time: January 3 (day 3), March 21 (day 80), June 21 (day 172), July 4 (day 185), September 21 (day 264) and December 21 (day 355). The Date readout shows the date and day number; drag close, then use the arrow keys to move one day at a time. Press Export to worksheet, then Clear.
+**The year in Ruston.** Press Pause. Leave Observer latitude at 32.5° N and Axial tilt ε at 23.44° (where the demo opens). Set the Date slider to each of these six dates and press Record reading each time: January 3 (day 3), March 21 (day 80), June 21 (day 172), July 4 (day 185), September 21 (day 264) and December 21 (day 355). The Date readout shows the date and day number; drag close, then use the arrow keys to move one day at a time. Press Export to worksheet, then Clear.
 
-**Distance alone.** Choose the setup No tilt, which sets Axial tilt ε to 0° and keeps 32.5° N. Set the Date slider to the same six dates and press Record reading each time, then press Export to worksheet and Clear.
+**Distance alone.** Choose the setup "No tilt", which sets Axial tilt ε to 0° and keeps 32.5° N. Set the Date slider to the same six dates and press Record reading each time, then press Export to worksheet and Clear.
 
-**Around the world on June 21.** Choose the setup June solstice (it puts the tilt back to 23.44°). Without changing the date, set the Observer latitude slider to 70° S, 30° S, 0° (the equator), 32.5° N and 70° N, pressing Record reading at each, then press Export to worksheet.
+**Around the world on June 21.** Choose the setup "June solstice" (it puts the tilt back to 23.44°). Without changing the date, set the Observer latitude slider to 70° S, 30° S, 0° (the equator), 32.5° N and 70° N, pressing Record reading at each, then press Export to worksheet.
 
 ## Data
 
@@ -59,18 +59,18 @@ No hazards in the virtual lab.
 ## Analysis
 
 1. On which date was Earth closest to the Sun, and on which was it farthest? Was your guess in Before the lab 1 right?
-2. For the year at Ruston, how many degrees higher is the noon Sun on June 21 than on December 21? Compare with your answer to Before the lab 2.
+2. For the year in Ruston, how many degrees higher is the noon Sun on June 21 than on December 21? Compare with your answer to Before the lab 2.
 3. How many more hours of daylight does Ruston get on June 21 than on December 21?
-4. For the year at Ruston, divide the daily sunlight on June 21 by the daily sunlight on December 21. How many times more sunlight does Ruston get in June?
+4. For the year in Ruston, divide the daily sunlight on June 21 by the daily sunlight on December 21. How many times more sunlight does Ruston get in June?
 5. For the distance alone series, divide the daily sunlight on January 3 by the daily sunlight on July 4. Compare with your answer to Before the lab 3.
 6. Compare your ratios from Analysis 4 and 5. Which effect is bigger, the tilt or the distance? By about how many times?
 7. On June 21, where on Earth is the noon Sun highest, of the five places you measured? Which places have 24 hours of daylight, and which have none?
 
 ## Questions
 
-1. Look at your January 3 and July 4 readings at Ruston. On which date was Earth closer to the Sun, and on which did Ruston get more daily sunlight? How did your second guess in Before the lab 1 do? Use the tilt and Why height matters to explain the difference. If distance caused the seasons, what season would Australia have in January? What does it actually have, and what does that tell you?
+1. Look at your January 3 and July 4 readings in Ruston. On which date was Earth closer to the Sun, and on which did Ruston get more daily sunlight? How did your second guess in Before the lab 1 do? Use the tilt and Why height matters to explain the difference. If distance caused the seasons, what season would Australia have in January? What does it actually have, and what does that tell you?
 2. Use your readings at 30° S and 32.5° N on June 21 to explain why the two hemispheres have opposite seasons.
-3. The longest day at Ruston is in June, but the hottest weather usually comes in July and August. The demo shows sunlight, not temperature. What could explain the delay?
+3. The longest day in Ruston is in June, but the hottest weather usually comes in July and August. The demo shows sunlight, not temperature. What could explain the delay?
 4. Shine a flashlight straight down on a sheet of paper, then tilt the paper. Use what happens to the bright spot to explain why a low Sun warms the ground less than a high Sun.
 
 ## Uncertainty

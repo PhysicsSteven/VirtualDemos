@@ -69,13 +69,13 @@ Skydiving is done only with training, approved equipment and a qualified instruc
 
 Open the **Lab** fold and tick **Blind: hide predictions and answers** before you start. To take a reading at an exact time, leave the fall paused, use the 1 s step under **Time**, and press the **Step** button beside Jump until the clock shows that time; then press **Record reading** (it works only while paused). Record reading fills $$t$$, $$y$$, $$v$$ and $$a$$; you work out $$v^2$$ and $$D$$. Press **Export to worksheet** after each part, then **Clear** before the next part, so each part gets its own copy of the table.
 
-**Part 1: spread eagle.** Press the **Spread eagle** setup: an 85 kg skydiver jumps spread eagle from 4000 m in uniform air. Record a reading at $$t = 0$$, then every 1 s up to 6 s, then at 8, 10, 12, 20 and 30 s.
+**Part 1: spread eagle.** Press the **"Spread eagle"** setup: an 85 kg skydiver jumps spread eagle from 4000 m in uniform air. Record a reading at $$t = 0$$, then every 1 s up to 6 s, then at 8, 10, 12, 20 and 30 s.
 
-**Part 2: head first, then spread eagle.** Press the **Head first** setup: a 75 kg skydiver jumps head first from 4000 m in uniform air. Record a reading at $$t = 0$$, 10, 20 and 30 s. Right after the 30 s reading press the **Spread eagle** button under the picture (not the setup), then record at 32, 34, 36 and 40 s.
+**Part 2: head first, then spread eagle.** Press the **"Head first"** setup: a 75 kg skydiver jumps head first from 4000 m in uniform air. Record a reading at $$t = 0$$, 10, 20 and 30 s. Right after the 30 s reading press the **"Spread eagle"** button under the picture (not the setup), then record at 32, 34, 36 and 40 s.
 
-**Part 3: coffee filters.** Press the **One coffee filter** setup (released 2.00 m above the motion detector), press **Drop**, and press Record reading after it lands. Set **Filters stacked n** on the Set up card to 2, 4 and 6 in turn, keeping **Release height above the detector** at 2.00 m, and repeat. This series goes into the Coffee filters table.
+**Part 3: coffee filters.** Press the **"One coffee filter"** setup (released 2.00 m above the motion detector), press **Drop**, and press Record reading after it lands. Set **Filters stacked n** on the Set up card to 2, 4 and 6 in turn, keeping **Release height above the detector** at 2.00 m, and repeat. This series goes into the Coffee filters table.
 
-**Part 4: thin air.** Press the **Thin air, from 10 km** setup: an 85 kg skydiver jumps spread eagle from 10,000 m into air that thins with height. Record a reading every 10 s from $$t = 0$$ to 60 s, and find the highest speed and when it comes from your readings.
+**Part 4: thin air.** Press the **"Thin air, from 10 km"** setup: an 85 kg skydiver jumps spread eagle from 10,000 m into air that thins with height. Record a reading every 10 s from $$t = 0$$ to 60 s, and find the highest speed and when it comes from your readings.
 
 ## Data
 

@@ -51,7 +51,7 @@ No hazards in the virtual lab. With real launchers, wear eye protection and neve
 
 ## Procedure
 
-The link at the top opens the Projectile Range demo. Under Air, press **Off** beside Air resistance, and keep it off for the whole worksheet. In the Lab fold, tick **Blind: hide predictions and answers**. To set a slider exactly, use the arrow keys on it after clicking it.
+The link at the top opens the "Projectile Range" demo. Under Air, press **Off** beside Air resistance, and keep it off for the whole worksheet. In the Lab fold, tick **Blind: hide predictions and answers**. To set a slider exactly, use the arrow keys on it after clicking it.
 
 **Part 1: a sideways launch.** Set Launch speed v₀ to 10 m/s, Launch angle θ to 0° and Launch height to 10.0 m, and press **Launch**. Under Measure, press **0.2 s** beside Dot interval. Press **Earlier dot** until the cursor sits at the launch ($$t$$ = 0.00 s), then press **Record reading**. Press **Later dot** and record, and repeat for every dot up to the last one before the ball lands (8 readings). Press **Export to worksheet**, then **Clear**: the readings fill the Data table. Fill in the last two columns: $$t^2$$, and the distance fallen $$y_0 - y$$.
 

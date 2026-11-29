@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.3 and 10.7. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Absorption coefficient (the subject of this worksheet); Energy calibration; Unknown source (the Calibrating a Detector worksheet); Compton edge and backscatter; Activity against the standard; Photoelectric absorption.
+**Setups in the demo:** "Absorption coefficient" (the subject of this worksheet); "Energy calibration"; "Unknown source" (the Calibrating a Detector worksheet); "Compton edge and backscatter"; "Activity against the standard"; "Photoelectric absorption".
 
 **Using the demo.**
 
@@ -51,7 +51,7 @@ No hazards in the virtual lab. Lead is toxic if swallowed: wash your hands after
 
 ## Procedure
 
-**Lead.** The link opens the Absorption coefficient setup: cesium 137 at 5 cm, a region of interest on the 661.7 keV photopeak, Preset live at 60 s and the Attenuation plot chosen under Analysis. For each reading: (1) choose the lead under Lead in the stack (mg/cm²), (2) press Clear beside Acquire to empty the spectrum, (3) press Acquire and wait until it stops at 60 s of live time (×100 is quicker), and (4) press Record reading under Readings. Take the first reading with no sheet pressed, then at about 1.1, 2.1, 3.4, 5.5, 7.4, 9.4, 10.8, 12.9 and 14.0 g/cm². The sheets are 1124, 2066, 3448 and 7367 mg/cm², and pressing a sheet adds it to the stack: 5.5 is 2066 + 3448, 9.4 is 2066 + 7367, 10.8 is 3448 + 7367, 12.9 is 2066 + 3448 + 7367, and 14.0 is all four.
+**Lead.** The link opens the "Absorption coefficient" setup: cesium 137 at 5 cm, a region of interest on the 661.7 keV photopeak, Preset live at 60 s and the Attenuation plot chosen under Analysis. For each reading: (1) choose the lead under Lead in the stack (mg/cm²), (2) press Clear beside Acquire to empty the spectrum, (3) press Acquire and wait until it stops at 60 s of live time (×100 is quicker), and (4) press Record reading under Readings. Take the first reading with no sheet pressed, then at about 1.1, 2.1, 3.4, 5.5, 7.4, 9.4, 10.8, 12.9 and 14.0 g/cm². The sheets are 1124, 2066, 3448 and 7367 mg/cm², and pressing a sheet adds it to the stack: 5.5 is 2066 + 3448, 9.4 is 2066 + 7367, 10.8 is 3448 + 7367, 12.9 is 2066 + 3448 + 7367, and 14.0 is all four.
 
 **Distance.** Press Export to worksheet, then Clear under Readings. Unpress every lead sheet and press Distance under Analysis. Set the Source to detector face, d slider to 3, 5, 7, 10, 14, 20 and 30 cm in turn, and at each take a 60 s reading as in steps 2 to 4 above. Export them.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§6.1–6.4. Access for free 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Charge inside; Charge outside; Dipole inside; Uniform sphere; Line of charge; Plane of charge.
+**Setups in the demo:** "Charge inside"; "Charge outside"; "Dipole inside"; "Uniform sphere"; "Line of charge"; "Plane of charge".
 
 **Using the demo.**
 
@@ -52,11 +52,11 @@ For a real electrostatics bench, follow the instructor's high voltage and discha
 
 ## Procedure
 
-**Shape and position.** Press the Charge inside setup (one +1 nC charge). Press Sphere, Box and Cylinder under Gaussian surface in turn and press Record reading for each, keeping the charge clearly inside. Then click the charge, type a new x and y (in cm) in its boxes under Charges to move it away from the center (still inside), and record the three shapes again. Predict flux before consulting a theoretical readout.
+**Shape and position.** Press the "Charge inside" setup (one +1 nC charge). Press Sphere, Box and Cylinder under Gaussian surface in turn and press Record reading for each, keeping the charge clearly inside. Then click the charge, type a new x and y (in cm) in its boxes under Charges to move it away from the center (still inside), and record the three shapes again. Predict flux before consulting a theoretical readout.
 
 **Size.** Press Pause, click the charge and type 0 in its x and y boxes, and press Sphere. Read Numerical ∮E·dA over the 3D surface (in the Gauss's law fold) with the Radius R slider (under Gaussian surface) at 6.0 cm and again at 12.0 cm, and write both in your answer to Question 2. Set R back to 6.0 cm.
 
-**Superposition.** Press the Dipole inside setup, click each charge and set it with the Selected charge q slider so the two are +2 nC and −1 nC, both inside the same surface. Record flux. Move only the negative charge outside (type its x and y) and repeat. Then set the charges to +1 nC and −1 nC and record with both inside and with both outside. Each reading stores every charge's position, so the table holds what you need to reconstruct them.
+**Superposition.** Press the "Dipole inside" setup, click each charge and set it with the Selected charge q slider so the two are +2 nC and −1 nC, both inside the same surface. Record flux. Move only the negative charge outside (type its x and y) and repeat. Then set the charges to +1 nC and −1 nC and record with both inside and with both outside. Each reading stores every charge's position, so the table holds what you need to reconstruct them.
 
 **Symmetry.** Press Symmetry above the picture, then Sphere and Ball under Charge distribution. Set Total charge Q and Sphere radius R, move the Gaussian radius r slider to several radii inside and outside, and press Record reading (under Readings in Symmetry) at each: it stores r, $$Q_{\rm enc}$$, $$Q_{\rm enc}/\varepsilon_0$$ and the field $$E$$ from the Result line of Gauss's law, step by step. Press Export to worksheet, then Clear. Then press Conductor, keep the same $$Q$$ and $$R$$, repeat at the same radii, and export again. Use the conductor's one sided surface limits rather than assigning one field value to the ideal charged surface (§6.4).
 

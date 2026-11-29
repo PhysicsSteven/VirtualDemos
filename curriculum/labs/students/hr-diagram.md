@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.1 (blackbody radiation and 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The Sun; Red dwarf; Sirius A; Massive star; White dwarf cooling; Cluster; Nearest and brightest.
+**Setups in the demo:** "The Sun"; "Red dwarf"; "Sirius A"; "Massive star"; "White dwarf cooling"; "Cluster"; "Nearest and brightest".
 
 **Using the demo.**
 
@@ -45,9 +45,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The main sequence.** Press the **The Sun** setup. Set the **Initial mass** slider (a log scale; the arrow keys give fine steps) to eight masses from 0.5 to 25 $$M_\odot$$, roughly evenly spaced on the log scale: 0.5, 0.7, 1, 1.9, 3, 5, 12 and 25. At each, move the **Life stage** slider all the way left, so the **Age** readout is 0 and **Time left in phase** is the whole main sequence lifetime, and press **Record reading**. Press **Export to worksheet**, then **Clear**.
+**The main sequence.** Press the **"The Sun"** setup. Set the **Initial mass** slider (a log scale; the arrow keys give fine steps) to eight masses from 0.5 to 25 $$M_\odot$$, roughly evenly spaced on the log scale: 0.5, 0.7, 1, 1.9, 3, 5, 12 and 25. At each, move the **Life stage** slider all the way left, so the **Age** readout is 0 and **Time left in phase** is the whole main sequence lifetime, and press **Record reading**. Press **Export to worksheet**, then **Clear**.
 
-**The Sun's life.** Press Clear and then **The Sun**, which opens at today's age, and record a reading. Then move the **Life stage** slider to the right, watching the **Phase** readout, and record one reading near the end of each phase (the last arrow key step before the phase name changes): main sequence, subgiant, red giant branch (at its top), horizontal branch and asymptotic giant branch (at its top), and one in the planetary nebula phase. Finish with two readings on the white dwarf line, at white dwarf ages near 10 Myr and 1 Gyr after the nebula (the **Age** readout minus the age at the nebula). Work out $$R$$ from $$L$$ and $$T$$ for four readings only: the subgiant, the red giant branch, the horizontal branch and the asymptotic giant branch. Export them to the worksheet, where they fill the Sun's life table.
+**The Sun's life.** Press Clear and then **"The Sun"**, which opens at today's age, and record a reading. Then move the **Life stage** slider to the right, watching the **Phase** readout, and record one reading near the end of each phase (the last arrow key step before the phase name changes): main sequence, subgiant, red giant branch (at its top), horizontal branch and asymptotic giant branch (at its top), and one in the planetary nebula phase. Finish with two readings on the white dwarf line, at white dwarf ages near 10 Myr and 1 Gyr after the nebula (the **Age** readout minus the age at the nebula). Work out $$R$$ from $$L$$ and $$T$$ for four readings only: the subgiant, the red giant branch, the horizontal branch and the asymptotic giant branch. Export them to the worksheet, where they fill the Sun's life table.
 
 ## Data
 
@@ -77,7 +77,7 @@ No hazards in the virtual lab.
 
 ## Questions
 
-1. Back to the first part of Before the lab 2. In your main sequence table, how long did the 1.9 $$M_\odot$$ star live compared with the 1 $$M_\odot$$ star, and how much more luminous was it? Explain the difference with fuel over the rate of using it. Then choose Massive star: how long does a 15 $$M_\odot$$ star live, compared with the Sun, and how does its life end?
+1. Back to the first part of Before the lab 2. In your main sequence table, how long did the 1.9 $$M_\odot$$ star live compared with the 1 $$M_\odot$$ star, and how much more luminous was it? Explain the difference with fuel over the rate of using it. Then choose "Massive star": how long does a 15 $$M_\odot$$ star live, compared with the Sun, and how does its life end?
 
 ## Uncertainty
 

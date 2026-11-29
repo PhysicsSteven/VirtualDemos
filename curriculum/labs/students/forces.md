@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§5.3, 5.5–5.7, 6.2, 7.1–
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Push on a level floor; Ramp: when does it slip?; Pull at an angle; Hanging mass on a table; Ramp and hanging mass.
+**Setups in the demo:** "Push on a level floor"; "Ramp: when does it slip?"; "Pull at an angle"; "Hanging mass on a table"; "Ramp and hanging mass".
 
 **Using the demo.**
 
@@ -49,7 +49,7 @@ On a real bench, catch the block safely without placing fingers in its path. Sec
 
 ## Procedure
 
-Start by pressing the **Ramp: when does it slip?** setup (no push, no hanging mass), then tick **Mystery surface: hide μs and μk** under Ramp and block; this also turns Blind on.
+Start by pressing the **"Ramp: when does it slip?"** setup (no push, no hanging mass), then tick **Mystery surface: hide μs and μk** under Ramp and block; this also turns Blind on.
 
 **Static friction.** Press **Put back** so the block is at rest on the ramp, and press **Release**. Increase the **Ramp angle θ** slowly, 0.5° at a time (the up arrow key on the picture, or the knob), until the block starts to slide. Bracket the threshold between the last angle that held and the first that slipped. Press **Put back** and lower the angle below the threshold for each trial rather than treating a moving block as a static friction test. Repeat at least three times with a 5.0 kg block, then set the **Block mass m** knob to 10.0 kg and repeat: these are the two blocks of Before the lab 3, and both brackets go in your answer to Question 2. Record reading stores only timed runs, so write each threshold trial (mass, angle, held or slipped) in the Data table by hand.
 

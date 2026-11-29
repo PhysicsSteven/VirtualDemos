@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** 1 Parallax; Spectroscopic parallax; Main sequence fitting; 2 Cepheids; Cepheid photometry; 3 Type Ia; 4 Hubble's law; Whole ladder. This worksheet uses 1 Parallax.
+**Setups in the demo:** "1 Parallax"; "Spectroscopic parallax"; "Main sequence fitting"; "2 Cepheids"; "Cepheid photometry"; "3 Type Ia"; "4 Hubble's law"; "Whole ladder". This worksheet uses "1 Parallax".
 
 **Using the demo.**
 
@@ -48,7 +48,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: three nearby stars.** With the 1 Parallax setup on, press Proxima Centauri under Star and Hipparcos under Instrument. In the overlaid photo, drag one end of the ruler onto the center of the January image of the nearby star and the other end onto the center of its July image; the shift appears in the Your ruler readout. Press Record reading. Do the same for Sirius and for Vega.
+**Part 1: three nearby stars.** With the "1 Parallax" setup on, press Proxima Centauri under Star and Hipparcos under Instrument. In the overlaid photo, drag one end of the ruler onto the center of the January image of the nearby star and the other end onto the center of its July image; the shift appears in the Your ruler readout. Press Record reading. Do the same for Sirius and for Vega.
 
 **Part 2: twice as far, half the angle.** Press Any distance, keep Hipparcos, and set the Distance d slider to 2, 5, 10, 20 and 50 pc in turn (the slider sticks at round values; the arrow keys fine tune). Press Record reading at each (you do not need the ruler here). Press Export to worksheet to send all eight readings, then Clear.
 

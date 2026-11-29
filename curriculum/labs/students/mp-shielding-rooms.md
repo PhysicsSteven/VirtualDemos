@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** CT room with an office, a corridor, or at 140 kV; 6 MV primary barrier in concrete and in lead; 18 MV primary barrier; secondary wall with IMRT; 18 MV maze door with a long and a short maze; proton room, and with twice the patients.
+**Setups in the demo:** CT room with an office, a corridor, or at 140 kV; "6 MV primary barrier in concrete and in lead"; "18 MV primary barrier"; secondary wall with IMRT; "18 MV maze door with a long and a short maze"; proton room, and with twice the patients.
 
 **Using the demo.**
 
@@ -46,7 +46,7 @@ How a material stops photons depends on their energy. Below about 100 keV the ph
 2. For an office beyond that wall (public, T = 1), find B. With lead's Archer parameters at 120 kV, α = 2.246 mm⁻¹, β = 5.73 mm⁻¹, γ = 0.547, invert Archer's form and find the lead thickness.
 3. A 6 MV linac delivers 450 Gy a week at isocenter. Its primary barrier faces an office (public, T = 1) with U = 1/4, and the point is 6.05 m from the target. Find B and the number of tenth value layers n. With TVL₁ = 37 cm and TVLₑ = 33 cm, find the concrete thickness.
 4. In the proton room each 52 cm of concrete cuts the neutron dose by e. If the number of patients doubles, how much more concrete is needed, leaving the distance unchanged?
-5. Without calculating, decide which needs the thicker concrete: the 18 MV primary barrier of the linac vault, or the forward wall of the proton room at 30 patients a day. Or are they about the same? Note your reason.
+5. Without calculating, decide which needs the thicker concrete: the "18 MV primary barrier" of the linac vault, or the forward wall of the proton room at 30 patients a day. Or are they about the same? Note your reason.
 
 ## Safety
 
@@ -54,13 +54,13 @@ No hazards in the virtual lab. Shielding is designed by a qualified medical phys
 
 ## Procedure
 
-**CT room.** (1) Choose the CT room, office next door setup and press Record reading. (2) Record one reading for each of these changes, choosing the setup again before each so only one thing changes: Who is there (occupancy factor) set to Corridor, staff lounge: 1/5; Area set to Radiation workers; Tube voltage 140 kV; Body scans a week 300 (twice the setup's 150; click the value to type); Source to the inside of the wall 4.5 m. Press Export to worksheet; the readings go to Table 1. Then Clear.
+**CT room.** (1) Choose the "CT room, office next door" setup and press Record reading. (2) Record one reading for each of these changes, choosing the setup again before each so only one thing changes: Who is there (occupancy factor) set to Corridor, staff lounge: 1/5; Area set to Radiation workers; Tube voltage 140 kV; Body scans a week 300 (twice the setup's 150; click the value to type); Source to the inside of the wall 4.5 m. Press Export to worksheet; the readings go to Table 1. Then Clear.
 
-**Linac vault walls.** (1) Choose the 6 MV primary barrier setup and record a reading with Beam energy at 6, 10, 15 and 18 MV. (2) Choose Secondary wall with IMRT (Barrier: Secondary, 6 MV, Of it given as IMRT 80 %). Record it with Of it given as IMRT at 0 % and at 80 %, then with Beam energy 18 MV at 80 %. Export the readings; they go to Table 2, then Clear.
+**Linac vault walls.** (1) Choose the "6 MV primary barrier" setup and record a reading with Beam energy at 6, 10, 15 and 18 MV. (2) Choose "Secondary wall with IMRT" (Barrier: Secondary, 6 MV, Of it given as IMRT 80 %). Record it with Of it given as IMRT at 0 % and at 80 %, then with Beam energy 18 MV at 80 %. Export the readings; they go to Table 2, then Clear.
 
-**Maze door.** (1) Choose the 18 MV maze door setup and set Door: borated polyethylene and Door: lead to 0 (click each value to type). Set Maze length to 3, 4, 6, 8, 10 and 12 m, recording a reading at each. Export them; they go to Table 3, then Clear. (2) Set Maze length to 6 m and Door: lead to 10 cm. Try values of Door: borated polyethylene in steps of 0.5 cm until you find the least thickness that brings the dose behind the door under the goal; record and export that design.
+**Maze door.** (1) Choose the "18 MV maze door" setup and set Door: borated polyethylene and Door: lead to 0 (click each value to type). Set Maze length to 3, 4, 6, 8, 10 and 12 m, recording a reading at each. Export them; they go to Table 3, then Clear. (2) Set Maze length to 6 m and Door: lead to 10 cm. Try values of Door: borated polyethylene in steps of 0.5 cm until you find the least thickness that brings the dose behind the door under the goal; record and export that design.
 
-**Proton room.** Choose the Proton room, forward wall setup and set Patients a day to 10, 20, 30, 45 and 60 in turn, recording a reading at each. Export the readings; they go to Table 4.
+**Proton room.** Choose the "Proton room, forward wall" setup and set Patients a day to 10, 20, 30, 45 and 60 in turn, recording a reading at each. Export the readings; they go to Table 4.
 
 ## Data
 
@@ -88,7 +88,7 @@ Table 3. Maze door at 18 MV.
 | | | | | | | |
 | | | | | | | |
 
-Table 4. Proton room, forward wall.
+Table 4. "Proton room, forward wall".
 
 | Reading | Patients a day | Protons a week N | ln of N/10¹³ | Transmission needed B | Concrete (cm) |
 |---|---|---|---|---|---|
@@ -98,7 +98,7 @@ Table 4. Proton room, forward wall.
 
 ## Analysis
 
-1. From Table 1, find the mass per area (kg/m²) of the lead and concrete walls in the first row (lead 11.35 g/cm³, concrete 2.35 g/cm³). How many times more mass does concrete need? Do the same for the 6 MV primary barrier in Table 2.
+1. From Table 1, find the mass per area (kg/m²) of the lead and concrete walls in the first row (lead 11.35 g/cm³, concrete 2.35 g/cm³). How many times more mass does concrete need? Do the same for the "6 MV primary barrier" in Table 2.
 2. In Table 1, the corridor and the radiation workers rows each change B by a factor of 5. Compare how much the lead and the concrete change, and explain from the shape of Archer's curve why thin walls do not change in proportion to log B.
 3. From Table 2's primary rows, how much does the concrete grow from 6 to 18 MV? Why does it grow, while lead's tenth value layer stays at 5.7 cm from 6 to 18 MV?
 4. Graph log₁₀ of the neutron dose at the door against the maze length (Table 3, first copy). Is it a straight line? Find its slope at long maze lengths and compare with $$-1/\mathrm{TVD}$$, TVD = 2.06 √S₁ with S₁ = 6 m². Why does the line bend at the shortest maze lengths?
@@ -112,7 +112,7 @@ Each room's numbers rest on a workload, an occupancy and a source term that are 
 
 1. Why does a linac vault have a maze, and why does an 18 MV vault need polyethylene in its door when a 6 MV vault needs only a little lead or none?
 2. In the proton room, 16.87 nA of the 17.36 nA the cyclotron makes is lost before the treatment room, mostly in the degrader. Where should the thickest walls of a proton center be, and why?
-3. Compare the 18 MV primary barrier in Table 2 with the 30 patient row of Table 4: how did Before the lab 5 turn out? The proton beam deposits far less energy than a linac's. What carries the dose through the proton room's wall, and why does it take so much concrete?
+3. Compare the "18 MV primary barrier" in Table 2 with the 30 patient row of Table 4: how did Before the lab 5 turn out? The proton beam deposits far less energy than a linac's. What carries the dose through the proton room's wall, and why does it take so much concrete?
 
 ## What to hand in
 

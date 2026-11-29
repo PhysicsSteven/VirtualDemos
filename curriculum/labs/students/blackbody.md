@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §1.6, and Vol. 3, §6.1. Acces
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Human skin; Light bulb; Sun; Betelgeuse; Rigel; Cosmic background.
+**Setups in the demo:** "Human skin"; "Light bulb"; "Sun"; "Betelgeuse"; "Rigel"; "Cosmic background".
 
 **Using the demo.**
 
@@ -50,9 +50,9 @@ No hazards in the virtual lab. Never look directly at the Sun or a bright lamp.
 
 ## Procedure
 
-**A range of temperatures.** Set about ten temperatures spread from 1000 K to 30,000 K with the Temperature T slider (it is logarithmic, so get near a round value and record whatever the Temperature readout shows; for fine steps click the chart and press ↑ or ↓, 1 % a press) or by dragging the peak on the chart. Press Record reading at each one. Include the Sun: press the Sun button under Glowing objects and record it too.
+**A range of temperatures.** Set about ten temperatures spread from 1000 K to 30,000 K with the Temperature T slider (it is logarithmic, so get near a round value and record whatever the Temperature readout shows; for fine steps click the chart and press ↑ or ↓, 1 % a press) or by dragging the peak on the chart. Press Record reading at each one. Include the Sun: press the "Sun" button under Glowing objects and record it too.
 
-**Cool objects.** Press Export to worksheet to send these readings to the first copy of the Data table, then press Clear. Press the Human skin, Light bulb and Cosmic background buttons in turn, pressing Record reading after each, and press Export to worksheet again; these go into a second copy of the table. Then press the Light bulb, Sun and Rigel buttons in turn, without Record reading, and write the Visible share, 380 to 750 nm readout for each in your answer to Question 5.
+**Cool objects.** Press Export to worksheet to send these readings to the first copy of the Data table, then press Clear. Press the "Human skin", "Light bulb" and "Cosmic background" buttons in turn, pressing Record reading after each, and press Export to worksheet again; these go into a second copy of the table. Then press the "Light bulb", "Sun" and "Rigel" buttons in turn, without Record reading, and write the Visible share, 380 to 750 nm readout for each in your answer to Question 5.
 
 ## Data
 
@@ -73,7 +73,7 @@ No hazards in the virtual lab. Never look directly at the Sun or a bright lamp.
 
 1. Why does a heated piece of metal glow red first, then orange, then white?
 2. Why are there no green stars?
-3. Rigel looks blue and Betelgeuse red. Press the Rigel and Betelgeuse buttons and read the Temperature readout for each. Which is hotter, and by roughly how much?
+3. Rigel looks blue and Betelgeuse red. Press the "Rigel" and "Betelgeuse" buttons and read the Temperature readout for each. Which is hotter, and by roughly how much?
 4. Classical physics predicted the Rayleigh and Jeans curve. What went wrong at short wavelengths, and how did Planck fix it?
 5. Set your three visible shares beside the ranking you made in Before the lab 5. Use each peak wavelength and the shape of Planck's curve to explain why the shares fall in the order they do, and say in which part of the spectrum the rest of each object's power goes.
 

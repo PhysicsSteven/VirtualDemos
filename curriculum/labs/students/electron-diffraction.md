@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.5 (and §4.6). Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Low voltage, big rings; Raise the voltage; Two rings, two spacings; Is it the electrons?; Measure the spacings; Why only two rings.
+**Setups in the demo:** "Low voltage, big rings"; "Raise the voltage"; "Two rings, two spacings"; "Is it the electrons?"; "Measure the spacings"; "Why only two rings".
 
 **Using the demo.**
 
@@ -81,7 +81,7 @@ Export fills the first five columns; you fill in the last three in Analysis 1. R
 
 ## Questions
 
-1. The spacing between the graphite sheets is 0.335 nm, yet no ring for it appears. Why? (Try the Why only two rings setup.)
+1. The spacing between the graphite sheets is 0.335 nm, yet no ring for it appears. Why? (Try the "Why only two rings" setup.)
 2. How did $$D_1$$ and $$D_2$$ change from 2.50 to 5.00 kV in Part 1, and was that your answer to Before the lab 3? Account for the change, and its factor, with de Broglie's relation and Bragg's law.
 
 ## Uncertainty

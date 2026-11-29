@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§4.1 and 4.7. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Four molecules; A hundred molecules (these two use the Free expansion view, the subject of this worksheet); Small solids; Hot solid meets cold (the Einstein solids worksheet); A real engine; Beats Carnot?; Perfect engine; Perfect refrigerator (the Second law worksheet).
+**Setups in the demo:** "Four molecules"; "A hundred molecules" (these two use the Free expansion view, the subject of this worksheet); "Small solids"; "Hot solid meets cold" (the Einstein solids worksheet); "A real engine"; "Beats Carnot?"; "Perfect engine"; "Perfect refrigerator" (the Second law worksheet).
 
 **Using the demo.**
 
@@ -52,11 +52,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Four molecules.** Press Free expansion at the top of the picture, then the Four molecules button under Setups. Press Remove the partition, press 100× and Play, and let the gas run until the Time since opened meter passes 2000 s. Press Record reading (it stores one row per count on the left).
+**Four molecules.** Press Free expansion at the top of the picture, then the "Four molecules" button under Setups. Press Remove the partition, press 100× and Play, and let the gas run until the Time since opened meter passes 2000 s. Press Record reading (it stores one row per count on the left).
 
 **More molecules.** Press Export to worksheet and Clear. Set the Number of molecules N slider to 10, press Remove the partition and Play, and run for at least 5000 s. Record a reading.
 
-**A hundred molecules.** Press Export to worksheet and Clear, then press the A hundred molecules button, press Remove the partition and Play, and watch the count on the left. Run for at least 500 s, press Record reading and Export to worksheet.
+**A hundred molecules.** Press Export to worksheet and Clear, then press the "A hundred molecules" button, press Remove the partition and Play, and watch the count on the left. Run for at least 500 s, press Record reading and Export to worksheet.
 
 ## Data
 
@@ -89,7 +89,7 @@ Record N and the Time counted meter for each copy of the table. Fill in the last
 For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
 {: .ws-assigned}
 
-The shares come from a run of finite length, so they scatter about the predicted values. Press Four molecules, Remove the partition and Play, and record a reading when Time since opened passes 200 s. Compare its scatter about the predicted shares with that of your 2000 s run; how does it change? Then watch a stretch of 300 s at 10× (30 s of your time), count roughly how many separate times all four molecules gathered on the left, and use that count $$k$$ to estimate the relative uncertainty $$1/\sqrt{k}$$ of the share of time all four were on the left. How would the uncertainty change over the whole 2000 s?
+The shares come from a run of finite length, so they scatter about the predicted values. Press "Four molecules", Remove the partition and Play, and record a reading when Time since opened passes 200 s. Compare its scatter about the predicted shares with that of your 2000 s run; how does it change? Then watch a stretch of 300 s at 10× (30 s of your time), count roughly how many separate times all four molecules gathered on the left, and use that count $$k$$ to estimate the relative uncertainty $$1/\sqrt{k}$$ of the share of time all four were on the left. How would the uncertainty change over the whole 2000 s?
 
 Give the slope and intercept of each graph from Analysis 2 with their standard errors, and say whether each slope agrees with 1 and each intercept with 0 within them.
 

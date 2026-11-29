@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §2.3 (heat capacity and equipa
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hot young white dwarf; Mestel cooling law; Crystallization begins; Heavier dwarfs crystallize first; Helium vs carbon/oxygen; Cosmic clock.
+**Setups in the demo:** "Hot young white dwarf"; "Mestel cooling law"; "Crystallization begins"; "Heavier dwarfs crystallize first"; "Helium vs carbon/oxygen"; "Cosmic clock".
 
 **Using the demo.**
 
@@ -56,11 +56,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Mestel's law.** Press the **Mestel cooling law** setup, then **Pause** (it starts playing). Record readings at five cooling ages from 100 Myr to 10 Gyr: 100 Myr, 468 Myr, 1.00 Gyr, 4.68 Gyr and 10.0 Gyr (log₁₀ $$t$$ = 8.00, 8.67, 9.00, 9.67, 10.00); Analysis 2 uses the 1 Gyr reading. For each: (1) set the **Cooling age t (log scale)** slider (drag close, then the arrow keys move log₁₀ $$t$$ by 0.01; the age shows beside the slider); (2) press **Record reading**. Then press **Export to worksheet** and **Clear**.
+**Mestel's law.** Press the **"Mestel cooling law"** setup, then **Pause** (it starts playing). Record readings at five cooling ages from 100 Myr to 10 Gyr: 100 Myr, 468 Myr, 1.00 Gyr, 4.68 Gyr and 10.0 Gyr (log₁₀ $$t$$ = 8.00, 8.67, 9.00, 9.67, 10.00); Analysis 2 uses the 1 Gyr reading. For each: (1) set the **Cooling age t (log scale)** slider (drag close, then the arrow keys move log₁₀ $$t$$ by 0.01; the age shows beside the slider); (2) press **Record reading**. Then press **Export to worksheet** and **Clear**.
 
-**Real ions.** Press the **Hot young white dwarf** setup, then **Pause** (it starts playing). Without changing the **Mass M** slider (0.60 M☉), record readings at the same five cooling ages, then press **Export to worksheet** and **Clear**; they go into a second copy of the first table.
+**Real ions.** Press the **"Hot young white dwarf"** setup, then **Pause** (it starts playing). Without changing the **Mass M** slider (0.60 M☉), record readings at the same five cooling ages, then press **Export to worksheet** and **Clear**; they go into a second copy of the first table.
 
-**Freezing and mass.** Press the **Heavier dwarfs crystallize first** setup. Set the **Mass M** slider to each mass from 0.5 to 1.2 $$M_\odot$$ in steps of 0.1 $$M_\odot$$ (the arrow keys move it 0.01; the value shows beside it) and press **Record reading** at each; the cooling age does not matter for this part. Press **Export to worksheet**: readings at several masses fill the Freezing and mass table.
+**Freezing and mass.** Press the **"Heavier dwarfs crystallize first"** setup. Set the **Mass M** slider to each mass from 0.5 to 1.2 $$M_\odot$$ in steps of 0.1 $$M_\odot$$ (the arrow keys move it 0.01; the value shows beside it) and press **Record reading** at each; the cooling age does not matter for this part. Press **Export to worksheet**: readings at several masses fill the Freezing and mass table.
 
 ## Data
 

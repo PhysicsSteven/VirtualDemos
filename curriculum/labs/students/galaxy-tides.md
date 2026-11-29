@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §28.2 (galaxy mergers) and §4.6 (ocean tide
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** two views. Collision: Tails: two equal disks; Spinning the other way; Bridge to a small companion; Tilted disks (the Mice); A dwarf torn into a stream; Andromeda is coming; Andromeda, faster sideways. Why stars miss: Stars almost never hit. This worksheet uses all but the Mice.
+**Setups in the demo:** two views. Collision: "Tails: two equal disks"; "Spinning the other way"; "Bridge to a small companion"; "Tilted disks (the Mice)"; "A dwarf torn into a stream"; "Andromeda is coming"; "Andromeda, faster sideways". Why stars miss: "Stars almost never hit". This worksheet uses all but the Mice.
 
 **Using the demo.**
 
@@ -54,15 +54,15 @@ No hazards in the virtual lab.
 
 Set **Speed** to 4× above the picture. Each run ends by itself; press **Record reading** only after Play stops.
 
-**Part 1. Two equal galaxies.** Press **Tails: two equal disks**, then **Play**. Watch the near sides reach toward each other at closest approach and the far sides swing out into tails. When the run stops at 3,000 million years, press **Record reading**. Press **Spinning the other way**, Play and record the same way.
+**Part 1. Two equal galaxies.** Press **"Tails: two equal disks"**, then **Play**. Watch the near sides reach toward each other at closest approach and the far sides swing out into tails. When the run stops at 3,000 million years, press **Record reading**. Press **"Spinning the other way"**, Play and record the same way.
 
-**Part 2. How close they pass.** Press **Tails: two equal disks** again. Set **Closest approach** (in the card under the picture; click its readout to type a value) to 15 kpc, press Play and record when it stops. Do the same at 20, 35 and 50 kpc.
+**Part 2. How close they pass.** Press **"Tails: two equal disks"** again. Set **Closest approach** (in the card under the picture; click its readout to type a value) to 15 kpc, press Play and record when it stops. Do the same at 20, 35 and 50 kpc.
 
-**Part 3. A small partner.** Press **Bridge to a small companion**, Play and record. Then **A dwarf torn into a stream**, Play and record.
+**Part 3. A small partner.** Press **"Bridge to a small companion"**, Play and record. Then **"A dwarf torn into a stream"**, Play and record.
 
-**Part 4. Andromeda.** Press **Andromeda is coming**, Play and record when the run stops at 9 billion years. Then **Andromeda, faster sideways**, Play and record. Press **Export to worksheet**: your ten readings fill the Data table.
+**Part 4. Andromeda.** Press **"Andromeda is coming"**, Play and record when the run stops at 9 billion years. Then **"Andromeda, faster sideways"**, Play and record. Press **Export to worksheet**: your ten readings fill the Data table.
 
-**Part 5. Stars almost never hit.** Press **Why stars miss** above the picture, then **Stars almost never hit**. Read the **Next grain of sand**, the **Chance one star hits another** and the **Hits among 100 billion stars**, and keep them for Analysis 5. How does the number of hits among 100 billion stars compare with your guess in Before the lab 4?
+**Part 5. "Stars almost never hit".** Press **Why stars miss** above the picture, then **"Stars almost never hit"**. Read the **Next grain of sand**, the **Chance one star hits another** and the **Hits among 100 billion stars**, and keep them for Analysis 5. How does the number of hits among 100 billion stars compare with your guess in Before the lab 4?
 
 ## Data
 
@@ -77,7 +77,7 @@ Set **Speed** to 4× above the picture. Each run ends by itself; press **Record 
 1. Compare the two runs of Part 1. What share of each galaxy's stars ended up in tails, and which disk kept its shape? Use the Background to explain why spinning the other way protects a disk.
 2. For the four Part 2 runs and the first Part 1 run, list the closest approach and the share of gold stars in tails, from the nearest pass to the farthest. Describe the trend in one sentence.
 3. In the dwarf run, the dwarf's disk has a radius R = 3.35 kpc. Use your closest approach as d and work out the near ÷ far pull from the formula in the Background. Compare it with the table and with your answer to Before the lab 2.
-4. In the Andromeda is coming run, when is the first close pass, in billions of years from now, and how close? Compare it with your steady speed answer from Before the lab 3: is the real trip shorter or longer, and why? What did the bigger sideways speed change?
+4. In the "Andromeda is coming" run, when is the first close pass, in billions of years from now, and how close? Compare it with your steady speed answer from Before the lab 3: is the real trip shorter or longer, and why? What did the bigger sideways speed change?
 5. From Part 5, how far away is the next grain of sand, and how many of 100 billion stars would hit another star while crossing the other galaxy?
 
 ## Questions

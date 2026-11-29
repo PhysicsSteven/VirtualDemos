@@ -13,7 +13,7 @@ VDI18N.add('en', 'ws/normal-modes', [
 "Predicted f_pq (Hz)",
 "Normal Modes of a Chain and a Grid | VirtualDemos",
 "Normal Modes of a Chain and a Grid",
-"<strong>Setups in the demo:</strong> this worksheet uses the Sandbox of the Springs and Oscillations demo. Between two walls, on a level track: One block; Two blocks; Side by side; Chain of ten; Empty track. On an air table, in a plane: {#} by {#} grid; {#} by {#} grid (the number of pucks along each side can be set from {#} to {#}). The link above opens the Sandbox on Chain of ten.",
+"<strong>Setups in the demo:</strong> this worksheet uses the Sandbox of the Springs and Oscillations demo. Between two walls, on a level track: One block; “Two blocks”; “Side by side”; “Chain of ten”; Empty track. On an air table, in a plane: {#} by {#} grid; {#} by {#} grid (the number of pucks along each side can be set from {#} to {#}). The link above opens the Sandbox on “Chain of ten”.",
 "Chain of ten: ten {#} g blocks and eleven {#} N/m springs between two walls, the same as ten beads on a stretched string. The blocks slide on the track without friction.",
 "The lower pane shows Normal modes: for each mode its frequency, its shape (how far and which way each block moves) and how much of the motion is in it now. Clicking a mode, or pressing its number ({#} for mode {#}) with the pane in focus, starts the chain in that mode alone.",
 "{#} by {#} grid: nine {#} g pucks on an air table, each tied to its neighbors and to the frame by {#} N/m springs stretched to {#} cm. The motion along x and the motion along y go on separately, so the pane shows nine modes along x and nine along y, each labeled \\((p, q)\\). Clicking a square starts that mode alone. A puck can also be dragged and let go, which starts a mix.",

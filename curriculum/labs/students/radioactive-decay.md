@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §10.3. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Coin flip nuclei; Carbon 14 dating; Iodine 131 (these three have one unstable kind of nucleus, the subject of this worksheet); Two step chain; Short daughter, long parent (the Parent and Daughter worksheet).
+**Setups in the demo:** "Coin flip nuclei"; "Carbon 14 dating"; "Iodine 131" (these three have one unstable kind of nucleus, the subject of this worksheet); "Two step chain"; "Short daughter, long parent" (the Parent and Daughter worksheet).
 
 **Using the demo.**
 
@@ -40,7 +40,7 @@ Because each decay is random, a real sample scatters about $$N_0e^{-\lambda t}$$
 ## Before the lab
 
 1. A sample of 400 nuclei has a half life of one step. How many do you expect after 1, 2, 3 and 8 steps?
-2. Iodine 131 has a half life of 8.03 d. Find its decay constant in 1/d and its mean life. What fraction is left after 40 d?
+2. "Iodine 131" has a half life of 8.03 d. Find its decay constant in 1/d and its mean life. What fraction is left after 40 d?
 3. For $$N_0 = 100$$ and $$f = 0.5$$, find the expected spread $$\sigma$$. What is $$\sigma/N$$? What is it for $$N_0 = 10\,000$$?
 4. In the coin flip sample of Before the lab 1, think about the nuclei still there after 3 steps. Each has already come through three chances to decay. During step 4, will more than half of them decay, about half, or less than half? Give your reasoning.
 
@@ -54,11 +54,11 @@ The demo starts running as soon as it opens and whenever you choose a setup, and
 
 **Coin flip nuclei.** With 400 under Nuclei, press Pause and Reset, press **Record reading** at t = 0, then press **Step** (beside Pause) once and record, and so on until 8 steps have passed (9 readings).
 
-**Iodine 131, 10,000 nuclei.** Export and Clear the readings, then choose Iodine 131 and 10,000 under Nuclei; press Pause and Reset. Untick Expected and ±1σ band in the Display fold. Record a reading at the start, then press **20 steps** (beside Step; each step is 0.2 d, so one press moves 4.0 d) once between readings, so you record every 4.0 d until 40.0 d (the Elapsed time t readout shows the time).
+**"Iodine 131", 10,000 nuclei.** Export and Clear the readings, then choose "Iodine 131" and 10,000 under Nuclei; press Pause and Reset. Untick Expected and ±1σ band in the Display fold. Record a reading at the start, then press **20 steps** (beside Step; each step is 0.2 d, so one press moves 4.0 d) once between readings, so you record every 4.0 d until 40.0 d (the Elapsed time t readout shows the time).
 
-**Iodine 131, 100 nuclei.** Export and Clear the readings, choose 100 under Nuclei, press Pause and Reset, and record the same times. Export to worksheet at the end.
+**"Iodine 131", 100 nuclei.** Export and Clear the readings, choose 100 under Nuclei, press Pause and Reset, and record the same times. Export to worksheet at the end.
 
-**One nucleus.** Pick Iodine 131. Press **Follow one** (under One nucleus), or click a nucleus, and press Play or Step until it decays; do this for at least ten nuclei, one after another. Write down each age at decay as it appears under Ages at decay of nuclei you followed, because that list keeps only the last eight.
+**One nucleus.** Pick "Iodine 131". Press **Follow one** (under One nucleus), or click a nucleus, and press Play or Step until it decays; do this for at least ten nuclei, one after another. Write down each age at decay as it appears under Ages at decay of nuclei you followed, because that list keeps only the last eight.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §24.1 to §24.3 (introducing general relativ
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Earth or rocket?; Rocket at 1.1 g; Falling is floating; A very wide room: tides (these use the Windowless room view); Light in a rocket at g and Light at 10¹⁵ g (the Light in the box view); 1919 eclipse: Einstein, 1919 eclipse: Newton and Radio telescopes today (the 1919 eclipse view); Mercury's perihelion and Relativity alone (the Mercury view). This worksheet uses **Rocket at 1.1 g**, **Falling is floating**, **Light in a rocket at g**, **Light at 10¹⁵ g**, **1919 eclipse: Einstein** and **Mercury's perihelion**.
+**Setups in the demo:** "Earth or rocket?"; "Rocket at 1.1 g"; "Falling is floating"; "A very wide room: tides" (these use the Windowless room view); "Light in a rocket at g" and "Light at 10¹⁵ g" (the Light in the box view); "1919 eclipse: Einstein", "1919 eclipse: Newton" and "Radio telescopes today" (the 1919 eclipse view); "Mercury's perihelion" and "Relativity alone" (the Mercury view). This worksheet uses **Rocket at 1.1 g**, **Falling is floating**, **Light in a rocket at g**, **Light at 10¹⁵ g**, **1919 eclipse: Einstein** and **Mercury's perihelion**.
 
 **Using the demo.**
 
@@ -54,19 +54,19 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Earth or rocket?** The link opens the **Rocket at 1.1 g** setup in the Windowless room view: a 68 kg (150 lb) person in each room, and the rocket speeding up at 1.10 g. Press **Play** to drop both balls and watch which lands first. Press **Record reading**.
+**Part 1. Earth or rocket?** The link opens the **"Rocket at 1.1 g"** setup in the Windowless room view: a 68 kg (150 lb) person in each room, and the rocket speeding up at 1.10 g. Press **Play** to drop both balls and watch which lands first. Press **Record reading**.
 
 Now set the rocket's acceleration yourself: click the **Rocket's acceleration** readout, type 0 and press Enter, then Record reading. Do the same for 2, 4, 6, 8 and 9.81 m/s² (seven readings in all; leave the mass at 68 kg). Press **Export to worksheet**: the readings fill the first Data table. At 9.81 m/s², press Play once more and compare the two rooms.
 
-**Part 2. Falling is floating.** Press **Falling is floating**: the cable of the room on Earth is cut, and the rocket's engine is off. Press Play. Watch the balls and read both scales. Then find the row in your table where the rocket's acceleration is 0: the rocket was coasting far from any planet. Compare the two, and keep your Before the lab 4 answer in mind.
+**Part 2. Falling is floating.** Press **"Falling is floating"**: the cable of the room on Earth is cut, and the rocket's engine is off. Press Play. Watch the balls and read both scales. Then find the row in your table where the rocket's acceleration is 0: the rocket was coasting far from any planet. Compare the two, and keep your Before the lab 4 answer in mind.
 
-**Part 3. Light in the box.** Press **Light in a rocket at g** (the Light in the box view). Type **Crossing time L/c** and **Drop ½a(L/c)²** into the Readouts table. Press **Light at 10¹⁵ g** and type the new drop. Press Play to see the beam bend.
+**Part 3. Light in the box.** Press **"Light in a rocket at g"** (the Light in the box view). Type **Crossing time L/c** and **Drop ½a(L/c)²** into the Readouts table. Press **"Light at 10¹⁵ g"** and type the new drop. Press Play to see the beam bend.
 
-**Part 4. The tests.** Press **1919 eclipse: Einstein**. Type **Einstein at the edge**, **Newton at the edge, half**, **Sobral 1919** and **Príncipe 1919** into the Readouts table. Press **Mercury's perihelion** (the Mercury view) and type **Relativity per orbit**, **Relativity per century** and **Observed − planets**.
+**Part 4. The tests.** Press **"1919 eclipse: Einstein"**. Type **Einstein at the edge**, **Newton at the edge, half**, **Sobral 1919** and **Príncipe 1919** into the Readouts table. Press **"Mercury's perihelion"** (the Mercury view) and type **Relativity per orbit**, **Relativity per century** and **Observed − planets**.
 
 ## Data
 
-**Earth or rocket?** One row for each reading.
+**"Earth or rocket?"** One row for each reading.
 
 | Reading | Rocket's acceleration a (m/s²) | Person's mass (kg) | Earth room scale (N) | Rocket scale (N) | Rocket scale (kg on an Earth scale) | Earth room: time to fall (s) | Rocket: time to fall (s) |
 |---|---|---|---|---|---|---|---|

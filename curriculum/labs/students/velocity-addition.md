@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§5.1 and 5.6. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Rocket fires a probe; Rocket fires light; Mystery rocket (these three use the Adding velocities view, the subject of this worksheet); Electron, steady force (the momentum worksheet); Bertozzi's electrons and Mystery particle (the energy worksheet).
+**Setups in the demo:** "Rocket fires a probe"; "Rocket fires light"; "Mystery rocket" (these three use the Adding velocities view, the subject of this worksheet); "Electron, steady force" (the momentum worksheet); "Bertozzi's electrons" and "Mystery particle" (the energy worksheet).
 
 **Using the demo.**
 
@@ -51,9 +51,9 @@ None for the virtual apparatus.
 
 ## Procedure
 
-**One rocket, many probes.** The link opens the Rocket fires a probe setup (rocket at 0.60c). Choose 20× for the speed so each run takes a few seconds. (1) Set the Launch speed u′, measured on the rocket slider to 0.10c (drag close, then use the arrow keys, 0.01c a step). (2) Press Launch and wait until the run stops, after the probe and the rocket have both passed beacon B. (3) Press Record reading; it stores the Probe, A to B time from Readouts. Repeat for 0.30c, 0.50c, 0.70c and 0.90c. Then tick Fire a light pulse instead of the probe, press Launch, and record that run too. Press Export to worksheet, then Clear.
+**One rocket, many probes.** The link opens the "Rocket fires a probe" setup (rocket at 0.60c). Choose 20× for the speed so each run takes a few seconds. (1) Set the Launch speed u′, measured on the rocket slider to 0.10c (drag close, then use the arrow keys, 0.01c a step). (2) Press Launch and wait until the run stops, after the probe and the rocket have both passed beacon B. (3) Press Record reading; it stores the Probe, A to B time from Readouts. Repeat for 0.30c, 0.50c, 0.70c and 0.90c. Then tick Fire a light pulse instead of the probe, press Launch, and record that run too. Press Export to worksheet, then Clear.
 
-**Mystery rocket.** Choose the Mystery rocket setup; its speed is hidden. Fire probes at five or more launch speeds from 0.10c to 0.90c (0.10c, 0.30c, 0.50c, 0.70c, 0.90c is a good set) and record each. Don't press New mystery rocket or pick the setup again in the middle, since either one changes the speed. Record reading also stores the Rocket, A to B time from Readouts, in the table's last column; it is the same for every run. Export to worksheet (a new copy of the table).
+**Mystery rocket.** Choose the "Mystery rocket" setup; its speed is hidden. Fire probes at five or more launch speeds from 0.10c to 0.90c (0.10c, 0.30c, 0.50c, 0.70c, 0.90c is a good set) and record each. Don't press New mystery rocket or pick the setup again in the middle, since either one changes the speed. Record reading also stores the Rocket, A to B time from Readouts, in the table's last column; it is the same for every run. Export to worksheet (a new copy of the table).
 
 ## Data
 

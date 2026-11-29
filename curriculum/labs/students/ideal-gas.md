@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§2.1, 2.2 and 2.4. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Relax to equilibrium; Hot vs cold; Compress; Dilute gas; Near absolute zero; Cold walls; Hot wall, cold wall.
+**Setups in the demo:** "Relax to equilibrium"; "Hot vs cold"; "Compress"; "Dilute gas"; "Near absolute zero"; "Cold walls"; "Hot wall, cold wall".
 
 **Using the demo.**
 
@@ -47,7 +47,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Pressure and temperature.** (1) Press the Relax to equilibrium setup (150 atoms, 300 K, box 50 nm wide, walls Insulated) and wait until the histogram under the box matches the curve. (2) Set the Temperature slider (it is logarithmic and sticks to round values) to 50, 100, 200, 400, 700 and 1000 K. (3) At each, wait a few seconds for P measured in the Measurements panel to settle, then press Record reading.
+**Pressure and temperature.** (1) Press the "Relax to equilibrium" setup (150 atoms, 300 K, box 50 nm wide, walls Insulated) and wait until the histogram under the box matches the curve. (2) Set the Temperature slider (it is logarithmic and sticks to round values) to 50, 100, 200, 400, 700 and 1000 K. (3) At each, wait a few seconds for P measured in the Measurements panel to settle, then press Record reading.
 
 **Pressure and number.** Press Export to worksheet, then Clear. Set Temperature back to 300 K, leave Box width at 50 nm, and record a reading with the Molecules N slider at 50, 100, 150, 200, 300 and 400, waiting a few seconds after each change.
 

@@ -38,7 +38,7 @@ VDI18N.add('es', 'ws/intro-stellarium-sky', {
   "Usando la regla del Fondo, ¿cuál es la declinación más pequeña que puede tener una estrella y aun así ser circumpolar desde Ruston?",
 "Stars rise in the east and set in the west. In the evening, does a star in the east climb higher or sink lower as the hours pass?":
   "Las estrellas salen por el este y se ponen por el oeste. Al anochecer, ¿una estrella en el este sube o baja conforme pasan las horas?",
-"Predict how high the noon Sun gets at Ruston on June {#}, its highest day of the year. Does it pass straight overhead (altitude {#}°)? If not, about how far below overhead does it stay: a few degrees, about {#}°, or more than {#}°? Explain your choice.":
+"Predict how high the noon Sun gets in Ruston on June {#}, its highest day of the year. Does it pass straight overhead (altitude {#}°)? If not, about how far below overhead does it stay: a few degrees, about {#}°, or more than {#}°? Explain your choice.":
   "Predice qué tan alto llega el Sol del mediodía en Ruston el {#} de junio, su día más alto del año. ¿Pasa justo por encima de la cabeza (altitud {#}°)? Si no, ¿qué tanto por debajo del cenit se queda: unos pocos grados, unos {#}° o más de {#}°? Explica tu elección.",
 "No hazards. If you go outside to compare with the real sky, stay somewhere safe, and never look at the Sun.":
   "No hay riesgos. Si sales a comparar con el cielo real, quédate en un lugar seguro y nunca mires al Sol.",

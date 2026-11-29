@@ -8,11 +8,11 @@ Textbook: OpenStax *Introductory Statistics 2e*, §2.2 (histograms), §2.7 (spre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hand timing, one swing; Hand timing, 10 swings; Photogate; A range of lengths; Length read to the bottom of the bob; Big swings, 40°; Many timings: histogram. A setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
+**Setups in the demo:** "Hand timing, one swing"; "Hand timing, 10 swings"; "Photogate"; "A range of lengths"; "Length read to the bottom of the bob"; "Big swings, 40°"; "Many timings: histogram". A setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
 
 **Using the demo.**
 
-- The cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type a value), the **Release angle θ₀**, the **Timer** (**Hand stopwatch** or **Photogate**), the **Swings per timing N** and where the length is read (**Center of the bob** or **Bottom of the bob**).
+- The cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type a value), the **Release angle θ₀**, the **Timer** (**Hand stopwatch** or **"Photogate"**), the **Swings per timing N** and where the length is read (**Center of the bob** or **Bottom of the bob**).
 - **Repeat 10 times** and **Repeat 100 times** in the strip time the same swings 10 or 100 more times at once. Every timing is recorded as a row in Readings by itself.
 - The **Histogram** graph shows the timings at the present setup: a histogram, the normal curve with the same mean and standard deviation, the number within ±s and ±2s of the mean, and a normal quantile plot below it. The Analysis section in the sidebar gives n, the mean period, s and s/√n under **This setup**, then **The shape of these timings**: the counts within ±s and ±2s, the correlation r of the quantile plot, and the mean ḡ and standard deviation s_g of g = 4π²L/T² worked out from each timing.
 
@@ -80,14 +80,14 @@ Leave **Blind** (under Lab) unchecked. Every timing goes into Readings by itself
 
 **Part A: 100 timings and their shape (about 15 minutes).**
 
-1. Under Setups, press **Many timings: histogram** (L = 1.000 m, θ₀ = 5°, Hand stopwatch, N = 1, Center of the bob; the graph switches to **Histogram**). Press **Repeat 100 times** once, so n = 100.
+1. Under Setups, press **"Many timings: histogram"** (L = 1.000 m, θ₀ = 5°, Hand stopwatch, N = 1, Center of the bob; the graph switches to **Histogram**). Press **Repeat 100 times** once, so n = 100.
 2. From the Analysis section, record in row A of the Summary table: n, the **Mean period T̄**, the **Standard deviation s**, the counts **Within ±s of the mean** and **Within ±2s of the mean**, the mean **ḡ** and **s_g** of g from each timing. Write down the **Normal quantile plot, correlation r** too.
 3. Look at the histogram and the normal quantile plot and note how well the curve fits and whether the dots follow the line.
 4. Press **Export to worksheet** (the 100 timings fill the Data table), then **Clear**.
 
 **Part B: interval and test (no new data).** Work Analysis items 2 and 3 now, from row A.
 
-**Part C: the photogate (about 5 minutes).** In **The timer** card under the picture, press **Photogate**. Press **Repeat 10 times**. Record row C of the Summary table: n, T̄ and s from Analysis (no shape counts or g needed). Then press **Hand stopwatch** again.
+**Part C: the photogate (about 5 minutes).** In **The timer** card under the picture, press **"Photogate"**. Press **Repeat 10 times**. Record row C of the Summary table: n, T̄ and s from Analysis (no shape counts or g needed). Then press **Hand stopwatch** again.
 
 **Part D: the length read to the bottom of the bob (about 10 minutes).**
 

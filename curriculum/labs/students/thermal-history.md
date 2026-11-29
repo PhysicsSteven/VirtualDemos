@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§11.6 and 11.7. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Proton pairs stop; Atoms form (these two use the Thermal history view, the subject of this worksheet); Glow at decoupling; Microwave sky today (the Microwave background view, used at the end of this worksheet); Hubble's law today; Half the size; Matter only universe (the Hubble's law worksheet); First three minutes (the Helium worksheet).
+**Setups in the demo:** "Proton pairs stop"; "Atoms form" (these two use the Thermal history view, the subject of this worksheet); "Glow at decoupling"; "Microwave sky today" (the Microwave background view, used at the end of this worksheet); "Hubble's law today"; "Half the size"; "Matter only universe" (the Hubble's law worksheet); "First three minutes" (the Helium worksheet).
 
 **Using the demo.**
 
@@ -57,7 +57,7 @@ No hazards in the virtual lab.
 
 **The whole history.** Press Thermal history above the picture. Set the Time since the Big Bang t slider (drag close, then use the arrow keys) to $$t$$ = 10⁻⁴⁰ s and press Record reading (under Readings). Do the same at every fifth power of ten after it up to 10¹⁰ s (10⁻³⁵ s, 10⁻³⁰ s, ...), then at every power of ten from 10¹¹ s to 10¹⁷ s, and finally at today (the right end of the slider). Press Export to worksheet.
 
-**Landmarks.** Press Clear (under Readings). Record at 1 s and at about 3 minutes (the slider step nearest 180 s). Then press the Proton pairs stop setup and record, and press the Atoms form setup, record, and write down its Redshift z readout for Analysis 3. Press Export to worksheet; these go into a new copy of the table.
+**Landmarks.** Press Clear (under Readings). Record at 1 s and at about 3 minutes (the slider step nearest 180 s). Then press the "Proton pairs stop" setup and record, and press the "Atoms form" setup, record, and write down its Redshift z readout for Analysis 3. Press Export to worksheet; these go into a new copy of the table.
 
 **Thresholds.** Check Lines at kT = mc² under the slider. Move Time since the Big Bang t until the curve crosses the red line for the electron, so that the Temperature T readout equals that threshold, and write down the time; do the same for the proton.
 

@@ -8,11 +8,11 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§11.6–11.7. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Circular motion; Electron vs proton; E × B drift; Velocity selector; Mass spectrometer; Cyclotron; Magnetic bottle; Hall effect. This worksheet uses Hall effect; orbits and the bottle have their own worksheet, Orbits and the Magnetic Bottle.
+**Setups in the demo:** "Circular motion"; "Electron vs proton"; "E × B drift"; "Velocity selector"; "Mass spectrometer"; "Cyclotron"; "Magnetic bottle"; "Hall effect". This worksheet uses "Hall effect"; orbits and the bottle have their own worksheet, Orbits and the Magnetic Bottle.
 
 **Using the demo.**
 
-- The Hall effect setup starts the current at $$t = 0$$ and shows the edge charge building up; its voltmeter reads the voltage now, so wait until it stops changing.
+- The "Hall effect" setup starts the current at $$t = 0$$ and shows the edge charge building up; its voltmeter reads the voltage now, so wait until it stops changing.
 - Record reading stores the settings as displayed and the voltage you read. Cells can be edited; rows stay through setup changes until Clear.
 - Blind renames the samples and hides the carriers, $$n$$, $$R_H$$, $$v_d$$, the build up time and the path angle. The settings and the Hall voltmeter stay.
 
@@ -45,9 +45,9 @@ Follow the real apparatus limits for magnet current and Hall sample current. Swi
 
 ## Procedure
 
-**Hall strip.** Choose the setup Hall effect, with Blind on, Sample A under Strip and Thickness t (along B) at 1 mm; keep them fixed. After each change wait until the Hall voltage now readout stops changing, then press Record reading. At Current I = 20 mA and ⊗ Into page, set the Field at the strip slider to 0.10, 0.20, 0.30, 0.40 and 0.50 T. Press ⊙ Out and repeat 0.20 and 0.40 T. Then, at 0.30 T into the page, set Current I to 10, 30 and 50 mA. Compare samples: at 20 mA and 0.30 T into the page, record Sample B and Sample C, then one of them at a thickness of 2 mm. Draw the current, field direction, top edge and bottom edge.
+**Hall strip.** Choose the setup "Hall effect", with Blind on, Sample A under Strip and Thickness t (along B) at 1 mm; keep them fixed. After each change wait until the Hall voltage now readout stops changing, then press Record reading. At Current I = 20 mA and ⊗ Into page, set the Field at the strip slider to 0.10, 0.20, 0.30, 0.40 and 0.50 T. Press ⊙ Out and repeat 0.20 and 0.40 T. Then, at 0.30 T into the page, set Current I to 10, 30 and 50 mA. Compare samples: at 20 mA and 0.30 T into the page, record Sample B and Sample C, then one of them at a thickness of 2 mm. Draw the current, field direction, top edge and bottom edge.
 
-**Using the virtual apparatus.** Choose **Hall effect** and use **Current I**, **Field at the strip** (the field magnitude), **Thickness t (along B)** and **⊗ Into page** / **⊙ Out**. Blind gives anonymous samples; leave it on until you infer the carrier sign and density. **Hall voltage now, V<sub>top</sub> − V<sub>bottom</sub>** is the strip's voltmeter. **Record reading** stores the readouts shown and **Export to worksheet** sends the Hall rows to the Data table.
+**Using the virtual apparatus.** Choose **"Hall effect"** and use **Current I**, **Field at the strip** (the field magnitude), **Thickness t (along B)** and **⊗ Into page** / **⊙ Out**. Blind gives anonymous samples; leave it on until you infer the carrier sign and density. **Hall voltage now, V<sub>top</sub> − V<sub>bottom</sub>** is the strip's voltmeter. **Record reading** stores the readouts shown and **Export to worksheet** sends the Hall rows to the Data table.
 
 ## Data
 

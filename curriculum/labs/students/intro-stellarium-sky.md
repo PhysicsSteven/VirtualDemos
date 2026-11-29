@@ -24,7 +24,7 @@ Use a planetarium program to find stars by two kinds of sky coordinates, see whi
 1. Predict the altitude of Polaris as seen from Ruston.
 2. Using the rule in the Background, what is the smallest declination a star can have and still be circumpolar from Ruston?
 3. Stars rise in the east and set in the west. In the evening, does a star in the east climb higher or sink lower as the hours pass?
-4. Predict how high the noon Sun gets at Ruston on June 21, its highest day of the year. Does it pass straight overhead (altitude 90°)? If not, about how far below overhead does it stay: a few degrees, about 10°, or more than 30°? Explain your choice.
+4. Predict how high the noon Sun gets in Ruston on June 21, its highest day of the year. Does it pass straight overhead (altitude 90°)? If not, about how far below overhead does it stay: a few degrees, about 10°, or more than 30°? Explain your choice.
 
 ## Safety
 

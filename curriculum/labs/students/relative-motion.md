@@ -8,11 +8,11 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§4.3 and 4.5. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Steady cart; Cart at rest; Cart speeds up; Cart brakes; Frictionless incline.
+**Setups in the demo:** "Steady cart"; "Cart at rest"; "Cart speeds up"; "Cart brakes"; "Frictionless incline".
 
 **Using the demo.**
 
-- A cart rolls along a track and, as it passes a trigger, its launcher fires a ball perpendicular to the track. The knobs on the panel in the picture set the **Cart speed at launch**, the **Launch speed (relative to the cart)** and the **Cart acceleration after launch (negative brakes)**; on the Frictionless incline setup the third knob sets the **Incline angle** instead. Changing a knob resets the run.
+- A cart rolls along a track and, as it passes a trigger, its launcher fires a ball perpendicular to the track. The knobs on the panel in the picture set the **Cart speed at launch**, the **Launch speed (relative to the cart)** and the **Cart acceleration after launch (negative brakes)**; on the "Frictionless incline" setup the third knob sets the **Incline angle** instead. Changing a knob resets the run.
 - **Watch from** the ground or the cart. Seen from the cart, the velocity and acceleration arrows are relative to the cart. Strobe images mark the ball and the cart every eighth of the flight, and the graph under the track shows the position along the track of the cart (solid) and the ball (dashed) against time.
 - The readouts give the time in the air (until the ball is back at the launcher's height), how far the ball and the cart moved along the track in that time, where the ball came down relative to the launcher (+ ahead of it, − behind it, in cm) and where the ball finally landed.
 - Record reading works once the ball has come down; it stores the settings and those readouts. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
@@ -63,11 +63,11 @@ On a real track, keep hands and faces out of the launcher's line, wear eye prote
 
 ## Procedure
 
-**Steady cart.** Press the **Steady cart** setup (level track, **Launch speed (relative to the cart)** 4.0 m/s, **Cart acceleration after launch** 0; it opens at a cart speed of 1.2 m/s). Set the **Cart speed at launch** knob in turn and press **Launch** at cart speeds of 0, 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 m/s. For each launch record the time in the air, how far the ball and the cart move, and where the ball comes down relative to the launcher. Watch at least one launch from the cart as well as from the ground (**Watch from**: The cart, then The ground).
+**Steady cart.** Press the **"Steady cart"** setup (level track, **Launch speed (relative to the cart)** 4.0 m/s, **Cart acceleration after launch** 0; it opens at a cart speed of 1.2 m/s). Set the **Cart speed at launch** knob in turn and press **Launch** at cart speeds of 0, 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 m/s. For each launch record the time in the air, how far the ball and the cart move, and where the ball comes down relative to the launcher. Watch at least one launch from the cart as well as from the ground (**Watch from**: The cart, then The ground).
 
 **Cart accelerates after the launch.** Keep the launch speed at 4.0 m/s and set the cart speed at launch to 3.0 m/s. Set the **Cart acceleration after launch (negative brakes)** knob and launch with cart accelerations of −3.0, −2.0, −1.0, 0, 1.0, 2.0 and 3.0 m/s² (negative values brake the cart). At 3.0 m/s the braking cart is still moving when the ball comes down; from a slower start it can stop first, and then the miss no longer follows the formula in the Background.
 
-**Frictionless incline.** Press the **Frictionless incline** setup (it opens with a launch speed of 4.0 m/s and a cart speed at launch of 0.5 m/s; the third knob is now the **Incline angle**) and launch at incline angles of 5°, 10°, 15°, 20°, 25° and 30°.
+**Frictionless incline.** Press the **"Frictionless incline"** setup (it opens with a launch speed of 4.0 m/s and a cart speed at launch of 0.5 m/s; the third knob is now the **Incline angle**) and launch at incline angles of 5°, 10°, 15°, 20°, 25° and 30°.
 
 **Using the virtual apparatus.** Set a knob by dragging it or with the arrow keys (0.1 m/s, 0.1 m/s² or 1° a press); changing a knob resets the run. Press **Record reading** after the ball has come down: it stores the settings and the readouts (Time in the air, Ball moves, Cart moves, Ball relative to the launcher when it comes down, The ball lands). Send each part to the worksheet before clearing (**Export to worksheet**, then **Clear**), so each part gets its own copy of the Data table. Turn Blind on (under Lab) if you want to predict each landing before you see it, and off again to read the results.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§3.5 and 3.6, and Vol. 1, §
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Rüchardt's ball (the Rüchardt's ball view, the subject of this worksheet); Argon, piston locked; Argon, piston free; Nitrogen; Mystery gas (the Heat a gas worksheet).
+**Setups in the demo:** "Rüchardt's ball" (the "Rüchardt's ball" view, the subject of this worksheet); "Argon, piston locked"; "Argon, piston free"; "Nitrogen"; "Mystery gas" (the Heat a gas worksheet).
 
 **Using the demo.**
 
@@ -52,7 +52,7 @@ A real Rüchardt apparatus uses a large glass flask under slight pressure. Handl
 
 ## Procedure
 
-**Dry air.** (1) Press the Rüchardt's ball setup (dry air, 10 L). (2) Set the Flask volume V slider (1 L steps) to 2 L. Changing the volume or the gas stops the ball, so press Drop the ball each time. (3) When Swings timed shows 2 or more, press Record reading; it stores the Period of the last swing. (4) Repeat at 4, 6, 8 and so on to 20 L.
+**Dry air.** (1) Press the "Rüchardt's ball" setup (dry air, 10 L). (2) Set the Flask volume V slider (1 L steps) to 2 L. Changing the volume or the gas stops the ball, so press Drop the ball each time. (3) When Swings timed shows 2 or more, press Record reading; it stores the Period of the last swing. (4) Repeat at 4, 6, 8 and so on to 20 L.
 
 **Argon.** Press Export to worksheet, then Clear. Choose Argon, Ar from the Gas in the flask menu and repeat at five volumes, 4, 8, 12, 16 and 20 L. Press Export to worksheet, which sends this run to a new copy of the table.
 

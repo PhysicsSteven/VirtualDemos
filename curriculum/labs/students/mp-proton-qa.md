@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Daily QA, all good; Output 4 % high; Energy 0.5 % high, at 150 MeV; Same error, at 100 MeV; Steering off 2.5 mm; Scanning magnet gain 3 % high; Spots 15 % larger; Output drifting; Mystery drift; Patient QA, clean delivery; Patient QA, spots shifted 2 mm; Range error, measured at the edge; Patient QA, spots 20 % larger. This worksheet uses all of them.
+**Setups in the demo:** "Daily QA, all good"; "Output 4 % high"; "Energy 0.5 % high, at 150 MeV"; "Same error, at 100 MeV"; "Steering off 2.5 mm"; "Scanning magnet gain 3 % high"; "Spots 15 % larger"; "Output drifting"; "Mystery drift"; "Patient QA, clean delivery"; "Patient QA, spots shifted 2 mm"; "Range error, measured at the edge"; "Patient QA, spots 20 % larger". This worksheet uses all of them.
 
 **Using the demo.**
 
@@ -72,13 +72,13 @@ No hazards in the virtual lab. In a real treatment room, nobody stays in the roo
 
 ## Procedure
 
-**Part 1: The morning QA.** (1) Choose the Daily QA, all good setup (150 MeV). Press Run QA, wait for it to finish, and press Record reading; do this six times. (2) Choose each of the setups Output 4 % high, Energy 0.5 % high, at 150 MeV, Steering off 2.5 mm, Scanning magnet gain 3 % high and Spots 15 % larger; press Run QA and record one reading for each. Press Export to worksheet before you clear the readings.
+**Part 1: The morning QA.** (1) Choose the "Daily QA, all good" setup (150 MeV). Press Run QA, wait for it to finish, and press Record reading; do this six times. (2) Choose each of the setups "Output 4 % high", "Energy 0.5 % high, at 150 MeV", "Steering off 2.5 mm", "Scanning magnet gain 3 % high" and "Spots 15 % larger"; press Run QA and record one reading for each. Press Export to worksheet before you clear the readings.
 
-**Part 2: Range against energy.** Choose Energy 0.5 % high, at 150 MeV. Click the QA energy value and type 70 MeV, press Run QA and record a reading; do the same at 150 and 226.7 MeV. Export the readings to the worksheet before you clear them. The Range against energy table takes $$\Delta R$$ from the R90 − baseline column; write the baseline R90 from the R90 (baseline … cm) readout at each energy.
+**Part 2: Range against energy.** Choose "Energy 0.5 % high, at 150 MeV". Click the QA energy value and type 70 MeV, press Run QA and record a reading; do the same at 150 and 226.7 MeV. Export the readings to the worksheet before you clear them. The Range against energy table takes $$\Delta R$$ from the R90 − baseline column; write the baseline R90 from the R90 (baseline … cm) readout at each energy.
 
-**Part 3: A drifting machine.** Choose the Output drifting setup (30 mornings already run) and press Record reading once (it stores every morning). Export the readings to the worksheet.
+**Part 3: A drifting machine.** Choose the "Output drifting" setup (30 mornings already run) and press Record reading once (it stores every morning). Export the readings to the worksheet.
 
-**Part 4: Patient QA.** Each patient QA: press Run QA, then Record reading (it stores all three gamma criteria). (1) Choose Patient QA, clean delivery (a square target, Measurement depth 11 cm, in the middle of the target), run and record. (2) Set Spot shift, x to 1.0, 2.0 and 3.0 mm (click its value to type), running and recording each. (3) Set Spot shift, x back to 0 and Range error to +3 mm; run and record at Measurement depth 11 cm and again at 14.2 cm (the distal edge). (4) Choose Patient QA, spots 20 % larger, run and record. Export the readings to the worksheet.
+**Part 4: Patient QA.** Each patient QA: press Run QA, then Record reading (it stores all three gamma criteria). (1) Choose "Patient QA, clean delivery" (a square target, Measurement depth 11 cm, in the middle of the target), run and record. (2) Set Spot shift, x to 1.0, 2.0 and 3.0 mm (click its value to type), running and recording each. (3) Set Spot shift, x back to 0 and Range error to +3 mm; run and record at Measurement depth 11 cm and again at 14.2 cm (the distal edge). (4) Choose "Patient QA, spots 20 % larger", run and record. Export the readings to the worksheet.
 
 ## Data
 

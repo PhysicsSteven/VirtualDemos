@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Human skin; Light bulb; Sun; Betelgeuse; Rigel; Cosmic background.
+**Setups in the demo:** "Human skin"; "Light bulb"; "Sun"; "Betelgeuse"; "Rigel"; "Cosmic background".
 
 **Using the demo.**
 
@@ -46,9 +46,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Three stars.** Under Glowing objects, press Betelgeuse, then press Record reading. Do the same for Sun and for Rigel. Press Export to worksheet, then Clear. (The table's Light from each square meter column is the readout Flux from the surface σT⁴.)
+**Part 1. Three stars.** Under Glowing objects, press "Betelgeuse", then press Record reading. Do the same for Sun and for Rigel. Press Export to worksheet, then Clear. (The table's Light from each square meter column is the readout Flux from the surface σT⁴.)
 
-**Two stars on one graph.** Press Betelgeuse again and press Pin this curve (under Compare), then press Rigel. Above the graph, press Log beside B so that both curves show, and compare them at 700 nm, the red end of the visible band: which star's curve is higher there, and at longer wavelengths? Write it in your answer to Question 5. Then press Linear beside B and Clear pins.
+**Two stars on one graph.** Press "Betelgeuse" again and press Pin this curve (under Compare), then press "Rigel". Above the graph, press Log beside B so that both curves show, and compare them at 700 nm, the red end of the visible band: which star's curve is higher there, and at longer wavelengths? Write it in your answer to Question 5. Then press Linear beside B and Clear pins.
 
 **Part 2. Four times hotter.** Drag the Temperature T slider until the value beside it reads 3000 K (click the slider and use the arrow keys for the last few steps), then press Record reading. Do the same at 12,000 K. Press Export to worksheet.
 
@@ -71,7 +71,7 @@ No hazards in the virtual lab.
 
 ## Questions
 
-1. Betelgeuse is cooler than the Sun, so each square meter gives off less light, yet Betelgeuse is about 90,000 times more luminous than the Sun. It is 760 times wider than the Sun. The luminosity compared with the Sun is (radius ratio)² × (temperature ratio)⁴. Use the Betelgeuse and Sun temperatures from your Part 1 table to check the 90,000.
+1. Betelgeuse is cooler than the Sun, so each square meter gives off less light, yet Betelgeuse is about 90,000 times more luminous than the Sun. It is 760 times wider than the Sun. The luminosity compared with the Sun is (radius ratio)² × (temperature ratio)⁴. Use the "Betelgeuse" and "Sun" temperatures from your Part 1 table to check the 90,000.
 2. If you see a red star and a blue star that have the same size, which is more luminous? Why?
 3. Your body is at about 305 K. Use Wien's law to estimate your peak wavelength, in micrometers (1 µm = 1000 nm). Why can a thermal camera see you in the dark?
 4. Astronomers measure the temperatures of stars without ever touching them. Describe how, using what you learned here.

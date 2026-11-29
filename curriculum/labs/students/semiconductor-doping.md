@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§9.5 and 9.6. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pure silicon; n type silicon (these two use the Doping view, the subject of this worksheet); Rock salt; Cesium chloride (the Lattice energy worksheet); Levels become bands; Filling the bands (the Energy bands worksheet); Diode; LED colors (the pn junction worksheet).
+**Setups in the demo:** "Pure silicon"; "n type silicon" (these two use the Doping view, the subject of this worksheet); "Rock salt"; "Cesium chloride" (the Lattice energy worksheet); "Levels become bands"; "Filling the bands" (the Energy bands worksheet); "Diode"; "LED colors" (the pn junction worksheet).
 
 **Using the demo.**
 
@@ -52,9 +52,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Pure silicon.** Press the Pure silicon setup. Set the Temperature T slider (it moves in 5 K steps) to 300, 350, 400, 450, 500, 550, 600, 650 and 700 K and press Record reading (under Readings) at each. Press Export to worksheet.
+**Pure silicon.** Press the "Pure silicon" setup. Set the Temperature T slider (it moves in 5 K steps) to 300, 350, 400, 450, 500, 550, 600, 650 and 700 K and press Record reading (under Readings) at each. Press Export to worksheet.
 
-**n type silicon.** Press Clear (under Readings), then the n type silicon setup (phosphorus at 10¹⁵ cm⁻³). Set Temperature T and press Record reading at 30, 40, 50, 60, 80, 100, 200, 300, 400, 500, 600, 700 and 800 K. Press Export to worksheet; the run goes into a new copy of the table.
+**n type silicon.** Press Clear (under Readings), then the "n type silicon" setup (phosphorus at 10¹⁵ cm⁻³). Set Temperature T and press Record reading at 30, 40, 50, 60, 80, 100, 200, 300, 400, 500, 600, 700 and 800 K. Press Export to worksheet; the run goes into a new copy of the table.
 
 **p type silicon.** Press Clear. Slide Donors N<sub>D</sub> to its left end, where it reads none, leave Acceptor atom on boron (B) and set Acceptors N<sub>A</sub> to 10¹⁶ cm⁻³. Record readings at 200, 300 and 400 K, then press Export to worksheet.
 

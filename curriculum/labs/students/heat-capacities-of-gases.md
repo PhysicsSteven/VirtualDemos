@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§2.3, 3.2 and 3.5. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Argon, piston locked; Argon, piston free; Nitrogen; Mystery gas (these four use the Heat a gas view, the subject of this worksheet); Rüchardt's ball (the second worksheet).
+**Setups in the demo:** "Argon, piston locked"; "Argon, piston free"; "Nitrogen"; "Mystery gas" (these four use the Heat a gas view, the subject of this worksheet); "Rüchardt's ball" (the second worksheet).
 
 **Using the demo.**
 
@@ -52,13 +52,13 @@ No hazards in the virtual lab. A real gas heated in a closed vessel builds up pr
 
 ## Procedure
 
-**Argon, piston locked.** Press the Argon, piston locked button under Setups (0.10 mol, Heater power 2.0 W). Press Play at 1× and press Record reading about every 20 J on the Heat delivered Q meter, starting at 0 J, up to about 200 J (one reading every 10 s or so; pause with the Play button, which reads Pause while running, if you fall behind).
+**Argon, piston locked.** Press the "Argon, piston locked" button under Setups (0.10 mol, Heater power 2.0 W). Press Play at 1× and press Record reading about every 20 J on the Heat delivered Q meter, starting at 0 J, up to about 200 J (one reading every 10 s or so; pause with the Play button, which reads Pause while running, if you fall behind).
 
-**Argon, piston free.** Press Export to worksheet and Clear, then press Argon, piston free and repeat. Press Export to worksheet to send this run to a new copy of the table.
+**Argon, piston free.** Press Export to worksheet and Clear, then press "Argon, piston free" and repeat. Press Export to worksheet to send this run to a new copy of the table.
 
-**Nitrogen.** Press Clear, then press Nitrogen (it starts with the piston locked) and repeat. Export and Clear, then press Free: constant pressure under Piston and repeat, and export that run too. Each run goes to its own copy of the table.
+**Nitrogen.** Press Clear, then press "Nitrogen" (it starts with the piston locked) and repeat. Export and Clear, then press Free: constant pressure under Piston and repeat, and export that run too. Each run goes to its own copy of the table.
 
-**Mystery gas.** Press Clear, then press Mystery gas and measure it with the piston locked, export and Clear, then press Free: constant pressure and measure it again, and export. Switch the piston with the Piston buttons only: pressing the Mystery gas button again (or New mystery gas) picks a different gas.
+**Mystery gas.** Press Clear, then press "Mystery gas" and measure it with the piston locked, export and Clear, then press Free: constant pressure and measure it again, and export. Switch the piston with the Piston buttons only: pressing the "Mystery gas" button again (or New mystery gas) picks a different gas.
 
 ## Data
 

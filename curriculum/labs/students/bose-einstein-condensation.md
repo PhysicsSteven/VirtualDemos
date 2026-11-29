@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.5 (matter waves), §7.4 (th
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Cool a hot gas to a condensate; Where the packets touch; Almost all condensed; A lighter atom: sodium; Few atoms, big box; Warm a condensate back up; The velocity picture of 1995; In a harmonic trap, like the real experiments; The 1995 picture, from a trap.
+**Setups in the demo:** "Cool a hot gas to a condensate"; "Where the packets touch"; "Almost all condensed"; "A lighter atom: sodium"; "Few atoms, big box"; "Warm a condensate back up"; "The velocity picture of 1995"; "In a harmonic trap, like the real experiments"; "The 1995 picture, from a trap".
 
 **Using the demo.**
 
@@ -62,7 +62,7 @@ No hazards in the virtual lab. Real condensates are made in ultrahigh vacuum wit
 
 To set an exact value, click the readout beside a slider (Temperature T, Number of atoms N, Box side L, Trap frequency f) and type it. Keep Blind (Lab section) off: readings cannot be recorded while it is on.
 
-**The thermal wavelength.** The link opens the Where the packets touch setup: 100 rubidium atoms in a 10 µm box. Type each of these temperatures and press Record reading: 1000, 200, 50 nK, the temperature where the overlap is 1.00 (type the value the Packets touch at readout shows, and check that Overlap Nλ_T²/L² reads 1.00), and 10, 2 and 1 nK. At each one, note how the packets and the ladder look.
+**The thermal wavelength.** The link opens the "Where the packets touch" setup: 100 rubidium atoms in a 10 µm box. Type each of these temperatures and press Record reading: 1000, 200, 50 nK, the temperature where the overlap is 1.00 (type the value the Packets touch at readout shows, and check that Overlap Nλ_T²/L² reads 1.00), and 10, 2 and 1 nK. At each one, note how the packets and the ladder look.
 
 **What sets the touch.** Press Export to worksheet, then Clear. For each of these gases, set the Atom menu, N and L, type the Packets touch at value as the temperature, and record a reading: rubidium with 100 atoms in a 10 µm box; 400 atoms in a 10 µm box; 100 atoms in a 20 µm box; then sodium 23 with 100 atoms in a 10 µm box. Export them to a new copy of Table 1.
 

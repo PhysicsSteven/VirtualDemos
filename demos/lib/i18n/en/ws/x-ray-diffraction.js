@@ -8,7 +8,7 @@ VDI18N.add('en', 'ws/x-ray-diffraction', [
 "X-Ray Diffraction | VirtualDemos",
 "X-Ray Diffraction",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (and §{#} for the X-ray lines). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Using the demo.</strong> This worksheet uses the X-rays view of the Electron Diffraction demo (the X-rays button above the picture).",
+"<strong>Using the demo.</strong> This worksheet uses the X-rays view of the “Electron Diffraction” demo (the X-rays button above the picture).",
 "An X-ray tube run at {#} kV, with a copper or a molybdenum anode, sends a narrow beam onto a crystal of sodium chloride (NaCl) or lithium fluoride (LiF) on a turntable. The crystal is cut so that its face is parallel to its ({#}) planes.",
 "You turn the crystal to a glancing angle \\(\\theta\\) between {#}° and {#}°. The counter rides on an arm at \\(2\\theta\\), so it always sits where a ray reflected from the planes would go. It shows the count rate in counts per second.",
 "The graph traces the count rate against \\(\\theta\\) as you turn the crystal. Scan turns it from {#}° to {#}° on its own; Clear the graph starts a new trace.",

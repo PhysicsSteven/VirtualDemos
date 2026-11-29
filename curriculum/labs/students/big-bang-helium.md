@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §11.7. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** First three minutes (the Helium view, the subject of this worksheet); Hubble's law today; Half the size; Matter only universe (the Hubble's law worksheet); Proton pairs stop; Atoms form (the Thermal history worksheet); Glow at decoupling; Microwave sky today (the Microwave background view).
+**Setups in the demo:** "First three minutes" (the Helium view, the subject of this worksheet); "Hubble's law today"; "Half the size"; "Matter only universe" (the Hubble's law worksheet); "Proton pairs stop"; "Atoms form" (the Thermal history worksheet); "Glow at decoupling"; "Microwave sky today" (the Microwave background view).
 
 **Using the demo.**
 
@@ -55,7 +55,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The standard run.** The link opens the First three minutes setup in the Helium view: the sliders Freeze out at kT_f = 0.80 MeV, Neutron lifetime τ = 878.4 s and Deuterium survives from t_D = 180 s, and the clock (Time t) at 0.01 s. Press Play and let the clock run past t_D (or to the end), then press Record reading (it works only once Time t is past t_D). Press Reset for a new random sample (the clock goes back to 0.01 s), Play again, and repeat until you have five readings. Press Export to worksheet, then Clear.
+**The standard run.** The link opens the "First three minutes" setup in the Helium view: the sliders Freeze out at kT_f = 0.80 MeV, Neutron lifetime τ = 878.4 s and Deuterium survives from t_D = 180 s, and the clock (Time t) at 0.01 s. Press Play and let the clock run past t_D (or to the end), then press Record reading (it works only once Time t is past t_D). Press Reset for a new random sample (the clock goes back to 0.01 s), Play again, and repeat until you have five readings. Press Export to worksheet, then Clear.
 
 While the clock is past t_D, moving a setting slider updates the counts at once, so for the next three series you need not play again: set the value and press Record reading. After each series press Export to worksheet and then Clear; each series goes into its own copy of the table.
 

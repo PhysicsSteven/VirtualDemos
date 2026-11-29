@@ -7,7 +7,7 @@ VDI18N.add('en', 'ws/single-slit', [
 "With calculus",
 "Single Slit Diffraction | VirtualDemos",
 "Single Slit Diffraction",
-"<strong>The demo:</strong> the Diffraction Grating demo with its Single slit aperture (the link above opens it that way; the Aperture switch is at the top of the grating controls, and picking any of the grating setups switches back to the grating).",
+"<strong>The demo:</strong> the “Diffraction Grating” demo with its Single slit aperture (the link above opens it that way; the Aperture switch is at the top of the grating controls, and picking any of the grating setups switches back to the grating).",
 "A laser (or a lamp, or white light) shines through one slit of width \\(a\\), from {#} to {#} µm, onto a wall a distance \\(L\\) away. The top panel plots the intensity across the wall as a fraction of the center’s, \\(I/I_0\\); the middle panel shows the wall face on with a meter stick (in cm, {#} at the straight through beam); the bottom panel is the bench seen from above.",
 "Measure hides the table of dark fringes and puts caliper jaws A and B on the wall, read to {#} mm. A light meter rides on jaw B and reads \\(I/I_0\\) there. Enter \\(L\\), \\(y\\) and \\(m\\) to compute \\(\\lambda\\) or \\(a\\) and check it.",
 "Record reading (in Measure) stores the wavelength, \\(a\\), \\(L\\), the caliper reading \\(y = B - A\\), the light meter reading and the dark fringe number in the order box. That number is stored only when jaw B sits on a dark fringe (the meter reads below {#}); elsewhere that column stays empty. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.",

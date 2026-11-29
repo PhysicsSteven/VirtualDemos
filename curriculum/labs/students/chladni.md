@@ -6,7 +6,7 @@ Student laboratory · Acoustics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo** (the Presets chips)**:** First pattern; A cross; Rings on a circle; Sweep and listen; Square: classic star; High mode; Drumhead: rings; Drumhead overtones; Bar: bending overtones; Bar on the driver. The demo opens on First pattern: a 1.00 mm steel square on the wave driver at its center, Q = 50.
+**Setups in the demo** (the Presets chips)**:** "First pattern"; "A cross"; "Rings on a circle"; "Sweep and listen"; "Square: classic star"; "High mode"; "Drumhead: rings"; "Drumhead overtones"; "Bar: bending overtones"; "Bar on the driver". The demo opens on "First pattern": a 1.00 mm steel square on the wave driver at its center, Q = 50.
 
 **Using the demo.**
 
@@ -67,13 +67,13 @@ For a real Chladni plate, secure the driver and plate, avoid touching vibrating 
 
 **Thickness comparison.** Change to the point force driver, which measures the plate's own frequencies (the wave driver's moving mass on the post shifts them). Pick one mode from the survey and measure its frequency at thicknesses of 0.50, 1.00, 1.50 and 2.00 mm. Then measure the same mode at 0.50 and 2.00 mm with the wave driver.
 
-**Drumhead.** Switch to the drumhead, circular, at 1000 N/m, pushed by the pad halfway out (the Drumhead overtones setup). Find the first six resonances from the lowest up and record each one's frequency and mode. Send the drumhead readings to the worksheet before clearing: they go to the Drumhead table.
+**Drumhead.** Switch to the drumhead, circular, at 1000 N/m, pushed by the pad halfway out (the "Drumhead overtones" setup). Find the first six resonances from the lowest up and record each one's frequency and mode. Send the drumhead readings to the worksheet before clearing: they go to the Drumhead table.
 
 **Using the virtual apparatus.** **◀ Previous resonance** and **Next resonance ▶** jump to the exact peak; you can also tune by hand and watch the sand settle. At each resonance press **Record reading**: it records the plate, the drive and the frequency, and the **Nearest resonance** readout (under Drive) names the mode when the frequency is within that resonance's width. Sketch the pattern yourself; the **Nodal lines** box in the Display fold draws the lines. Changing the shape, metal, thickness, driver or tension keeps the frequency where it is, so after each change press Previous or Next resonance until Nearest resonance shows the same mode label again. At the end of each scan press **Export to worksheet**, then **Clear**, so each scan gets its own copy of the Data table.
 
-1. Resonance survey: choose the **First pattern** preset, which opens on the lowest resonance. Record it, then press **Next resonance ▶** and record two more times.
+1. Resonance survey: choose the **"First pattern"** preset, which opens on the lowest resonance. Record it, then press **Next resonance ▶** and record two more times.
 2. Thickness comparison: press **Point force** under Driver, find your mode, and set **Thickness h** to 0.50, 1.00, 1.50 and 2.00 mm (0.05 mm steps), recording each. Export this point force scan as its own copy (it gets its own graph). Then press **Wave driver** and record the mode at 0.50 and 2.00 mm as a third copy.
-3. Drumhead: choose **Drumhead overtones**. It opens on mode (1, 1); press **◀ Previous resonance** once to reach (0, 1), record, then press **Next resonance ▶** and record five more times. Export these six as one copy. Drumhead readings go to the Drumhead table.
+3. Drumhead: choose **"Drumhead overtones"**. It opens on mode (1, 1); press **◀ Previous resonance** once to reach (0, 1), record, then press **Next resonance ▶** and record five more times. Export these six as one copy. Drumhead readings go to the Drumhead table.
 
 ## Data
 

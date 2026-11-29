@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§8.1–8.4. Access for free 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pull apart, connected; Pull apart, isolated; Slide in a dielectric; Water dielectric; Series and parallel; Energy in the field; Spherical capacitor; Sparks in air; Puncture a solid.
+**Setups in the demo:** "Pull apart, connected"; "Pull apart, isolated"; "Slide in a dielectric"; "Water dielectric"; "Series and parallel"; "Energy in the field"; "Spherical capacitor"; "Sparks in air"; "Puncture a solid".
 
 **Using the demo.**
 
@@ -55,11 +55,11 @@ Discharge real capacitors through a suitable resistor before handling them. Obse
 
 ## Procedure
 
-**Geometry.** Use parallel plates with known area. With the battery connected (the Pull apart, connected setup), measure $$C$$, $$Q$$ and $$V$$ at five plate separations: set the Separation d slider (this stops the setup's sweep) and press Record reading at each. Begin near $$A = 144\ \text{cm}^2$$, $$d = 1.00\ \text{cm}$$ and $$V = 100\ \text{V}$$ in the simulation; use safe assigned values on a real bench. Repeat after charging and disconnecting the battery (the Pull apart, isolated setup, or Isolated under Battery). Calculate stored energy from your own measurements.
+**Geometry.** Use parallel plates with known area. With the battery connected (the "Pull apart, connected" setup), measure $$C$$, $$Q$$ and $$V$$ at five plate separations: set the Separation d slider (this stops the setup's sweep) and press Record reading at each. Begin near $$A = 144\ \text{cm}^2$$, $$d = 1.00\ \text{cm}$$ and $$V = 100\ \text{V}$$ in the simulation; use safe assigned values on a real bench. Repeat after charging and disconnecting the battery (the "Pull apart, isolated" setup, or Isolated under Battery). Calculate stored energy from your own measurements.
 
-**Dielectric.** Begin with an empty gap (the Slide in a dielectric setup with Inserted x/s at 0). Insert a dielectric in five steps with the Inserted x/s slider, for example 0, 25, 50, 75 and 100 percent, while holding the gap fixed. Repeat connected and isolated (Connected or Isolated under Battery). Measure the inserted area fraction, capacitance and voltage. At full insertion, compare $$C/C_0$$ with $$\kappa$$.
+**Dielectric.** Begin with an empty gap (the "Slide in a dielectric" setup with Inserted x/s at 0). Insert a dielectric in five steps with the Inserted x/s slider, for example 0, 25, 50, 75 and 100 percent, while holding the gap fixed. Repeat connected and isolated (Connected or Isolated under Battery). Measure the inserted area fraction, capacitance and voltage. At full insertion, compare $$C/C_0$$ with $$\kappa$$.
 
-**Combinations.** Open the Series and parallel setup (the Combinations view), set the C₁, C₂ and C₃ sliders and pick Series, Parallel or Mixed under Combination. Measure the equivalent capacitance and component voltages for 10, 22 and 47 pF capacitors in series, parallel and the mixed arrangement. Draw each circuit and calculate its predicted equivalent capacitance before measuring.
+**Combinations.** Open the "Series and parallel" setup (the Combinations view), set the C₁, C₂ and C₃ sliders and pick Series, Parallel or Mixed under Combination. Measure the equivalent capacitance and component voltages for 10, 22 and 47 pF capacitors in series, parallel and the mixed arrangement. Draw each circuit and calculate its predicted equivalent capacitance before measuring.
 
 **Using the virtual apparatus.** Compare connected and isolated parallel plates, beginning near an area of 144 cm², a separation of 1.00 cm and a battery voltage of 100 V. Begin each geometry scan from a clearly recorded starting state and measure capacitance, charge and voltage at five separations, with predictions hidden (tick Blind: hide predictions and answers under Lab). Press Export to worksheet after each scan, then Clear, before changing the setup, so connected and isolated scans get their own copies of the Data table. For the dielectric scan, keep the gap fixed and measure five insertion fractions, again comparing connected and isolated plates. Analyze $$C$$ against $$1/d$$, $$C$$ against insertion fraction and $$V$$ against $$d$$ for the appropriate cases. Finally, compare series, parallel and mixed networks of 10, 22 and 47 pF capacitors. Record energy and work observations separately if they are not visible during blind measurement; reveal predictions only after completing your calculations.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§3.1 and 3.2 (with §4.3). A
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Light, red laser (the setup for this worksheet); Electrons (Jönsson 1961 style); Buckyballs (Arndt 1999 style, grating); One slit; Which slit detector on.
+**Setups in the demo:** "Light, red laser" (the setup for this worksheet); "Electrons (Jönsson 1961 style)"; "Buckyballs (Arndt 1999 style, grating)"; "One slit"; "Which slit detector on".
 
 **Using the demo.**
 
@@ -49,7 +49,7 @@ There are no hazards in the simulation. A real laser can damage the eye: never l
 
 ## Procedure
 
-Start from the Light, red laser setup and tick Cursors on the screen (in the Measure section). In each part: (1) set the value with its slider in Slits and screen (Slit separation d, Screen distance L) or Source (Wavelength λ); (2) press Fit under Screen range in the Display fold; (3) wait until the Detected readout passes 2000 (raise Stream rate to go faster); (4) drag Cursor A onto the center of one bright fringe and Cursor B onto the center of another several fringes away (bright fringes $$-3$$ and $$+3$$ work well, unless fringe 3 is missing); (5) press Record reading. Count the spacings between the two fringes and write that number in the Spacings n column.
+Start from the "Light, red laser" setup and tick Cursors on the screen (in the Measure section). In each part: (1) set the value with its slider in Slits and screen (Slit separation d, Screen distance L) or Source (Wavelength λ); (2) press Fit under Screen range in the Display fold; (3) wait until the Detected readout passes 2000 (raise Stream rate to go faster); (4) drag Cursor A onto the center of one bright fringe and Cursor B onto the center of another several fringes away (bright fringes $$-3$$ and $$+3$$ work well, unless fringe 3 is missing); (5) press Record reading. Count the spacings between the two fringes and write that number in the Spacings n column.
 
 **Part 1: fringe spacing against wavelength.** Keep $$a = 0.05$$ mm, $$d = 0.25$$ mm and $$L = 1.00$$ m. Measure at $$\lambda$$ = 400, 500, 600 and 700 nm. Press Export to worksheet, then Clear in the Readings section (not the Clear above the view, which only empties the screen).
 
@@ -57,7 +57,7 @@ Start from the Light, red laser setup and tick Cursors on the screen (in the Mea
 
 **Part 3: fringe spacing against screen distance.** At $$\lambda = 650$$ nm and $$d = 0.25$$ mm, measure at $$L$$ = 0.50, 1.50 and 3.00 m. Export the readings.
 
-**Part 4: the envelope.** Press the Light, red laser setup again, let about 5000 photons land and count the bright fringes inside the central envelope. Put Cursor A on the center of the screen (0 mm) and Cursor B where the envelope first goes dark; write down Cursor B − A. Nothing is recorded in the table.
+**Part 4: the envelope.** Press the "Light, red laser" setup again, let about 5000 photons land and count the bright fringes inside the central envelope. Put Cursor A on the center of the screen (0 mm) and Cursor B where the envelope first goes dark; write down Cursor B − A. Nothing is recorded in the table.
 
 ## Data
 
@@ -83,7 +83,7 @@ Fill in $$n$$, $$\Delta y = (B - A)/n$$, $$1/d$$ and $$\lambda L/d$$ yourself (w
 ## Questions
 
 1. A single photon lands at one point. Where in the experiment is the interference?
-2. Close one slit (the One slit setup does this for electrons). What happens to the fringes, and why can opening a second slit make some places on the screen darker?
+2. Close one slit (the "One slit" setup does this for electrons). What happens to the fringes, and why can opening a second slit make some places on the screen darker?
 3. In Part 2, what happened to $$\Delta y$$ when $$d$$ went from 0.25 to 0.50 mm, and how does that sit with Before the lab 3? Why, in terms of the path difference $$d\sin\theta$$?
 
 ## Uncertainty

@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§12.1 to 12.6 (Linear Equati
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** under From the book, Third exam and final exam; Dive depth and dive time; Ice cream cones and temperature; Consumer Price Index, 1915 to 1999; Olympic 100 m freestyle times; under Physics lab (simulated), Spring: stretch against mass; Pendulum: T² against length; Ohm's law: V against I; Pendulum: period against bob mass; and Type your own.
+**Setups in the demo:** under From the book, "Third exam and final exam"; "Dive depth and dive time"; "Ice cream cones and temperature"; "Consumer Price Index, 1915 to 1999"; "Olympic 100 m freestyle times"; under Physics lab (simulated), "Spring: stretch against mass"; "Pendulum: T² against length"; "Ohm's law: V against I"; "Pendulum: period against bob mass"; and "Type your own".
 
 **Using the demo.**
 
@@ -79,15 +79,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. Fit by eye first.** Press the **Third exam and final exam** setup. Open **Lab** at the bottom of the sidebar and tick **Blind**: the least squares line and its numbers are hidden. Your violet line starts flat at ȳ; write its sum of squares (**Sum of squares, your line** in Readouts, or **Your line** in the box on the plot) as Table 4, row 1, and copy **Σ(y − ȳ)², your line flat at ȳ** into the last column. Now drag the two round handles of your line until you think it fits best, and write its sum of squares as row 2. Try once more to make it smaller (row 3). Untick **Blind**, and copy **Sum of squares, least squares** into the third column of every row.
+**A. Fit by eye first.** Press the **"Third exam and final exam"** setup. Open **Lab** at the bottom of the sidebar and tick **Blind**: the least squares line and its numbers are hidden. Your violet line starts flat at ȳ; write its sum of squares (**Sum of squares, your line** in Readouts, or **Your line** in the box on the plot) as Table 4, row 1, and copy **Σ(y − ȳ)², your line flat at ȳ** into the last column. Now drag the two round handles of your line until you think it fits best, and write its sum of squares as row 2. Try once more to make it smaller (row 3). Untick **Blind**, and copy **Sum of squares, least squares** into the third column of every row.
 
-**B. Fit and test.** Still on Third exam and final exam, press **Record reading**. Copy **r**, **t**, **p value, t test (two sided)** and **Critical value r\*** into Table 2, row 1. Make sure **Shuffles** is 1,000 and **Draw** is 1 in the Shuffle test card, then press **Play** and wait until the note says the shuffle test is done (about seven seconds). Copy **Shuffle p value** into Table 2.
+**B. Fit and test.** Still on "Third exam and final exam", press **Record reading**. Copy **r**, **t**, **p value, t test (two sided)** and **Critical value r\*** into Table 2, row 1. Make sure **Shuffles** is 1,000 and **Draw** is 1 in the Shuffle test card, then press **Play** and wait until the note says the shuffle test is done (about seven seconds). Copy **Shuffle p value** into Table 2.
 
 **C. Predict.** In the **Predict** card, type 73 in the **x =** box and copy **Prediction ŷ** and whether it is inside the data (the readout **Inside or outside the data?**) into Table 3. Do the same for x = 90.
 
 **D. Find the outlier.** Look at the residual plot under the scatter plot and open **Data and residuals** in the sidebar. Find the point with the largest $$\lvert y - \hat y\rvert/s$$ and write its x, y, residual y − ŷ and $$\lvert y - \hat y\rvert/s$$ in Table 5, with 2s from the **Outliers** readout. Click that point on the scatter plot to select it (the gray dashed line is the fit without it), then press **Remove selected point** in the **Points** card. Press **Record reading**, copy r, t, p and the critical value into Table 2, row 2 (press **Play** again for the shuffle p), and predict at x = 73 again (Table 3).
 
-**E. A pendulum.** Press **Pendulum: T² against length** (simulated, Draw 1). Press **Record reading**, and fill Table 2, row 3 (press **Play** for the shuffle p). Predict T² at L = 0.55 m and at L = 3.00 m (Table 3). Then press **Pendulum: period against bob mass** (simulated, Draw 1), press **Record reading**, and fill Table 2, row 4 (press **Play** for the shuffle p). Press **Export to worksheet**: the four fits go to Table 1.
+**E. A pendulum.** Press **"Pendulum: T² against length"** (simulated, Draw 1). Press **Record reading**, and fill Table 2, row 3 (press **Play** for the shuffle p). Predict T² at L = 0.55 m and at L = 3.00 m (Table 3). Then press **"Pendulum: period against bob mass"** (simulated, Draw 1), press **Record reading**, and fill Table 2, row 4 (press **Play** for the shuffle p). Press **Export to worksheet**: the four fits go to Table 1.
 
 ## Data
 
@@ -149,7 +149,7 @@ The book's data are fixed, so their fits come out the same every time. The pendu
 
 ## Questions
 
-1. Press **Consumer Price Index, 1915 to 1999**. r is large and significant and there are no outliers, yet the book says a line is the wrong model. What in the residual plot shows it?
+1. Press **"Consumer Price Index, 1915 to 1999"**. r is large and significant and there are no outliers, yet the book says a line is the wrong model. What in the residual plot shows it?
 2. Your pendulum prediction at L = 3.00 m is an extrapolation. A statistician would not trust it; a physicist might. What does the physicist know that the data alone do not say?
 3. In your own words, explain why shuffling the y values among the x values shows what r looks like when there is no relationship.
 

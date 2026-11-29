@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §4.7 (with §3.1 and §4.4). A
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Two beams; Record a point (Record view); Plane wave hologram; Virtual image; Real image; Another color (Reconstruct view).
+**Setups in the demo:** "Two beams"; "Record a point" (Record view); "Plane wave hologram"; "Virtual image"; "Real image"; "Another color" (Reconstruct view).
 
 **Using the demo.**
 
@@ -52,11 +52,11 @@ Real holography uses lasers. Never look into a laser beam or its reflection from
 
 ## Procedure
 
-**Part 1: fringe spacing against angle.** Start from the Two beams setup (633 nm, the plate bisecting the angle between the beams). For angles between the beams of 10°, 20°, 40° and 60°, set Reference beam angle θ<sub>r</sub> to half the angle and Object beam angle θ<sub>o</sub> to minus half (5° and −5° for 10°); the Angle between the beams readout confirms it. Then: (1) adjust the Field of view slider until the microscope shows a dozen or so fringes clearly; (2) move the Cursor A slider onto the peak of one bright fringe and Cursor B onto another about ten fringes away (the Bright fringes from A to B readout counts them; the demo records the periods $$N$$, one fewer); (3) press Record reading. Press Export to worksheet.
+**Part 1: fringe spacing against angle.** Start from the "Two beams" setup (633 nm, the plate bisecting the angle between the beams). For angles between the beams of 10°, 20°, 40° and 60°, set Reference beam angle θ<sub>r</sub> to half the angle and Object beam angle θ<sub>o</sub> to minus half (5° and −5° for 10°); the Angle between the beams readout confirms it. Then: (1) adjust the Field of view slider until the microscope shows a dozen or so fringes clearly; (2) move the Cursor A slider onto the peak of one bright fringe and Cursor B onto another about ten fringes away (the Bright fringes from A to B readout counts them; the demo records the periods $$N$$, one fewer); (3) press Record reading. Press Export to worksheet.
 
-**Part 2: the image beam against wavelength.** Press Clear and pick the Plane wave hologram setup (object beam straight on, reference at 25°, recorded at 633 nm). Press Along the reference beam (θ<sub>r</sub>) and set the Wavelength of the light λ<sub>2</sub> slider to 450, 550, 633 and 700 nm in turn. Each time find the image beam's angle: move the Detector angle slider (the arrow keys step 0.01°) until the Into the detector (0.05° slit) readout is largest, set it in the middle of the range where it is largest, and press Record reading. Press Export to worksheet.
+**Part 2: the image beam against wavelength.** Press Clear and pick the "Plane wave hologram" setup (object beam straight on, reference at 25°, recorded at 633 nm). Press Along the reference beam (θ<sub>r</sub>) and set the Wavelength of the light λ<sub>2</sub> slider to 450, 550, 633 and 700 nm in turn. Each time find the image beam's angle: move the Detector angle slider (the arrow keys step 0.01°) until the Into the detector (0.05° slit) readout is largest, set it in the middle of the range where it is largest, and press Record reading. Press Export to worksheet.
 
-**Part 3: where the image is.** Clear the readings and pick the Virtual image setup (one point 20.0 mm from the plate, reference at 20°, recorded at 633 nm). Light the plate along the reference beam with λ<sub>2</sub> = 450, 550, 633 and 700 nm. Each time move the Screen or camera focus z slider (steps of 0.05 mm) to where the Brightest point: intensity readout is largest, and press Record reading. Then press From the other side of the normal (−θ<sub>r</sub>) with 633 nm light, find where the light comes to a focus in front of the plate (positive $$z$$) the same way, and record. Press Export to worksheet.
+**Part 3: where the image is.** Clear the readings and pick the "Virtual image" setup (one point 20.0 mm from the plate, reference at 20°, recorded at 633 nm). Light the plate along the reference beam with λ<sub>2</sub> = 450, 550, 633 and 700 nm. Each time move the Screen or camera focus z slider (steps of 0.05 mm) to where the Brightest point: intensity readout is largest, and press Record reading. Then press From the other side of the normal (−θ<sub>r</sub>) with 633 nm light, find where the light comes to a focus in front of the plate (positive $$z$$) the same way, and record. Press Export to worksheet.
 
 ## Data
 

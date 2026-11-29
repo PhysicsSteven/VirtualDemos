@@ -57,7 +57,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Hubble diagram.** The link opens the 4 Hubble's law setup, with Distances from set to Both and the standard calibration (Leavitt law zero point a = −4.05). Choose 8 galaxies spread over the whole range of distance, at least three of them with Cepheid distances (7 to 40 Mpc). For each: (1) click it on the diagram (the arrow keys pick the next one); (2) drag the comb of rest wavelengths on its spectrum (or use [ and ]) until the Your comb readout under Selected galaxy ends in "lines match"; (3) press Record reading, which stores its distance and your comb redshift.
+**Hubble diagram.** The link opens the "4 Hubble's law" setup, with Distances from set to Both and the standard calibration (Leavitt law zero point a = −4.05). Choose 8 galaxies spread over the whole range of distance, at least three of them with Cepheid distances (7 to 40 Mpc). For each: (1) click it on the diagram (the arrow keys pick the next one); (2) drag the comb of rest wavelengths on its spectrum (or use [ and ]) until the Your comb readout under Selected galaxy ends in "lines match"; (3) press Record reading, which stores its distance and your comb redshift.
 
 **Calibration.** Press Export to worksheet, then Clear under Readings. With Supernova calibration follows the Cepheids ticked, set the Leavitt law zero point a slider to −4.15 (0.10 mag brighter); Type Ia peak M follows it. Select the same galaxies again and press Record reading for each; you need not match the comb again. Export, and type their redshifts in from your first copy of the table.
 

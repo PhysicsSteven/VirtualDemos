@@ -446,7 +446,7 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "<a>Hoja de trabajo {#}: Constelaciones en 3D (Astro {#})</a>",
 "<span>Show fewer</span>":
   "<span>Ver menos</span>",
-"A winter night at Ruston":
+"A winter night in Ruston":
   "Una noche de invierno en Ruston",
 "On the equator":
   "En el ecuador",
@@ -816,7 +816,7 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "El Sol allá",
 "altitude +{#}°, azimuth {#}° <small>WNW</small>":
   "altura +{#}°, azimut {#}° <small>ONO</small>",
-"On the June solstice the Sun is {#}° north of the celestial equator. At Ruston it rises north of east, climbs to {#}° − {#}° + {#}° = {#}° at noon and sets north of west, after about {#} hours.":
+"On the June solstice the Sun is {#}° north of the celestial equator. In Ruston it rises north of east, climbs to {#}° − {#}° + {#}° = {#}° at noon and sets north of west, after about {#} hours.":
   "En el solsticio de junio el Sol está {#}° al norte del ecuador celeste. En Ruston sale al norte del este, sube hasta {#}° − {#}° + {#}° = {#}° al mediodía y se pone al norte del oeste, después de unas {#} horas.",
 "Dec {#}":
   "{#} dic",
@@ -834,7 +834,7 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "{#} dic, {#}:{#} <small>UTC+{#}</small>",
 "altitude +{#}°, azimuth {#}° <small>WSW</small>":
   "altura +{#}°, azimut {#}° <small>OSO</small>",
-"On the December solstice the Sun is {#}° south of the celestial equator. At Ruston it rises south of east, reaches only {#}° − {#}° − {#}° = {#}° at noon and sets south of west, after about {#} hours.":
+"On the December solstice the Sun is {#}° south of the celestial equator. In Ruston it rises south of east, reaches only {#}° − {#}° − {#}° = {#}° at noon and sets south of west, after about {#} hours.":
   "En el solsticio de diciembre el Sol está {#}° al sur del ecuador celeste. En Ruston sale al sur del este, llega solo a {#}° − {#}° − {#}° = {#}° al mediodía y se pone al sur del oeste, después de unas {#} horas.",
 "Antares":
   "Antares",

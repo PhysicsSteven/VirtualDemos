@@ -8,7 +8,7 @@ Textbook: OpenStax *Calculus*, Vol. 1, §§5.1 and 5.2, and Vol. 2, §3.6 (Numer
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Left and right sums on a rising curve; Signed area: sin x; Simpson is exact for a cubic; Area between √x and x²; F′ = f: the area so far; The bell curve: no formula for F; 1/x² out to infinity: area 1; 1/x out to infinity: no limit; and, under In physics, Work stretching a spring; Impulse of a kick; Charge from a discharging capacitor; Displacement and distance from velocity; A measured force pulse: trapezoids.
+**Setups in the demo:** "Left and right sums on a rising curve"; "Signed area: sin x"; "Simpson is exact for a cubic"; "Area between √x and x²"; "F′ = f: the area so far"; "The bell curve: no formula for F"; "1/x² out to infinity: area 1"; "1/x out to infinity: no limit"; and, under In physics, "Work stretching a spring"; "Impulse of a kick"; "Charge from a discharging capacitor"; "Displacement and distance from velocity"; "A measured force pulse: trapezoids".
 
 **Using the demo.**
 
@@ -75,11 +75,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. Errors against n.** Press the **Left and right sums on a rising curve** setup (f(x) = e^(x/2), a = 0, b = 3). Make sure the **Lower graph** is on **Error against n**. Press **Left** in the bar above the graph, type 4 in the **Pieces n** box and press **Record reading**. Type 16 and record, then 64 and record. Press **Export to worksheet** (the three readings go to Table 1), then **Clear**, so each rule gets its own copy of Table 1 and its own graph. Do the same three values of n with **Midpoint**, then **Trapezoid**, then **Simpson**, pressing **Export to worksheet** and **Clear** after each rule: twelve readings in four copies of Table 1. Before you record the first Simpson reading, write down whether the left, midpoint and trapezoid sums at n = 4 were too large or too small (the sign of **Error, sum − integral**) for Analysis 1.
+**A. Errors against n.** Press the **"Left and right sums on a rising curve"** setup (f(x) = e^(x/2), a = 0, b = 3). Make sure the **Lower graph** is on **Error against n**. Press **Left** in the bar above the graph, type 4 in the **Pieces n** box and press **Record reading**. Type 16 and record, then 64 and record. Press **Export to worksheet** (the three readings go to Table 1), then **Clear**, so each rule gets its own copy of Table 1 and its own graph. Do the same three values of n with **Midpoint**, then **Trapezoid**, then **Simpson**, pressing **Export to worksheet** and **Clear** after each rule: twelve readings in four copies of Table 1. Before you record the first Simpson reading, write down whether the left, midpoint and trapezoid sums at n = 4 were too large or too small (the sign of **Error, sum − integral**) for Analysis 1.
 
 **B. Read the slopes.** Still on the same setup, read the slope of each rule's line from the key at the top right of the lower graph (it is fitted over n up to 4096) and write the five slopes in Table 3. Press **Simpson**, set **Pieces n** to 4, and read **Error ratio, n to 2n**; do the same for **Left**.
 
-**C. Impulse from a table of readings.** Press the **A measured force pulse: trapezoids** setup. The box now holds a table of simulated force plate readings, t in seconds and F in newtons, every 1 ms. With **Trapezoid** pressed, press **Record reading**; press **Left** and record. Now make the readings coarser: in the box, delete the lines for t = 0.001, 0.003, 0.005, 0.007 and 0.009, so six readings 2 ms apart are left. Press **Trapezoid** and record. Press **Export to worksheet** (the readings go to Table 2). Copy the eleven original readings (press the setup again to bring them back) into Table 4.
+**C. Impulse from a table of readings.** Press the **"A measured force pulse: trapezoids"** setup. The box now holds a table of simulated force plate readings, t in seconds and F in newtons, every 1 ms. With **Trapezoid** pressed, press **Record reading**; press **Left** and record. Now make the readings coarser: in the box, delete the lines for t = 0.001, 0.003, 0.005, 0.007 and 0.009, so six readings 2 ms apart are left. Press **Trapezoid** and record. Press **Export to worksheet** (the readings go to Table 2). Copy the eleven original readings (press the setup again to bring them back) into Table 4.
 
 ## Data
 
@@ -133,7 +133,7 @@ The demo's numbers are computed, not measured: the same settings give the same d
 ## Questions
 
 1. The midpoint sum uses one function value per piece, the same as the left sum, yet its error falls as $$1/n^2$$. Explain from a sketch why the errors on the two halves of a midpoint rectangle nearly cancel.
-2. Press **Simpson is exact for a cubic**. Simpson's error stays at rounding level for every n. Explain from the way Simpson's rule fits the curve why it is exact for a cubic and not for e^(x/2).
+2. Press **"Simpson is exact for a cubic"**. Simpson's error stays at rounding level for every n. Explain from the way Simpson's rule fits the curve why it is exact for a cubic and not for e^(x/2).
 3. A classmate samples a 2 ms long collision with a force sensor that reads every 1 ms. Using what you found in part C, explain why the impulse they compute could be badly off, and what reading rate you would ask for.
 
 ## What to hand in

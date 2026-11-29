@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§4.4, 4.6 and 4.7. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Small solids; Hot solid meets cold (these two use the Einstein solids view, the subject of this worksheet); Four molecules; A hundred molecules (the Free expansion worksheet); A real engine; Beats Carnot?; Perfect engine; Perfect refrigerator (the Second law worksheet).
+**Setups in the demo:** "Small solids"; "Hot solid meets cold" (these two use the Einstein solids view, the subject of this worksheet); "Four molecules"; "A hundred molecules" (the Free expansion worksheet); "A real engine"; "Beats Carnot?"; "Perfect engine"; "Perfect refrigerator" (the Second law worksheet).
 
 **Using the demo.**
 
@@ -49,11 +49,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Small solids.** Press Einstein solids at the top of the picture, then the Small solids button under Setups (3 and 3 oscillators, 6 quanta, all in A). Press 100× (3000 exchanges a second) and Play, and press Record reading every few seconds until you have at least 40 readings.
+**Small solids.** Press Einstein solids at the top of the picture, then the "Small solids" button under Setups (3 and 3 oscillators, 6 quanta, all in A). Press 100× (3000 exchanges a second) and Play, and press Record reading every few seconds until you have at least 40 readings.
 
-**Hot solid meets cold.** Press Export to worksheet and Clear, then press the Hot solid meets cold button. Run at 1× (30 exchanges a second) and press Record reading about every 600 on the Exchanges tried meter for the first 3000 exchanges (pause with the Play button, which reads Pause while running, if you need to), then switch to 100× and record every few thousand until 30,000.
+**Hot solid meets cold.** Press Export to worksheet and Clear, then press the "Hot solid meets cold" button. Run at 1× (30 exchanges a second) and press Record reading about every 600 on the Exchanges tried meter for the first 3000 exchanges (pause with the Play button, which reads Pause while running, if you need to), then switch to 100× and record every few thousand until 30,000.
 
-**Start in B.** Press Export to worksheet and Clear, then press Hot solid meets cold again, press All in B under Start with, and repeat the run. Export this run too.
+**Start in B.** Press Export to worksheet and Clear, then press "Hot solid meets cold" again, press All in B under Start with, and repeat the run. Export this run too.
 
 ## Data
 
@@ -68,7 +68,7 @@ Record $$N_A$$, $$N_B$$ and $$q$$ (the Oscillators in solid A, Oscillators in so
 ## Analysis
 
 1. For the small solids, count how many of your readings had each value of $$q_A$$, and compare the shares with your predictions from Before the lab question 2.
-2. For Hot solid meets cold, plot $$q_A$$ (vertical) against the exchanges tried (horizontal). Where does it settle, and how long does that take?
+2. For "Hot solid meets cold", plot $$q_A$$ (vertical) against the exchanges tried (horizontal). Where does it settle, and how long does that take?
 3. Find $$\ln\Omega_A + \ln\Omega_B$$ at the start and at the settled value. By how much did the entropy, in units of $$k$$, rise?
 4. Starting from B, where does $$q_A$$ settle? Compare with Analysis 2.
 

@@ -10,7 +10,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§13.1–13.3, 13.6 and 14.1�
 
 **Using the demo.** Pick a setup with the buttons under Setups; its sliders appear on the card below them. Pause (Play when paused) runs and stops the clock, and Reset starts the run again. The Measurements readouts give the values at the displayed time: flux at that instant, and EMF and current as averages over the preceding 1 ms. The Lab notebook fold under Measurements steps or advances the clock, captures readings and exports them to the Data table. Blind: hide predictions and answers is ticked when the demo opens; it hides the predicted amplitudes, the integral checks, the Steady state (phasors) panel, M and k, and the theory curves on the plots.
 
-**Setups in the demo:** Push the magnet in; Pass it through; Flip the magnet; Generator; Sliding bar; Two coils; Self inductance.
+**Setups in the demo:** "Push the magnet in"; "Pass it through"; "Flip the magnet"; "Generator"; "Sliding bar"; "Two coils"; "Self inductance".
 
 </details>
 
@@ -40,7 +40,7 @@ a sine with amplitude $$NBA\omega$$ and period $$T = 2\pi/\omega$$, a quarter cy
 
 ## Before the lab
 
-1. Use $$NBA\omega$$ to find the emf amplitude of the Generator setup (N = 100, B = 0.20 T, A = 100 cm²) at ω = 6.3 rad/s, and its period.
+1. Use $$NBA\omega$$ to find the emf amplitude of the "Generator" setup (N = 100, B = 0.20 T, A = 100 cm²) at ω = 6.3 rad/s, and its period.
 2. Predict what doubling $$\omega$$ does to emf amplitude and period.
 3. A generator coil turns steadily in a uniform field. At the instant the flux through it is largest, is the emf largest, zero, or somewhere in between? Why?
 
@@ -52,9 +52,9 @@ Keep real magnets away from sensitive electronics. Switch off supplies before re
 
 **Using the virtual apparatus.** The notebook controls are in the **Lab notebook** fold under Measurements. Keep **Blind: hide predictions and answers** on while collecting. **Step 1 ms** and **Advance and pause** (with the time typed in **Advance by (s)**) move the clock on and pause it; **Capture measurement** records the readouts; **Export to worksheet** sends the captured points to the Data table. Press Export to worksheet and then **Clear notebook** after each run, so each run gets its own copy of the table.
 
-**Generator.** Press the Generator setup. Use Turns N = 100, Field B = 0.20 T, Coil area A = 100 cm² and Circuit resistance R = 100 Ω (the setup's values). Set the Angular speed ω slider to 6.3 rad/s. Press Step 1 ms and Capture measurement for a first reading, type 0.083 (about $$T/12$$) in Advance by (s), and press Advance and pause and then Capture measurement twelve times: one full cycle. Then do three shorter runs, each with a first reading and six more (half a cycle, which always holds one peak of the emf): ω = 3.0 rad/s with Advance by 0.175 s, ω = 12.0 rad/s with 0.044 s, and ω = 6.3 rad/s again with Turns N = 200 and 0.083 s.
+**Generator.** Press the "Generator" setup. Use Turns N = 100, Field B = 0.20 T, Coil area A = 100 cm² and Circuit resistance R = 100 Ω (the setup's values). Set the Angular speed ω slider to 6.3 rad/s. Press Step 1 ms and Capture measurement for a first reading, type 0.083 (about $$T/12$$) in Advance by (s), and press Advance and pause and then Capture measurement twelve times: one full cycle. Then do three shorter runs, each with a first reading and six more (half a cycle, which always holds one peak of the emf): ω = 3.0 rad/s with Advance by 0.175 s, ω = 12.0 rad/s with 0.044 s, and ω = 6.3 rad/s again with Turns N = 200 and 0.083 s.
 
-**Magnet.** Press the Push the magnet in setup (coil N = 400; Speed of the magnet v = 0.20 m/s) and press Reset: the clock starts again at 0, and the magnet starts in at t = 0.25 s and stops inside the coil 0.60 s later. Press Step 1 ms at once (it pauses) and Capture measurement, then type 0.05 in Advance by (s) and capture after each Advance and pause until the emf is back to zero, near t = 0.9 s. Export and Clear notebook. Press **Pull out** and Play, and watch the sign of the emf on the plot as the magnet leaves (no readings needed). When it has stopped, set the Speed of the magnet v slider to 0.40 m/s, press **Push in** and at once Step 1 ms, and capture every 0.025 s until the emf is back to zero. Export.
+**Magnet.** Press the "Push the magnet in" setup (coil N = 400; Speed of the magnet v = 0.20 m/s) and press Reset: the clock starts again at 0, and the magnet starts in at t = 0.25 s and stops inside the coil 0.60 s later. Press Step 1 ms at once (it pauses) and Capture measurement, then type 0.05 in Advance by (s) and capture after each Advance and pause until the emf is back to zero, near t = 0.9 s. Export and Clear notebook. Press **Pull out** and Play, and watch the sign of the emf on the plot as the magnet leaves (no readings needed). When it has stopped, set the Speed of the magnet v slider to 0.40 m/s, press **Push in** and at once Step 1 ms, and capture every 0.025 s until the emf is back to zero. Export.
 
 ## Data
 

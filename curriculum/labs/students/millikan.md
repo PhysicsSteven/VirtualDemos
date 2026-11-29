@@ -8,7 +8,7 @@ Textbook: OpenStax *College Physics 2e*, §18.1 (static electricity and charge, 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Time a drop falling; Make a drop rise; Hold a drop still; Change a drop's charge; Many drops: charges in steps (the one this worksheet starts from); Thin air: drag slips; A tiny drop jiggles.
+**Setups in the demo:** "Time a drop falling"; "Make a drop rise"; "Hold a drop still"; "Change a drop's charge"; "Many drops: charges in steps" (the one this worksheet starts from); "Thin air: drag slips"; "A tiny drop jiggles".
 
 **Using the demo.**
 
@@ -76,7 +76,7 @@ None for the virtual apparatus. A real Millikan apparatus puts several hundred v
 
 ## Procedure
 
-**Set up.** Press the setup **Many drops: charges in steps** (the link above opens it). Set the speed in the bar above the picture to **×4**. Open **Lab** (below the Readings) and tick **Blind** and **Hide q/e and the lines at whole numbers of e**. Leave **Time the followed drop between the two orange lines** ticked (in the Set up card), with the timing distance at 1.0 mm, and leave Plate voltage V at 500 V for every drop.
+**Set up.** Press the setup **"Many drops: charges in steps"** (the link above opens it). Set the speed in the bar above the picture to **×4**. Open **Lab** (below the Readings) and tick **Blind** and **Hide q/e and the lines at whole numbers of e**. Leave **Time the followed drop between the two orange lines** ticked (in the Set up card), with the timing distance at 1.0 mm, and leave Plate voltage V at 500 V for every drop.
 
 **Drop 1: time it falling, then rising.** The circled drop is the one you follow.
 
@@ -92,7 +92,7 @@ A time appears only when the drop crosses one line and then the other in the sam
 
 **Send the data.** Press **Export to worksheet** (under Readings): the nine rows fill the first nine columns of the Data table below. The $$n$$ and $$q/n$$ columns are yours.
 
-**One more drop: hold it still.** Press the setup **Hold a drop still** (your readings stay; this setup switches to ×1 and turns the orange lines off). Tick **Time the followed drop between the two orange lines** again. Press **Plates off** and **Play**, and record the followed drop's fall time as before. Then press **Top plate +** and move the **Plate voltage V** slider down until the drop hangs still: it never stops jiggling, so aim for the voltage where it drifts neither up nor down over 10 s or so. Press **Record: held still at this V**. If the drop leaves the view, press **Reset** and start this drop again. Copy its row of the Readings table (fall time, holding voltage, $$v_f$$, $$r$$ and $$q$$) into your answer to Questions 2. Don't export again: this drop stays out of the Data table.
+**One more drop: hold it still.** Press the setup **"Hold a drop still"** (your readings stay; this setup switches to ×1 and turns the orange lines off). Tick **Time the followed drop between the two orange lines** again. Press **Plates off** and **Play**, and record the followed drop's fall time as before. Then press **Top plate +** and move the **Plate voltage V** slider down until the drop hangs still: it never stops jiggling, so aim for the voltage where it drifts neither up nor down over 10 s or so. Press **Record: held still at this V**. If the drop leaves the view, press **Reset** and start this drop again. Copy its row of the Readings table (fall time, holding voltage, $$v_f$$, $$r$$ and $$q$$) into your answer to Questions 2. Don't export again: this drop stays out of the Data table.
 
 ## Data
 

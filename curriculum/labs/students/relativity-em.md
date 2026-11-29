@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§5.4 and 5.5 (with Vol. 2, �
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Wire, lab frame; Fast charges; Real copper wire; Magnet and loop; Moving point charge; Field transformation. This worksheet uses the Wire view.
+**Setups in the demo:** "Wire, lab frame"; "Fast charges"; "Real copper wire"; "Magnet and loop"; "Moving point charge"; "Field transformation". This worksheet uses the Wire view.
 
 **Using the demo.**
 
@@ -62,7 +62,7 @@ None.
 
 ## Procedure
 
-Press the Wire, lab frame scenario. It selects Speeds near c, an Electron as the Test charge and a Starting distance r from the wire of 2.0 cm. Check Blind (under Do the frames agree?).
+Press the "Wire, lab frame" scenario. It selects Speeds near c, an Electron as the Test charge and a Starting distance r from the wire of 2.0 cm. Check Blind (under Do the frames agree?).
 
 **Moving with the electrons.** Leave "u = v: the charge moves with the electrons" checked. Set the Electron drift v, in the lab slider to each of $$\beta_v$$ = 0.1, 0.3, 0.6, 0.8 and 0.9 (drag close, then use the arrow keys, which step 0.01) and press Record reading (under Readings) at each. At least once, press Charge's frame above the picture and watch the two lines of charge, then press Lab frame again. Press Export to worksheet.
 
@@ -70,7 +70,7 @@ Press the Wire, lab frame scenario. It selects Speeds near c, an Electron as the
 
 **Fields in both frames.** Set Test charge speed u to 0.50 (with v still 0.50). Under Both frames, at the moment of release, write down the E at q and B at q rows of the Lab frame card and of the Charge's frame card below Analysis 4.
 
-**A real wire.** Press Real copper wire under Wire and test charge (not the scenario, which moves the charge to 1 cm). Keep Starting distance r at 2.0 cm and set the Current I slider to 10.0 A. From the Real copper wire, to scale readouts, write down Drift speed v, Net charge the electron sees λ′, That is one extra elementary charge per, and Force per meter on the second wire below Analysis 5.
+**A real wire.** Press "Real copper wire" under Wire and test charge (not the scenario, which moves the charge to 1 cm). Keep Starting distance r at 2.0 cm and set the Current I slider to 10.0 A. From the Real copper wire, to scale readouts, write down Drift speed v, Net charge the electron sees λ′, That is one extra elementary charge per, and Force per meter on the second wire below Analysis 5.
 
 ## Data
 

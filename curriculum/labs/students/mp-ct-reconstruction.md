@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Head, filtered backprojection; Head, simple backprojection; Wire, simple backprojection; Wire, filtered: the point spread; Too few views; Only 120° of angles; Resolution rods, 1 mm bins; Resolution rods, 2 mm bins; Low dose water; Low dose, Hann filter. This worksheet uses the Wire, simple backprojection; Wire, filtered: the point spread; Too few views; Only 120° of angles; and Low dose water setups.
+**Setups in the demo:** "Head, filtered backprojection"; "Head, simple backprojection"; "Wire, simple backprojection"; "Wire, filtered: the point spread"; "Too few views"; "Only 120° of angles"; "Resolution rods, 1 mm bins"; "Resolution rods, 2 mm bins"; "Low dose water"; "Low dose, Hann filter". This worksheet uses the "Wire, simple backprojection"; "Wire, filtered: the point spread"; "Too few views"; "Only 120° of angles"; and "Low dose water" setups.
 
 **Using the demo.**
 
@@ -61,13 +61,13 @@ No hazards in the virtual lab. A real CT scan gives a dose of ionizing radiation
 
 ## Procedure
 
-**Part 1: Simple backprojection of a wire.** (1) Choose the Wire, simple backprojection setup (720 views, no photon noise) and press Scan. Wait for it to finish (about 8 s). (2) The graph shows Profile, along the line y = 0 through the wire. Press Record reading: it records the profile at x = 1, 2, … 12 cm, one row each. Press Export to worksheet before you clear the readings.
+**Part 1: Simple backprojection of a wire.** (1) Choose the "Wire, simple backprojection" setup (720 views, no photon noise) and press Scan. Wait for it to finish (about 8 s). (2) The graph shows Profile, along the line y = 0 through the wire. Press Record reading: it records the profile at x = 1, 2, … 12 cm, one row each. Press Export to worksheet before you clear the readings.
 
-**Part 2: The point spread of filtered backprojection.** (1) Choose the Wire, filtered: the point spread setup (720 views, 1 mm bins, the Ramp filter, zoomed 16 times) and press Scan. (2) Switch the graph to Filter (Record reading stores the profile only while the graph shows Profile) and press Record reading: it records one row with the wire's FWHM. (3) Set **Detector bin width** to 0.5 mm and record; then 2 mm, 3 mm and 4 mm, recording each. Press Export to worksheet, then Clear. (4) Set Detector bin width back to 1 mm, choose the **Shepp–Logan** filter and record, then **Hann** and record. Look at how the three filters differ on the graph. Export these two readings too: they go into a second copy of the table.
+**Part 2: The point spread of filtered backprojection.** (1) Choose the "Wire, filtered: the point spread" setup (720 views, 1 mm bins, the Ramp filter, zoomed 16 times) and press Scan. (2) Switch the graph to Filter (Record reading stores the profile only while the graph shows Profile) and press Record reading: it records one row with the wire's FWHM. (3) Set **Detector bin width** to 0.5 mm and record; then 2 mm, 3 mm and 4 mm, recording each. Press Export to worksheet, then Clear. (4) Set Detector bin width back to 1 mm, choose the **Shepp–Logan** filter and record, then **Hann** and record. Look at how the three filters differ on the graph. Export these two readings too: they go into a second copy of the table.
 
-**Part 3: How many views.** (1) Choose the Too few views setup (the head, 18 views, no photon noise) and press Scan. Look at the image, then press **Difference** above the image, then **Reconstruction** again. (2) Press Record reading (the graph shows Projection, so it records one row). (3) Set **Views** to 36 and record; then 72, 144, 288 and 576, recording each. (4) Choose Only 120° of angles, press Scan, and look at the image in the Wide window (nothing to record). Export the readings to the worksheet.
+**Part 3: How many views.** (1) Choose the "Too few views" setup (the head, 18 views, no photon noise) and press Scan. Look at the image, then press **Difference** above the image, then **Reconstruction** again. (2) Press Record reading (the graph shows Projection, so it records one row). (3) Set **Views** to 36 and record; then 72, 144, 288 and 576, recording each. (4) Choose "Only 120° of angles", press Scan, and look at the image in the Wide window (nothing to record). Export the readings to the worksheet.
 
-**Part 4: Noise and dose.** (1) Choose the Low dose water setup (the region of interest is the water at the center) and press Scan. Switch the graph to Projection and press Record reading. (2) Set **Photons per bin per view** to 100,000 and record; then 300,000, 3,000,000 and 10,000,000, recording each. Press Export to worksheet, then Clear. (3) Set it back to 1,000,000, choose the **Hann** filter, record, and export this reading into a second copy of the table.
+**Part 4: Noise and dose.** (1) Choose the "Low dose water" setup (the region of interest is the water at the center) and press Scan. Switch the graph to Projection and press Record reading. (2) Set **Photons per bin per view** to 100,000 and record; then 300,000, 3,000,000 and 10,000,000, recording each. Press Export to worksheet, then Clear. (3) Set it back to 1,000,000, choose the **Hann** filter, record, and export this reading into a second copy of the table.
 
 ## Data
 

@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Fast spin; Slow spin: wobble and dip; No spin: it falls; Smooth start; Axle tilted up; Friction: it rises; Friction: it sinks.
+**Setups in the demo:** "Fast spin"; "Slow spin: wobble and dip"; "No spin: it falls"; "Smooth start"; "Axle tilted up"; "Friction: it rises"; "Friction: it sinks".
 
 **Using the demo.**
 
@@ -47,7 +47,7 @@ No hazards in the virtual lab. A real fast wheel stores a lot of energy: keep fi
 
 ## Procedure
 
-**No spin.** Choose the No spin: it falls setup (Solid disk, axle level, Spin rate 0), press Release and watch what happens. No reading is needed.
+**No spin.** Choose the "No spin: it falls" setup (Solid disk, axle level, Spin rate 0), press Release and watch what happens. No reading is needed.
 
 **Changing the spin.** Keep Solid disk, Axle tilt above horizontal at release 0° and Pivot to wheel center d 0.10 m, and tick Start it precessing at the steady rate (no wobble). Measure the time for one turn around the post at 1000, 2000, 3000, 4000, 5000 and 6000 rpm. For each spin: press Put back, set the Spin rate slider, press Release, wait until the Gate: last full turn readout shows a time (it needs two turns around the post), then press Record reading. At 3000 rpm, watch what the far end of the axle does as you press Release, and write it in your answer to Question 5. (Always press Put back before you move a slider: a change made while the wheel runs starts it wobbling, and the Start column then reads changed instead of steady.) Press Export to worksheet, then Clear.
 

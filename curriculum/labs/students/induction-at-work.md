@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §13.7 (and §13.1, §13.2). Ac
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Shake flashlight; Flashlight, light on; Graphics tablet; Tablet, pen held still; Card reader; Card, uneven swipe.
+**Setups in the demo:** "Shake flashlight"; "Flashlight, light on"; "Graphics tablet"; "Tablet, pen held still"; "Card reader"; "Card, uneven swipe".
 
 **Using the demo.** Three devices that work by induction. The shake flashlight slides a magnet back and forth through a coil; shakes per second and the stroke are set on the picture, and the Shake flashlight section starts and stops the shaking, empties the capacitor, chooses a 0.10 F or 0.47 F capacitor and switches the light on. Readouts give the EMF now and the largest in the last second, the charging current, the capacitor voltage, the light, and where the energy went: from your hand, into the capacitor, heat in the coil, lost in the diodes and given to the light. The graphics tablet follows a pen (drag it, or Draw a circle) from the EMFs in a grid of wires. The card reader swipes a magnetic stripe past a head and decodes the number on it. Blind hides the EMF plots, the capacitor voltage, the tablet's estimate of the pen and the decoded number.
 
@@ -44,13 +44,13 @@ Strong neodymium magnets snap together hard enough to pinch skin and shatter; ke
 
 ## Procedure
 
-**Part 1: the EMF and the shaking.** Choose the setup Shake flashlight (3 shakes per second, 3.0 cm stroke, 0.10 F, shaking). Set the Shakes per second slider on the picture to 1, 2, 3, 4, 5 and 6; at each, let it shake for a few seconds, then press Record reading (the value goes in the Largest EMF column). Then, at 3 shakes per second, set the Stroke, center to end slider to 1.0, 3.0 and 5.0 cm and record at each. Export to worksheet, then Clear.
+**Part 1: the EMF and the shaking.** Choose the setup "Shake flashlight" (3 shakes per second, 3.0 cm stroke, 0.10 F, shaking). Set the Shakes per second slider on the picture to 1, 2, 3, 4, 5 and 6; at each, let it shake for a few seconds, then press Record reading (the value goes in the Largest EMF column). Then, at 3 shakes per second, set the Stroke, center to end slider to 1.0, 3.0 and 5.0 cm and record at each. Export to worksheet, then Clear.
 
 **Part 2: charging the capacitor.** Set 3 shakes per second and a 3.0 cm stroke, press 0.10 F and then Empty the capacitor. Press Record reading each time the Time readout passes 10, 20, 30, 40, 50 and 60 s (leave Fast forward, 10 times off, or the marks go by too fast; the exact time is recorded with each row). Repeat with 0.47 F. Export to worksheet, then Clear.
 
-**Part 3: the light.** Choose the setup Flashlight, light on (0.10 F at 3.0 V, Light switched on, no shaking). Press Record reading each time the Time readout passes 2, 4, 6, 8, 10 and 12 s. Then press Shake (3 per second) and record after 30 s, then set Shakes per second to 6 and record after 30 s more. Export to worksheet.
+**Part 3: the light.** Choose the setup "Flashlight, light on" (0.10 F at 3.0 V, Light switched on, no shaking). Press Record reading each time the Time readout passes 2, 4, 6, 8, 10 and 12 s. Then press Shake (3 per second) and record after 30 s, then set Shakes per second to 6 and record after 30 s more. Export to worksheet.
 
-**Part 4: tablet and card reader.** Choose the setup Graphics tablet and press Draw a circle, then choose Tablet, pen held still; describe what the tablet does each time. Choose Card reader, set the Swipe speed slider on the picture to 0.2, 0.5 and 1.5 m/s and press Swipe the card at each, then tick Uneven swipe and swipe again; describe the pulses and the Number read readout. (These are not recorded in the table.)
+**Part 4: tablet and card reader.** Choose the setup "Graphics tablet" and press Draw a circle, then choose "Tablet, pen held still"; describe what the tablet does each time. Choose "Card reader", set the Swipe speed slider on the picture to 0.2, 0.5 and 1.5 m/s and press Swipe the card at each, then tick Uneven swipe and swipe again; describe the pulses and the Number read readout. (These are not recorded in the table.)
 
 **Using the virtual apparatus.** The time and the energies count from when the capacitor was last emptied. The largest EMF is the largest in the last second, so it is left blank for the first second after emptying. Send each part to the worksheet before clearing, so each part gets its own copy of the Data table.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §6.3 (the conical pendulum), �
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Conical pendulum: a circle; Small swing: a turning ellipse; Wide swing: a rosette; Almost a plane swing; Above the pivot's level. These are in the **Spherical pendulum** scene of the Pendulums demo (the link above opens it).
+**Setups in the demo:** "Conical pendulum: a circle"; "Small swing: a turning ellipse"; "Wide swing: a rosette"; "Almost a plane swing"; "Above the pivot's level". These are in the **Spherical pendulum** scene of the Pendulums demo (the link above opens it).
 
 **Using the demo.**
 
@@ -59,11 +59,11 @@ There is no physical apparatus. A real pendulum bob swinging round can hit someo
 
 Keep the **Length L** slider at 1.00 m throughout. Open the **Lab** fold in the sidebar and tick **Blind** (it hides the exact predictions until you have worked them out). Set the sliders in the **Set up the swing** card on the picture: drag close, then fine tune with the arrow keys. Changing a slider starts the bob again from its release point, so press **Play** after each change.
 
-**Part 1: the conical pendulum.** Press the **Conical pendulum: a circle** setup (push 1). For each release angle $$\theta_0$$ = 10°, 30°, 50° and 70°: set the **Release angle θ₀ from straight down** slider, press **Play**, wait until the **Measured: last full turn round** readout shows a time (it needs two turns), then press **Record reading** under Readings. Press **Export to worksheet**, then **Clear**.
+**Part 1: the conical pendulum.** Press the **"Conical pendulum: a circle"** setup (push 1). For each release angle $$\theta_0$$ = 10°, 30°, 50° and 70°: set the **Release angle θ₀ from straight down** slider, press **Play**, wait until the **Measured: last full turn round** readout shows a time (it needs two turns), then press **Record reading** under Readings. Press **Export to worksheet**, then **Clear**.
 
-**Part 2: the turning ellipse.** Press the **Small swing: a turning ellipse** setup (10°, push 0.5). Record readings for these five pairs: $$\theta_0$$ = 10°, 15° and 20° with push 0.50, then $$\theta_0$$ = 15° with push 0.25 and 0.75 (the **Sideways push** slider). For each: set the sliders, press **Play**, wait until the **Measured: turn in that swing** readout shows an angle, watch the path seen from above for a few swings, then press **Record reading**. Press **Export to worksheet**, then **Clear**.
+**Part 2: the turning ellipse.** Press the **"Small swing: a turning ellipse"** setup (10°, push 0.5). Record readings for these five pairs: $$\theta_0$$ = 10°, 15° and 20° with push 0.50, then $$\theta_0$$ = 15° with push 0.25 and 0.75 (the **Sideways push** slider). For each: set the sliders, press **Play**, wait until the **Measured: turn in that swing** readout shows an angle, watch the path seen from above for a few swings, then press **Record reading**. Press **Export to worksheet**, then **Clear**.
 
-**Part 3: wide swings.** Press the **Wide swing: a rosette** setup (45°, push 0.4), press **Play**, let it run for about 20 s while you watch the path seen from above, and press **Record reading**. Then press the **Above the pivot's level** setup (60°, push 2), press **Play**, record a reading after a few swings, and note the **Rod tension per kg, v²/L + g cos θ** readout when the bob is at its highest (press **Play** again to pause it there). Press **Export to worksheet**. Last, untick **Blind** and copy the exact narrowest and widest angles for this setup into your answer to Analysis 3.
+**Part 3: wide swings.** Press the **"Wide swing: a rosette"** setup (45°, push 0.4), press **Play**, let it run for about 20 s while you watch the path seen from above, and press **Record reading**. Then press the **"Above the pivot's level"** setup (60°, push 2), press **Play**, record a reading after a few swings, and note the **Rod tension per kg, v²/L + g cos θ** readout when the bob is at its highest (press **Play** again to pause it there). Press **Export to worksheet**. Last, untick **Blind** and copy the exact narrowest and widest angles for this setup into your answer to Analysis 3.
 
 ## Data
 

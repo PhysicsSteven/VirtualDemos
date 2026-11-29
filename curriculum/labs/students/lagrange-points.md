@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§13.3 to 13.5 (gravitational
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Sun–Earth: JWST at L2; Earth–Moon; Jupiter's Trojans; Comet meets Jupiter; Horseshoe orbit; Unstable L1.
+**Setups in the demo:** "Sun–Earth: JWST at L2"; "Earth–Moon"; "Jupiter's Trojans"; "Comet meets Jupiter"; "Horseshoe orbit"; "Unstable L1".
 
 **Using the demo.**
 
@@ -58,7 +58,7 @@ No hazards in the virtual lab.
 
 **The points against the mass ratio.** Set the mass ratio to each of $$\mu = 10^{-6}$$, $$10^{-5}$$, $$10^{-4}$$, $$10^{-3}$$, 0.01, 0.02, 0.03, 0.035, 0.04, 0.05 and 0.1, and press **Record reading** at each. To set an exact value, click the number beside the **Mass ratio μ** slider (under The two masses), type it (1e-6 works) and press Enter; the slider alone is too coarse. The Trojan swarm the demo opens with does not matter here. Then press **Export to worksheet** and **Clear**.
 
-**A comet meets Jupiter.** Press the **Comet meets Jupiter** setup. It starts running at once, so press **Pause**, then **Reset** to go back to $$t = 0$$ (the counter on the map reads t = 0.00 P), and press **Record reading**. Move the **Time speed** slider one notch left, to 0.1 $$P$$ per second, and press **Play**. Press **Pause** as near as you can to $$t = 0.5$$, 1.0, 1.5, 2.0 and 2.5 $$P$$ on the counter, and press **Record reading** each time (6 readings in all). Write down, beside the table, the time of each close pass of Jupiter. Then press **Export to worksheet**: these readings go into a second copy of the table.
+**A comet meets Jupiter.** Press the **"Comet meets Jupiter"** setup. It starts running at once, so press **Pause**, then **Reset** to go back to $$t = 0$$ (the counter on the map reads t = 0.00 P), and press **Record reading**. Move the **Time speed** slider one notch left, to 0.1 $$P$$ per second, and press **Play**. Press **Pause** as near as you can to $$t = 0.5$$, 1.0, 1.5, 2.0 and 2.5 $$P$$ on the counter, and press **Record reading** each time (6 readings in all). Write down, beside the table, the time of each close pass of Jupiter. Then press **Export to worksheet**: these readings go into a second copy of the table.
 
 ## Data
 

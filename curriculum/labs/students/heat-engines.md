@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§3.1 to 3.6 and 4.2 to 4.5. 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Carnot cycle; Otto cycle (gasoline engine); Diesel cycle; Stirling engine; Run it backward: refrigerator; Build your own cycle.
+**Setups in the demo:** "Carnot cycle"; "Otto cycle (gasoline engine)"; "Diesel cycle"; "Stirling engine"; "Run it backward: refrigerator"; "Build your own cycle".
 
 **Using the demo.**
 
@@ -40,7 +40,7 @@ $$\Delta U$$ depends only on the end states, but $$W$$ and $$Q$$ depend on the p
 
 $$\eta = \frac{W}{Q_\mathrm{in}}.$$
 
-A **Carnot cycle**, two isotherms joined by two adiabats, has the highest efficiency possible between two temperatures (§4.5): $$\eta = 1 - T_c/T_h$$.
+A **"Carnot cycle"**, two isotherms joined by two adiabats, has the highest efficiency possible between two temperatures (§4.5): $$\eta = 1 - T_c/T_h$$.
 
 The **Otto cycle** models a gasoline engine: adiabatic compression by a ratio $$r = V_1/V_2$$, heating at constant volume, adiabatic expansion, and cooling at constant volume. Along each adiabat $$TV^{\gamma-1}$$ is constant (§3.6), which gives
 
@@ -63,13 +63,13 @@ No hazards in the virtual lab. Real engines get hot and have moving parts.
 
 **First law, leg by leg.** (1) Under Gas press Diatomic, γ = 7/5, leave Amount of gas n at 1.00 mol and the direction at Engine, then press Rectangle under Cycle (not a Setups button). (2) Read the pressure and volume of each corner from the Corners panel, and find each corner's temperature from $$PV = nRT$$; check it against the T (K) column of the Corners panel. (3) For each leg, work out $$W$$, $$Q$$ and $$\Delta U$$ by hand from the rules in the Background, and only then compare with that leg's row in the Energy per leg panel. Record all four legs in the First law table.
 
-**Carnot.** Press the Carnot cycle setup. Keep Cold temperature T<sub>c</sub> at 300 K, set Hot temperature T<sub>h</sub> to 400 K, 500 K and so on to 1200 K (the slider moves in 10 K steps), and press Record reading at each.
+**Carnot.** Press the "Carnot cycle" setup. Keep Cold temperature T<sub>c</sub> at 300 K, set Hot temperature T<sub>h</sub> to 400 K, 500 K and so on to 1200 K (the slider moves in 10 K steps), and press Record reading at each.
 
-**Otto.** Press Export to worksheet, then Clear, then press the Otto cycle (gasoline engine) setup (diatomic gas). Set Compression ratio r to 2, 3, 4 and so on to 12, and press Record reading at each.
+**Otto.** Press Export to worksheet, then Clear, then press the "Otto cycle (gasoline engine)" setup (diatomic gas). Set Compression ratio r to 2, 3, 4 and so on to 12, and press Record reading at each.
 
 **Otto, monatomic.** Press Export to worksheet, then Clear. Press Monatomic, γ = 5/3 under Gas and repeat the Otto readings only at r = 2, 4, 8 and 12.
 
-**Refrigerator.** Press Export to worksheet, then Clear, then press the Run it backward: refrigerator setup ($$T_h$$ = 320 K, $$T_c$$ = 250 K) and press Record reading. Then set Cold temperature T<sub>c</sub> to 200 K and to 300 K (it moves in 10 K steps) and record each. Read the COP from Refrigerator COP = Q<sub>c</sub>/W<sub>in</sub> in the Coefficient of performance panel. Press Export to worksheet.
+**Refrigerator.** Press Export to worksheet, then Clear, then press the "Run it backward: refrigerator" setup ($$T_h$$ = 320 K, $$T_c$$ = 250 K) and press Record reading. Then set Cold temperature T<sub>c</sub> to 200 K and to 300 K (it moves in 10 K steps) and record each. Read the COP from Refrigerator COP = Q<sub>c</sub>/W<sub>in</sub> in the Coefficient of performance panel. Press Export to worksheet.
 
 ## Data
 

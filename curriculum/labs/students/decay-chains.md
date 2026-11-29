@@ -8,12 +8,12 @@ Textbook: OpenStax *University Physics*, Vol. 3, §10.3. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Two step chain; Short daughter, long parent (these two have a radioactive daughter, the subject of this worksheet); Coin flip nuclei; Carbon 14 dating; Iodine 131 (the Measuring a Half Life worksheet).
+**Setups in the demo:** "Two step chain"; "Short daughter, long parent" (these two have a radioactive daughter, the subject of this worksheet); "Coin flip nuclei"; "Carbon 14 dating"; "Iodine 131" (the Measuring a Half Life worksheet).
 
 **Using the demo.**
 
 - The tray shows every nucleus: parents are large balls, daughters slightly smaller balls in a second color, stable end products small gray balls. Each decay flashes, and the Geiger counter under the tray counts every decay. Choose 100, 400, 1,600 or 10,000 nuclei.
-- Two step chain: bismuth 210 (half life 5.012 d) beta decays to polonium 210 (138.376 d), which alpha decays to stable lead 206. Short daughter, long parent: tellurium 132 (76.896 h) beta decays to iodine 132 (2.295 h), which decays to stable xenon 132. Half lives are the evaluated values (ENSDF); tiny side branches are left out, as the setup notes say.
+- Two step chain: bismuth 210 (half life 5.012 d) beta decays to polonium 210 (138.376 d), which alpha decays to stable lead 206. "Short daughter, long parent": tellurium 132 (76.896 h) beta decays to iodine 132 (2.295 h), which decays to stable xenon 132. Half lives are the evaluated values (ENSDF); tiny side branches are left out, as the setup notes say.
 - Time advances in steps (1 d for the bismuth chain, 0.5 h for the tellurium chain). In each step every nucleus changes with the exact probabilities for that step from the Bateman solution, decided by its own random number. Play runs the steps; Step takes one at a time.
 - The middle plot shows the number of each kind against time with the expected curves dashed; the lower plot shows the decays in each time bin. The Display section can hide the expected curves and band. The Parent and daughter readouts show the activity ratio now and the expected values.
 - Record reading stores the setup, the time and the number of parents, daughters and stable end products. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
@@ -56,9 +56,9 @@ No hazards in the virtual lab. Polonium 210 is a strong alpha emitter, dangerous
 
 The demo starts running as soon as it opens and whenever you choose a setup, and choosing a number of nuclei starts a new sample. So for each chain: choose the setup, press 10,000 under Nuclei, press Pause and then Reset, so the clock above the plots reads t = 0. Both chain setups open at the slow ¼× speed. To reach each time, press Play, press Pause just before it, and press Step (one step is 1 d for bismuth, 0.5 h for tellurium) until the clock reads that time; then press Record reading. Clear throws away readings not yet sent, so press Export to worksheet before you Clear.
 
-**Bismuth 210 to polonium 210.** The link opens the Two step chain setup. With 10,000 nuclei, open the Display section and uncheck Expected. Record a reading at the start, every 5 d to 60 d, then every 20 d to 300 d.
+**Bismuth 210 to polonium 210.** The link opens the "Two step chain" setup. With 10,000 nuclei, open the Display section and uncheck Expected. Record a reading at the start, every 5 d to 60 d, then every 20 d to 300 d.
 
-**Tellurium 132 to iodine 132.** Press Export to worksheet and Clear, then choose the tellurium chain (the setup named Short daughter, long parent) with 10,000 nuclei. Record a reading at the start, every 1 h to 12 h, then every 24 h to 192 h. Press Export to worksheet: this series goes into a new copy of the table.
+**Tellurium 132 to iodine 132.** Press Export to worksheet and Clear, then choose the tellurium chain (the setup named "Short daughter, long parent") with 10,000 nuclei. Record a reading at the start, every 1 h to 12 h, then every 24 h to 192 h. Press Export to worksheet: this series goes into a new copy of the table.
 
 ## Data
 

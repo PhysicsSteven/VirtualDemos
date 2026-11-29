@@ -6,13 +6,13 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** V79 in air and without oxygen; OER at a high dose; A little oxygen goes a long way; Human kidney cells; A curve with a shoulder; Clonogenic assay of V79; A mystery cell line; 60 Gy in 30 fractions; 60 Gy at once; Five fractions, same late effect; Prostate in 20 fractions; Protons at low LET; End of range, low α/β; Smaller fractions, higher RBE.
+**Setups in the demo:** "V79 in air and without oxygen"; "OER at a high dose"; "A little oxygen goes a long way"; "Human kidney cells"; "A curve with a shoulder"; "Clonogenic assay of V79"; "A mystery cell line"; "60 Gy in 30 fractions"; "60 Gy at once"; "Five fractions, same late effect"; "Prostate in 20 fractions"; "Protons at low LET"; "End of range, low α/β"; "Smaller fractions, higher RBE".
 
 **Using the demo.**
 
 - The strip across the top switches between four views: Survival and oxygen, Clonogenic assay, Fractionation, and Proton RBE.
 - **Survival and oxygen** draws the surviving fraction of a cell line against the dose of low LET radiation given at once, in air and without oxygen, with the α and β parts of the curve in air. Two cell lines are built in, V79 hamster lung cells and T1 human kidney cells, or you can set your own α and β. Below are the effect of oxygen against its pressure at the chosen dose, and the oxygen enhancement ratio against dose. Drag across the top chart, or type a dose, to read the curves.
-- **Clonogenic assay** simulates the classic experiment: seed a known number of cells into each of three flasks, irradiate them, and count the colonies that grow. The counts carry the random scatter of counting (Poisson), so each experiment gives slightly different numbers; New experiment repeats the whole assay. A mystery cell line has hidden α, β and plating efficiency, set by its code.
+- **Clonogenic assay** simulates the classic experiment: seed a known number of cells into each of three flasks, irradiate them, and count the colonies that grow. The counts carry the random scatter of counting (Poisson), so each experiment gives slightly different numbers; New experiment repeats the whole assay. "A mystery cell line" has hidden α, β and plating efficiency, set by its code.
 - **Fractionation** splits a total dose into 1 to 40 equal fractions, five a week, and gives the biologically effective dose and the EQD2 for tumors and early responding tissue (α/β 10 Gy), late responding normal tissue (3 Gy), prostate cancer (1.5 Gy) and a tissue of your choosing. Keep the late effect fixed makes the total dose follow the number of fractions so that late responding tissue always gets the same effect.
 - **Proton RBE** gives the relative biological effectiveness of protons against the dose averaged LET and the dose per fraction, from a published model fitted to cell experiments, and compares it with the constant 1.1 used in the clinic.
 - Record reading stores the numbers for the view on show. Export to worksheet sends the readings to the matching Data table below; Clear starts a new series, which goes into a new copy of the table.
@@ -34,7 +34,7 @@ Compare fractionation schedules with BED and EQD2, and see when the proton RBE o
 ## Before the lab
 
 1. Derive the BED and EQD2 formulas in the Background from $$E = n(\alpha d + \beta d^2)$$. Then show that the dose per fraction that gives a BED of $$B$$ in $$n$$ fractions is $$d = \frac{\alpha/\beta}{2}\left(\sqrt{1 + \frac{4B}{n\,(\alpha/\beta)}} - 1\right)$$.
-2. A hypofractionated course gives fewer, larger fractions. Hold the effect on late responding tissue (α/β 3 Gy) at that of 60 Gy in 30 fractions, and go from 30 fractions to 5. Does the tumor (α/β 10 Gy) get more effect, the same, or less? Explain your choice.
+2. A hypofractionated course gives fewer, larger fractions. Hold the effect on late responding tissue (α/β 3 Gy) at that of "60 Gy in 30 fractions", and go from 30 fractions to 5. Does the tumor (α/β 10 Gy) get more effect, the same, or less? Explain your choice.
 
 ## Safety
 
@@ -42,7 +42,7 @@ No hazards in the virtual lab. In a real radiobiology lab, irradiators are radia
 
 ## Procedure
 
-**Part 1: fractionation.** (1) In the Fractionation view, set Total dose to 60 Gy (click its value to type). Set Fractions n to 1, 2, 5, 10, 20, 30 and 40 in turn, recording a reading at each. Export the readings to the worksheet and clear them. (2) Set 60 Gy in 30 fractions, then check Keep the late effect fixed (the total dose now follows n). Set Fractions n to 1, 5, 10, 15, 20, 30 and 40, recording each; export those as a second copy of the table and clear them. (3) Uncheck Keep the late effect fixed and record 60 Gy in 20 fractions and 74 Gy in 37 fractions; export those as a third copy.
+**Part 1: fractionation.** (1) In the Fractionation view, set Total dose to 60 Gy (click its value to type). Set Fractions n to 1, 2, 5, 10, 20, 30 and 40 in turn, recording a reading at each. Export the readings to the worksheet and clear them. (2) Set "60 Gy in 30 fractions", then check Keep the late effect fixed (the total dose now follows n). Set Fractions n to 1, 5, 10, 15, 20, 30 and 40, recording each; export those as a second copy of the table and clear them. (3) Uncheck Keep the late effect fixed and record 60 Gy in 20 fractions and 74 Gy in 37 fractions; export those as a third copy.
 
 **Part 2: proton RBE.** (1) In the Proton RBE view, set Proton dose per fraction to 2 Gy and (α/β)ₓ for photons to 2 Gy (click each value to type). Set LET_d to 1, 2, 4, 6, 8, 10 and 12 keV/µm in turn, recording a reading at each. Export them to the worksheet and clear them. (2) Repeat with (α/β)ₓ for photons at 10 Gy, as a second copy.
 

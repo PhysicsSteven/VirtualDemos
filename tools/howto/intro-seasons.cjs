@@ -17,7 +17,7 @@ require('./lib.cjs')({ demo: 'seasons', query: '?ws=intro-seasons', title: 'Why 
     await r.tick(6); await p.mouse.up(); state.down = false; await r.tick(); return r.text(out);
   };
 
-  state.caption = 'Sample reading: the Sun at Ruston, 32.5° N, on January 3, when Earth is closest to the Sun';
+  state.caption = 'Sample reading: the Sun in Ruston, 32.5° N, on January 3, when Earth is closest to the Sun';
   await r.secs(2.6);
 
   state.caption = 'Pause the demo, so the date stays put';

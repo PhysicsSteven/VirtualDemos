@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §9.8. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Lead, field pushed out; Lead above T<sub>c</sub>; Perfect conductor; Critical field of tin; Mystery metal.
+**Setups in the demo:** "Lead, field pushed out"; "Lead above T<sub>c</sub>"; "Perfect conductor"; "Critical field of tin"; "Mystery metal".
 
 **Using the demo.**
 
@@ -54,15 +54,15 @@ No hazards in the virtual lab. In a real one, liquid helium and liquid nitrogen 
 
 ## Procedure
 
-**Cooling in a field.** Click Lead above T<sub>c</sub> under Setups (9.00 K, 20.00 mT) and press Record reading. Type 7.10 and then 4.20 in turn in the number box under the Temperature T slider, pressing Record reading at each. Then type 0 in the box under Applied field B and record once more.
+**Cooling in a field.** Click "Lead above T<sub>c</sub>" under Setups (9.00 K, 20.00 mT) and press Record reading. Type 7.10 and then 4.20 in turn in the number box under the Temperature T slider, pressing Record reading at each. Then type 0 in the box under Applied field B and record once more.
 
-**A perfect conductor.** Press Export to worksheet, then Clear. Click Perfect conductor under Setups (it starts at 9.00 K and 20.00 mT) and repeat with 9.00 K, 4.20 K and zero field only. Look at the field lines at each step.
+**A perfect conductor.** Press Export to worksheet, then Clear. Click "Perfect conductor" under Setups (it starts at 9.00 K and 20.00 mT) and repeat with 9.00 K, 4.20 K and zero field only. Look at the field lines at each step.
 
-**Moment against field.** Export and Clear. Click Lead, field pushed out under Setups (lead, Superconductor, 4.20 K). Type applied fields from 0 to 60 mT in steps of 5 mT in the Applied field B box, with extra readings every 2.5 mT between 30 and 55 mT, and press Record reading at each. The run goes in three copies of the table, so each part can be fitted on its own: at the first field where the State readout says intermediate, press Export to worksheet and Clear before you record it; do the same at the first field where the moment reads 0 (State: normal metal).
+**Moment against field.** Export and Clear. Click "Lead, field pushed out" under Setups (lead, Superconductor, 4.20 K). Type applied fields from 0 to 60 mT in steps of 5 mT in the Applied field B box, with extra readings every 2.5 mT between 30 and 55 mT, and press Record reading at each. The run goes in three copies of the table, so each part can be fitted on its own: at the first field where the State readout says intermediate, press Export to worksheet and Clear before you record it; do the same at the first field where the moment reads 0 (State: normal metal).
 
 **Critical field against temperature.** Export and Clear. For each of 1.00, 3.00, 5.00, 6.00 and 7.00 K (typed in the Temperature T box), change the Applied field B box in 0.05 mT steps to find the smallest field at which Magnetometer: moment m reads 0 and State reads normal metal, and press Record reading there.
 
-**Mystery metal.** Export, Clear and click Mystery metal under Setups (choosing it again, or pressing New mystery sample, draws a new metal, so stay with one). First find roughly where its superconductivity ends: type 0.05 in the Applied field B box and raise the temperature until the moment reaches zero, which happens just below $$T_c$$. Then find its critical field, as for lead, at five temperatures spread evenly between 0.30 K and that temperature, recording each. Press Export to worksheet at the end.
+**Mystery metal.** Export, Clear and click "Mystery metal" under Setups (choosing it again, or pressing New mystery sample, draws a new metal, so stay with one). First find roughly where its superconductivity ends: type 0.05 in the Applied field B box and raise the temperature until the moment reaches zero, which happens just below $$T_c$$. Then find its critical field, as for lead, at five temperatures spread evenly between 0.30 K and that temperature, recording each. Press Export to worksheet at the end.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§9.1 to 9.6 (null and altern
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pendulum g: is it 9.81? (t test); Drop timer, σ known: is g low? (z test); Detector efficiency: above 80 %? (one proportion); A die: are sixes one in six? (one proportion); Two photogates, σ known: same period? (two means, z); Two stopwatch timers: same period? (two means, Welch t); Two detectors: same efficiency? (two proportions); New photogate: did it change the period? (matched pairs).
+**Setups in the demo:** "Pendulum g: is it 9.81? (t test)"; "Drop timer, σ known: is g low? (z test)"; "Detector efficiency: above 80 %? (one proportion)"; "A die: are sixes one in six? (one proportion)"; "Two photogates, σ known: same period? (two means, z)"; "Two stopwatch timers: same period? (two means, Welch t)"; "Two detectors: same efficiency? (two proportions)"; "New photogate: did it change the period? (matched pairs)".
 
 **Using the demo.**
 
@@ -50,13 +50,13 @@ The probability of a Type I error is α itself: when H₀ is true, the statistic
 
 ## Procedure
 
-**A. Type I errors.** Press the setup **Pendulum g: is it 9.81? (t test)** in the right panel. It opens with the truth equal to 9.81 m/s² (H₀ is true), **Sample size n** = 10, **Two tailed** and α = 0.05. Press **Play** and wait for 1,000 studies to finish. Choose α = **0.10** in The test card and press **Record reading** in the Readings section; then α = **0.05** and record; then α = **0.01** and record. Now set **Sample size n** to 30 (click its number and type 30), press **Play** again, and record at α = 0.10, 0.05 and 0.01 the same way. Press **Export to worksheet** (Table 1), then **Clear**.
+**A. Type I errors.** Press the setup **"Pendulum g: is it 9.81? (t test)"** in the right panel. It opens with the truth equal to 9.81 m/s² (H₀ is true), **Sample size n** = 10, **Two tailed** and α = 0.05. Press **Play** and wait for 1,000 studies to finish. Choose α = **0.10** in The test card and press **Record reading** in the Readings section; then α = **0.05** and record; then α = **0.01** and record. Now set **Sample size n** to 30 (click its number and type 30), press **Play** again, and record at α = 0.10, 0.05 and 0.01 the same way. Press **Export to worksheet** (Table 1), then **Clear**.
 
 **B. Power against the effect.** Set **Sample size n** back to 10 and α to 0.05. In The truth card, set **True mean μ** to 9.81 (or press **Make H₀ true**), press **Play**, and record when the run ends. Repeat for a true mean of 9.83, 9.85, 9.87, 9.89 and 9.91 m/s² (click the slider's number to type each one), pressing **Play** and recording each time. Watch the histogram slide away from the null curve. Export to worksheet (Table 2), then Clear.
 
 **C. Power against the sample size.** Set **True mean μ** to 9.85 m/s² and α to 0.05. For **Sample size n** = 5, 10, 20 and 40, press **Play** and record when the run ends. Export to worksheet (Table 3), then Clear.
 
-**D. Two complete tests.** Press the setup **Drop timer, σ known: is g low? (z test)**. Do not press **New draw** (you need Draw 1). Press **Reset** under Play, so that no studies are tallied, then press **Record reading**. Copy into your notes the sample mean x̄ from the picture and the **Hypotheses** card. Then press **Detector efficiency: above 80 %? (one proportion)**, press **Reset**, record, and copy x and n from the picture. Export to worksheet (Table 4).
+**D. Two complete tests.** Press the setup **"Drop timer, σ known: is g low? (z test)"**. Do not press **New draw** (you need Draw 1). Press **Reset** under Play, so that no studies are tallied, then press **Record reading**. Copy into your notes the sample mean x̄ from the picture and the **Hypotheses** card. Then press **"Detector efficiency: above 80 %? (one proportion)"**, press **Reset**, record, and copy x and n from the picture. Export to worksheet (Table 4).
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §15.4 (pendulums); OpenStax *C
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pendulum: sin θ ≈ θ; Binomial; Relativistic kinetic energy; Gravity above Earth; Field of a dipole; eˣ near 0; ln(1 + x) near 0; 1/(1 + x²): poles at ±i; Linear approximation: √x near 4; and four Build setups.
+**Setups in the demo:** "Pendulum: sin θ ≈ θ"; "Binomial"; "Relativistic kinetic energy"; "Gravity above Earth"; "Field of a dipole"; "eˣ near 0"; "ln(1 + x) near 0"; "1/(1 + x²): poles at ±i"; "Linear approximation: √x near 4"; and four Build setups.
 
 **Using the demo.**
 
@@ -56,11 +56,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. The first term, sin θ ≈ θ.** Open the Taylor Polynomials and Series demo and press the **Pendulum: sin θ ≈ θ** setup (Order n = 1). Type 0.1 in the **Probe θ** box and press Enter, then press **Record reading**. Repeat for θ = 0.2, 0.3, 0.4 and 0.5 rad. Read **Tₙ within 1% of f** in the Convergence readouts and write its upper end, in radians and degrees, in your answer to Analysis 2. Press **Export to worksheet** (the five n = 1 rows go to Table 1), then **Clear**.
+**A. The first term, sin θ ≈ θ.** Open the "Taylor Polynomials and Series" demo and press the **"Pendulum: sin θ ≈ θ"** setup (Order n = 1). Type 0.1 in the **Probe θ** box and press Enter, then press **Record reading**. Repeat for θ = 0.2, 0.3, 0.4 and 0.5 rad. Read **Tₙ within 1% of f** in the Convergence readouts and write its upper end, in radians and degrees, in your answer to Analysis 2. Press **Export to worksheet** (the five n = 1 rows go to Table 1), then **Clear**.
 
 **B. Two terms, θ − θ³/6.** Press **+** twice so that Order n = 3 (n = 2 adds nothing, since sin θ has no θ² term). Record readings at θ = 0.2, 0.4, 0.6, 0.8 and 1.0 rad the same way. Read **Tₙ within 1% of f** again. Press **Export to worksheet** again: the five n = 3 rows go to a second copy of Table 1, so each order gets its own graph and fit.
 
-**C. The real pendulum.** Open the Pendulums demo (Photogate lab scene) and press the **Simple pendulum** setup (L = 1.00 m on Earth). Make sure **Blind** in its Lab fold is not ticked. Set **Release angle θ₀** to 14° and read **Exact period at θ₀** and **Longer than T₀ by** in its readouts. Repeat at 23°, 30°, 45° and 58°. Record each in Table 2, and record T₀ = 2π√(L/g) once.
+**C. The real pendulum.** Open the "Pendulums" demo (Photogate lab scene) and press the **"Simple pendulum"** setup (L = 1.00 m on Earth). Make sure **Blind** in its Lab fold is not ticked. Set **Release angle θ₀** to 14° and read **Exact period at θ₀** and **Longer than T₀ by** in its readouts. Repeat at 23°, 30°, 45° and 58°. Record each in Table 2, and record T₀ = 2π√(L/g) once.
 
 ## Data
 
@@ -72,7 +72,7 @@ Table 1. Taylor polynomials of sin θ about θ = 0.
 | | | | | | |
 | | | | | | |
 
-Table 2. A pendulum with L = 1.00 m, from the Pendulums demo.
+Table 2. A pendulum with L = 1.00 m, from the "Pendulums" demo.
 
 | Release angle θ₀ (°) | θ₀ (rad) | Exact period T (s) | Longer than T₀ by (%) | 100 θ₀²/16 (%) |
 |---|---|---|---|---|

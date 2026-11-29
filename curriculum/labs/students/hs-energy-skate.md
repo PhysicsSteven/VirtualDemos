@@ -8,7 +8,7 @@ Textbook: OpenStax *Physics* (high school), §§9.1–9.2, and OpenStax *College
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups used here:** Valley, Valley with friction and Loop, under Setups.
+**Setups used here:** "Valley", "Valley with friction" and "Loop", under Setups.
 
 **Using the demo.**
 
@@ -54,15 +54,15 @@ No hazards in the virtual lab. At a real skate park, wear a helmet and pads.
 
 ## Procedure
 
-The link at the top opens the Energy on a Track demo on its Valley setup. Press **¼×** above the picture and keep it for the whole worksheet. This demo has no Record reading button: type your readings into the tables below.
+The link at the top opens the "Energy on a Track" demo on its "Valley" setup. Press **¼×** above the picture and keep it for the whole worksheet. This demo has no Record reading button: type your readings into the tables below.
 
 **Part 1: speed and height.** In the Lab fold, tick **Blind: hide the energies**. Before you press Play, write down the skater's starting height $$y_0$$ from the Height y readout. Press **Play**, then **Pause** at some point on the way down, and write down the Height y and Speed v. Press Play again and pause at another point. Take 7 readings spread over the first trip down the valley and up the other side, including one as close to the bottom as you can manage (Height y smallest). Fill in $$v^2$$ and the drop $$y_0 - y$$.
 
 **Part 2: a heavier skater.** Press **Return skater**. Write down the Speed v as close to the bottom as you can for the 60 kg skater (or use your Part 1 reading at the bottom). Then move **Skater mass m** to 120 kg, press Play and pause as close to the bottom as you can; write down Height y and Speed v. Compare with your guess in Before the lab 4. Then set the mass back to 60 kg.
 
-**Part 3: friction.** Untick Blind, so the energies show. Press **Valley with friction** under Setups (μ = 0.08). Write down the starting height and the energy readouts at the start. Press Play and pause each time the skater turns around (Speed v close to 0), for the first three turns. At each turn, write down Height y and the Kinetic, Potential, Thermal and Total energy readouts.
+**Part 3: friction.** Untick Blind, so the energies show. Press **"Valley with friction"** under Setups (μ = 0.08). Write down the starting height and the energy readouts at the start. Press Play and pause each time the skater turns around (Speed v close to 0), for the first three turns. At each turn, write down Height y and the Kinetic, Potential, Thermal and Total energy readouts.
 
-**Part 4: the loop.** Press **Loop** under Setups. Write down the starting height. Press Play and pause when the skater is as close to the very top of the loop as you can (Height y largest; if you miss, press Return skater and try again). Write down Height y, Speed v and the Normal force N (as a multiple of mg). Then press Return skater, click the picture, and press the right arrow key once to start the skater a little lower. Press Play and watch whether the skater makes it round the loop or leaves the track and falls. Press Return skater and repeat, one arrow press lower each time, until it fails. Write down the starting height of the lowest start that made it round and of the first start that failed.
+**Part 4: the loop.** Press **"Loop"** under Setups. Write down the starting height. Press Play and pause when the skater is as close to the very top of the loop as you can (Height y largest; if you miss, press Return skater and try again). Write down Height y, Speed v and the Normal force N (as a multiple of mg). Then press Return skater, click the picture, and press the right arrow key once to start the skater a little lower. Press Play and watch whether the skater makes it round the loop or leaves the track and falls. Press Return skater and repeat, one arrow press lower each time, until it fails. Write down the starting height of the lowest start that made it round and of the first start that failed.
 
 ## Data
 
@@ -97,7 +97,7 @@ The link at the top opens the Energy on a Track demo on its Valley setup. Press 
 2. Use your graph to predict the speed at the bottom of the valley. Compare it with the speeds you read near the bottom for the 60 kg and 120 kg skaters.
 3. For each row of Table 2, compare the thermal energy readout with $$mg(y_0 - y)$$, and check that $$K + U + E_\mathrm{th}$$ equals the total at the start.
 4. Each turn of Table 2 comes lower than the one before. Find the drop in turning height from the start to turn 1, from turn 1 to turn 2, and from turn 2 to turn 3. Do the drops grow or shrink? Suggest why, thinking about how far the skater slides between turns.
-5. From the Loop setup row of Table 3, find the radius of the track at the top, $$R = v^2/[g(1 + N/mg)]$$. Then predict the lowest starting height that gets round, $$y_\mathrm{top} + R/2$$. Does it lie between your lowest start that made it and your first start that failed?
+5. From the "Loop" setup row of Table 3, find the radius of the track at the top, $$R = v^2/[g(1 + N/mg)]$$. Then predict the lowest starting height that gets round, $$y_\mathrm{top} + R/2$$. Does it lie between your lowest start that made it and your first start that failed?
 
 ## Questions
 

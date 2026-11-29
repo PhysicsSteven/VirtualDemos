@@ -61,7 +61,7 @@ For every reading: press **Put back**, set the controls, press **Release**, wait
 
 **Part 3: mystery wheel.** Check **Mystery wheel: hide its moment of inertia**, steady start, level axle, $$d = 0.10\ \text{m}$$. Do not press a wheel button now: that turns the mystery wheel off. Measure the period at 1000, 2000, 4000 and 6000 rpm. Send this series before you turn the mystery wheel off; then uncheck the box and note the value the line under the Readings buttons shows.
 
-**Part 4: no spin.** Set **Spin rate** to 0 (or press the setup **No spin: it falls**) and release it. Describe what happens.
+**Part 4: no spin.** Set **Spin rate** to 0 (or press the setup **"No spin: it falls"**) and release it. Describe what happens.
 
 ## Data
 

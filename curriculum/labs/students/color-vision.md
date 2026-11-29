@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §2.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Red + green + blue; Red + green; Red + blue; Green + blue; Pure yellow, 580 nm; Pure cyan, 490 nm; Red filter on a bulb; Green filter, photons; Narrow filter at 589 nm.
+**Setups in the demo:** "Red + green + blue"; "Red + green"; "Red + blue"; "Green + blue"; "Pure yellow, 580 nm"; "Pure cyan, 490 nm"; "Red filter on a bulb"; "Green filter, photons"; "Narrow filter at 589 nm".
 
 **Using the demo.**
 
@@ -51,7 +51,7 @@ No hazards in the virtual lab.
 
 **The eye's sensitivity.** Pick One wavelength and set Power to 100%. Set the Wavelength λ slider (arrow keys move it 1 nm) and record a reading every 50 nm from 400 nm to 700 nm, and also at 555 nm. Press Export to worksheet, then Clear.
 
-**Metamers.** Choose the Pure yellow, 580 nm setup and record a reading; press Mix it from the three lamps (above the drawing) and record the mix. Do the same for Pure cyan, 490 nm. Note the message the demo gives for each mix. Press Export to worksheet, then Clear.
+**Metamers.** Choose the "Pure yellow, 580 nm" setup and record a reading; press Mix it from the three lamps (above the drawing) and record the mix. Do the same for "Pure cyan, 490 nm". Note the message the demo gives for each mix. Press Export to worksheet, then Clear.
 
 **Filters.** Pick Bulb and filter, then Incandescent, with Filter in the beam unticked, and record a reading. Tick Filter in the beam, set Filter center to 650 nm, and record readings with the Filter width slider at 300, 200, 100, 50 and 20 nm. Then pick Daylight and record the 100 nm wide filter at 650 nm and at 530 nm. Press Export to worksheet, then Clear.
 

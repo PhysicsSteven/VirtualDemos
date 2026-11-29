@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** this worksheet uses Lens in white light and Mirror in white light. The other setups (Converging lens, Magnifier, Camera, Concave mirror, Telescope, Prism, Total internal reflection, Microscope, Refracting surface, Apparent depth, A shape, point by point, A shape in a magnifier, Fermat: the quickest path) belong to other worksheets.
+**Setups in the demo:** this worksheet uses "Lens in white light" and "Mirror in white light". The other setups ("Converging lens", "Magnifier", "Camera", "Concave mirror", "Telescope", "Prism", "Total internal reflection", "Microscope", "Refracting surface", "Apparent depth", "A shape, point by point", "A shape in a magnifier", "Fermat: the quickest path") belong to other worksheets.
 
 **Using the demo.**
 
@@ -44,11 +44,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. A flint glass lens.** Choose Lens in white light: a flint glass lens with a focal length of 20 cm (for yellow light, 589 nm). Look at the "on the screen" picture and note the colors of the spot, from the middle out. Record a reading (it adds seven rows, one per color), export it to the worksheet, then press Clear.
+**Part 1. A flint glass lens.** Choose "Lens in white light": a flint glass lens with a focal length of 20 cm (for yellow light, 589 nm). Look at the "on the screen" picture and note the colors of the spot, from the middle out. Record a reading (it adds seven rows, one per color), export it to the worksheet, then press Clear.
 
 **Part 2. A crown glass lens.** Click the lens and choose Crown glass; its focal length stays 20 cm at 589 nm. Look at the "on the screen" picture again and note the colors from the middle out, as in Part 1; write the colors for both lenses in your answer to Question 4. Record a reading, export it to the worksheet, then press Clear.
 
-**Part 3. A mirror.** Choose Mirror in white light: a concave mirror with a radius of curvature of 40 cm. In the "close up of the focus" picture, watch where the colors cross. Record a reading and export it to the worksheet.
+**Part 3. A mirror.** Choose "Mirror in white light": a concave mirror with a radius of curvature of 40 cm. In the "close up of the focus" picture, watch where the colors cross. Record a reading and export it to the worksheet.
 
 ## Data
 

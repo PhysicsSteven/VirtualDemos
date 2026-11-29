@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §30.1 to §30.4 (the cosmic context for life
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Earth's history: Earth's history in one class; Earth's history in one year. Habitable zones: The Sun's habitable zone over time; A bright star dies young; A good bet: 0.8 solar masses; Proxima b, close in; TRAPPIST-1's seven planets. Drake equation: Class example, L = 1,000 years; Class example, L = 1 million years; An optimist's guess; Rare Earth.
+**Setups in the demo:** "Earth's history: Earth's history in one class"; "Earth's history in one year". Habitable zones: "The Sun's habitable zone over time"; "A bright star dies young"; "A good bet: 0.8 solar masses"; "Proxima b, close in"; "TRAPPIST-1's seven planets". Drake equation: "Class example, L = 1,000 years"; "Class example, L = 1 million years"; "An optimist's guess"; "Rare Earth".
 
 **Using the demo.**
 
@@ -70,15 +70,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Earth's history.** The demo opens in Earth's history, with the setup **Earth's history in one class**. Press Play and watch the hand sweep through the class. Write down the minute of class the readouts give for the first signs of life, oxygen, animals and the dinosaurs, and the seconds before the end for the first humans. These go in Analysis 1; there is no reading to record.
+**Part 1. Earth's history.** The demo opens in Earth's history, with the setup **"Earth's history in one class"**. Press Play and watch the hand sweep through the class. Write down the minute of class the readouts give for the first signs of life, oxygen, animals and the dinosaurs, and the seconds before the end for the first humans. These go in Analysis 1; there is no reading to record.
 
-**Part 2. Six stars.** Press **Habitable zones** above the picture and then the setup **The Sun's habitable zone over time**. Untick **The Sun brightens as it ages**, so the Sun keeps today's brightness, and press **Record reading**. Then choose each of these from the **Star** menu in turn and press **Record reading** for each: A star of 2 solar masses, A star of 1.5 solar masses, A star of 0.8 solar masses, Proxima Centauri (red dwarf) and TRAPPIST-1 (red dwarf). Each choice puts a planet in or near the zone; for Proxima Centauri it is the real planet Proxima b.
+**Part 2. Six stars.** Press **Habitable zones** above the picture and then the setup **"The Sun's habitable zone over time"**. Untick **The Sun brightens as it ages**, so the Sun keeps today's brightness, and press **Record reading**. Then choose each of these from the **Star** menu in turn and press **Record reading** for each: A star of 2 solar masses, A star of 1.5 solar masses, A star of 0.8 solar masses, Proxima Centauri (red dwarf) and TRAPPIST-1 (red dwarf). Each choice puts a planet in or near the zone; for Proxima Centauri it is the real planet Proxima b.
 
 With the star of 2 solar masses on screen, compare the bar for the star's life on the time line under the picture with the mark for the 4 billion years complex life took on Earth. Its Lifetime is in your table.
 
 **Part 3. The aging Sun.** Choose **The Sun** from the Star menu and tick **The Sun brightens as it ages**. Press Play. The Sun ages to the end of its life, 10 billion years, and the run stops by itself. Write down the **Earth leaves the zone at** readout, then press **Record reading**. Press **Export to worksheet**: the seven readings go into Table 1. Press **Clear**.
 
-**Part 4. The Drake equation.** Press **Drake equation** above the picture and the setup **Class example, L = 1,000 years**. Press Play and wait until the run stops by itself, then press **Record reading**. Click the number beside **L: years they transmit**, type 10000 and press Enter; Play to the end and record. Do the same for L = 100000. Last, press the setup **Class example, L = 1 million years**, Play to the end and record. Press **Export to worksheet**: the four readings go into Table 2.
+**Part 4. The Drake equation.** Press **Drake equation** above the picture and the setup **"Class example, L = 1,000 years"**. Press Play and wait until the run stops by itself, then press **Record reading**. Click the number beside **L: years they transmit**, type 10000 and press Enter; Play to the end and record. Do the same for L = 100000. Last, press the setup **"Class example, L = 1 million years"**, Play to the end and record. Press **Export to worksheet**: the four readings go into Table 2.
 
 ## Data
 

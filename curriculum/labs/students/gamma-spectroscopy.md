@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.3 and 11.4. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Energy calibration; Unknown source (these two are the subject of this worksheet); Compton edge and backscatter; Activity against the standard; Absorption coefficient (the Absorbing Gamma Rays worksheet); Photoelectric absorption.
+**Setups in the demo:** "Energy calibration"; "Unknown source" (these two are the subject of this worksheet); "Compton edge and backscatter"; "Activity against the standard"; "Absorption coefficient" (the Absorbing Gamma Rays worksheet); "Photoelectric absorption".
 
 **Using the demo.**
 
@@ -16,7 +16,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.3 and 11.4. Access for f
 - The spectra are simulated, not measured: a Monte Carlo calculation of how photons deposit energy in the crystal (photoelectric absorption, Compton scattering, pair production, backscatter from the castle), smeared by the detector's resolution and given random counting noise. Line energies and intensities are the ENSDF evaluated values.
 - Acquire runs the MCA; Preset live stops it after that much live time. The clock speed buttons run it 1, 10 or 100 times faster than real time. Clear empties the spectrum.
 - Drag across a peak to set a region of interest. The readouts give its net counts above a straight background, the centroid channel with its uncertainty, and the FWHM.
-- The Energy calibration section can make the demo's own calibration from marked peaks; the Unknown source setup starts with a calibration made earlier with cesium 137 and cobalt 60.
+- The Energy calibration section can make the demo's own calibration from marked peaks; the "Unknown source" setup starts with a calibration made earlier with cesium 137 and cobalt 60.
 - Record reading stores the region of interest's numbers with the source, distance and absorber, and its energy if the demo has a current calibration. Export to worksheet sends the readings to the Data table below; Clear (under Readings) starts a new series, which goes into a new copy of the table.
 
 </details>
@@ -53,9 +53,9 @@ No hazards in the virtual lab. Real check sources are sealed and weak (about 1 �
 
 ## Procedure
 
-**Calibration.** The link opens the Energy calibration setup: Cs-137 at 2 cm, Preset live at 120 s. It opens in Mark peak mode, so press Mark peak to turn it off; a drag on the spectrum then sets a region of interest. (1) Press Acquire and wait until it stops at 120 s of live time (×100 is quicker). (2) Drag across the photopeak, from the flat ground on one side to the other, and press Record reading under Readings. (3) Then, one source at a time, choose Co-60, Na-22, Mn-54 and Co-57 from the RSS8 set in the Source menu, keeping the distance, press Clear beside Acquire, acquire for 120 s, and set a region on every clear photopeak in turn, pressing Record reading for each (for Co-57, the 122.1 keV peak only).
+**Calibration.** The link opens the "Energy calibration" setup: Cs-137 at 2 cm, Preset live at 120 s. It opens in Mark peak mode, so press Mark peak to turn it off; a drag on the spectrum then sets a region of interest. (1) Press Acquire and wait until it stops at 120 s of live time (×100 is quicker). (2) Drag across the photopeak, from the flat ground on one side to the other, and press Record reading under Readings. (3) Then, one source at a time, choose Co-60, Na-22, Mn-54 and Co-57 from the RSS8 set in the Source menu, keeping the distance, press Clear beside Acquire, acquire for 120 s, and set a region on every clear photopeak in turn, pressing Record reading for each (for Co-57, the 122.1 keV peak only).
 
-**Unknown source.** Press Export to worksheet, then Clear under Readings, and pick the Unknown source setup. Acquire for 300 s of live time and record every clear photopeak the same way. Export them to a second copy of the table.
+**Unknown source.** Press Export to worksheet, then Clear under Readings, and pick the "Unknown source" setup. Acquire for 300 s of live time and record every clear photopeak the same way. Export them to a second copy of the table.
 
 ## Data
 
@@ -65,7 +65,7 @@ No hazards in the virtual lab. Real check sources are sealed and weak (about 1 �
 | | | | | | | | |
 | | | | | | | | |
 
-Type the known energy of each line yourself. The last column is filled only when the demo has a calibration of its own (the Unknown source setup has one).
+Type the known energy of each line yourself. The last column is filled only when the demo has a calibration of its own (the "Unknown source" setup has one).
 
 ## Analysis
 

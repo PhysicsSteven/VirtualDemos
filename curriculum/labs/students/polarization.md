@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §1.7. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Malus's law; Crossed polarizers; Three polarizer surprise; Quarter wave plate makes circular light; Half wave plate rotates polarization; Brewster's angle and glare.
+**Setups in the demo:** "Malus's law"; "Crossed polarizers"; "Three polarizer surprise"; "Quarter wave plate makes circular light"; "Half wave plate rotates polarization"; "Brewster's angle and glare".
 
 **Using the demo.** Two views. On the bench, a beam of light (unpolarized, linear at an angle you set, or circular) passes up to four elements in order: polarizers, quarter wave plates (λ/4) and half wave plates (λ/2). The angle of each element is its transmission axis for a polarizer and its fast axis for a wave plate, measured from the vertical; drag a disk on the drawing to turn it, and click a disk or its number to plot it. Light out gives the intensity after the last element, its polarization, and $$I/I_0$$ after each element. The Many polarizers fold gives the light through $$N$$ polarizers, each turned $$90°/N$$ more than the last. In the reflection view, light meets a flat surface between two media; the readouts give the reflected and transmitted fractions for the two polarizations, the Brewster angle and the critical angle.
 
@@ -53,15 +53,15 @@ There are no hazards in the simulation. In a real optics lab, never look into a 
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: one and two polarizers.** (1) Press the Malus's law setup (unpolarized light, polarizers at 0° and 40°) and remove element 2 with its × button. (2) Set element 1's Transmission axis slider to 0°, 45° and 90°, pressing Record reading at each. (3) Set element 1 back to 0° and press Add an element: a second polarizer appears after it. Record with the second one's Transmission axis at 0°, 30°, 45°, 60° and 90°, and at −30°.
+**Part 1: one and two polarizers.** (1) Press the "Malus's law" setup (unpolarized light, polarizers at 0° and 40°) and remove element 2 with its × button. (2) Set element 1's Transmission axis slider to 0°, 45° and 90°, pressing Record reading at each. (3) Set element 1 back to 0° and press Add an element: a second polarizer appears after it. Record with the second one's Transmission axis at 0°, 30°, 45°, 60° and 90°, and at −30°.
 
-**Part 2: three polarizers.** Press the Three polarizer surprise setup: polarizers at 0°, 45° and 90°. Record with the middle one's (element 2) Transmission axis at 0°, 30°, 45°, 60° and 90°. Then remove element 2 with its × button and record once more. Last, open the Many polarizers fold, set its Steps N slider to 1, 2, 6 and 30, and write down Polarized light through N polarizers at each for Question 1.
+**Part 2: three polarizers.** Press the "Three polarizer surprise" setup: polarizers at 0°, 45° and 90°. Record with the middle one's (element 2) Transmission axis at 0°, 30°, 45°, 60° and 90°. Then remove element 2 with its × button and record once more. Last, open the Many polarizers fold, set its Steps N slider to 1, 2, 6 and 30, and write down Polarized light through N polarizers at each for Question 1.
 
-**Part 3: reflection from glass.** Press Reflection above the picture (not the Brewster's angle and glare setup, which puts on the sunglasses), then Air to glass ($$n_2 = 1.50$$), with Incoming light on Unpolarized and Polarized sunglasses on the reflected ray unticked. Record with the Angle of incidence θ<sub>i</sub> slider (0.1° steps; use the arrow keys for the last steps) at 0°, 40°, 50°, 55°, 56.3°, 58°, 60° and 80°.
+**Part 3: reflection from glass.** Press Reflection above the picture (not the "Brewster's angle and glare" setup, which puts on the sunglasses), then Air to glass ($$n_2 = 1.50$$), with Incoming light on Unpolarized and Polarized sunglasses on the reflected ray unticked. Record with the Angle of incidence θ<sub>i</sub> slider (0.1° steps; use the arrow keys for the last steps) at 0°, 40°, 50°, 55°, 56.3°, 58°, 60° and 80°.
 
 **Part 4: reflection from water.** Repeat Part 3 with Air to water ($$n_2 = 1.33$$) at 0°, 40°, 53.1°, 60° and 80°.
 
-**Using the virtual apparatus.** On the bench, the reading records every element in order. Choosing a setup replaces the elements and the light in, so set the light and elements again after a setup if you changed them. A new element always goes at the end of the beam, so to put a polarizer between two others, set the axes again so the new middle one has the angle you want (the Three polarizer surprise setup starts that way). After each part press Export to worksheet, then Clear, so each part gets its own copy of the Data table.
+**Using the virtual apparatus.** On the bench, the reading records every element in order. Choosing a setup replaces the elements and the light in, so set the light and elements again after a setup if you changed them. A new element always goes at the end of the beam, so to put a polarizer between two others, set the axes again so the new middle one has the angle you want (the "Three polarizer surprise" setup starts that way). After each part press Export to worksheet, then Clear, so each part gets its own copy of the Data table.
 
 ## Data
 

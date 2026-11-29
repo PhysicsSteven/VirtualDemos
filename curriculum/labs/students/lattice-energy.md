@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §9.3. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Rock salt; Cesium chloride (these two use the Crystal view, the subject of this worksheet); Levels become bands; Filling the bands (the Energy bands worksheet); Pure silicon; n type silicon (the Doping worksheet); Diode; LED colors (the pn junction worksheet).
+**Setups in the demo:** "Rock salt"; "Cesium chloride" (these two use the Crystal view, the subject of this worksheet); "Levels become bands"; "Filling the bands" (the Energy bands worksheet); "Pure silicon"; "n type silicon" (the Doping worksheet); "Diode"; "LED colors" (the pn junction worksheet).
 
 **Using the demo.**
 
@@ -50,7 +50,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The Madelung sum.** Click Rock salt under Setups. (1) Next to Add up the ions by, click Shells, then move the Shells of neighbors added slider from 1 to 12, writing the "α summed" readout for each in the second table. (2) Click Neutral cubes and move the Cube half width m slider from 1 to 6, writing α summed for each. (3) Click Cesium chloride, click Shells, and write α summed for 1 to 12 shells in the CsCl column.
+**The Madelung sum.** Click "Rock salt" under Setups. (1) Next to Add up the ions by, click Shells, then move the Shells of neighbors added slider from 1 to 12, writing the "α summed" readout for each in the second table. (2) Click Neutral cubes and move the Cube half width m slider from 1 to 6, writing α summed for each. (3) Click "Cesium chloride", click Shells, and write α summed for 1 to 12 shells in the CsCl column.
 
 **Lattice energies.** Open the Lab section and tick Blind first, so that you work out the energies yourself before you compare them with the model's. Choose each of the seventeen salts with the NaCl structure in turn from the Salt list and press Record reading for each, then press Export to worksheet to fill the first table. Press Clear, record the three salts with the CsCl structure the same way and export them; they go into a second copy of the table. When you have done Analysis 2 and 3, untick Blind and compare your values with the model's calculated ones.
 

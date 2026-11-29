@@ -6,7 +6,7 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Water at 100 keV; Lead at 1 MeV; Bone against soft tissue, 30 keV; Iodine K edge; Lead K edge; Pair production in lead; Where Compton wins in water; Lead from 1 keV to 100 MeV; Cs 137 through water; Co 60 through lead; Co 60 through a concrete wall; 60 keV through water; 80 kVp diagnostic beam; 120 kVp with copper.
+**Setups in the demo:** "Water at 100 keV"; "Lead at 1 MeV"; "Bone against soft tissue, 30 keV"; "Iodine K edge"; "Lead K edge"; "Pair production in lead"; "Where Compton wins in water"; "Lead from 1 keV to 100 MeV"; "Cs 137 through water"; "Co 60 through lead"; "Co 60 through a concrete wall"; "60 keV through water"; "80 kVp diagnostic beam"; "120 kVp with copper".
 
 **Using the demo.**
 
@@ -45,9 +45,9 @@ No hazards in the virtual lab. In the real lab, the sources and X-ray beams used
 
 ## Procedure
 
-**Part 1: narrow and broad beam.** (1) Choose the Cs 137 through water setup (water, 661.657 keV). Set Photons to 20,000 and Random seed to 1 (click the seed number to type it). (2) Click the Thickness t value and type 5 cm, press Send photons, and when the run ends press Record reading. Do the same at 10, 20 and 30 cm, keeping seed 1. Export the readings to the worksheet and clear them. (3) Choose Co 60 through lead (lead, 1252.86 keV, ⁶⁰Co as one beam at the mean of its two lines), set 20,000 photons and seed 1 again, and do the same with slabs 1, 2, 5 and 8 cm thick. Export those as a second copy of the table.
+**Part 1: narrow and broad beam.** (1) Choose the "Cs 137 through water" setup (water, 661.657 keV). Set Photons to 20,000 and Random seed to 1 (click the seed number to type it). (2) Click the Thickness t value and type 5 cm, press Send photons, and when the run ends press Record reading. Do the same at 10, 20 and 30 cm, keeping seed 1. Export the readings to the worksheet and clear them. (3) Choose "Co 60 through lead" (lead, 1252.86 keV, ⁶⁰Co as one beam at the mean of its two lines), set 20,000 photons and seed 1 again, and do the same with slabs 1, 2, 5 and 8 cm thick. Export those as a second copy of the table.
 
-**Part 2: beam hardening.** Choose the 80 kVp diagnostic beam setup (Tube voltage 80 kVp, Added filter thickness 0, half value layers in Aluminum). Click the Aluminum filtration value and type 1.0, 2.5, 4.0 and 6.0 mm in turn, recording a reading at each. Export the readings to the worksheet and clear them.
+**Part 2: beam hardening.** Choose the "80 kVp diagnostic beam" setup (Tube voltage 80 kVp, Added filter thickness 0, half value layers in Aluminum). Click the Aluminum filtration value and type 1.0, 2.5, 4.0 and 6.0 mm in turn, recording a reading at each. Export the readings to the worksheet and clear them.
 
 ## Data
 

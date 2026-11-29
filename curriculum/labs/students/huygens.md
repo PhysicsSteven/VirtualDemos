@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §1.6 (and §1.1 to §1.4). Acc
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Light in matter: a race; Huygens's construction; Reflection; Refraction into glass; From glass into air; Sound through a doorway.
+**Setups in the demo:** "Light in matter: a race"; "Huygens's construction"; "Reflection"; "Refraction into glass"; "From glass into air"; "Sound through a doorway".
 
 **Using the demo.** Four views. Race: light pulses cross lanes of the materials of OpenStax Table 1.1, all starting together; Length of each lane sets the distance. Construction: a straight or curved wavefront sends out wavelets, and the new front is drawn tangent to them; Wavelets along the front sets how many. Boundary: a plane wave meets the boundary between an upper and a lower medium (or a mirror) at the angle of incidence $$\theta_1$$; wavelets grow from each point of the boundary as the front reaches it, and the new fronts are drawn tangent to them. Opening: a plane wave meets a wall with an opening a set number of wavelengths wide, and the wavelets from the opening add up beyond it. Play, Pause, Step and Reset control time. Blind keeps the wavelets but hides the new fronts, the angle of refraction, the critical angle, the race times and the first dark direction.
 
@@ -46,15 +46,15 @@ There are no hazards in the simulation. In a real optics lab, never look into a 
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: the race.** Choose the setup Light in matter: a race. Set the Length of each lane slider to 1.0 m and press Record reading: one press records a row for every lane, with the lane's material in the Upper medium or lane column and its index in $$n_1$$. Press Export to worksheet, then Clear.
+**Part 1: the race.** Choose the setup "Light in matter: a race". Set the Length of each lane slider to 1.0 m and press Record reading: one press records a row for every lane, with the lane's material in the Upper medium or lane column and its index in $$n_1$$. Press Export to worksheet, then Clear.
 
-**Part 2: refraction into glass.** Choose the setup Refraction into glass (Upper medium Air, Lower medium Crown glass). For each angle of incidence of 0, 20, 40, 60 and 80°, set the Angle of incidence θ₁ slider and press Record reading; the angle of refraction goes in the $$\theta_2$$ column. Then set θ₁ to 40°, pick Water and then Diamond in the Lower medium menu, and record each. Export to worksheet, then Clear.
+**Part 2: refraction into glass.** Choose the setup "Refraction into glass" (Upper medium Air, Lower medium Crown glass). For each angle of incidence of 0, 20, 40, 60 and 80°, set the Angle of incidence θ₁ slider and press Record reading; the angle of refraction goes in the $$\theta_2$$ column. Then set θ₁ to 40°, pick Water and then Diamond in the Lower medium menu, and record each. Export to worksheet, then Clear.
 
-**Part 3: from glass into air.** Choose the setup From glass into air (Upper medium Crown glass, Lower medium Air, Show the reflected wave on). Set θ₁ to 10, 30, 41, 42 and 50° and press Record reading at each; where there is no refracted wave the $$\theta_2$$ column reads total internal reflection. Watch the reflected wave too. Export to worksheet, then Clear.
+**Part 3: from glass into air.** Choose the setup "From glass into air" (Upper medium Crown glass, Lower medium Air, Show the reflected wave on). Set θ₁ to 10, 30, 41, 42 and 50° and press Record reading at each; where there is no refracted wave the $$\theta_2$$ column reads total internal reflection. Watch the reflected wave too. Export to worksheet, then Clear.
 
-**Part 4: reflection.** Choose the setup Reflection (Lower medium Mirror). Set θ₁ to 40° and press Record reading; the angle of reflection goes in the $$\theta_2$$ column. Export to worksheet, then Clear.
+**Part 4: reflection.** Choose the setup "Reflection" (Lower medium Mirror). Set θ₁ to 40° and press Record reading; the angle of reflection goes in the $$\theta_2$$ column. Export to worksheet, then Clear.
 
-**Part 5: the opening.** Choose the setup Sound through a doorway. Set the Width of the opening, in wavelengths slider to 0.8, 1.5, 3, 5 and 12 and press Record reading at each; the angle goes in the First dark direction column. Export to worksheet.
+**Part 5: the opening.** Choose the setup "Sound through a doorway". Set the Width of the opening, in wavelengths slider to 0.8, 1.5, 3, 5 and 12 and press Record reading at each; the angle goes in the First dark direction column. Export to worksheet.
 
 **Using the virtual apparatus.** The angle sliders move in 1° steps and the opening slider in 0.1 steps: drag close, then use the arrow keys. In the race, one reading records every lane. Record with Blind off, or turn it on to predict first: it leaves the hidden values blank. Send each part to the worksheet before clearing, so each part gets its own copy of the Data table.
 

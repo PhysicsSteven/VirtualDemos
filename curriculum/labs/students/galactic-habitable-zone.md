@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §10.6 (nuclear fusion, which m
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** two views, Star system and Galaxy. This worksheet uses **Galaxy**, with its setups The Sun; Inner disk; Outer disk; Young star near the Sun; Old star near the Sun.
+**Setups in the demo:** two views, Star system and Galaxy. This worksheet uses **Galaxy**, with its setups "The Sun"; "Inner disk"; "Outer disk"; "Young star near the Sun"; "Old star near the Sun".
 
 **Using the demo.**
 
@@ -54,9 +54,9 @@ No hazards in the virtual lab.
 
 Press **Galaxy** at the top of the demo (beside Star system). Keep the model's assumptions at their opening values for Parts 1 and 2: **Chance Earth's supernovae sterilize** 0.50 (the readout shows 50%), **Metallicity gradient g** −0.060 dex/kpc and **Time complex life needs** 4.0 Gyr.
 
-**Part 1. Across the disk.** Press the **The Sun** setup. Keep **Born how long ago** at the Sun's 4.57 Gyr, set **Distance from the center R** (0.1 kpc a step) to 2, 4, 6, 8.2, 10, 12, 14 and 16 kpc, and press **Record reading** at each. Press **Export to worksheet**.
+**Part 1. Across the disk.** Press the **"The Sun"** setup. Keep **Born how long ago** at the Sun's 4.57 Gyr, set **Distance from the center R** (0.1 kpc a step) to 2, 4, 6, 8.2, 10, 12, 14 and 16 kpc, and press **Record reading** at each. Press **Export to worksheet**.
 
-**Part 2. Through time.** Press **Clear**, then **The Sun** again. Keep R at 8.2 kpc, and record a reading for stars born 0.5, 1, 2, 3, 4.57, 6, 8, 10 and 12 billion years ago: set **Born how long ago** with its slider (0.05 Gyr a step), or click its value and type the number; the 4.57 reading is The Sun as it opens. Export to worksheet.
+**Part 2. Through time.** Press **Clear**, then **"The Sun"** again. Keep R at 8.2 kpc, and record a reading for stars born 0.5, 1, 2, 3, 4.57, 6, 8, 10 and 12 billion years ago: set **Born how long ago** with its slider (0.05 Gyr a step), or click its value and type the number; the 4.57 reading is The Sun as it opens. Export to worksheet.
 
 **Part 3. The assumptions.** Press Clear, then The Sun. Record a reading at the opening assumptions. Then change one slider at a time and record a reading at each new value: **Chance Earth's supernovae sterilize** at 0.10 and 0.90 (10% and 90%), **Metallicity gradient g** at −0.030 and −0.090 dex/kpc, and **Time complex life needs** at 2.0 and 6.0 Gyr, returning each to its opening value before changing the next (seven readings in all). Export to worksheet.
 

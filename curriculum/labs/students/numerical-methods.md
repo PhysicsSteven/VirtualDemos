@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§15.1, 15.2, 15.4 and 13.5. 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Spring, 50 steps a period; Spring, 10 steps a period; Pendulum from 90°; Pendulum from 170°; Orbit, e = 0.5; Comet orbit, e = 0.9.
+**Setups in the demo:** "Spring, 50 steps a period"; "Spring, 10 steps a period"; "Pendulum from 90°"; "Pendulum from 170°"; "Orbit, e = 0.5"; "Comet orbit, e = 0.9".
 
 **Using the demo.**
 
@@ -65,11 +65,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. Order of each method (spring).** Press the **Spring, 50 steps a period** setup. Open the **Lab** fold at the bottom of the sidebar and tick **Blind: hide the Error against h plot**. Leave all four step rules ticked on the Set up card. Set **Steps per period N** to 10 (the slider steps through set values; the number shows beside it). Press **+1 period** once, then **Record reading**. Repeat for N = 20, 50, 100, 200 and 500: moving the slider starts the run again, so press **+1 period** once each time before recording. At N = 50, also copy Euler's ΔE/E₀ from the Readouts table into your answer to Analysis 2. Press **Export to worksheet** (the readings go to Table 1), then **Clear**.
+**A. Order of each method (spring).** Press the **"Spring, 50 steps a period"** setup. Open the **Lab** fold at the bottom of the sidebar and tick **Blind: hide the Error against h plot**. Leave all four step rules ticked on the Set up card. Set **Steps per period N** to 10 (the slider steps through set values; the number shows beside it). Press **+1 period** once, then **Record reading**. Repeat for N = 20, 50, 100, 200 and 500: moving the slider starts the run again, so press **+1 period** once each time before recording. At N = 50, also copy Euler's ΔE/E₀ from the Readouts table into your answer to Analysis 2. Press **Export to worksheet** (the readings go to Table 1), then **Clear**.
 
 **B. Energy over many periods (spring).** Set **Steps per period N** to 20. Press **+1 period** and **Record reading**. Press **Reset**, then **+10 periods** and **Record reading** (10 periods). Press **+10 periods** twice more and record (30 periods). Press **+10 periods** seven more times and record (100 periods). Watch the **Energy error** plot (the button above the picture) as you go. Press **Export to worksheet** (Table 2), then **Clear**.
 
-**C. Physics or method? (pendulum).** Press the **Pendulum from 90°** setup (N = 50). Read **Period T (exact)** in the Readouts. Press **+1 period** twice (2 periods) and **Record reading**. Set **Steps per period N** to 200, press **+1 period** twice and record; then N = 500 the same way. Watch the four bobs and the phase portrait at each N. Press **Export to worksheet** (Table 3).
+**C. Physics or method? (pendulum).** Press the **"Pendulum from 90°"** setup (N = 50). Read **Period T (exact)** in the Readouts. Press **+1 period** twice (2 periods) and **Record reading**. Set **Steps per period N** to 200, press **+1 period** twice and record; then N = 500 the same way. Watch the four bobs and the phase portrait at each N. Press **Export to worksheet** (Table 3).
 
 ## Data
 
@@ -89,7 +89,7 @@ Table 2. Spring, N = 20: the largest size of ΔE/E₀ since the start.
 | | | | | | |
 | | | | | | |
 
-Table 3. Pendulum from 90°, two periods.
+Table 3. "Pendulum from 90°", two periods.
 
 | Reading | Steps per period N | Periods | Largest error, Euler (rad) | Largest error, symplectic Euler (rad) | Largest error, Verlet (rad) | Largest error, RK4 (rad) | Largest energy error, Euler |
 |---|---|---|---|---|---|---|---|

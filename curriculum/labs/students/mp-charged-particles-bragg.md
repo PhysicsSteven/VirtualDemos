@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Proton 150 MeV; Proton 70 MeV; Proton 230 MeV; Bone in the way; Lung in the way; Lead range shifter; Alpha 150 MeV/u; Carbon 290 MeV/u; No straggling; Stopping power curves; Range against PSTAR. This worksheet uses Stopping power curves, the Proton 150 MeV and Proton 70 MeV setups, No straggling and Bone in the way.
+**Setups in the demo:** "Proton 150 MeV"; "Proton 70 MeV"; "Proton 230 MeV"; "Bone in the way"; "Lung in the way"; "Lead range shifter"; "Alpha 150 MeV/u"; "Carbon 290 MeV/u"; "No straggling"; "Stopping power curves"; "Range against PSTAR". This worksheet uses "Stopping power curves", the "Proton 150 MeV" and "Proton 70 MeV" setups, "No straggling" and "Bone in the way".
 
 **Using the demo.**
 
@@ -46,11 +46,11 @@ No hazards in the virtual lab. In a real proton beam room, nobody stays in the r
 
 ## Procedure
 
-**Part 1: Relative stopping powers.** Choose the Stopping power curves setup and set Energy per nucleon to 150 MeV (click its value to type). Choosing each in Material for the graph, record a reading for Compact bone, Lung tissue, PMMA and Lead. Press Export to worksheet, then Clear.
+**Part 1: Relative stopping powers.** Choose the "Stopping power curves" setup and set Energy per nucleon to 150 MeV (click its value to type). Choosing each in Material for the graph, record a reading for Compact bone, Lung tissue, PMMA and Lead. Press Export to worksheet, then Clear.
 
-**Part 2: The Bragg curve.** (1) Open the Lab fold and check Blind: hide the model's ranges, peak and widths. Choose the Proton 150 MeV setup (energy spread 0, straggling and nuclear reactions on). (2) Set Detector depth (click its value to type a depth, or drag the detector) and read At the detector: dose. Record a reading at the entrance (depth 0), at the peak (the depth of largest dose, to 0.01 cm) and at the depths past the peak, to 0.01 cm, where the dose is nearest 90 %, 80 % and 20 % of the peak. (3) Do the same at 70 MeV (the Proton 70 MeV setup), then at 200 MeV (type it into Energy per nucleon). (4) Choose the No straggling setup (150 MeV) and record a reading at its peak depth. Export the readings to the worksheet before you clear them. The Bragg curves table takes these depths: the 90 %, 80 % and 20 % depths are $$R_{90}$$, $$R_{80}$$ and $$R_{20}$$.
+**Part 2: The Bragg curve.** (1) Open the Lab fold and check Blind: hide the model's ranges, peak and widths. Choose the "Proton 150 MeV" setup (energy spread 0, straggling and nuclear reactions on). (2) Set Detector depth (click its value to type a depth, or drag the detector) and read At the detector: dose. Record a reading at the entrance (depth 0), at the peak (the depth of largest dose, to 0.01 cm) and at the depths past the peak, to 0.01 cm, where the dose is nearest 90 %, 80 % and 20 % of the peak. (3) Do the same at 70 MeV (the "Proton 70 MeV" setup), then at 200 MeV (type it into Energy per nucleon). (4) Choose the "No straggling" setup (150 MeV) and record a reading at its peak depth. Export the readings to the worksheet before you clear them. The Bragg curves table takes these depths: the 90 %, 80 % and 20 % depths are $$R_{90}$$, $$R_{80}$$ and $$R_{20}$$.
 
-**Part 3: Slabs in the beam.** Keep Blind on. (1) Choose the Bone in the way setup (150 MeV, 2.0 cm of compact bone, nuclear reactions on). Find the depth past the peak where the dose is nearest 80 %, as in Part 2, and record a reading there. (2) In Slab before the water, choose Lung tissue (ICRP) and set Slab thickness to 2.0 cm; then PMMA (acrylic) at 2.0 cm; then Lead at 1.0 cm; then None. Find and record the 80 % depth for each. Export the readings to the worksheet. The shift in the Water equivalent thickness table is the no slab $$R_{80}$$ minus the $$R_{80}$$ with the slab.
+**Part 3: Slabs in the beam.** Keep Blind on. (1) Choose the "Bone in the way" setup (150 MeV, 2.0 cm of compact bone, nuclear reactions on). Find the depth past the peak where the dose is nearest 80 %, as in Part 2, and record a reading there. (2) In Slab before the water, choose Lung tissue (ICRP) and set Slab thickness to 2.0 cm; then PMMA (acrylic) at 2.0 cm; then Lead at 1.0 cm; then None. Find and record the 80 % depth for each. Export the readings to the worksheet. The shift in the Water equivalent thickness table is the no slab $$R_{80}$$ minus the $$R_{80}$$ with the slab.
 
 ## Data
 

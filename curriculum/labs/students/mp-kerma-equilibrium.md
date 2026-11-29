@@ -6,7 +6,7 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** ⁶⁰Co buildup; Equilibrium at depth; 0.5 MeV: a thin buildup; 4 MeV: a deep buildup; Saturation curve, protons; High dose per pulse; ⁶⁰Co: hardly any recombination; Calibrate a 150 MeV layer; 70 MeV: z_ref = 1 g/cm²; Where N_D,w comes from.
+**Setups in the demo:** "⁶⁰Co buildup"; "Equilibrium at depth"; "0.5 MeV: a thin buildup"; "4 MeV: a deep buildup"; "Saturation curve, protons"; "High dose per pulse"; "⁶⁰Co: hardly any recombination"; "Calibrate a 150 MeV layer"; "70 MeV: z_ref = 1 g/cm²"; "Where N_D,w comes from".
 
 **Using the demo.**
 
@@ -60,13 +60,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: the ⁶⁰Co buildup.** Open the ⁶⁰Co buildup setup (1.25 MeV, depths 0 to 2.5 electron ranges, $$\Phi = 10^{10}$$ photons per cm²). Press Play and press Pause once the Histories readout passes 2 million. Set the Depth probe z to 0.05, 0.10, 0.20, 0.30, 0.45, 0.60 and 1.00 cm (7 readings): click its readout on the card and type the depth, then press Enter (dragging the slider or the probe line in the picture also works). Press Record reading at each; the reading stores the depth the probe shows. Press Export to worksheet, then Clear.
+**Part 1: the ⁶⁰Co buildup.** Open the "⁶⁰Co buildup" setup (1.25 MeV, depths 0 to 2.5 electron ranges, $$\Phi = 10^{10}$$ photons per cm²). Press Play and press Pause once the Histories readout passes 2 million. Set the Depth probe z to 0.05, 0.10, 0.20, 0.30, 0.45, 0.60 and 1.00 cm (7 readings): click its readout on the card and type the depth, then press Enter (dragging the slider or the probe line in the picture also works). Press Record reading at each; the reading stores the depth the probe shows. Press Export to worksheet, then Clear.
 
 **Part 2: equilibrium at depth.** Open Equilibrium at depth (1.25 MeV, 0 to 20 cm), press Play and Pause after 2 million histories. With Depth probe z, record readings as close as you can to 2, 6, 10, 15 and 18 cm (5 readings). Export them to the worksheet (a second copy of the first table), then Clear. In both copies fill in the last column, $$\ln(D_{MC}/1\ \mathrm{Gy})$$ (the demo fills the others).
 
 **Part 3: the buildup against photon energy.** Press the 0.5 MeV, ⁶⁰Co 1.25 MeV, 2 MeV and 4 MeV buttons under Photon energy hν in turn (no histories needed). For each, copy the Most energetic electron, Its CSDA range (ESTAR), d_max (model) and β past the buildup readouts into the Buildup against energy table.
 
-**Part 4: how the uncertainty falls.** Choose the ⁶⁰Co buildup setup again, set Depth probe z near 0.80 cm and press Reset. Press Play, and at about 0.5, 2 and 8 million on the Histories readout write down the Monte Carlo D at z readout (the dose and its ± uncertainty). Write them under the Uncertainty answer.
+**Part 4: how the uncertainty falls.** Choose the "⁶⁰Co buildup" setup again, set Depth probe z near 0.80 cm and press Reset. Press Play, and at about 0.5, 2 and 8 million on the Histories readout write down the Monte Carlo D at z readout (the dose and its ± uncertainty). Write them under the Uncertainty answer.
 
 ## Data
 

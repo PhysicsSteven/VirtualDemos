@@ -58,7 +58,7 @@ No hazards in the virtual lab. With a real block and tackle, keep hands clear of
 
 ## Procedure
 
-The link at the top opens the demo on its Simple machines setup. In the Lab fold, tick **Blind: hide predictions and answers**: the demo then hides IMA, AMA and the efficiency, and you work them out. Every reading below uses **Block mass m** = 10.0 kg (the knob on the panel in the picture; click its readout to type a value). For each reading, set the knobs, press **Play**, wait until the load reaches the top (the status line says "At the top"), then press **Record reading** under Readings.
+The link at the top opens the demo on its "Simple machines" setup. In the Lab fold, tick **Blind: hide predictions and answers**: the demo then hides IMA, AMA and the efficiency, and you work them out. Every reading below uses **Block mass m** = 10.0 kg (the knob on the panel in the picture; click its readout to type a value). For each reading, set the knobs, press **Play**, wait until the load reaches the top (the status line says "At the top"), then press **Record reading** under Readings.
 
 **Part 1: a lever.** Press **Lever** above the picture. Set **Effort arm** to 1.20 m and **Load arm** to 0.30 m and record a reading. Then set Load arm to 0.60 m and record another. Press **Export to worksheet**, then **Clear** under Readings: the two lever readings fill the Data table.
 

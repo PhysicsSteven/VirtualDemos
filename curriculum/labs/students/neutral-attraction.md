@@ -10,7 +10,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §5.2 (polarization) and §8.5 
 
 **Using the demo.**
 
-- Choose Attracting a neutral insulator under Setups. A neutral ball of radius 2.00 cm sits on a 2.00 cm insulating post on the pan of an analytical balance. A charged rod hangs above it; lower it, set its charge, and set the gap from its tip to the top of the ball. Up and down arrows on the picture move the rod by 1 mm (Shift: 1 cm).
+- Choose "Attracting a neutral insulator" under Setups. A neutral ball of radius 2.00 cm sits on a 2.00 cm insulating post on the pan of an analytical balance. A charged rod hangs above it; lower it, set its charge, and set the gap from its tip to the top of the ball. Up and down arrows on the picture move the rod by 1 mm (Shift: 1 cm).
 - The balance reads to 0.01 mg and is tared with the ball on the pan, so a pull upward on the ball makes the reading negative. The rod moves at a steady speed, and a small ring on the display means the balance is still settling. Tare sets the reading to zero with whatever is pulling on the ball at that moment.
 - Record reading stores the ball, the rod's charge, the gap and the balance reading; Export to worksheet sends the readings here.
 - Blind hides the force readouts and the arrow, leaving the balance. The Mystery insulator keeps its dielectric constant hidden, and choosing it again gives a new one.
@@ -59,7 +59,7 @@ High voltage sources used to charge real rods can give painful shocks; discharge
 
 ## Procedure
 
-**Using the virtual apparatus.** Press Attracting a neutral insulator under Setups and turn on Blind: hide predictions and answers. With Charged rod lowered unticked (rod raised), check that the balance reads 0.00 mg, and press Tare the balance if not. For each reading set the sliders, wait for the settling ring on the balance to go out, then press Record reading. After each part press Export to worksheet, then Clear: Parts 1 and 2 go to the first data table and Part 3, with several balls, to the second.
+**Using the virtual apparatus.** Press "Attracting a neutral insulator" under Setups and turn on Blind: hide predictions and answers. With Charged rod lowered unticked (rod raised), check that the balance reads 0.00 mg, and press Tare the balance if not. For each reading set the sliders, wait for the settling ring on the balance to go out, then press Record reading. After each part press Export to worksheet, then Clear: Parts 1 and 2 go to the first data table and Part 3, with several balls, to the second.
 
 **Part 1: the rod's charge.** Press the Polystyrene ball, tick Charged rod lowered, and set Gap from the rod tip to the ball to 2.0 cm. Record the balance reading with the Rod charge slider (1 nC steps) at +4, +8, +12, +16, +20 and −20 nC.
 

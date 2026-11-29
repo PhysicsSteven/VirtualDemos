@@ -14,7 +14,7 @@ VDI18N.add('en', 'ws/mp-technetium-generator', [
 "Eluted/N_P",
 "A Technetium Generator | VirtualDemos",
 "A Technetium Generator",
-"<strong>Setups in the demo:</strong> ⁹⁹Mo generator (this worksheet); Technetium 99m; Fluorine {#} (PET); Iridium {#}; Cobalt {#}; the chains and single isotopes of the Modern Physics worksheets.",
+"<strong>Setups in the demo:</strong> “⁹⁹Mo generator” (this worksheet); “Technetium 99m”; “Fluorine {#} (PET)”; “Iridium {#}”; “Cobalt {#}”; the chains and single isotopes of the Modern Physics worksheets.",
 "The tray shows every nucleus: ⁹⁹Mo as large balls, ⁹⁹ᵐTc as slightly smaller balls in a second color, ⁹⁹Tc as small gray balls. Choose {#}, {#}, {#} or {#} nuclei.",
 "Half lives are the evaluated values (ENSDF; Browne and Tuli, Nucl. Data Sheets {#}, {#} ({#})): ⁹⁹Mo {#} h, ⁹⁹ᵐTc {#} h. A share B = {#} of the ⁹⁹Mo decays feed ⁹⁹ᵐTc (the value in the prescribing information of the Ultra‑TechneKow V4 generator; nuclear data compilations give {#} to {#}%); the rest go straight to ⁹⁹Tc, whose {#} × {#}⁵ yr half life makes it stable on this scale.",
 "Time advances in steps of {#} h. In each step every nucleus changes with the exact probabilities for that step, decided by its own random number, so the counts scatter about the Bateman curves as real counts would.",

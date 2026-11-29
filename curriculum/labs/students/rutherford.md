@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§6.4 and 10.1. Access for fr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** One alpha, gold; Geiger–Marsden beam; Head on; Plum pudding; Aluminum, high energy.
+**Setups in the demo:** "One alpha, gold"; "Geiger–Marsden beam"; "Head on"; "Plum pudding"; "Aluminum, high energy".
 
 **Using the demo.**
 
@@ -58,13 +58,13 @@ None for the virtual apparatus. Real alpha sources are sealed and must not be to
 
 Check Blind (under Projectile) before you start.
 
-**One alpha.** Press the One alpha, gold setup (Impact parameter b 25 fm, Kinetic energy K 7.69 MeV) and read the Deflection θ readout. Then bring the Kinetic energy K slider to 3.85 MeV (drag close, then use the arrow keys, which step 0.01 MeV) and read Deflection θ again. Write both angles in your answer to Question 2.
+**One alpha.** Press the "One alpha, gold" setup (Impact parameter b 25 fm, Kinetic energy K 7.69 MeV) and read the Deflection θ readout. Then bring the Kinetic energy K slider to 3.85 MeV (drag close, then use the arrow keys, which step 0.01 MeV) and read Deflection θ again. Write both angles in your answer to Question 2.
 
-**Gold.** Press the Geiger–Marsden beam setup (gold, 7.69 MeV, Beam mode). Press Clear above the picture to zero the counts and drag the Rate slider to its highest, 2000 per second. Let the beam run until the Fired readout passes 200,000 (under two minutes), then press Pause. Write down Fired and the Beam radius b<sub>max</sub> readout, press Record reading (under Readings; it stores one row per 5° bin) and press Export to worksheet.
+**Gold.** Press the "Geiger–Marsden beam" setup (gold, 7.69 MeV, Beam mode). Press Clear above the picture to zero the counts and drag the Rate slider to its highest, 2000 per second. Let the beam run until the Fired readout passes 200,000 (under two minutes), then press Pause. Write down Fired and the Beam radius b<sub>max</sub> readout, press Record reading (under Readings; it stores one row per 5° bin) and press Export to worksheet.
 
-**Plum pudding.** Press the Plum pudding setup (it runs the beam and shows the Small angle range of the plot). After a few thousand alphas, write down the largest angle where the Counts against angle plot shows any counts, and the Turned past 90° readout.
+**Plum pudding.** Press the "Plum pudding" setup (it runs the beam and shows the Small angle range of the plot). After a few thousand alphas, write down the largest angle where the Counts against angle plot shows any counts, and the Turned past 90° readout.
 
-**Aluminum.** Press the Aluminum, high energy setup, then Beam above the picture. On the Counts against angle plot, write down the angle where the shaded region labeled "alpha reaches the nucleus" begins.
+**Aluminum.** Press the "Aluminum, high energy" setup, then Beam above the picture. On the Counts against angle plot, write down the angle where the shaded region labeled "alpha reaches the nucleus" begins.
 
 ## Data
 

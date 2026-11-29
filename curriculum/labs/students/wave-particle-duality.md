@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§6.5 and 6.6 (with §§3.1 a
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Light, red laser; Electrons (Jönsson 1961 style); Buckyballs (Arndt 1999 style, grating); One slit; Which slit detector on.
+**Setups in the demo:** "Light, red laser"; "Electrons (Jönsson 1961 style)"; "Buckyballs (Arndt 1999 style, grating)"; "One slit"; "Which slit detector on".
 
 **Using the demo.**
 
@@ -64,7 +64,7 @@ Before you start, tick Blind: hide λ, speed, momentum and the predictions (in t
 
 **Wavelength against voltage.** Keep $$a = 0.20$$ µm, $$d = 1.00$$ µm and $$L = 0.35$$ m, as the setup sets them. Set the Stream rate slider to 2000 per second and tick Cursors on the screen (in the Measure section). Then for each accelerating voltage, 10, 20, 50 and 200 kV: (1) click the Accelerating voltage readout, type the value in kV and press Enter (or drag the slider until its readout shows the value); this clears the screen. (2) Press Fit (Display, Screen range) so the pattern fills the screen. (3) Let Detected pass 20,000. (4) Put Cursor A on the dark fringe between bright fringes −2 and −3 and Cursor B on the dark fringe between +2 and +3 (5 spacings apart): press the screen near a fringe to bring the nearer cursor there, then fine tune with its slider. (5) Press Record reading. After the last voltage press Export to worksheet.
 
-**Which slit.** Press Clear under Readings and choose the Which slit detector on setup. Set the Stream rate to 2000 per second again. Put Cursor A on the middle of the central bright fringe and Cursor B on the first dark fringe beside it. Set the Detector efficiency η slider to 0% (moving it clears the screen), let Detected pass 50,000 and press Record reading. Do the same at 20, 40, 60, 80 and 100%. Export to worksheet; it goes into a new copy of the table.
+**Which slit.** Press Clear under Readings and choose the "Which slit detector on" setup. Set the Stream rate to 2000 per second again. Put Cursor A on the middle of the central bright fringe and Cursor B on the first dark fringe beside it. Set the Detector efficiency η slider to 0% (moving it clears the screen), let Detected pass 50,000 and press Record reading. Do the same at 20, 40, 60, 80 and 100%. Export to worksheet; it goes into a new copy of the table.
 
 ## Data
 

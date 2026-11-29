@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§16.1 and 16.5, and Vol. 3, 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Plane waves; One dipper; Two dippers; Single slit; Double slit; Reflection from a wall; Dipper beside a wall; Shallow water slows waves; Refraction; Focusing mirror; Focusing lens; Draw your own. This worksheet uses Plane waves, Shallow water slows waves, Refraction, Double slit and Single slit.
+**Setups in the demo:** "Plane waves"; "One dipper"; "Two dippers"; "Single slit"; "Double slit"; "Reflection from a wall"; "Dipper beside a wall"; "Shallow water slows waves"; "Refraction"; "Focusing mirror"; "Focusing lens"; "Draw your own". This worksheet uses "Plane waves", "Shallow water slows waves", "Refraction", "Double slit" and "Single slit".
 
 **Using the demo.**
 
@@ -69,11 +69,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: Wavelength and speed.** Choose Plane waves (water 10 mm deep). Set the Frequency f slider (0.5 Hz steps). Once the waves have crossed the tank, press Pause and, with the Move tool, drag the ends of the measuring line along the direction the waves travel, with A on one crest and B on another as many wavelengths away as fit comfortably in the clear water (not on the beaches). Press Record reading, and later write the number of wavelengths $$N$$ between A and B in the last column of the table. Press Play again before changing a setting. Do this at 6, 10, 15 and 20 Hz. Press Export to worksheet, then Clear.
+**Part 1: Wavelength and speed.** Choose "Plane waves" (water 10 mm deep). Set the Frequency f slider (0.5 Hz steps). Once the waves have crossed the tank, press Pause and, with the Move tool, drag the ends of the measuring line along the direction the waves travel, with A on one crest and B on another as many wavelengths away as fit comfortably in the clear water (not on the beaches). Press Record reading, and later write the number of wavelengths $$N$$ between A and B in the last column of the table. Press Play again before changing a setting. Do this at 6, 10, 15 and 20 Hz. Press Export to worksheet, then Clear.
 
-**Part 2: Shallow water and refraction.** Choose Shallow water slows waves (8 Hz, water 10 mm deep and 1.5 mm over the plate). Measure the wavelength in the deep water and over the plate as in Part 1, and record both. Before you leave that setup, press Play and watch the crests cross the plate's edge for a few seconds: does each crest that reaches the edge go on past it as one crest? Note what you see for Question 2. Then choose Refraction: the plate's edge is turned 30° from the incoming crests (the Plate edge turned by slider). Past the edge, well away from it, lay the line along one crest from its lower end to its upper end and record its angle. Lay it along an incoming crest the same way and record that too. Press Export to worksheet, then Clear.
+**Part 2: Shallow water and refraction.** Choose "Shallow water slows waves" (8 Hz, water 10 mm deep and 1.5 mm over the plate). Measure the wavelength in the deep water and over the plate as in Part 1, and record both. Before you leave that setup, press Play and watch the crests cross the plate's edge for a few seconds: does each crest that reaches the edge go on past it as one crest? Note what you see for Question 2. Then choose "Refraction": the plate's edge is turned 30° from the incoming crests (the Plate edge turned by slider). Past the edge, well away from it, lay the line along one crest from its lower end to its upper end and record its angle. Lay it along an incoming crest the same way and record that too. Press Export to worksheet, then Clear.
 
-**Part 3: Two slits.** Choose Double slit (15 Hz, slits 45 mm apart and 8 mm wide). A is at the middle of the barrier. Press Amplitude above the picture and wait until the Average built up over readout shows at least 4 periods. Drag B onto the middle of each quiet line, about 150 mm from A, where the amplitude at B is smallest: three lines above the axis and the same three below it if they fit in the clear water. Press Record reading for each. Press Export to worksheet, then Clear.
+**Part 3: Two slits.** Choose "Double slit" (15 Hz, slits 45 mm apart and 8 mm wide). A is at the middle of the barrier. Press Amplitude above the picture and wait until the Average built up over readout shows at least 4 periods. Drag B onto the middle of each quiet line, about 150 mm from A, where the amplitude at B is smallest: three lines above the axis and the same three below it if they fit in the clear water. Press Record reading for each. Press Export to worksheet, then Clear.
 
 ## Data
 

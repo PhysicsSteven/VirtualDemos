@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§12.5 and 16.1. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Loop around the wire; Same loop, surface through the gap; Loop in the gap; Small loop inside the plates.
+**Setups in the demo:** "Loop around the wire"; "Same loop, surface through the gap"; "Loop in the gap"; "Small loop inside the plates".
 
 **Using the demo.**
 
@@ -49,11 +49,11 @@ The demo's battery is 100 V by default. Real capacitors charged to such voltages
 
 ## Procedure
 
-**Part 1: one loop, two surfaces.** Press Charge (under the view) and press it again (it now reads Pause) partway, somewhere near one time constant (the Time constant RC readout; the clock runs 10 µs each real second). Without restarting, press Record reading for each of three setups in turn: Loop around the wire (flat disk, 3.0 cm radius), Same loop, surface through the gap, and Loop in the gap (7.0 cm, flat disk). Choosing a setup keeps the time. Press Export to worksheet.
+**Part 1: one loop, two surfaces.** Press Charge (under the view) and press it again (it now reads Pause) partway, somewhere near one time constant (the Time constant RC readout; the clock runs 10 µs each real second). Without restarting, press Record reading for each of three setups in turn: "Loop around the wire" (flat disk, 3.0 cm radius), "Same loop, surface through the gap", and "Loop in the gap" (7.0 cm, flat disk). Choosing a setup keeps the time. Press Export to worksheet.
 
-**Part 2: B across the gap.** Press Clear. Leave the time where it is, press the Loop in the gap setup (flat disk), and set the Loop radius r slider to 1.0, 2.0, 3.0, 4.0 and 5.0 cm (inside the plates), pressing Record reading at each. Press Export to worksheet. Press Clear, then do the same at 5.0, 7.0 and 9.0 cm (outside the plates) and export those to another copy.
+**Part 2: B across the gap.** Press Clear. Leave the time where it is, press the "Loop in the gap" setup (flat disk), and set the Loop radius r slider to 1.0, 2.0, 3.0, 4.0 and 5.0 cm (inside the plates), pressing Record reading at each. Press Export to worksheet. Press Clear, then do the same at 5.0, 7.0 and 9.0 cm (outside the plates) and export those to another copy.
 
-**Part 3: B as the capacitor charges.** Press Clear and press the Loop in the gap setup (7.0 cm). Then press Reset under the view (not Reset all), so the capacitor is empty and the clock reads 0 µs (choosing a loop setup after this would charge it partway again). Press Charge, and press Pause about every 10 µs (one real second) up to about 60 µs, pressing Record reading at each pause; the space bar also charges and pauses. Press Export to worksheet.
+**Part 3: B as the capacitor charges.** Press Clear and press the "Loop in the gap" setup (7.0 cm). Then press Reset under the view (not Reset all), so the capacitor is empty and the clock reads 0 µs (choosing a loop setup after this would charge it partway again). Press Charge, and press Pause about every 10 µs (one real second) up to about 60 µs, pressing Record reading at each pause; the space bar also charges and pauses. Press Export to worksheet.
 
 ## Data
 
@@ -75,7 +75,7 @@ Write down the Battery voltage V and Resistance R from their sliders (100 V and 
 
 ## Questions
 
-1. Why must the right side of Ampère's law be the same for every surface bounded by the loop? (Think about charge conservation.) Then compare $$2\pi rB$$ in the Loop in the gap row of Part 1 with the Loop around the wire row: what does it say about your answer to Before the lab 3, and about the field on a loop where no charge flows?
+1. Why must the right side of Ampère's law be the same for every surface bounded by the loop? (Think about charge conservation.) Then compare $$2\pi rB$$ in the "Loop in the gap" row of Part 1 with the "Loop around the wire" row: what does it say about your answer to Before the lab 3, and about the field on a loop where no charge flows?
 2. Why are these fields so hard to measure in a real laboratory, and what would you change to make them larger?
 
 ## Uncertainty

@@ -10,8 +10,8 @@ VDI18N.add('es', 'ws/atwood', {
   "La máquina de Atwood: medición de g",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §§{#}, {#}, {#}, {#} and {#}. Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
   "Libro de texto: OpenStax <em>University Physics</em>, Vol. {#}, §§{#}, {#}, {#}, {#} y {#}. Acceso gratuito en https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Setups in the demo:</strong> Atwood’s machine (the worksheet opens the demo in it). The other setups belong to the friction worksheet.":
-  "<strong>Configuraciones en la demo:</strong> Máquina de Atwood (la hoja de trabajo abre la demo en ella). Las otras configuraciones pertenecen a la hoja de trabajo de fricción.",
+"<strong>Setups in the demo:</strong> “Atwood’s machine” (the worksheet opens the demo in it). The other setups belong to the friction worksheet.":
+  "<strong>Configuraciones en la demo:</strong> “Máquina de Atwood” (la hoja de trabajo abre la demo en ella). Las otras configuraciones pertenecen a la hoja de trabajo de fricción.",
 "Two masses hang from one string over a pulley: m on the left, m₂ on the right. The string does not stretch and has no mass; the pulley has no mass and no friction. Each mass can be set from {#} to {#} kg (m) or up to {#} kg (m₂) in steps of {#} kg.":
   "Dos masas cuelgan de una misma cuerda que pasa por una polea: m a la izquierda, m₂ a la derecha. La cuerda no se estira y no tiene masa; la polea no tiene masa ni fricción. Cada masa se puede fijar de {#} a {#} kg (m) o hasta {#} kg (m₂) en pasos de {#} kg.",
 "<strong>Release at the top mark</strong> starts the masses from rest and times a run of {#} m (to {#} s). Record reading stores m, m₂ and that time; \\(a = 2d/t^2\\) is worked out from your time.":

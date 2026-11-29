@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A winter night at Ruston; North Pole; On the equator; Southern sky, Sydney; June solstice Sun; December solstice Sun; March equinox Sun; Midnight Sun; The Moon through a month; Total solar eclipse, 2024; Total lunar eclipse, 2025; Pole star in 2600 BC; Pole star in AD 14000; Precession of the pole; Antipodes: Madrid and New Zealand.
+**Setups in the demo:** "A winter night in Ruston"; "North Pole"; "On the equator"; "Southern sky, Sydney"; "June solstice Sun"; "December solstice Sun"; "March equinox Sun"; "Midnight Sun"; "The Moon through a month"; "Total solar eclipse, 2024"; "Total lunar eclipse, 2025"; "Pole star in 2600 BC"; "Pole star in AD 14000"; "Precession of the pole"; "Antipodes: Madrid and New Zealand".
 
 **Using the demo.**
 
@@ -50,13 +50,13 @@ No hazards in the virtual lab. If you go outside to compare with the real sky, s
 
 ## Procedure
 
-**Polaris from different latitudes.** Choose the setup A winter night at Ruston (January 15, 2027, 8:00 pm), which selects Polaris. Press Record reading (in the bar above the pictures). Then pick each of these in the Place menu and press Record reading each time: North Pole, Tromsø, Giza, Quito and Sydney (six readings in all; Polaris stays selected). Press Export to worksheet, then Clear.
+**Polaris from different latitudes.** Choose the setup "A winter night in Ruston" (January 15, 2027, 8:00 pm), which selects Polaris. Press Record reading (in the bar above the pictures). Then pick each of these in the Place menu and press Record reading each time: North Pole, Tromsø, Giza, Quito and Sydney (six readings in all; Polaris stays selected). Press Export to worksheet, then Clear.
 
-**Stars and the Sun from Ruston.** Choose A winter night at Ruston again to go back to Ruston. Pick Kochab in the Object menu and press Record reading; do the same for Capella, Sirius and Canopus. Then choose the setup June solstice Sun (it selects the Sun) and press Record reading, and choose December solstice Sun and press Record reading again. While it is chosen, also read the Sun's Distance readout (in AU) under Selected; then choose June solstice Sun and read it again. Write both distances in your answer to Question 1. Press Export to worksheet, then Clear.
+**Stars and the Sun from Ruston.** Choose "A winter night in Ruston" again to go back to Ruston. Pick Kochab in the Object menu and press Record reading; do the same for Capella, Sirius and Canopus. Then choose the setup "June solstice Sun" (it selects the Sun) and press Record reading, and choose "December solstice Sun" and press Record reading again. While it is chosen, also read the Sun's Distance readout (in AU) under Selected; then choose "June solstice Sun" and read it again. Write both distances in your answer to Question 1. Press Export to worksheet, then Clear.
 
-**The Moon through a week.** Choose The Moon through a month (Ruston, January 9, 2027, 6:30 pm), which selects the Moon. Write down the Right ascension α readout (the number in hours, h) and the percent lit from the Phase readout. Then press +1 day six times, to 6:30 pm on January 15, and write them down again. No table for this part: put the numbers in your answer to Analysis 5.
+**The Moon through a week.** Choose "The Moon through a month" (Ruston, January 9, 2027, 6:30 pm), which selects the Moon. Write down the Right ascension α readout (the number in hours, h) and the percent lit from the Phase readout. Then press +1 day six times, to 6:30 pm on January 15, and write them down again. No table for this part: put the numbers in your answer to Analysis 5.
 
-**The pole through the ages.** The Pole star now readout, under The sky now, gives the star nearest the north celestial pole and how far it is from the pole. Write down both for three years: choose Precession of the pole (it opens paused in 3001 BC, close enough to 3000 BC), then A winter night at Ruston (2027), then Pole star in AD 14000. No table for this part either: put the numbers in your answer to Analysis 6.
+**The pole through the ages.** The Pole star now readout, under The sky now, gives the star nearest the north celestial pole and how far it is from the pole. Write down both for three years: choose "Precession of the pole" (it opens paused in 3001 BC, close enough to 3000 BC), then "A winter night in Ruston" (2027), then "Pole star in AD 14000". No table for this part either: put the numbers in your answer to Analysis 6.
 
 ## Data
 
@@ -76,7 +76,7 @@ No hazards in the virtual lab. If you go outside to compare with the real sky, s
 
 1. Graph Polaris's altitude (vertical axis) against latitude φ (horizontal axis) from the first table. What are the slope and the intercept of the line? Explain them using the Background and your answers to Before the lab 1. At which place was Polaris below the horizon (a negative altitude), and why can no one there see it?
 2. Using the Through a day column, which objects in the second table never set from Ruston, and which rise and set? Compare with your answer to Before the lab 2.
-3. For each star in the second table, check that its highest altitude equals 90° minus the difference between Ruston's latitude (32.52° in your first table) and its declination (taken as positive). Canopus is the second brightest star in the night sky. How high does it ever get at Ruston?
+3. For each star in the second table, check that its highest altitude equals 90° minus the difference between Ruston's latitude (32.52° in your first table) and its declination (taken as positive). Canopus is the second brightest star in the night sky. How high does it ever get in Ruston?
 4. From the two Sun readings, how many degrees higher is the noon Sun on June 21 than on December 21? How does that compare with twice the tilt of Earth's axis, 2 × 23.4°?
 5. Give your two Moon readings. By how many hours did the Moon's right ascension grow in the six days? (If it passed 24 h, it started again from 0 h: add 24 h to the second reading before you subtract.) Divide by 6 to get hours per day, convert that to degrees per day, and compare with your answer to Before the lab 3. How did the lit share change through the week?
 6. Give the star nearest the north celestial pole, and its distance from the pole, in 3000 BC, 2027 and AD 14000. Which star was nearest the pole when the pyramids were built, about 2600 BC (a few centuries after your first reading)? Was your guess in Before the lab 4 right?

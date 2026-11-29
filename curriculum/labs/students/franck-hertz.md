@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.4. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Mercury tube at 180 °C; Measure the peak spacing; Too cold: few collisions; Too hot: weak current; Neon: glowing layers; Why the first peak is not at 4.9 V.
+**Setups in the demo:** "Mercury tube at 180 °C"; "Measure the peak spacing"; "Too cold: few collisions"; "Too hot: weak current"; "Neon: glowing layers"; "Why the first peak is not at 4.9 V".
 
 **Using the demo.**
 
@@ -51,7 +51,7 @@ None for the virtual apparatus. A real tube runs in an oven near 180 °C and hol
 
 Tick Blind (in the Measure section) before you start. Press Export to worksheet for each set of readings before you press Clear (under Readings). Changing any slider wipes the curve: press New sweep after it and let the sweep reach the end (Sweep speed Fast is four times quicker).
 
-**Mercury at 180 °C: the current curve.** Press the Mercury tube at 180 °C setup and let the sweep reach 35 V. Press Record the curve: it stores the collector current $$I$$ every 0.5 V from 0 to 35 V. Export it. Write down Retarding voltage $$U_r$$ and Contact potential $$U_c$$ (under Voltages).
+**Mercury at 180 °C: the current curve.** Press the "Mercury tube at 180 °C" setup and let the sweep reach 35 V. Press Record the curve: it stores the collector current $$I$$ every 0.5 V from 0 to 35 V. Export it. Write down Retarding voltage $$U_r$$ and Contact potential $$U_c$$ (under Voltages).
 
 **Mercury at 180 °C: the peaks.** Press Clear. On the same curve, press Mark peaks and click every maximum you can find, in order from the lowest voltage, then press Record reading: it records every marked peak. Export them; they go to the peak table.
 

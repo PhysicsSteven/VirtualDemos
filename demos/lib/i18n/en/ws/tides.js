@@ -9,7 +9,7 @@ VDI18N.add('en', 'ws/tides', [
 "Range today (m)",
 "Tidal Forces | VirtualDemos",
 "Tidal Forces",
-"<strong>Setups in the demo:</strong> Total pull vs tidal pull; Two bulges; A day at the beach; Spring and neap; Moon closer ({#}/d³); Sun vs Moon.",
+"<strong>Setups in the demo:</strong> “Total pull vs tidal pull”; “Two bulges”; “A day at the beach”; “Spring and neap”; “Moon closer ({#}/d³)”; “Sun vs Moon”.",
 "The <strong>Pull on Earth</strong> view shows the Moon’s pull at points around Earth, or the tidal pull (the pull at a point minus the pull at Earth’s center). The Moon’s distance runs from {#} to {#} Earth radii; today it is {#} Earth radii ({#} km).",
 "Its readouts give the pull at Earth’s center, the tidal acceleration along the Earth–Moon line from the formula \\(2GM_\\text{Moon}R_E/d^3\\), the exact values on the near and far sides, and the tidal acceleration across (at the sides).",
 "The <strong>Ocean bulges</strong> view shows an ocean covering the whole Earth, a city on the equator and the water level there over two days and over a month. Its readouts give the height of each body’s tide, the city’s water level, the day’s range and when the next high tide comes. Time runs from the clock and the days since new moon.",

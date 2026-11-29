@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §6.1 (blackbody radiation and 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The Sun; Red dwarf; Sirius A; Massive star; White dwarf cooling; Cluster.
+**Setups in the demo:** "The Sun"; "Red dwarf"; "Sirius A"; "Massive star"; "White dwarf cooling"; "Cluster".
 
 **Using the demo.**
 
@@ -48,7 +48,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A star cluster.** Press the **Cluster** setup. With the **Cluster age** slider (a log scale), record readings at seven cluster ages from 100 Myr to 13 Gyr, spread evenly on a logarithmic scale, for example 0.1, 0.2, 0.5, 1, 2.5, 6 and 13 Gyr, and export them to the worksheet.
+**A star cluster.** Press the **"Cluster"** setup. With the **Cluster age** slider (a log scale), record readings at seven cluster ages from 100 Myr to 13 Gyr, spread evenly on a logarithmic scale, for example 0.1, 0.2, 0.5, 1, 2.5, 6 and 13 Gyr, and export them to the worksheet.
 
 ## Data
 

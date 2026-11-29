@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §2.4 and §2.6. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Where it is in the demo:** the Optics Bench, with the Converging lens, A shape, point by point and A shape in a magnifier setups. The magnifier, microscope and telescope have their own worksheet, Magnifiers, Microscopes and Telescopes.
+**Where it is in the demo:** the Optics Bench, with the Converging lens, "A shape, point by point" and "A shape in a magnifier" setups. The magnifier, microscope and telescope have their own worksheet, Magnifiers, Microscopes and Telescopes.
 
 **Using the demo.** An object arrow sends rays through one or two lenses. Click a lens to open its editor: converging or diverging, focal length and aperture. Drag an element to move it; with it selected, the arrow keys move it 0.5 cm, or 0.1 cm with Shift. With one lens, the Image section gives the object distance, the image distance and magnification found from the traced rays, and the image's kind. 
 
@@ -48,13 +48,13 @@ There are no hazards in the simulation. Never look at the Sun through a lens or 
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: converging lens.** Choose the setup Converging lens ($$f = 10$$ cm; the object starts 30 cm from the lens). Click the object arrow and move it with the arrow keys (0.5 cm a press) until the Object distance dₒ readout in the Image section is about 30, 20, 15 and 5 cm, and press Record reading at each. Export to worksheet, then Clear.
+**Part 1: converging lens.** Choose the setup "Converging lens" ($$f = 10$$ cm; the object starts 30 cm from the lens). Click the object arrow and move it with the arrow keys (0.5 cm a press) until the Object distance dₒ readout in the Image section is about 30, 20, 15 and 5 cm, and press Record reading at each. Export to worksheet, then Clear.
 
 **Part 2: focusing a camera.** With the object about 30 cm from the lens, click the screen and move it with the arrow keys until the picture on it is sharpest; read the distance from the lens to the screen on the 1 cm grid and write it under the Part 1 table (the table has no notes column). While the picture is at its sharpest, press the right arrow key 4 more times to move the screen 2 cm farther from the lens and watch the picture; then move the screen back, and write what you saw in your answer to Question 1. Repeat the focusing with the object about 20 cm away. (Nothing new is recorded.)
 
 **Part 3: diverging lens.** Click the lens and press Diverging in its editor (the Focal length slider stays at 10 cm, so $$f = -10$$ cm). Move the object to about 30, 20, 10 and 5 cm from the lens and record at each. Export to worksheet, then Clear.
 
-**Part 4: depth of an image.** Choose the setup A shape, point by point ($$f = 8$$ cm). Click the house and move it until its middle (halfway between the two dₒ values that the Object depth along the axis readout gives for its ends) is about 24, 20, 14 and 11 cm from the lens, and record at each. Then choose A shape in a magnifier and record it as it opens. Send this series; it goes to the Depth table.
+**Part 4: depth of an image.** Choose the setup "A shape, point by point" ($$f = 8$$ cm). Click the house and move it until its middle (halfway between the two dₒ values that the Object depth along the axis readout gives for its ends) is about 24, 20, 14 and 11 cm from the lens, and record at each. Then choose "A shape in a magnifier" and record it as it opens. Send this series; it goes to the Depth table.
 
 **Using the virtual apparatus.** Changing a focal length does not move the lens, so move it afterward. Send each part to the worksheet before clearing, so each part gets its own copy of the Data table. The last two columns are for you to fill in (Parts 1 and 3).
 

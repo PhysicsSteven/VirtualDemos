@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Mercury; Venus; Earth; The Moon; Mars; Earth under the young Sun; Proxima Centauri b; TRAPPIST-1 e.
+**Setups in the demo:** "Mercury"; "Venus"; "Earth"; "The Moon"; "Mars"; "Earth under the young Sun"; "Proxima Centauri b"; "TRAPPIST-1 e".
 
 **Using the demo.**
 
@@ -48,15 +48,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: starlight and distance.** Under Setups, choose Earth, then untick Greenhouse on the card. For each distance, 0.5, 1, 2 and 3 AU, click the value beside Distance d on the card, type the distance, press Enter, then press Record reading. Press Export to worksheet, then Clear.
+**Part 1: starlight and distance.** Under Setups, choose "Earth", then untick Greenhouse on the card. For each distance, 0.5, 1, 2 and 3 AU, click the value beside Distance d on the card, type the distance, press Enter, then press Record reading. Press Export to worksheet, then Clear.
 
 **Part 2: worlds with no greenhouse.** Under Setups, choose each of Mercury, Venus, Earth, The Moon and Mars in turn, untick Greenhouse if it is ticked, and press Record reading. Press Export to worksheet, then Clear. (Mercury and the Moon turn so slowly that the setup looks at the spot with the Sun overhead.)
 
-**Part 3: worlds with a greenhouse.** Choose Venus, Earth and Mars in turn and, with Greenhouse ticked as each setup starts, press Record reading. For each, write down the greenhouse number $$e$$ (the Escaping to space e readout) and what The greenhouse is like readout says. Press Export to worksheet.
+**Part 3: worlds with a greenhouse.** Choose "Venus", "Earth" and "Mars" in turn and, with Greenhouse ticked as each setup starts, press Record reading. For each, write down the greenhouse number $$e$$ (the Escaping to space e readout) and what The greenhouse is like readout says. Press Export to worksheet.
 
-**Part 4: habitable zones.** For each row of the Habitable zone table, choose the setup (Earth, Earth under the young Sun, then Proxima Centauri b) and copy: the luminosity beside Luminosity L on the card; the two edges from the Habitable zone, conservative readout (inner to outer); the planet's distance beside Distance d; and, for Inside the zone?, what the "At ... AU the planet is" readout says. For Earth under the young Sun, also write down the Surface temperature, model readout.
+**Part 4: habitable zones.** For each row of the Habitable zone table, choose the setup (Earth, "Earth under the young Sun", then "Proxima Centauri b") and copy: the luminosity beside Luminosity L on the card; the two edges from the Habitable zone, conservative readout (inner to outer); the planet's distance beside Distance d; and, for Inside the zone?, what the "At ... AU the planet is" readout says. For "Earth under the young Sun", also write down the Surface temperature, model readout.
 
-**Part 5: keeping an atmosphere.** Press Keeping an atmosphere above the chart. Choose The Moon, Mercury, Mars and Earth in turn (each with its greenhouse as the setup starts), and copy into the Keeping an atmosphere table: the value beside Escape speed on the card, the Surface temperature, model readout, and the Gases kept at the model temperature and lost to space readouts.
+**Part 5: keeping an atmosphere.** Press Keeping an atmosphere above the chart. Choose "The Moon", "Mercury", "Mars" and "Earth" in turn (each with its greenhouse as the setup starts), and copy into the Keeping an atmosphere table: the value beside Escape speed on the card, the Surface temperature, model readout, and the Gases kept at the model temperature and lost to space readouts.
 
 ## Data
 
@@ -90,7 +90,7 @@ No hazards in the virtual lab.
 3. For which worlds in Part 2 is the temperature with no greenhouse close to the measured temperature (within about 10 percent, or inside the measured range)? What do those worlds have in common?
 4. Compare Venus and Earth in Part 2. Which gets more starlight, and which would be colder with no greenhouse? Why? Was your guess in Before the lab 2 right?
 5. For Venus, Earth and Mars, subtract the temperature with no greenhouse (Part 2) from the surface temperature (Part 3). This is the warming from each planet's greenhouse. Rank the three, and say what the readouts compared each one's atmosphere to.
-6. From the Habitable zone table: which planets are inside their star's zone? Earth under the young Sun is inside its zone, yet its model surface temperature, with today's albedo and greenhouse, is below freezing. What would Earth have needed four billion years ago to keep liquid water?
+6. From the Habitable zone table: which planets are inside their star's zone? "Earth under the young Sun" is inside its zone, yet its model surface temperature, with today's albedo and greenhouse, is below freezing. What would Earth have needed four billion years ago to keep liquid water?
 7. From the Keeping an atmosphere table: which world keeps no gas at all, and which gas does Earth lose? Use the escape speeds and temperatures to explain both.
 
 ## Questions

@@ -8,7 +8,7 @@ Textbook: OpenStax *Calculus*, Vol. 3, §§6.1 to 6.5. Access for free at https:
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Uniform gravity: work depends only on height; A swirl force: work depends on the path; A point mass: inverse square; An electric dipole; The field around a long wire; A rotating fluid; A shear flow; A spreading flow; A source and a sink.
+**Setups in the demo:** "Uniform gravity: work depends only on height"; "A swirl force: work depends on the path"; "A point mass: inverse square"; "An electric dipole"; "The field around a long wire"; "A rotating fluid"; "A shear flow"; "A spreading flow"; "A source and a sink".
 
 **Using the demo.**
 
@@ -71,15 +71,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. Work in uniform gravity.** Open the **Lab** fold at the bottom of the sidebar and tick **Blind**. Press the **Uniform gravity: work depends only on height** setup. It sets From A = (0, 0) and to B = (3, 2). On **The path** card set **Compare with** to **No second path**. With **Path** on **Straight line**, press **Record reading**. Then set **Path** to **Along x, then y**, **Along y, then x** and **Half circle** in turn, pressing **Record reading** after each. Press **Play** once and watch the bead: note where along each path the work grows and where it stays the same.
+**A. Work in uniform gravity.** Open the **Lab** fold at the bottom of the sidebar and tick **Blind**. Press the **"Uniform gravity: work depends only on height"** setup. It sets From A = (0, 0) and to B = (3, 2). On **The path** card set **Compare with** to **No second path**. With **Path** on **Straight line**, press **Record reading**. Then set **Path** to **Along x, then y**, **Along y, then x** and **Half circle** in turn, pressing **Record reading** after each. Press **Play** once and watch the bead: note where along each path the work grows and where it stays the same.
 
-**B. Work done by the swirl force.** Press the **A swirl force: work depends on the path** setup (it sets the same A and B), set **Compare with** to **No second path** again, and record the same four paths in the same way. Press **Export to worksheet** (the eight rows go to Table 1), then **Clear**.
+**B. Work done by the swirl force.** Press the **"A swirl force: work depends on the path"** setup (it sets the same A and B), set **Compare with** to **No second path** again, and record the same four paths in the same way. Press **Export to worksheet** (the eight rows go to Table 1), then **Clear**.
 
 **C. Around closed loops.** Press the **Uniform gravity** setup. Set **Path** to **Circle (closed loop)** and check that **Center** is (1, 1) and **Radius** is 1; press **Record reading**. Press the **A swirl force** setup, set **Path** to **Circle (closed loop)** with the same center and radius, and record. Then set **Path** to **Square (closed loop)** (center (1, 1); Radius 1 is half the side) and record.
 
-**D. The wire (check your prediction).** Press **The field around a long wire** setup. Set **Radius** to 1 (center (0, 0)) and record, and read the note the Readouts show under the circulation. Then set the **Center** to (3, 0) and record. Press **Export to worksheet** (the five loop rows go to Table 2), then **Clear**.
+**D. The wire (check your prediction).** Press **"The field around a long wire"** setup. Set **Radius** to 1 (center (0, 0)) and record, and read the note the Readouts show under the circulation. Then set the **Center** to (3, 0) and record. Press **Export to worksheet** (the five loop rows go to Table 2), then **Clear**.
 
-**E. Curl and potential.** Untick **Blind**. Press the **Uniform gravity** setup, tick **Paddle wheel** on the Probes card, and drag the wheel to two different places; write down the **curl F at the paddle** readout each time, and the readouts f(A) and f(B). Do the same with the **A swirl force** setup. Last, press **A point mass: inverse square**: it compares the straight line and the half circle from A = (3, 0) to B = (1, 0). Write down both line integrals and f(A), f(B).
+**E. Curl and potential.** Untick **Blind**. Press the **Uniform gravity** setup, tick **Paddle wheel** on the Probes card, and drag the wheel to two different places; write down the **curl F at the paddle** readout each time, and the readouts f(A) and f(B). Do the same with the **A swirl force** setup. Last, press **"A point mass: inverse square"**: it compares the straight line and the half circle from A = (3, 0) to B = (1, 0). Write down both line integrals and f(A), f(B).
 
 ## Data
 

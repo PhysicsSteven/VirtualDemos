@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §27.1 (quasars) and §27.2 (supermassive bla
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** three views, chosen above the picture. Flicker means small: Brightens in an hour, Changes over a week, A light year across. The engine: One Sun of gas a year, Fusion instead, Too much light: the Eddington limit, A small black hole glows in X-rays. Jets faster than light?: M87's jet: faster than light?, A jet seen from the side. This worksheet uses all three views.
+**Setups in the demo:** three views, chosen above the picture. Flicker means small: "Brightens in an hour", "Changes over a week", "A light year across". The engine: "One Sun of gas a year", "Fusion instead", "Too much light: the Eddington limit", "A small black hole glows in X-rays". Jets faster than light?: "M87's jet: faster than light?", "A jet seen from the side". This worksheet uses all three views.
 
 **Using the demo.**
 
@@ -54,13 +54,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Flicker means small.** The page opens in **Flicker means small** with the setup **Brightens in an hour**. In the second Data table, write the **Change takes t**, the **Biggest size D = c t** in km and the **in AU** readout. Press **Changes over a week** and **A light year across** and fill a row for each.
+**Part 1. Flicker means small.** The page opens in **Flicker means small** with the setup **"Brightens in an hour"**. In the second Data table, write the **Change takes t**, the **Biggest size D = c t** in km and the **in AU** readout. Press **"Changes over a week"** and **"A light year across"** and fill a row for each.
 
-**Part 2. The engine.** Press **The engine** above the picture, then the setup **One Sun of gas a year** (M = $$10^8$$ M☉, Typical 10%). Set **Gas swallowed ṁ** to 0.1 M☉/yr (click its readout and type 0.1) and press **Record reading**. Record again at 0.3, 1, 3 and 10 M☉/yr. Press **Export to worksheet**, then **Clear**.
+**Part 2. The engine.** Press **The engine** above the picture, then the setup **"One Sun of gas a year"** (M = $$10^8$$ M☉, Typical 10%). Set **Gas swallowed ṁ** to 0.1 M☉/yr (click its readout and type 0.1) and press **Record reading**. Record again at 0.3, 1, 3 and 10 M☉/yr. Press **Export to worksheet**, then **Clear**.
 
 **Part 3. The limit and fusion.** Keep ṁ at 10 M☉/yr. Set **Black hole mass M** to $$3\times10^8$$ (type 3e8) and record. Set M back to 1e8 and ṁ to 1, press **Fusion 0.7%** under Share of the mass turned into energy, and record. Press **Export to worksheet**: these two go into a new copy of the first table.
 
-**Part 4. A jet.** Press **Jets faster than light?** above the picture, then **M87's jet: faster than light?** (0.99 c at 17°). Press **Play** and watch the dots of light reach the telescope. Press **Record reading**. Compare the **Apparent speed across the sky** with your guess in Before the lab 3. Then set **Angle from our line of sight θ** to 5°, 30° and 90° (click its readout to type) and record each. Press **Angle for the biggest apparent speed** and record. Press **Export to worksheet**: the five readings fill the third Data table.
+**Part 4. A jet.** Press **Jets faster than light?** above the picture, then **"M87's jet: faster than light?"** (0.99 c at 17°). Press **Play** and watch the dots of light reach the telescope. Press **Record reading**. Compare the **Apparent speed across the sky** with your guess in Before the lab 3. Then set **Angle from our line of sight θ** to 5°, 30° and 90° (click its readout to type) and record each. Press **Angle for the biggest apparent speed** and record. Press **Export to worksheet**: the five readings fill the third Data table.
 
 ## Data
 

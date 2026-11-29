@@ -18,8 +18,8 @@ VDI18N.add('es', 'ws/tides', {
   "Fuerzas de marea | VirtualDemos",
 "Tidal Forces":
   "Fuerzas de marea",
-"<strong>Setups in the demo:</strong> Total pull vs tidal pull; Two bulges; A day at the beach; Spring and neap; Moon closer ({#}/d³); Sun vs Moon.":
-  "<strong>Configuraciones en la demo:</strong> Atracción total contra atracción de marea; Dos abultamientos; Un día en la playa; Mareas vivas y muertas; La Luna más cerca ({#}/d³); El Sol contra la Luna.",
+"<strong>Setups in the demo:</strong> “Total pull vs tidal pull”; “Two bulges”; “A day at the beach”; “Spring and neap”; “Moon closer ({#}/d³)”; “Sun vs Moon”.":
+  "<strong>Configuraciones en la demo:</strong> “Atracción total contra atracción de marea”; “Dos abultamientos”; “Un día en la playa”; “Mareas vivas y muertas”; “La Luna más cerca ({#}/d³)”; “El Sol contra la Luna”.",
 "The <strong>Pull on Earth</strong> view shows the Moon’s pull at points around Earth, or the tidal pull (the pull at a point minus the pull at Earth’s center). The Moon’s distance runs from {#} to {#} Earth radii; today it is {#} Earth radii ({#} km).":
   "La vista <strong>Atracción sobre la Tierra</strong> muestra la atracción de la Luna en puntos alrededor de la Tierra, o la atracción de marea (la atracción en un punto menos la atracción en el centro de la Tierra). La distancia a la Luna va de {#} a {#} radios terrestres; hoy es de {#} radios terrestres ({#} km).",
 "Its readouts give the pull at Earth’s center, the tidal acceleration along the Earth–Moon line from the formula \\(2GM_\\text{Moon}R_E/d^3\\), the exact values on the near and far sides, and the tidal acceleration across (at the sides).":

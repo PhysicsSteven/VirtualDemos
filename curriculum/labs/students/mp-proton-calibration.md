@@ -6,7 +6,7 @@ Student worksheet · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** ⁶⁰Co buildup; Equilibrium at depth; 0.5 MeV: a thin buildup; 4 MeV: a deep buildup; Saturation curve, protons; High dose per pulse; ⁶⁰Co: hardly any recombination; Calibrate a 150 MeV layer; 70 MeV: z_ref = 1 g/cm²; Where N_D,w comes from.
+**Setups in the demo:** "⁶⁰Co buildup"; "Equilibrium at depth"; "0.5 MeV: a thin buildup"; "4 MeV: a deep buildup"; "Saturation curve, protons"; "High dose per pulse"; "⁶⁰Co: hardly any recombination"; "Calibrate a 150 MeV layer"; "70 MeV: z_ref = 1 g/cm²"; "Where N_D,w comes from".
 
 **Using the demo.**
 
@@ -57,9 +57,9 @@ No hazards in the virtual lab. In a real treatment room, follow the center's pro
 
 ## Procedure
 
-**Part 1: the saturation curve.** Open the Saturation curve, protons setup (1.0 mGy per pulse, + polarity). Set the Chamber voltage slider (arrow keys move it 25 V a step) to 50, 100, 200, 400 and 500 V; at each press Deliver 1 Gy and read the charge, then Record reading. Press Export to worksheet, then Clear. Repeat with the High dose per pulse setup (8.0 mGy per pulse) and export those readings to a second copy of the first table.
+**Part 1: the saturation curve.** Open the "Saturation curve, protons" setup (1.0 mGy per pulse, + polarity). Set the Chamber voltage slider (arrow keys move it 25 V a step) to 50, 100, 200, 400 and 500 V; at each press Deliver 1 Gy and read the charge, then Record reading. Press Export to worksheet, then Clear. Repeat with the "High dose per pulse" setup (8.0 mGy per pulse) and export those readings to a second copy of the first table.
 
-**Part 2: calibrating a 150 MeV layer.** Open Calibrate a 150 MeV layer (PTW 30013). Press Deliver the plan: 100 MU and then Record reading, five times at 400 V with Polarity +; then three times at Polarity −, and three times at 200 V with Polarity +. Export them to the worksheet (the second table), then clear them. Copy the N_D,w certificate (simulated) readout into the factor table. Fill in the factor table as you work down the Calibration steps in the sidebar; type each factor there and press Check to test it.
+**Part 2: calibrating a 150 MeV layer.** Open "Calibrate a 150 MeV layer" (PTW 30013). Press Deliver the plan: 100 MU and then Record reading, five times at 400 V with Polarity +; then three times at Polarity −, and three times at 200 V with Polarity +. Export them to the worksheet (the second table), then clear them. Copy the N_D,w certificate (simulated) readout into the factor table. Fill in the factor table as you work down the Calibration steps in the sidebar; type each factor there and press Check to test it.
 
 **Part 3: a mystery machine.** Open the Lab fold and check Mystery machine: the output has drifted by an unknown amount (it starts a new session with a new room temperature and pressure). Repeat only the five deliveries at 400 V with Polarity + from Part 2 (use your Part 2 $$k_{pol}$$ and $$k_s$$, since only the output changed) and export the readings to a second copy of the second table.
 

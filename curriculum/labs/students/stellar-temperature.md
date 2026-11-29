@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §17.2 to §17.4 (the colors of stars, the sp
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Betelgeuse, 3,500 K; The Sun, 5,772 K; An A star, 9,600 K; Rigel, 12,000 K; A B star, 20,000 K; An O star, 40,000 K; A giant: thinner gas. The same setups work in all four modes, chosen above the picture: **Color**, **Spectral lines**, **Payne** and **Hydrogen at A**. This worksheet uses all four.
+**Setups in the demo:** "Betelgeuse, 3,500 K"; "The Sun, 5,772 K"; "An A star, 9,600 K"; "Rigel, 12,000 K"; "A B star, 20,000 K"; "An O star, 40,000 K"; "A giant: thinner gas". The same setups work in all four modes, chosen above the picture: **Color**, **Spectral lines**, **Payne** and **Hydrogen at A**. This worksheet uses all four.
 
 **Using the demo.**
 
@@ -58,7 +58,7 @@ No hazards in the virtual lab.
 
 **Part 1. Color.** Open the demo and choose **Color** above the picture.
 
-1. Under Setups, press **Betelgeuse, 3,500 K** and press **Record reading** in the Readings section of the sidebar. Do the same for **The Sun**, **An A star**, **Rigel**, **A B star** and **An O star**.
+1. Under Setups, press **"Betelgeuse, 3,500 K"** and press **Record reading** in the Readings section of the sidebar. Do the same for **The Sun**, **An A star**, **Rigel**, **A B star** and **An O star**.
 2. Set two more temperatures by clicking the **Surface temperature** readout and typing them: 4,500 K and 7,000 K. Record a reading at each.
 3. Press **Export to worksheet**. The eight readings fill Table 1 below. Fill in the last column, $$1/T$$, for each row (in 1/K; for 3,500 K it is 0.000286).
 

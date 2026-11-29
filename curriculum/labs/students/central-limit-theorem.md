@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§7.1 (The Central Limit Theo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple random: pocket change; Stratified: 5 from each section; Cluster: two blocks of seats; Systematic: every 20th seat; Convenience: the ones by the door; Self selected: who chooses the videos?; Randomized: a coin decides; Means of skewed reaction times, n = 5; Pocket change: sums of n = 10; Uniform seconds: n = 2 makes a triangle; Bimodal commutes: n = 30; n = 1: the means are the population.
+**Setups in the demo:** "Simple random: pocket change"; "Stratified: 5 from each section"; "Cluster: two blocks of seats"; "Systematic: every 20th seat"; "Convenience: the ones by the door"; "Self selected: who chooses the videos?"; "Randomized: a coin decides"; "Means of skewed reaction times, n = 5"; "Pocket change: sums of n = 10"; "Uniform seconds: n = 2 makes a triangle"; "Bimodal commutes: n = 30"; "n = 1: the means are the population".
 
 **Using the demo.**
 
@@ -50,7 +50,7 @@ To use the theorem (§7.3), convert to z with the standard error: $$z = \frac{\b
 
 ## Procedure
 
-**A. The population.** In the right panel, under Setups, press **Means of skewed reaction times, n = 5**. Look at the population histogram at the right of the hall and copy **Population μ** and **Population σ** from the Readouts.
+**A. The population.** In the right panel, under Setups, press **"Means of skewed reaction times, n = 5"**. Look at the population histogram at the right of the hall and copy **Population μ** and **Population σ** from the Readouts.
 
 **B. The means for n = 1 to 50.** Type 1 in **Sample size n** (press Enter or click away). Press **Draw 10,000** and look at the lower histogram. Press **Record reading** in the Readings section. Repeat for n = 2, 4, 8, 16, 25, 36 and 50: type n, press Draw 10,000, press Record reading. For n = 1 also copy **Theorem: skew of population/√n** (at n = 1 it is the population's own skewness). Press **Export to worksheet** (Table 1), then **Clear**.
 

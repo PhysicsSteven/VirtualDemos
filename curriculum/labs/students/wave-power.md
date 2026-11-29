@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §16.4. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Power against amplitude; Power against frequency; Power against tension; Mismatched absorber; Unknown string; One pulse: free and fixed ends.
+**Setups in the demo:** "Power against amplitude"; "Power against frequency"; "Power against tension"; "Mismatched absorber"; "Unknown string"; "One pulse: free and fixed ends".
 
 **Using the demo.** The string runs from a mechanical wave driver to an absorber (a dashpot) and over a pulley to a hanger of slotted masses. The function generator sets the frequency and the driver's amplitude, and stays in view while the string vibrates. The string, the absorber and the length are on the Set up card; masses are added from the tray. The power meter reads the average power the absorber takes. Blind hides $$\mu$$, $$v$$ and the predicted power; the unknown string always hides its $$\mu$$.
 
@@ -47,15 +47,15 @@ On a real string vibrator, keep fingers away from the driver while it runs, secu
 
 ## Procedure
 
-**Part 1: amplitude.** Press the **Power against amplitude** setup (String B, 1.20 m long, 200 g hanging, matched absorber, 20 Hz). Tick **Blind: hide μ and the predictions**, then press **Start the vibrator**. Set four amplitudes, 1.00, 2.00, 3.00 and 5.00 mm, with the **Vibrator amplitude A** slider or the Amplitude knob (0.05 mm a click), and press **Record reading** at each.
+**Part 1: amplitude.** Press the **"Power against amplitude"** setup (String B, 1.20 m long, 200 g hanging, matched absorber, 20 Hz). Tick **Blind: hide μ and the predictions**, then press **Start the vibrator**. Set four amplitudes, 1.00, 2.00, 3.00 and 5.00 mm, with the **Vibrator amplitude A** slider or the Amplitude knob (0.05 mm a click), and press **Record reading** at each.
 
-**Part 2: frequency.** Press the **Power against frequency** setup (same string, mass and length, $$A = 1.00$$ mm, opens at 10 Hz). Record the power at 10, 20, 40 and 60 Hz, set with the **Driver frequency f** slider or the Coarse knob (1 Hz a click).
+**Part 2: frequency.** Press the **"Power against frequency"** setup (same string, mass and length, $$A = 1.00$$ mm, opens at 10 Hz). Record the power at 10, 20, 40 and 60 Hz, set with the **Driver frequency f** slider or the Coarse knob (1 Hz a click).
 
-**Part 3: a mismatched end.** Press the **Mismatched absorber** setup (20 Hz, 1.00 mm, absorber **Too soft**, 1.20 m). Record the power at the lengths 1.20, 1.30 and 1.40 m, set with **Length L, vibrator to absorber** or the L +1 cm button on the Set up card (it hides while the vibrator runs, so stop the vibrator, change L, and start it again). Then press **Matched** on the Set up card and record the same lengths. Keep both scans in one copy of the table, and type the length and the absorber in the Observation column of each row (the export does not include them).
+**Part 3: a mismatched end.** Press the **"Mismatched absorber"** setup (20 Hz, 1.00 mm, absorber **Too soft**, 1.20 m). Record the power at the lengths 1.20, 1.30 and 1.40 m, set with **Length L, vibrator to absorber** or the L +1 cm button on the Set up card (it hides while the vibrator runs, so stop the vibrator, change L, and start it again). Then press **Matched** on the Set up card and record the same lengths. Keep both scans in one copy of the table, and type the length and the absorber in the Observation column of each row (the export does not include them).
 
-**Part 4: tension.** Press the **Power against tension** setup (20 Hz, 1.00 mm, matched, only the 50 g hanger). Record the power with at least five hanging masses from 50 g to 800 g, for example 50, 100, 200, 400 and 800 g in all (the hanger counts): click slotted masses in the tray to add them. The $$T$$ column shows the tension.
+**Part 4: tension.** Press the **"Power against tension"** setup (20 Hz, 1.00 mm, matched, only the 50 g hanger). Record the power with at least five hanging masses from 50 g to 800 g, for example 50, 100, 200, 400 and 800 g in all (the hanger counts): click slotted masses in the tray to add them. The $$T$$ column shows the tension.
 
-**Part 5: unknown string.** Press the **Unknown string** setup (1.20 m, 200 g, matched, 20 Hz) and record the power at 0.50, 1.00, 2.00 and 3.00 mm. Keep the same unknown string for the whole scan: do not press **New unknown string**.
+**Part 5: unknown string.** Press the **"Unknown string"** setup (1.20 m, 200 g, matched, 20 Hz) and record the power at 0.50, 1.00, 2.00 and 3.00 mm. Keep the same unknown string for the whole scan: do not press **New unknown string**.
 
 **Using the virtual apparatus.** The power meter reads only while the vibrator is running (**Start the vibrator**). Send each part to the worksheet before clearing, so each part gets its own copy of the Data table.
 

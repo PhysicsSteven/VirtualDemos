@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§9.1 and 9.2. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** HCl band; Two isotopes; Hot gas (these three use the HCl spectrum view, the subject of this worksheet); HCl levels (the Energy levels view); CO₂ and infrared, Ozone and ultraviolet, NO₂ in visible light (the Molecules and light view, the subject of the Molecules and Light worksheet); NaCl molecule; Pull the ions apart; H₂ bond; H₂ spins parallel (the bonds worksheet).
+**Setups in the demo:** "HCl band"; "Two isotopes"; "Hot gas" (these three use the HCl spectrum view, the subject of this worksheet); "HCl levels" (the Energy levels view); "CO₂ and infrared", "Ozone and ultraviolet", "NO₂ in visible light" (the Molecules and light view, the subject of the Molecules and Light worksheet); "NaCl molecule"; "Pull the ions apart"; "H₂ bond"; "H₂ spins parallel" (the bonds worksheet).
 
 **Using the demo.**
 
@@ -58,9 +58,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The band.** The link opens the HCl band setup (Gas temperature T 300 K, Resolution 0.5 cm⁻¹, Chlorine natural, Lock the cursor to the top of the nearest peak ticked). Each line is a pair, a tall peak with a small one just below it in wavenumber. Click the upper graph, then use the arrow keys to step the cursor from peak to peak. Press Record reading on the tall peak of each pair from the eighth line below the gap up to the eighth line above it (16 readings): each stores the cursor's wavenumber and the relative absorbance.
+**The band.** The link opens the "HCl band" setup (Gas temperature T 300 K, Resolution 0.5 cm⁻¹, Chlorine natural, Lock the cursor to the top of the nearest peak ticked). Each line is a pair, a tall peak with a small one just below it in wavenumber. Click the upper graph, then use the arrow keys to step the cursor from peak to peak. Press Record reading on the tall peak of each pair from the eighth line below the gap up to the eighth line above it (16 readings): each stores the cursor's wavenumber and the relative absorbance.
 
-**The isotopes.** Press Export to worksheet and Clear, then the Two isotopes setup (Resolution 0.2 cm⁻¹). For the first, fourth and eighth lines above the gap and the same three below it, record both peaks of the pair (12 readings); the close up graph shows the pair at the cursor.
+**The isotopes.** Press Export to worksheet and Clear, then the "Two isotopes" setup (Resolution 0.2 cm⁻¹). For the first, fourth and eighth lines above the gap and the same three below it, record both peaks of the pair (12 readings); the close up graph shows the pair at the cursor.
 
 ## Data
 

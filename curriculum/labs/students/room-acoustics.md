@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §17.3. Sabine's formula goes b
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Bare room; Add absorbing panels; Room with an audience; Anechoic chamber; Below the cutoff; Mystery panels.
+**Setups in the demo:** "Bare room"; "Add absorbing panels"; "Room with an audience"; "Anechoic chamber"; "Below the cutoff"; "Mystery panels".
 
 **Using the demo.** A 3D view of a room (Plan switches to the view from above), with a loudspeaker and a microphone on its center line, 1.5 m up; drag the microphone along the center line in either view. Under it is a graph of the decay of a clap at the microphone. The room's size, its walls (hard, with panels, or lined with wedges), the number and material of the panels, the floor and the microphone distance are on the Set up card, which fades during a clap. Nothing plays until you clap. Measure chooses Reverberation time (this worksheet) or Level against distance (the Anechoic Chamber worksheet), and the octave band from 125 Hz to 4 kHz. Clap, then record the measured $$T$$. The Absorption coefficients table lists every surface, its area and its $$\alpha$$ in the band. Blind hides $$A$$ and the predicted reverberation times; the mystery panels always hide their $$\alpha$$.
 
@@ -55,10 +55,10 @@ On a real reverberation measurement, a starting pistol, a burst balloon or a lou
 
 **Using the virtual apparatus.** Every part uses **Reverberation time** under Measure. Pick the band with the **Octave band** buttons (125, 250, 500, 1k, 2k, 4k). Any change resets the clap, so for each reading press **Clap** (under the picture), read **Measured T** under Readouts, then press **Record reading**. At the end of each part press **Export to worksheet**, then **Clear**, so each part gets its own copy of the Data table.
 
-1. Part 1: choose the **Bare room** setup.
-2. Part 2: choose **Add absorbing panels** (20 foam panels, 500 Hz) and set **Number of panels** with its slider or the **One panel fewer** and **One panel more** buttons.
-3. Part 3: choose **Room with an audience**, take the two bands, then press **Concrete** next to Floor and take them again.
-4. Part 4: choose **Mystery panels** once and take the four bands without choosing it again.
+1. Part 1: choose the **"Bare room"** setup.
+2. Part 2: choose **"Add absorbing panels"** (20 foam panels, 500 Hz) and set **Number of panels** with its slider or the **One panel fewer** and **One panel more** buttons.
+3. Part 3: choose **"Room with an audience"**, take the two bands, then press **Concrete** next to Floor and take them again.
+4. Part 4: choose **"Mystery panels"** once and take the four bands without choosing it again.
 
 The last three columns are yours. In Parts 1 to 3, copy $$A$$ from the **Absorption A = ΣSα** readout (the sum of area times α in the **Absorption coefficients** table) and Sabine's $$T$$ from the **Sabine T** readout. Work out $$1/A$$ in Part 2 only, which is the only part graphed against it; leave it blank in Parts 1 and 3. In Part 4, where $$\alpha$$ is hidden, work out $$A$$ from the measured $$T$$ instead, $$A = 0.161\ \mathrm{s/m}\times V/T$$.
 

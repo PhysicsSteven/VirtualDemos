@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §17.3. The wedge cutoff follow
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Bare room; Add absorbing panels; Room with an audience; Anechoic chamber; Below the cutoff; Mystery panels.
+**Setups in the demo:** "Bare room"; "Add absorbing panels"; "Room with an audience"; "Anechoic chamber"; "Below the cutoff"; "Mystery panels".
 
 **Using the demo.** A 3D view of a room (Plan switches to the view from above), with a loudspeaker and a microphone on its center line, 1.5 m up; drag the microphone along the center line in either view. Under it is a graph of the sound level against distance. The room's size, its walls (hard, with panels, or lined with wedges), the wedge depth, the floor and the microphone distance are on the Set up card (the arrow keys move the microphone in steps of 0.1 m, 1 m with Shift; the slider moves it in 0.05 m steps). Measure chooses Level against distance (this worksheet) or Reverberation time (the Reverberation Time worksheet), and the octave band from 125 Hz to 4 kHz. Blind hides the free field line, the predictions and the wedge cutoff; the level meter stays.
 
@@ -56,10 +56,10 @@ A real anechoic chamber is very quiet and can be disorienting: do not work alone
 
 **Using the virtual apparatus.** Every part uses **Level against distance** under Measure; the **Level at the microphone** readout is the level to record. Set the distance with the **Microphone distance r** slider (0.05 m steps) or the **r −0.1 m** and **r +0.1 m** buttons, and press **Record reading** at each distance. At the end of each part press **Export to worksheet**, then **Clear**, so each part gets its own copy of the Data table. Fill the $$\log_2 r$$ column yourself. Before Part 1, tick **Blind: hide predictions** (in the Lab section) and keep it ticked while you record: it hides the free field line, the wedge cutoff and the critical distance, which you work out yourself. After the last Part 4 reading, untick it to read the **Absorption A = ΣSα** readout for Analysis 4.
 
-1. Part 1: choose the **Anechoic chamber** setup (0.30 m wedges, 500 Hz band). Use the four distances 0.5, 1, 2 and 4 m.
-2. Part 2: choose **Below the cutoff** (the same chamber, 125 Hz band) and use the same four distances.
+1. Part 1: choose the **"Anechoic chamber"** setup (0.30 m wedges, 500 Hz band). Use the four distances 0.5, 1, 2 and 4 m.
+2. Part 2: choose **"Below the cutoff"** (the same chamber, 125 Hz band) and use the same four distances.
 3. Part 3: keep Below the cutoff and set **Wedge depth d** to 0.80 m on the Set up card. The microphone now reaches only 4 m, which is the farthest of the four distances.
-4. Part 4: choose **Bare room** (9 m × 7 m × 3 m, hard walls, concrete floor). It switches Measure back to Reverberation time, so press **Level against distance** again; the band stays at 500 Hz. Use eight distances such as 0.5, 1, 1.4, 2, 2.8, 4, 5.6 and 7 m; whichever you choose, include 1 m and 4 m, which Question 3 compares with Part 1.
+4. Part 4: choose **"Bare room"** (9 m × 7 m × 3 m, hard walls, concrete floor). It switches Measure back to Reverberation time, so press **Level against distance** again; the band stays at 500 Hz. Use eight distances such as 0.5, 1, 1.4, 2, 2.8, 4, 5.6 and 7 m; whichever you choose, include 1 m and 4 m, which Question 3 compares with Part 1.
 
 ## Data
 

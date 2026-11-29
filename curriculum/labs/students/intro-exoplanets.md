@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hot Jupiter; Earth and Sun; Jupiter and Sun; Eccentric planet; Not edge on; TRAPPIST-1 like; and a Mystery system with its own button.
+**Setups in the demo:** "Hot Jupiter"; "Earth and Sun"; "Jupiter and Sun"; "Eccentric planet"; "Not edge on"; "TRAPPIST-1 like"; and a Mystery system with its own button.
 
 **Using the demo.**
 
@@ -69,7 +69,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: transits and size.** (1) Press the Earth and Sun setup, check that the Noise slider (under Measurement noise) is at 0, and press Pause. (2) Press Zoom on transit, then drag along the brightness graph until the readout Cursor: time from mid transit is as close to 0 h as you can get (click the graph, then the arrow keys fine tune). (3) Press Record reading. (4) Do the same for Jupiter and Sun, TRAPPIST-1 like and Hot Jupiter. (5) Press Export to worksheet, then Clear.
+**Part 1: transits and size.** (1) Press the "Earth and Sun" setup, check that the Noise slider (under Measurement noise) is at 0, and press Pause. (2) Press Zoom on transit, then drag along the brightness graph until the readout Cursor: time from mid transit is as close to 0 h as you can get (click the graph, then the arrow keys fine tune). (3) Press Record reading. (4) Do the same for Jupiter and Sun, "TRAPPIST-1 like" and "Hot Jupiter". (5) Press Export to worksheet, then Clear.
 
 **Part 2: the wobble and mass.** Press the same four setups again, with Noise at 0 and Full orbit pressed. For each, drag along the star velocity graph to the top of the curve, where the star moves away from us fastest and Star velocity now is largest, and press Record reading. Press Export to worksheet, then Clear.
 

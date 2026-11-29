@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§2.2 and 2.4. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** this worksheet uses the four setups under "Two gases and a divider": Two gases mix; Light and heavy; Through a small hole; Hot meets cold. The setups above them belong to the Gas in a Box worksheet.
+**Setups in the demo:** this worksheet uses the four setups under "Two gases and a divider": "Two gases mix"; "Light and heavy"; "Through a small hole"; "Hot meets cold". The setups above them belong to the Gas in a Box worksheet.
 
 **Using the demo.**
 
@@ -52,7 +52,7 @@ $$\ln\left(1 - \frac{2n}{N}\right) = -2kt.$$
 1. Find the mean speed of argon (40 u) and of helium (4 u) molecules at 300 K in two dimensions, and their ratio.
 2. In Two gases mix there are 300 disks 0.50 nm across in the 50 nm by 30 nm box. Find the mean free path, and the estimate $$\tfrac12\lambda\bar v$$ of $$D$$ for argon at 300 K.
 3. In this model the molecules are hard disks, so they exert no force until they touch. If every speed is doubled, the molecules follow exactly the same paths in half the time. Use that to predict how $$D$$ depends on $$T$$ for a single gas. Then decide about Light and heavy, where helium (4 u) and argon (40 u) mix in one box at 300 K: will helium's $$D$$ come out $$\sqrt{10} = 3.16$$ times argon's, more than that, or less?
-4. In Through a small hole, 200 molecules 0.30 nm across at 300 K start in the left half (750 nm²) and leak through a hole 1.5 nm wide. Predict the slope of $$\ln(1 - 2n/N)$$ against $$t$$ for helium (4 u) and for argon (40 u), and their ratio.
+4. In "Through a small hole", 200 molecules 0.30 nm across at 300 K start in the left half (750 nm²) and leak through a hole 1.5 nm wide. Predict the slope of $$\ln(1 - 2n/N)$$ against $$t$$ for helium (4 u) and for argon (40 u), and their ratio.
 
 ## Safety
 
@@ -60,15 +60,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Mixing and spreading.** Press the Two gases mix button (under Two gases and a divider), then press Removed in the Divider buttons above the box. Let the run go to at least 400 ps on the clock, press Pause, then press Record the run (it records from 0 ps to now) and Export to worksheet.
+**Mixing and spreading.** Press the "Two gases mix" button (under Two gases and a divider), then press Removed in the Divider buttons above the box. Let the run go to at least 400 ps on the clock, press Pause, then press Record the run (it records from 0 ps to now) and Export to worksheet.
 
 **Temperature.** Press Clear. Set the Temperature slider to 1000 K on both the Gas A, left half and Gas B, right half cards (changing a gas closes the divider again), press Removed, and record the run to 400 ps as before. Press Export to worksheet.
 
-**Light and heavy.** Press Clear once the 1000 K run is exported. Press the Light and heavy button, press Removed, record the run to 400 ps and export it.
+**Light and heavy.** Press Clear once the 1000 K run is exported. Press the "Light and heavy" button, press Removed, record the run to 400 ps and export it.
 
-**Through a small hole.** Press Clear once the Light and heavy run is exported. Press the Through a small hole button (helium on the left, the right half empty, Hole width 1.5 nm), press Hole in the Divider buttons, and record the run to 1000 ps. Export it and Clear. Set the Mass slider on the Gas A card to 40 u (argon), press Hole again and record the run to 2000 ps, since argon leaks more slowly. Export it.
+**Through a small hole.** Press Clear once the "Light and heavy" run is exported. Press the "Through a small hole" button (helium on the left, the right half empty, Hole width 1.5 nm), press Hole in the Divider buttons, and record the run to 1000 ps. Export it and Clear. Set the Mass slider on the Gas A card to 40 u (argon), press Hole again and record the run to 2000 ps, since argon leaks more slowly. Export it.
 
-**Hot meets cold.** Press the Hot meets cold button and then Removed, and watch the temperature on each side and the counts (the Mixing graph) for a few hundred ps. Nothing to record; Question 1 asks what you saw.
+**Hot meets cold.** Press the "Hot meets cold" button and then Removed, and watch the temperature on each side and the counts (the Mixing graph) for a few hundred ps. Nothing to record; Question 1 asks what you saw.
 
 ## Data
 

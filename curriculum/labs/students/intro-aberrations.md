@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Through moving air; Perfect telescope; Out of focus; Spherical mirror; Star off center: coma; Pinched mirror: astigmatism; Single lens: color; Achromatic lens; Hubble in 1990; Hubble fixed (1993); Adaptive optics; Mystery telescope. This worksheet opens on Spherical mirror.
+**Setups in the demo:** "Through moving air"; "Perfect telescope"; "Out of focus"; "Spherical mirror"; "Star off center: coma"; "Pinched mirror: astigmatism"; "Single lens: color"; "Achromatic lens"; "Hubble in 1990"; "Hubble fixed (1993)"; "Adaptive optics"; "Mystery telescope". This worksheet opens on "Spherical mirror".
 
 **Using the demo.**
 
@@ -54,11 +54,11 @@ No hazards in the virtual lab.
 
 After each change, wait for the picture to finish before you read the Strehl ratio. To find the best focus, drag the Camera focus slider near the sharpest picture, then use the arrow keys and keep the setting with the highest Strehl ratio.
 
-**Part 1. Mirror shape.** The demo opens on Spherical mirror (200 mm, Focal ratio f/N at f/6). Find the best focus and record a reading. Do the same with Focal ratio f/N at f/8 and at f/12. Then set Focal ratio f/N back to f/6, press Mirror shape: Parabola, set Camera focus back to 0 mm and record a reading. Finally choose Hubble in 1990 and record a reading (it opens at its best focus), then Hubble fixed (1993) and record a reading. Export the six readings to the worksheet, then press Clear.
+**Part 1. Mirror shape.** The demo opens on "Spherical mirror" (200 mm, Focal ratio f/N at f/6). Find the best focus and record a reading. Do the same with Focal ratio f/N at f/8 and at f/12. Then set Focal ratio f/N back to f/6, press Mirror shape: Parabola, set Camera focus back to 0 mm and record a reading. Finally choose "Hubble in 1990" and record a reading (it opens at its best focus), then "Hubble fixed (1993)" and record a reading. Export the six readings to the worksheet, then press Clear.
 
-**Part 2. Coma.** Choose Star off center: coma (f/4). With Camera focus at 0 mm, record a reading with the slider Star's angle from the center of the view at 0′, 10′ and 20′. Export the three readings to the worksheet, then press Clear. Then tick Coma corrector lens in front of the camera, record one more reading at 20′, export it (it goes into a new copy of the table) and press Clear.
+**Part 2. Coma.** Choose "Star off center: coma" (f/4). With Camera focus at 0 mm, record a reading with the slider Star's angle from the center of the view at 0′, 10′ and 20′. Export the three readings to the worksheet, then press Clear. Then tick Coma corrector lens in front of the camera, record one more reading at 20′, export it (it goes into a new copy of the table) and press Clear.
 
-**Part 3. Color.** Choose Single lens: color (60 mm, f/15, focal length 900 mm). Set Filter on the camera to Blue, 486 nm (F line), find the best focus and record a reading; do the same with Red, 656 nm (C line). Then choose Achromatic lens and repeat the two colors. Export the four readings to the worksheet, then press Clear.
+**Part 3. Color.** Choose "Single lens: color" (60 mm, f/15, focal length 900 mm). Set Filter on the camera to Blue, 486 nm (F line), find the best focus and record a reading; do the same with Red, 656 nm (C line). Then choose "Achromatic lens" and repeat the two colors. Export the four readings to the worksheet, then press Clear.
 
 ## Data
 
@@ -94,7 +94,7 @@ Make a graph of the half light diameter (up) against the star's angle from the c
 
 1. Large research telescopes are fast (f/1 to f/2) parabolas. What problem do they then have away from the center of the view, and how do they deal with it?
 2. Why are almost all large research telescopes mirrors rather than lenses? Give two reasons from this lab.
-3. Your Hubble in 1990 reading in the first table was taken at its best focus. Give its Strehl ratio and half light diameter next to those of Hubble fixed (1993): does that settle your answer to Before the lab 3? Using your results for the spherical mirror, explain why no focus setting could make Hubble's 1990 images sharp. Hubble's mistake was found only after launch: what would its star have looked like a little inside and a little outside the focus, a test that would have shown the problem on the ground?
+3. Your "Hubble in 1990" reading in the first table was taken at its best focus. Give its Strehl ratio and half light diameter next to those of "Hubble fixed (1993)": does that settle your answer to Before the lab 3? Using your results for the spherical mirror, explain why no focus setting could make Hubble's 1990 images sharp. Hubble's mistake was found only after launch: what would its star have looked like a little inside and a little outside the focus, a test that would have shown the problem on the ground?
 
 ## Uncertainty
 

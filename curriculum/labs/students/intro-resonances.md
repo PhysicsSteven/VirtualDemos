@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Asteroid belt: 3:1 resonance; 5:2 resonance; 2:1 resonance; Between the gaps; Hildas at 3:2; Whole belt; Clearing the gaps. Kuiper belt: Pluto; Pluto's orbit, bad timing; Plutinos; Classical belt; Whole Kuiper belt. Finding Neptune: Uranus alone; Le Verrier's planet; The real Neptune; Hunt for it yourself.
+**Setups in the demo:** "Asteroid belt: 3:1 resonance"; "5:2 resonance"; "2:1 resonance"; "Between the gaps"; "Hildas at 3:2"; "Whole belt"; Clearing the gaps. Kuiper belt: Pluto; "Pluto's orbit, bad timing"; "Plutinos"; "Classical belt"; Whole Kuiper belt. Finding Neptune: Uranus alone; "Le Verrier's planet"; "The real Neptune"; "Hunt for it yourself".
 
 **Supplementary: Clearing the gaps.** This setup computes 1,500 simulated asteroids (600 on a phone) pulled by the Sun, Jupiter and Saturn, and shows over the real counts how many are still at each distance and where the removed ones started. Run it for 20,000 years or more. Which resonances lose asteroids first, how much emptier do they get, and does the 2:1 gap open in that time?
 
@@ -41,7 +41,7 @@ Find out why the asteroid belt has empty lanes at certain distances from the Sun
 
 ## Before the lab
 
-1. An asteroid in the 5:2 resonance goes round five times while Jupiter goes round twice. Jupiter takes 11.86 years. How long does the asteroid take to go round once?
+1. An asteroid in the "5:2 resonance" goes round five times while Jupiter goes round twice. Jupiter takes 11.86 years. How long does the asteroid take to go round once?
 2. When you push a child on a swing, why does it work best to push at the same point of every swing? What would happen if you pushed at a random point each time?
 3. Pluto's orbit crosses Neptune's. Make a guess before you measure: could Pluto and Neptune ever collide?
 4. One asteroid starts at 2.50 AU, in the 3:1 resonance, and another at 3.97 AU, in the 3:2 resonance, much closer to Jupiter's orbit at 5.20 AU. Which of them will Jupiter stretch onto an orbit that crosses Mars's: the one at 2.50 AU, the one at 3.97 AU, both, or neither? Give a reason for your choice.
@@ -52,13 +52,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1: kicks in the asteroid belt.** (1) In the Asteroid belt scene, press the 3:1 resonance setup and press Play. Watch three of Jupiter's turns at the opening Speed (3 yr per s) to see where Jupiter passes the asteroid (the yellow dots), then set Speed to 1,000 yr per s and watch the asteroid's orbit. (2) The run stops by itself when the asteroid's orbit reaches Mars's; then press Record reading. (3) Do the same for the 5:2 resonance. (4) For the 2:1 resonance, Between the gaps and Hildas at 3:2, set Speed to 10,000 yr per s, press Play, press Pause once the clock passes t = 20,000 yr, and press Record reading. For the Hildas, also write down the Closest to Jupiter readout for Analysis 5. (5) Press the 3:1 resonance again, then click the bar chart at 2.55 AU (or set Starting distance a to 2.550 AU; the arrow keys step 0.001) and run it to 20,000 yr the same way, watching where Jupiter passes it, and press Record reading. (6) Press Export to worksheet, then Clear.
+**Part 1: kicks in the asteroid belt.** (1) In the Asteroid belt scene, press the 3:1 resonance setup and press Play. Watch three of Jupiter's turns at the opening Speed (3 yr per s) to see where Jupiter passes the asteroid (the yellow dots), then set Speed to 1,000 yr per s and watch the asteroid's orbit. (2) The run stops by itself when the asteroid's orbit reaches Mars's; then press Record reading. (3) Do the same for the "5:2 resonance". (4) For the "2:1 resonance", "Between the gaps" and "Hildas at 3:2", set Speed to 10,000 yr per s, press Play, press Pause once the clock passes t = 20,000 yr, and press Record reading. For the Hildas, also write down the Closest to Jupiter readout for Analysis 5. (5) Press the 3:1 resonance again, then click the bar chart at 2.55 AU (or set Starting distance a to 2.550 AU; the arrow keys step 0.001) and run it to 20,000 yr the same way, watching where Jupiter passes it, and press Record reading. (6) Press Export to worksheet, then Clear.
 
 **Part 2: where the gaps are.** For each row of the Gaps table, work out where the resonance should be from Kepler's third law, as in Analysis 1. Then find the gap in the bar chart of real asteroids and write its distance from the Sun in the Gap in the real asteroids column: click the shortest bar in the gap and read Starting distance a on the card.
 
-**Part 3: Pluto and Neptune.** (1) Press Kuiper belt in the scene buttons and press the Pluto setup. Press Play, set Speed to 10,000 yr per s, press Pause once the clock passes t = 20,000 yr, and press Record reading. (2) Press Pluto's orbit, bad timing: the same orbit, but starting in a different place compared with Neptune. Run it until it stops by itself and press Record reading. (3) Press Classical belt, run it to 20,000 yr the same way and press Record reading. (4) Press Export to worksheet, then Clear.
+**Part 3: Pluto and Neptune.** (1) Press Kuiper belt in the scene buttons and press the Pluto setup. Press Play, set Speed to 10,000 yr per s, press Pause once the clock passes t = 20,000 yr, and press Record reading. (2) Press "Pluto's orbit, bad timing": the same orbit, but starting in a different place compared with Neptune. Run it until it stops by itself and press Record reading. (3) Press "Classical belt", run it to 20,000 yr the same way and press Record reading. (4) Press Export to worksheet, then Clear.
 
-**Part 4: finding Neptune.** (1) Press Finding Neptune in the scene buttons. Press the Uranus alone setup and press Record reading, then press Le Verrier's planet and press Record reading. (2) Press Hunt for it yourself and set Its distance a to 30 AU and Its mass to 17 Earth masses. (3) Set Where it is on 1846 Sep 23 to 300°, 330° and 360° in turn (drag close, then the arrow keys step 0.1°) and press Record reading at each; the demo records Leftover drift (rms) for you. (4) Press The real Neptune and press Record reading. (5) Press Export to worksheet.
+**Part 4: finding Neptune.** (1) Press Finding Neptune in the scene buttons. Press the Uranus alone setup and press Record reading, then press "Le Verrier's planet" and press Record reading. (2) Press "Hunt for it yourself" and set Its distance a to 30 AU and Its mass to 17 Earth masses. (3) Set Where it is on 1846 Sep 23 to 300°, 330° and 360° in turn (drag close, then the arrow keys step 0.1°) and press Record reading at each; the demo records Leftover drift (rms) for you. (4) Press "The real Neptune" and press Record reading. (5) Press Export to worksheet.
 
 ## Data
 
@@ -101,11 +101,11 @@ No hazards in the virtual lab.
 4. The asteroid at 2.55 AU started only 0.05 AU from the one at 2.50 AU. Use the bar chart to say whether real asteroids are common at 2.55 AU.
 5. The Hildas sit at Jupiter's 3:2 resonance, yet the bar chart shows a small crowd of them at 3.97 AU, not a gap. From the Closest to Jupiter readout, how close did the Hilda asteroid come to Jupiter?
 6. Pluto's closest point to the Sun is 29.7 AU and Neptune's orbit is at 30.1 AU. From Part 3, how close did Pluto ever come to Neptune? What happened when the same orbit started with bad timing? Was your guess in Before the lab 3 right?
-7. In Part 4, how big was the leftover drift with Uranus alone, and with the best planet X you found? At which position on 1846 September 23 was the drift smallest? Compare it with the position of the real Neptune, the Planet X position in your The real Neptune row.
+7. In Part 4, how big was the leftover drift with Uranus alone, and with the best planet X you found? At which position on 1846 September 23 was the drift smallest? Compare it with the position of the real Neptune, the Planet X position in your "The real Neptune" row.
 
 ## Questions
 
-1. What were the Largest eccentricity and Crossed Mars's orbit readings for your 3:1 resonance and Hildas at 3:2 runs in Part 1? Was your choice in Before the lab 4 right? Using Resonance in the Background, explain why the asteroid nearer Jupiter was the one that stayed calm, and why the 3:2 resonance protects the Hildas instead of clearing them. Earth has about 1/318 of Jupiter's mass, and there is no gap in the asteroid belt at a resonance with Earth. Why not?
+1. What were the Largest eccentricity and Crossed Mars's orbit readings for your 3:1 resonance and "Hildas at 3:2" runs in Part 1? Was your choice in Before the lab 4 right? Using Resonance in the Background, explain why the asteroid nearer Jupiter was the one that stayed calm, and why the 3:2 resonance protects the Hildas instead of clearing them. Earth has about 1/318 of Jupiter's mass, and there is no gap in the asteroid belt at a resonance with Earth. Why not?
 2. Saturn's rings also have gaps, the largest being the Cassini Division. Using what you saw here, what kind of object could clear a gap in a ring?
 
 ## Uncertainty

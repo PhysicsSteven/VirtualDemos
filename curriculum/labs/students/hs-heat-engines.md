@@ -8,7 +8,7 @@ Textbook: OpenStax *Physics* (high school), §§12.2 and 12.4, and OpenStax *Col
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Used here:** the Rectangle cycle (under Cycle), and the Carnot cycle and Run it backward: refrigerator setups (under Setups).
+**Used here:** the Rectangle cycle (under Cycle), and the Carnot cycle and "Run it backward: refrigerator" setups (under Setups).
 
 **Using the demo.**
 
@@ -63,13 +63,13 @@ No hazards in the virtual lab. Real engines run hot, at high pressure, with movi
 
 ## Procedure
 
-The link at the top opens the Heat Engine Cycles demo. Leave **Amount of gas n** at 1.00 mol for the whole worksheet.
+The link at the top opens the "Heat Engine Cycles" demo. Leave **Amount of gas n** at 1.00 mol for the whole worksheet.
 
 **Part 1: the first law, leg by leg.** Under Gas press **Monatomic**, and under Cycle press **Rectangle**, with the direction at **Engine**. The rectangle has two legs at constant pressure and two at constant volume. Read the pressure, volume and temperature of each corner from the Corners panel into Table 2. For each leg, work out $$W$$, $$\Delta U$$ and $$Q = \Delta U + W$$ by hand from the rules in the Background, and only then compare with that leg's row in the Energy per leg panel. Press **Record reading** under Readings, then **Export to worksheet** and **Clear**: the rectangle's reading fills the Data table.
 
-**Part 2: the Carnot engine.** Press **Carnot cycle** under Setups. Keep Cold temperature T<sub>c</sub> at 300 K. Set Hot temperature T<sub>h</sub> to 400 K and press Record reading, then do the same at 600 K, 800 K, 1000 K and 1200 K. Watch the efficiency at 600 K and 1200 K: these are the numbers to compare with your guess in Before the lab 4. Press Export to worksheet, then Clear: these readings go to a second copy of the table, and its graph is the one for Analysis 3.
+**Part 2: the Carnot engine.** Press **"Carnot cycle"** under Setups. Keep Cold temperature T<sub>c</sub> at 300 K. Set Hot temperature T<sub>h</sub> to 400 K and press Record reading, then do the same at 600 K, 800 K, 1000 K and 1200 K. Watch the efficiency at 600 K and 1200 K: these are the numbers to compare with your guess in Before the lab 4. Press Export to worksheet, then Clear: these readings go to a second copy of the table, and its graph is the one for Analysis 3.
 
-**Part 3: a refrigerator.** Press **Run it backward: refrigerator** under Setups ($$T_h$$ = 320 K, $$T_c$$ = 250 K) and press Record reading. Then set Cold temperature T<sub>c</sub> to 200 K and record, and to 300 K and record. Press Export to worksheet: these go to a third copy of the table.
+**Part 3: a refrigerator.** Press **"Run it backward: refrigerator"** under Setups ($$T_h$$ = 320 K, $$T_c$$ = 250 K) and press Record reading. Then set Cold temperature T<sub>c</sub> to 200 K and record, and to 300 K and record. Press Export to worksheet: these go to a third copy of the table.
 
 For each reading, fill in the last two columns: the efficiency or COP from the energies, and the Carnot limit from the temperatures, $$1 - T_c/T_h$$ for an engine or $$T_c/(T_h - T_c)$$ for a refrigerator.
 

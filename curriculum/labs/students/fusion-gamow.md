@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.1 and 10.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The Sun's core; D–T reactor (these two use the Fusion view, the subject of this worksheet); Rutherford 1919; Fission of ²³⁵U (the Nuclear Reactions worksheet); Bare ²³⁵U sphere; Generations (the Critical Size worksheet); ¹³⁷Cs source; ⁹⁹ᵐTc patient (the Radiation Dose worksheet).
+**Setups in the demo:** "The Sun's core"; "D–T reactor" (these two use the Fusion view, the subject of this worksheet); "Rutherford 1919"; "Fission of ²³⁵U" (the Nuclear Reactions worksheet); "Bare ²³⁵U sphere"; "Generations" (the Critical Size worksheet); "¹³⁷Cs source"; "⁹⁹ᵐTc patient" (the Radiation Dose worksheet).
 
 **Using the demo.**
 
@@ -51,11 +51,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Protons.** The link opens the Fusion view on The Sun's core setup: p + p at exactly $$1.57 \times 10^7$$ K. Tick Blind (in the Lab fold) so the Gamow energy you find in Analysis 2 stays hidden; the readings still record. Press Record reading. Then move the Temperature T slider (it moves in steps of about 2%, so get as near as you can and record the value shown) and record readings near 5, 10, 30, 60, 100 and 300 million kelvin. Each reading stores the pair, $$T$$, $$kT$$, the Gamow peak measured on the curve, its width, the barrier and $$\langle\sigma v\rangle$$.
+**Protons.** The link opens the Fusion view on "The Sun's core" setup: p + p at exactly $$1.57 \times 10^7$$ K. Tick Blind (in the Lab fold) so the Gamow energy you find in Analysis 2 stays hidden; the readings still record. Press Record reading. Then move the Temperature T slider (it moves in steps of about 2%, so get as near as you can and record the value shown) and record readings near 5, 10, 30, 60, 100 and 300 million kelvin. Each reading stores the pair, $$T$$, $$kT$$, the Gamow peak measured on the curve, its width, the barrier and $$\langle\sigma v\rangle$$.
 
-**Deuterium and tritium.** Press Export to worksheet and Clear. Press The Sun's core again and then D + T under Nuclei, and record a reading at $$1.57 \times 10^7$$ K. Press the D–T reactor setup for $$1.5 \times 10^8$$ K and record. Then use the Temperature T slider for about 10, 30, 100, 300 and 1000 million kelvin.
+**Deuterium and tritium.** Press Export to worksheet and Clear. Press "The Sun's core" again and then D + T under Nuclei, and record a reading at $$1.57 \times 10^7$$ K. Press the "D–T reactor" setup for $$1.5 \times 10^8$$ K and record. Then use the Temperature T slider for about 10, 30, 100, 300 and 1000 million kelvin.
 
-**Heavier pairs.** Press Export to worksheet and Clear, then press The Sun's core and record one reading for each of the five pairs under Nuclei (p + p, D + D, D + T, ³He + ³He, p + ¹²C) without touching the temperature.
+**Heavier pairs.** Press Export to worksheet and Clear, then press "The Sun's core" and record one reading for each of the five pairs under Nuclei (p + p, D + D, D + T, ³He + ³He, p + ¹²C) without touching the temperature.
 
 ## Data
 

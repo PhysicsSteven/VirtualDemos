@@ -18,8 +18,8 @@ VDI18N.add('es', 'ws/potential-curves', {
   "Actividad del estudiante · Física I · demostración en clase",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §§{#}, {#} and {#}–{#}. Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
   "Libro de texto: OpenStax <em>University Physics</em>, Vol. {#}, §§{#}, {#} y {#}–{#}. Acceso gratuito en https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Setups in the demo:</strong> Spring; Roller coaster; Double well; Molecule (Lennard Jones); Pendulum; Draw your own.":
-  "<strong>Configuraciones en la demo:</strong> Resorte; Montaña rusa; Pozo doble; Molécula (Lennard Jones); Péndulo; Dibuja la tuya.",
+"<strong>Setups in the demo:</strong> “Spring”; “Roller coaster”; “Double well”; “Molecule (Lennard Jones)”; “Pendulum”; “Draw your own”.":
+  "<strong>Configuraciones en la demo:</strong> “Resorte”; “Montaña rusa”; “Pozo doble”; “Molécula (Lennard Jones)”; “Péndulo”; “Dibuja la tuya”.",
 "Drag the dashed energy line, or drag the particle to a new starting point; dropped where \\(U > E\\), it starts from rest with \\(E = U\\). Keys on the diagram:":
   "Arrastra la línea discontinua de energía, o arrastra la partícula a un nuevo punto de partida; si la sueltas donde \\(U > E\\), empieza desde el reposo con \\(E = U\\). Teclas sobre el diagrama:",
 "energy,":
@@ -44,24 +44,24 @@ VDI18N.add('es', 'ws/potential-curves', {
   "¿Qué dirección de la fuerza se sigue de una pendiente positiva de \\(U(x)\\)?",
 "Why is motion forbidden where \\(U(x) > E\\) in this classical model?":
   "¿Por qué el movimiento está prohibido donde \\(U(x) > E\\) en este modelo clásico?",
-"In the Spring setup the particle stops for an instant at each turning point. Which way does the force on it point at that instant: back toward \\(x = 0\\), away from \\(x = 0\\), or is there no force at all?":
-  "En la configuración Resorte la partícula se detiene un instante en cada punto de retorno. ¿Hacia dónde apunta la fuerza sobre ella en ese instante: de regreso hacia \\(x = 0\\), alejándose de \\(x = 0\\), o no hay fuerza alguna?",
+"In the “Spring” setup the particle stops for an instant at each turning point. Which way does the force on it point at that instant: back toward \\(x = 0\\), away from \\(x = 0\\), or is there no force at all?":
+  "En la configuración “Resorte” la partícula se detiene un instante en cada punto de retorno. ¿Hacia dónde apunta la fuerza sobre ella en ese instante: de regreso hacia \\(x = 0\\), alejándose de \\(x = 0\\), o no hay fuerza alguna?",
 "For a real rolling track comparison, secure the track and catch the object safely. No physical apparatus is required for this screen activity.":
   "Para comparar con una pista real de rodamiento, asegura la pista y atrapa el objeto con cuidado. Esta actividad en pantalla no requiere aparato físico.",
 "Sketch the potential and choose three total energies. Predict turning points and where speed will be largest. Check those predictions, then repeat for a curve with two wells. Explain when the particle can cross the central barrier.":
   "Bosqueja el potencial y elige tres energías totales. Predice los puntos de retorno y dónde será mayor la rapidez. Comprueba esas predicciones, luego repite para una curva con dos pozos. Explica cuándo puede la partícula cruzar la barrera central.",
 "<strong>Using the virtual apparatus.</strong>":
   "<strong>Uso del aparato virtual.</strong>",
-"Press the Spring setup (\\(k\\) = {#} N/m, \\(m\\) = {#} kg). Open Display and uncheck Turning points, Equilibria and Force and velocity, and do not look at the At the particle readouts yet.":
-  "Pulsa la configuración Resorte (\\(k\\) = {#} N/m, \\(m\\) = {#} kg). Abre Visualización y desmarca Puntos de retorno, Equilibrios y Fuerza y velocidad, y todavía no veas las lecturas En la partícula.",
+"Press the “Spring” setup (\\(k\\) = {#} N/m, \\(m\\) = {#} kg). Open Display and uncheck Turning points, Equilibria and Force and velocity, and do not look at the At the particle readouts yet.":
+  "Pulsa la configuración “Resorte” (\\(k\\) = {#} N/m, \\(m\\) = {#} kg). Abre Visualización y desmarca Puntos de retorno, Equilibrios y Fuerza y velocidad, y todavía no veas las lecturas En la partícula.",
 "Open Plot data and press Show data table. It lists \\(x\\) and \\(U\\) along the curve; estimate slopes and turning positions from these samples rather than from a force formula.":
   "Abre Graficar datos y pulsa Mostrar la tabla de datos. Enumera \\(x\\) y \\(U\\) a lo largo de la curva; estima las pendientes y las posiciones de retorno a partir de estas muestras en lugar de usar una fórmula de la fuerza.",
 "Choose three total energies with the Total energy E slider, for example about {#}, {#} and {#} J (the slider moves in small steps, so write the value it shows). For each, write the predicted turning points (where \\(U = E\\)) and where the speed is largest. Then, at three positions inside the allowed region, write \\(x\\) and \\(U\\) from the data table, your estimated slope, the predicted \\(F_x\\) and the predicted speed in one Data table row each.":
   "Elige tres energías totales con el control Energía total E, por ejemplo cerca de {#}, {#} y {#} J (el control se mueve en pasos pequeños, así que anota el valor que muestra). Para cada una, anota los puntos de retorno predichos (donde \\(U = E\\)) y dónde es mayor la rapidez. Luego, en tres posiciones dentro de la región permitida, anota \\(x\\) y \\(U\\) de la tabla de datos, tu pendiente estimada, la \\(F_x\\) predicha y la rapidez predicha en una fila de la tabla de datos para cada una.",
 "Check: press Play, press Pause when the particle is near each position, and compare with Force F = −dU/dx, Velocity v and Turning points, where U = E under At the particle. Then check the three drawings again. On the Spring, at your middle energy, also press Pause when <strong>Velocity v</strong> is as close to zero as you can get it, at a turning point, and read <strong>Force F = −dU/dx</strong> and the position \\(x\\); both go in your answer to Question {#}.":
   "Comprueba: pulsa Iniciar, pulsa Pausa cuando la partícula esté cerca de cada posición, y compara con Fuerza F = −dU/dx, Velocidad v y Puntos de retorno, donde U = E en En la partícula. Luego comprueba otra vez los tres dibujos. En el Resorte, con tu energía intermedia, pulsa también Pausa cuando <strong>Velocidad v</strong> esté lo más cerca de cero que puedas, en un punto de retorno, y lee <strong>Fuerza F = −dU/dx</strong> y la posición \\(x\\); ambas van en tu respuesta a la pregunta {#}.",
-"Press the Double well setup (barrier height {#} J, \\(m\\) = {#} kg) and repeat steps {#} to {#} with two energies below the barrier top and one above it, for example about {#}, {#} and {#} J. The Molecule and Pendulum setups are not part of this activity.":
-  "Pulsa la configuración Pozo doble (altura de la barrera {#} J, \\(m\\) = {#} kg) y repite los pasos {#} a {#} con dos energías por debajo de la cima de la barrera y una por encima, por ejemplo cerca de {#}, {#} y {#} J. Las configuraciones Molécula y Péndulo no forman parte de esta actividad.",
+"Press the “Double well” setup (barrier height {#} J, \\(m\\) = {#} kg) and repeat steps {#} to {#} with two energies below the barrier top and one above it, for example about {#}, {#} and {#} J. The Molecule and “Pendulum” setups are not part of this activity.":
+  "Pulsa la configuración “Pozo doble” (altura de la barrera {#} J, \\(m\\) = {#} kg) y repite los pasos {#} a {#} con dos energías por debajo de la cima de la barrera y una por encima, por ejemplo cerca de {#}, {#} y {#} J. Las configuraciones Molécula y “Péndulo” no forman parte de esta actividad.",
 "<span>A</span>Potential and total \\(E\\) (J)":
   "<span>A</span>Potencial y \\(E\\) total (J)",
 "<span>D</span>Estimated slope \\(dU/dx\\) (N)":

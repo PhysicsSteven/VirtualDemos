@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §16.1 to §16.3 (the Sun's energy, mass and 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** four modes, chosen above the picture. Thermostat: Squeeze the core, Puff it up, Fusion runs fast, Fusion runs slow, Lid on: a runaway. Fuel: The Sun, 2 M☉ at 16 L☉, Sirius A, A red dwarf. Light's long walk: Leaving a concert, The Sun with 0.5 mm steps, The real core. Neutrinos: The race out, The solar neutrino problem, If neutrinos never changed. This worksheet uses **Fuel** and **Thermostat**.
+**Setups in the demo:** four modes, chosen above the picture. Thermostat: "Squeeze the core", "Puff it up", "Fusion runs fast", "Fusion runs slow", "Lid on: a runaway". Fuel: "The Sun", "2 M☉ at 16 L☉", "Sirius A", "A red dwarf". Light's long walk: Leaving a concert, "The Sun" with 0.5 mm steps, The real core. Neutrinos: "The race out", "The solar neutrino problem", "If neutrinos never changed". This worksheet uses **Fuel** and **Thermostat**.
 
 **Using the demo.**
 
@@ -54,7 +54,7 @@ No hazards in the virtual lab.
 
 **Part 1. Fuel.** Open the demo and choose **Fuel** above the picture.
 
-1. Under Setups, press **The Sun**, then press **Record reading** in the Readings section of the sidebar. Do the same for **2 M☉ at 16 L☉**, **Sirius A** and **A red dwarf**.
+1. Under Setups, press **"The Sun"**, then press **Record reading** in the Readings section of the sidebar. Do the same for **"2 M☉ at 16 L☉"**, **"Sirius A"** and **"A red dwarf"**.
 2. Now make three stars of your own, set by the **Star mass** and **Luminosity** sliders (click the readout above each slider to type the value). Record a reading for each:
    - 0.80 M☉ at 0.40 L☉, a star a little lighter than the Sun;
    - 1.5 M☉ at 5.0 L☉;
@@ -63,9 +63,9 @@ No hazards in the virtual lab.
 
 **Part 2. The thermostat.** Choose **Thermostat** above the picture.
 
-1. Press **Fusion runs fast**. Before you press Play, copy the **Core size R/R₀**, **Central temperature** and **Fusion power** readouts into Table 2, on the row "start".
+1. Press **"Fusion runs fast"**. Before you press Play, copy the **Core size R/R₀**, **Central temperature** and **Fusion power** readouts into Table 2, on the row "start".
 2. Press **Play** and watch the graph under the picture. When the run stops by itself (after 60 million years, about a minute), copy the same three readouts into the row "settled".
-3. Do the same for **Fusion runs slow**.
+3. Do the same for **"Fusion runs slow"**.
 
 Look at the two "fast" rows of Table 2 side by side. The reactions were made faster; read off whether the core ended up bigger or smaller than it started, and whether its central temperature went up or down. Note also where the fusion power ended up compared with the light leaving, 1.000 L☉.
 
@@ -97,7 +97,7 @@ Look at the two "fast" rows of Table 2 side by side. The reactions were made fas
 
 ## Questions
 
-1. Choose **Light's long walk** and press **The Sun, 0.5 mm steps**. Read the time the light takes to random walk out of the Sun (**Time, R²/(ℓc)**), and compare it with the 8.3 minutes it then takes to cross to Earth. Why does the trip out of the Sun take so much longer than the trip to Earth, when the Sun's radius is about 215 times smaller than the distance to Earth?
+1. Choose **Light's long walk** and press **"The Sun, 0.5 mm steps"**. Read the time the light takes to random walk out of the Sun (**Time, R²/(ℓc)**), and compare it with the 8.3 minutes it then takes to cross to Earth. Why does the trip out of the Sun take so much longer than the trip to Earth, when the Sun's radius is about 215 times smaller than the distance to Earth?
 2. Heavy stars have more fuel, yet they die young. Explain this in one or two sentences, using the idea of fuel and burn rate.
 3. Go back to your answer to Before the lab 4. Compare it with the "Fusion runs fast" rows of Table 2: did the core settle hotter or cooler than it started, and bigger or smaller? Explain in your own words how the extra energy changed the core, and why the faster reactions ended up making no more energy than before. Why does this make the Sun a steady star?
 

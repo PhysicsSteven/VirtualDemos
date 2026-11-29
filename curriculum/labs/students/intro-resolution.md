@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Laser through a pinhole; Two point sources; Headlights and the eye; Hubble and two stars; Camera lens; Mystery pinhole; Near the hole: Fresnel zones; A disk: the Poisson spot. This worksheet uses Hubble and two stars.
+**Setups in the demo:** "Laser through a pinhole"; "Two point sources"; "Headlights and the eye"; "Hubble and two stars"; "Camera lens"; "Mystery pinhole"; "Near the hole: Fresnel zones"; "A disk: the Poisson spot". This worksheet uses "Hubble and two stars".
 
 **Using the demo.**
 
@@ -51,9 +51,9 @@ No hazards in the virtual lab.
 
 Keep the Cursor position slider at 0 µrad (the midpoint between the stars) for every reading. The brightness midway is the readout Intensity at the cursor I/I₀. Drag the Distance between the stars slider to get close, then use the arrow keys, which move it 0.01 light year at a time.
 
-**Part 1. Mirror size.** Choose Hubble and two stars (Wavelength λ: Average visible light, 550 nm; Mirror diameter D: 2.40 m). Change Distance between the stars until you find the smallest distance for which Intensity at the cursor I/I₀ is 0.735 or less: there the two stars are just resolved. Record a reading. Do the same with Mirror diameter D set to 0.50, 1.00, 4.00 and 10.0 m (each Keck telescope's mirror is 10 m across; press Zoom 16× for the 10.0 m mirror). Export the five readings to the worksheet, then press Clear.
+**Part 1. Mirror size.** Choose "Hubble and two stars" (Wavelength λ: Average visible light, 550 nm; Mirror diameter D: 2.40 m). Change Distance between the stars until you find the smallest distance for which Intensity at the cursor I/I₀ is 0.735 or less: there the two stars are just resolved. Record a reading. Do the same with Mirror diameter D set to 0.50, 1.00, 4.00 and 10.0 m (each Keck telescope's mirror is 10 m across; press Zoom 16× for the 10.0 m mirror). Export the five readings to the worksheet, then press Clear.
 
-**Magnifying.** Choose Hubble and two stars again and set Distance between the stars to 0.50 ly. Under Zoom (above the picture) press 1×, then read Intensity at the cursor I/I₀ and look at the picture; press 16× and do the same. Write both readings, and what you saw, in your answer to Question 5.
+**Magnifying.** Choose "Hubble and two stars" again and set Distance between the stars to 0.50 ly. Under Zoom (above the picture) press 1×, then read Intensity at the cursor I/I₀ and look at the picture; press 16× and do the same. Write both readings, and what you saw, in your answer to Question 5.
 
 **Part 2. Color.** Set Mirror diameter D back to 2.40 m. Find the smallest resolved distance between the stars in the same way with Wavelength λ set to Violet laser diode, 405 nm, and then to Red laser diode, 650 nm, recording a reading for each. Export the two readings to the worksheet.
 

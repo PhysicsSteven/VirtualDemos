@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§17.2 and 17.4. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo** (the Presets chips)**:** Resonance tube, find c; Open vs closed pipe; Pluck at the middle; Guitar string; Bottle, blow across it; Fill the bottle. This handout uses Resonance tube, find c, which the demo opens on: the **Pipes** view with **Resonance tube** chosen, 512 Hz, a 3.2 cm tube, Q = 30 and 20 °C.
+**Setups in the demo** (the Presets chips)**:** "Resonance tube, find c"; "Open vs closed pipe"; "Pluck at the middle"; "Guitar string"; "Bottle, blow across it"; "Fill the bottle". This handout uses "Resonance tube, find c", which the demo opens on: the **Pipes** view with **Resonance tube** chosen, 512 Hz, a 3.2 cm tube, Q = 30 and 20 °C.
 
 **Using the demo.**
 
@@ -71,7 +71,7 @@ With real equipment, secure the glass tube and adjust the water slowly. Keep wat
 4. Use a second source frequency without changing temperature or tube diameter.
 5. Repeat two of the resonances at a second temperature, and compare how the peak width changes when the damping is changed.
 
-**Using the virtual apparatus.** Choose **Resonance tube, find c**; it already has 20 °C, diameter 3.2 cm and 512 Hz. Under Instrument, write down the **Reading seed** and tick **Blind: hide the computed response, the true resonances and the expected values**. Clear the readings.
+**Using the virtual apparatus.** Choose **"Resonance tube, find c"**; it already has 20 °C, diameter 3.2 cm and 512 Hz. Under Instrument, write down the **Reading seed** and tick **Blind: hide the computed response, the true resonances and the expected values**. Clear the readings.
 
 1. Move **Water surface below the top** (drag the water on the picture, or the up and down arrow keys in 1 mm steps) and watch **Level in the tube** under Resonance tube. Approaching the first maximum at 512 Hz from above, note where the level is highest; then do the same from below. Those two positions are the lower and upper brackets; leave the bracket columns blank for every other reading.
 2. Set the water at the midpoint of the first resonance (at the loudest position for the others) and press **Record reading**: it stores the length as read on the scale, with a small simulated meniscus error, and numbers the reading $$k$$. Correct the editable $$k$$ column if you skipped a resonance.

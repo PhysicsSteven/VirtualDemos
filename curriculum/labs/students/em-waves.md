@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§16.1 to 16.5. Access for fr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Plane wave; Visible light; Sunlight at Earth; Circular polarization; Radio; Antenna.
+**Setups in the demo:** "Plane wave"; "Visible light"; "Sunlight at Earth"; "Circular polarization"; "Radio"; "Antenna".
 
 **Using the demo.**
 
@@ -16,7 +16,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§16.1 to 16.5. Access for fr
 - You set the frequency $$f$$ (from $$10^5$$ to $$10^{21}$$ Hz) and the amplitude $$E_0$$ of the electric field (from 0.001 V/m to 1 MV/m); both sliders are logarithmic. The polarization controls set the mix of $$x$$ and $$y$$ components.
 - The readouts give the wavelength and period, the band, and under Energy and intensity: $$B_0$$, the intensity $$I$$, the mean energy density and the radiation pressure on a surface that absorbs the wave and on one that reflects it.
 - Antenna shows the field of an oscillating dipole and its radiation pattern, with the relative intensity in a direction you choose.
-- In a plane shows the field of long wires through the page (each carrying a current that goes up and down at one frequency) and of metal you paint, solved on a grid 20 cells to a wavelength, 10 λ by 6 λ. Its setups include One wire, Two wires in phase, Two wires, opposite phase and A wire grid polarizer; E along the wires or E in the page sets the polarization. The probe reads $$\langle E^2\rangle$$, the field squared averaged over the last full period (in the demo's units, the same for every setup), and its distance $$r$$ from the nearest wire in wavelengths. A reading there stores the setup, the polarization, how many periods have run, the probe's place, $$r$$, $$\langle E^2\rangle$$ and $$r\langle E^2\rangle$$; a series of In a plane readings goes to the In a plane table.
+- In a plane shows the field of long wires through the page (each carrying a current that goes up and down at one frequency) and of metal you paint, solved on a grid 20 cells to a wavelength, 10 λ by 6 λ. Its setups include One wire, "Two wires in phase", "Two wires, opposite phase" and "A wire grid polarizer"; E along the wires or E in the page sets the polarization. The probe reads $$\langle E^2\rangle$$, the field squared averaged over the last full period (in the demo's units, the same for every setup), and its distance $$r$$ from the nearest wire in wavelengths. A reading there stores the setup, the polarization, how many periods have run, the probe's place, $$r$$, $$\langle E^2\rangle$$ and $$r\langle E^2\rangle$$; a series of In a plane readings goes to the In a plane table.
 - Record reading stores the plane wave's frequency, wavelength, $$E_0$$, $$B_0$$, intensity and pressures (to six significant figures). Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
 
 **What the demo models.** An exact plane wave in vacuum, with $$c = 1/\sqrt{\mu_0\varepsilon_0}$$ from the CODATA 2022 values of $$\mu_0$$ and $$\varepsilon_0$$ (it differs from the exact $$c = 299\,792\,458$$ m/s by less than one part in $$10^{12}$$). The pressures are for a surface facing the wave. The antenna is an ideal point dipole, much shorter than the wavelength. The drawing is slowed so one period takes 2.5 s. Simulated data.
@@ -50,15 +50,15 @@ This is a virtual activity. In a real lab, never look into a laser beam, even a 
 
 ## Procedure
 
-**Part 1: one frequency.** Start from the Plane wave setup (10 GHz). Move the Amplitude E₀ slider (logarithmic) and press Record reading at five amplitudes $$E_0$$ spread between about 100 V/m and 1000 V/m (for example 100, 300, 500, 700 and 1000 V/m).
+**Part 1: one frequency.** Start from the "Plane wave" setup (10 GHz). Move the Amplitude E₀ slider (logarithmic) and press Record reading at five amplitudes $$E_0$$ spread between about 100 V/m and 1000 V/m (for example 100, 300, 500, 700 and 1000 V/m).
 
 **Part 2: a different frequency.** Without clearing the readings, move the Frequency f slider (in Frequency and wavelength) to visible light (about $$5\times10^{14}$$ Hz) and record two more readings, at about 200 V/m and 1000 V/m. Press Export to worksheet and fill in the $$E_0^2$$ column.
 
-**Part 3: real sources.** Press Clear in the Readings section. Pick the Sunlight at Earth, Visible light (a laser pointer) and Radio setups in turn and record one reading for each. Press Export to worksheet; they go into a new copy of the table. Fill in $$E_0^2$$.
+**Part 3: real sources.** Press Clear in the Readings section. Pick the "Sunlight at Earth", "Visible light" (a laser pointer) and "Radio" setups in turn and record one reading for each. Press Export to worksheet; they go into a new copy of the table. Fill in $$E_0^2$$.
 
-**Part 4: an antenna.** Pick the Antenna setup. Set the Direction θ from the dipole axis slider (in the Antenna section) and read the Far field intensity readout, $$I(\theta)/I_{max}$$, at the angles $$\theta$$ = 0°, 30°, 45°, 60° and 90° from the dipole's axis, and write the values in your answer to Analysis 5.
+**Part 4: an antenna.** Pick the "Antenna" setup. Set the Direction θ from the dipole axis slider (in the Antenna section) and read the Far field intensity readout, $$I(\theta)/I_{max}$$, at the angles $$\theta$$ = 0°, 30°, 45°, 60° and 90° from the dipole's axis, and write the values in your answer to Analysis 5.
 
-**Part 5: waves in a plane.** Press Clear in the Readings section, press In a plane above the picture, and choose One wire and E along the wires. Let the waves run for at least 10 periods, so they fill the picture. Press the Probe tool and tap the picture straight out to the right of the wire until the Probe: distance r to the nearest wire readout shows each of $$r$$ = 1, 2, 3 and 4 λ, pressing Record reading at each. Then record at the probe's starting place in Two wires in phase (let the waves run 10 periods again after switching). Press Export to worksheet; this series goes to the In a plane table.
+**Part 5: waves in a plane.** Press Clear in the Readings section, press In a plane above the picture, and choose "One wire" and E along the wires. Let the waves run for at least 10 periods, so they fill the picture. Press the Probe tool and tap the picture straight out to the right of the wire until the Probe: distance r to the nearest wire readout shows each of $$r$$ = 1, 2, 3 and 4 λ, pressing Record reading at each. Then record at the probe's starting place in "Two wires in phase" (let the waves run 10 periods again after switching). Press Export to worksheet; this series goes to the In a plane table.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §9.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Levels become bands; Filling the bands; Periodic potential; Deep wells, narrow bands (these four use the Bands view, the subject of this worksheet); Rock salt; Cesium chloride (the Lattice energy worksheet); Pure silicon; n type silicon (the Doping worksheet); Diode; LED colors (the pn junction worksheet).
+**Setups in the demo:** "Levels become bands"; "Filling the bands"; "Periodic potential"; "Deep wells, narrow bands" (these four use the Bands view, the subject of this worksheet); "Rock salt"; "Cesium chloride" (the Lattice energy worksheet); "Pure silicon"; "n type silicon" (the Doping worksheet); "Diode"; "LED colors" (the pn junction worksheet).
 
 **Using the demo.**
 
@@ -51,7 +51,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Counting levels.** The link opens the Bands view on the Levels become bands setup. Set the Spacing between atoms d slider to 0.300 nm. Set the Number of atoms N slider to 1, 2, 3, 6, 10, 20 and 40 in turn and press Record reading at each; for the smaller chains, also count the s levels on the right diagram.
+**Counting levels.** The link opens the Bands view on the "Levels become bands" setup. Set the Spacing between atoms d slider to 0.300 nm. Set the Number of atoms N slider to 1, 2, 3, 6, 10, 20 and 40 in turn and press Record reading at each; for the smaller chains, also count the s levels on the right diagram.
 
 **Width against spacing.** Press Export to worksheet, then Clear. With N = 40, set d to 0.200, 0.250, 0.300 and so on up to 0.600 nm (nine settings) and press Record reading at each. Press Export to worksheet when the ninth reading is in.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §18.2 (measuring stellar masses). Access for
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Star and planet, with its own setups; Two stars, with Sun and red dwarf; Twin stars; Hot star, cool giant; Partial eclipses; Eccentric pair; Alpha Centauri A and B; Seesaw: 2 and 4 suns; Spectroscopic pair; and a Mystery system with its own button. This worksheet uses **Two stars**, which the link opens.
+**Setups in the demo:** Star and planet, with its own setups; Two stars, with "Sun and red dwarf"; "Twin stars"; "Hot star, cool giant"; "Partial eclipses"; "Eccentric pair"; "Alpha Centauri A and B"; "Seesaw: 2 and 4 suns"; "Spectroscopic pair"; and a Mystery system with its own button. This worksheet uses **Two stars**, which the link opens.
 
 **Using the demo.**
 
@@ -48,7 +48,7 @@ On the main sequence, a star's luminosity follows its mass roughly as $$L \appro
 
 ## Before the lab
 
-1. Alpha Centauri A and B, the nearest stars like the Sun, orbit each other with an average separation of about 23 AU and a period of about 80 years. What is their total mass?
+1. "Alpha Centauri A and B", the nearest stars like the Sun, orbit each other with an average separation of about 23 AU and a period of about 80 years. What is their total mass?
 2. Two stars are 6 AU apart and orbit every 6 years. Star 1 is twice as far from the center of mass as star 2. Find the total mass, then each star's mass.
 3. In a spectroscopic binary, hydrogen's 656.3 nm line from one star swings back and forth by 0.066 nm. How fast is that star moving toward and away from us?
 4. In the pair of Before the lab 2, star 2 has twice the mass of star 1, and each pulls on the other. Which star moves on the bigger orbit and moves faster: the heavy one, the light one, or do they move the same? Some people reason that the heavy star pulls harder, so it must do more of the moving. Write your answer and one sentence of reasoning before you open the demo.
@@ -59,11 +59,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-The link opens the demo with **Two stars** pressed (at the top, next to **Star and planet**), playing the setup **Sun and red dwarf**. The setups are listed under **Systems** in the panel on the right.
+The link opens the demo with **Two stars** pressed (at the top, next to **Star and planet**), playing the setup **"Sun and red dwarf"**. The setups are listed under **Systems** in the panel on the right.
 
-**Part 1. Weigh four pairs.** Press the setup **Seesaw: 2 and 4 suns**. It opens in the **Visual** view: watch the two stars go around for a few orbits, and note which star is on the bigger circle and which moves faster. Press **Record reading** (in the Readings section of the panel). Then press **Alpha Centauri A and B**, **Spectroscopic pair** and **Sun and red dwarf** in turn, and press **Record reading** after each. That makes four readings. Press **Export to worksheet**: they go into Table 1, with the separation $$a$$, the period $$P$$ in years, and each star's distance from the center of mass, $$a_1$$ and $$a_2$$.
+**Part 1. Weigh four pairs.** Press the setup **"Seesaw: 2 and 4 suns"**. It opens in the **Visual** view: watch the two stars go around for a few orbits, and note which star is on the bigger circle and which moves faster. Press **Record reading** (in the Readings section of the panel). Then press **"Alpha Centauri A and B"**, **"Spectroscopic pair"** and **"Sun and red dwarf"** in turn, and press **Record reading** after each. That makes four readings. Press **Export to worksheet**: they go into Table 1, with the separation $$a$$, the period $$P$$ in years, and each star's distance from the center of mass, $$a_1$$ and $$a_2$$.
 
-**Part 2. A spectroscopic pair.** Press **Clear**. Press **Spectroscopic pair**; it opens in the **Spectroscopic** view, with each star's line and its shift written on the spectrum. Press **Pause**. Drag across the velocity graph at the bottom (**Radial velocities**) to move in time, and watch the two lines in the spectrum move the opposite way from each other. Record readings (**Record reading**) at ten times spread over one orbit (the period is about 7.6 days, about 183 hours), including the two times when star 1's velocity curve is at its highest and at its lowest. Press **Export to worksheet**: they go into Table 2, with both stars' wavelengths $$\lambda_1$$ and $$\lambda_2$$ and their velocities $$v_1$$ and $$v_2$$.
+**Part 2. A spectroscopic pair.** Press **Clear**. Press **"Spectroscopic pair"**; it opens in the **Spectroscopic** view, with each star's line and its shift written on the spectrum. Press **Pause**. Drag across the velocity graph at the bottom (**Radial velocities**) to move in time, and watch the two lines in the spectrum move the opposite way from each other. Record readings (**Record reading**) at ten times spread over one orbit (the period is about 7.6 days, about 183 hours), including the two times when star 1's velocity curve is at its highest and at its lowest. Press **Export to worksheet**: they go into Table 2, with both stars' wavelengths $$\lambda_1$$ and $$\lambda_2$$ and their velocities $$v_1$$ and $$v_2$$.
 
 ## Data
 
@@ -94,7 +94,7 @@ The link opens the demo with **Two stars** pressed (at the top, next to **Star a
 
 1. Alpha Centauri takes about 80 years to go around, and the Spectroscopic pair about a week. Use $$a$$ from Table 1 to explain the difference, and why we can see one pair apart and not the other.
 2. Use $$L \approx M^4$$ with your masses from Analysis 2 to estimate the luminosity of Alpha Centauri A and of B. Which is brighter, and by about what factor?
-3. In the Sun and red dwarf pair, how far is the Sun's center from the center of mass, in AU? The Sun's radius is 0.00465 AU. Is the center of mass inside the Sun or outside it?
+3. In the "Sun and red dwarf" pair, how far is the Sun's center from the center of mass, in AU? The Sun's radius is 0.00465 AU. Is the center of mass inside the Sun or outside it?
 4. Look back at your prediction in Before the lab 4. In the Seesaw pair, which star was on the bigger circle and moved faster, and what do $$a_1$$ and $$a_2$$ in Table 1 and the slope of your graph say? Each star pulls on the other with a force of the same size; explain why the lighter star still does more of the moving.
 
 ## Uncertainty

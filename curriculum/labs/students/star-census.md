@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §17.1 (the brightness of stars and magnitude
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** five modes, chosen above the picture. Inverse square: The first square, Twice as far, Three times as far, The Sun from Jupiter. Two stars: 4 times as luminous, 3 times as far; 25 times as luminous, equally bright; A giant and a red dwarf; Twins at different distances. Magnitudes: After sunset; From town, magnitude 5; A dark field, magnitude 6; Vega and a magnitude 15 star. Absolute magnitude: The Sun, Sirius, Deneb, Proxima Centauri, m − M = 10. Census: Count the neighbors, Only what the eye sees, Why the sky lies. This worksheet uses **Two stars**, **Absolute magnitude** and **Census**.
+**Setups in the demo:** five modes, chosen above the picture. Inverse square: "The first square", "Twice as far", "Three times as far", "The Sun from Jupiter". Two stars: "4 times as luminous, 3 times as far"; "25 times as luminous, equally bright"; "A giant and a red dwarf"; "Twins at different distances". Magnitudes: "After sunset"; "From town, magnitude 5"; "A dark field, magnitude 6"; "Vega and a magnitude 15 star". Absolute magnitude: "The Sun", "Sirius", "Deneb", "Proxima Centauri", "m − M = 10". Census: "Count the neighbors", "Only what the eye sees", "Why the sky lies". This worksheet uses **Two stars**, **Absolute magnitude** and **Census**.
 
 **Using the demo.**
 
@@ -55,11 +55,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Two stars.** Open the demo and choose **Two stars** above the picture. Press **4 times as luminous, 3 times as far**. In Table 2, record the **bA ÷ bB** readout (the brightness of A divided by that of B) and **mA − mB** (the difference in their magnitudes).
+**Part 1. Two stars.** Open the demo and choose **Two stars** above the picture. Press **"4 times as luminous, 3 times as far"**. In Table 2, record the **bA ÷ bB** readout (the brightness of A divided by that of B) and **mA − mB** (the difference in their magnitudes).
 
-**Part 2. Absolute magnitude.** Choose **Absolute magnitude** and press **m − M = 10**. Record the **Distance** readout in Table 2. Then press **The Sun** and press **Play**; when the Sun has reached 10 pc and stopped, record its **Apparent magnitude m**.
+**Part 2. Absolute magnitude.** Choose **Absolute magnitude** and press **"m − M = 10"**. Record the **Distance** readout in Table 2. Then press **"The Sun"** and press **Play**; when the Sun has reached 10 pc and stopped, record its **Apparent magnitude m**.
 
-**Part 3. The census.** Choose **Census** and press **Count the neighbors**.
+**Part 3. The census.** Choose **Census** and press **"Count the neighbors"**.
 
 1. Set the **Survey radius** to 2.0 pc (click its readout and type 2) and press **Record reading** in the Readings section of the sidebar.
 2. Do the same at 3.0, 4.0, 5.0 and 6.0 pc.

@@ -1,5 +1,5 @@
 // How this works: The Sky and the Celestial Sphere. The first reading of the worksheet: Polaris seen from Ruston on
-// January 15, 2026 at 8:00 pm (A winter night at Ruston). Expected: altitude 33.14° (latitude 32.52° plus 0.62°, Polaris
+// January 15, 2026 at 8:00 pm (A winter night in Ruston). Expected: altitude 33.14° (latitude 32.52° plus 0.62°, Polaris
 // being 0.63° from the pole and near the top of its daily circle), azimuth 359.9°.
 require('./lib.cjs')({ demo: 'celestial-sphere', title: 'The Sky and the Celestial Sphere' }, async (r) => {
   const { state, W, p } = r;
@@ -10,7 +10,7 @@ require('./lib.cjs')({ demo: 'celestial-sphere', title: 'The Sky and the Celesti
   state.caption = 'Sample reading: Polaris seen from Ruston on a winter evening';
   await r.secs(3.0);
 
-  state.caption = 'Choose the setup A winter night at Ruston: January 15, 2027, 8:00 pm';
+  state.caption = 'Choose the setup A winter night in Ruston: January 15, 2027, 8:00 pm';
   await r.click('#presets [data-p="tonight"]');
   state.arrow = { rect: await r.box('#clock') };
   await r.secs(1.6);

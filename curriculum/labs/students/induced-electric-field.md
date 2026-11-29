@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §13.4. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Example 13.8, path outside; Path inside; Path off to the side; Path around part of it; Steady current; Alternating current.
+**Setups in the demo:** "Example 13.8, path outside"; "Path inside"; "Path off to the side"; "Path around part of it"; "Steady current"; "Alternating current".
 
 **Using the demo.** The end of a long solenoid seen along its axis, with a closed circular path around or beside it. Solenoid current chooses how the current changes (decaying, ramp up, alternating or steady) and sets $$I_0$$, the decay constant or rate, the turns per meter and the solenoid's radius; Play, Pause, Step and Reset control time. Closed path sets the path's radius and the distance of its center from the axis (or drag it); the path is followed counterclockwise, with $$B$$ out of the page positive. Readouts give the time, the current, $$B$$ and $$dB/dt$$ inside, the flux through the path and $$-d\Phi/dt$$, the circulation $$\oint\vec E\cdot d\vec l$$ added up around the path, and $$E$$ on a centered path. Blind hides the field arrows and plot, $$E$$ and the circulation.
 
@@ -46,11 +46,11 @@ A real solenoid switched off suddenly can induce a large voltage across its own 
 
 ## Procedure
 
-**Part 1: field against distance.** Choose the setup Example 13.8, path outside, press Pause, then Reset, so the Time t readout shows 0. Leave Path center, distance from the axis at 0 (centered). Set the Path radius slider to 0.5, 1.0, 2.0, 3.0, 4.0, 6.0 and 9.0 cm and press Record reading at each; $$E$$ goes in the $$E$$ on the path column and $$-d\Phi/dt$$ in its own column. Export to worksheet, then Clear.
+**Part 1: field against distance.** Choose the setup "Example 13.8, path outside", press Pause, then Reset, so the Time t readout shows 0. Leave Path center, distance from the axis at 0 (centered). Set the Path radius slider to 0.5, 1.0, 2.0, 3.0, 4.0, 6.0 and 9.0 cm and press Record reading at each; $$E$$ goes in the $$E$$ on the path column and $$-d\Phi/dt$$ in its own column. Export to worksheet, then Clear.
 
 **Part 2: paths that are not centered.** Still at $$t = 0$$, set Path radius to 2.0 cm and Path center, distance from the axis to 6.0, 2.5 and 1.0 cm, pressing Record reading at each; then set Path radius to 4.0 cm with the center 1.0 cm from the axis and record. The circulation goes in the $$\oint\vec E\cdot d\vec l$$ column (the $$E$$ column reads not the same all around for these paths). Export to worksheet, then Clear.
 
-**Part 3: how fast the current changes.** Choose Example 13.8, path outside again (a centered 6.0 cm path), Pause and Reset. Set the Decay constant α slider to 20, 50, 100, 200, 500 and 2000 per second and press Record reading at each. Then press Steady under Solenoid current and record once more. Export to worksheet.
+**Part 3: how fast the current changes.** Choose "Example 13.8, path outside" again (a centered 6.0 cm path), Pause and Reset. Set the Decay constant α slider to 20, 50, 100, 200, 500 and 2000 per second and press Record reading at each. Then press Steady under Solenoid current and record once more. Export to worksheet.
 
 **Using the virtual apparatus.** The decay constant moves in steps on a log scale, so 50 and 500 per second come out as 50.1 and 501; record the value the demo shows. Pause, then Reset to stand at $$t = 0$$; while paused you can move the path freely. Send each part to the worksheet before clearing, so each part gets its own copy of the Data table.
 

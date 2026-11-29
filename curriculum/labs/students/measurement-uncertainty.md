@@ -8,11 +8,11 @@ Textbook: OpenStax *University Physics*, Vol. 1, §1.6 (accuracy and precision) 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hand timing, one swing; Hand timing, 10 swings; Photogate; A range of lengths; Length read to the bottom of the bob; Big swings, 40°. Each setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
+**Setups in the demo:** "Hand timing, one swing"; "Hand timing, 10 swings"; "Photogate"; "A range of lengths"; "Length read to the bottom of the bob"; "Big swings, 40°". Each setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
 
 **Using the demo.**
 
-- The Set up cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type), the **Release angle θ₀**, the **Timer** (**Hand stopwatch** or **Photogate**), the **Swings per timing N** (1, 5, 10 or 20) and where the length is read (**Center of the bob** or **Bottom of the bob**). You can also drag the bob: sideways for θ₀, along the string for L.
+- The Set up cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type), the **Release angle θ₀**, the **Timer** (**Hand stopwatch** or **"Photogate"**), the **Swings per timing N** (1, 5, 10 or 20) and where the length is read (**Center of the bob** or **Bottom of the bob**). You can also drag the bob: sideways for θ₀, along the string for L.
 - **Release** swings the pendulum and times N swings, starting as the bob first passes the bottom; **16×** in the strip runs it faster. **Repeat 10 times** makes 10 more timings of the same setup at once. Every timing is recorded as a row in Readings by itself; × deletes a row.
 - The graph shows **Repeated timings** (a dot for each timing at the present setup, the mean, ± s and ± s/√n) or **T² against L** (every reading, the fitted line and the residuals below). The Analysis section gives the mean, s, s/√n and the fit's slope and intercept. Blind (under Lab) hides g and the predicted periods.
 
@@ -64,30 +64,30 @@ Open **Lab** in the sidebar and check **Blind: hide g and the predicted periods,
 
 **Part A: random scatter (about 15 minutes).**
 
-1. Press the setup **Hand timing, one swing** (L = 1.000 m, θ₀ = 5°, N = 1, Hand stopwatch). Press **Release** once and watch a timing: the stopwatch starts as the bob first passes the bottom and stops one swing later. Then press **Repeat 10 times**, so you have 11 timings.
+1. Press the setup **"Hand timing, one swing"** (L = 1.000 m, θ₀ = 5°, N = 1, Hand stopwatch). Press **Release** once and watch a timing: the stopwatch starts as the bob first passes the bottom and stops one swing later. Then press **Repeat 10 times**, so you have 11 timings.
 2. Under **Repeated timings** the dots spread out. Record the mean $$\bar T$$, the standard deviation $$s$$ and the standard error $$s/\sqrt{n}$$ from Analysis. Export and Clear.
-3. Press **Hand timing, 10 swings** (N = 10). Press **Repeat 10 times**. Record $$\bar T$$, $$s$$ and $$s/\sqrt{n}$$ of the period T = t/N. Export and Clear.
-4. Press **Photogate** (N = 1) and press **Repeat 10 times**. Record what you see. Export and Clear.
+3. Press **"Hand timing, 10 swings"** (N = 10). Press **Repeat 10 times**. Record $$\bar T$$, $$s$$ and $$s/\sqrt{n}$$ of the period T = t/N. Export and Clear.
+4. Press **"Photogate"** (N = 1) and press **Repeat 10 times**. Record what you see. Export and Clear.
 
-**Part B: g from one length (about 10 minutes).** Use your **Hand timing, 10 swings** data from Part A. Calculate $$g$$ from $$L = 1.000$$ m and $$\bar T$$. Take $$\delta L = 0.0005$$ m (half a millimeter) and $$\delta T$$ = the standard error, and propagate the uncertainty in g. Do the same for the photogate data, with $$\delta T$$ = half of the photogate's last digit (0.0005 s).
+**Part B: g from one length (about 10 minutes).** Use your **"Hand timing, 10 swings"** data from Part A. Calculate $$g$$ from $$L = 1.000$$ m and $$\bar T$$. Take $$\delta L = 0.0005$$ m (half a millimeter) and $$\delta T$$ = the standard error, and propagate the uncertainty in g. Do the same for the photogate data, with $$\delta T$$ = half of the photogate's last digit (0.0005 s).
 
 **Part C: a range of lengths (about 15 minutes).**
 
-1. Press **A range of lengths** (L = 0.400 m, N = 10, Hand stopwatch, θ₀ = 5°). Choose **16×** in the strip so each timing takes a few seconds.
+1. Press **"A range of lengths"** (L = 0.400 m, N = 10, Hand stopwatch, θ₀ = 5°). Choose **16×** in the strip so each timing takes a few seconds.
 2. Press **Release** and wait until the timer stops (the timing then appears in Readings). Press **L +20 cm** and repeat, for seven lengths: 0.40, 0.60, 0.80, 1.00, 1.20, 1.40 and 1.60 m. One timing per length is enough.
 3. Switch the graph to **T² against L**. Export, and fit $$T^2$$ against $$L$$ on the worksheet graph with a free intercept. Record the slope, the intercept and their uncertainties, and look at the residuals. Clear.
 
 **Part D: a biased length (about 15 minutes).**
 
-1. Press **Length read to the bottom of the bob**. Every reading is now 3.0 cm too long (a simulated mistake). Repeat Part C step 2 at the same seven lengths, then Export.
+1. Press **"Length read to the bottom of the bob"**. Every reading is now 3.0 cm too long (a simulated mistake). Repeat Part C step 2 at the same seven lengths, then Export.
 2. Fit $$T^2$$ against $$L$$ again. Record the slope, the intercept, and where the line reaches $$T^2 = 0$$ (the intercept divided by the slope, with the sign changed).
 3. Before you Clear, set **L** to 1.00 m and press **Repeat 10 times**. Calculate g from the mean period at this one length, as in Part B. Then Clear.
 
 **Part E: a big release angle, and what was hidden (about 10 minutes).**
 
-1. Press **Big swings, 40°** (Photogate, N = 1, L = 1.000 m). Press **Release** once. Calculate g from this period with the small angle formula.
+1. Press **"Big swings, 40°"** (Photogate, N = 1, L = 1.000 m). Press **Release** once. Calculate g from this period with the small angle formula.
 2. Set **Release angle θ₀** to 5° and press **Release** again; calculate g the same way. Export and Clear.
-3. Now check **Reveal what the simulation hid** and uncheck Blind. Press **Hand timing, 10 swings**, press **Release** once, and record the true period and that timing's error shown on the timer.
+3. Now check **Reveal what the simulation hid** and uncheck Blind. Press **"Hand timing, 10 swings"**, press **Release** once, and record the true period and that timing's error shown on the timer.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §8.3. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** ESR on DPPH; ESR reference (the empty phial, with the DPPH trace held for comparison); PSR glycerine; Polystyrene vs glycerine; Fluorine in PTFE; Out of tune (the proton peak lies outside the scan until the frequency is tuned).
+**Setups in the demo:** "ESR on DPPH"; "ESR reference" (the empty phial, with the DPPH trace held for comparison); "PSR glycerine"; "Polystyrene vs glycerine"; "Fluorine in PTFE"; "Out of tune" (the proton peak lies outside the scan until the frequency is tuned).
 
 **Using the demo.**
 
@@ -70,7 +70,7 @@ None for the virtual apparatus. With real equipment, keep magnetic objects away 
 
 Before you start, open the Instrument fold, write down the Instrument seed, check Blind, leave Show expected resonance unchecked, and press Clear under Readings. Send the electron, proton and fluorine readings to the worksheet separately, clearing in between, so that each series goes into its own copy of the Data table: press Export to worksheet at the end of each series, then Clear.
 
-**Electron resonance.** Press the ESR on DPPH setup: DPPH (orange cap) in the electron probe, on MID, with FAST sweep.
+**Electron resonance.** Press the "ESR on DPPH" setup: DPPH (orange cap) in the electron probe, on MID, with FAST sweep.
 
 1. On MID, make the absorption peak on CH2 clear with the SENS screw slider. The oscillator is most sensitive just below the point where it stops; raise SENS slowly until the CH2 signal LED reads dimming, and if the signal disappears, back off.
 2. With Time A→B pressed (beside Measure with), drag cursor A onto the start of the rising CH1 ramp and cursor B onto the center of the CH2 peak; Cursors ΔT = B − A gives the time. The oscilloscope trigger, at the left edge, is not the start of the ramp, which begins about two divisions in. Read the Frequency meter (60.00 kHz means 60.00 MHz) and press Record reading.
@@ -78,7 +78,7 @@ Before you start, open the Instrument fold, write down the Instrument seed, chec
 4. Press LO above the picture and repeat steps 1 and 2, then the same on HI. SENS needs setting again on each range.
 5. Under Sample in the probe, pick the empty reference (black cap), then water (white cap). Note what changes and what that tells you about where the peak comes from. Press Export to worksheet, then Clear.
 
-**Nuclear resonance.** Press the PSR glycerine setup (glycerine, yellow cap, in the proton probe on MID). Under Zeeman magnet, write down $$B_{20}$$ (Marked on the shroud) and the Thermometer t reading, and leave the thermometer alone from here on. Move the FREQ control slider and watch the Frequency meter and CH2: find the lowest and highest meter readings at which the peak still sits on the ramp. Take readings (cursors A and B, then Record reading) at three frequencies spread across that range, then press Export to worksheet and Clear. Then press Fluorine in PTFE (PTFE, blue cap, on LO), take readings at two frequencies, one near each end of its range, in the same way, and press Export to worksheet.
+**Nuclear resonance.** Press the "PSR glycerine" setup (glycerine, yellow cap, in the proton probe on MID). Under Zeeman magnet, write down $$B_{20}$$ (Marked on the shroud) and the Thermometer t reading, and leave the thermometer alone from here on. Move the FREQ control slider and watch the Frequency meter and CH2: find the lowest and highest meter readings at which the peak still sits on the ramp. Take readings (cursors A and B, then Record reading) at three frequencies spread across that range, then press Export to worksheet and Clear. Then press "Fluorine in PTFE" (PTFE, blue cap, on LO), take readings at two frequencies, one near each end of its range, in the same way, and press Export to worksheet.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §4.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Laser through a pinhole; Two point sources; Headlights and the eye; Hubble and two stars; Camera lens; Mystery pinhole; Near the hole: Fresnel zones; A disk: the Poisson spot.
+**Setups in the demo:** "Laser through a pinhole"; "Two point sources"; "Headlights and the eye"; "Hubble and two stars"; "Camera lens"; "Mystery pinhole"; "Near the hole: Fresnel zones"; "A disk: the Poisson spot".
 
 **Using the demo.**
 
@@ -57,13 +57,13 @@ Never look into a laser beam or its reflection from a shiny surface. In a real l
 
 Open Lab and tick Blind (the checkbox that starts "Blind: hide the dark ring marks") for Parts 1 to 4. Move the cursor with the Cursor position slider, by dragging on the graph, or with the arrow keys; the Zoom buttons (1× to 16×) above the picture make its steps finer. Press Export to worksheet at the end of each part, then Clear before the next; each part goes into its own copy of the table.
 
-**Part 1. The first dark ring.** The link opens the Laser through a pinhole setup (Helium neon laser, 632.8 nm, screen at 2.00 m). For each Pinhole diameter D of 100, 200 and 300 µm (the slider moves in 5 µm steps): (1) choose the highest Zoom at which the first dark ring is still in view; (2) put the cursor on the first dark ring on one side, where the intensity readout is smallest; (3) press Record reading. Then set the pinhole back to 200 µm and do the same with Violet laser diode, 405 nm and Red laser diode, 650 nm in the Wavelength λ menu.
+**Part 1. The first dark ring.** The link opens the "Laser through a pinhole" setup (Helium neon laser, 632.8 nm, screen at 2.00 m). For each Pinhole diameter D of 100, 200 and 300 µm (the slider moves in 5 µm steps): (1) choose the highest Zoom at which the first dark ring is still in view; (2) put the cursor on the first dark ring on one side, where the intensity readout is smallest; (3) press Record reading. Then set the pinhole back to 200 µm and do the same with Violet laser diode, 405 nm and Red laser diode, 650 nm in the Wavelength λ menu.
 
-**Part 2. Resolving two sources.** Pick the Two point sources setup (550 nm) and tick Show each source alone. For each Iris diameter D of 2, 4, 8 and 12 mm: (1) move the Angle between the sources Δθ slider (0.5 µrad a step) until the peak of one dashed curve sits exactly on the first zero of the other; (2) set the cursor to 0, midway between the sources; (3) press Record reading.
+**Part 2. Resolving two sources.** Pick the "Two point sources" setup (550 nm) and tick Show each source alone. For each Iris diameter D of 2, 4, 8 and 12 mm: (1) move the Angle between the sources Δθ slider (0.5 µrad a step) until the peak of one dashed curve sits exactly on the first zero of the other; (2) set the cursor to 0, midway between the sources; (3) press Record reading.
 
-**Part 3. Headlights and the eye.** Pick Headlights and the eye (550 nm, pupil 3.00 mm). Move the Distance to the car R slider until the two headlights are just resolved by the same criterion, set the cursor to 0 and press Record reading. Repeat with the Pupil diameter D slider at 8.00 mm (a pupil is small in bright light and large in the dark). The Setup column stores the car distance.
+**Part 3. "Headlights and the eye".** Pick "Headlights and the eye" (550 nm, pupil 3.00 mm). Move the Distance to the car R slider until the two headlights are just resolved by the same criterion, set the cursor to 0 and press Record reading. Repeat with the Pupil diameter D slider at 8.00 mm (a pupil is small in bright light and large in the dark). The Setup column stores the car distance.
 
-**Part 4. Mystery pinhole.** Pick Mystery pinhole. Measure the radius of the first dark ring as in Part 1 with the Screen distance L slider at 1.50, 2.00 and 3.00 m. Export before you press New mystery pinhole, which picks another diameter.
+**Part 4. Mystery pinhole.** Pick "Mystery pinhole". Measure the radius of the first dark ring as in Part 1 with the Screen distance L slider at 1.50, 2.00 and 3.00 m. Export before you press New mystery pinhole, which picks another diameter.
 
 ## Data
 

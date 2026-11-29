@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §12.4 and §12.6. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Where it is in the demo:** Magnetic Fields of Currents, Loop and solenoid view, with the Current loop, Solenoid and Electromagnet on a supply setups.
+**Where it is in the demo:** Magnetic Fields of Currents, Loop and solenoid view, with the Current loop, Solenoid and "Electromagnet on a supply" setups.
 
 **Using the demo.** The winding is seen cut through its axis: dots are current coming out of the page and crosses current going in. Number of turns, Length, Radius and Current set the winding; drag the grips to change the radius and length, drag the probe, or click the plot below the picture to put the probe on the axis. The readouts give the field at the probe (along the axis and away from it), the field at the center and, for more than one turn, at an end of the winding.
 
@@ -54,13 +54,13 @@ There are no hazards in the simulation. A real solenoid with an iron core can pu
 
 Before each part, predict what you will see. Then measure.
 
-**Part 1: center of one loop.** Choose the setup Current loop (1 turn, 5.0 A, probe at the center). Set the Radius R slider in the Loop and solenoid section to 1.0, 2.0, 3.0, 4.0, 6.0 and 8.0 cm and press Record reading at each; the field goes in the Field at the center column. Export to worksheet, then Clear.
+**Part 1: center of one loop.** Choose the setup "Current loop" (1 turn, 5.0 A, probe at the center). Set the Radius R slider in the Loop and solenoid section to 1.0, 2.0, 3.0, 4.0, 6.0 and 8.0 cm and press Record reading at each; the field goes in the Field at the center column. Export to worksheet, then Clear.
 
 **Part 2: along the axis of one loop.** Set Radius R to 4.0 cm. Click the picture, then move the probe along the axis with the arrow keys (0.1 cm a press, 1 cm with Shift) to 0, 2.0, 4.0 and 8.0 cm from the center (the Probe position readout and the Probe z column show it), and record at each; the field goes in the Field along the axis at the probe column. Export to worksheet, then Clear.
 
-**Part 3: long and short.** Choose the setup Solenoid (radius 3.0 cm, 5.0 A). Keep 125 turns per meter while you change the length: set Number of turns N and Length L to 5 turns in 4.0 cm, 10 in 8.0 cm, 30 in 24 cm and 50 in 40 cm, and record at each (the Field at the center and Field at an end columns). Export to worksheet, then Clear.
+**Part 3: long and short.** Choose the setup "Solenoid" (radius 3.0 cm, 5.0 A). Keep 125 turns per meter while you change the length: set Number of turns N and Length L to 5 turns in 4.0 cm, 10 in 8.0 cm, 30 in 24 cm and 50 in 40 cm, and record at each (the Field at the center and Field at an end columns). Export to worksheet, then Clear.
 
-**Part 4: inside and outside.** Choose the setup Solenoid (30 turns, 24 cm, 3.0 cm, 5.0 A). With the probe in the middle plane ($$z = 0$$), move it with the up and down arrow keys to 0 and 2.5 cm from the axis (inside the winding) and 4.0 cm (outside), and record at each. Then put it on the axis 11 cm from the center (left and right arrow keys, or click the plot below the picture) and record. Export to worksheet, then Clear. Then, still in this setup, set Radius R to 1.5 cm and read B at the center, exact sum over turns in the Loop and solenoid section; write it in your answer to Question 2, next to the value at 3.0 cm, and set Radius R back to 3.0 cm.
+**Part 4: inside and outside.** Choose the setup "Solenoid" (30 turns, 24 cm, 3.0 cm, 5.0 A). With the probe in the middle plane ($$z = 0$$), move it with the up and down arrow keys to 0 and 2.5 cm from the axis (inside the winding) and 4.0 cm (outside), and record at each. Then put it on the axis 11 cm from the center (left and right arrow keys, or click the plot below the picture) and record. Export to worksheet, then Clear. Then, still in this setup, set Radius R to 1.5 cm and read B at the center, exact sum over turns in the Loop and solenoid section; write it in your answer to Question 2, next to the value at 3.0 cm, and set Radius R back to 3.0 cm.
 
 **Using the virtual apparatus.** Clicking the plot below the picture puts the probe on the axis. Send each part to the worksheet before clearing, so each part gets its own copy of the Data table. The last two columns are for you to fill in.
 

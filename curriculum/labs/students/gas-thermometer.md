@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§1.2 and 2.1. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Gas thermometer (the Thermometer view, the subject of this worksheet); Hot metal, cool water; Mystery block; Rod in a water bath; Water near 4 °C; House wall in winter (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
+**Setups in the demo:** "Gas thermometer" (the Thermometer view, the subject of this worksheet); "Hot metal, cool water"; "Mystery block"; "Rod in a water bath"; "Water near 4 °C"; "House wall in winter" (the other three worksheets; a fifth worksheet, on cooling, uses the Cooling view).
 
 **Using the demo.**
 
@@ -47,7 +47,7 @@ Liquid nitrogen and dry ice cause severe cold burns, and boiling water scalds. I
 
 ## Procedure
 
-**Calibrate.** Press the Gas thermometer button under Setups (Thermometer view, Gas in the bulb 20 mmol). Press each of the five known baths in turn on the card (Liquid nitrogen, Dry ice, Ice water, Boiling water, Room air). Pressing a bath starts the clock; wait until the Pressure gauge readout stops changing (about a minute of model time, t = 60 s in this bath) and press Record reading.
+**Calibrate.** Press the "Gas thermometer" button under Setups (Thermometer view, Gas in the bulb 20 mmol). Press each of the five known baths in turn on the card (Liquid nitrogen, Dry ice, Ice water, Boiling water, Room air). Pressing a bath starts the clock; wait until the Pressure gauge readout stops changing (about a minute of model time, t = 60 s in this bath) and press Record reading.
 
 **More gas.** Press Export to worksheet and Clear, then set the Gas in the bulb slider to 40 mmol and repeat the five baths. Press Export to worksheet to send this run to a new copy of the table, then Clear.
 

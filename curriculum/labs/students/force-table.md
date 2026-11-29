@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §2.3 and §5.1. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Components; Adding; Subtracting; Dot and cross products; River crossing; Force table. This handout uses **Force table**, which the link above opens; the first four setups go with the Vectors worksheet.
+**Setups in the demo:** "Components"; "Adding"; "Subtracting"; "Dot and cross products"; "River crossing"; "Force table". This handout uses **Force table**, which the link above opens; the first four setups go with the Vectors worksheet.
 
 **Using the demo.**
 

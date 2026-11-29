@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §4.7. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** 12 rows, fair; One row: a coin toss; Four rows; Tilted board, p = 0.7; Rare event, p = 0.1; 20 rows: the bell curve.
+**Setups in the demo:** "12 rows, fair"; "One row: a coin toss"; "Four rows"; "Tilted board, p = 0.7"; "Rare event, p = 0.1"; "20 rows: the bell curve".
 
 **Using the demo.**
 
@@ -50,7 +50,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Number of balls.** Press the 12 rows, fair button and check Skip the fall on the card, so drops land at once. Press Drop 100 once and press Record reading. Without emptying the bins, press Drop 100 until there are 400 balls and record again, then 1600, then 6400 (the Balls N column of the readings shows the count). At 1600 balls, before dropping more, write the count in every bin (shown under the bins) in Table 2. Press Export to worksheet, then Clear.
+**Number of balls.** Press the "12 rows, fair" button and check Skip the fall on the card, so drops land at once. Press Drop 100 once and press Record reading. Without emptying the bins, press Drop 100 until there are 400 balls and record again, then 1600, then 6400 (the Balls N column of the readings shows the count). At 1600 balls, before dropping more, write the count in every bin (shown under the bins) in Table 2. Press Export to worksheet, then Clear.
 
 **Number of rows.** With Chance of bouncing right p at 0.50, set Rows of pegs n to 4 (changing the rows empties the bins), press Stream, press Stop once the count passes 2000, and press Record reading. Repeat for 8, 12, 16 and 20 rows. Press Export to worksheet, then Clear.
 

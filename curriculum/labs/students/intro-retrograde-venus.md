@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Mars loops, 2024 to 2025; Mars close up, 2020; Jupiter, 2023; Saturn, 2024; Mercury's three loops a year; Oppositions of Mars, 2016 to 2033; Earth held still (Tycho); Ptolemy's epicycle for Mars; Copernicus's circles miss; Phases of Venus; Galileo's test: Ptolemy's Venus. This worksheet uses Phases of Venus, Galileo's test: Ptolemy's Venus, Copernicus's circles miss and Earth held still (Tycho). Retrograde loops and synodic periods are in the worksheet Retrograde Motion and Synodic Periods.
+**Setups in the demo:** "Mars loops, 2024 to 2025"; "Mars close up, 2020"; "Jupiter, 2023"; "Saturn, 2024"; "Mercury's three loops a year"; "Oppositions of Mars, 2016 to 2033"; "Earth held still (Tycho)"; "Ptolemy's epicycle for Mars"; "Copernicus's circles miss"; "Phases of Venus"; "Galileo's test: Ptolemy's Venus". This worksheet uses "Phases of Venus", "Galileo's test: Ptolemy's Venus", "Copernicus's circles miss" and "Earth held still (Tycho)". Retrograde loops and synodic periods are in the worksheet Retrograde Motion and Synodic Periods.
 
 **Using the demo.**
 
@@ -42,9 +42,9 @@ No hazards in the virtual activity.
 
 ## Procedure
 
-**Part 1. The phases of Venus.** Choose Phases of Venus. Press Record reading on the opening date, 1 November 2024, then type each of these dates in the Date box (on the Planet, world model and date card in the picture) and press Record reading at each: 11 December 2024; 20 January, 1 March, 10 April, 20 May, 29 June, 8 August, 17 September, 27 October and 6 December 2025; 15 January 2026 (12 readings, 40 days apart). Watch the telescope view as you go: on which date does Venus look biggest, and how much of it is lit then? Press Export to worksheet, then Clear.
+**Part 1. The phases of Venus.** Choose "Phases of Venus". Press Record reading on the opening date, 1 November 2024, then type each of these dates in the Date box (on the Planet, world model and date card in the picture) and press Record reading at each: 11 December 2024; 20 January, 1 March, 10 April, 20 May, 29 June, 8 August, 17 September, 27 October and 6 December 2025; 15 January 2026 (12 readings, 40 days apart). Watch the telescope view as you go: on which date does Venus look biggest, and how much of it is lit then? Press Export to worksheet, then Clear.
 
-**Part 2. Galileo's test.** Choose Galileo's test: Ptolemy's Venus, record readings on the same 12 dates, and press Export to worksheet again (they go into a second copy of the table).
+**Part 2. Galileo's test.** Choose "Galileo's test: Ptolemy's Venus", record readings on the same 12 dates, and press Export to worksheet again (they go into a second copy of the table).
 
 ## Data
 
@@ -61,8 +61,8 @@ No hazards in the virtual activity.
 
 ## Questions
 
-1. Choose Copernicus's circles miss and press Play to run through the close opposition of 2020, watching the Off from the real sky readout. How far off is Mars from the real sky at its worst? Why did Copernicus's simple circles not fit the sky better than Ptolemy's epicycles, even though the Sun really is at the center? (Hint: what shape is Mars's real orbit?)
-2. Choose Earth held still (Tycho). Mars traces a loop around Earth. How does this loop compare with Ptolemy's epicycle? Galileo's observation of Venus ruled out Ptolemy's model. Did it rule out Tycho's? Explain.
+1. Choose "Copernicus's circles miss" and press Play to run through the close opposition of 2020, watching the Off from the real sky readout. How far off is Mars from the real sky at its worst? Why did Copernicus's simple circles not fit the sky better than Ptolemy's epicycles, even though the Sun really is at the center? (Hint: what shape is Mars's real orbit?)
+2. Choose "Earth held still (Tycho)". Mars traces a loop around Earth. How does this loop compare with Ptolemy's epicycle? Galileo's observation of Venus ruled out Ptolemy's model. Did it rule out Tycho's? Explain.
 
 ## Uncertainty
 

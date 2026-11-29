@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§10.1 to 10.7 and 11.1 to 11
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Wrench; Door: push near the hinge; Rolling race; Mass doesn't matter; Rolling wheel: cycloid; Ball thrown without spin; Backspin: it comes back; Yo-yo against a dropped one; Paper roll unwinding; Unwinding cylinder: ⅔g; Skater; Seesaw; Clay hits a pinned rod; Sweet spot: no push from the pin; Free rod: it spins and drifts; Bouncy ball off a rod; Disk dropped on a spinning disk.
+**Setups in the demo:** "Wrench"; "Door: push near the hinge"; "Rolling race"; "Mass doesn't matter"; "Rolling wheel: cycloid"; "Ball thrown without spin"; "Backspin: it comes back"; "Yo-yo against a dropped one"; "Paper roll unwinding"; "Unwinding cylinder: ⅔g"; "Skater"; "Seesaw"; "Clay hits a pinned rod"; "Sweet spot: no push from the pin"; "Free rod: it spins and drifts"; "Bouncy ball off a rod"; "Disk dropped on a spinning disk".
 
 **Using the demo.**
 
@@ -65,8 +65,8 @@ Predict each result before reading the demonstration. Compare torque at two forc
 **Using the virtual apparatus.**
 
 1. Torque: from the 20 N, 0.80 m push, change one thing at a time (Force F, Push point r, from the pivot, then Angle θ between r and F, for example 30°) and write each Torque τ = r⊥F in the Torque row of the first Data table.
-2. Rolling: press the Rolling race setup, write the Incline angle $$\beta$$ and Ramp length $$D$$, press Race, and copy a (m/s²) and t (s) for at least three shapes from Race results into the Rolling row.
-3. Skater: press the Skater setup and write L = Iω and Rotational KE ½Iω² from the Angular momentum panel. Press Pull in, wait until the masses stop moving, and write both again in the Spinner row.
+2. Rolling: press the "Rolling race" setup, write the Incline angle $$\beta$$ and Ramp length $$D$$, press Race, and copy a (m/s²) and t (s) for at least three shapes from Race results into the Rolling row.
+3. Skater: press the "Skater" setup and write L = Iω and Rotational KE ½Iω² from the Angular momentum panel. Press Pull in, wait until the masses stop moving, and write both again in the Spinner row.
 4. The demo has no Record reading button here: copy every value by hand. Show data table lists the plotted values if you need them.
 
 **Skid, then roll.** Press Floor under Scene and Solid sphere under Launch on a level floor. Set Radius R to 11 cm, Mass m to 7.0 kg, Kinetic friction μk to 0.20 and Launch speed v₀ to 3.00 m/s. Set Launch spin, as rim speed ω₀R to −3.00, 0 and 3.00 m/s in turn, press Launch, and copy Rolls from t = and Rolling speed (v₀ + kω₀R)/(1 + k) from the Skid, then roll panel.

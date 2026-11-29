@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §15.4 (small angle pendulums; 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Normal mode 1; Normal mode 2; Double pendulum chaos; Butterfly effect: 100 copies; Poincaré section. These are in the **Double pendulum** scene of the Pendulums demo (the link above opens it); the **Exact period** scene has the simple pendulum at any amplitude, and the **Photogate lab** scene goes with the Measuring Gravity with a Pendulum worksheet.
+**Setups in the demo:** "Normal mode 1"; "Normal mode 2"; "Double pendulum chaos"; "Butterfly effect: 100 copies"; "Poincaré section". These are in the **Double pendulum** scene of the Pendulums demo (the link above opens it); the **Exact period** scene has the simple pendulum at any amplitude, and the **Photogate lab** scene goes with the Measuring Gravity with a Pendulum worksheet.
 
 **Using the demo.**
 
@@ -55,7 +55,7 @@ There is no physical apparatus. A real double pendulum swings fast and unpredict
 
 ## Procedure
 
-Keep both masses at 1.00 kg and $$g$$ at Earth's value throughout. Press the **Normal mode 1** setup (both masses 1.00 kg, both rods 1.00 m), open the **Small oscillations** fold, tick **Blind** there (it hides the predicted frequencies and periods until you have worked them out) and set the **Mode amplitude, larger angle** slider to 2°. Set a rod length with the **Upper rod L₁** and **Lower rod L₂** sliders: drag close, then fine tune with the arrow keys (0.01 m a press).
+Keep both masses at 1.00 kg and $$g$$ at Earth's value throughout. Press the **"Normal mode 1"** setup (both masses 1.00 kg, both rods 1.00 m), open the **Small oscillations** fold, tick **Blind** there (it hides the predicted frequencies and periods until you have worked them out) and set the **Mode amplitude, larger angle** slider to 2°. Set a rod length with the **Upper rod L₁** and **Lower rod L₂** sliders: drag close, then fine tune with the arrow keys (0.01 m a press).
 
 **Part 1: mode 1.** For each $$L$$ = 0.50, 1.00 and 2.00 m: (1) set both rods to $$L$$, (2) press the **Mode 1** button in the Small oscillations fold (this starts the mode again after the change of length), (3) wait until the **Measured θ₁ period** readout under Measurements shows a time, which takes a few swings, then (4) press **Record reading** under Readings. Press **Export to worksheet**, then **Clear**.
 
@@ -63,7 +63,7 @@ Keep both masses at 1.00 kg and $$g$$ at Earth's value throughout. Press the **N
 
 **Part 3: how small is small?** With both rods 1.00 m long, record the mode 2 period at mode amplitudes of 2° and 24°: set the **Mode amplitude, larger angle** slider, press **Mode 2**, wait for the measured period and record. Export these, then press **Clear**.
 
-**Part 4: separation.** Press the **Double pendulum chaos** setup (both rods 1.00 m, released from rest at 130° and 130°), open the **Copies and separation** fold and set **Number of copies** to 2. Record the time for copy 1 to reach $$d = 0.1$$ for start differences $$\delta$$ of $$10^{-6}$$ to $$10^{-3}$$ rad, every half power of ten (seven values), set with the **Start difference δ, upper rod** slider (each arrow key press is a quarter power of ten, so two presses per value). Changing $$\delta$$ starts the run again; let it run until the **Copy 1 reaches d = 0.1** readout shows a time, then press **Record reading**. Note the **λ estimate** readout when its **after** readout reaches about 20 s on the last run. Export these, then press **Clear**. On the first run, at $$\delta = 10^{-6}$$ rad, also watch the two copies in the picture; that run's time goes in your answer to Question 1.
+**Part 4: separation.** Press the **"Double pendulum chaos"** setup (both rods 1.00 m, released from rest at 130° and 130°), open the **Copies and separation** fold and set **Number of copies** to 2. Record the time for copy 1 to reach $$d = 0.1$$ for start differences $$\delta$$ of $$10^{-6}$$ to $$10^{-3}$$ rad, every half power of ten (seven values), set with the **Start difference δ, upper rod** slider (each arrow key press is a quarter power of ten, so two presses per value). Changing $$\delta$$ starts the run again; let it run until the **Copy 1 reaches d = 0.1** readout shows a time, then press **Record reading**. Note the **λ estimate** readout when its **after** readout reaches about 20 s on the last run. Export these, then press **Clear**. On the first run, at $$\delta = 10^{-6}$$ rad, also watch the two copies in the picture; that run's time goes in your answer to Question 1.
 
 ## Data
 

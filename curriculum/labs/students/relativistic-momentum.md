@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§5.8 and 5.9. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Electron, steady force (the Steady force view, the subject of this worksheet); Rocket fires a probe, Rocket fires light and Mystery rocket (the velocity worksheet); Bertozzi's electrons and Mystery particle (the energy worksheet).
+**Setups in the demo:** "Electron, steady force" (the Steady force view, the subject of this worksheet); "Rocket fires a probe", "Rocket fires light" and "Mystery rocket" (the velocity worksheet); "Bertozzi's electrons" and "Mystery particle" (the energy worksheet).
 
 **Using the demo.**
 
@@ -53,7 +53,7 @@ None for the virtual apparatus. Real accelerating fields of megavolts per meter 
 
 ## Procedure
 
-**Electron.** Start with the Electron, steady force setup (electron, Field strength E at 1.0 MV/m). Press **Record reading** at t = 0, then press **Step** (0.5 ns a press, as the line under the controls says) and Record reading after each press, up to 10 ns (21 readings). Record reading stores the time, distance and speed. Press Export to worksheet before you clear the readings.
+**Electron.** Start with the "Electron, steady force" setup (electron, Field strength E at 1.0 MV/m). Press **Record reading** at t = 0, then press **Step** (0.5 ns a press, as the line under the controls says) and Record reading after each press, up to 10 ns (21 readings). Record reading stores the time, distance and speed. Press Export to worksheet before you clear the readings.
 
 **Proton.** Press Clear, choose Proton in the **Particle** menu and set the **Field strength E** slider to 10.0 MV/m. Do the same: Step moves 100 ns a press here, so record at t = 0 and after every press until the run stops by itself (about 19 readings). Press Export to worksheet; this run goes into a new copy of the table.
 

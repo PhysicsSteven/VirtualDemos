@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§8.1, 8.4, 8.5 and 10.5. Acc
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Pull apart, connected; Pull apart, isolated; Slide in a dielectric; Water dielectric; Series and parallel; Energy in the field; Spherical capacitor; Sparks in air; Puncture a solid.
+**Setups in the demo:** "Pull apart, connected"; "Pull apart, isolated"; "Slide in a dielectric"; "Water dielectric"; "Series and parallel"; "Energy in the field"; "Spherical capacitor"; "Sparks in air"; "Puncture a solid".
 
 **Using the demo.**
 
@@ -60,11 +60,11 @@ Discharge real capacitors through a suitable resistor before handling them. Obse
 
 **Inside the dielectric (§8.5).** In the One capacitor view, open the Inside the dielectric (molecular model) panel. Pick Water: polar and then Benzene: nonpolar, and set the Field of the free charge E₀ slider to about 10 kV/m, 100 kV/m and 1 MV/m, read $$\kappa$$, the field inside, the free and bound charge densities and the average dipole per molecule (for water also the average alignment, for benzene the shift of the electron cloud). These readings are not part of the Data table; record them in your answer to Analysis 1. Copy water's Average alignment ⟨cos θ⟩ at about 1 MV/m into your answer to Question 3 as well (read it with Blind off, like the other molecular readouts; 1 would mean every molecule lined up with the field).
 
-**Spherical capacitor.** Measure the capacitance of concentric spheres with air between them for at least six pairs of radii (the Spherical capacitor setup; Inner radius a and Outer radius b sliders; press Record reading for each pair): first change $$a$$ from 2 to 7 cm with $$b = 10.0$$ cm, then change $$b$$ with $$a = 3.0$$ cm. Any supply voltage below breakdown will do, because $$C$$ does not depend on $$V$$.
+**Spherical capacitor.** Measure the capacitance of concentric spheres with air between them for at least six pairs of radii (the "Spherical capacitor" setup; Inner radius a and Outer radius b sliders; press Record reading for each pair): first change $$a$$ from 2 to 7 cm with $$b = 10.0$$ cm, then change $$b$$ with $$a = 3.0$$ cm. Any supply voltage below breakdown will do, because $$C$$ does not depend on $$V$$.
 
-**Breakdown.** In the Sparks in air setup, with $$b = 10.0$$ cm and air in the gap, set $$a$$ to 2, 3, 4, 5, 6 and 7 cm in turn. For each, raise the Supply voltage V<sub>s</sub> slider until the gap sparks, wait for at least one spark, and press Record reading (it stores the voltage at the last spark). Then open Puncture a solid to put paper in a 1 mm gap and see what a spark does to a solid.
+**Breakdown.** In the "Sparks in air" setup, with $$b = 10.0$$ cm and air in the gap, set $$a$$ to 2, 3, 4, 5, 6 and 7 cm in turn. For each, raise the Supply voltage V<sub>s</sub> slider until the gap sparks, wait for at least one spark, and press Record reading (it stores the voltage at the last spark). Then open Puncture a solid to put paper in a 1 mm gap and see what a spark does to a solid.
 
-**Using the virtual apparatus.** Keep Blind on (tick Blind: hide predictions and answers under Lab) while you measure. For the molecular model, work in the One capacitor view and open the Inside the dielectric (molecular model) panel. For the spheres, switch modes to Spherical (Spherical capacitor setup) and send the radius scans and the breakdown scan to the worksheet as separate series: press Export to worksheet after each, then Clear, so they fill the Spheres table. Use Sparks in air for breakdown and Puncture a solid for the paper.
+**Using the virtual apparatus.** Keep Blind on (tick Blind: hide predictions and answers under Lab) while you measure. For the molecular model, work in the One capacitor view and open the Inside the dielectric (molecular model) panel. For the spheres, switch modes to Spherical ("Spherical capacitor" setup) and send the radius scans and the breakdown scan to the worksheet as separate series: press Export to worksheet after each, then Clear, so they fill the Spheres table. Use "Sparks in air" for breakdown and Puncture a solid for the paper.
 
 ## Data
 

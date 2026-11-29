@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Count craters: Southern highlands, Northern plains, Tharsis lava plains, Olympus Mons caldera (Mars), five lunar surfaces and a Mystery surface. Make a crater: Meteor Crater, Tycho, Copernicus, Chicxulub, Mead, Orientale, Caloris, Hellas, a 500 m asteroid. Cooling: Just formed, When the lunar maria erupted, Today.
+**Setups in the demo:** Count craters: "Southern highlands", "Northern plains", "Tharsis lava plains", "Olympus Mons caldera" (Mars), five lunar surfaces and a "Mystery surface". Make a crater: Meteor Crater, Tycho, Copernicus, Chicxulub, Mead, Orientale, Caloris, Hellas, a 500 m asteroid. Cooling: "Just formed", "When the lunar maria erupted", "Today".
 
 **Using the demo.**
 
@@ -47,7 +47,7 @@ No hazards in the virtual lab.
 
 **Part 1: dating Mars.** (1) In Count craters, choose each of these Martian setups in turn: Southern highlands, Northern plains, Tharsis lava plains and Olympus Mons caldera. Leave Count craters at least this wide where the setup puts it. (2) In the Flat view, click every crater at least as wide as the purple circle whose center lies inside the square (click again to unmark; Craters you marked counts them), then press Record reading. (3) After all four, press Export to worksheet (the first Data table), then Clear.
 
-**Part 2: the same asteroid on Mars and the Moon.** (1) In Make a crater, choose the setup A 500 m asteroid (Moon) (Dense rock, 3000 kg/m³, at 45°) and set the Asteroid diameter L slider to 1 km (its readout shows 1.00 km). (2) Choose Mars as the Target: Speed v jumps to 10 km/s. Press Record reading. (3) Set Speed v to 18 km/s and record. (4) Choose Moon as the Target (Speed v stays at 18 km/s) and record. The crater redraws as soon as you change a setting; if you press Drop it, wait for the crater to finish forming before you record. (5) Press Export to worksheet (the second Data table), then Clear.
+**Part 2: the same asteroid on Mars and the Moon.** (1) In Make a crater, choose the setup "A 500 m asteroid (Moon)" (Dense rock, 3000 kg/m³, at 45°) and set the Asteroid diameter L slider to 1 km (its readout shows 1.00 km). (2) Choose Mars as the Target: Speed v jumps to 10 km/s. Press Record reading. (3) Set Speed v to 18 km/s and record. (4) Choose Moon as the Target (Speed v stays at 18 km/s) and record. The crater redraws as soon as you change a setting; if you press Drop it, wait for the crater to finish forming before you record. (5) Press Export to worksheet (the second Data table), then Clear.
 
 **Part 3: Mars cooling.** In Cooling, set the Time since the planets formed slider to 0.50, 1.00, 2.00 and 4.50 Gyr in turn (drag close, then use the arrow keys) and press Record reading at each. Each reading adds one row for each of the Moon, Mars and Earth; keep them all. Press Export to worksheet (the third Data table).
 
@@ -92,7 +92,7 @@ No hazards in the virtual lab.
 For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
 {: .ws-assigned}
 
-A count of N craters is uncertain by about √N. For your count on the Olympus Mons caldera, work out √N and the age the clock gives for N + √N and N − √N craters. Do this right after you record that count, before you choose the next surface, or choose Olympus Mons caldera again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. The Martian clock itself is uncertain by up to about a factor of 2 for young surfaces and by a few hundred million years for old ones. Which matters more for the Olympus Mons caldera, the counting or the clock? Which for the southern highlands?
+A count of N craters is uncertain by about √N. For your count on the Olympus Mons caldera, work out √N and the age the clock gives for N + √N and N − √N craters. Do this right after you record that count, before you choose the next surface, or choose "Olympus Mons caldera" again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. The Martian clock itself is uncertain by up to about a factor of 2 for young surfaces and by a few hundred million years for old ones. Which matters more for the Olympus Mons caldera, the counting or the clock? Which for the southern highlands?
 
 ## What to hand in
 

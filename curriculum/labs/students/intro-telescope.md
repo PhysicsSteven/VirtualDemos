@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Magnifier; Compound microscope; Keplerian telescope; Galilean telescope; Terrestrial telescope; Start from scratch.
+**Setups in the demo:** "Magnifier"; "Compound microscope"; "Keplerian telescope"; "Galilean telescope"; "Terrestrial telescope"; "Start from scratch".
 
 **Using the demo.**
 
@@ -45,9 +45,9 @@ Never look at the Sun through a telescope, binoculars or a camera without a prop
 
 To change a part, click it on the rail (or in the list of parts under Build); to type an exact value, click the number beside a slider.
 
-**Part 1. Magnification.** Choose the Keplerian telescope, which looks at the full Moon. Set Eye pupil diameter to 7 mm, its size at night. Record a reading (the 5 cm eyepiece). Then (1) click the eyepiece and set Focal length to 2.5 cm; (2) set Eyepiece: position z to 52.5 cm, which is f₁ + f₂ behind the objective (the final image is then at infinity); (3) press Put it at the exit pupil; (4) record a reading. Do the same with a 4.0 cm eyepiece at position z = 54.0 cm. As you go, watch the Exit pupil and Image brightness readouts (for Question 2). Export the three readings to the worksheet, then press Clear.
+**Part 1. Magnification.** Choose the "Keplerian telescope", which looks at the full Moon. Set Eye pupil diameter to 7 mm, its size at night. Record a reading (the 5 cm eyepiece). Then (1) click the eyepiece and set Focal length to 2.5 cm; (2) set Eyepiece: position z to 52.5 cm, which is f₁ + f₂ behind the objective (the final image is then at infinity); (3) press Put it at the exit pupil; (4) record a reading. Do the same with a 4.0 cm eyepiece at position z = 54.0 cm. As you go, watch the Exit pupil and Image brightness readouts (for Question 2). Export the three readings to the worksheet, then press Clear.
 
-**Part 2. Light gathering.** Choose the Keplerian telescope again and check that Eye pupil diameter is still 7 mm. Keeping the 5 cm eyepiece, click the objective and record a reading with its Clear diameter D set to 2, 3, 4, 5, 6 and 7 cm (six readings). Export them to the worksheet.
+**Part 2. Light gathering.** Choose the "Keplerian telescope" again and check that Eye pupil diameter is still 7 mm. Keeping the 5 cm eyepiece, click the objective and record a reading with its Clear diameter D set to 2, 3, 4, 5, 6 and 7 cm (six readings). Export them to the worksheet.
 
 ## Data
 

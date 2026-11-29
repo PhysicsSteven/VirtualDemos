@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §1.5, with §§2.2–2.3 for t
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Heat a crystal; Higher pressure (Atoms view, this worksheet); Cool a vapor (Atoms view); Ice to steam; Boil ethanol (Beaker view, the first worksheet).
+**Setups in the demo:** "Heat a crystal"; "Higher pressure" (Atoms view, this worksheet); "Cool a vapor" (Atoms view); "Ice to steam"; "Boil ethanol" (Beaker view, the first worksheet).
 
 **Using the demo.**
 
@@ -50,9 +50,9 @@ The molar heat capacity is $$C = dQ/dT$$. For a classical solid, each atom vibra
 
 ## Procedure
 
-**Crystal to vapor.** In the Atoms view, press the Heat a crystal button under Setups, then Play. Press Record reading on the Heat added Q readout about every 0.2 kJ/mol while the solid warms (up to 1 kJ/mol), every 0.1 kJ/mol while the Temperature T readout holds still, and about every 0.4 kJ/mol where it climbs steadily; run until the Solid · liquid · vapor readout shows all vapor. You can pause with the Play button (it reads Pause while running) before each reading. Each row stores Heat added Q, Temperature T, Bond energy U and the three phase shares. Watch the bonds and the phase shares as you go, and note what the atoms look like on each part of the curve. Halfway across the boiling plateau, pause, and with Color atoms by set to Speed, compare the colors of the atoms in the liquid with those in the vapor above it, and note the Kinetic energy readout there and once more near the end of the plateau; Question 1 asks what you saw. Press Export to worksheet to send the readings to the first copy of the Data table, then press Clear.
+**Crystal to vapor.** In the Atoms view, press the "Heat a crystal" button under Setups, then Play. Press Record reading on the Heat added Q readout about every 0.2 kJ/mol while the solid warms (up to 1 kJ/mol), every 0.1 kJ/mol while the Temperature T readout holds still, and about every 0.4 kJ/mol where it climbs steadily; run until the Solid · liquid · vapor readout shows all vapor. You can pause with the Play button (it reads Pause while running) before each reading. Each row stores Heat added Q, Temperature T, Bond energy U and the three phase shares. Watch the bonds and the phase shares as you go, and note what the atoms look like on each part of the curve. Halfway across the boiling plateau, pause, and with Color atoms by set to Speed, compare the colors of the atoms in the liquid with those in the vapor above it, and note the Kinetic energy readout there and once more near the end of the plateau; Question 1 asks what you saw. Press Export to worksheet to send the readings to the first copy of the Data table, then press Clear.
 
-**Higher pressure.** Press the Higher pressure button (28 atm on the piston) and Play. Record readings across the boiling plateau, the second place the temperature holds still, and press Export to worksheet to send them to a second copy of the table.
+**Higher pressure.** Press the "Higher pressure" button (28 atm on the piston) and Play. Record readings across the boiling plateau, the second place the temperature holds still, and press Export to worksheet to send them to a second copy of the table.
 
 ## Data
 

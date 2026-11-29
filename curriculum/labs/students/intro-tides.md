@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Total pull vs tidal pull; Two bulges; A day at the beach; Spring and neap; Moon closer (1/d³); Sun vs Moon.
+**Setups in the demo:** "Total pull vs tidal pull"; "Two bulges"; "A day at the beach"; "Spring and neap"; "Moon closer (1/d³)"; "Sun vs Moon".
 
 **Using the demo.**
 
@@ -46,7 +46,7 @@ No hazards in the virtual lab. At a real beach, check the tide table before walk
 
 **Part 2: the Moon and the Sun.** (1) Press Real distance (384,400 km) again and switch to the Ocean bulges view. (2) Write down the Moon's tide and Sun's tide readouts in the notes (with the Sun's tide left out, its readout shows the height in brackets after "off"). (3) Check Include the Sun's tide. (4) Set the Days since new moon slider to 0, 7.38, 14.77 and 22.15 days in turn (its readout shows 0.0 d, 7.4 d, 14.8 d and 22.2 d; moving it pauses the clock), and write the Range today readout in the Day's range column of the second table.
 
-**Part 3: the timing.** (1) Choose the setup A day at the beach: it leaves out the Sun's tide and runs the city's clock. (2) Write down the time shown under Next high tide ("at" a clock time). (3) Each time that high tide passes, the readout moves on to the next one: write it down too, until you have the times of three high tides in a row in the notes. Press Pause if it goes too fast.
+**Part 3: the timing.** (1) Choose the setup "A day at the beach": it leaves out the Sun's tide and runs the city's clock. (2) Write down the time shown under Next high tide ("at" a clock time). (3) Each time that high tide passes, the readout moves on to the next one: write it down too, until you have the times of three high tides in a row in the notes. Press Pause if it goes too fast.
 
 ## Data
 

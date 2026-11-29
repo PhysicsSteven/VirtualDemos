@@ -8,7 +8,7 @@ Textbook: OpenStax *College Physics 2e*, §11.8 (cohesion and adhesion in liquid
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Used here:** the **Capillary tubes** experiment (chosen above the picture) and its setups **Water climbs thin tubes**, **Mercury sinks in glass**, **Water in a waxed tube** and **Glycerin: slow climb**.
+**Used here:** the **Capillary tubes** experiment (chosen above the picture) and its setups **"Water climbs thin tubes"**, **"Mercury sinks in glass"**, **"Water in a waxed tube"** and **"Glycerin: slow climb"**.
 
 **Using the demo.**
 
@@ -67,15 +67,15 @@ None for the virtual apparatus. Real mercury is toxic and its vapor is harmful: 
 
 **Part 1: height against radius.**
 
-1. Press the setup **Water climbs thin tubes**: water at 20 °C in glass tubes of radius 0.25 mm, 0.50 mm and 1.00 mm. It sets Time back to 1/4 speed; set it to **10 times faster** again.
+1. Press the setup **"Water climbs thin tubes"**: water at 20 °C in glass tubes of radius 0.25 mm, 0.50 mm and 1.00 mm. It sets Time back to 1/4 speed; set it to **10 times faster** again.
 2. Press **Play**. Water climbs all three tubes. Wait until the run stops by itself (the button reads Play again): every column has then reached its final height. Press **Record reading**. Three rows appear, one per tube.
 3. Set **Narrowest tube radius r** to 100 μm (the value beside the slider reads 100 μm; click the slider and use the arrow keys). Changing the radius resets the tubes. Press **Play**, wait until the run stops (about 11 s on the screen), and press **Record reading**.
 4. Do the same with the radius set to 150 μm.
 5. Press **Export to worksheet**: the nine rows fill Table 1 (reading, tube, $$r$$, $$1/r$$ and $$h$$).
 
-**Part 2: height against contact angle.** Press the setup **Water climbs thin tubes** again (this puts the radius back to 0.25 mm), and set Time to **10 times faster**. Tick **Set the contact angle myself** in the set up card. For each angle 0°, 30°, 60°, 90°, 120° and 150°: set **Contact angle θ** (click the slider and use the arrow keys), press **Play**, wait until the run stops, and copy the readout **Height now, tube r (250 μm)** into Table 2, in mm (the readout switches between cm and mm). Work out $$\cos\theta$$ for each row. Don't record or export these: you type Table 2 yourself.
+**Part 2: height against contact angle.** Press the setup **"Water climbs thin tubes"** again (this puts the radius back to 0.25 mm), and set Time to **10 times faster**. Tick **Set the contact angle myself** in the set up card. For each angle 0°, 30°, 60°, 90°, 120° and 150°: set **Contact angle θ** (click the slider and use the arrow keys), press **Play**, wait until the run stops, and copy the readout **Height now, tube r (250 μm)** into Table 2, in mm (the readout switches between cm and mm). Work out $$\cos\theta$$ for each row. Don't record or export these: you type Table 2 yourself.
 
-**Part 3: mercury and wax (predict, observe, explain).** With **Blind** still ticked, press the setup **Mercury sinks in glass** (the tick for your own angle is cleared: the angle is now the book's). Before pressing Play, look at your prediction in Before the lab 3. Press **Play** and watch the mercury and its surface in the narrowest tube. Copy **Height now, tube r (250 μm)** into Table 3, with $$\gamma$$ and $$\rho$$ from the Readouts. Then press the setup **Water in a waxed tube**, press **Play**, and do the same.
+**Part 3: mercury and wax (predict, observe, explain).** With **Blind** still ticked, press the setup **"Mercury sinks in glass"** (the tick for your own angle is cleared: the angle is now the book's). Before pressing Play, look at your prediction in Before the lab 3. Press **Play** and watch the mercury and its surface in the narrowest tube. Copy **Height now, tube r (250 μm)** into Table 3, with $$\gamma$$ and $$\rho$$ from the Readouts. Then press the setup **"Water in a waxed tube"**, press **Play**, and do the same.
 
 ## Data
 
@@ -113,8 +113,8 @@ None for the virtual apparatus. Real mercury is toxic and its vapor is harmful: 
 
 1. Mercury in glass (Part 3). Did it climb or sink, and by how much? Compare with your prediction in Before the lab 3. Explain with forces why it sinks, and describe the shape of its surface in the tube compared with water's. Why is the effect smaller than water's, though mercury's surface tension is more than six times larger?
 2. Trees. A xylem tube in a tree has a radius of about 2.50 × 10⁻⁵ m. Use your slope from Analysis 1 (that is, $$h \times r$$ for water in glass) to find how high water can climb such a tube, and what radius would lift it 100 m, to the top of a redwood. Can capillary action alone lift water to the top of a tall tree?
-3. Height and time. Untick **Blind** and press the setup **Water climbs thin tubes**: note the readout **Time to 90% of the way, tube r**. Then press **Glycerin: slow climb** (glycerin: $$\gamma$$ = 0.0631 N/m, $$\rho$$ = 1260 kg/m³, about 1500 times as viscous as water; Time runs 100 times faster). First work out how high glycerin climbs in the 0.25 mm tube, then press **Play** and check. Which property of the liquid sets the final height, and which sets how long it takes to get there?
-4. Soap lowers water's surface tension to 0.0370 N/m; the demo keeps its density at 1000 kg/m³ and its contact angle on glass at 0°. Using your slope from Analysis 1, predict the height of soapy water in the 0.25 mm glass tube. Then press **Water climbs thin tubes**, choose **Soapy water** under **Liquid**, press **Play** and check. Does soap help or hinder water climbing a clean glass tube?
+3. Height and time. Untick **Blind** and press the setup **"Water climbs thin tubes"**: note the readout **Time to 90% of the way, tube r**. Then press **"Glycerin: slow climb"** (glycerin: $$\gamma$$ = 0.0631 N/m, $$\rho$$ = 1260 kg/m³, about 1500 times as viscous as water; Time runs 100 times faster). First work out how high glycerin climbs in the 0.25 mm tube, then press **Play** and check. Which property of the liquid sets the final height, and which sets how long it takes to get there?
+4. Soap lowers water's surface tension to 0.0370 N/m; the demo keeps its density at 1000 kg/m³ and its contact angle on glass at 0°. Using your slope from Analysis 1, predict the height of soapy water in the 0.25 mm glass tube. Then press **"Water climbs thin tubes"**, choose **Soapy water** under **Liquid**, press **Play** and check. Does soap help or hinder water climbing a clean glass tube?
 
 ## Uncertainty
 

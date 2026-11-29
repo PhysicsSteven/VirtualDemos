@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§16.1–16.3, 16.5, 16.6 and
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Two waves make a standing wave; Harmonics of a string; Find the resonances; Pluck at the middle; Beats; Two pulses pass through each other. The demo opens on Two waves make a standing wave. This handout uses Find the resonances (the **String** view with **Driven** chosen) and Beats (the **Beats** view).
+**Setups in the demo:** "Two waves make a standing wave"; "Harmonics of a string"; "Find the resonances"; "Pluck at the middle"; "Beats"; "Two pulses pass through each other". The demo opens on "Two waves make a standing wave". This handout uses "Find the resonances" (the **String** view with **Driven** chosen) and "Beats" (the **Beats** view).
 
 **Using the demo.**
 
@@ -43,7 +43,7 @@ $$f_n=\frac{n}{2L}\sqrt{\frac{T}{\mu}},\qquad n=1,2,3,\ldots.$$
 
 The standing wave has $$n$$ antinodes. A graph of $$f_n$$ against $$n$$ should be approximately linear, with slope $$v/(2L)$$. This ideal relation assumes uniform tension and density, small transverse displacement and fixed endpoints.
 
-**Beats** (§17.6). Two tones of equal amplitude and close frequencies $$f_1$$ and $$f_2$$ add to
+**"Beats"** (§17.6). Two tones of equal amplitude and close frequencies $$f_1$$ and $$f_2$$ add to
 
 $$y = A\cos(2\pi f_1 t) + A\cos(2\pi f_2 t) = \left[2A\cos\left(2\pi\,\frac{f_1 - f_2}{2}\,t\right)\right]\cos\left(2\pi\,\frac{f_1 + f_2}{2}\,t\right).$$
 
@@ -66,11 +66,11 @@ On a real vibrating string bench, secure the string and hanging masses, keep han
 
 ## Procedure
 
-**Harmonic scan.** Choose the Find the resonances setup (String view, Driven: L = 0.648 m, T = 70 N, μ = 6.14 g/m). Find and record the first four resonance frequencies, counting antinodes to identify each harmonic. For each one: (1) change the Drive frequency f on the function generator under the picture with its Coarse knob (1 Hz a click) until the steady amplitude readout jumps up, or click the generator's display and type a frequency; (2) use the Fine knob (0.1 Hz a click) to find the largest steady amplitude, waiting a moment after each click for it to settle; (3) press Record reading and write the number of antinodes in the n column. Leave Quality factor Q of mode 1 at 30 throughout; the driver's amplitude is fixed. Record the frequency at the response maximum rather than assuming that a nearby rounded setting is exact. Press Export to worksheet, then Clear.
+**Harmonic scan.** Choose the "Find the resonances" setup (String view, Driven: L = 0.648 m, T = 70 N, μ = 6.14 g/m). Find and record the first four resonance frequencies, counting antinodes to identify each harmonic. For each one: (1) change the Drive frequency f on the function generator under the picture with its Coarse knob (1 Hz a click) until the steady amplitude readout jumps up, or click the generator's display and type a frequency; (2) use the Fine knob (0.1 Hz a click) to find the largest steady amplitude, waiting a moment after each click for it to settle; (3) press Record reading and write the number of antinodes in the n column. Leave Quality factor Q of mode 1 at 30 throughout; the driver's amplitude is fixed. Record the frequency at the response maximum rather than assuming that a nearby rounded setting is exact. Press Export to worksheet, then Clear.
 
 **Tension check.** Keep the same string and length. Measure the fundamental resonance, as above, at three tensions set with the Tension T slider (for example 35, 70 and 140 N). Export to worksheet (a new copy of the table), then Clear. Test whether $$f_1^2$$ is proportional to $$T$$.
 
-**Beats.** Choose the Beats setup (Frequency f₁ = 440 Hz), press Play and tick Mystery tone: f₂ hidden; the strip shows a fixed 4 s stretch. Move the Frequency f₁ slider (1 Hz a step) until the beats are slowest, by ear (Sound on) or by eye. Then choose four whole number values of $$f_1$$, two below that point and two above it (for example 432, 434, 438 and 440 Hz), each giving between 3 and 25 quiet moments in the 4 s strip. For each, press Pause, count the quiet moments $$N$$, read the times of the first and last on the strip's t (s) axis, and find $$f_{\rm beat} = (N - 1)/(t_N - t_1)$$ as in the Background. Write them in the Beats table. Untick Mystery tone to reveal $$f_2$$ only after the analysis.
+**Beats.** Choose the "Beats" setup (Frequency f₁ = 440 Hz), press Play and tick Mystery tone: f₂ hidden; the strip shows a fixed 4 s stretch. Move the Frequency f₁ slider (1 Hz a step) until the beats are slowest, by ear (Sound on) or by eye. Then choose four whole number values of $$f_1$$, two below that point and two above it (for example 432, 434, 438 and 440 Hz), each giving between 3 and 25 quiet moments in the 4 s strip. For each, press Pause, count the quiet moments $$N$$, read the times of the first and last on the strip's t (s) axis, and find $$f_{\rm beat} = (N - 1)/(t_N - t_1)$$ as in the Background. Write them in the Beats table. Untick Mystery tone to reveal $$f_2$$ only after the analysis.
 
 ## Data
 

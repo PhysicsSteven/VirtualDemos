@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §26.5 (the expanding universe), §29.1 and �
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Our universe; Just barely: matter only; Big Crunch; Big Freeze, slowing; Big Rip; No Big Bang; Matter against dark energy at z = 2 (these use the Expansion view); 1998: speeding up and Fainter means farther (the Supernovae view); Triangle on a globe and Flat: the hot spots (the Shape of space view); How it ends, The crunch, step by step and The rip, step by step (the Endings view). This worksheet uses **Our universe**, **Just barely: matter only**, **Big Crunch**, **Triangle on a globe** and **Fainter means farther**.
+**Setups in the demo:** "Our universe"; "Just barely: matter only"; "Big Crunch"; "Big Freeze, slowing"; "Big Rip"; "No Big Bang"; "Matter against dark energy at z = 2" (these use the Expansion view); "1998: speeding up" and "Fainter means farther" (the Supernovae view); "Triangle on a globe" and "Flat: the hot spots" (the Shape of space view); "How it ends", "The crunch, step by step" and "The rip, step by step" (the Endings view). This worksheet uses **Our universe**, **Just barely: matter only**, **Big Crunch**, **Triangle on a globe** and **Fainter means farther**.
 
 **Using the demo.**
 
@@ -41,7 +41,7 @@ the density that would just barely stop the expansion if there were nothing but 
 
 **Pulling and pushing.** Matter's gravity slows the expansion. Dark energy pushes it apart, and its push counts double (its negative pressure adds to its effect), so the expansion speeds up once dark energy is more than half of the matter density, a little before dark energy overtakes matter.
 
-**Shape and fate.** The total of the Ω's sets the shape of space: exactly 1 is **flat**, more than 1 is **closed** (like the surface of a globe, where a triangle's angles add to more than 180°), less than 1 is **open** (like a saddle). The possible endings are a **Big Crunch** (gravity wins, the expansion stops and everything falls back together), a **Big Freeze** (it expands forever, cools and fades) and a **Big Rip** (dark energy that grows tears apart galaxies, stars and atoms).
+**Shape and fate.** The total of the Ω's sets the shape of space: exactly 1 is **flat**, more than 1 is **closed** (like the surface of a globe, where a triangle's angles add to more than 180°), less than 1 is **open** (like a saddle). The possible endings are a **"Big Crunch"** (gravity wins, the expansion stops and everything falls back together), a **Big Freeze** (it expands forever, cools and fades) and a **"Big Rip"** (dark energy that grows tears apart galaxies, stars and atoms).
 
 **Supernovae.** A type Ia supernova gives off a known amount of light, so its brightness gives its distance: brightness falls as $$1/d^2$$, so a supernova that looks fainter than expected is farther away. At a given redshift the universe has stretched by the same factor $$1 + z$$; if that took a longer trip for the light, the stretching took longer, and the expansion was slower in the past than now. In 1998 two teams found distant supernovae fainter than a slowing universe allows: the expansion is speeding up (Nobel Prize, 2011).
 
@@ -60,7 +60,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Back in time.** The link opens the **Our universe** setup in the Expansion view, at t = 0.00 (today). Press **Record reading**. Press **−1 Gyr** twice, so the **Time t** readout says −2.00 Gyr, and record again. Keep going two steps at a time and record at −4, −6, −8, −10 and −12 Gyr (seven readings in all). Press **Export to worksheet**: the readings fill the first Data table. Write down the **Speeding up began** and **Dark energy overtook matter** readouts too; you need them in Analysis 2.
+**Part 1. Back in time.** The link opens the **"Our universe"** setup in the Expansion view, at t = 0.00 (today). Press **Record reading**. Press **−1 Gyr** twice, so the **Time t** readout says −2.00 Gyr, and record again. Keep going two steps at a time and record at −4, −6, −8, −10 and −12 Gyr (seven readings in all). Press **Export to worksheet**: the readings fill the first Data table. Write down the **Speeding up began** and **Dark energy overtook matter** readouts too; you need them in Analysis 2.
 
 **Part 2. Four universes.** For each setup below, read **Matter Ωm**, **Dark energy ΩΛ**, **Total Ω (with radiation)**, **Shape of space**, **Fate** and **Age today**, and type them into the Four universes table.
 
@@ -71,7 +71,7 @@ No hazards in the virtual lab.
 
 The last row is the universe of Before the lab 4. Look at the curve in the Expansion view and press **Play** to run it into the future: notice which way the curve bends and whether it ever turns over.
 
-**Part 3. Supernovae.** Press **Fainter means farther** (the Supernovae view, z = 0.50). Type into the Supernovae table **Distance DL, your universe**, **Distance DL, matter only** and **Brightness against matter only**. Then set **Compare at redshift z** to 1.00 and read them again for the second row.
+**Part 3. Supernovae.** Press **"Fainter means farther"** (the Supernovae view, z = 0.50). Type into the Supernovae table **Distance DL, your universe**, **Distance DL, matter only** and **Brightness against matter only**. Then set **Compare at redshift z** to 1.00 and read them again for the second row.
 
 ## Data
 

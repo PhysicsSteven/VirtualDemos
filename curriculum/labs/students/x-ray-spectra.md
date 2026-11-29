@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §8.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Copper tube, 30 kV; Below the K edge; Mystery target (these three use the X-ray tube view, the subject of this worksheet); Fill up to neon; Chromium breaks the rule (the shells and periodic table worksheet).
+**Setups in the demo:** "Copper tube, 30 kV"; "Below the K edge"; "Mystery target" (these three use the X-ray tube view, the subject of this worksheet); "Fill up to neon"; "Chromium breaks the rule" (the shells and periodic table worksheet).
 
 **Using the demo.**
 
@@ -54,15 +54,15 @@ No hazards in the virtual lab. Real X-ray tubes produce ionizing radiation and r
 
 ## Procedure
 
-**The spectrum.** The link opens Copper tube, 30 kV, with the spectrum plotted against Wavelength. Name the parts of the spectrum, and watch what happens as you move the Tube voltage V slider. Then open Lab and tick Blind (the checkbox that starts "Blind: hide the ionization graph") for the rest of the lab. To move the cursor, drag it on the spectrum, or click it and use the arrow keys (0.01 pm a step, Shift for 1 pm); the Cursor λ and Cursor E readouts show where it is.
+**The spectrum.** The link opens "Copper tube, 30 kV", with the spectrum plotted against Wavelength. Name the parts of the spectrum, and watch what happens as you move the Tube voltage V slider. Then open Lab and tick Blind (the checkbox that starts "Blind: hide the ionization graph") for the rest of the lab. To move the cursor, drag it on the spectrum, or click it and use the arrow keys (0.01 pm a step, Shift for 1 pm); the Cursor λ and Cursor E readouts show where it is.
 
 **The shortest wavelength.** Keep the copper target. For Tube voltage V at 10, 20, 30, 40 and 60 kV (0.5 kV a step), set the cursor at the shortest wavelength, where the spectrum starts to rise from zero, and press Record reading. As you go from 30 to 40 kV, watch the copper Kα pair as well. Then press Export to worksheet.
 
-**The K edge.** Pick Below the K edge (molybdenum at 15 kV). Raise the Tube voltage V from 15 kV one step (0.5 kV) at a time, and write down the lowest voltage at which the K lines appear. Nothing is recorded here.
+**The K edge.** Pick "Below the K edge" (molybdenum at 15 kV). Raise the Tube voltage V from 15 kV one step (0.5 kV) at a time, and write down the lowest voltage at which the K lines appear. Nothing is recorded here.
 
 **Moseley's law.** Press Clear under Readings and set the Tube voltage V to 80 kV. For each of titanium, copper, molybdenum, silver and tungsten, pick it in the Target menu, set the cursor on the Kα₁ peak and press Record reading. The Kα pair is the strongest pair of peaks; Kα₁ is the taller one, at the shorter wavelength (for the lighter elements the two merge into one peak, so use its top). Export to worksheet; it goes into a new copy of the table.
 
-**A mystery target.** Press Clear under Readings and pick Mystery target (it runs at 70 kV; don't press New mystery target in the middle). Record the Kα₁ peak and the Kβ₁ peak (the small peak at a shorter wavelength than the Kα pair). Export to worksheet for a third copy of the table.
+**A mystery target.** Press Clear under Readings and pick "Mystery target" (it runs at 70 kV; don't press New mystery target in the middle). Record the Kα₁ peak and the Kβ₁ peak (the small peak at a shorter wavelength than the Kα pair). Export to worksheet for a third copy of the table.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§5.1 to 5.5. Access for free
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Light cone basics; Relativity of simultaneity; Time dilation; Length contraction; Twin paradox; Causality.
+**Setups in the demo:** "Light cone basics"; "Relativity of simultaneity"; "Time dilation"; "Length contraction"; "Twin paradox"; "Causality".
 
 **Using the demo.**
 
@@ -55,13 +55,13 @@ None.
 
 Check Blind (under Moving observer S′) before you start. Record reading always records the event shown as Event under Selected, the last one you clicked.
 
-**A clock at rest in S.** Press the Time dilation scenario. Click the home worldline (the vertical line at $$x = 0$$) where the home clock reads 10 years to add an event at $$(ct, x) = (10\ \text{ly}, 0)$$; events snap to a 0.25 ly grid, so check that In S: (ct, x) under Selected reads (10.00, 0.00) and drag the event if not. Set the Speed β = v/c slider to each of $$\beta$$ = 0, 0.30, 0.60 and 0.90 and press Record reading (under Readings) at each. Press Export to worksheet, then Clear.
+**A clock at rest in S.** Press the "Time dilation" scenario. Click the home worldline (the vertical line at $$x = 0$$) where the home clock reads 10 years to add an event at $$(ct, x) = (10\ \text{ly}, 0)$$; events snap to a 0.25 ly grid, so check that In S: (ct, x) under Selected reads (10.00, 0.00) and drag the event if not. Set the Speed β = v/c slider to each of $$\beta$$ = 0, 0.30, 0.60 and 0.90 and press Record reading (under Readings) at each. Press Export to worksheet, then Clear.
 
-**Two events at the same time in S.** Press the Relativity of simultaneity scenario. Click event B, at $$(0, 4\ \text{ly})$$, so that Event under Selected shows B, and record it at the same four values of Speed β. Press Export to worksheet (a new copy of the table), then Clear.
+**Two events at the same time in S.** Press the "Relativity of simultaneity" scenario. Click event B, at $$(0, 4\ \text{ly})$$, so that Event under Selected shows B, and record it at the same four values of Speed β. Press Export to worksheet (a new copy of the table), then Clear.
 
-**Order of events.** Press the Causality scenario; A and B are selected, and the readouts under Selected compare them. Move Speed β until In S′: cΔt′, Δx′ shows cΔt′ = 0, and write down that β. Then click A and then C, slide β across its whole range from −0.95 to 0.95, and watch whether cΔt′ ever changes sign. Write your findings in the answer box below Analysis 4.
+**Order of events.** Press the "Causality" scenario; A and B are selected, and the readouts under Selected compare them. Move Speed β until In S′: cΔt′, Δx′ shows cΔt′ = 0, and write down that β. Then click A and then C, slide β across its whole range from −0.95 to 0.95, and watch whether cΔt′ ever changes sign. Write your findings in the answer box below Analysis 4.
 
-**Length.** Press the Length contraction scenario ($$\beta = 0.60$$, a rod 5 ly long in its own frame; the shaded strip is the rod). Click the two edges of the strip on the $$x$$ axis to add an event at each end at $$ct = 0$$ (check that In S shows ct = 0.00 for each), then click one and then the other: In S: cΔt, Δx under Selected gives the rod's length in S as Δx. Set Speed β to 0.80, drag the two events to the new edges at $$ct = 0$$ and read Δx again. Write the lengths below Analysis 5.
+**Length.** Press the "Length contraction" scenario ($$\beta = 0.60$$, a rod 5 ly long in its own frame; the shaded strip is the rod). Click the two edges of the strip on the $$x$$ axis to add an event at each end at $$ct = 0$$ (check that In S shows ct = 0.00 for each), then click one and then the other: In S: cΔt, Δx under Selected gives the rod's length in S as Δx. Set Speed β to 0.80, drag the two events to the new edges at $$ct = 0$$ and read Δx again. Write the lengths below Analysis 5.
 
 ## Data
 
@@ -76,7 +76,7 @@ Check Blind (under Moving observer S′) before you start. Record reading always
 1. Fill the (ct′)² and (x′)² columns. For the clock at rest in S, graph $$(ct')^2$$ (vertical) against $$(x')^2$$ (horizontal). Give the slope and the intercept. What is $$s^2$$, and what does $$\sqrt{s^2}$$ mean for this event?
 2. For each speed, find $$ct'/ct$$ and compare it with $$\gamma$$ from $$\beta$$. Find $$x'/ct'$$ as well. What does S′ say about the clock at rest in S: how fast does it move, and how long did its 10 years take?
 3. For event B, graph $$(ct')^2$$ against $$(x')^2$$. What are the slope and intercept, and what kind of separation is this? Is B simultaneous with O in S′? Which happens first for $$\beta > 0$$?
-4. At what speed are A and B of the Causality setup simultaneous? Compare with $$\beta = c\Delta t/\Delta x$$.
+4. At what speed are A and B of the "Causality" setup simultaneous? Compare with $$\beta = c\Delta t/\Delta x$$.
 5. How long is the rod in S at 0.6c and at 0.8c? Compare with $$L_0/\gamma$$.
 
 ## Questions

@@ -7,7 +7,7 @@ VDI18N.add('en', 'ws/ubv-colors', [
 "Star Colors Through U, B and V Filters | VirtualDemos",
 "Star Colors Through U, B and V Filters",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (blackbody radiation). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Setups in the demo:</strong> Human skin; Light bulb; Sun; Betelgeuse; Rigel; Cosmic background. This worksheet uses the <strong>U B V filters</strong> view (the switch above the chart).",
+"<strong>Setups in the demo:</strong> “Human skin”; “Light bulb”; “Sun”; “Betelgeuse”; “Rigel”; “Cosmic background”. This worksheet uses the <strong>U B V filters</strong> view (the switch above the chart).",
 "The chart shows the spectrum of an ideal blackbody from {#} to {#} nm, scaled to {#} at its highest point there, with the three standard astronomical filters drawn dashed: U (ultraviolet), B (blue) and V (visual, yellow green), each scaled to {#} at its peak. The shaded area under each filter is the light that filter lets through.",
 "Change the temperature with the temperature slider ({#} K to {#} K), the star setups, or the arrow keys on the chart ({#}% a press).",
 "The readouts give the color indexes B − V and U − B and the ratio of the light through B to the light through V.",

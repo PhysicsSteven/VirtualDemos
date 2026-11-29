@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §1.3 (Frequency, Frequency Tab
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** under Simulated lab readings, Pendulum: 25 hand timings; Lap times of a tiring runner; Decay counts in 10 s; Lab temperature (°C); and, under From the book, Hours worked per day (1.3); Exam scores (2.1); Distances to supermarkets (2.1); Soccer player heights (2.2); Consumer Price Index by month (2.2); Home prices (2.3); Emergency room ages (2.5); Baseball team ages (2.7).
+**Setups in the demo:** under Simulated lab readings, "Pendulum: 25 hand timings"; "Lap times of a tiring runner"; "Decay counts in 10 s"; "Lab temperature (°C)"; and, under From the book, "Hours worked per day (1.3)"; "Exam scores (2.1)"; "Distances to supermarkets (2.1)"; "Soccer player heights (2.2)"; "Consumer Price Index by month (2.2)"; "Home prices (2.3)"; "Emergency room ages (2.5)"; "Baseball team ages (2.7)".
 
 **Using the demo.**
 
@@ -18,7 +18,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §1.3 (Frequency, Frequency Tab
 - Under the graphs: the **Time series** (each value against its place in the order taken), the **Stemplot**, the **Frequency table**, **Percentiles**, the **Level of measurement** and the data list itself, which you can edit.
 - The Readouts list n, the **Mean x̄**, **Median**, **Mode**, **Standard deviation s**, **Smallest**, **Largest**, **Q1**, **Q3**, **IQR = Q3 − Q1**, the **Outlier fences**, the **Outliers (1.5 IQR rule)** and the **Skew**.
 - **Reset** puts the data set back as it opened. **Record reading** stores the summary of the data on show; **Export to worksheet** sends the rows to Table 1, or to Table 2 when every row is the pendulum and at least one has an edited value; **Clear** starts a new series.
-- The supermarket distances are copied from the book (§2.1). The pendulum timings are simulated by the demo, not measured, and the page says so: draw 1 is the set everyone sees on opening; do not press **New draw**.
+- The supermarket distances are copied from the book (§2.1). The pendulum timings are simulated by the demo, not measured, and the page says so: draw 1 is the set everyone sees on opening; do not press **"New draw"**.
 
 </details>
 
@@ -60,9 +60,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. A book data set with an outlier.** Open the demo and press the setup **Distances to supermarkets (2.1)**, under From the book in the Setups list. Look at the dot plot and the stemplot and find the value that stands apart. Press **Record reading** (in the Readings box under the setups). Copy the **Outlier fences** readout into your notes for Analysis 1.
+**A. A book data set with an outlier.** Open the demo and press the setup **"Distances to supermarkets (2.1)"**, under From the book in the Setups list. Look at the dot plot and the stemplot and find the value that stands apart. Press **Record reading** (in the Readings box under the setups). Copy the **Outlier fences** readout into your notes for Analysis 1.
 
-**B. Simulated pendulum timings.** Press the setup **Pendulum: 25 hand timings** (under Simulated lab readings). The tag beside its name must read "Simulated, draw 1" (it changes only if **New draw** was pressed; then reload the page and start again). Press **Record reading**. Write down the **Skew** readout for this set and for the supermarket distances (press that setup again to see it, then come back to the pendulum). Press **Export to worksheet** (the two rows go to Table 1), then **Clear**.
+**B. Simulated pendulum timings.** Press the setup **"Pendulum: 25 hand timings"** (under Simulated lab readings). The tag beside its name must read "Simulated, draw 1" (it changes only if **"New draw"** was pressed; then reload the page and start again). Press **Record reading**. Write down the **Skew** readout for this set and for the supermarket distances (press that setup again to see it, then come back to the pendulum). Press **Export to worksheet** (the two rows go to Table 1), then **Clear**.
 
 **C. One bad timing: predict, then check.** Still on the pendulum, press **Reset** (in the bar above the picture) so the data are as they opened, and press **Record reading**: this is the first row of Table 2. Open the **Lab** fold at the bottom of the side panel and tick **Blind**, which hides the statistics. In the **Selected point** card under the graphs, press **Largest**: the largest timing is ringed and its value shows in **Value**. Write it down. Type 4.00 in **Value**, replacing it. Look at the dot plot, then write your prediction of the new mean, median, s and IQR. Untick **Blind** and press **Record reading**. Type 6.00 in **Value** and record, then 8.00 and record. Press **Export to worksheet** (the four rows go to Table 2).
 
@@ -97,7 +97,7 @@ Table 2. The pendulum timings with one timing changed.
 
 ## Uncertainty
 
-The supermarket distances are the book's numbers, so their summaries are exact. The pendulum timings are one simulated sample: another class (or **New draw**) would give a different mean, s and quartiles, by roughly s/√n ≈ 0.01 s for the mean. Your Table 2 is exact arithmetic on fixed data, so its straight line is not affected by scatter. Rounding in the readouts (two or four decimal places) limits how well your slope in Analysis 5 can match 1/25.
+The supermarket distances are the book's numbers, so their summaries are exact. The pendulum timings are one simulated sample: another class (or **"New draw"**) would give a different mean, s and quartiles, by roughly s/√n ≈ 0.01 s for the mean. Your Table 2 is exact arithmetic on fixed data, so its straight line is not affected by scatter. Rounding in the readouts (two or four decimal places) limits how well your slope in Analysis 5 can match 1/25.
 
 ## Questions
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§8.2 and 8.3. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Stern and Gerlach, 1922; Silver at one speed; Mystery atom (these three use the Stern–Gerlach view, the subject of this worksheet); Orbit as a current loop; 3d electron in a field (the orbital magnetic moment worksheet); Zeeman: cadmium red line (the Zeeman effect worksheet).
+**Setups in the demo:** "Stern and Gerlach, 1922"; "Silver at one speed"; "Mystery atom" (these three use the Stern–Gerlach view, the subject of this worksheet); "Orbit as a current loop"; "3d electron in a field" (the orbital magnetic moment worksheet); "Zeeman: cadmium red line" (the Zeeman effect worksheet).
 
 **Using the demo.**
 
@@ -59,13 +59,13 @@ No hazards in the virtual lab. A real Stern–Gerlach apparatus has a hot oven a
 
 ## Procedure
 
-**The 1922 experiment.** Press the Stern and Gerlach, 1922 setup, press Play and let the screen fill. Sketch what you see. Then pick each imagined atom in the Atoms in the oven menu, An l = 1 atom with no spin (imagined) and Classical magnets (imagined), press Clear the screen, let it fill, and look at each pattern; you do not need to sketch them.
+**The 1922 experiment.** Press the "Stern and Gerlach, 1922" setup, press Play and let the screen fill. Sketch what you see. Then pick each imagined atom in the Atoms in the oven menu, An l = 1 atom with no spin (imagined) and Classical magnets (imagined), press Clear the screen, let it fill, and look at each pattern; you do not need to sketch them.
 
-**Deflection and field gradient.** Press the Silver at one speed setup (velocity selector on at 600 m/s, Drift to the screen 20 cm) and check Blind (in the Lab fold). Set the Field gradient dB/dz slider to 250, 750, 1000 and 1500 T/m. At each, press Clear the screen and run the beam until the spots are clear, drag the cursor on the screen face (the lower panel; arrow keys for fine steps) to the center of the upper spot, and press Record reading (under Readings). At 250 and at 1500 T/m, also compare the two peaks of the count along z under the screen face. Press Export to worksheet.
+**Deflection and field gradient.** Press the "Silver at one speed" setup (velocity selector on at 600 m/s, Drift to the screen 20 cm) and check Blind (in the Lab fold). Set the Field gradient dB/dz slider to 250, 750, 1000 and 1500 T/m. At each, press Clear the screen and run the beam until the spots are clear, drag the cursor on the screen face (the lower panel; arrow keys for fine steps) to the center of the upper spot, and press Record reading (under Readings). At 250 and at 1500 T/m, also compare the two peaks of the count along z under the screen face. Press Export to worksheet.
 
 **Deflection and speed.** Press Clear (under Readings) and set Field gradient dB/dz back to 500 T/m. Set the Velocity selector slider to 300, 600, 1000 and 1500 m/s; at each, clear the screen, place the cursor on the center of the upper spot and record. Press Export to worksheet; this run goes into a new copy of the table.
 
-**A mystery atom.** Press Clear, then the Mystery atom setup, and let the screen fill. Count the spots, then put the cursor on the center of every spot, from the top to the bottom, and record each. Press Export to worksheet (a third copy of the table).
+**A mystery atom.** Press Clear, then the "Mystery atom" setup, and let the screen fill. Count the spots, then put the cursor on the center of every spot, from the top to the bottom, and record each. Press Export to worksheet (a third copy of the table).
 
 ## Data
 

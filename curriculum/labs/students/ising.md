@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §12.7 (ferromagnetism and the 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Cold: one domain; Hot: paramagnet; Near $$T_c$$ in a field; At $$T_c$$: fractal domains; Quench and coarsen; Hysteresis; Antiferromagnet.
+**Setups in the demo:** "Cold: one domain"; "Hot: paramagnet"; "Near $$T_c$$ in a field"; "At $$T_c$$: fractal domains"; "Quench and coarsen"; "Hysteresis"; "Antiferromagnet".
 
 **Using the demo.**
 
@@ -104,9 +104,9 @@ The demo opens with a small field, $$h = -0.2$$: press Set h = 0 first. Keep the
 
 ## Questions
 
-1. Choose Hysteresis. In equilibrium below $$T_c$$ the magnetization would flip as soon as $$h$$ changes sign, yet the lattice stays magnetized against the field until $$h$$ is near $$\mp 0.5$$. Why? What would a slower sweep of the field do?
+1. Choose "Hysteresis". In equilibrium below $$T_c$$ the magnetization would flip as soon as $$h$$ changes sign, yet the lattice stays magnetized against the field until $$h$$ is near $$\mp 0.5$$. Why? What would a slower sweep of the field do?
 2. Iron loses its magnetism at its Curie temperature, 1043 K. If iron were a two dimensional Ising magnet, what coupling $$J$$ (in eV) would give that $$T_c$$? Use $$k = 8.617 \times 10^{-5}$$ eV/K.
-3. Choose Antiferromagnet ($$J = -1$$ at $$T = 1.5$$) and let it run for about a minute, then read Magnetization m and Staggered m<sub>s</sub> under Now. Were they what you expected in Before the lab 2? Flipping every second spin, in a checkerboard pattern, turns any arrangement of the ferromagnet into one of the antiferromagnet with the same energy. What does that say about whether the antiferromagnet orders, and about its critical temperature?
+3. Choose "Antiferromagnet" ($$J = -1$$ at $$T = 1.5$$) and let it run for about a minute, then read Magnetization m and Staggered m<sub>s</sub> under Now. Were they what you expected in Before the lab 2? Flipping every second spin, in a checkerboard pattern, turns any arrangement of the ferromagnet into one of the antiferromagnet with the same energy. What does that say about whether the antiferromagnet orders, and about its critical temperature?
 
 ## Uncertainty
 

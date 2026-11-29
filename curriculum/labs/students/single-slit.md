@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§4.1 and 4.2. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**The demo:** the Diffraction Grating demo with its Single slit aperture (the link above opens it that way; the Aperture switch is at the top of the grating controls, and picking any of the grating setups switches back to the grating).
+**The demo:** the "Diffraction Grating" demo with its Single slit aperture (the link above opens it that way; the Aperture switch is at the top of the grating controls, and picking any of the grating setups switches back to the grating).
 
 **Using the demo.**
 

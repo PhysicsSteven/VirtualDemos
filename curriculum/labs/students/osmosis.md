@@ -70,12 +70,12 @@ The link at the top opens the demo in Diffusion mode. Open **Lab** (below the Re
 
 **Part 1: spreading from a line.**
 
-1. Under Setups press **Glucose spreads in water**. Leave the pace at Normal pace. Read the **Diffusion constant D** from the readouts and write it in the notes under Table 1.
+1. Under Setups press **"Glucose spreads in water"**. Leave the pace at Normal pace. Read the **Diffusion constant D** from the readouts and write it in the notes under Table 1.
 2. Press **Play**. About every 4 s on the screen, press **Pause** (the same button), then **Record reading**, then **Play** again. Keep going until the run stops by itself (the spread has nearly filled the view): that gives 6 or 7 readings. Each reading stores the time $$t$$ and the simulated $$x_\text{rms}$$.
 3. Press **Export to worksheet**, then **Clear**. The readings fill the first four columns of Table 1. Fill in the last column, $$x_\text{rms}^2$$, yourself.
-4. Press **Hemoglobin: big and slow** under Setups and repeat steps 1 to 3. These readings go to a second copy of Table 1.
+4. Press **"Hemoglobin: big and slow"** under Setups and repeat steps 1 to 3. These readings go to a second copy of Table 1.
 
-**Part 2: osmotic pressure.** Switch modes to **Osmosis in a U tube**. Press **Sugar water against pure water** under Setups: pure water on the left, 1.00 mmol/L sugar water on the right, at 20 °C.
+**Part 2: osmotic pressure.** Switch modes to **Osmosis in a U tube**. Press **"Sugar water against pure water"** under Setups: pure water on the left, 1.00 mmol/L sugar water on the right, at 20 °C.
 
 1. Watch first. Press **Play** and watch which way the water moves and where the levels stop. When the run stops, read **Height difference now Δh** and write it in your answer to Analysis 4. Press **Reset**: the levels go back to equal.
 2. Now find the osmotic pressure by pushing back. Leave the levels equal (do not press Play). Set **Right side concentration** to 0.50 mmol/L. Then raise **Piston pushing on the right** from 0, a step at a time with the arrow keys near the end, and watch **Water now flows**. It reads "left to right" while the piston is too weak. Stop at the first setting where it reads "right to left (reverse osmosis)" and press **Record reading**.
@@ -85,7 +85,7 @@ The link at the top opens the demo in Diffusion mode. Open **Lab** (below the Re
 
 **Part 3: a red cell in salt water.** Switch modes to **Red blood cell**.
 
-1. Check your prediction. Press **A red cell in pure water** under Setups and press **Play**. Watch the cell, then read **Volume now**, **Largest volume (a sphere of its area)** and **Fate**. Write what happened in Questions 3.
+1. Check your prediction. Press **"A red cell in pure water"** under Setups and press **Play**. Watch the cell, then read **Volume now**, **Largest volume (a sphere of its area)** and **Fate**. Write what happened in Questions 3.
 2. Now take readings. Set **Salt outside** to 0.60 % (drag the slider near, then use the arrow keys), press **Play**, and wait until the cell stops changing and the button reads Play again. Press **Record reading**.
 3. Repeat step 2 at 0.75 %, 0.90 %, 1.20 %, 2.00 % and 3.00 % (the 0.9 % and 3 % chips set those two exactly).
 4. Press **Export to worksheet**. The six readings fill Table 3. Fill in the last column, $$1000/c_\text{out}$$, yourself: with $$c_\text{out}$$ in mOsm/L, it is $$1/c_\text{out}$$ in liters per osmole.

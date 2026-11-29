@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§13.4 and 13.5 (orbits and K
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Hot Jupiter; Earth and Sun; Jupiter and Sun; Eccentric planet; Not edge on; TRAPPIST-1 like; WASP-39 b; HD 209458 b; GJ 1214 b; and a Mystery system with its own button.
+**Setups in the demo:** "Hot Jupiter"; "Earth and Sun"; "Jupiter and Sun"; "Eccentric planet"; "Not edge on"; "TRAPPIST-1 like"; "WASP-39 b"; "HD 209458 b"; "GJ 1214 b"; and a Mystery system with its own button.
 
 **Using the demo.**
 
@@ -56,9 +56,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Transit depth and planet size.** Press the **Hot Jupiter** setup, set the **Noise** slider to 0 and press **Pause**. Press **Zoom on transit**, click the light curve and use the left and right arrow keys (or drag) until **Cursor: time from mid transit** reads 0. Set the planet's **Radius R<sub>p</sub>** slider (it reads in Jupiter and Earth radii) to three values, 0.3, 1 and 2 Jupiter radii (R<sub>J</sub>), and press **Record reading** at each.
+**Transit depth and planet size.** Press the **"Hot Jupiter"** setup, set the **Noise** slider to 0 and press **Pause**. Press **Zoom on transit**, click the light curve and use the left and right arrow keys (or drag) until **Cursor: time from mid transit** reads 0. Set the planet's **Radius R<sub>p</sub>** slider (it reads in Jupiter and Earth radii) to three values, 0.3, 1 and 2 Jupiter radii (R<sub>J</sub>), and press **Record reading** at each.
 
-**The star's wobble and planet mass.** Press **Export to worksheet**, then **Clear**, and press **Hot Jupiter** again (Noise at 0, paused). Press **Full orbit**. Set the planet's **Mass M<sub>p</sub>** slider to three values, 0.1, 1 and 10 Jupiter masses (M<sub>J</sub>); as you change it, watch the dip in the brightness chart and the **Transit depth (R<sub>p</sub>/R<sub>s</sub>)²** readout. At each, move the cursor along the velocity chart (drag, or click it and use the arrow keys) to the top of the curve, where **Star velocity now** is largest, and record a reading.
+**The star's wobble and planet mass.** Press **Export to worksheet**, then **Clear**, and press **"Hot Jupiter"** again (Noise at 0, paused). Press **Full orbit**. Set the planet's **Mass M<sub>p</sub>** slider to three values, 0.1, 1 and 10 Jupiter masses (M<sub>J</sub>); as you change it, watch the dip in the brightness chart and the **Transit depth (R<sub>p</sub>/R<sub>s</sub>)²** readout. At each, move the cursor along the velocity chart (drag, or click it and use the arrow keys) to the top of the curve, where **Star velocity now** is largest, and record a reading.
 
 **A mystery planet.** Export these readings, press Clear, then press **New mystery system**. Note the star's mass, its radius and the **Period** readout (they go in the notes of the copy you send). With **Zoom on transit**, record six readings spread across the flat bottom of the transit and six before or after it. Then, with **Full orbit**, record four readings near the highest star velocity and four near the lowest. Export the readings to the worksheet. Do not press **Reveal the planet** until your analysis is done.
 

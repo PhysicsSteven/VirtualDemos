@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Proton 150 MeV; Proton 70 MeV; Proton 230 MeV; Bone in the way; Lung in the way; Lead range shifter; Alpha 150 MeV/u; Carbon 290 MeV/u; No straggling; Stopping power curves; Range against PSTAR. This worksheet uses Stopping power curves and Range against PSTAR.
+**Setups in the demo:** "Proton 150 MeV"; "Proton 70 MeV"; "Proton 230 MeV"; "Bone in the way"; "Lung in the way"; "Lead range shifter"; "Alpha 150 MeV/u"; "Carbon 290 MeV/u"; "No straggling"; "Stopping power curves"; "Range against PSTAR". This worksheet uses "Stopping power curves" and "Range against PSTAR".
 
 **Using the demo.**
 
@@ -53,7 +53,7 @@ No hazards in the virtual lab. In a real proton beam room, nobody stays in the r
 
 ## Procedure
 
-**Part 1: Stopping power and range.** (1) Choose the Stopping power curves setup. For protons in water, set Energy per nucleon to 10, 20, 50, 70, 100, 150, 200 and 230 MeV (click its value and type each energy), and press Record reading at each. Press Export to worksheet, then Clear. (2) Set Energy per nucleon to 150 MeV and, choosing each in Material for the graph, record a reading for Compact bone, Lung tissue, PMMA, Aluminum and Lead. For each, also write down the Material: ρ, I, Z/A readout (Analysis 3 uses it). (3) Switch to the Range view and check that its CSDA range R readout matches the one recorded. Export these readings to the worksheet before you clear them. (4) With Material for the graph on Water and Energy per nucleon at 150 MeV, choose Alpha particle (⁴He) in Particle and write its Mass stopping power S/ρ and CSDA range R readouts in your answer to Question 2 (no reading to record). Then set Particle back to Proton.
+**Part 1: Stopping power and range.** (1) Choose the "Stopping power curves" setup. For protons in water, set Energy per nucleon to 10, 20, 50, 70, 100, 150, 200 and 230 MeV (click its value and type each energy), and press Record reading at each. Press Export to worksheet, then Clear. (2) Set Energy per nucleon to 150 MeV and, choosing each in Material for the graph, record a reading for Compact bone, Lung tissue, PMMA, Aluminum and Lead. For each, also write down the Material: ρ, I, Z/A readout (Analysis 3 uses it). (3) Switch to the Range view and check that its CSDA range R readout matches the one recorded. Export these readings to the worksheet before you clear them. (4) With Material for the graph on Water and Energy per nucleon at 150 MeV, choose Alpha particle (⁴He) in Particle and write its Mass stopping power S/ρ and CSDA range R readouts in your answer to Question 2 (no reading to record). Then set Particle back to Proton.
 
 ## Data
 

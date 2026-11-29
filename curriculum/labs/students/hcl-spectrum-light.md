@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§9.1 and 9.2. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** HCl band; Two isotopes; Hot gas (these three use the HCl spectrum view, the subject of the Infrared Spectrum of HCl worksheet); HCl levels (the Energy levels view); CO₂ and infrared, Ozone and ultraviolet, NO₂ in visible light (the Molecules and light view, the subject of this worksheet); NaCl molecule; Pull the ions apart; H₂ bond; H₂ spins parallel (the bonds worksheet).
+**Setups in the demo:** "HCl band"; "Two isotopes"; "Hot gas" (these three use the HCl spectrum view, the subject of the Infrared Spectrum of HCl worksheet); "HCl levels" (the Energy levels view); "CO₂ and infrared", "Ozone and ultraviolet", "NO₂ in visible light" (the Molecules and light view, the subject of this worksheet); "NaCl molecule"; "Pull the ions apart"; "H₂ bond"; "H₂ spins parallel" (the bonds worksheet).
 
 **Using the demo.**
 

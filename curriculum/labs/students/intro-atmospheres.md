@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Relax to equilibrium; Hot vs cold; Compress; Dilute gas; Near absolute zero; Cold walls; Hot wall, cold wall; and four setups with two gases. This worksheet uses Relax to equilibrium.
+**Setups in the demo:** "Relax to equilibrium"; "Hot vs cold"; "Compress"; "Dilute gas"; "Near absolute zero"; "Cold walls"; "Hot wall, cold wall"; and four setups with two gases. This worksheet uses "Relax to equilibrium".
 
 **Using the demo.**
 
@@ -46,7 +46,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**First: all at one speed.** Under Setups, choose Relax to equilibrium: it starts argon at 300 K with Equal speeds. Right away, read the Mean speed and rms speed readouts and look at the histogram. Let the gas run about 10 seconds, then read them again. Write them in your answer to Question 4.
+**First: all at one speed.** Under Setups, choose "Relax to equilibrium": it starts argon at 300 K with Equal speeds. Right away, read the Mean speed and rms speed readouts and look at the histogram. Let the gas run about 10 seconds, then read them again. Write them in your answer to Question 4.
 
 **Part 1: hotter is faster.** Stay on Relax to equilibrium, with Argon chosen on the Gas card. Drag the Temperature slider until it reads 100 K (drag close, then click the slider and use the arrow keys), then press Random (thermal) (beside Equal speeds) and let the gas run about 5 seconds so the histogram settles onto the curve. Press Record reading. Do the same at 300 K and at 1000 K (the right end of the slider). Press Export to worksheet, then Clear.
 

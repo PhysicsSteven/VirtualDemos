@@ -5,7 +5,7 @@ VDI18N.add('en', 'ws/photoelectric', [
 "Meter at V_0 (nA)",
 "Photoelectric Effect: Measuring Planck’s Constant | VirtualDemos",
 "Photoelectric Effect: Measuring Planck’s Constant",
-"<strong>Setups in the demo:</strong> Blue on sodium; Red light, no luck; Brighter, not faster; Stopping voltage; UV on zinc; Measure h (this one records six sodium points for you, so don’t use it for your own data).",
+"<strong>Setups in the demo:</strong> “Blue on sodium”; “Red light, no luck”; “Brighter, not faster”; “Stopping voltage”; “UV on zinc”; “Measure h” (this one records six sodium points for you, so don’t use it for your own data).",
 "The apparatus opens in 3D: drag to turn it, scroll or pinch to zoom, double click to put it back; <strong>Flat</strong> shows the same bench as a drawing. The phototube is drawn {#} times its real size, with its plate turned toward you so you can see the electrons leave it. The knobs on the lamp, the monochromator and the supply work the same way in both views.",
 "Light of one wavelength, from {#} to {#} nm in {#} nm steps, falls on a clean metal plate in a vacuum tube. The mercury line buttons pick the five lines of a mercury lamp ({#}, {#}, {#}, {#} and {#} nm). Light power runs from {#} to {#} µW.",
 "The metals and their work functions are cesium {#} eV, potassium {#} eV, sodium {#} eV, calcium {#} eV, zinc {#} eV, copper {#} eV and platinum {#} eV. Most are Michaelson’s preferred values for clean polycrystalline surfaces (J. Appl. Phys. {#}, {#}, {#}); sodium and copper are the values in the HyperPhysics table. A work function depends on the crystal face and on how clean the surface is, so tables differ: Table {#} in the textbook lists sodium {#} eV, zinc {#} eV and platinum {#} eV.",

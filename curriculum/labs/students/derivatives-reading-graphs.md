@@ -8,7 +8,7 @@ Textbook: OpenStax *Calculus*, Vol. 1, §§3.2 to 3.4 (the derivative as a funct
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** A cubic: peaks and an inflection; Sine: f″ = −f; The bell curve; A dropped ball: height, velocity, acceleration; A damped oscillation; A corner: \|x\|; The area under 1/x is ln x; and, under Secant to tangent, The secant becomes the tangent; A dropped ball: average and instantaneous velocity; Linear approximation: √x near 4; The Mean Value Theorem; and, under Newton's method, five setups on finding roots.
+**Setups in the demo:** "A cubic: peaks and an inflection"; "Sine: f″ = −f"; "The bell curve"; "A dropped ball: height, velocity, acceleration"; "A damped oscillation"; "A corner: \|x\|"; "The area under 1/x is ln x"; and, under Secant to tangent, "The secant becomes the tangent"; "A dropped ball: average and instantaneous velocity"; "Linear approximation: √x near 4"; "The Mean Value Theorem"; and, under Newton's method, five setups on finding roots.
 
 **Using the demo.**
 
@@ -60,7 +60,7 @@ $$ma = -kx - cv .$$
 1. For f(x) = x³ − 3x, find f′(x) and f″(x) by hand. At which x is f′ = 0? Which of those points is a peak and which is a valley? At which x is f″ = 0, and what is the slope of f there?
 2. Sketch the graph of $$f(x) = \lvert x\rvert$$ from −3 to 3, and under it, on the same x axis, your prediction of f′ and of f″. What happens to f′ at x = 0?
 3. A ball is dropped from rest at 20 m. Write x(t), v(t) and a(t). At what time does it reach the ground? What is its average velocity from t = 1.0 s to 1.5 s?
-4. Predict, before you open the demo: the setup **A damped oscillation** is f(t) = e^(−0.3t) cos(4t), and the demo's hint says the acceleration f″ "stays close to −16 times the position". You will record f″/f at t = 0, 0.4, 0.8, 1.2, 1.6 and 2.0 s. Will f″/f be within 10 % of −16 at every one of those times? If you expect some to be far off, say which kind of point (where f is large, small, rising, falling) and give one sentence of reasoning.
+4. Predict, before you open the demo: the setup **"A damped oscillation"** is f(t) = e^(−0.3t) cos(4t), and the demo's hint says the acceleration f″ "stays close to −16 times the position". You will record f″/f at t = 0, 0.4, 0.8, 1.2, 1.6 and 2.0 s. Will f″/f be within 10 % of −16 at every one of those times? If you expect some to be far off, say which kind of point (where f is large, small, rising, falling) and give one sentence of reasoning.
 
 ## Safety
 
@@ -68,15 +68,15 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**A. Sketch first: a cubic.** In the right panel, under Setups, press **A cubic: peaks and an inflection** (f(x) = x³ − 3x). Under **Curves**, below the graph, untick f′ and f″, so only f is drawn. Open **Lab** at the bottom of the right panel and tick **Blind**. Copy the graph of f from −3 to 3 into your notes, and under it, on the same x axis, sketch f′ and then f″ from the graph alone, marking where you predict f′ = 0 and f″ = 0. Then untick **Blind**, tick f′ and f″ again, and compare the curves with your sketch; note each difference for Analysis 1. Now type −2 in **Move the point to** (under At the point) and press Enter, then press **Record reading** in Readings. Do the same at x = −1, 0, 1 and 2.
+**A. Sketch first: a cubic.** In the right panel, under Setups, press **"A cubic: peaks and an inflection"** (f(x) = x³ − 3x). Under **Curves**, below the graph, untick f′ and f″, so only f is drawn. Open **Lab** at the bottom of the right panel and tick **Blind**. Copy the graph of f from −3 to 3 into your notes, and under it, on the same x axis, sketch f′ and then f″ from the graph alone, marking where you predict f′ = 0 and f″ = 0. Then untick **Blind**, tick f′ and f″ again, and compare the curves with your sketch; note each difference for Analysis 1. Now type −2 in **Move the point to** (under At the point) and press Enter, then press **Record reading** in Readings. Do the same at x = −1, 0, 1 and 2.
 
-**B. A corner.** Press **A corner: \|x\|**. Before you look at the green and pink curves, compare them with your sketch from Before the lab 2. Type −1 in **Move the point to** and record; then record at x = −0.01, 0.01 and 1. Press **Export to worksheet** (the readings from parts A and B go to Table 1), then **Clear**.
+**B. A corner.** Press **"A corner: \|x\|"**. Before you look at the green and pink curves, compare them with your sketch from Before the lab 2. Type −1 in **Move the point to** and record; then record at x = −0.01, 0.01 and 1. Press **Export to worksheet** (the readings from parts A and B go to Table 1), then **Clear**.
 
-**C. A dropped ball: height, velocity and acceleration.** Press **A dropped ball: height, velocity, acceleration**. The variable is t in seconds and f(t) is the height in meters. Read the shape of the three curves: f is a parabola, f′ a straight line, f″ a level line. Type 0 in **Move the point to** and record; then record at t = 0.5, 1.0, 1.5 and 2.0 s. Export to worksheet (Table 2), then Clear.
+**C. A dropped ball: height, velocity and acceleration.** Press **"A dropped ball: height, velocity, acceleration"**. The variable is t in seconds and f(t) is the height in meters. Read the shape of the three curves: f is a parabola, f′ a straight line, f″ a level line. Type 0 in **Move the point to** and record; then record at t = 0.5, 1.0, 1.5 and 2.0 s. Export to worksheet (Table 2), then Clear.
 
-**D. From average to instantaneous velocity.** Press **A dropped ball: average and instantaneous velocity**, under Secant to tangent. The demo switches to Secant to tangent, with the point at t = 1 s and **Step h** = 0.5 s; the red secant joins the heights at 1.0 s and 1.5 s, and its slope is the average velocity. Press **Record reading**. Then press **h ÷ 10** (in the Secant to tangent card below the graph) and record, and do that twice more, for h = 0.5, 0.05, 0.005 and 0.0005 s. Export to worksheet (Table 3), then Clear.
+**D. From average to instantaneous velocity.** Press **"A dropped ball: average and instantaneous velocity"**, under Secant to tangent. The demo switches to Secant to tangent, with the point at t = 1 s and **Step h** = 0.5 s; the red secant joins the heights at 1.0 s and 1.5 s, and its slope is the average velocity. Press **Record reading**. Then press **h ÷ 10** (in the Secant to tangent card below the graph) and record, and do that twice more, for h = 0.5, 0.05, 0.005 and 0.0005 s. Export to worksheet (Table 3), then Clear.
 
-**E. A damped oscillation.** Press **Derivatives** in the bar above the graph (the setups in the first group do not switch back by themselves), then press **A damped oscillation**. f(t) is the position of a mass on a spring with a damper, in arbitrary units, and t is in seconds. Type 0 in **Move the point to** and record; then record at t = 0.4, 0.8, 1.2, 1.6 and 2.0 s. Export to worksheet (Table 4).
+**E. A damped oscillation.** Press **Derivatives** in the bar above the graph (the setups in the first group do not switch back by themselves), then press **"A damped oscillation"**. f(t) is the position of a mass on a spring with a damper, in arbitrary units, and t is in seconds. Type 0 in **Move the point to** and record; then record at t = 0.4, 0.8, 1.2, 1.6 and 2.0 s. Export to worksheet (Table 4).
 
 ## Data
 

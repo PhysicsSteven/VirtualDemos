@@ -6,7 +6,7 @@ Student laboratory · Medical Physics
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** ⁹⁹Mo generator (this worksheet); Technetium 99m; Fluorine 18 (PET); Iridium 192; Cobalt 60; the chains and single isotopes of the Modern Physics worksheets.
+**Setups in the demo:** "⁹⁹Mo generator" (this worksheet); "Technetium 99m"; "Fluorine 18 (PET)"; "Iridium 192"; "Cobalt 60"; the chains and single isotopes of the Modern Physics worksheets.
 
 **Using the demo.**
 

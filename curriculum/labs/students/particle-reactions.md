@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§11.1, 11.2, 11.4 and 11.5. 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Neutron decay; Making strange particles; Making an upsilon (these three use the Reactions view, the subject of this worksheet); Standard Model (the Particles view, with the properties of every particle); A proton from quarks; Omega minus (the Quark model worksheet); A Λ decay (practice); Mystery V events (the Invariant mass worksheet).
+**Setups in the demo:** "Neutron decay"; "Making strange particles"; "Making an upsilon" (these three use the Reactions view, the subject of this worksheet); "Standard Model" (the Particles view, with the properties of every particle); "A proton from quarks"; "Omega minus" (the Quark model worksheet); "A Λ decay (practice)"; "Mystery V events" (the Invariant mass worksheet).
 
 **Using the demo.**
 
@@ -60,7 +60,7 @@ No hazards in the virtual lab.
 
 **Thresholds.** Press Clear under Readings and tick Blind again. Choose p + p → p + p + π⁰ from the Examples list (Beam on a fixed target). Type beam kinetic energies in the Type a value (MeV) box until W (MeV) just reaches Rest energy after (MeV), to within 0.1 MeV, and record a reading just below and just above. Do the same for p + p → p + p + p + p̄ (making antiprotons), to within 1 MeV. Then click Colliding beams and find, the same way, the threshold energy of each beam for p + p → p + p + p + p̄, recording just below and just above. Don't use Set to threshold here.
 
-**An upsilon.** Click Making an upsilon under Setups (Example 11.7, set to the threshold). Record a reading, then type 5200 and 5400 in the Type a value (MeV) box (the energy of each beam) and record a reading at each. Press Export to worksheet: the threshold and upsilon readings go into a new copy of the table.
+**An upsilon.** Click "Making an upsilon" under Setups (Example 11.7, set to the threshold). Record a reading, then type 5200 and 5400 in the Type a value (MeV) box (the energy of each beam) and record a reading at each. Press Export to worksheet: the threshold and upsilon readings go into a new copy of the table.
 
 ## Data
 

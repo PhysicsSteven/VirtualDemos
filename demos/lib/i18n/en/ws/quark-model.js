@@ -10,7 +10,7 @@ VDI18N.add('en', 'ws/quark-model', [
 "Mass (MeV/c²)",
 "Building Hadrons from Quarks | VirtualDemos",
 "Building Hadrons from Quarks",
-"<strong>Setups in the demo:</strong> A proton from quarks; Omega minus (these two use the Quarks view, the subject of this worksheet); Standard Model (the Particles view); Neutron decay; Making strange particles; Making an upsilon (the Reactions worksheet); A Λ decay (practice); Mystery V events (the Invariant mass worksheet).",
+"<strong>Setups in the demo:</strong> “A proton from quarks”; “Omega minus” (these two use the Quarks view, the subject of this worksheet); “Standard Model” (the Particles view); “Neutron decay”; “Making strange particles”; “Making an upsilon” (the Reactions worksheet); “A Λ decay (practice)”; “Mystery V events” (the Invariant mass worksheet).",
 "Choose up to three quarks or antiquarks, each with a color (red, green or blue; an antiquark carries an anticolor) and a spin, up or down. Make the colors neutral sets the colors to a neutral combination.",
 "Only ground states are built: the quarks have no orbital motion, so the hadron’s spin J is the sum of the quark spins.",
 "The picture shows the quarks held by gluons, the quark content and, when the combination is a known hadron, its name, charge Q, baryon number B, strangeness S (and charm C or bottomness B′) and spin J. It explains why a combination is not a hadron.",

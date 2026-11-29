@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.1, 10.2, 10.5 and 10.6. 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** The curve of binding energy; Why iron is the end of the line; Fusion: D + T; Fission of uranium 235; The liquid drop model; Magic numbers.
+**Setups in the demo:** "The curve of binding energy"; "Why iron is the end of the line"; "Fusion: D + T"; "Fission of uranium 235"; "The liquid drop model"; "Magic numbers".
 
 **Using the demo.**
 
@@ -16,7 +16,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§10.1, 10.2, 10.5 and 10.6. 
 - Click a dot, or use the Mass number slider (it picks the most tightly bound nuclide of that A), to select a nuclide. The arrow keys step A, and Z along the same A. The readouts give Z, N, the atomic mass excess Δ, the binding energy B, B/A and the liquid drop model's B/A.
 - Binding energies use atomic mass excesses: $$B = Z\Delta(^1\mathrm{H}) + N\Delta(n) - \Delta(A, Z)$$, with $$\Delta(^1\mathrm{H}) = 7.289$$ MeV and $$\Delta(n) = 8.071$$ MeV. The electrons are counted with the protons; their own binding, at most 0.8 MeV for uranium, is left in B.
 - Energy from the curve shows the Q value of D + T fusion, one uranium 235 fission, the proton chain and the triple alpha process, from the masses.
-- The liquid drop model starts from the textbook coefficients (Rohlf 1994). Its terms can be turned off, changed with sliders, or fitted to AME2020.
+- "The liquid drop model" starts from the textbook coefficients (Rohlf 1994). Its terms can be turned off, changed with sliders, or fitted to AME2020.
 - The Build view makes a nucleus from protons and neutrons, one at a time. It shows whether NUBASE2020 lists it as stable, decaying (with its main decay mode and half life), not bound at all, or not listed, with its binding energy and the separation energies $$S_n$$ and $$S_p$$, the energy needed to pull off its last neutron or proton. A small chart of nuclides around it is colored by decay mode. Record reading there stores the nucleus, its status and $$S_n$$ and $$S_p$$; those readings go to Table 2.
 - Record reading stores the selected nuclide's numbers and the model's B/A. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
 
@@ -36,7 +36,7 @@ Tables often give the mass excess $$\Delta = (m - A\,u)c^2$$ instead of the mass
 
 The binding energy per nucleon $$B/A$$ measures how tightly each nucleon is held. A reaction releases energy when its products are more tightly bound than what went in: the energy released is $$Q = B_\mathrm{after} - B_\mathrm{before}$$ (when the numbers of protons and neutrons are unchanged).
 
-The liquid drop model treats the nucleus as a drop of nuclear fluid:
+"The liquid drop model" treats the nucleus as a drop of nuclear fluid:
 
 $$B = a_V A - a_S A^{2/3} - a_C\frac{Z(Z-1)}{A^{1/3}} - a_A\frac{(N-Z)^2}{A} \pm \frac{a_P}{A^{1/2}} .$$
 
@@ -56,11 +56,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The curve.** The link opens The curve of binding energy setup. Under Selected nuclide, set the Mass number A slider (click it, then the arrow keys step A by 1); it picks the most tightly bound nuclide of that A, named in the Nuclide readout. Press Record reading at A = 2, 3, 4, 6, 9, 12, 16, 20, 28, 40, 56, 62, 90, 120, 160, 208 and 238. Add uranium 235 and helium 3: set A to 235 or 3, then press Z − or Z + under Step Z until the Nuclide readout shows ²³⁵U or ³He, and record.
+**The curve.** The link opens "The curve of binding energy" setup. Under Selected nuclide, set the Mass number A slider (click it, then the arrow keys step A by 1); it picks the most tightly bound nuclide of that A, named in the Nuclide readout. Press Record reading at A = 2, 3, 4, 6, 9, 12, 16, 20, 28, 40, 56, 62, 90, 120, 160, 208 and 238. Add uranium 235 and helium 3: set A to 235 or 3, then press Z − or Z + under Step Z until the Nuclide readout shows ²³⁵U or ³He, and record.
 
 **Reactions.** Under Energy from the curve, press D + T and then ²³⁵U fission, and write down Q from the masses for each (these are not recorded readings). Then record the two fission fragments, barium 141 and krypton 92, setting each A on the slider and stepping Z with Z − and Z +.
 
-**Liquid drop.** Press The liquid drop model under Setups; it selects tin 120. Record it, then set A to 208 (lead 208) and record it, with all five terms checked under Liquid drop model. Press Export to worksheet (the curve, the fragments and these two go into one copy of the table), then Clear. Uncheck Coulomb and record tin 120 and lead 208 again, so they go into a new copy. Export, Clear, and check Coulomb again.
+**Liquid drop.** Press "The liquid drop model" under Setups; it selects tin 120. Record it, then set A to 208 (lead 208) and record it, with all five terms checked under Liquid drop model. Press Export to worksheet (the curve, the fragments and these two go into one copy of the table), then Clear. Uncheck Coulomb and record tin 120 and lead 208 again, so they go into a new copy. Export, Clear, and check Coulomb again.
 
 **Part 2: the edges of the chart.** Press Build (at the top of the picture), then Empty. Press Protons + eight times and Neutrons + three times (oxygen 11) and press Record reading. Press Neutrons + and Record reading again, up to 20 neutrons. Export to worksheet: these readings go to Table 2.
 

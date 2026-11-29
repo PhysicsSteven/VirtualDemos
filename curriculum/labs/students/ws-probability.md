@@ -8,12 +8,12 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§3.6 (Probability Topics), 4
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Two dice: sums and doubles; Three dice: bet on a number; One card: hearts and face cards; Ten cards with replacement; Ten cards without replacement; Cup of candies with replacement; Cup of candies without replacement.
+**Setups in the demo:** "Two dice: sums and doubles"; "Three dice: bet on a number"; "One card: hearts and face cards"; "Ten cards with replacement"; "Ten cards without replacement"; "Cup of candies with replacement"; "Cup of candies without replacement".
 
 **Using the demo.**
 
-- The green table shows the last trial: the dice rolled, the cards dealt (the first two tagged 1st and 2nd) or the two candies drawn. One trial of **Ten cards with replacement** is ten cards, each put back and shuffled before the next; **Ten cards without replacement** deals ten cards from one deck. The bar above the table (**Experiment**) shows the number of dice or cards and the **With replacement** box.
-- **Play** runs trials at the rate in **Trials a second**; **Step** runs one; **Run 10**, **Run 100**, **Run 1,000** and **Run 10,000** run that many at once. **Reset** clears every trial and starts the same draw set again. The trials are simulated from a seeded random number generator, so **Draw set 1** (shown in the right panel, under the setup's description) always gives the same trials; **New draw** moves to another set. Use draw set 1 throughout this worksheet.
+- The green table shows the last trial: the dice rolled, the cards dealt (the first two tagged 1st and 2nd) or the two candies drawn. One trial of **"Ten cards with replacement"** is ten cards, each put back and shuffled before the next; **"Ten cards without replacement"** deals ten cards from one deck. The bar above the table (**Experiment**) shows the number of dice or cards and the **With replacement** box.
+- **Play** runs trials at the rate in **Trials a second**; **Step** runs one; **Run 10**, **Run 100**, **Run 1,000** and **Run 10,000** run that many at once. **Reset** clears every trial and starts the same draw set again. The trials are simulated from a seeded random number generator, so **Draw set 1** (shown in the right panel, under the setup's description) always gives the same trials; **"New draw"** moves to another set. Use draw set 1 throughout this worksheet.
 - The switch under the table picks the view: **Events** (event A and event B, with a Venn diagram, a tree diagram, a contingency table and the rules of probability), **Random variable** (the probability distribution function of X as a table and as bars: outlined bars are P(x), filled bars the relative frequencies of your trials) and **Long run** (a running relative frequency or average against the number of trials).
 - Readouts: **Trials**, the **Last trial**, P(A), P(B), P(A and B) and P(B given A) beside their relative frequencies, **Expected value μ** and **Average x̄**, **Standard deviation σ** and **Sample SD s**, and for three dice **Expected profit μ_Y** and **Average profit ȳ**.
 - **Record reading** records what the view on show holds: on **Random variable**, one row for each value of x; on **Events**, one row with the probabilities and relative frequencies; on **Long run**, one row with the averages. **Export to worksheet** sends the rows to the matching Data table below; **Clear** starts a new series. Press Clear after each export.
@@ -63,19 +63,19 @@ The mean is the same as with replacement; the factor $$(N - n)/(N - 1)$$ makes t
 
 ## Procedure
 
-**A. Ten cards with replacement.** In the right panel, under Setups, press **Ten cards with replacement**. It opens the **Random variable** view, with X the number of diamonds in ten draws. Check that the right panel says Draw set 1 (if not, press **Reset all** at the top of the page and press the setup again). Press **Run 100** once: Trials reads 100. Press **Record reading** in the Readings section, then **Export to worksheet** (the rows go to Table 1), then **Clear**. Copy **Average x̄** and **Sample SD s** from the Readouts into your notes.
+**A. "Ten cards with replacement".** In the right panel, under Setups, press **"Ten cards with replacement"**. It opens the **Random variable** view, with X the number of diamonds in ten draws. Check that the right panel says Draw set 1 (if not, press **Reset all** at the top of the page and press the setup again). Press **Run 100** once: Trials reads 100. Press **Record reading** in the Readings section, then **Export to worksheet** (the rows go to Table 1), then **Clear**. Copy **Average x̄** and **Sample SD s** from the Readouts into your notes.
 
-**B. Ten cards without replacement.** Press **Ten cards without replacement**. Press **Run 100** once, **Record reading**, **Export to worksheet** (Table 2) and **Clear**. Copy Average x̄ and Sample SD s again.
+**B. "Ten cards without replacement".** Press **"Ten cards without replacement"**. Press **Run 100** once, **Record reading**, **Export to worksheet** (Table 2) and **Clear**. Copy Average x̄ and Sample SD s again.
 
-**C. The three dice game.** Press **Three dice: bet on a number** (Your number is 6). Press **Run 100** twice: Trials reads 200. Record reading, Export to worksheet (Table 3) and Clear. Copy **Average profit ȳ** and **Expected profit μ_Y** from the Readouts.
+**C. The three dice game.** Press **"Three dice: bet on a number"** (Your number is 6). Press **Run 100** twice: Trials reads 200. Record reading, Export to worksheet (Table 3) and Clear. Copy **Average profit ȳ** and **Expected profit μ_Y** from the Readouts.
 
-**D. Does the first card change the second?** Press **Ten cards with replacement** again, and press **Events** in the switch under the table. Event A is "The first card is a diamond" and event B is "The second card is a diamond". Watch the tree diagram while you press **Step** a few times, then press **Reset** and **Run 10,000** once (Trials reads 10,000). Press Record reading. Now press **Ten cards without replacement**, press Events, **Run 10,000** once and Record reading. Export to worksheet (both rows go to Table 4) and Clear.
+**D. Does the first card change the second?** Press **"Ten cards with replacement"** again, and press **Events** in the switch under the table. Event A is "The first card is a diamond" and event B is "The second card is a diamond". Watch the tree diagram while you press **Step** a few times, then press **Reset** and **Run 10,000** once (Trials reads 10,000). Press Record reading. Now press **"Ten cards without replacement"**, press Events, **Run 10,000** once and Record reading. Export to worksheet (both rows go to Table 4) and Clear.
 
-**E. The long run of the game.** Press **Three dice: bet on a number** and press **Long run** in the switch under the table; the graph shows **Average profit Y** against the number of trials. Press **Run 10** and Record reading (Trials 10). Press **Run 100** and record (110 trials), **Run 1,000** and record (1,110 trials), **Run 10,000** and record (11,110 trials). Export to worksheet (Table 5).
+**E. The long run of the game.** Press **"Three dice: bet on a number"** and press **Long run** in the switch under the table; the graph shows **Average profit Y** against the number of trials. Press **Run 10** and Record reading (Trials 10). Press **Run 100** and record (110 trials), **Run 1,000** and record (1,110 trials), **Run 10,000** and record (11,110 trials). Export to worksheet (Table 5).
 
 ## Data
 
-Table 1. Ten cards with replacement: the number of diamonds X in 100 trials.
+Table 1. "Ten cards with replacement": the number of diamonds X in 100 trials.
 
 | Diamonds x | P(x) | Frequency | Relative frequency |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Table 1. Ten cards with replacement: the number of diamonds X in 100 trials.
 | | | | |
 | | | | |
 
-Table 2. Ten cards without replacement: the number of diamonds X in 100 trials.
+Table 2. "Ten cards without replacement": the number of diamonds X in 100 trials.
 
 | Diamonds x | P(x) | Frequency | Relative frequency |
 |---|---|---|---|

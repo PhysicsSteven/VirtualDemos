@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §13.7 (Einstein's theory of gr
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Einstein ring; Two images; Microlensing event; Close to a stellar black hole; Sagittarius A\*; M87\*.
+**Setups in the demo:** "Einstein ring"; "Two images"; "Microlensing event"; "Close to a stellar black hole"; "Sagittarius A\*"; "M87\*".
 
 **Using the demo.**
 
@@ -61,9 +61,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Einstein radius and lens mass.** Press the **Microlensing event** setup (Lensing view, 0.5 $$M_\odot$$ lens at 4 kpc, source at 8 kpc) and press **Pause**. Keep **Lens distance D<sub>L</sub>** and **Source distance D<sub>S</sub>** as they are. Set the **Mass M** slider (a log scale) to four values from about 0.1 to 10 $$M_\odot$$, for example 0.1, 1, 3 and 10, and press **Record reading** at each. Press **Export to worksheet**, then **Clear**.
+**Einstein radius and lens mass.** Press the **"Microlensing event"** setup (Lensing view, 0.5 $$M_\odot$$ lens at 4 kpc, source at 8 kpc) and press **Pause**. Keep **Lens distance D<sub>L</sub>** and **Source distance D<sub>S</sub>** as they are. Set the **Mass M** slider (a log scale) to four values from about 0.1 to 10 $$M_\odot$$, for example 0.1, 1, 3 and 10, and press **Record reading** at each. Press **Export to worksheet**, then **Clear**.
 
-**A microlensing light curve.** Press **Microlensing event** again and **Pause**. Without changing the lens, the distances or **Track offset u₀**, move the source with the **Along the track, x = (t − t₀)/t<sub>E</sub>** slider (or drag the time marker on the light curve) and record eight readings, at $$x = -2,\ -1,\ -0.5,\ -0.3,\ 0,\ 0.3,\ 0.5$$ and $$1$$. Use only the time from closest approach and the point source magnification for your analysis, as an observer would. Export to worksheet, then Clear.
+**A microlensing light curve.** Press **"Microlensing event"** again and **Pause**. Without changing the lens, the distances or **Track offset u₀**, move the source with the **Along the track, x = (t − t₀)/t<sub>E</sub>** slider (or drag the time marker on the light curve) and record eight readings, at $$x = -2,\ -1,\ -0.5,\ -0.3,\ 0,\ 0.3,\ 0.5$$ and $$1$$. Use only the time from closest approach and the point source magnification for your analysis, as an observer would. Export to worksheet, then Clear.
 
 ## Data
 

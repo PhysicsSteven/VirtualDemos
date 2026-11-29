@@ -12,8 +12,8 @@ VDI18N.add('es', 'ws/electron-diffraction', {
   "Laboratorio del estudiante · Física II y Física moderna",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (and §{#}). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
   "Libro de texto: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (y §{#}). Acceso gratuito en https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Setups in the demo:</strong> Low voltage, big rings; Raise the voltage; Two rings, two spacings; Is it the electrons?; Measure the spacings; Why only two rings.":
-  "<strong>Configuraciones en la demo:</strong> Voltaje bajo, anillos grandes; Subir el voltaje; Dos anillos, dos espaciados; ¿Son los electrones?; Medir los espaciados; Por qué solo dos anillos.",
+"<strong>Setups in the demo:</strong> “Low voltage, big rings”; “Raise the voltage”; “Two rings, two spacings”; “Is it the electrons?”; “Measure the spacings”; “Why only two rings”.":
+  "<strong>Configuraciones en la demo:</strong> “Voltaje bajo, anillos grandes”; “Subir el voltaje”; “Dos anillos, dos espaciados”; “¿Son los electrones?”; “Medir los espaciados”; “Por qué solo dos anillos”.",
 "A teaching electron diffraction tube: an electron gun, a thin film of graphite crystals at the end of the anode, and a fluorescent screen on the inside of a glass bulb. You set the accelerating voltage ({#} to {#} kV) and read it on the kV meter, which jitters by a few volts like a real one.":
   "Un tubo didáctico de difracción de electrones: un cañón de electrones, una película delgada de cristales de grafito al final del ánodo, y una pantalla fluorescente en el interior de un bulbo de vidrio. Fijas el voltaje de aceleración (de {#} a {#} kV) y lo lees en el medidor de kV, que fluctúa unos cuantos volts como uno real.",
 "Two rings appear. Ruler lays a flexible ruler on the glass through the central spot; it reads the arc across a ring to {#} mm. Caliper holds a vernier caliper in front of the screen; it reads the straight chord to {#} mm. Pick the ring (inner \\(D_1\\) or outer \\(D_2\\)) and drag the two marks or jaws onto the middle of the glowing band on each side.":
@@ -92,8 +92,8 @@ VDI18N.add('es', 'ws/electron-diffraction', {
   "Grafica \\(\\lambda_2\\) (vertical) en función de \\(1/\\sqrt{V}\\) (horizontal) para la Parte {#}. ¿Es una línea recta que pasa por el origen? A partir de la pendiente, \\(h/\\sqrt{2me}\\), encuentra la constante de Planck (convierte primero la pendiente a m V\\(^{1/2}\\)). Tus puntos están lejos del origen, así que la pendiente de una recta con ordenada al origen libre es sensible a pequeños errores de lectura: encuentra también \\(h = \\lambda_2\\sqrt{2meV}\\) para cada fila y toma la media. Compara ambas con el valor aceptado \\(h = 6.626 \\times 10^{-34}\\) J s.",
 "Describe your Part {#} observations. What do they show about the particles that make the rings?":
   "Describe tus observaciones de la Parte {#}. ¿Qué muestran sobre las partículas que forman los anillos?",
-"The spacing between the graphite sheets is {#} nm, yet no ring for it appears. Why? (Try the Why only two rings setup.)":
-  "El espaciado entre las láminas de grafito es de {#} nm, y aun así no aparece ningún anillo para él. ¿Por qué? (Prueba la configuración Por qué solo dos anillos.)",
+"The spacing between the graphite sheets is {#} nm, yet no ring for it appears. Why? (Try the “Why only two rings” setup.)":
+  "El espaciado entre las láminas de grafito es de {#} nm, y aun así no aparece ningún anillo para él. ¿Por qué? (Prueba la configuración “Por qué solo dos anillos”.)",
 "How did \\(D_1\\) and \\(D_2\\) change from {#} to {#} kV in Part {#}, and was that your answer to Before the lab {#}? Account for the change, and its factor, with de Broglie’s relation and Bragg’s law.":
   "¿Cómo cambiaron \\(D_1\\) y \\(D_2\\) de {#} a {#} kV en la Parte {#}, y fue tu respuesta a Antes del laboratorio {#}? Explica el cambio, y su factor, con la relación de de Broglie y la ley de Bragg.",
 "For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":

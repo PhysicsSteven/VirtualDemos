@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §15.1. Access for free at http
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Simple harmonic motion; Hanging spring; Three kinds of damping; Resonance; Normal modes; Beats. The Sandbox has its own ready made rigs: Two in series; Two in parallel; Series and parallel; One spring; Two blocks; Start empty; and, between two walls, One block; Two blocks; Side by side; Empty track.
+**Setups in the demo:** "Simple harmonic motion"; "Hanging spring"; "Three kinds of damping"; "Resonance"; "Normal modes"; "Beats". The Sandbox has its own ready made rigs: Two in series; "Two in parallel"; "Series and parallel"; "One spring"; "Two blocks"; "Start empty"; and, between two walls, One block; "Two blocks"; "Side by side"; "Empty track".
 
 **Using the demo.**
 
@@ -49,7 +49,7 @@ Secure a real spring support and keep clear of falling masses. Do not stretch th
 
 ## Procedure
 
-Under **System** press **Sandbox**. Use three of its rigs, all with $$k = 20.0$$ N/m: **One spring**, **Two in series** and **Two in parallel**. For each, set the **Block on it** slider to 100, 200 and 400 g in turn, press **Settle** so the block comes to rest, and write down the readout **Block 1: its top face below the ceiling** in the $$y$$ column by hand (in the Sandbox, Record reading stores timed oscillations only). Use one copy of the Springs combined table for each arrangement. Two in series is one spring twice as long as the One spring rig, and each of its two springs is one half of it; for each of these two rigs, find how far the block moved from 100 g to 400 g, and write both in your answer to Question 1.
+Under **System** press **Sandbox**. Use three of its rigs, all with $$k = 20.0$$ N/m: **"One spring"**, **Two in series** and **"Two in parallel"**. For each, set the **Block on it** slider to 100, 200 and 400 g in turn, press **Settle** so the block comes to rest, and write down the readout **Block 1: its top face below the ceiling** in the $$y$$ column by hand (in the Sandbox, Record reading stores timed oscillations only). Use one copy of the Springs combined table for each arrangement. Two in series is one spring twice as long as the One spring rig, and each of its two springs is one half of it; for each of these two rigs, find how far the block moved from 100 g to 400 g, and write both in your answer to Question 1.
 
 ## Data
 

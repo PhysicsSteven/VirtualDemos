@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§9.5 and 9.7. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Diode; LED colors (these two use the Junction view, the subject of this worksheet); Rock salt; Cesium chloride (the Lattice energy worksheet); Levels become bands; Filling the bands (the Energy bands worksheet); Pure silicon; n type silicon (the Doping worksheet).
+**Setups in the demo:** "Diode"; "LED colors" (these two use the Junction view, the subject of this worksheet); "Rock salt"; "Cesium chloride" (the Lattice energy worksheet); "Levels become bands"; "Filling the bands" (the Energy bands worksheet); "Pure silicon"; "n type silicon" (the Doping worksheet).
 
 **Using the demo.**
 
@@ -49,11 +49,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Forward and reverse at 300 K.** Pick Diode (300 K, $$I_0$$ = 1 pA at 300 K). Set each bias on the **Bias voltage V** slider (drag close, then the arrow keys give 0.01 V steps; the Bias V readout shows the value) and press **Record reading**, which stores the Current I readout: at −2.0, −1.5, −1.0, −0.5 and 0 V, then from 0.10 V to 0.70 V in steps of 0.05 V (18 readings).
+**Forward and reverse at 300 K.** Pick "Diode" (300 K, $$I_0$$ = 1 pA at 300 K). Set each bias on the **Bias voltage V** slider (drag close, then the arrow keys give 0.01 V steps; the Bias V readout shows the value) and press **Record reading**, which stores the Current I readout: at −2.0, −1.5, −1.0, −0.5 and 0 V, then from 0.10 V to 0.70 V in steps of 0.05 V (18 readings).
 
 **Other temperatures.** Press Export to worksheet, then Clear. Set the **Temperature T** slider to 250 K (5 K steps) and record the forward current from 0.10 V to 0.70 V in steps of 0.10 V (7 readings). Press Export to worksheet. Each temperature goes into its own copy of the table.
 
-**LEDs.** Pick LED colors. Choose each of GaAs, InP, GaP and GaN in the **LED material** menu and write the Spectrometer peak readout in the LED table.
+**LEDs.** Pick "LED colors". Choose each of GaAs, InP, GaP and GaN in the **LED material** menu and write the Spectrometer peak readout in the LED table.
 
 ## Data
 

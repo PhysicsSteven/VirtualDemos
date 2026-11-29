@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §7.1 and §8.3. Access for fre
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Fair coins; Three to one; Same odds, other phase; Spin along x, measured along z; Magnet tilted 60°; Measure the same atom again; z then z; z then x; z, x, then z again.
+**Setups in the demo:** "Fair coins"; "Three to one"; "Same odds, other phase"; "Spin along x, measured along z"; "Magnet tilted 60°"; "Measure the same atom again"; "z then z"; "z then x"; "z, x, then z again".
 
 **Using the demo.**
 
@@ -53,15 +53,15 @@ No hazards in the virtual lab.
 
 Two buttons are called Clear: the one beside the Measure buttons clears the counts, and the one beside Record reading clears the readings. Moving any slider also clears the counts.
 
-**Coins.** Pick Fair coins (ordinary coin at Chance of heads 0.50, quantum coin at φ = 0°). For each θ, set the **Amplitude angle θ** slider, press **1000** (beside Measure 1) and press **Record reading**, which stores two rows, the ordinary coin and the quantum coin: θ = 0°, 60°, 90°, 120° and 180°. Then set θ = 90° again and repeat with the **Phase φ** slider at 90° and at 180°. Press Export to worksheet, then the Clear beside Record reading.
+**Coins.** Pick "Fair coins" (ordinary coin at Chance of heads 0.50, quantum coin at φ = 0°). For each θ, set the **Amplitude angle θ** slider, press **1000** (beside Measure 1) and press **Record reading**, which stores two rows, the ordinary coin and the quantum coin: θ = 0°, 60°, 90°, 120° and 180°. Then set θ = 90° again and repeat with the **Phase φ** slider at 90° and at 180°. Press Export to worksheet, then the Clear beside Record reading.
 
-**Spin along a tilted axis.** Pick Magnet tilted 60° (fresh atoms, spin up along z, magnet turned 0°). For each magnet tilt, set **Tilt from z** under The magnet's axis, press 1000 and Record reading: 0°, 60°, 90°, 120° and 180°. The Angle column gets γ, the angle between the spin and the magnet's axis. Press Export to worksheet, then Clear.
+**Spin along a tilted axis.** Pick "Magnet tilted 60°" (fresh atoms, spin up along z, magnet turned 0°). For each magnet tilt, set **Tilt from z** under The magnet's axis, press 1000 and Record reading: 0°, 60°, 90°, 120° and 180°. The Angle column gets γ, the angle between the spin and the magnet's axis. Press Export to worksheet, then Clear.
 
-**What the phase does.** Pick Spin along x, measured along z, then set the magnet's Tilt from z to 90° (leave Turn about z at 0°), so the magnet is along x. Set **Turn φ about z** under The spin state to 0°, 90°, 180° and 270°, and each time press 1000 and Record reading. Press Export to worksheet, then Clear.
+**What the phase does.** Pick "Spin along x, measured along z", then set the magnet's Tilt from z to 90° (leave Turn about z at 0°), so the magnet is along x. Set **Turn φ about z** under The spin state to 0°, 90°, 180° and 270°, and each time press 1000 and Record reading. Press Export to worksheet, then Clear.
 
-**The same atom again.** Pick Measure the same atom again (spin along +x, magnet along z, Prepare a fresh atom for every measurement unticked). Press Measure 1 ten times and note each result, up or down. Then set the magnet's Tilt from z to 90° and press Measure 1 ten more times. Write down the twenty results in the answer box under Analysis 4; nothing is recorded.
+**The same atom again.** Pick "Measure the same atom again" (spin along +x, magnet along z, Prepare a fresh atom for every measurement unticked). Press Measure 1 ten times and note each result, up or down. Then set the magnet's Tilt from z to 90° and press Measure 1 ten more times. Write down the twenty results in the answer box under Analysis 4; nothing is recorded.
 
-**Magnets in a row.** For each row below, press 1000 to send 1000 atoms and press Record reading: z then z (keep up), the z then z setup; z then x (keep up), the z then x setup; z (keep up), x (keep up), then z, the z, x, then z again setup; z (keep up), x (both), then z, the same setup with Both pressed for Magnet 2; z (keep up) then a magnet at 60°, the z then z setup with Magnet 2's Axis tilt from z at 60°. Press Export to worksheet; these readings go to Table 2.
+**Magnets in a row.** For each row below, press 1000 to send 1000 atoms and press Record reading: z then z (keep up), the "z then z" setup; "z then x" (keep up), the "z then x" setup; z (keep up), x (keep up), then z, the "z, x, then z again" setup; z (keep up), x (both), then z, the same setup with Both pressed for Magnet 2; z (keep up) then a magnet at 60°, the "z then z" setup with Magnet 2's Axis tilt from z at 60°. Press Export to worksheet; these readings go to Table 2.
 
 ## Data
 
@@ -95,7 +95,7 @@ For each tilted magnet reading, find $$\sqrt{P(1-P)/N}$$ with P = cos²(angle/2)
 
 ## Questions
 
-1. Table 2 holds the answer to Before the lab 4 in its z, x (both), z row. How did your choice compare? In the z, x, z rows, putting in the x magnet lets some atoms reach the down counter that could not reach it before. How can adding a filter let more of something through, and why does keeping both x beams not bring back the all up result of the z then z row?
+1. Table 2 holds the answer to Before the lab 4 in its z, x (both), z row. How did your choice compare? In the z, x, z rows, putting in the x magnet lets some atoms reach the down counter that could not reach it before. How can adding a filter let more of something through, and why does keeping both x beams not bring back the all up result of the "z then z" row?
 
 ## What to hand in
 

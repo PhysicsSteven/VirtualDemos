@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §25.1 (the architecture of the Galaxy) and �
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** four views, chosen above the picture. Shapley's clusters: Where is the center?, Herschel's fog, Shapley's ruler, 1918. Two populations: Old means metal poor. Galactic year: The Sun's lap, A star 40,000 ly out, Half the distance, same speed. Spiral arms: Arms that wind up, Traffic jam, Riding with the arms. This worksheet uses **Shapley's clusters** and **Galactic year**.
+**Setups in the demo:** four views, chosen above the picture. Shapley's clusters: "Where is the center?", "Herschel's fog", "Shapley's ruler, 1918". Two populations: "Old means metal poor". Galactic year: "The Sun's lap", "A star 40,000 ly out", "Half the distance, same speed". Spiral arms: "Arms that wind up", "Traffic jam", "Riding with the arms". This worksheet uses **Shapley's clusters** and **Galactic year**.
 
 **Using the demo.**
 
@@ -56,14 +56,14 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Where is the center?** The page opens in **Shapley's clusters** with the setup **Where is the center?**: the 20 brightest clusters are already measured, with L = 50 L☉ and **Correct for dust** checked.
+**Part 1. "Where is the center?"** The page opens in **Shapley's clusters** with the setup **"Where is the center?"**: the 20 brightest clusters are already measured, with L = 50 L☉ and **Correct for dust** checked.
 
 1. In the second Data table, row "First 20 clusters", write the **Clusters measured**, the number **In the half of the sky toward Sagittarius** and the **Center of the swarm, from the Sun** (in ly).
 2. The cluster NGC 104 (47 Tuc) is selected. Write its **RR Lyrae brightness b, in Suns**, its **b with the dust taken out**, its **Distance d = √(L/b) you get** and its **Catalog distance** in Analysis 1.
 3. Press **Measure all**. Fill the row "All clusters" the same way.
-4. Press the setup **Shapley's ruler, 1918**. It turns the dust correction off and sets L to 80 L☉, as Shapley's numbers effectively did. Fill the row "Shapley's ruler".
+4. Press the setup **"Shapley's ruler, 1918"**. It turns the dust correction off and sets L to 80 L☉, as Shapley's numbers effectively did. Fill the row "Shapley's ruler".
 
-**Part 2. The galactic year.** Press **Galactic year** above the picture, then the setup **The Sun's lap**. Leave **Speed from the measured rotation curve** checked.
+**Part 2. The galactic year.** Press **Galactic year** above the picture, then the setup **"The Sun's lap"**. Leave **Speed from the measured rotation curve** checked.
 
 1. Set **Star's distance from the center r** to 20,000 ly: click the readout beside the slider, type 20000 and press Enter. Press **Record reading**.
 2. Do the same at 30,000, 40,000, 50,000, 60,000, 70,000 and 80,000 ly.
@@ -99,7 +99,7 @@ Look at the row for 80,000 ly. Its speed v sits beside the Ghost speed, the 132 
 
 ## Questions
 
-1. Choose **Herschel's fog** under Shapley's clusters and read its hint. Why did counting stars in every direction along the Milky Way put Herschel near the middle, and why did Shapley's clusters escape the same trap?
+1. Choose **"Herschel's fog"** under Shapley's clusters and read its hint. Why did counting stars in every direction along the Milky Way put Herschel near the middle, and why did Shapley's clusters escape the same trap?
 2. Go back to your guess in Before the lab 3 and to the 80,000 ly row. How fast does the star really move, and how far is that from the Ghost speed? Your answer to Analysis 5 says the mass keeps growing as you go out. If the mass really sat near the center, how would the speeds and masses in your table look instead? What does the real table say about mass we cannot see?
 
 ## Uncertainty

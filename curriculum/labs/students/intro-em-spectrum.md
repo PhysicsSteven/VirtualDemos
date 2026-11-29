@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Plane wave; Visible light; Sunlight at Earth; Circular polarization; Radio; Antenna. This worksheet uses Plane wave.
+**Setups in the demo:** "Plane wave"; "Visible light"; "Sunlight at Earth"; "Circular polarization"; "Radio"; "Antenna". This worksheet uses "Plane wave".
 
 **Using the demo.**
 
@@ -48,7 +48,7 @@ No hazards in the virtual lab. Ultraviolet light, X-rays and gamma rays carry en
 
 ## Procedure
 
-**Across the spectrum.** Under Setups, choose Plane wave. Set the frequency to each of these values in turn and press Record reading at each: 10⁶ Hz, 10⁸ Hz, 10¹⁰ Hz, 10¹³ Hz, 5 × 10¹⁴ Hz, 10¹⁶ Hz, 10¹⁸ Hz and 10²⁰ Hz. Plane wave starts at exactly 10¹⁰ Hz. To change it, click the 3D wave (not the spectrum along the bottom) and use the left and right arrow keys: Shift with an arrow moves a quarter of a power of ten, so four Shift presses make a factor of ten, and a plain arrow moves a fifth as far. The value beside Frequency f uses prefixes: MHz is 10⁶ Hz, GHz 10⁹, THz 10¹², PHz 10¹⁵ and EHz 10¹⁸. With the arrows, 5 × 10¹⁴ Hz comes out as 501 THz, which is close enough. Write down the color the demo names for the visible one. Press Export to worksheet.
+**Across the spectrum.** Under Setups, choose "Plane wave". Set the frequency to each of these values in turn and press Record reading at each: 10⁶ Hz, 10⁸ Hz, 10¹⁰ Hz, 10¹³ Hz, 5 × 10¹⁴ Hz, 10¹⁶ Hz, 10¹⁸ Hz and 10²⁰ Hz. Plane wave starts at exactly 10¹⁰ Hz. To change it, click the 3D wave (not the spectrum along the bottom) and use the left and right arrow keys: Shift with an arrow moves a quarter of a power of ten, so four Shift presses make a factor of ten, and a plain arrow moves a fifth as far. The value beside Frequency f uses prefixes: MHz is 10⁶ Hz, GHz 10⁹, THz 10¹², PHz 10¹⁵ and EHz 10¹⁸. With the arrows, 5 × 10¹⁴ Hz comes out as 501 THz, which is close enough. Write down the color the demo names for the visible one. Press Export to worksheet.
 
 ## Data
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §4.6 (and §8.5 for the X-ray 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Using the demo.** This worksheet uses the X-rays view of the Electron Diffraction demo (the X-rays button above the picture).
+**Using the demo.** This worksheet uses the X-rays view of the "Electron Diffraction" demo (the X-rays button above the picture).
 
 - An X-ray tube run at 35 kV, with a copper or a molybdenum anode, sends a narrow beam onto a crystal of sodium chloride (NaCl) or lithium fluoride (LiF) on a turntable. The crystal is cut so that its face is parallel to its (200) planes.
 - You turn the crystal to a glancing angle $$\theta$$ between 2° and 65°. The counter rides on an arm at $$2\theta$$, so it always sits where a ray reflected from the planes would go. It shows the count rate in counts per second.

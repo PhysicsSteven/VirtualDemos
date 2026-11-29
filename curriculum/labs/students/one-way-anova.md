@@ -8,7 +8,7 @@ Textbook: OpenStax *Introductory Statistics 2e*, §§13.1 to 13.5 (one way ANOVA
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Three ways to time a pendulum; Four lab groups measure g; Five batches of 100 Ω resistors; Three fertilizers and plant growth; All means equal: false alarms; Two variances: is the new thermometer steadier?; Two variances: two stopwatch timers.
+**Setups in the demo:** "Three ways to time a pendulum"; "Four lab groups measure g"; "Five batches of 100 Ω resistors"; "Three fertilizers and plant growth"; "All means equal: false alarms"; "Two variances: is the new thermometer steadier?"; "Two variances: two stopwatch timers".
 
 **Using the demo.**
 
@@ -50,13 +50,13 @@ $$F = \frac{n d^2}{s^2}.$$
 
 ## Procedure
 
-**A. The gap between means.** Press the setup **Three ways to time a pendulum** (k = 3, n = 8, spread s = 6 ms). In the **Means and spreads** card, set **Gap between means** to 0 (click its number and type 0) and press **Record reading** in the Readings section. Repeat with a gap of 2, 4, 6, 8 and 10 ms, recording each time. Watch the between groups square grow. Press **Export to worksheet** (Table 1), then **Clear**. In Table 1, fill the column Gap² for each row.
+**A. The gap between means.** Press the setup **"Three ways to time a pendulum"** (k = 3, n = 8, spread s = 6 ms). In the **Means and spreads** card, set **Gap between means** to 0 (click its number and type 0) and press **Record reading** in the Readings section. Repeat with a gap of 2, 4, 6, 8 and 10 ms, recording each time. Watch the between groups square grow. Press **Export to worksheet** (Table 1), then **Clear**. In Table 1, fill the column Gap² for each row.
 
 **B. The spread within groups.** Set **Gap between means** to 6 ms. Set **Spread s within groups** to 3 ms and record; repeat with 6, 9, 12 and 15 ms. Watch the within groups square grow. Export to worksheet (Table 2), then Clear. Fill the column 1/s² for each row.
 
-**C. False alarms.** Press the setup **All means equal: false alarms** (every group mean equal, so H₀ is true). Press **Play** and wait for the 1,000 null studies to finish. With **Significance level α** at 0.10 record a reading; then choose 0.05 and record; then 0.01 and record. Then set α to 0.05, choose **Groups k** = 5, press **Play**, and record when it ends. Finally set **Groups k** = 3 and **Points per group n** = 4, press **Play**, and record when it ends. Export to worksheet (Table 3), then Clear.
+**C. False alarms.** Press the setup **"All means equal: false alarms"** (every group mean equal, so H₀ is true). Press **Play** and wait for the 1,000 null studies to finish. With **Significance level α** at 0.10 record a reading; then choose 0.05 and record; then 0.01 and record. Then set α to 0.05, choose **Groups k** = 5, press **Play**, and record when it ends. Finally set **Groups k** = 3 and **Points per group n** = 4, press **Play**, and record when it ends. Export to worksheet (Table 3), then Clear.
 
-**D. Two variances.** Press the setup **Two variances: is the new thermometer steadier?** (old thermometer s₁ = 0.2 °C, new s₂ = 0.1 °C, ten readings each, right tailed). Record a reading. Then set **Spread s₁ of group 1** to 0.15 °C and record again. Export to worksheet (Table 4).
+**D. Two variances.** Press the setup **"Two variances: is the new thermometer steadier?"** (old thermometer s₁ = 0.2 °C, new s₂ = 0.1 °C, ten readings each, right tailed). Record a reading. Then set **Spread s₁ of group 1** to 0.15 °C and record again. Export to worksheet (Table 4).
 
 ## Data
 

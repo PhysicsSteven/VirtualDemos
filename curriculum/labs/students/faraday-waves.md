@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§15.6, 15.7 and 16.1 to 16.6
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo** (the Presets chips that start with Liquid)**:** Liquid: Faraday squares (water 5 mm deep at 50 Hz, 1.9 times the onset); Liquid: stripes in thick oil (silicone oil, 100 cSt, 3 mm deep at 20 Hz); Liquid: hexagons (silicone oil, 10 cSt, 3 mm deep at 30 Hz); Liquid: eightfold pattern (silicone oil, 10 cSt, 10 mm deep at 25 Hz); Liquid: find the onset (water 2 mm deep in a square dish at 40 Hz, driven at 0.8 of the onset). The demo opens on a metal plate; any Liquid preset, or **Vibrating: Liquid layer**, puts a dish of liquid on the wave driver.
+**Setups in the demo** (the Presets chips that start with Liquid)**:** "Liquid: Faraday squares" (water 5 mm deep at 50 Hz, 1.9 times the onset); "Liquid: stripes in thick oil" (silicone oil, 100 cSt, 3 mm deep at 20 Hz); "Liquid: hexagons" (silicone oil, 10 cSt, 3 mm deep at 30 Hz); "Liquid: eightfold pattern" (silicone oil, 10 cSt, 10 mm deep at 25 Hz); "Liquid: find the onset" (water 2 mm deep in a square dish at 40 Hz, driven at 0.8 of the onset). The demo opens on a metal plate; any Liquid preset, or **Vibrating: Liquid layer**, puts a dish of liquid on the wave driver.
 
 **Using the demo.**
 
@@ -64,13 +64,13 @@ A shallow layer adds a second loss, the drag of the dish floor on the moving liq
 
 ## Procedure
 
-**A. Find the onset.** In the right panel, under Presets, press **Liquid: find the onset**: water 2 mm deep, shaken at 40 Hz at 0.8 of the onset. The surface stays flat and the **Surface** readout says how far below onset you are. Press **Record reading** in the Readings section. Now click the **Driver setting x₀** slider and press the right arrow key once; each step raises Γ by about 6 %. Wait a second and read **Surface**. Keep stepping until Surface says the waves grow, and record a reading at the last step below onset and the first step above it. So close to onset the waves grow very slowly (Surface gives the rate), so press the right arrow key five more times, wait for the pattern to grow, and record a fourth reading. Watch the dish and the surface (both are slowed by the factor f): count how many times the dish goes up and down while a crest rises and falls once. Press **Export to worksheet**, then **Clear**.
+**A. Find the onset.** In the right panel, under Presets, press **"Liquid: find the onset"**: water 2 mm deep, shaken at 40 Hz at 0.8 of the onset. The surface stays flat and the **Surface** readout says how far below onset you are. Press **Record reading** in the Readings section. Now click the **Driver setting x₀** slider and press the right arrow key once; each step raises Γ by about 6 %. Wait a second and read **Surface**. Keep stepping until Surface says the waves grow, and record a reading at the last step below onset and the first step above it. So close to onset the waves grow very slowly (Surface gives the rate), so press the right arrow key five more times, wait for the pattern to grow, and record a fourth reading. Watch the dish and the surface (both are slowed by the factor f): count how many times the dish goes up and down while a crest rises and falls once. Press **Export to worksheet**, then **Clear**.
 
 **B. Wavelength against frequency.** Under **Liquid**, choose **Water**, and drag **Liquid depth d** all the way right, to 20.0 mm. For each drive frequency in this list, click the frequency readout of the function generator, type the value and press Enter, then press **Record reading**: 20, 30, 40, 60, 80, 120 and 160 Hz. The Wavelength column takes the **Free wave at f/2** wavelength, the wave the drive pumps first; it does not depend on Γ. Export to worksheet, then Clear.
 
 **C. Depth and viscosity.** Type 30 Hz into the frequency readout. With Water, set **Liquid depth d** to 1.0, 2.0, 5.0 and 20.0 mm in turn (click the slider, then use the arrow keys, 0.5 mm a step) and record a reading at each; the **Onset Γ at this f** readout goes in the Onset column, so Γ itself does not matter here. Then, at 20.0 mm, choose **Silicone oil, 10 cSt** and record, then **Silicone oil, 100 cSt** and record. Export to worksheet, then Clear.
 
-**D. Patterns.** Press each of the four pattern presets in turn, **Liquid: Faraday squares**, **Liquid: stripes in thick oil**, **Liquid: hexagons** and **Liquid: eightfold pattern**, wait until the pattern has grown, and record a reading. Sketch one of the four patterns in the notes under the table. Export to worksheet.
+**D. Patterns.** Press each of the four pattern presets in turn, **"Liquid: Faraday squares"**, **"Liquid: stripes in thick oil"**, **"Liquid: hexagons"** and **"Liquid: eightfold pattern"**, wait until the pattern has grown, and record a reading. Sketch one of the four patterns in the notes under the table. Export to worksheet.
 
 ## Data
 

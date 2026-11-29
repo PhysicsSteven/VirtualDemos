@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §17.2 and §17.4. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Steel rod, air; Steel rod, helium; Clamped at L/4; Brass rod, air; Unknown rod.
+**Setups in the demo:** "Steel rod, air"; "Steel rod, helium"; "Clamped at L/4"; "Brass rod, air"; "Unknown rod".
 
 **Using the demo.** A metal rod held in a clamp stand rings when stroked; a disc on its end drives the gas in a glass tube closed by a plunger. A frequency counter shows the rod's frequency while it rings, and a loudness bar shows how strongly the gas column responds. The rod, its length, the clamp position, the gas and its temperature are on the Set up card, which fades while the rod rings. The rod is quiet until you stroke it. The plunger and the pointer are on the Tube card, which stays in view while the rod rings: drag them on the picture, or use their sliders and the 1 mm and 1 cm step buttons. A close up of 16 cm of tube around the pointer has a millimeter scale. Blind hides the speeds, the heap spacing and the nearest resonance; the unknown rod always hides its speed.
 
@@ -55,7 +55,7 @@ On a real Kundt's tube, stroke the rod with a cloth or chamois dusted with rosin
 
 **Using the virtual apparatus.** Before Part 1, tick **Blind: hide the speeds and the predictions** under Lab. For each part:
 
-1. Choose the setup: **Steel rod, air** (Part 1), **Steel rod, helium** (Part 2) or **Unknown rod** (Part 3). The plunger starts 1 cm short of a resonance.
+1. Choose the setup: **"Steel rod, air"** (Part 1), **"Steel rod, helium"** (Part 2) or **"Unknown rod"** (Part 3). The plunger starts 1 cm short of a resonance.
 2. Press **Stroke the rod** and tick **Keep it ringing**. Move the plunger with **Plunger position ℓ (disc to plunger)** or its ℓ −1 cm, ℓ −1 mm, ℓ +1 mm and ℓ +1 cm buttons until **Loudest air motion in the tube** (under Readouts) is at its largest; the dust then forms heaps. Write the **Plunger ℓ** readout in the notes.
 3. Put **Pointer x (from the disc)** on the middle of each of the first six heaps, from the disc outward (in helium only four fit in the tube; use the close up's millimeter scale and the 1 mm buttons), and press **Record this heap**. Each row gets the next heap number $$j$$ and the counter frequency $$f$$, so the counter needs no separate reading.
 4. Press **Export to worksheet**, then **Clear**, so each part gets its own copy of the Data table.

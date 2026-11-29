@@ -16,8 +16,8 @@ VDI18N.add('es', 'ws/x-ray-diffraction', {
   "Difracción de rayos X",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (and §{#} for the X-ray lines). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
   "Libro de texto: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (y §{#} para las líneas de rayos X). Acceso gratuito en https://openstax.org/details/books/university-physics-volume-{#}.",
-"<strong>Using the demo.</strong> This worksheet uses the X-rays view of the Electron Diffraction demo (the X-rays button above the picture).":
-  "<strong>Uso de la demo.</strong> Esta hoja de trabajo usa la vista Rayos X de la demo Difracción de electrones (el botón Rayos X sobre la imagen).",
+"<strong>Using the demo.</strong> This worksheet uses the X-rays view of the “Electron Diffraction” demo (the X-rays button above the picture).":
+  "<strong>Uso de la demo.</strong> Esta hoja de trabajo usa la vista Rayos X de la demo “Difracción de electrones” (el botón Rayos X sobre la imagen).",
 "An X-ray tube run at {#} kV, with a copper or a molybdenum anode, sends a narrow beam onto a crystal of sodium chloride (NaCl) or lithium fluoride (LiF) on a turntable. The crystal is cut so that its face is parallel to its ({#}) planes.":
   "Un tubo de rayos X que funciona a {#} kV, con un ánodo de cobre o de molibdeno, envía un haz estrecho sobre un cristal de cloruro de sodio (NaCl) o de fluoruro de litio (LiF) en una plataforma giratoria. El cristal está cortado de modo que su cara es paralela a sus planos ({#}).",
 "You turn the crystal to a glancing angle \\(\\theta\\) between {#}° and {#}°. The counter rides on an arm at \\(2\\theta\\), so it always sits where a ray reflected from the planes would go. It shows the count rate in counts per second.":

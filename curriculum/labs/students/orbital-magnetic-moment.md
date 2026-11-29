@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §§6.4, 8.1 and 8.2. Access fo
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Orbit as a current loop; 3d electron in a field (these two use the Orbit view, the subject of this worksheet); Stern and Gerlach, 1922; Silver at one speed; Mystery atom (the Stern–Gerlach worksheet); Zeeman: cadmium red line (the Zeeman effect worksheet).
+**Setups in the demo:** "Orbit as a current loop"; "3d electron in a field" (these two use the Orbit view, the subject of this worksheet); "Stern and Gerlach, 1922"; "Silver at one speed"; "Mystery atom" (the Stern–Gerlach worksheet); "Zeeman: cadmium red line" (the Zeeman effect worksheet).
 
 **Using the demo.**
 
@@ -55,9 +55,9 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Bohr orbits.** Click Orbit as a current loop under Setups (l = 0, B = 0). Move the Principal quantum number n slider from 1 to 6, pressing Record reading at each. Press Export to worksheet.
+**Bohr orbits.** Click "Orbit as a current loop" under Setups (l = 0, B = 0). Move the Principal quantum number n slider from 1 to 6, pressing Record reading at each. Press Export to worksheet.
 
-**Energy in a field.** Press Clear under Readings and click 3d electron in a field (n = 3, l = 2). Set the Magnetic quantum number m_l slider to 2. Move the Field B slider (0.1 T a step) to 0, 1, 2, 3, 4 and 5 T, pressing Record reading at each. Press Export to worksheet: this run goes into a new copy of the table.
+**Energy in a field.** Press Clear under Readings and click "3d electron in a field" (n = 3, l = 2). Set the Magnetic quantum number m_l slider to 2. Move the Field B slider (0.1 T a step) to 0, 1, 2, 3, 4 and 5 T, pressing Record reading at each. Press Export to worksheet: this run goes into a new copy of the table.
 
 **All the levels.** Press Clear again. With Field B at 5 T, move the m_l slider through −2, −1, 0, 1 and 2, pressing Record reading at each. Press Export to worksheet for a third copy of the table.
 

@@ -8,7 +8,7 @@ Textbook: OpenStax *Astronomy 2e*, §23.4 (pulsars and the discovery of neutron 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Collapse, with A core 2,000 km in radius turning once a day; 1,000 km, once every 12 hours; If the Sun collapsed; Heaviest neutron star known. Lighthouse, with Bell's first pulsar: one pulse a turn; Both beams cross us: two pulses; The beams miss us. Spin down, with The Crab pulsar; The Vela pulsar; Bell's first pulsar, slowing.
+**Setups in the demo:** Collapse, with "A core 2,000 km in radius turning once a day"; "1,000 km, once every 12 hours"; "If the Sun collapsed"; "Heaviest neutron star known". Lighthouse, with "Bell's first pulsar: one pulse a turn"; "Both beams cross us: two pulses"; "The beams miss us". Spin down, with "The Crab pulsar"; "The Vela pulsar"; "Bell's first pulsar, slowing".
 
 **Using the demo.**
 
@@ -57,11 +57,11 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Collapse.** The demo opens in **Collapse** with the setup **A core 2,000 km in radius turning once a day**: a core of 1.4 $$M_\odot$$ with a field of 1,000 T, shrinking to 10 km. The slider **Collapse so far** says how far it has gone. Click its readout and type 0, then press **Record reading**. Do the same at 20, 40, 60, 80 and 100%. Then press the setup **1,000 km, once every 12 hours**, set **Collapse so far** to 100 the same way and press **Record reading**. That makes seven readings. Press **Export to worksheet**: they go into Table 1. Press **Play** on either setup to watch a collapse.
+**Part 1. Collapse.** The demo opens in **Collapse** with the setup **"A core 2,000 km in radius turning once a day"**: a core of 1.4 $$M_\odot$$ with a field of 1,000 T, shrinking to 10 km. The slider **Collapse so far** says how far it has gone. Click its readout and type 0, then press **Record reading**. Do the same at 20, 40, 60, 80 and 100%. Then press the setup **"1,000 km, once every 12 hours"**, set **Collapse so far** to 100 the same way and press **Record reading**. That makes seven readings. Press **Export to worksheet**: they go into Table 1. Press **Play** on either setup to watch a collapse.
 
-**Part 2. Lighthouse.** Press **Clear**. Switch to **Lighthouse**. Press the setup **Bell's first pulsar: one pulse a turn**, press **Play**, and watch the beams sweep past the Earth and the pulses on the graph below. Press **Record reading**. Do the same for **Both beams cross us: two pulses** and **The beams miss us**. Then, with **The beams miss us** still chosen, click the readout beside **Our line of sight ζ (from the spin axis)**, type 25 and press **Record reading**. That makes four readings. Press **Export to worksheet**: they go into Table 2. Count the pulses you saw in each turn of each setup and write the counts down.
+**Part 2. Lighthouse.** Press **Clear**. Switch to **Lighthouse**. Press the setup **"Bell's first pulsar: one pulse a turn"**, press **Play**, and watch the beams sweep past the Earth and the pulses on the graph below. Press **Record reading**. Do the same for **"Both beams cross us: two pulses"** and **"The beams miss us"**. Then, with **"The beams miss us"** still chosen, click the readout beside **Our line of sight ζ (from the spin axis)**, type 25 and press **Record reading**. That makes four readings. Press **Export to worksheet**: they go into Table 2. Count the pulses you saw in each turn of each setup and write the counts down.
 
-**Part 3. Spin down.** Press **Clear**. Switch to **Spin down**. Press **The Crab pulsar**, **The Vela pulsar** and **Bell's first pulsar, slowing** in turn, and press **Record reading** after each: each opens at the pulsar's age today. That makes three readings. Press **Export to worksheet**: they go into Table 3. Then press **The Crab pulsar** again and **Play** to watch it slow over the next tens of thousands of years.
+**Part 3. Spin down.** Press **Clear**. Switch to **Spin down**. Press **"The Crab pulsar"**, **"The Vela pulsar"** and **"Bell's first pulsar, slowing"** in turn, and press **Record reading** after each: each opens at the pulsar's age today. That makes three readings. Press **Export to worksheet**: they go into Table 3. Then press **"The Crab pulsar"** again and **Play** to watch it slow over the next tens of thousands of years.
 
 ## Data
 
@@ -99,7 +99,7 @@ No hazards in the virtual lab.
 
 ## Questions
 
-1. Press **Heaviest neutron star known** in **Collapse** and set **Collapse so far** to 100. What are its mass, radius and density? About $$3\ M_\odot$$ is thought to be the most a neutron star can hold. What happens to a core heavier than that?
+1. Press **"Heaviest neutron star known"** in **Collapse** and set **Collapse so far** to 100. What are its mass, radius and density? About $$3\ M_\odot$$ is thought to be the most a neutron star can hold. What happens to a core heavier than that?
 2. A white dwarf has a radius of about 5,800 km. How fast would its equator move if it spun 30 times a second, like the Crab? Compare with the speed of light, $$300{,}000$$ km/s. How does this show that pulsars must be neutron stars, not white dwarfs?
 3. The Crab Nebula still glows brightly about a thousand years after its supernova. Use Table 3 to explain where the energy comes from.
 4. Look back at your prediction in Before the lab 4. How many pulses each turn did the three setups in Part 2 give, and what changed when you moved the line of sight in the last reading? Explain why one neutron star can be seen as a pulsar from one place and not at all from another, and say whether every neutron star is a pulsar to us.

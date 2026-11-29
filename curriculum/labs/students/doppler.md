@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§17.7 and 17.8. Access for f
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Ambulance passing; Source at rest, observer moving; Mach 1: the sound barrier; Supersonic jet: Mach cone; Redshift and blueshift; Transverse Doppler. The last two are Light setups and go with the Doppler Effect for Light worksheet; this handout uses **Sound**. In Supersonic jet: Mach cone the source starts 200 m left of the center of the view and 70 m above it at Mach 2 with f = 300 Hz, the observer stands 90 m left of center and 70 m below, and the setup plays at 1/16 speed.
+**Setups in the demo:** "Ambulance passing"; "Source at rest, observer moving"; "Mach 1: the sound barrier"; "Supersonic jet: Mach cone"; "Redshift and blueshift"; "Transverse Doppler". The last two are Light setups and go with the Doppler Effect for Light worksheet; this handout uses **Sound**. In "Supersonic jet: Mach cone" the source starts 200 m left of the center of the view and 70 m above it at Mach 2 with f = 300 Hz, the observer stands 90 m left of center and 70 m below, and the setup plays at 1/16 speed.
 
 **Using the demo.**
 
@@ -74,10 +74,10 @@ For a real sound experiment, keep loudspeaker levels safe and moving equipment c
 
 **Using the virtual apparatus.** Use **Sound**, not Light. Speeds are set as Mach numbers: the speed in m/s is the Mach number times 343.2 m/s. After changing a speed press **Reset** (above the picture) to run the setup again from its start; **Pause** lets you stop at the moment you want. Only the part of the velocity along the line between the source and the observer shifts the frequency, so **Record reading** stores that part as the speed, with whether it approaches or recedes. Record while the moving object is still far away and heading toward the other one (early in the run), or for receding, well after it has passed (late in the run). Record no readings while two sounds arrive at once (supersonic) or none has arrived. At the end of each scan press **Export to worksheet**, then **Clear**, so each scan gets its own copy of the Data table.
 
-1. Moving source: choose **Ambulance passing** (f = 700 Hz, observer at rest) and set **Mach number v<sub>s</sub>/v** on the Source card to 0, 0.10, 0.30 and 0.50.
-2. Moving observer: choose **Source at rest, observer moving** and set **Speed v<sub>o</sub>/v** on the Observer card to the same four speeds.
+1. Moving source: choose **"Ambulance passing"** (f = 700 Hz, observer at rest) and set **Mach number v<sub>s</sub>/v** on the Source card to 0, 0.10, 0.30 and 0.50.
+2. Moving observer: choose **"Source at rest, observer moving"** and set **Speed v<sub>o</sub>/v** on the Observer card to the same four speeds.
 3. Receding case: in the same setups, at 0.30, take one reading each late in the run.
-4. Mach cone: choose **Supersonic jet: Mach cone** (it plays at 1/16 speed), set Mach number v<sub>s</sub>/v, and press Reset. When the picture flashes "boom" (a red line marks it on the f′ plot), press Pause and read $$t_b$$ from the clock above the picture. The Mach cone table is yours to fill; nothing is exported to it.
+4. Mach cone: choose **"Supersonic jet: Mach cone"** (it plays at 1/16 speed), set Mach number v<sub>s</sub>/v, and press Reset. When the picture flashes "boom" (a red line marks it on the f′ plot), press Pause and read $$t_b$$ from the clock above the picture. The Mach cone table is yours to fill; nothing is exported to it.
 
 ## Data
 
