@@ -1084,7 +1084,8 @@
   CURVE_TABLES['color-vision'] = [0];
   GRAPH_EVERY_TABLE.push('hearing'); CURVE_TABLES['hearing'] = [2];   /* place against log₁₀ f, phons against β (fits); Table 3 the audiograms, read as curves */
   CURVE_TABLES['hs-half-life'] = [0];   /* the number left against time: a decay curve, read by hand (no logs at this level) */
-  CURVE_TABLES['slope-fields-cooling'] = [2];   /* the culture's S curve, read for its steepest stretch */
+  CURVE_TABLES['slope-fields-cooling'] = [2];
+  CURVE_TABLES['coulomb-sandbox-energy'] = [2];   /* the ring's E against z: a curve, read for where it peaks */   /* the culture's S curve, read for its steepest stretch */
   for (const [k, v] of CURVE_TABLES_LATER) CURVE_TABLES[k] = v;   /* Y and the cone signals against wavelength: the eye's sensitivity curve, read rather than fitted */
   GRAPHS.push(...PHYSICS_II, ...ACOUSTICS, ...THERMO, ...MODERN, ...ASTRO, ...INTRO_GRAPHS, ...MEDPHYS); GRAPHS.push('mp-photon-interactions', 'mp-photon-interactions-beams', 'mp-radiobiology', 'mp-radiobiology-fractionation'); /* Physics II: the same graph on every worksheet (list in the PHYSICS II block above) */
   GRAPHS.push(...MED_CP);
