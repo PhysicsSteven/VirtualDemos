@@ -19,7 +19,7 @@ for(const d of labs){
   if(['pendulum','rotational-dynamics','viscometer','impulse'].includes(d.demo)&&text.includes('**Using the virtual apparatus.**')){   /* the pendulum demo's second handout (double pendulum, merged 2026-10-24) has no such paragraph */
    const para=text.split('**Using the virtual apparatus.**')[1].split('\n## Data')[0].split('\n\n')[0];   /* the paragraph only: part headings after it are bold too (2026-11-16) */
    const src=fs.readFileSync(path.join(root,d.url),'utf8').replace(/<\/?(?:sub|sup|span|b|strong|em|i)(?:\s[^>]*)?>/g,'');
-   for(const [,label] of para.matchAll(/\*\*(.*?)\*\*/g)){assert(src.includes(label),`${h}: control ${label}`);labels++;}
+   for(const [,label] of para.matchAll(/\*\*(.*?)\*\*/g)){const l=label.replace(/^"(.*)"$/,"$1");assert(src.includes(l),`${h}: control ${l}`);labels++;}   /* setup names are quoted (Steve 2026-11-29) */
   }
  }
  assert(fs.existsSync(path.join(root,'notes/src',d.demo+'.md')),`${d.demo}: teaching notes missing`);
