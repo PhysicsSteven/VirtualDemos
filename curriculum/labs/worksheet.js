@@ -1049,7 +1049,7 @@
      such as position against time at constant acceleration. Anything computed from the fit (g, k, ...) is left to the student.
      A column chosen under Error bars on y (2026-10-31, PhET Curve Fitting) draws ±σ bars and makes every fit weighted (1/σ²),
      with χ², ν and P(χ² or more) shown, and the uncertainties from the error bars alone. */
-  const GRAPHS = PHYSICS_I.slice();
+  const GRAPHS = PHYSICS_I.slice();   /* which tables of these sheets graph, and which sheets graph nothing: GRAPH TABLES below */
   /* worksheets whose later data tables get a graph too (every other worksheet graphs its first table only) */
   const GRAPH_EVERY_TABLE = ['franck-hertz', 'shear-bulk', 'neutral-attraction', 'terminal-velocity', 'black-holes', 'hr-diagram', 'white-dwarf-cooling', 'ising', 'diffusion', 'critical-mass', 'normal-modes', 'ripple-tank'];
   GRAPH_EVERY_TABLE.push('black-holes-near', 'hr-diagram-cluster');
@@ -1208,6 +1208,35 @@
   FROM_DEMO.osmosis = { demo: 'Diffusion and Osmosis', cols: ['row', 'molecule', 't_s', 'xrms_sim_um', null],
     alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.part === 'U tube'), cols: ['row', 'solute', 'i', 'cR_mM', 'T_C', 'piston_kPa'] },
       { table: 2, when: (rows) => rows.length > 0 && rows.every((r) => r.part === 'red cell'), cols: ['row', 'NaCl_pct', 'c_out_mOsm', 'V_um3', 'fate', null] }] };
+  /* ==GRAPH TABLES START== Which tables get the graph (Steve 2026-11-29: the graphing tools only where the worksheet graphs, so the
+     other sheets are not cluttered). Decided sheet by sheet from what its Analysis asks the student to graph or fit, checked
+     against the key. A worksheet in GRAPHS graphs its first table only, unless GRAPH_TABLES lists the indexes of the data tables
+     (from 0, in page order) that it graphs; NO_GRAPH sheets graph nothing (their questions read the demo's own graphs, or
+     compare numbers in a table). GRAPH_EVERY_TABLE is kept only for a new sheet that graphs every table. */
+  const NO_GRAPH = [
+    'collisions', 'estimation-and-evidence', 'impulse', 'measurement-and-units', 'potential-curves', 'force-table', 'vectors',
+    'gauss-law', 'rlc-transients', 'household-wiring', 'induction-at-work', 'straight-wire-fields-ampere',
+    'lenses-instruments-scopes', 'hcl-spectrum-light', 'particle-reactions', 'nuclear-reactions', 'pulsar-spin',
+    'mp-charged-particles-bragg', 'ws-chi-square'];
+  const GRAPH_TABLES = {
+    'fluids': [0], 'rotation': [2], 'shear-bulk': [0, 1], 'terminal-velocity': [0, 1], 'atwood': [0, 1],
+    'normal-modes': [0, 1], 'numerical-methods': [0, 1, 2], 'coulomb-sandbox-energy': [2], 'van-de-graaff': [0],
+    'induction': [0], 'neutral-attraction': [0, 1], 'em-waves': [0, 1], 'loops-solenoids': [0],
+    'lenses-instruments': [0, 1], 'ripple-tank': [1, 2, 3], 'current-sheet': [0, 1], 'timbre': [0, 1], 'hearing': [0, 1, 2],
+    'ising': [0, 1], 'diffusion': [0], 'franck-hertz': [0, 1], 'critical-mass': [0, 1], 'bose-einstein-condensation': [0, 1],
+    'black-holes': [0, 1], 'black-holes-near': [0, 1], 'hr-diagram': [0], 'hr-diagram-cluster': [0],
+    'white-dwarf-cooling': [0, 1], 'hydrogen-in-stars': [0, 1], 'main-sequence-fitting': [0, 1], 'cepheid-photometry': [0, 1],
+    'galactic-habitable-zone': [0, 1], 'binary-masses': [1], 'intro-aberrations': [1], 'mp-kerma-equilibrium': [0, 1],
+    'mp-photon-interactions': [1], 'mp-photon-interactions-beams': [0, 1], 'mp-radiobiology': [0, 1, 2],
+    'mp-radiobiology-fractionation': [0, 1], 'mp-technetium-generator': [0, 1], 'mp-x-ray-filtration': [0, 1],
+    'mp-ultrasound-attenuation': [0, 1], 'mp-charged-particles': [0], 'mp-bragg-peak': [3, 5], 'mp-proton-qa': [1, 4, 5],
+    'mp-shielding-rooms': [2, 3], 'mp-ct-range': [0, 1], 'mp-ct-range-margins': [0], 'mp-ct-reconstruction': [0, 1, 2, 3],
+    'slope-fields-cooling': [0, 1, 2, 3], 'surface-tension': [0, 1], 'derivatives-reading-graphs': [1, 2, 3],
+    'errors-and-power': [1, 2], 'one-way-anova': [0, 1], 'describing-data': [1], 'central-limit-theorem': [0, 1],
+    'ci-coverage': [1], 'ws-probability': [4], 'osmosis': [0, 1, 2]};
+  const graphsTable = (slug, ti) => GRAPHS.indexOf(slug) >= 0 && NO_GRAPH.indexOf(slug) < 0
+    && (GRAPH_TABLES[slug] ? GRAPH_TABLES[slug].indexOf(ti) >= 0 : ti === 0 || GRAPH_EVERY_TABLE.indexOf(slug) >= 0);
+  /* ==GRAPH TABLES END== */
   /* ==FORMULAS START== */
   /* Spreadsheet formulas in the data tables, and the curve fits of the graphs. Plain functions with no page access, so
      curriculum/validation/test_worksheet_formulas.cjs runs them in Node. Formulas are read by a small parser of their own (no eval):
@@ -1958,7 +1987,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     R.bar = el('div', { class: 'ws-bar', 'data-i18n-skip': SKIP });
     const after = el('div', { class: 'ws tex2jax_ignore' }, [R.bar, el('div', { class: 'ws-btns' }, [addRow, R.removeRow, addCol0, R.removeCol]),
       el('div', { class: 'ws-notes' }, [el('label', { text: R.label ? VDI18N.t('Settings and notes for this copy') : 'Settings and notes for this table' }), withPrint(R.notes)])]);
-    if (GRAPHS.indexOf(SLUG) >= 0 && (T.index === 0 || GRAPH_EVERY_TABLE.indexOf(SLUG) >= 0)) graphBox(T, R, after);
+    if (graphsTable(SLUG, T.index)) graphBox(T, R, after);
     if (existing) {
       /* the original table can go once a copy exists (when a later copy is the one to keep) */
       R.after = after;
@@ -2437,7 +2466,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   /* ---------- graphs ---------- */
   addEventListener('resize', () => replot());
   let clipN = 0;
-  function replot() { recalc(); if (GRAPHS.indexOf(SLUG) < 0 || plotFrame) return; plotFrame = requestAnimationFrame(() => { plotFrame = 0; (GRAPH_EVERY_TABLE.indexOf(SLUG) >= 0 ? tables : tables.slice(0, 1)).forEach((T) => T && T.runs.forEach((R) => R.graph && drawPlot(T, R))); checks(); }); }
+  function replot() { recalc(); if (!tables.some((T) => T && graphsTable(SLUG, T.index)) || plotFrame) return; plotFrame = requestAnimationFrame(() => { plotFrame = 0; tables.forEach((T) => T && T.runs.forEach((R) => R.graph && drawPlot(T, R))); checks(); }); }
   function graphBox(T, R, after) {
     R.axes = { x: '', y: '' };
     const pick = (k, label) => {

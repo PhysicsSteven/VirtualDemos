@@ -8,7 +8,7 @@ Moved from CLAUDE.md on 2026-11-01, unchanged.
   miss it (non obvious resets, presets that reset other values, Mystery choices that regenerate, send to the worksheet before
   clearing); don't spell out obvious ones.
 - Keep h2 headings, numbered lists and data table headings stable: `curriculum/labs/worksheet.js` finds answer spots by them and
-  its `FROM_DEMO` maps fill the first data table's columns in order. A new handout: add its slug to `ENABLED` (and `GRAPHS`), a
+  its `FROM_DEMO` maps fill the first data table's columns in order. A new handout: add its slug to `ENABLED` (and `GRAPHS`, with `GRAPH_TABLES` when it graphs a table other than the first, or `NO_GRAPH` when it graphs nothing), a
   `FROM_DEMO` map, the map entry's `handouts`, a `HANDOUT_TOPIC` label in `tools/courses.py`, and a key from a real demo run in
   TeacherKeys `worksheet-keys/`.
 - A handout's second line ("Student laboratory · Physics II and Modern Physics") names the courses it is for by their exact course
