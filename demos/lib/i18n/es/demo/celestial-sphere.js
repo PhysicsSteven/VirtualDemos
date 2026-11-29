@@ -12,8 +12,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Rigel",
 "Betelgeuse":
   "Betelgeuse",
-"Aldebaran":
-  "Aldebarán",
 "Fomalhaut":
   "Fomalhaut",
 "Adhara":
@@ -38,6 +36,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Tú",
 "March equinox ♈":
   "Equinoccio de marzo ♈",
+"Aldebaran":
+  "Aldebarán",
 "The Sky and the Celestial Sphere":
   "El cielo y la esfera celeste",
 "<a>The sky from Earth</a>":
@@ -58,158 +58,18 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "{#} años por segundo, en la misma fecha y hora del reloj",
 "{#} yr/s":
   "{#} años/s",
+"Click to type a date and time":
+  "Haz clic para escribir una fecha y hora",
+"Date and time: click, or press Enter, to type a new one":
+  "Fecha y hora: haz clic, o presiona Enter, para escribir otra",
 "Jan {#}, {#} · {#}:{#}":
   "{#} ene {#} · {#}:{#}",
 "Set the date and time to now":
   "Poner la fecha y la hora actuales",
 "Now":
   "Ahora",
-"The celestial sphere seen from outside: the stars on a sphere around the observer, the horizon plane cutting it, the celestial poles and equator, the ecliptic with the Sun, and the Moon. Drag to turn the view, wheel to zoom.":
-  "La esfera celeste vista desde fuera: las estrellas sobre una esfera alrededor del observador, el plano del horizonte que la corta, los polos y el ecuador celestes, la eclíptica con el Sol, y la Luna. Arrastra para girar la vista, usa la rueda para acercar.",
-"The celestial sphere seen from outside, with the horizon plane through the observer, the celestial poles and equator, the ecliptic with the Sun, and the Moon.":
-  "La esfera celeste vista desde fuera, con el plano del horizonte por el observador, los polos y el ecuador celestes, la eclíptica con el Sol y la Luna.",
-"The observer is in Ruston, Louisiana.":
-  "El observador está en Ruston, Luisiana.",
-"Local standard time Jan {#}, {#}, {#}:{#}, UTC−{#}.":
-  "Hora estándar local: ene {#}, {#}, {#}:{#}, UTC−{#}.",
-"The clock is paused.":
-  "El reloj está en pausa.",
-"The selected object is Polaris.":
-  "El objeto seleccionado es Polaris.",
-"It is in the constellation Ursa Minor.":
-  "Está en la constelación Osa Menor.",
-"Its altitude is +{#}°, azimuth {#}°.":
-  "Su altura es +{#}°, acimut {#}°.",
-"It is above the horizon.":
-  "Está sobre el horizonte.",
-"Declination +{#}°, right ascension {#} hours.":
-  "Declinación +{#}°, ascensión recta {#} horas.",
-"Highest altitude +{#}°, lowest +{#}°.":
-  "Altura máxima +{#}°, mínima +{#}°.",
-"The Sun's altitude is −{#}°.":
-  "La altura del Sol es −{#}°.",
-"The Moon is {#}% lit and above the horizon.":
-  "La Luna está iluminada al {#} % y sobre el horizonte.",
-"The north celestial pole is +{#}° above the horizon.":
-  "El polo norte celeste está +{#}° sobre el horizonte.",
-"The tilt of Earth's axis is {#}°.":
-  "La inclinación del eje de la Tierra es {#}°.",
-"The stars of one constellation placed at their real distances from the Sun, in light years. Drag to turn the view, wheel to zoom; comma and period turn and minus and equals zoom when the picture has the focus. Click a star to select it.":
-  "Las estrellas de una constelación colocadas a sus distancias reales del Sol, en años luz. Arrastra para girar la vista, usa la rueda para acercar; coma y punto giran, y menos e igual acercan cuando la imagen tiene el foco. Haz clic en una estrella para seleccionarla.",
-"From outside":
-  "Desde fuera",
-"Star distances":
-  "Distancias estelares",
-"Every star on one sphere, as the sky looks":
-  "Todas las estrellas sobre una sola esfera, como se ve el cielo",
-"Sky sphere":
-  "Esfera del cielo",
-"One constellation's stars at their real distances":
-  "Las estrellas de una constelación a sus distancias reales",
-"Real distances":
-  "Distancias reales",
-"Constellation":
-  "Constelación",
-"Start with these":
-  "Empieza con estas",
-"Ursa Major":
-  "Osa Mayor",
-"Orion":
-  "Orión",
-"Cassiopeia":
-  "Casiopea",
-"Crux":
-  "Cruz del Sur",
-"Leo":
-  "Leo",
-"Scorpius":
-  "Escorpio",
-"Lyra":
-  "Lira",
-"Cygnus":
-  "Cisne",
-"Taurus":
-  "Tauro",
-"Canis Major":
-  "Can Mayor",
-"Gemini":
-  "Géminis",
-"Sagittarius":
-  "Sagitario",
-"Pegasus":
-  "Pegaso",
-"Andromeda":
-  "Andrómeda",
-"Boötes":
-  "Boyero",
-"Aquila":
-  "Águila",
-"All the others":
-  "Todas las demás",
-"Aquarius":
-  "Acuario",
-"Aries":
-  "Aries",
-"Auriga":
-  "Auriga",
-"Cancer":
-  "Cáncer",
-"Canis Minor":
-  "Can Menor",
-"Capricornus":
-  "Capricornio",
-"Centaurus":
-  "Centauro",
-"Cepheus":
-  "Cefeo",
-"Corvus":
-  "Cuervo",
-"Draco":
-  "Dragón",
-"Libra":
-  "Libra",
-"Ophiuchus":
-  "Ofiuco",
-"Perseus":
-  "Perseo",
-"Ursa Minor":
-  "Osa Menor",
-"Virgo":
-  "Virgo",
-"Look from":
-  "Mirar desde",
-"From Earth":
-  "Desde la Tierra",
-"From the side":
-  "De lado",
-"Seen from outside the sphere, so the constellations look mirror reversed. Drag to turn.":
-  "Vista desde fuera de la esfera, así que las constelaciones se ven invertidas como en un espejo. Arrastra para girar.",
-"The sky seen from the ground. Click a star, the Sun or the Moon to select it. Drag to look around (two fingers on a phone), the wheel or a pinch to zoom; arrow keys turn and plus and minus zoom when the picture has the focus.":
-  "El cielo visto desde el suelo. Haz clic en una estrella, el Sol o la Luna para seleccionarlo. Arrastra para mirar alrededor (con dos dedos en un teléfono), usa la rueda o pellizca para acercar; las flechas giran y más y menos acercan cuando la imagen tiene el foco.",
-"The sky seen from the ground, looking toward the horizon.":
-  "El cielo visto desde el suelo, mirando hacia el horizonte.",
-"Facing S, centered {#}° up, {#}° across.":
-  "Mirando al S, centrado a {#}° de altura, {#}° de lado.",
-"<span>From the ground</span>":
-  "<span>Desde el suelo</span>",
-"Sky view":
-  "Vista del cielo",
-"Horizon":
-  "Horizonte",
-"Whole sky":
-  "Todo el cielo",
-"Star chart":
-  "Carta estelar",
-"Facing":
-  "Mirando hacia",
-"Facing S, centered {#}° up, {#}° across. Drag to look around.":
-  "Mirando al S, centrado a {#}° de altura, {#}° de ancho. Arrastra para mirar alrededor.",
-"Divider between the outside view and the sky view":
-  "Divisor entre la vista desde fuera y la vista del cielo",
-"Place, date and time":
-  "Lugar, fecha y hora",
-"Place":
-  "Lugar",
+"<span>Place</span>":
+  "<span>Lugar</span>",
 "Ruston, Louisiana":
   "Ruston, Luisiana",
 "Dallas, Texas":
@@ -230,64 +90,10 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Madrid, España",
 "Your own latitude and longitude":
   "Tu propia latitud y longitud",
-"Step the time":
-  "Avanzar el tiempo",
-"−{#} day":
-  "−{#} día",
-"+{#} day":
-  "+{#} día",
-"Latitude φ":
-  "Latitud φ",
-"Longitude":
-  "Longitud",
-"Year":
-  "Año",
-"Jan {#}":
-  "{#} ene",
-"Clock time":
-  "Hora del reloj",
-"{#}:{#} (UTC−{#})":
-  "{#}:{#} (UTC−{#})",
-"<a>Worksheet {#}: The Sky and the Celestial Sphere (Astro {#})</a>":
-  "<a>Hoja de trabajo {#}: El cielo y la esfera celeste (Astro {#})</a>",
-"<a>Worksheet {#}: Constellations in 3D (Astro {#})</a>":
-  "<a>Hoja de trabajo {#}: Constelaciones en 3D (Astro {#})</a>",
-"<span>Show fewer</span>":
-  "<span>Ver menos</span>",
-"A winter night at Ruston":
-  "Una noche de invierno en Ruston",
-"On the equator":
-  "En el ecuador",
-"Southern sky, Sydney":
-  "Cielo austral, Sídney",
-"June solstice Sun":
-  "Sol del solsticio de junio",
-"December solstice Sun":
-  "Sol del solsticio de diciembre",
-"March equinox Sun":
-  "Sol del equinoccio de marzo",
-"Midnight Sun":
-  "Sol de medianoche",
-"The Moon through a month":
-  "La Luna durante un mes",
-"Total solar eclipse, {#}":
-  "Eclipse total de Sol, {#}",
-"Total lunar eclipse, {#}":
-  "Eclipse total de Luna, {#}",
-"Pole star in {#} BC":
-  "Estrella polar en {#} a. C.",
-"Pole star in AD {#}":
-  "Estrella polar en {#} d. C.",
-"Precession of the pole":
-  "Precesión del polo",
-"Antipodes: Madrid and New Zealand":
-  "Antípodas: Madrid y Nueva Zelanda",
-"Ruston, Louisiana, at {#}° N on a January evening, facing south: Orion is up in the southeast. Press Play to turn the Earth {#} minutes each second. Every star circles the north celestial pole once a day, which sits {#}° above the northern horizon, the same as the latitude. Polaris is within a degree of it.":
-  "Ruston, Luisiana, a {#}° N en una tarde de enero, mirando al sur: Orión está alto en el sureste. Pulsa Iniciar para girar la Tierra {#} minutos por segundo. Cada estrella da una vuelta al polo norte celeste una vez al día, y este está a {#}° sobre el horizonte norte, lo mismo que la latitud. Polaris está a menos de un grado de él.",
-"Selected":
-  "Seleccionado",
-"Find an object (or click one in the sky)":
-  "Busca un objeto (o haz clic en uno en el cielo)",
+"<span>Object</span>":
+  "<span>Objeto</span>",
+"Pick a star, the Sun, the Moon or a pole (or click one in the sky)":
+  "Elige una estrella, el Sol, la Luna o un polo (o haz clic en uno en el cielo)",
 "Sun, Moon and poles":
   "Sol, Luna y polos",
 "The Sun":
@@ -472,6 +278,208 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Zubenelgenubi (α² Lib)",
 "Zubeneschamali (β Lib)":
   "Zubeneschamali (β Lib)",
+"The celestial sphere seen from outside: the stars on a sphere around the observer, the horizon plane cutting it, the celestial poles and equator, the ecliptic with the Sun, and the Moon. Drag to turn the view, wheel to zoom.":
+  "La esfera celeste vista desde fuera: las estrellas sobre una esfera alrededor del observador, el plano del horizonte que la corta, los polos y el ecuador celestes, la eclíptica con el Sol, y la Luna. Arrastra para girar la vista, usa la rueda para acercar.",
+"The celestial sphere seen from outside, with the horizon plane through the observer, the celestial poles and equator, the ecliptic with the Sun, and the Moon.":
+  "La esfera celeste vista desde fuera, con el plano del horizonte por el observador, los polos y el ecuador celestes, la eclíptica con el Sol y la Luna.",
+"The observer is in Ruston, Louisiana.":
+  "El observador está en Ruston, Luisiana.",
+"Local standard time Jan {#}, {#}, {#}:{#}, UTC−{#}.":
+  "Hora estándar local: ene {#}, {#}, {#}:{#}, UTC−{#}.",
+"The clock is paused.":
+  "El reloj está en pausa.",
+"The selected object is Polaris.":
+  "El objeto seleccionado es Polaris.",
+"It is in the constellation Ursa Minor.":
+  "Está en la constelación Osa Menor.",
+"Its altitude is +{#}°, azimuth {#}°.":
+  "Su altura es +{#}°, acimut {#}°.",
+"It is above the horizon.":
+  "Está sobre el horizonte.",
+"Declination +{#}°, right ascension {#} hours.":
+  "Declinación +{#}°, ascensión recta {#} horas.",
+"Highest altitude +{#}°, lowest +{#}°.":
+  "Altura máxima +{#}°, mínima +{#}°.",
+"The Sun's altitude is −{#}°.":
+  "La altura del Sol es −{#}°.",
+"The Moon is {#}% lit and above the horizon.":
+  "La Luna está iluminada al {#} % y sobre el horizonte.",
+"The north celestial pole is +{#}° above the horizon.":
+  "El polo norte celeste está +{#}° sobre el horizonte.",
+"The tilt of Earth's axis is {#}°.":
+  "La inclinación del eje de la Tierra es {#}°.",
+"The stars of one constellation placed at their real distances from the Sun, in light years. Drag to turn the view, wheel to zoom; comma and period turn and minus and equals zoom when the picture has the focus. Click a star to select it.":
+  "Las estrellas de una constelación colocadas a sus distancias reales del Sol, en años luz. Arrastra para girar la vista, usa la rueda para acercar; coma y punto giran, y menos e igual acercan cuando la imagen tiene el foco. Haz clic en una estrella para seleccionarla.",
+"From outside":
+  "Desde fuera",
+"Star distances":
+  "Distancias estelares",
+"Every star on one sphere, as the sky looks":
+  "Todas las estrellas sobre una sola esfera, como se ve el cielo",
+"Sky sphere":
+  "Esfera del cielo",
+"One constellation's stars at their real distances":
+  "Las estrellas de una constelación a sus distancias reales",
+"Real distances":
+  "Distancias reales",
+"Constellation":
+  "Constelación",
+"Start with these":
+  "Empieza con estas",
+"Ursa Major":
+  "Osa Mayor",
+"Orion":
+  "Orión",
+"Cassiopeia":
+  "Casiopea",
+"Crux":
+  "Cruz del Sur",
+"Leo":
+  "Leo",
+"Scorpius":
+  "Escorpio",
+"Lyra":
+  "Lira",
+"Cygnus":
+  "Cisne",
+"Taurus":
+  "Tauro",
+"Canis Major":
+  "Can Mayor",
+"Gemini":
+  "Géminis",
+"Sagittarius":
+  "Sagitario",
+"Pegasus":
+  "Pegaso",
+"Andromeda":
+  "Andrómeda",
+"Boötes":
+  "Boyero",
+"Aquila":
+  "Águila",
+"All the others":
+  "Todas las demás",
+"Aquarius":
+  "Acuario",
+"Aries":
+  "Aries",
+"Auriga":
+  "Auriga",
+"Cancer":
+  "Cáncer",
+"Canis Minor":
+  "Can Menor",
+"Capricornus":
+  "Capricornio",
+"Centaurus":
+  "Centauro",
+"Cepheus":
+  "Cefeo",
+"Corvus":
+  "Cuervo",
+"Draco":
+  "Dragón",
+"Libra":
+  "Libra",
+"Ophiuchus":
+  "Ofiuco",
+"Perseus":
+  "Perseo",
+"Ursa Minor":
+  "Osa Menor",
+"Virgo":
+  "Virgo",
+"Look from":
+  "Mirar desde",
+"From Earth":
+  "Desde la Tierra",
+"From the side":
+  "De lado",
+"Seen from outside the sphere, so the constellations look mirror reversed. Drag to turn.":
+  "Vista desde fuera de la esfera, así que las constelaciones se ven invertidas como en un espejo. Arrastra para girar.",
+"The sky seen from the ground. Click a star, the Sun or the Moon to select it. Drag to look around (two fingers on a phone), the wheel or a pinch to zoom; arrow keys turn and plus and minus zoom when the picture has the focus.":
+  "El cielo visto desde el suelo. Haz clic en una estrella, el Sol o la Luna para seleccionarlo. Arrastra para mirar alrededor (con dos dedos en un teléfono), usa la rueda o pellizca para acercar; las flechas giran y más y menos acercan cuando la imagen tiene el foco.",
+"The sky seen from the ground, looking toward the horizon.":
+  "El cielo visto desde el suelo, mirando hacia el horizonte.",
+"Facing S, centered {#}° up, {#}° across.":
+  "Mirando al S, centrado a {#}° de altura, {#}° de lado.",
+"<span>From the ground</span>":
+  "<span>Desde el suelo</span>",
+"Sky view":
+  "Vista del cielo",
+"Horizon":
+  "Horizonte",
+"Whole sky":
+  "Todo el cielo",
+"Star chart":
+  "Carta estelar",
+"Facing":
+  "Mirando hacia",
+"Facing S, centered {#}° up, {#}° across. Drag to look around.":
+  "Mirando al S, centrado a {#}° de altura, {#}° de ancho. Arrastra para mirar alrededor.",
+"Divider between the outside view and the sky view":
+  "Divisor entre la vista desde fuera y la vista del cielo",
+"Latitude, longitude, date and time":
+  "Latitud, longitud, fecha y hora",
+"Step the time":
+  "Avanzar el tiempo",
+"−{#} day":
+  "−{#} día",
+"+{#} day":
+  "+{#} día",
+"Latitude φ":
+  "Latitud φ",
+"Longitude":
+  "Longitud",
+"Year":
+  "Año",
+"Jan {#}":
+  "{#} ene",
+"Clock time":
+  "Hora del reloj",
+"{#}:{#} (UTC−{#})":
+  "{#}:{#} (UTC−{#})",
+"<a>Worksheet {#}: The Sky and the Celestial Sphere (Astro {#})</a>":
+  "<a>Hoja de trabajo {#}: El cielo y la esfera celeste (Astro {#})</a>",
+"<a>Worksheet {#}: Constellations in 3D (Astro {#})</a>":
+  "<a>Hoja de trabajo {#}: Constelaciones en 3D (Astro {#})</a>",
+"<span>Show fewer</span>":
+  "<span>Ver menos</span>",
+"A winter night at Ruston":
+  "Una noche de invierno en Ruston",
+"On the equator":
+  "En el ecuador",
+"Southern sky, Sydney":
+  "Cielo austral, Sídney",
+"June solstice Sun":
+  "Sol del solsticio de junio",
+"December solstice Sun":
+  "Sol del solsticio de diciembre",
+"March equinox Sun":
+  "Sol del equinoccio de marzo",
+"Midnight Sun":
+  "Sol de medianoche",
+"The Moon through a month":
+  "La Luna durante un mes",
+"Total solar eclipse, {#}":
+  "Eclipse total de Sol, {#}",
+"Total lunar eclipse, {#}":
+  "Eclipse total de Luna, {#}",
+"Pole star in {#} BC":
+  "Estrella polar en {#} a. C.",
+"Pole star in AD {#}":
+  "Estrella polar en {#} d. C.",
+"Precession of the pole":
+  "Precesión del polo",
+"Antipodes: Madrid and New Zealand":
+  "Antípodas: Madrid y Nueva Zelanda",
+"Ruston, Louisiana, at {#}° N on a January evening, facing south: Orion is up in the southeast. Press Play to turn the Earth {#} minutes each second. Every star circles the north celestial pole once a day, which sits {#}° above the northern horizon, the same as the latitude. Polaris is within a degree of it.":
+  "Ruston, Luisiana, a {#}° N en una tarde de enero, mirando al sur: Orión está alto en el sureste. Pulsa Iniciar para girar la Tierra {#} minutos por segundo. Cada estrella da una vuelta al polo norte celeste una vez al día, y este está a {#}° sobre el horizonte norte, lo mismo que la latitud. Polaris está a menos de un grado de él.",
+"Selected":
+  "Seleccionado",
+"Pick one in the Object menu above the sky, or click one in the sky.":
+  "Elige uno en el menú Objeto sobre el cielo, o haz clic en uno en el cielo.",
 "Polaris <small>α UMi</small>":
   "Polaris <small>α UMi</small>",
 "In the constellation":
@@ -668,16 +676,14 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Schedar",
 "Enif":
   "Enif",
-"Scheat":
-  "Scheat",
-"Thuban":
-  "Thuban",
 "Right ascension and declination of date; the dashed line is your meridian. Shaded: below your horizon now. Drag sideways to slide the chart.":
   "Ascensión recta y declinación de la fecha; la línea discontinua es tu meridiano. Sombreado: bajo tu horizonte ahora. Arrastra hacia los lados para deslizar la carta.",
 "S celestial pole":
   "Polo celeste S",
 "Canopus":
   "Canopo",
+"Arcturus":
+  "Arturo",
 "Vega":
   "Vega",
 "Achernar":
@@ -708,12 +714,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Peacock",
 "Alphard":
   "Alphard",
-"Eltanin":
-  "Eltanin",
 "Alderamin":
   "Alderamin",
-"Zosma":
-  "Zosma",
 "Albireo":
   "Albireo",
 "Your meridian":
@@ -736,14 +738,16 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "altura −{#}°, azimut {#}° <small>S</small>",
 "At the North Pole the north celestial pole is straight overhead and the celestial equator lies along the horizon. Every star circles parallel to the horizon: nothing rises or sets. The Sun, south of the equator from September to March, stays down all winter.":
   "En el Polo Norte el polo norte celeste está justo encima y el ecuador celeste está a lo largo del horizonte. Cada estrella gira paralela al horizonte: nada sale ni se pone. El Sol, al sur del ecuador de septiembre a marzo, se queda abajo todo el invierno.",
-"Arcturus":
-  "Arturo",
 "Hamal":
   "Hamal",
 "Rasalhague":
   "Rasalhague",
 "Denebola":
   "Denebola",
+"Scheat":
+  "Scheat",
+"Zosma":
+  "Zosma",
 "Alcyone":
   "Alcyone",
 "Facing E, centered {#}° up, {#}° across. Drag to look around.":
@@ -890,6 +894,16 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "altura −{#}°, azimut {#}° <small>NE</small>",
 "Tromsø, Norway, is at {#}° N. In June the Sun’s declination, {#}°, is more than {#}° − {#}° = {#}°, so the Sun is inside the always up zone and never sets: around midnight it skims the northern horizon about {#}° up.":
   "Tromsø, Noruega, está a {#}° N. En junio la declinación del Sol, {#}°, es mayor que {#}° − {#}° = {#}°, así que el Sol está dentro de la zona siempre arriba y nunca se pone: cerca de la medianoche roza el horizonte norte a unos {#}° de altura.",
+"Facing N, centered {#}° up, {#}° across.":
+  "Mirando al N, centrado a {#}° de altura, {#}° de lado.",
+"The observer is in Tromsø, Norway.":
+  "El observador está en Tromsø, Noruega.",
+"Local standard time Jun {#}, {#}, {#}:{#}, UTC+{#}.":
+  "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC+{#}.",
+"It is in the constellation Taurus.":
+  "Está en la constelación Tauro.",
+"The Sun's altitude is +{#}°.":
+  "La altura del Sol es +{#}°.",
 "NW":
   "NO",
 "{#}° <small>WSW</small>":
@@ -904,10 +918,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "altura −{#}°, azimut {#}° <small>ESE</small>",
 "The sky at the same clock time every evening, one day each second, starting two days after the new Moon of January {#}, {#}. The Moon moves about {#}° east among the stars each day, waxes to full in about two weeks and comes back to the same stars after {#} days. Its path stays within {#}° of the ecliptic and crosses it at two nodes.":
   "El cielo a la misma hora del reloj cada tarde, un día por segundo, empezando dos días después de la luna nueva del {#} de enero de {#}. La Luna se mueve cerca de {#}° hacia el este entre las estrellas cada día, crece hasta llena en unas dos semanas y vuelve a las mismas estrellas después de {#} días. Su camino se mantiene a menos de {#}° de la eclíptica y la cruza en dos nodos.",
-"The selected object is The Moon.":
-  "El objeto seleccionado es la Luna.",
-"It is in the constellation Capricornus.":
-  "Está en la constelación Capricornio.",
+"Eltanin":
+  "Eltanin",
 "Apr {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
   "{#} abr {#}, {#}:{#} <small>UTC−{#}</small>",
 "Partial solar eclipse from here: {#}% of the Sun’s width covered":
@@ -942,6 +954,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Thuban allá",
 "Giza, Egypt, in {#} BC, about when the Great Pyramid was built. Precession has turned the Earth’s axis, and the north celestial pole was then close to Thuban in Draco; Polaris was more than {#}° away from it. The sky circles Thuban instead.":
   "Guiza, Egipto, en el {#} a. C., más o menos cuando se construyó la Gran Pirámide. La precesión ha girado el eje de la Tierra, y el polo norte celeste estaba entonces cerca de Thuban, en Dragón; Polaris estaba a más de {#}° de él. El cielo gira en cambio alrededor de Thuban.",
+"Thuban":
+  "Thuban",
 "Vega <small>α Lyr</small>":
   "Vega <small>α Lyr</small>",
 "Vega, {#}° from the north celestial pole":
@@ -980,6 +994,148 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Hora estándar local: dic {#}, {#}, {#}:{#}, UTC+{#}.",
 "Time runs at {#} minutes each second.":
   "El tiempo corre a {#} minutos por segundo.",
+"altitude +{#}°, azimuth {#}° <small>E</small>":
+  "altura +{#}°, azimut {#}° <small>E</small>",
+"The observer is in Dallas, Texas.":
+  "El observador está en Dallas, Texas.",
+"Never rises":
+  "Nunca sale",
+"altitude +{#}°, azimuth {#}° <small>NNE</small>":
+  "altura +{#}°, azimut {#}° <small>NNE</small>",
+"{#}° <small>NNW</small>":
+  "{#}° <small>NNO</small>",
+"The observer is in the North Pole.":
+  "El observador está en el Polo Norte.",
+"Highest altitude −{#}°, lowest −{#}°.":
+  "Altura máxima −{#}°, mínima −{#}°.",
+"altitude +{#}°, azimuth {#}° <small>SE</small>":
+  "altura +{#}°, azimut {#}° <small>SE</small>",
+"{#}° <small>SW</small>":
+  "{#}° <small>SO</small>",
+"The observer is in Quito, Ecuador.":
+  "El observador está en Quito, Ecuador.",
+"Dec {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} dic, {#}:{#} <small>UTC−{#}</small>",
+"altitude +{#}°, azimuth {#}° <small>SSE</small>":
+  "altura +{#}°, azimut {#}° <small>SSE</small>",
+"{#}° <small>SSW</small>":
+  "{#}° <small>SSO</small>",
+"The observer is in Sydney, Australia.":
+  "El observador está en Sídney, Australia.",
+"The observer is in Giza, Egypt.":
+  "El observador está en Guiza, Egipto.",
+"altitude −{#}°, azimuth {#}° <small>SSE</small>":
+  "altura −{#}°, azimut {#}° <small>SSE</small>",
+"The observer is in the South Pole.":
+  "El observador está en el Polo Sur.",
+"The observer is at {#}° N, {#}° W.":
+  "El observador está en {#}° N, {#}° O.",
+"Waxing gibbous, {#}% lit":
+  "Gibosa creciente, {#}% iluminada",
+"The selected object is The Moon.":
+  "El objeto seleccionado es la Luna.",
+"South celestial pole there":
+  "Polo sur celeste allá",
+"altitude +{#}°, azimuth {#}° <small>S</small>":
+  "altura +{#}°, azimut {#}° <small>S</small>",
+"The selected object is South celestial pole.":
+  "El objeto seleccionado es el polo sur celeste.",
+"Achernar <small>α Eri</small>":
+  "Achernar <small>α Eri</small>",
+"Eridanus":
+  "Erídano",
+"Achernar there":
+  "Achernar allá",
+"The selected object is Achernar.":
+  "El objeto seleccionado es Achernar.",
+"It is in the constellation Eridanus.":
+  "Está en la constelación Erídano.",
+"{#}° <small>SE</small>":
+  "{#}° <small>SE</small>",
+"altitude +{#}°, azimuth {#}° <small>SW</small>":
+  "altura +{#}°, azimut {#}° <small>SO</small>",
+"The selected object is Acrux.":
+  "El objeto seleccionado es Acrux.",
+"It is in the constellation Crux.":
+  "Está en la constelación Cruz del Sur.",
+"Adhara <small>ε CMa</small>":
+  "Adhara <small>ε CMa</small>",
+"Adhara there":
+  "Adhara allá",
+"altitude −{#}°, azimuth {#}° <small>SW</small>":
+  "altura −{#}°, azimut {#}° <small>SO</small>",
+"The selected object is Adhara.":
+  "El objeto seleccionado es Adhara.",
+"It is in the constellation Canis Major.":
+  "Está en la constelación Can Mayor.",
+"Albireo <small>β¹ Cyg</small>":
+  "Albireo <small>β¹ Cyg</small>",
+"Albireo there":
+  "Albireo allá",
+"altitude +{#}°, azimuth {#}° <small>NE</small>":
+  "altura +{#}°, azimut {#}° <small>NE</small>",
+"The selected object is Albireo.":
+  "El objeto seleccionado es Albireo.",
+"It is in the constellation Cygnus.":
+  "Está en la constelación Cisne.",
+"Alcyone <small>η Tau</small>":
+  "Alcyone <small>η Tau</small>",
+"Alcyone there":
+  "Alcyone allá",
+"The selected object is Alcyone.":
+  "El objeto seleccionado es Alcyone.",
+"Aldebaran <small>α Tau</small>":
+  "Aldebarán <small>α Tau</small>",
+"Aldebaran there":
+  "Aldebarán allá",
+"The selected object is Aldebaran.":
+  "El objeto seleccionado es Aldebaran.",
+"Alderamin <small>α Cep</small>":
+  "Alderamin <small>α Cep</small>",
+"Alderamin there":
+  "Alderamin allá",
+"altitude −{#}°, azimuth {#}° <small>NNE</small>":
+  "altura −{#}°, azimut {#}° <small>NNE</small>",
+"The selected object is Alderamin.":
+  "El objeto seleccionado es Alderamin.",
+"It is in the constellation Cepheus.":
+  "Está en la constelación Cefeo.",
+"Algedi <small>α² Cap</small>":
+  "Algedi <small>α² Cap</small>",
+"Algedi there":
+  "Algedi allá",
+"The selected object is Algedi.":
+  "El objeto seleccionado es Algedi.",
+"It is in the constellation Capricornus.":
+  "Está en la constelación Capricornio.",
+"Algenib <small>γ Peg</small>":
+  "Algenib <small>γ Peg</small>",
+"Algenib there":
+  "Algenib allá",
+"The selected object is Algenib.":
+  "El objeto seleccionado es Algenib.",
+"It is in the constellation Pegasus.":
+  "Está en la constelación Pegaso.",
+"Algieba <small>γ¹ Leo</small>":
+  "Algieba <small>γ¹ Leo</small>",
+"Algieba there":
+  "Algieba allá",
+"altitude −{#}°, azimuth {#}° <small>WNW</small>":
+  "altura −{#}°, azimut {#}° <small>ONO</small>",
+"The selected object is Algieba.":
+  "El objeto seleccionado es Algieba.",
+"It is in the constellation Leo.":
+  "Está en la constelación Leo.",
+"Algol <small>β Per</small>":
+  "Algol <small>β Per</small>",
+"Algol there":
+  "Algol allá",
+"altitude −{#}°, azimuth {#}° <small>E</small>":
+  "altura −{#}°, azimut {#}° <small>E</small>",
+"The selected object is Algol.":
+  "El objeto seleccionado es Algol.",
+"It is in the constellation Perseus.":
+  "Está en la constelación Perseo.",
 "Alioth <small>ε UMa</small>":
   "Alioth <small>ε UMa</small>",
 "{#}° <small>NNE</small>":
@@ -988,16 +1144,548 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Alioth allá",
 "altitude −{#}°, azimuth {#}° <small>NNW</small>":
   "altura −{#}°, azimut {#}° <small>NNO</small>",
-"The view is from the Sun, as the figure looks in the sky.":
-  "La vista es desde el Sol, como se ve la figura en el cielo.",
 "The selected object is Alioth.":
   "El objeto seleccionado es Alioth.",
 "It is in the constellation Ursa Major.":
   "Está en la constelación Osa Mayor.",
+"Alkaid <small>η UMa</small>":
+  "Alkaid <small>η UMa</small>",
+"Alkaid there":
+  "Alkaid allá",
+"The selected object is Alkaid.":
+  "El objeto seleccionado es Alkaid.",
+"Almach <small>γ¹ And</small>":
+  "Almach <small>γ¹ And</small>",
+"Almach there":
+  "Almach allá",
+"altitude −{#}°, azimuth {#}° <small>ENE</small>":
+  "altura −{#}°, azimut {#}° <small>ENE</small>",
+"The selected object is Almach.":
+  "El objeto seleccionado es Almach.",
+"It is in the constellation Andromeda.":
+  "Está en la constelación Andrómeda.",
+"Alnair <small>α Gru</small>":
+  "Alnair <small>α Gru</small>",
+"Grus":
+  "Grulla",
+"Alnair there":
+  "Alnair allá",
+"The selected object is Alnair.":
+  "El objeto seleccionado es Alnair.",
+"It is in the constellation Grus.":
+  "Está en la constelación Grulla.",
+"Alnilam <small>ε Ori</small>":
+  "Alnilam <small>ε Ori</small>",
+"Alnilam there":
+  "Alnilam allá",
+"The selected object is Alnilam.":
+  "El objeto seleccionado es Alnilam.",
+"It is in the constellation Orion.":
+  "Está en la constelación Orión.",
+"Alnitak <small>ζ Ori</small>":
+  "Alnitak <small>ζ Ori</small>",
+"Alnitak there":
+  "Alnitak allá",
+"The selected object is Alnitak.":
+  "El objeto seleccionado es Alnitak.",
+"Alphard <small>α Hya</small>":
+  "Alphard <small>α Hya</small>",
+"Hydra":
+  "Hidra",
+"Alphard there":
+  "Alphard allá",
+"The selected object is Alphard.":
+  "El objeto seleccionado es Alphard.",
+"It is in the constellation Hydra.":
+  "Está en la constelación Hidra.",
+"Alphecca <small>α CrB</small>":
+  "Alphecca <small>α CrB</small>",
+"Corona Borealis":
+  "Corona Boreal",
+"Alphecca there":
+  "Alphecca allá",
+"altitude +{#}°, azimuth {#}° <small>N</small>":
+  "altura +{#}°, azimut {#}° <small>N</small>",
+"The selected object is Alphecca.":
+  "El objeto seleccionado es Alphecca.",
+"It is in the constellation Corona Borealis.":
+  "Está en la constelación Corona Boreal.",
+"Alpheratz <small>α And</small>":
+  "Alpheratz <small>α And</small>",
+"Alpheratz there":
+  "Alpheratz allá",
+"The selected object is Alpheratz.":
+  "El objeto seleccionado es Alpheratz.",
+"Altair <small>α Aql</small>":
+  "Altair <small>α Aql</small>",
+"Altair there":
+  "Altair allá",
+"The selected object is Altair.":
+  "El objeto seleccionado es Altair.",
+"It is in the constellation Aquila.":
+  "Está en la constelación Águila.",
+"Antares <small>α Sco</small>":
+  "Antares <small>α Sco</small>",
+"Antares there":
+  "Antares allá",
+"The selected object is Antares.":
+  "El objeto seleccionado es Antares.",
+"It is in the constellation Scorpius.":
+  "Está en la constelación Escorpio.",
+"Arcturus <small>α Boo</small>":
+  "Arturo <small>α Boo</small>",
+"Arcturus there":
+  "Arturo allá",
+"altitude +{#}°, azimuth {#}° <small>NNW</small>":
+  "altura +{#}°, azimut {#}° <small>NNO</small>",
+"The selected object is Arcturus.":
+  "El objeto seleccionado es Arcturus.",
+"It is in the constellation Boötes.":
+  "Está en la constelación Boyero.",
+"Atria <small>α TrA</small>":
+  "Atria <small>α TrA</small>",
+"Triangulum Australe":
+  "Triángulo Austral",
+"Atria there":
+  "Atria allá",
+"The selected object is Atria.":
+  "El objeto seleccionado es Atria.",
+"It is in the constellation Triangulum Australe.":
+  "Está en la constelación Triángulo Austral.",
+"Avior <small>ε Car</small>":
+  "Avior <small>ε Car</small>",
+"Carina":
+  "Quilla",
+"Avior there":
+  "Avior allá",
+"altitude +{#}°, azimuth {#}° <small>SSW</small>":
+  "altura +{#}°, azimut {#}° <small>SSO</small>",
+"The selected object is Avior.":
+  "El objeto seleccionado es Avior.",
+"It is in the constellation Carina.":
+  "Está en la constelación Quilla.",
+"Bellatrix <small>γ Ori</small>":
+  "Bellatrix <small>γ Ori</small>",
+"Bellatrix there":
+  "Bellatrix allá",
+"The selected object is Bellatrix.":
+  "El objeto seleccionado es Bellatrix.",
+"Betelgeuse <small>α Ori</small>":
+  "Betelgeuse <small>α Ori</small>",
+"Betelgeuse there":
+  "Betelgeuse allá",
+"The selected object is Betelgeuse.":
+  "El objeto seleccionado es Betelgeuse.",
+"Canopus <small>α Car</small>":
+  "Canopo <small>α Car</small>",
+"Canopus there":
+  "Canopo allá",
+"The selected object is Canopus.":
+  "El objeto seleccionado es Canopus.",
+"Capella <small>α Aur</small>":
+  "Capella <small>α Aur</small>",
+"Capella there":
+  "Capella allá",
+"The selected object is Capella.":
+  "El objeto seleccionado es Capella.",
+"It is in the constellation Auriga.":
+  "Está en la constelación Auriga.",
+"Caph <small>β Cas</small>":
+  "Caph <small>β Cas</small>",
+"Caph there":
+  "Caph allá",
+"The selected object is Caph.":
+  "El objeto seleccionado es Caph.",
+"It is in the constellation Cassiopeia.":
+  "Está en la constelación Casiopea.",
+"Castor <small>α Gem</small>":
+  "Cástor <small>α Gem</small>",
+"Castor there":
+  "Cástor allá",
+"The selected object is Castor.":
+  "El objeto seleccionado es Castor.",
+"It is in the constellation Gemini.":
+  "Está en la constelación Géminis.",
+"Deneb <small>α Cyg</small>":
+  "Deneb <small>α Cyg</small>",
+"Deneb there":
+  "Deneb allá",
+"The selected object is Deneb.":
+  "El objeto seleccionado es Deneb.",
+"Deneb Algedi <small>δ Cap</small>":
+  "Deneb Algedi <small>δ Cap</small>",
+"Deneb Algedi there":
+  "Deneb Algedi allá",
+"altitude +{#}°, azimuth {#}° <small>ESE</small>":
+  "altura +{#}°, azimut {#}° <small>ESE</small>",
+"The selected object is Deneb Algedi.":
+  "El objeto seleccionado es Deneb Algedi.",
+"Denebola <small>β Leo</small>":
+  "Denebola <small>β Leo</small>",
+"Denebola there":
+  "Denebola allá",
+"The selected object is Denebola.":
+  "El objeto seleccionado es Denebola.",
+"Diphda <small>β Cet</small>":
+  "Diphda <small>β Cet</small>",
+"Cetus":
+  "Ballena",
+"Diphda there":
+  "Diphda allá",
+"altitude −{#}°, azimuth {#}° <small>SE</small>":
+  "altura −{#}°, azimut {#}° <small>SE</small>",
+"The selected object is Diphda.":
+  "El objeto seleccionado es Diphda.",
+"It is in the constellation Cetus.":
+  "Está en la constelación Ballena.",
+"Dschubba <small>δ Sco</small>":
+  "Dschubba <small>δ Sco</small>",
+"Dschubba there":
+  "Dschubba allá",
+"The selected object is Dschubba.":
+  "El objeto seleccionado es Dschubba.",
+"Dubhe <small>α UMa</small>":
+  "Dubhe <small>α UMa</small>",
+"Dubhe there":
+  "Dubhe allá",
+"The selected object is Dubhe.":
+  "El objeto seleccionado es Dubhe.",
+"Elnath <small>β Tau</small>":
+  "Elnath <small>β Tau</small>",
+"Elnath there":
+  "Elnath allá",
+"altitude −{#}°, azimuth {#}° <small>WSW</small>":
+  "altura −{#}°, azimut {#}° <small>OSO</small>",
+"The selected object is Elnath.":
+  "El objeto seleccionado es Elnath.",
+"Eltanin <small>γ Dra</small>":
+  "Eltanin <small>γ Dra</small>",
+"Eltanin there":
+  "Eltanin allá",
+"The selected object is Eltanin.":
+  "El objeto seleccionado es Eltanin.",
+"It is in the constellation Draco.":
+  "Está en la constelación Dragón.",
+"Enif <small>ε Peg</small>":
+  "Enif <small>ε Peg</small>",
+"Enif there":
+  "Enif allá",
+"The selected object is Enif.":
+  "El objeto seleccionado es Enif.",
+"Errai <small>γ Cep</small>":
+  "Errai <small>γ Cep</small>",
+"Errai there":
+  "Errai allá",
+"The selected object is Errai.":
+  "El objeto seleccionado es Errai.",
+"Fomalhaut <small>α PsA</small>":
+  "Fomalhaut <small>α PsA</small>",
+"Pisces Austrinus":
+  "Pez Austral",
+"Fomalhaut there":
+  "Fomalhaut allá",
+"The selected object is Fomalhaut.":
+  "El objeto seleccionado es Fomalhaut.",
+"It is in the constellation Pisces Austrinus.":
+  "Está en la constelación Pez Austral.",
+"Gacrux <small>γ Cru</small>":
+  "Gacrux <small>γ Cru</small>",
+"Gacrux there":
+  "Gacrux allá",
+"The selected object is Gacrux.":
+  "El objeto seleccionado es Gacrux.",
+"Hadar <small>β Cen</small>":
+  "Hadar <small>β Cen</small>",
+"Hadar there":
+  "Hadar allá",
+"The selected object is Hadar.":
+  "El objeto seleccionado es Hadar.",
+"It is in the constellation Centaurus.":
+  "Está en la constelación Centauro.",
+"Hamal <small>α Ari</small>":
+  "Hamal <small>α Ari</small>",
+"Hamal there":
+  "Hamal allá",
+"The selected object is Hamal.":
+  "El objeto seleccionado es Hamal.",
+"It is in the constellation Aries.":
+  "Está en la constelación Aries.",
+"Izar <small>ε Boo</small>":
+  "Izar <small>ε Boo</small>",
+"Izar there":
+  "Izar allá",
+"The selected object is Izar.":
+  "El objeto seleccionado es Izar.",
+"Kaus Australis <small>ε Sgr</small>":
+  "Kaus Australis <small>ε Sgr</small>",
+"Kaus Australis there":
+  "Kaus Australis allá",
+"The selected object is Kaus Australis.":
+  "El objeto seleccionado es Kaus Australis.",
+"Kochab <small>β UMi</small>":
+  "Kochab <small>β UMi</small>",
+"Kochab there":
+  "Kochab allá",
+"The selected object is Kochab.":
+  "El objeto seleccionado es Kochab.",
+"Markab <small>α Peg</small>":
+  "Markab <small>α Peg</small>",
+"Markab there":
+  "Markab allá",
+"The selected object is Markab.":
+  "El objeto seleccionado es Markab.",
+"Megrez <small>δ UMa</small>":
+  "Megrez <small>δ UMa</small>",
+"Megrez there":
+  "Megrez allá",
+"The selected object is Megrez.":
+  "El objeto seleccionado es Megrez.",
+"Menkalinan <small>β Aur</small>":
+  "Menkalinan <small>β Aur</small>",
+"Menkalinan there":
+  "Menkalinan allá",
+"The selected object is Menkalinan.":
+  "El objeto seleccionado es Menkalinan.",
+"Menkar <small>α Cet</small>":
+  "Menkar <small>α Cet</small>",
+"Menkar there":
+  "Menkar allá",
+"The selected object is Menkar.":
+  "El objeto seleccionado es Menkar.",
+"Merak <small>β UMa</small>":
+  "Merak <small>β UMa</small>",
+"{#}° <small>NE</small>":
+  "{#}° <small>NE</small>",
+"Merak there":
+  "Merak allá",
+"altitude −{#}°, azimuth {#}° <small>NW</small>":
+  "altura −{#}°, azimut {#}° <small>NO</small>",
+"The selected object is Merak.":
+  "El objeto seleccionado es Merak.",
+"Miaplacidus <small>β Car</small>":
+  "Miaplacidus <small>β Car</small>",
+"Miaplacidus there":
+  "Miaplacidus allá",
+"The selected object is Miaplacidus.":
+  "El objeto seleccionado es Miaplacidus.",
+"Mimosa <small>β Cru</small>":
+  "Mimosa <small>β Cru</small>",
+"Mimosa there":
+  "Mimosa allá",
+"The selected object is Mimosa.":
+  "El objeto seleccionado es Mimosa.",
+"The selected object is Mintaka.":
+  "El objeto seleccionado es Mintaka.",
+"Mirach <small>β And</small>":
+  "Mirach <small>β And</small>",
+"Mirach there":
+  "Mirach allá",
+"The selected object is Mirach.":
+  "El objeto seleccionado es Mirach.",
+"Mirfak <small>α Per</small>":
+  "Mirfak <small>α Per</small>",
+"Mirfak there":
+  "Mirfak allá",
+"The selected object is Mirfak.":
+  "El objeto seleccionado es Mirfak.",
+"Mizar <small>ζ UMa</small>":
+  "Mizar <small>ζ UMa</small>",
+"Mizar there":
+  "Mizar allá",
+"The selected object is Mizar.":
+  "El objeto seleccionado es Mizar.",
+"Nunki <small>σ Sgr</small>":
+  "Nunki <small>σ Sgr</small>",
+"Nunki there":
+  "Nunki allá",
+"The selected object is Nunki.":
+  "El objeto seleccionado es Nunki.",
+"Peacock <small>α Pav</small>":
+  "Peacock <small>α Pav</small>",
+"Pavo":
+  "Pavo",
+"Peacock there":
+  "Peacock allá",
+"The selected object is Peacock.":
+  "El objeto seleccionado es Peacock.",
+"It is in the constellation Pavo.":
+  "Está en la constelación Pavo.",
+"Phact <small>α Col</small>":
+  "Phact <small>α Col</small>",
+"Columba":
+  "Paloma",
+"Phact there":
+  "Phact allá",
+"The selected object is Phact.":
+  "El objeto seleccionado es Phact.",
+"It is in the constellation Columba.":
+  "Está en la constelación Paloma.",
+"Phecda <small>γ UMa</small>":
+  "Phecda <small>γ UMa</small>",
+"Phecda there":
+  "Phecda allá",
+"The selected object is Phecda.":
+  "El objeto seleccionado es Phecda.",
+"Pollux <small>β Gem</small>":
+  "Pólux <small>β Gem</small>",
+"Pollux there":
+  "Pólux allá",
+"The selected object is Pollux.":
+  "El objeto seleccionado es Pollux.",
+"Procyon <small>α CMi</small>":
+  "Proción <small>α CMi</small>",
+"Procyon there":
+  "Proción allá",
+"The selected object is Procyon.":
+  "El objeto seleccionado es Procyon.",
+"It is in the constellation Canis Minor.":
+  "Está en la constelación Can Menor.",
+"Rasalhague <small>α Oph</small>":
+  "Rasalhague <small>α Oph</small>",
+"Rasalhague there":
+  "Rasalhague allá",
+"The selected object is Rasalhague.":
+  "El objeto seleccionado es Rasalhague.",
+"It is in the constellation Ophiuchus.":
+  "Está en la constelación Ofiuco.",
+"Rastaban <small>β Dra</small>":
+  "Rastaban <small>β Dra</small>",
+"Rastaban there":
+  "Rastaban allá",
+"The selected object is Rastaban.":
+  "El objeto seleccionado es Rastaban.",
+"Regor <small>γ² Vel</small>":
+  "Regor <small>γ² Vel</small>",
+"Vela":
+  "Vela",
+"Regor there":
+  "Regor allá",
+"The selected object is Regor.":
+  "El objeto seleccionado es Regor.",
+"It is in the constellation Vela.":
+  "Está en la constelación Vela.",
+"Regulus <small>α Leo</small>":
+  "Régulo <small>α Leo</small>",
+"Regulus there":
+  "Régulo allá",
+"The selected object is Regulus.":
+  "El objeto seleccionado es Régulo.",
 "Rigel <small>β Ori</small>":
   "Rigel <small>β Ori</small>",
 "Rigel there":
   "Rigel allá",
+"The selected object is Rigel.":
+  "El objeto seleccionado es Rigel.",
+"Rigil Kentaurus <small>α¹ Cen</small>":
+  "Rigil Kentaurus <small>α¹ Cen</small>",
+"Rigil Kentaurus there":
+  "Rigil Kentaurus allá",
+"The selected object is Rigil Kentaurus.":
+  "El objeto seleccionado es Rigil Kentaurus.",
+"Sadalmelik <small>α Aqr</small>":
+  "Sadalmelik <small>α Aqr</small>",
+"Sadalmelik there":
+  "Sadalmelik allá",
+"The selected object is Sadalmelik.":
+  "El objeto seleccionado es Sadalmelik.",
+"It is in the constellation Aquarius.":
+  "Está en la constelación Acuario.",
+"Sadalsuud <small>β Aqr</small>":
+  "Sadalsuud <small>β Aqr</small>",
+"Sadalsuud there":
+  "Sadalsuud allá",
+"The selected object is Sadalsuud.":
+  "El objeto seleccionado es Sadalsuud.",
+"Sadr <small>γ Cyg</small>":
+  "Sadr <small>γ Cyg</small>",
+"Sadr there":
+  "Sadr allá",
+"The selected object is Sadr.":
+  "El objeto seleccionado es Sadr.",
+"Saiph <small>κ Ori</small>":
+  "Saiph <small>κ Ori</small>",
+"Saiph there":
+  "Saiph allá",
+"The selected object is Saiph.":
+  "El objeto seleccionado es Saiph.",
+"Scheat <small>β Peg</small>":
+  "Scheat <small>β Peg</small>",
+"Scheat there":
+  "Scheat allá",
+"The selected object is Scheat.":
+  "El objeto seleccionado es Scheat.",
+"Schedar <small>α Cas</small>":
+  "Schedar <small>α Cas</small>",
+"Schedar there":
+  "Schedar allá",
+"The selected object is Schedar.":
+  "El objeto seleccionado es Schedar.",
+"Shaula <small>λ Sco</small>":
+  "Shaula <small>λ Sco</small>",
+"Shaula there":
+  "Shaula allá",
+"The selected object is Shaula.":
+  "El objeto seleccionado es Shaula.",
+"Sheliak <small>β Lyr</small>":
+  "Sheliak <small>β Lyr</small>",
+"Sheliak there":
+  "Sheliak allá",
+"The selected object is Sheliak.":
+  "El objeto seleccionado es Sheliak.",
+"It is in the constellation Lyra.":
+  "Está en la constelación Lira.",
+"Sheratan <small>β Ari</small>":
+  "Sheratan <small>β Ari</small>",
+"Sheratan there":
+  "Sheratan allá",
+"The selected object is Sheratan.":
+  "El objeto seleccionado es Sheratan.",
+"Sirius <small>α CMa</small>":
+  "Sirio <small>α CMa</small>",
+"Sirius there":
+  "Sirio allá",
+"The selected object is Sirius.":
+  "El objeto seleccionado es Sirius.",
+"Spica <small>α Vir</small>":
+  "Espiga <small>α Vir</small>",
+"Spica there":
+  "Espiga allá",
+"The selected object is Spica.":
+  "El objeto seleccionado es Spica.",
+"It is in the constellation Virgo.":
+  "Está en la constelación Virgo.",
+"Sulafat <small>γ Lyr</small>":
+  "Sulafat <small>γ Lyr</small>",
+"Sulafat there":
+  "Sulafat allá",
+"The selected object is Sulafat.":
+  "El objeto seleccionado es Sulafat.",
+"The selected object is Thuban.":
+  "El objeto seleccionado es Thuban.",
+"The selected object is Vega.":
+  "El objeto seleccionado es Vega.",
+"Zosma <small>δ Leo</small>":
+  "Zosma <small>δ Leo</small>",
+"Zosma there":
+  "Zosma allá",
+"The selected object is Zosma.":
+  "El objeto seleccionado es Zosma.",
+"Zubenelgenubi <small>α² Lib</small>":
+  "Zubenelgenubi <small>α² Lib</small>",
+"Zubenelgenubi there":
+  "Zubenelgenubi allá",
+"The selected object is Zubenelgenubi.":
+  "El objeto seleccionado es Zubenelgenubi.",
+"It is in the constellation Libra.":
+  "Está en la constelación Libra.",
+"Zubeneschamali <small>β Lib</small>":
+  "Zubeneschamali <small>β Lib</small>",
+"Zubeneschamali there":
+  "Zubeneschamali allá",
+"The selected object is Zubeneschamali.":
+  "El objeto seleccionado es Zubeneschamali.",
+"The view is from the Sun, as the figure looks in the sky.":
+  "La vista es desde el Sol, como se ve la figura en el cielo.",
 "λ Ori":
   "λ Ori",
 "Alnitak":
@@ -1024,14 +1712,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "λ Ori · {#} a. l.",
 "The stars of the constellation Orion placed at their distances from the Sun.":
   "Las estrellas de la constelación Orión colocadas a sus distancias del Sol.",
-"The selected object is Rigel.":
-  "El objeto seleccionado es Rigel.",
-"It is in the constellation Orion.":
-  "Está en la constelación Orión.",
-"Schedar <small>α Cas</small>":
-  "Schedar <small>α Cas</small>",
-"Schedar there":
-  "Schedar allá",
 "ε Cas":
   "ε Cas",
 "δ Cas":
@@ -1052,20 +1732,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ε Cas · {#} a. l.",
 "The stars of the constellation Cassiopeia placed at their distances from the Sun.":
   "Las estrellas de la constelación Casiopea colocadas a sus distancias del Sol.",
-"The selected object is Schedar.":
-  "El objeto seleccionado es Schedar.",
-"It is in the constellation Cassiopeia.":
-  "Está en la constelación Casiopea.",
-"Mimosa <small>β Cru</small>":
-  "Mimosa <small>β Cru</small>",
-"{#}° <small>SE</small>":
-  "{#}° <small>SE</small>",
-"Never rises":
-  "Nunca sale",
-"Mimosa there":
-  "Mimosa allá",
-"altitude +{#}°, azimuth {#}° <small>SW</small>":
-  "altura +{#}°, azimut {#}° <small>SO</small>",
 "δ Cru":
   "δ Cru",
 "Crux: the {#} stars of the figure lie from {#} to {#} light years away. They only look like a group because they are in nearly the same direction from us. Distances are from parallaxes measured by the Hipparcos satellite; the farther a star, the smaller its parallax, so the farthest distances here are the least certain. M is the absolute magnitude, how bright the star would look from {#} parsecs ({#} light years), with dust left out.":
@@ -1080,18 +1746,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "δ Cru · {#} a. l.",
 "The stars of the constellation Crux placed at their distances from the Sun.":
   "Las estrellas de la constelación Cruz del Sur colocadas a sus distancias del Sol.",
-"The selected object is Mimosa.":
-  "El objeto seleccionado es Mimosa.",
-"It is in the constellation Crux.":
-  "Está en la constelación Cruz del Sur.",
-"Highest altitude −{#}°, lowest −{#}°.":
-  "Altura máxima −{#}°, mínima −{#}°.",
-"Regulus <small>α Leo</small>":
-  "Régulo <small>α Leo</small>",
-"Regulus there":
-  "Régulo allá",
-"altitude −{#}°, azimuth {#}° <small>WNW</small>":
-  "altura −{#}°, azimut {#}° <small>ONO</small>",
 "ε Leo":
   "ε Leo",
 "μ Leo":
@@ -1126,18 +1780,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "μ Leo · {#} a. l.",
 "The stars of the constellation Leo placed at their distances from the Sun.":
   "Las estrellas de la constelación Leo colocadas a sus distancias del Sol.",
-"The selected object is Regulus.":
-  "El objeto seleccionado es Régulo.",
-"It is in the constellation Leo.":
-  "Está en la constelación Leo.",
-"Antares <small>α Sco</small>":
-  "Antares <small>α Sco</small>",
-"{#}° <small>NNW</small>":
-  "{#}° <small>NNO</small>",
-"Antares there":
-  "Antares allá",
-"altitude +{#}°, azimuth {#}° <small>NNE</small>":
-  "altura +{#}°, azimut {#}° <small>NNE</small>",
 "β¹ Sco":
   "β¹ Sco",
 "π Sco":
@@ -1192,10 +1834,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ζ² Sco · {#} a. l.",
 "The stars of the constellation Scorpius placed at their distances from the Sun.":
   "Las estrellas de la constelación Escorpio colocadas a sus distancias del Sol.",
-"The selected object is Antares.":
-  "El objeto seleccionado es Antares.",
-"It is in the constellation Scorpius.":
-  "Está en la constelación Escorpio.",
 "ζ¹ Lyr":
   "ζ¹ Lyr",
 "Sheliak":
@@ -1218,14 +1856,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ζ¹ Lyr · {#} a. l.",
 "The stars of the constellation Lyra placed at their distances from the Sun.":
   "Las estrellas de la constelación Lira colocadas a sus distancias del Sol.",
-"The selected object is Vega.":
-  "El objeto seleccionado es Vega.",
-"It is in the constellation Lyra.":
-  "Está en la constelación Lira.",
-"Deneb <small>α Cyg</small>":
-  "Deneb <small>α Cyg</small>",
-"Deneb there":
-  "Deneb allá",
 "η Cyg":
   "η Cyg",
 "δ Cyg":
@@ -1248,14 +1878,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "η Cyg · {#} a. l.",
 "The stars of the constellation Cygnus placed at their distances from the Sun.":
   "Las estrellas de la constelación Cisne colocadas a sus distancias del Sol.",
-"The selected object is Deneb.":
-  "El objeto seleccionado es Deneb.",
-"It is in the constellation Cygnus.":
-  "Está en la constelación Cisne.",
-"Aldebaran <small>α Tau</small>":
-  "Aldebarán <small>α Tau</small>",
-"Aldebaran there":
-  "Aldebarán allá",
 "ε Tau":
   "ε Tau",
 "δ¹ Tau":
@@ -1284,16 +1906,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "δ¹ Tau · {#} a. l.",
 "The stars of the constellation Taurus placed at their distances from the Sun.":
   "Las estrellas de la constelación Tauro colocadas a sus distancias del Sol.",
-"The selected object is Aldebaran.":
-  "El objeto seleccionado es Aldebaran.",
-"It is in the constellation Taurus.":
-  "Está en la constelación Tauro.",
-"Sirius <small>α CMa</small>":
-  "Sirio <small>α CMa</small>",
-"Sirius there":
-  "Sirio allá",
-"altitude −{#}°, azimuth {#}° <small>SW</small>":
-  "altura −{#}°, azimut {#}° <small>SO</small>",
 "β CMa":
   "β CMa",
 "δ CMa":
@@ -1314,14 +1926,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "η CMa · {#} a. l.",
 "The stars of the constellation Canis Major placed at their distances from the Sun.":
   "Las estrellas de la constelación Can Mayor colocadas a sus distancias del Sol.",
-"The selected object is Sirius.":
-  "El objeto seleccionado es Sirius.",
-"It is in the constellation Canis Major.":
-  "Está en la constelación Can Mayor.",
-"Pollux <small>β Gem</small>":
-  "Pólux <small>β Gem</small>",
-"Pollux there":
-  "Pólux allá",
 "Castor":
   "Cástor",
 "τ Gem":
@@ -1360,16 +1964,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "τ Gem · {#} a. l.",
 "The stars of the constellation Gemini placed at their distances from the Sun.":
   "Las estrellas de la constelación Géminis colocadas a sus distancias del Sol.",
-"The selected object is Pollux.":
-  "El objeto seleccionado es Pollux.",
-"It is in the constellation Gemini.":
-  "Está en la constelación Géminis.",
-"Kaus Australis <small>ε Sgr</small>":
-  "Kaus Australis <small>ε Sgr</small>",
-"Kaus Australis there":
-  "Kaus Australis allá",
-"altitude +{#}°, azimuth {#}° <small>E</small>":
-  "altura +{#}°, azimut {#}° <small>E</small>",
 "γ² Sgr":
   "γ² Sgr",
 "δ Sgr":
@@ -1402,14 +1996,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "τ Sgr · {#} a. l.",
 "The stars of the constellation Sagittarius placed at their distances from the Sun.":
   "Las estrellas de la constelación Sagitario colocadas a sus distancias del Sol.",
-"The selected object is Kaus Australis.":
-  "El objeto seleccionado es Kaus Australis.",
-"Alpheratz <small>α And</small>":
-  "Alpheratz <small>α And</small>",
-"Alpheratz there":
-  "Alpheratz allá",
-"altitude −{#}°, azimuth {#}° <small>E</small>":
-  "altura −{#}°, azimut {#}° <small>E</small>",
 "Algenib":
   "Algenib",
 "ζ Peg":
@@ -1434,10 +2020,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "θ Peg · {#} a. l.",
 "The stars of the constellation Pegasus placed at their distances from the Sun.":
   "Las estrellas de la constelación Pegaso colocadas a sus distancias del Sol.",
-"The selected object is Alpheratz.":
-  "El objeto seleccionado es Alpheratz.",
-"It is in the constellation Andromeda.":
-  "Está en la constelación Andrómeda.",
 "δ And":
   "δ And",
 "Andromeda: the {#} stars of the figure lie from {#} to {#} light years away. They only look like a group because they are in nearly the same direction from us. Distances are from parallaxes measured by the Hipparcos satellite; the farther a star, the smaller its parallax, so the farthest distances here are the least certain. M is the absolute magnitude, how bright the star would look from {#} parsecs ({#} light years), with dust left out.":
@@ -1452,12 +2034,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Las estrellas de la constelación Andrómeda colocadas a sus distancias del Sol.",
 "One star has no measured distance and is left out of the picture.":
   "Una estrella no tiene distancia medida y se deja fuera de la imagen.",
-"Arcturus <small>α Boo</small>":
-  "Arturo <small>α Boo</small>",
-"Arcturus there":
-  "Arturo allá",
-"altitude +{#}°, azimuth {#}° <small>NNW</small>":
-  "altura +{#}°, azimut {#}° <small>NNO</small>",
 "Izar":
   "Izar",
 "unknown":
@@ -1486,16 +2062,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "β Boo · {#} a. l.",
 "ρ Boo · {#} ly":
   "ρ Boo · {#} a. l.",
-"The selected object is Arcturus.":
-  "El objeto seleccionado es Arcturus.",
-"It is in the constellation Boötes.":
-  "Está en la constelación Boyero.",
 "The stars of the constellation Boötes placed at their distances from the Sun.":
   "Las estrellas de la constelación Boyero colocadas a sus distancias del Sol.",
-"Altair <small>α Aql</small>":
-  "Altair <small>α Aql</small>",
-"Altair there":
-  "Altair allá",
 "γ Aql":
   "γ Aql",
 "β Aql":
@@ -1522,14 +2090,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "β Aql · {#} a. l.",
 "The stars of the constellation Aquila placed at their distances from the Sun.":
   "Las estrellas de la constelación Águila colocadas a sus distancias del Sol.",
-"The selected object is Altair.":
-  "El objeto seleccionado es Altair.",
-"It is in the constellation Aquila.":
-  "Está en la constelación Águila.",
-"Sadalsuud <small>β Aqr</small>":
-  "Sadalsuud <small>β Aqr</small>",
-"Sadalsuud there":
-  "Sadalsuud allá",
 "ε Aqr":
   "ε Aqr",
 "Sadalsuud":
@@ -1568,14 +2128,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "θ Aqr · {#} a. l.",
 "The stars of the constellation Aquarius placed at their distances from the Sun.":
   "Las estrellas de la constelación Acuario colocadas a sus distancias del Sol.",
-"The selected object is Sadalsuud.":
-  "El objeto seleccionado es Sadalsuud.",
-"It is in the constellation Aquarius.":
-  "Está en la constelación Acuario.",
-"Hamal <small>α Ari</small>":
-  "Hamal <small>α Ari</small>",
-"Hamal there":
-  "Hamal allá",
 "Sheratan":
   "Sheratan",
 "γ² Ari":
@@ -1590,14 +2142,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "γ² Ari · {#} a. l.",
 "The stars of the constellation Aries placed at their distances from the Sun.":
   "Las estrellas de la constelación Aries colocadas a sus distancias del Sol.",
-"The selected object is Hamal.":
-  "El objeto seleccionado es Hamal.",
-"It is in the constellation Aries.":
-  "Está en la constelación Aries.",
-"Capella <small>α Aur</small>":
-  "Capella <small>α Aur</small>",
-"Capella there":
-  "Capella allá",
 "Menkalinan":
   "Menkalinan",
 "θ Aur":
@@ -1616,10 +2160,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ι Aur · {#} a. l.",
 "The stars of the constellation Auriga placed at their distances from the Sun.":
   "Las estrellas de la constelación Auriga colocadas a sus distancias del Sol.",
-"The selected object is Capella.":
-  "El objeto seleccionado es Capella.",
-"It is in the constellation Auriga.":
-  "Está en la constelación Auriga.",
 "β Cnc (clicked)":
   "β Cnc (con clic)",
 "β Cnc":
@@ -1652,12 +2192,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "El objeto seleccionado es β Cnc.",
 "It is in the constellation Cancer.":
   "Está en la constelación Cáncer.",
-"Procyon <small>α CMi</small>":
-  "Proción <small>α CMi</small>",
-"Procyon there":
-  "Proción allá",
-"altitude −{#}°, azimuth {#}° <small>WSW</small>":
-  "altura −{#}°, azimut {#}° <small>OSO</small>",
 "β CMi":
   "β CMi",
 "Canis Minor: the {#} stars of the figure lie from {#} to {#} light years away. They only look like a group because they are in nearly the same direction from us. Distances are from parallaxes measured by the Hipparcos satellite; the farther a star, the smaller its parallax, so the farthest distances here are the least certain. M is the absolute magnitude, how bright the star would look from {#} parsecs ({#} light years), with dust left out.":
@@ -1666,18 +2200,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Proción · {#} a. l.",
 "β CMi · {#} ly":
   "β CMi · {#} a. l.",
-"The selected object is Procyon.":
-  "El objeto seleccionado es Procyon.",
-"It is in the constellation Canis Minor.":
-  "Está en la constelación Can Menor.",
 "The stars of the constellation Canis Minor placed at their distances from the Sun.":
   "Las estrellas de la constelación Can Menor colocadas a sus distancias del Sol.",
-"Deneb Algedi <small>δ Cap</small>":
-  "Deneb Algedi <small>δ Cap</small>",
-"Deneb Algedi there":
-  "Deneb Algedi allá",
-"altitude +{#}°, azimuth {#}° <small>ESE</small>":
-  "altura +{#}°, azimut {#}° <small>ESE</small>",
 "Algedi":
   "Algedi",
 "β Cap":
@@ -1714,14 +2238,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ψ Cap · {#} a. l.",
 "The stars of the constellation Capricornus placed at their distances from the Sun.":
   "Las estrellas de la constelación Capricornio colocadas a sus distancias del Sol.",
-"The selected object is Deneb Algedi.":
-  "El objeto seleccionado es Deneb Algedi.",
-"Rigil Kentaurus <small>α¹ Cen</small>":
-  "Rigil Kentaurus <small>α¹ Cen</small>",
-"Rigil Kentaurus there":
-  "Rigil Kentaurus allá",
-"altitude +{#}°, azimuth {#}° <small>SSW</small>":
-  "altura +{#}°, azimut {#}° <small>SSO</small>",
 "Centaurus: the {#} stars of the figure lie from {#} to {#} light years away. They only look like a group because they are in nearly the same direction from us. Distances are from parallaxes measured by the Hipparcos satellite; the farther a star, the smaller its parallax, so the farthest distances here are the least certain. M is the absolute magnitude, how bright the star would look from {#} parsecs ({#} light years), with dust left out.":
   "Centauro: las {#} estrellas de la figura están a entre {#} y {#} años luz. Solo parecen un grupo porque están casi en la misma dirección vistas desde aquí. Las distancias provienen de paralajes medidos por el satélite Hipparcos; cuanto más lejos está una estrella, menor es su paralaje, así que las distancias más grandes son las menos seguras. M es la magnitud absoluta, qué tan brillante se vería la estrella a {#} pársecs ({#} años luz), sin tomar en cuenta el polvo.",
 "Rigil Kentaurus · {#} ly":
@@ -1730,16 +2246,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Hadar · {#} a. l.",
 "The stars of the constellation Centaurus placed at their distances from the Sun.":
   "Las estrellas de la constelación Centauro colocadas a sus distancias del Sol.",
-"The selected object is Rigil Kentaurus.":
-  "El objeto seleccionado es Rigil Kentaurus.",
-"It is in the constellation Centaurus.":
-  "Está en la constelación Centauro.",
-"Alderamin <small>α Cep</small>":
-  "Alderamin <small>α Cep</small>",
-"Alderamin there":
-  "Alderamin allá",
-"altitude −{#}°, azimuth {#}° <small>NNE</small>":
-  "altura −{#}°, azimut {#}° <small>NNE</small>",
 "β Cep":
   "β Cep",
 "Errai":
@@ -1762,10 +2268,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ι Cep · {#} a. l.",
 "The stars of the constellation Cepheus placed at their distances from the Sun.":
   "Las estrellas de la constelación Cefeo colocadas a sus distancias del Sol.",
-"The selected object is Alderamin.":
-  "El objeto seleccionado es Alderamin.",
-"It is in the constellation Cepheus.":
-  "Está en la constelación Cefeo.",
 "γ Crv (clicked)":
   "γ Crv (con clic)",
 "γ Crv":
@@ -1794,10 +2296,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "El objeto seleccionado es γ Crv.",
 "It is in the constellation Corvus.":
   "Está en la constelación Cuervo.",
-"Eltanin <small>γ Dra</small>":
-  "Eltanin <small>γ Dra</small>",
-"Eltanin there":
-  "Eltanin allá",
 "λ Dra":
   "λ Dra",
 "κ Dra":
@@ -1846,14 +2344,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ν² Dra · {#} a. l.",
 "The stars of the constellation Draco placed at their distances from the Sun.":
   "Las estrellas de la constelación Dragón colocadas a sus distancias del Sol.",
-"The selected object is Eltanin.":
-  "El objeto seleccionado es Eltanin.",
-"It is in the constellation Draco.":
-  "Está en la constelación Dragón.",
-"Zubeneschamali <small>β Lib</small>":
-  "Zubeneschamali <small>β Lib</small>",
-"Zubeneschamali there":
-  "Zubeneschamali allá",
 "Zubenelgenubi":
   "Zubenelgenubi",
 "Zubeneschamali":
@@ -1872,16 +2362,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "σ Lib · {#} a. l.",
 "γ Lib · {#} ly":
   "γ Lib · {#} a. l.",
-"The selected object is Zubeneschamali.":
-  "El objeto seleccionado es Zubeneschamali.",
-"It is in the constellation Libra.":
-  "Está en la constelación Libra.",
 "The stars of the constellation Libra placed at their distances from the Sun.":
   "Las estrellas de la constelación Libra colocadas a sus distancias del Sol.",
-"Rasalhague <small>α Oph</small>":
-  "Rasalhague <small>α Oph</small>",
-"Rasalhague there":
-  "Rasalhague allá",
 "κ Oph":
   "κ Oph",
 "δ Oph":
@@ -1912,14 +2394,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ε Oph · {#} a. l.",
 "The stars of the constellation Ophiuchus placed at their distances from the Sun.":
   "Las estrellas de la constelación Ofiuco colocadas a sus distancias del Sol.",
-"The selected object is Rasalhague.":
-  "El objeto seleccionado es Rasalhague.",
-"It is in the constellation Ophiuchus.":
-  "Está en la constelación Ofiuco.",
-"Mirfak <small>α Per</small>":
-  "Mirfak <small>α Per</small>",
-"Mirfak there":
-  "Mirfak allá",
 "γ Per":
   "γ Per",
 "δ Per":
@@ -1944,10 +2418,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "δ Per · {#} a. l.",
 "The stars of the constellation Perseus placed at their distances from the Sun.":
   "Las estrellas de la constelación Perseo colocadas a sus distancias del Sol.",
-"The selected object is Mirfak.":
-  "El objeto seleccionado es Mirfak.",
-"It is in the constellation Perseus.":
-  "Está en la constelación Perseo.",
 "η Psc (clicked)":
   "η Psc (con clic)",
 "η Psc":
@@ -2000,12 +2470,12 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "λ Psc · {#} a. l.",
 "κ Psc · {#} ly":
   "κ Psc · {#} a. l.",
-"The stars of the constellation Pisces placed at their distances from the Sun.":
-  "Las estrellas de la constelación Piscis colocadas a sus distancias del Sol.",
 "The selected object is η Psc.":
   "El objeto seleccionado es η Psc.",
 "It is in the constellation Pisces.":
   "Está en la constelación Piscis.",
+"The stars of the constellation Pisces placed at their distances from the Sun.":
+  "Las estrellas de la constelación Piscis colocadas a sus distancias del Sol.",
 "δ UMi":
   "δ UMi",
 "ε UMi":
@@ -2034,10 +2504,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "η UMi · {#} a. l.",
 "The stars of the constellation Ursa Minor placed at their distances from the Sun.":
   "Las estrellas de la constelación Osa Menor colocadas a sus distancias del Sol.",
-"Spica <small>α Vir</small>":
-  "Espiga <small>α Vir</small>",
-"Spica there":
-  "Espiga allá",
 "γ Vir":
   "γ Vir",
 "ε Vir":
@@ -2064,462 +2530,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "η Vir · {#} a. l.",
 "The stars of the constellation Virgo placed at their distances from the Sun.":
   "Las estrellas de la constelación Virgo colocadas a sus distancias del Sol.",
-"The selected object is Spica.":
-  "El objeto seleccionado es Spica.",
-"It is in the constellation Virgo.":
-  "Está en la constelación Virgo.",
-"The observer is in Dallas, Texas.":
-  "El observador está en Dallas, Texas.",
-"altitude −{#}°, azimuth {#}° <small>NW</small>":
-  "altura −{#}°, azimut {#}° <small>NO</small>",
-"{#}° <small>NE</small>":
-  "{#}° <small>NE</small>",
-"The observer is in the North Pole.":
-  "El observador está en el Polo Norte.",
-"The observer is in Quito, Ecuador.":
-  "El observador está en Quito, Ecuador.",
-"Dec {#}, {#}:{#} <small>UTC−{#}</small>":
-  "{#} dic, {#}:{#} <small>UTC−{#}</small>",
-"altitude +{#}°, azimuth {#}° <small>NW</small>":
-  "altura +{#}°, azimut {#}° <small>NO</small>",
-"The observer is in Sydney, Australia.":
-  "El observador está en Sídney, Australia.",
-"The observer is in Tromsø, Norway.":
-  "El observador está en Tromsø, Noruega.",
-"The observer is in Giza, Egypt.":
-  "El observador está en Guiza, Egipto.",
-"The observer is in the South Pole.":
-  "El observador está en el Polo Sur.",
-"The Sun's altitude is +{#}°.":
-  "La altura del Sol es +{#}°.",
-"The observer is at {#}° N, {#}° W.":
-  "El observador está en {#}° N, {#}° O.",
-"Waxing gibbous, {#}% lit":
-  "Gibosa creciente, {#}% iluminada",
-"South celestial pole there":
-  "Polo sur celeste allá",
-"altitude +{#}°, azimuth {#}° <small>S</small>":
-  "altura +{#}°, azimut {#}° <small>S</small>",
-"The selected object is South celestial pole.":
-  "El objeto seleccionado es el polo sur celeste.",
-"Achernar <small>α Eri</small>":
-  "Achernar <small>α Eri</small>",
-"Eridanus":
-  "Erídano",
-"{#}° <small>SSW</small>":
-  "{#}° <small>SSO</small>",
-"Achernar there":
-  "Achernar allá",
-"altitude +{#}°, azimuth {#}° <small>SSE</small>":
-  "altura +{#}°, azimut {#}° <small>SSE</small>",
-"The selected object is Achernar.":
-  "El objeto seleccionado es Achernar.",
-"It is in the constellation Eridanus.":
-  "Está en la constelación Erídano.",
-"The selected object is Acrux.":
-  "El objeto seleccionado es Acrux.",
-"Adhara <small>ε CMa</small>":
-  "Adhara <small>ε CMa</small>",
-"Adhara there":
-  "Adhara allá",
-"The selected object is Adhara.":
-  "El objeto seleccionado es Adhara.",
-"Albireo <small>β¹ Cyg</small>":
-  "Albireo <small>β¹ Cyg</small>",
-"Albireo there":
-  "Albireo allá",
-"altitude +{#}°, azimuth {#}° <small>NE</small>":
-  "altura +{#}°, azimut {#}° <small>NE</small>",
-"The selected object is Albireo.":
-  "El objeto seleccionado es Albireo.",
-"Alcyone <small>η Tau</small>":
-  "Alcyone <small>η Tau</small>",
-"Alcyone there":
-  "Alcyone allá",
-"The selected object is Alcyone.":
-  "El objeto seleccionado es Alcyone.",
-"Algedi <small>α² Cap</small>":
-  "Algedi <small>α² Cap</small>",
-"Algedi there":
-  "Algedi allá",
-"The selected object is Algedi.":
-  "El objeto seleccionado es Algedi.",
-"Algenib <small>γ Peg</small>":
-  "Algenib <small>γ Peg</small>",
-"Algenib there":
-  "Algenib allá",
-"The selected object is Algenib.":
-  "El objeto seleccionado es Algenib.",
-"It is in the constellation Pegasus.":
-  "Está en la constelación Pegaso.",
-"Algieba <small>γ¹ Leo</small>":
-  "Algieba <small>γ¹ Leo</small>",
-"Algieba there":
-  "Algieba allá",
-"The selected object is Algieba.":
-  "El objeto seleccionado es Algieba.",
-"Algol <small>β Per</small>":
-  "Algol <small>β Per</small>",
-"Algol there":
-  "Algol allá",
-"The selected object is Algol.":
-  "El objeto seleccionado es Algol.",
-"Alkaid <small>η UMa</small>":
-  "Alkaid <small>η UMa</small>",
-"Alkaid there":
-  "Alkaid allá",
-"The selected object is Alkaid.":
-  "El objeto seleccionado es Alkaid.",
-"Almach <small>γ¹ And</small>":
-  "Almach <small>γ¹ And</small>",
-"Almach there":
-  "Almach allá",
-"altitude −{#}°, azimuth {#}° <small>ENE</small>":
-  "altura −{#}°, azimut {#}° <small>ENE</small>",
-"The selected object is Almach.":
-  "El objeto seleccionado es Almach.",
-"Alnair <small>α Gru</small>":
-  "Alnair <small>α Gru</small>",
-"Grus":
-  "Grulla",
-"{#}° <small>SW</small>":
-  "{#}° <small>SO</small>",
-"Alnair there":
-  "Alnair allá",
-"altitude +{#}°, azimuth {#}° <small>SE</small>":
-  "altura +{#}°, azimut {#}° <small>SE</small>",
-"The selected object is Alnair.":
-  "El objeto seleccionado es Alnair.",
-"It is in the constellation Grus.":
-  "Está en la constelación Grulla.",
-"Alnilam <small>ε Ori</small>":
-  "Alnilam <small>ε Ori</small>",
-"Alnilam there":
-  "Alnilam allá",
-"The selected object is Alnilam.":
-  "El objeto seleccionado es Alnilam.",
-"Alnitak <small>ζ Ori</small>":
-  "Alnitak <small>ζ Ori</small>",
-"Alnitak there":
-  "Alnitak allá",
-"The selected object is Alnitak.":
-  "El objeto seleccionado es Alnitak.",
-"Alphard <small>α Hya</small>":
-  "Alphard <small>α Hya</small>",
-"Hydra":
-  "Hidra",
-"Alphard there":
-  "Alphard allá",
-"The selected object is Alphard.":
-  "El objeto seleccionado es Alphard.",
-"It is in the constellation Hydra.":
-  "Está en la constelación Hidra.",
-"Alphecca <small>α CrB</small>":
-  "Alphecca <small>α CrB</small>",
-"Corona Borealis":
-  "Corona Boreal",
-"Alphecca there":
-  "Alphecca allá",
-"altitude +{#}°, azimuth {#}° <small>N</small>":
-  "altura +{#}°, azimut {#}° <small>N</small>",
-"The selected object is Alphecca.":
-  "El objeto seleccionado es Alphecca.",
-"It is in the constellation Corona Borealis.":
-  "Está en la constelación Corona Boreal.",
-"Atria <small>α TrA</small>":
-  "Atria <small>α TrA</small>",
-"Triangulum Australe":
-  "Triángulo Austral",
-"Atria there":
-  "Atria allá",
-"The selected object is Atria.":
-  "El objeto seleccionado es Atria.",
-"It is in the constellation Triangulum Australe.":
-  "Está en la constelación Triángulo Austral.",
-"Avior <small>ε Car</small>":
-  "Avior <small>ε Car</small>",
-"Carina":
-  "Quilla",
-"Avior there":
-  "Avior allá",
-"The selected object is Avior.":
-  "El objeto seleccionado es Avior.",
-"It is in the constellation Carina.":
-  "Está en la constelación Quilla.",
-"Bellatrix <small>γ Ori</small>":
-  "Bellatrix <small>γ Ori</small>",
-"Bellatrix there":
-  "Bellatrix allá",
-"The selected object is Bellatrix.":
-  "El objeto seleccionado es Bellatrix.",
-"Betelgeuse <small>α Ori</small>":
-  "Betelgeuse <small>α Ori</small>",
-"Betelgeuse there":
-  "Betelgeuse allá",
-"The selected object is Betelgeuse.":
-  "El objeto seleccionado es Betelgeuse.",
-"Canopus <small>α Car</small>":
-  "Canopo <small>α Car</small>",
-"Canopus there":
-  "Canopo allá",
-"The selected object is Canopus.":
-  "El objeto seleccionado es Canopus.",
-"Caph <small>β Cas</small>":
-  "Caph <small>β Cas</small>",
-"Caph there":
-  "Caph allá",
-"The selected object is Caph.":
-  "El objeto seleccionado es Caph.",
-"Castor <small>α Gem</small>":
-  "Cástor <small>α Gem</small>",
-"Castor there":
-  "Cástor allá",
-"The selected object is Castor.":
-  "El objeto seleccionado es Castor.",
-"Denebola <small>β Leo</small>":
-  "Denebola <small>β Leo</small>",
-"Denebola there":
-  "Denebola allá",
-"The selected object is Denebola.":
-  "El objeto seleccionado es Denebola.",
-"Diphda <small>β Cet</small>":
-  "Diphda <small>β Cet</small>",
-"Cetus":
-  "Ballena",
-"Diphda there":
-  "Diphda allá",
-"altitude −{#}°, azimuth {#}° <small>SE</small>":
-  "altura −{#}°, azimut {#}° <small>SE</small>",
-"The selected object is Diphda.":
-  "El objeto seleccionado es Diphda.",
-"It is in the constellation Cetus.":
-  "Está en la constelación Ballena.",
-"Dschubba <small>δ Sco</small>":
-  "Dschubba <small>δ Sco</small>",
-"Dschubba there":
-  "Dschubba allá",
-"The selected object is Dschubba.":
-  "El objeto seleccionado es Dschubba.",
-"Dubhe <small>α UMa</small>":
-  "Dubhe <small>α UMa</small>",
-"Dubhe there":
-  "Dubhe allá",
-"The selected object is Dubhe.":
-  "El objeto seleccionado es Dubhe.",
-"Elnath <small>β Tau</small>":
-  "Elnath <small>β Tau</small>",
-"Elnath there":
-  "Elnath allá",
-"The selected object is Elnath.":
-  "El objeto seleccionado es Elnath.",
-"Enif <small>ε Peg</small>":
-  "Enif <small>ε Peg</small>",
-"Enif there":
-  "Enif allá",
-"The selected object is Enif.":
-  "El objeto seleccionado es Enif.",
-"Errai <small>γ Cep</small>":
-  "Errai <small>γ Cep</small>",
-"Errai there":
-  "Errai allá",
-"The selected object is Errai.":
-  "El objeto seleccionado es Errai.",
-"Fomalhaut <small>α PsA</small>":
-  "Fomalhaut <small>α PsA</small>",
-"Pisces Austrinus":
-  "Pez Austral",
-"Fomalhaut there":
-  "Fomalhaut allá",
-"The selected object is Fomalhaut.":
-  "El objeto seleccionado es Fomalhaut.",
-"It is in the constellation Pisces Austrinus.":
-  "Está en la constelación Pez Austral.",
-"Gacrux <small>γ Cru</small>":
-  "Gacrux <small>γ Cru</small>",
-"Gacrux there":
-  "Gacrux allá",
-"The selected object is Gacrux.":
-  "El objeto seleccionado es Gacrux.",
-"Hadar <small>β Cen</small>":
-  "Hadar <small>β Cen</small>",
-"Hadar there":
-  "Hadar allá",
-"The selected object is Hadar.":
-  "El objeto seleccionado es Hadar.",
-"Izar <small>ε Boo</small>":
-  "Izar <small>ε Boo</small>",
-"Izar there":
-  "Izar allá",
-"The selected object is Izar.":
-  "El objeto seleccionado es Izar.",
-"Kochab <small>β UMi</small>":
-  "Kochab <small>β UMi</small>",
-"Kochab there":
-  "Kochab allá",
-"The selected object is Kochab.":
-  "El objeto seleccionado es Kochab.",
-"Markab <small>α Peg</small>":
-  "Markab <small>α Peg</small>",
-"Markab there":
-  "Markab allá",
-"The selected object is Markab.":
-  "El objeto seleccionado es Markab.",
-"Megrez <small>δ UMa</small>":
-  "Megrez <small>δ UMa</small>",
-"Megrez there":
-  "Megrez allá",
-"The selected object is Megrez.":
-  "El objeto seleccionado es Megrez.",
-"Menkalinan <small>β Aur</small>":
-  "Menkalinan <small>β Aur</small>",
-"Menkalinan there":
-  "Menkalinan allá",
-"The selected object is Menkalinan.":
-  "El objeto seleccionado es Menkalinan.",
-"Menkar <small>α Cet</small>":
-  "Menkar <small>α Cet</small>",
-"Menkar there":
-  "Menkar allá",
-"altitude −{#}°, azimuth {#}° <small>SSE</small>":
-  "altura −{#}°, azimut {#}° <small>SSE</small>",
-"The selected object is Menkar.":
-  "El objeto seleccionado es Menkar.",
-"Merak <small>β UMa</small>":
-  "Merak <small>β UMa</small>",
-"Merak there":
-  "Merak allá",
-"The selected object is Merak.":
-  "El objeto seleccionado es Merak.",
-"Miaplacidus <small>β Car</small>":
-  "Miaplacidus <small>β Car</small>",
-"Miaplacidus there":
-  "Miaplacidus allá",
-"The selected object is Miaplacidus.":
-  "El objeto seleccionado es Miaplacidus.",
-"The selected object is Mintaka.":
-  "El objeto seleccionado es Mintaka.",
-"Mirach <small>β And</small>":
-  "Mirach <small>β And</small>",
-"Mirach there":
-  "Mirach allá",
-"The selected object is Mirach.":
-  "El objeto seleccionado es Mirach.",
-"Mizar <small>ζ UMa</small>":
-  "Mizar <small>ζ UMa</small>",
-"Mizar there":
-  "Mizar allá",
-"The selected object is Mizar.":
-  "El objeto seleccionado es Mizar.",
-"Nunki <small>σ Sgr</small>":
-  "Nunki <small>σ Sgr</small>",
-"Nunki there":
-  "Nunki allá",
-"The selected object is Nunki.":
-  "El objeto seleccionado es Nunki.",
-"Peacock <small>α Pav</small>":
-  "Peacock <small>α Pav</small>",
-"Pavo":
-  "Pavo",
-"Peacock there":
-  "Peacock allá",
-"The selected object is Peacock.":
-  "El objeto seleccionado es Peacock.",
-"It is in the constellation Pavo.":
-  "Está en la constelación Pavo.",
-"Phact <small>α Col</small>":
-  "Phact <small>α Col</small>",
-"Columba":
-  "Paloma",
-"Phact there":
-  "Phact allá",
-"The selected object is Phact.":
-  "El objeto seleccionado es Phact.",
-"It is in the constellation Columba.":
-  "Está en la constelación Paloma.",
-"Phecda <small>γ UMa</small>":
-  "Phecda <small>γ UMa</small>",
-"Phecda there":
-  "Phecda allá",
-"The selected object is Phecda.":
-  "El objeto seleccionado es Phecda.",
-"Rastaban <small>β Dra</small>":
-  "Rastaban <small>β Dra</small>",
-"Rastaban there":
-  "Rastaban allá",
-"The selected object is Rastaban.":
-  "El objeto seleccionado es Rastaban.",
-"Regor <small>γ² Vel</small>":
-  "Regor <small>γ² Vel</small>",
-"Vela":
-  "Vela",
-"Regor there":
-  "Regor allá",
-"The selected object is Regor.":
-  "El objeto seleccionado es Regor.",
-"It is in the constellation Vela.":
-  "Está en la constelación Vela.",
-"Sadalmelik <small>α Aqr</small>":
-  "Sadalmelik <small>α Aqr</small>",
-"Sadalmelik there":
-  "Sadalmelik allá",
-"The selected object is Sadalmelik.":
-  "El objeto seleccionado es Sadalmelik.",
-"Sadr <small>γ Cyg</small>":
-  "Sadr <small>γ Cyg</small>",
-"Sadr there":
-  "Sadr allá",
-"The selected object is Sadr.":
-  "El objeto seleccionado es Sadr.",
-"Saiph <small>κ Ori</small>":
-  "Saiph <small>κ Ori</small>",
-"Saiph there":
-  "Saiph allá",
-"The selected object is Saiph.":
-  "El objeto seleccionado es Saiph.",
-"Scheat <small>β Peg</small>":
-  "Scheat <small>β Peg</small>",
-"Scheat there":
-  "Scheat allá",
-"The selected object is Scheat.":
-  "El objeto seleccionado es Scheat.",
-"Shaula <small>λ Sco</small>":
-  "Shaula <small>λ Sco</small>",
-"Shaula there":
-  "Shaula allá",
-"The selected object is Shaula.":
-  "El objeto seleccionado es Shaula.",
-"Sheliak <small>β Lyr</small>":
-  "Sheliak <small>β Lyr</small>",
-"Sheliak there":
-  "Sheliak allá",
-"The selected object is Sheliak.":
-  "El objeto seleccionado es Sheliak.",
-"Sheratan <small>β Ari</small>":
-  "Sheratan <small>β Ari</small>",
-"Sheratan there":
-  "Sheratan allá",
-"The selected object is Sheratan.":
-  "El objeto seleccionado es Sheratan.",
-"Sulafat <small>γ Lyr</small>":
-  "Sulafat <small>γ Lyr</small>",
-"Sulafat there":
-  "Sulafat allá",
-"The selected object is Sulafat.":
-  "El objeto seleccionado es Sulafat.",
-"The selected object is Thuban.":
-  "El objeto seleccionado es Thuban.",
-"Zosma <small>δ Leo</small>":
-  "Zosma <small>δ Leo</small>",
-"Zosma there":
-  "Zosma allá",
-"The selected object is Zosma.":
-  "El objeto seleccionado es Zosma.",
-"Zubenelgenubi <small>α² Lib</small>":
-  "Zubenelgenubi <small>α² Lib</small>",
-"Zubenelgenubi there":
-  "Zubenelgenubi allá",
-"The selected object is Zubenelgenubi.":
-  "El objeto seleccionado es Zubenelgenubi.",
 "Local standard time Jan {#}, {#}, {#}:{#}, UTC+{#}.":
   "Hora estándar local: ene {#}, {#}, {#}:{#}, UTC+{#}.",
 "Facing E, centered {#}° up, {#}° across.":
@@ -2530,10 +2540,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC−{#}.",
 "Local standard time Mar {#}, {#}, {#}:{#}, UTC−{#}.":
   "Hora estándar local: mar {#}, {#}, {#}:{#}, UTC−{#}.",
-"Facing N, centered {#}° up, {#}° across.":
-  "Mirando al N, centrado a {#}° de altura, {#}° de lado.",
-"Local standard time Jun {#}, {#}, {#}:{#}, UTC+{#}.":
-  "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC+{#}.",
 "Local standard time Apr {#}, {#}, {#}:{#}, UTC−{#}.":
   "Hora estándar local: abr {#}, {#}, {#}:{#}, UTC−{#}.",
 "Local standard time Mar {#}, {#} BC (year −{#}), {#}:{#}, UTC+{#}.":
@@ -3280,6 +3286,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ε Vir (con clic)",
 "ε Vir there":
   "ε Vir allá",
+"altitude +{#}°, azimuth {#}° <small>NW</small>":
+  "altura +{#}°, azimut {#}° <small>NO</small>",
 "The selected object is ε Vir.":
   "El objeto seleccionado es ε Vir.",
 "δ Vir (clicked)":
@@ -3304,6 +3312,12 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Usa dos dedos para deslizar la carta",
 "Use two fingers to look around":
   "Usa dos dedos para mirar alrededor",
+"Place, date and time":
+  "Lugar, fecha y hora",
+"Place":
+  "Lugar",
+"Find an object (or click one in the sky)":
+  "Busca un objeto (o haz clic en uno en el cielo)",
 "The sky seen from the ground. Click a star, the Sun or the Moon to select it. Drag sideways to turn, the wheel to zoom; arrow keys turn and plus and minus zoom when the picture has the focus.":
   "El cielo visto desde el suelo. Haz clic en una estrella, el Sol o la Luna para seleccionarlo. Arrastra hacia los lados para girar, usa la rueda para acercar; las flechas giran y más y menos acercan cuando la imagen tiene el foco.",
 "Describe the picture":
@@ -3323,5 +3337,215 @@ VDI18N.add('es', 'demo/celestial-sphere', {
 "The observer is at {#}° S, {#}° E.":
   "El observador está en {#}° S, {#}° E.",
 "The observer is at {#}° S, {#}° W.":
-  "El observador está en {#}° S, {#}° O."
+  "El observador está en {#}° S, {#}° O.",
+"Feb {#}, {#} · {#}:{#}":
+  "{#} feb {#} · {#}:{#}",
+"May {#}, {#} · {#}:{#}":
+  "{#} may {#} · {#}:{#}",
+"Jul {#}, {#} · {#}:{#}":
+  "{#} jul {#} · {#}:{#}",
+"Aug {#}, {#} · {#}:{#}":
+  "{#} ago {#} · {#}:{#}",
+"Sep {#}, {#} · {#}:{#}":
+  "{#} sep {#} · {#}:{#}",
+"Oct {#}, {#} · {#}:{#}":
+  "{#} oct {#} · {#}:{#}",
+"Nov {#}, {#} · {#}:{#}":
+  "{#} nov {#} · {#}:{#}",
+"Feb {#}":
+  "{#} feb",
+"May {#}":
+  "{#} may",
+"Jul {#}":
+  "{#} jul",
+"Aug {#}":
+  "{#} ago",
+"Sep {#}":
+  "{#} sep",
+"Oct {#}":
+  "{#} oct",
+"Nov {#}":
+  "{#} nov",
+"Feb {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} feb {#}, {#}:{#} <small>UTC−{#}</small>",
+"May {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} may {#}, {#}:{#} <small>UTC−{#}</small>",
+"Jul {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} jul {#}, {#}:{#} <small>UTC−{#}</small>",
+"Aug {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} ago {#}, {#}:{#} <small>UTC−{#}</small>",
+"Sep {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} sep {#}, {#}:{#} <small>UTC−{#}</small>",
+"Oct {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} oct {#}, {#}:{#} <small>UTC−{#}</small>",
+"Nov {#}, {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} nov {#}, {#}:{#} <small>UTC−{#}</small>",
+"Feb {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} feb, {#}:{#} <small>UTC+{#}</small>",
+"May {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} may, {#}:{#} <small>UTC+{#}</small>",
+"Jul {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} jul, {#}:{#} <small>UTC+{#}</small>",
+"Aug {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} ago, {#}:{#} <small>UTC+{#}</small>",
+"Sep {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} sep, {#}:{#} <small>UTC+{#}</small>",
+"Oct {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} oct, {#}:{#} <small>UTC+{#}</small>",
+"Nov {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} nov, {#}:{#} <small>UTC+{#}</small>",
+"Feb {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} feb {#}, {#}:{#} <small>UTC+{#}</small>",
+"Mar {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} mar {#}, {#}:{#} <small>UTC+{#}</small>",
+"May {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} may {#}, {#}:{#} <small>UTC+{#}</small>",
+"Jul {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} jul {#}, {#}:{#} <small>UTC+{#}</small>",
+"Aug {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} ago {#}, {#}:{#} <small>UTC+{#}</small>",
+"Sep {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} sep {#}, {#}:{#} <small>UTC+{#}</small>",
+"Oct {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} oct {#}, {#}:{#} <small>UTC+{#}</small>",
+"Nov {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
+  "{#} nov {#}, {#}:{#} <small>UTC+{#}</small>",
+"Jan {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} ene, {#}:{#} <small>UTC−{#}</small>",
+"Feb {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} feb, {#}:{#} <small>UTC−{#}</small>",
+"May {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} may, {#}:{#} <small>UTC−{#}</small>",
+"Jul {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} jul, {#}:{#} <small>UTC−{#}</small>",
+"Aug {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} ago, {#}:{#} <small>UTC−{#}</small>",
+"Sep {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} sep, {#}:{#} <small>UTC−{#}</small>",
+"Oct {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} oct, {#}:{#} <small>UTC−{#}</small>",
+"Nov {#}, {#}:{#} <small>UTC−{#}</small>":
+  "{#} nov, {#}:{#} <small>UTC−{#}</small>",
+"Jan {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} ene {#} a. C. (año −{#}) · {#}:{#}",
+"Feb {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} feb {#} a. C. (año −{#}) · {#}:{#}",
+"Apr {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} abr {#} a. C. (año −{#}) · {#}:{#}",
+"May {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} may {#} a. C. (año −{#}) · {#}:{#}",
+"Jun {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} jun {#} a. C. (año −{#}) · {#}:{#}",
+"Jul {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} jul {#} a. C. (año −{#}) · {#}:{#}",
+"Aug {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} ago {#} a. C. (año −{#}) · {#}:{#}",
+"Sep {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} sep {#} a. C. (año −{#}) · {#}:{#}",
+"Oct {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} oct {#} a. C. (año −{#}) · {#}:{#}",
+"Nov {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} nov {#} a. C. (año −{#}) · {#}:{#}",
+"Dec {#}, {#} BC (year −{#}) · {#}:{#}":
+  "{#} dic {#} a. C. (año −{#}) · {#}:{#}",
+"Jan {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} ene {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Feb {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} feb {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Apr {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} abr {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"May {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} may {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Jun {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} jun {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Jul {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} jul {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Aug {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} ago {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Sep {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} sep {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Oct {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} oct {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Nov {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} nov {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Dec {#}, {#} BC (year −{#}), {#}:{#} <small>UTC+{#}</small>":
+  "{#} dic {#} a. C. (año −{#}), {#}:{#} <small>UTC+{#}</small>",
+"Jan {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} ene {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Feb {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} feb {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Apr {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} abr {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"May {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} may {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Jun {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} jun {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Jul {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} jul {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Aug {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} ago {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Sep {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} sep {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Oct {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} oct {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Nov {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} nov {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Dec {#}, {#} BC (year −{#}), {#}:{#} <small>UTC−{#}</small>":
+  "{#} dic {#} a. C. (año −{#}), {#}:{#} <small>UTC−{#}</small>",
+"Jan {#}, {#}, each night at {#}:{#}":
+  "{#} ene {#}, cada noche a las {#}:{#}",
+"Jan {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} ene {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Feb {#}, {#}, each night at {#}:{#}":
+  "{#} feb {#}, cada noche a las {#}:{#}",
+"Feb {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} feb {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Mar {#}, {#}, each night at {#}:{#}":
+  "{#} mar {#}, cada noche a las {#}:{#}",
+"Mar {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} mar {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Apr {#}, {#}, each night at {#}:{#}":
+  "{#} abr {#}, cada noche a las {#}:{#}",
+"Apr {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} abr {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"May {#}, {#}, each night at {#}:{#}":
+  "{#} may {#}, cada noche a las {#}:{#}",
+"May {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} may {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Jun {#}, {#}, each night at {#}:{#}":
+  "{#} jun {#}, cada noche a las {#}:{#}",
+"Jun {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} jun {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Jul {#}, {#}, each night at {#}:{#}":
+  "{#} jul {#}, cada noche a las {#}:{#}",
+"Jul {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} jul {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Aug {#}, {#}, each night at {#}:{#}":
+  "{#} ago {#}, cada noche a las {#}:{#}",
+"Aug {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} ago {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Sep {#}, {#}, each night at {#}:{#}":
+  "{#} sep {#}, cada noche a las {#}:{#}",
+"Sep {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} sep {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Oct {#}, {#}, each night at {#}:{#}":
+  "{#} oct {#}, cada noche a las {#}:{#}",
+"Oct {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} oct {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Nov {#}, {#}, each night at {#}:{#}":
+  "{#} nov {#}, cada noche a las {#}:{#}",
+"Nov {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} nov {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Dec {#}, {#}, each night at {#}:{#}":
+  "{#} dic {#}, cada noche a las {#}:{#}",
+"Dec {#}, {#} BC (year −{#}), each night at {#}:{#}":
+  "{#} dic {#} a. C. (año −{#}), cada noche a las {#}:{#}",
+"Type a date and time, then press Enter":
+  "Escribe una fecha y hora, y luego presiona Enter",
+"Type a date and time, like {ex}":
+  "Escribe una fecha y hora, como {ex}",
+"Years run from {lo} to {hi}":
+  "Los años van de {lo} a {hi}",
+"{mon} has {n} days":
+  "{mon} tiene {n} días"
 });

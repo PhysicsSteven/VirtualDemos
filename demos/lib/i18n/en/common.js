@@ -1377,5 +1377,9 @@ VDI18N.add('en', 'common', [
 "Set to {v}, in steps of {st}",
 "Zoom the counting field in or out about the center (Count craters, Flat)",
 "Show the whole counting field again",
-"Move around the zoomed counting field"
+"Move around the zoomed counting field",
+"Record the reading now (the table is under Readings in the sidebar)",
+"Record reading ({#} recorded)",
+"Record reading<span>{#}</span>",
+"Send the recorded readings to the worksheet"
 ]);

@@ -721,7 +721,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     text(c, 'E₂', lx + lw + 4 * ps, y2, T.muted, 'left', 'middle', 10.5, 'mono');
     text(c, 'E₁', lx + lw + 4 * ps, y1, T.muted, 'left', 'middle', 10.5, 'mono');
     // the atom and the photon path
-    const ax = b.x + lw + 30 * ps + (b.w - lw - 30 * ps) * 0.42, ay = (y1 + y2) / 2 + 4 * ps, ar = Math.min(16 * ps, (y1 - y2) * 0.22);
+    const ax = b.x + lw + 30 * ps + (b.w - lw - 30 * ps) * 0.42, ay = (y1 + y2) / 2 + 4 * ps, ar = Math.max(1, Math.min(16 * ps, (y1 - y2) * 0.22));   /* a short window left a negative radius (2026-11-29) */
     const lamPx = 13 * ps, half = Math.min(42 * ps, (b.w - lw) * 0.16), amp = 7 * ps;
     const v = (ax - (lx + lw + 24 * ps) + half) / T_HIT;
     const sIn = (t - T_HIT) * v, x0 = lx + lw + 22 * ps;

@@ -49,8 +49,10 @@
 .slider-head output { font-family: var(--font-mono); white-space: nowrap; }
 .readout dd small { font-family: var(--font-ui); font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 .readout dd.note { font-family: var(--font-ui); font-size: 0.86rem; font-weight: 400; }
-.rail .find { display: flex; flex-direction: column; gap: 4px; }
-.rail .find label { font-size: 0.88rem; }
+/* Place and Object sit in the time bar (Steve 2026-11-29), and the clock there takes a typed date and time */
+.stage-ctl .pick { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: var(--muted); min-width: 0; }
+.stage-ctl .pick select { font: inherit; font-size: 0.86rem; font-weight: 400; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; max-width: 15em; min-width: 0; }
+#clock.vd-typable { border-bottom: 1px dashed color-mix(in srgb, currentColor 45%, transparent); }
 .toggles { grid-template-columns: 1fr; }
 .formula { overflow-wrap: anywhere; }
 .blindtag { position: absolute; right: 10px; bottom: 8px; z-index: 3; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1d1811; background: #eeeae4; border-radius: 5px; padding: 3px 8px; }
@@ -118,6 +120,19 @@
           <button type="button" data-s="y" aria-pressed="false" title="500 years each second, on the same date and clock time">500 yr/s</button>
         </div>
         <button type="button" class="btn" id="nowBtn" title="Set the date and time to now">Now</button>
+        <label class="pick"><span>Place</span><select id="place">
+          <option value="ruston">Ruston, Louisiana</option>
+          <option value="dallas">Dallas, Texas</option>
+          <option value="northpole">North Pole</option>
+          <option value="quito">Quito, Ecuador (equator)</option>
+          <option value="sydney">Sydney, Australia</option>
+          <option value="tromso">Tromsø, Norway</option>
+          <option value="giza">Giza, Egypt</option>
+          <option value="southpole">South Pole</option>
+          <option value="madrid">Madrid, Spain</option>
+          <option value="custom">Your own latitude and longitude</option>
+        </select></label>
+        <label class="pick"><span>Object</span><select id="find" title="Pick a star, the Sun, the Moon or a pole (or click one in the sky)"></select></label>
         <span class="grow"></span>
         <span class="count" id="clock" aria-live="off"></span>
       </div>
@@ -155,21 +170,8 @@
           <span class="blindtag" id="blindTag" hidden>Blind</span>
         </div>
       </div>
-      <div class="setup" id="setup" role="group" aria-label="Place, date and time">
+      <div class="setup" id="setup" role="group" aria-label="Latitude, longitude, date and time">
         <div class="full">
-          <label for="place">Place</label>
-          <select id="place">
-            <option value="ruston">Ruston, Louisiana</option>
-            <option value="dallas">Dallas, Texas</option>
-            <option value="northpole">North Pole</option>
-            <option value="quito">Quito, Ecuador (equator)</option>
-            <option value="sydney">Sydney, Australia</option>
-            <option value="tromso">Tromsø, Norway</option>
-            <option value="giza">Giza, Egypt</option>
-            <option value="southpole">South Pole</option>
-            <option value="madrid">Madrid, Spain</option>
-            <option value="custom">Your own latitude and longitude</option>
-          </select>
           <div class="steps" role="group" aria-label="Step the time">
             <button type="button" class="btn" data-step="-1h">−1 h</button>
             <button type="button" class="btn" data-step="1h">+1 h</button>
@@ -210,7 +212,7 @@
       </section>
       <section>
         <h2>Selected</h2>
-        <div class="find"><label for="find">Find an object (or click one in the sky)</label><select id="find"></select></div>
+        <p class="hint">Pick one in the Object menu above the sky, or click one in the sky.</p>
         <dl class="readout" id="selOut"></dl>
       </section>
       <section id="depthSec" hidden>
@@ -1222,6 +1224,109 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('play').addEventListener('click', () => setRun(!S.run));
   /* the shared control panel (demos/lib/vdpanel.js): Play, Step one hour (the +1 h button), Reset, Speed and the clock in one group */
   if (window.VD && VD.panel) VD.panel({ speed: '#speedSeg', clock: '#clock', step: { label: '1 h', title: 'Forward one hour', run: () => document.querySelector('[data-step="1h"]').click() } });
+  /* the clock in the time bar takes a typed date and time (Steve 2026-11-29): click it (or focus it and press Enter, or just
+     start typing) and edit the text. It reads "Jan 15, 2027 20:00", "15 ene 2027 20:00", "2027-01-15 8:00 pm", "1/15/2027",
+     "2600 BC 21:00", "year −2599" or just "21:30" (the date stays); a part left out keeps its present value. */
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const esLang = () => !!(window.VDI18N && VDI18N.lang === 'es');
+  const sub = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k]), I18 = !!(window.VDI18N && VDI18N.t);
+  function clockSeed() {
+    const c = local(S.jd), y = c.y > 0 ? String(c.y) : `${1 - c.y} ${esLang() ? 'a. C.' : 'BC'}`;
+    return esLang() ? `${c.d} ${MES[c.m - 1]} ${y} ${hm(c.h)}` : `${MONTHS[c.m - 1]} ${c.d}, ${y} ${hm(c.h)}`;
+  }
+  /* returns { y, m, d, min } with null for a part not given, or null when the text cannot be read */
+  function parseWhen(txt) {
+    let t = ' ' + String(txt).toLowerCase().replace(/[−–]/g, '-').replace(/\((year|año)[^)]*\)/g, ' ').replace(/·/g, ' ') + ' ';
+    const r = { y: null, m: null, d: null, min: null };
+    let tm = t.match(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\.?(?![a-z])/) || t.match(/(\d{1,2}):(\d{2})/);
+    if (tm) {
+      let h = +tm[1]; const mi = tm[2] ? +tm[2] : 0;
+      if (tm[3]) { if (h < 1 || h > 12) return null; h = h % 12 + (tm[3] === 'p' ? 12 : 0); }
+      if (h > 24 || mi > 59 || h === 24 && mi > 0) return null;
+      r.min = Math.min(1439, h * 60 + mi); t = t.replace(tm[0], ' ');
+    }
+    let bc = false;
+    t = t.replace(/\b(b\.?\s?c\.?(e\.?)?|a\.\s?c\.?)(?![a-z])/g, () => { bc = true; return ' '; }).replace(/\b(a\.?d\.?|d\.\s?c\.?)(?![a-z])/g, ' ');
+    const iso = t.match(/(-?\d{1,5})-(\d{1,2})-(\d{1,2})/);
+    const sl = t.match(/(\d{1,2})\/(\d{1,2})(?:\/(-?\d{1,5}))?/);
+    if (iso) { r.y = +iso[1]; r.m = +iso[2]; r.d = +iso[3]; t = t.replace(iso[0], ' '); }
+    else if (sl) {
+      let a = +sl[1], b = +sl[2]; if (esLang() ? b > 12 : a > 12) [a, b] = [b, a];
+      [r.m, r.d] = esLang() ? [b, a] : [a, b]; if (sl[3]) r.y = +sl[3]; t = t.replace(sl[0], ' ');
+    } else {
+      const mw = t.match(/[a-zñé]{3,}/g) || [];
+      for (const w of mw) {
+        const k3 = w.slice(0, 3), i = MONTHS.findIndex((m) => m.toLowerCase() === k3), j = MES.indexOf(k3);
+        if (i >= 0 || j >= 0) { r.m = (i >= 0 ? i : j) + 1; t = t.replace(w, ' '); break; }
+      }
+    }
+    t = t.replace(/\b(year|año|de|del|the|at|a las)\b/g, ' ').replace(/,/g, ' ');
+    const nums = (t.match(/-?\d+/g) || []).map(Number);
+    for (const n of nums) {
+      if (r.m != null && r.d == null && n >= 1 && n <= 31 && String(Math.abs(n)).length <= 2 && !(r.y == null && nums.length === 1 && bc)) r.d = n;
+      else if (r.y == null) r.y = n;
+      else return null;
+    }
+    if (/[a-z]/.test(t.replace(/\b(year|año)\b/g, ''))) return null;
+    if (bc) { if (r.y == null || r.y < 1) return null; r.y = 1 - r.y; }
+    if (r.y == null && r.m == null && r.d == null && r.min == null) return null;
+    if (r.m != null && (r.m < 1 || r.m > 12)) return null;
+    return r;
+  }
+  (function typedClock() {
+    const ck = $('clock');
+    ck.classList.add('vd-typable'); ck.tabIndex = 0; ck.setAttribute('role', 'button');
+    ck.title = 'Click to type a date and time';
+    ck.setAttribute('aria-label', 'Date and time: click, or press Enter, to type a new one');
+    let ed = null, field = null;
+    const note = (text) => {
+      const n = document.createElement('div'), r = (ed || ck).getBoundingClientRect(); n.className = 'vd-typein-note'; n.textContent = text; document.body.appendChild(n);
+      n.style.left = Math.max(4, Math.min(innerWidth - n.offsetWidth - 4, r.left + r.width / 2 - n.offsetWidth / 2)) + 'px'; n.style.top = (r.bottom + 6) + 'px';
+      setTimeout(() => n.remove(), 2600);
+    };
+    function close(keep, back) {
+      if (!ed) return true;
+      let w = null;
+      if (keep) {
+        w = parseWhen(field.value);
+        if (!w) { if (back) { field.classList.add('bad'); field.select(); { const o = { ex: esLang() ? '15 ene 2027 20:00' : 'Jan 15, 2027 20:00' }; note(I18 ? VDI18N.t('Type a date and time, like {ex}', o) : sub('Type a date and time, like {ex}', o)); }; return false; } keep = false; }
+      }
+      const e = ed; ed = null; e.remove(); ck.classList.remove('vd-editing');
+      if (keep) {
+        const c = local(S.jd), y0 = w.y != null ? w.y : c.y, y = Math.max(-3000, Math.min(15000, y0)), m = w.m != null ? w.m : c.m;
+        const dim = [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1], d0 = w.d != null ? w.d : c.d, d = Math.max(1, Math.min(dim, d0));
+        const min = w.min != null ? w.min : Math.round(c.h * 60);
+        S.jd = jdLocal(y, m, d, min); custom(); syncSliders(); dirty = true; readouts(true);
+        if (y !== y0) { const o = { lo: yearText(-3000), hi: '15000' }; note(I18 ? VDI18N.t('Years run from {lo} to {hi}', o) : sub('Years run from {lo} to {hi}', o)); }
+        else if (d !== d0) { const o = { mon: (esLang() ? MES : MONTHS)[m - 1], n: dim }; note(I18 ? VDI18N.t('{mon} has {n} days', o) : sub('{mon} has {n} days', o)); };
+      }
+      if (back) ck.focus();
+      return true;
+    }
+    function open(seed) {
+      if (ed) return;
+      if (S.run) setRun(false);
+      ed = document.createElement('span'); ed.className = 'vd-typein';
+      field = document.createElement('input'); field.type = 'text'; field.autocomplete = 'off'; field.spellcheck = false; field.setAttribute('enterkeyhint', 'done');
+      field.setAttribute('aria-label', 'Type a date and time, then press Enter');
+      field.value = seed != null ? seed : clockSeed();
+      const fit = () => { field.style.width = Math.max(10, field.value.length + 1) + 'ch'; }; fit(); field.addEventListener('input', fit);
+      field.style.textAlign = 'left'; ed.appendChild(field);
+      ck.classList.add('vd-editing'); ck.insertAdjacentElement('afterend', ed);
+      field.addEventListener('keydown', (e) => {
+        e.stopPropagation(); field.classList.remove('bad');
+        if (e.key === 'Enter') { close(true, true); e.preventDefault(); } else if (e.key === 'Escape') { close(false, true); e.preventDefault(); }
+      });
+      field.addEventListener('blur', () => close(true, false));
+      for (const ty of ['pointerdown', 'click', 'wheel']) ed.addEventListener(ty, (e) => e.stopPropagation());
+      field.focus(); if (seed == null) field.select();
+    }
+    ck.addEventListener('click', () => open());
+    ck.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'F2') { open(); e.preventDefault(); }
+      else if (e.key.length === 1 && /[0-9a-zA-Z]/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { open(e.key); e.preventDefault(); }
+    });
+  })();
   $('antiGo').addEventListener('click', goAntipode);
   $('reset').addEventListener('click', () => { if (presetAt != null && S.preset !== 'custom') { applyPreset(S.preset); } else { setRun(false); S.jd = presetAt != null ? presetAt : S.jd; syncSliders(); dirty = true; } });
   $('nowBtn').addEventListener('click', () => { setRun(false); S.jd = Date.now() / 86400000 + 2440587.5; custom(); syncSliders(); dirty = true; readouts(true); });

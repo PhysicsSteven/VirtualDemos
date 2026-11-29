@@ -2755,5 +2755,13 @@ VDI18N.add('es', 'common', {
 "Show the whole counting field again":
   "Vuelve a mostrar todo el campo de conteo",
 "Move around the zoomed counting field":
-  "Muévete por el campo de conteo ampliado"
+  "Muévete por el campo de conteo ampliado",
+"Record the reading now (the table is under Readings in the sidebar)":
+  "Registra la lectura ahora (la tabla está en Lecturas, en la barra lateral)",
+"Record reading ({#} recorded)":
+  "Registrar lectura ({#} registradas)",
+"Record reading<span>{#}</span>":
+  "Registrar lectura<span>{#}</span>",
+"Send the recorded readings to the worksheet":
+  "Envía las lecturas registradas a la hoja"
 });

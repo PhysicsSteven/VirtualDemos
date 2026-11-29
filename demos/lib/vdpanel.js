@@ -247,4 +247,5 @@
     return { bar: bar, group: g, step: made };
   }
   VD.panel = panel;
+
 })();

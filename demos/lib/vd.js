@@ -1562,6 +1562,102 @@
     VD.setups.set = set; VD.setups.regions = regions;
   };
 
+  /* VD.readDock(o): Record reading and Export to worksheet pinned in the strip across the top of the picture, so a student taking
+     a series never scrolls the sidebar (Steve 2026-11-29: tried on Celestial Sphere, then every demo with a Readings section; vd.js starts it on load). The sidebar's Readings section stays
+     as it was, with its table, Clear and delete; the dock's buttons press the sidebar's own, so captures, keys and handouts that
+     name them keep working. Record shows how many rows are taken; what the sidebar says (Row 3 recorded, Open the worksheet)
+     shows for a moment under the dock. o = { bar: the strip (default the .vd-panel or .stage-ctl), sec: the .vd-readings section }.
+     A demo with no strip gets the dock at the top of its sidebar, sticky so it stays in view. Returns the dock, or null. */
+  var DOCK_CSS = [
+    '.vd-rd { order: 19; position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 2px; margin-left: auto; max-width: 100%; box-sizing: border-box;',
+    '  border: 1px solid var(--line); border-radius: 9px; background: var(--surface, var(--canvas)); }',
+    '.vd-panel > .vd-rd + .vd-end, .vd-panel > .vd-rd ~ #vdTools { margin-left: 0; }',
+    '.vd-rd .btn { margin: 0; border: 0; border-radius: 7px; min-width: 0; min-height: 32px; padding: 5px 10px; font-weight: 700; white-space: nowrap;',
+    '  display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--ink); }',
+    '.vd-rd .btn:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }',
+    '.vd-rd .vd-rd-rec { background: color-mix(in srgb, var(--accent) 18%, transparent); }',
+    ".vd-rd .vd-rd-rec::before { content: ''; width: 0.62em; height: 0.62em; border-radius: 50%; background: #d64545; flex: none; }",
+    '.vd-rd .vd-rd-n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.76rem; min-width: 1.6em; padding: 0 5px; border-radius: 9px;',
+    '  background: var(--ink); color: var(--canvas); text-align: center; }',
+    '.vd-rd .vd-rd-n[data-zero] { background: color-mix(in srgb, var(--ink) 25%, transparent); color: var(--ink); }',
+    '.vd-rd .vd-rd-n.vd-bump { animation: vd-rd-bump 0.35s ease-out; }',
+    '@keyframes vd-rd-bump { 40% { transform: scale(1.35); } }',
+    '@media (prefers-reduced-motion: reduce) { .vd-rd .vd-rd-n.vd-bump { animation: none; } }',
+    ':root[data-motion="reduce"] .vd-rd .vd-rd-n.vd-bump { animation: none; }',
+    '.vd-rd-msg { position: absolute; right: 0; top: calc(100% + 6px); z-index: 6; max-width: min(22em, 80vw); font-size: 0.8rem; font-weight: 600;',
+    '  color: var(--ink); background: var(--surface, var(--canvas)); border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px;',
+    '  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }',
+    '.vd-rd-msg a { color: var(--accent); margin-left: 4px; }',
+    '.vd-rd-msg[hidden], .vd-rd[hidden] { display: none; }',
+    ':root[data-projector="on"] .vd-rd .btn { min-height: 40px; }',
+    '.vd-rd.vd-rd-rail { position: sticky; top: 8px; z-index: 5; margin: 0 0 10px; display: flex; flex-wrap: wrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }',
+    '.vd-rd.vd-rd-rail .btn { flex: 1 1 auto; justify-content: center; }',
+    '.vd-rd.vd-rd-rail .vd-rd-msg { left: 0; right: auto; }',
+    '@media (max-width: 820px) { .vd-rd { margin-left: 0; } .vd-rd .btn { min-height: 36px; } .vd-rd-msg { left: 0; right: auto; } }',
+    '@media print { .vd-rd { display: none; } }'
+  ].join('\n');
+  VD.readDock = function (o) {
+    o = o || {};
+    var q = function (x) { return typeof x === 'string' ? document.querySelector(x) : (x || null); };
+    var mk = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    var sec = q(o.sec) || document.querySelector('.vd-readings');
+    if (!sec || !sec.querySelector('.vd-rec')) return null;
+    if (document.querySelector('.vd-rd')) return document.querySelector('.vd-rd');
+    /* the strip of time controls across the top of the picture; a demo with none, or with only a small bar floating over its
+       picture (where a setup card or the picture itself would cover the dock), gets it at the top of the sidebar, held in view */
+    var bar = q(o.bar) || [].filter.call(document.querySelectorAll('.vd-panel, .stage-ctl'), function (e) { return !e.classList.contains('viewbar') && getComputedStyle(e).position !== 'absolute'; })[0], inRail = !bar;
+    var rail = sec.closest('.rail');
+    if (!bar && !rail) return null;
+    if (!document.getElementById('vd-rd-css')) { var st = mk('style'); st.id = 'vd-rd-css'; st.textContent = DOCK_CSS; document.head.appendChild(st); }
+    var dock = mk('div', 'vd-rd'); dock.setAttribute('role', 'group'); dock.setAttribute('aria-label', 'Readings');
+    var rec = mk('button', 'btn vd-rd-rec'), n = mk('span', 'vd-rd-n', '0'), ex = mk('button', 'btn vd-rd-export', 'Export to worksheet');
+    rec.type = ex.type = 'button';
+    rec.appendChild(document.createTextNode('Record reading')); rec.appendChild(n);
+    rec.title = 'Record the reading now (the table is under Readings in the sidebar)';
+    ex.title = 'Send the recorded readings to the worksheet';
+    var msg = mk('p', 'vd-rd-msg'); msg.hidden = true; msg.setAttribute('aria-live', 'polite');
+    dock.appendChild(rec); dock.appendChild(ex); dock.appendChild(msg);
+    var toRail = function () { dock.classList.add('vd-rd-rail'); rail.insertBefore(dock, rail.firstChild); };
+    if (inRail) toRail();
+    else {
+      var h0 = bar.getBoundingClientRect().height;
+      bar.insertBefore(dock, bar.querySelector(':scope > .vd-end') || bar.querySelector(':scope > #vdTools') || null);
+      /* a strip that grew a row now runs under a card or panel floating over the picture: the sidebar holds the dock instead */
+      var B = bar.getBoundingClientRect(), stage = bar.closest('.stage') || bar.parentElement;
+      if (B.height > h0 + 2 && rail && [].some.call(stage.querySelectorAll('*'), function (e) {
+        if (bar.contains(e) || e.contains(bar) || !e.getClientRects().length) return false;
+        var cs = getComputedStyle(e); if (cs.position !== 'absolute' && cs.position !== 'fixed' || cs.visibility === 'hidden' || e.tagName === 'CANVAS') return false;
+        var r = e.getBoundingClientRect(); return r.width > 30 && r.height > 20 && r.top < B.bottom - 1 && r.bottom > B.top + 1 && r.left < B.right && r.right > B.left;
+      })) toRail();
+    }
+    var status = sec.querySelector('.status'), timer = 0, last = -1;
+    function count() {
+      var k = typeof window.vdReadings === 'function' ? window.vdReadings() : sec.querySelectorAll('tbody [data-del]').length;
+      n.textContent = String(k); if (k) n.removeAttribute('data-zero'); else n.setAttribute('data-zero', '');
+      rec.setAttribute('aria-label', 'Record reading (' + k + ' recorded)');
+      if (last >= 0 && k > last) { n.classList.remove('vd-bump'); void n.offsetWidth; n.classList.add('vd-bump'); }
+      last = k;
+    }
+    /* show what the sidebar just said, with its link, for a few seconds (longer when it holds a link to follow) */
+    function echo() {
+      if (!status || !status.textContent.trim()) return;
+      msg.innerHTML = ''; [].forEach.call(status.childNodes, function (c) { msg.appendChild(c.cloneNode(true)); });
+      msg.hidden = false; clearTimeout(timer);
+      timer = setTimeout(function () { msg.hidden = true; }, msg.querySelector('a') ? 9000 : 2600);
+    }
+    rec.addEventListener('click', function () { sec.querySelector('.vd-rec').click(); count(); echo(); });
+    ex.addEventListener('click', function () { var b = sec.querySelector('.vd-export'); if (b) b.click(); echo(); });
+    msg.addEventListener('click', function (e) { if (!e.target.closest('a')) msg.hidden = true; });
+    var tb = sec.querySelector('tbody');
+    if (tb) new MutationObserver(count).observe(tb, { childList: true, subtree: true });
+    count();
+    /* a demo that hides its Readings section in some mode hides the dock with it */
+    var shown = function () { var h = !!sec.closest('[hidden]'); if (dock.hidden !== h) dock.hidden = h; };   /* only on a change: setting it fires the observer again */
+    new MutationObserver(shown).observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+    shown();
+    return dock;
+  };
+
   function wire() {
     try { VD.setups(); } catch (_) {}
     document.querySelectorAll('.vd-qr[data-url]').forEach(VD.qr);
@@ -1573,6 +1669,8 @@
     if (!VD.pictureSize.grip) VD.pictureSize();
     if (proj) { window.addEventListener('keydown', keys); if (document.readyState === 'complete') shareStart(); else window.addEventListener('load', shareStart); }
     if (document.readyState === 'complete') a11yStart(); else window.addEventListener('load', a11yStart);
+    var rd = function () { setTimeout(function () { try { VD.readDock(); } catch (_) {} }, 0); };
+    if (document.readyState === 'complete') rd(); else window.addEventListener('load', rd);
     if (proj) { var ps = function () { if (!ps.ran) { ps.ran = true; setTimeout(prefsStart, 0); } }; if (document.readyState === 'complete') ps(); else window.addEventListener('load', ps); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
