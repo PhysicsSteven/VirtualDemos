@@ -16,6 +16,15 @@ Moved from CLAUDE.md on 2026-11-01, unchanged.
   worksheet button when opened from that course, via `?course=` and `demos/lib/nav.js`); a course with none of its own on that demo
   shows them all. A new course needs nothing more than its title on its handouts' second line.
 
+## Parts (Steve 2026-11-29)
+
+A worksheet with several experiments shows as Part 1, Part 2, ..., each with its own Procedure, Data table (with its graph) and
+Analysis items, instead of one long Procedure, then all the data, then all the analysis. The Markdown is not changed: write it
+as before, with each part's Procedure paragraph starting in bold, and add a line to `PARTS` in `worksheet.js` saying which part
+each data table and each Analysis item belongs to. Numbers and answer box ids stay as they were, so saves, exports, self checks
+and keys are untouched; reprint the key (`rekey.sh <slug> --reprint`) so its PDF shows the parts. Questions and everything after
+stay at the end. A sheet with one experiment gets no map. Live on the required Astro 2203 sheets first.
+
 ## With calculus (Steve 2026-11-19)
 
 Worksheets stay one version, algebra based. Where the University Physics treatment of a topic is really calculus, the sheet ends

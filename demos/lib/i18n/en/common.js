@@ -1381,5 +1381,6 @@ VDI18N.add('en', 'common', [
 "Record the reading now (the table is under Readings in the sidebar)",
 "Record reading ({#} recorded)",
 "Record reading<span>{#}</span>",
-"Send the recorded readings to the worksheet"
+"Send the recorded readings to the worksheet",
+"Part {n}"
 ]);

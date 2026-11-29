@@ -2763,5 +2763,7 @@ VDI18N.add('es', 'common', {
 "Record reading<span>{#}</span>":
   "Registrar lectura<span>{#}</span>",
 "Send the recorded readings to the worksheet":
-  "Envía las lecturas registradas a la hoja"
+  "Envía las lecturas registradas a la hoja",
+"Part {n}":
+  "Parte {n}"
 });

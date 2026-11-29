@@ -11,6 +11,7 @@
      text   one or two sentences
      link   (optional) { href: 'path from the site root', text: 'link words' } */
 window.VD_WHATS_NEW = [
+  { id: '2026-11-29-worksheet-parts', date: '2026-11-29', title: 'Worksheets in parts', text: 'The required Astro 2203 worksheets with more than one experiment are now laid out as Part 1, Part 2 and so on, each with its own steps, data table, graph and analysis questions, so you finish one experiment before starting the next. Question numbers are unchanged.' },
   { id: '2026-11-29-quoted-setups', date: '2026-11-29', title: 'Setup names in quotes on worksheets', text: 'Worksheets now put the name of a setup or demo in quotes, such as Choose the setup "A winter night in Ruston", so it stands out from the rest of the step. The Celestial Sphere setup that was called A winter night at Ruston is now A winter night in Ruston.' },
   { id: '2026-11-29-record-bar', date: '2026-11-29', title: 'Record reading without scrolling', text: 'Record reading and Export to worksheet now sit in the bar at the top of every demo that takes readings (or stay in view at the top of the sidebar), with a count of the rows taken. The table, Clear and delete are still under Readings in the sidebar.' },
   { id: '2026-11-29-sky-bar', date: '2026-11-29', title: 'The Sky and the Celestial Sphere: type a date and time', text: 'Click the date and time in the bar and type a new one, like Mar 20, 2027 21:00 or 2600 BC. The Place and Object menus moved into the same bar.', link: { href: 'demos/celestial-sphere.html', text: 'Open the demo' } },

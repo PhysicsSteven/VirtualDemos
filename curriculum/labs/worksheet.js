@@ -1650,6 +1650,22 @@
     return !m || FN_ARG.test(m[1]) ? [String(h || ''), ''] : us.size > 1 ? [t, null] : [m[1] || h, m[2]];
   };
   const ANSWER_LISTS = /^(before-the-lab|before-the-activity|analysis|questions|with-calculus)$/, ONE_BOX = /^uncertainty$/;
+  /* Worksheets laid out in parts (Steve 2026-11-29: "Part 1 with a procedure and data and graph, then 2 with a procedure and table",
+     not one long procedure, then all the data, then all the analysis). The Markdown stays as it is, so answer box ids, saved work,
+     exports, self checks and keys are untouched: after everything is built, each bold led Procedure paragraph starts a part, and
+     the data tables (with their graph and copies) and the Analysis items listed for that part move under it, keeping their numbers.
+     PARTS[slug] = { tables: [part of each data table, in order], analysis: [part of Analysis 1, 2, ...] }, parts counted from 1.
+     Questions, Uncertainty, With calculus and What to hand in stay at the end. Tried on intro-celestial-sphere first. */
+  const PARTS = {
+    'intro-celestial-sphere': { tables: [1, 2], analysis: [1, 2, 2, 2, 3, 4] },
+    /* the other required Astro 2203 sheets (2026-11-29). intro-kepler is one experiment with one table: no parts. intro-telescope
+       fills one table in both parts, so it sits in Part 1 */
+    'intro-telescope': { tables: [1], analysis: [1, 1, 2, 2, 2, 2] },
+    'intro-craters': { tables: [1, 2, 3], analysis: [1, 1, 1, 2, 2, 2, 2, 3] },
+    'intro-inside-a-planet': { tables: [1, 2, 3, 4], analysis: [1, 1, 1, 2, 3, 4, 4] },
+    'intro-giant-planets': { tables: [1, 2, 3, 4], analysis: [1, 1, 1, 2, 3, 3, 4] },
+    'comet-tails': { tables: [1, 2, 3], analysis: [1, 1, 2, 3, 3] },
+  };
   /* With calculus (Steve, 2026-11-19): a closing section on some worksheets for courses that use calculus, outside the 75
      minutes. It gets answer boxes like Questions, but counts toward Your progress only once the student has started it, so a
      student whose instructor did not assign it can still read Ready to hand in. */
@@ -1820,6 +1836,12 @@ tbody.ws-pad { display: none; }
 .ws textarea.ws-f { min-height: 3.4em; resize: vertical; line-height: 1.45; display: block; margin: 6px 0 4px; overflow: hidden; }
 .ws-answer-one { margin: 6px 0 14px; } .ws-answer-one label { font-size: 0.85em; font-weight: 600; color: var(--hd-ink, #24292f); }
 .ws-print { display: none; }
+.ws-part { margin: 26px 0 8px; padding: 2px 0 6px 16px; border-left: 4px solid var(--hd-accent, #c0782b); }
+.markdown-body h2.ws-part-h { margin-top: 0; }
+.markdown-body .ws-part h3.ws-part-sub { font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--hd-muted, #57606a); margin: 18px 0 6px; }
+.markdown-body .ws-part > h3:not(.ws-part-sub) { font-size: 1em; margin: 8px 0 4px; }
+.markdown-body h2.ws-parted { height: 0; margin: 0; padding: 0; border: 0; overflow: hidden; }
+@media print { .ws-part { border-left: 0; padding-left: 0; } }
 .ws-plot { margin: 10px 0 4px; } .ws-plot h3 { font-size: 1em; margin: 0 0 4px; } .ws-plot svg { width: 100%; height: auto; display: block; max-width: 640px; }
 .ws-axes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 6px; } .ws-axes label { font-size: 0.9em; font-weight: 600; display: flex; align-items: center; gap: 6px; } .ws .ws-axes input[type=checkbox] { width: auto; min-width: 0; margin: 0; flex: 0 0 auto; }
 .ws select.ws-sel { width: auto; max-width: 15em; padding: 4px 6px; font-weight: 400; } .ws-axes label { max-width: 100%; } .ws select.ws-sel.ws-fitsel { max-width: 100%; min-width: 0; flex: 0 1 auto; }
@@ -2759,6 +2781,67 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   else if (!storageOK) setStatus(VDI18N.t('This browser is blocking storage (a private window?), so nothing is saved as you type. Use Save to a file.'), true);
   else setStatus(VDI18N.t('Nothing typed yet. Your work saves in this browser as you type.'));
   checkHand(); replot(); progress(); checks();
+
+  /* ---------- parts (PARTS above) ---------- */
+  (function parts() {
+    const P = PARTS[SLUG]; if (!P) return;
+    const sec = (id) => sections.find((x) => x.id === id);
+    const proc = sec('procedure'), data = sec('data'), ana = sec('analysis');
+    if (!proc) return;
+    const leads = proc.nodes.filter((n) => n.tagName === 'P' && n.firstElementChild && n.firstElementChild.tagName === 'STRONG' && n.firstChild === n.firstElementChild);
+    const most = Math.max(0, ...(P.tables || []), ...(P.analysis || []));
+    if (!leads.length || most !== leads.length) { console.warn('worksheet parts: ' + leads.length + ' bold led Procedure paragraphs, map has ' + most + ' parts'); return; }
+    const holder = el('div', { class: 'ws-parts' }); leads[0].parentNode.insertBefore(holder, leads[0]);
+    const N = leads.length, items = ana ? ana.nodes.filter((n) => n.tagName === 'OL').flatMap((ol) => [...ol.children].filter((li) => li.tagName === 'LI')) : [];
+    const sub = (t) => el('h3', { class: 'ws-part-sub', text: t });
+    /* a heading's own words, without the progress tag this script added to it */
+    const name = (h) => { const c = h.cloneNode(true); c.querySelectorAll('.ws-h2tag, .anchorjs-link').forEach((x) => x.remove()); return c.textContent.trim(); };
+    const box = [];
+    for (let k = 0; k < N; k++) {
+      const s = el('section', { class: 'ws-part', id: 'part-' + (k + 1), 'aria-labelledby': 'part-' + (k + 1) + '-h' },
+        [el('h2', { class: 'ws-part-h', id: 'part-' + (k + 1) + '-h', text: VDI18N.t('Part {n}', { n: k + 1 }) }), sub(name(proc.h))]);
+      box.push(s);
+    }
+    /* each part's procedure: its bold led paragraph and what follows it, up to the next one */
+    proc.nodes.forEach((n) => { const k = leads.reduce((a, l, i) => (l === n || l.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING ? i : a), -1); if (k >= 0) box[k].appendChild(n); });
+    /* data tables: the table, the readings box before the first one, and everything built after it (copies, graph) */
+    const dataH = data ? name(data.h) : 'Data';
+    /* a caption or note under Data goes with the table after it (one after the last table goes with that table) */
+    const pre = new Map(), post = [];
+    if (data) { let buf = []; data.nodes.forEach((n) => { if (n.tagName === 'TABLE') { pre.set(n, buf); buf = []; } else if (!n.classList.contains('ws-hand')) buf.push(n); }); post.push(...buf); }
+    const lastT = tables.filter((T) => T.first && pre.has(T.first)).pop();
+    tables.forEach((T, i) => {
+      const k = (P.tables || [])[i]; if (!k || !box[k - 1] || !T.first) return;
+      if (!box[k - 1].querySelector(':scope > .ws-part-sub.ws-data')) { const h = sub(dataH); h.classList.add('ws-data'); box[k - 1].appendChild(h); }
+      (pre.get(T.first) || []).forEach((n) => box[k - 1].appendChild(n));
+      const prev = T.first.previousElementSibling;
+      if (prev && prev.classList.contains('ws-hand')) box[k - 1].appendChild(prev);
+      box[k - 1].appendChild(T.first); if (T.box) box[k - 1].appendChild(T.box);
+      if (T === lastT) post.forEach((n) => box[k - 1].appendChild(n));
+    });
+    /* analysis items, with their numbers, in runs of consecutive items */
+    const anaH = ana ? name(ana.h) : 'Analysis';
+    let ol = null, lastK = 0;
+    items.forEach((li, i) => {
+      const k = (P.analysis || [])[i]; if (!k || !box[k - 1]) { ol = null; return; }
+      if (!ol || k !== lastK) {
+        if (!box[k - 1].querySelector(':scope > .ws-part-sub.ws-ana')) { const h = sub(anaH); h.classList.add('ws-ana'); box[k - 1].appendChild(h); }
+        ol = el('ol', { start: String(i + 1) }); box[k - 1].appendChild(ol); lastK = k;
+      }
+      ol.appendChild(li);
+    });
+    /* Procedure, Data and Analysis keep their headings only if something is left under them */
+    box.forEach((b) => holder.appendChild(b));
+    [proc, data, ana].forEach((x) => { if (!x) return;
+      x.nodes.forEach((n) => { if (n.tagName === 'OL' && !n.children.length) n.remove(); });
+      const left = x.nodes.some((n) => n.isConnected && n.parentNode === x.h.parentNode && !(n.tagName === 'P' && !n.textContent.trim()));
+      if (!left) x.h.classList.add('ws-parted');
+    });
+    /* an emptied heading stays as a place to jump to (Your progress links to it): before the parts, the first table and the
+       first Analysis item */
+    const at = (x, el2) => { if (x && x.h.classList.contains('ws-parted') && el2) el2.parentNode.insertBefore(x.h, el2); };
+    at(proc, holder); at(data, document.querySelector('.ws-parts .ws-data')); at(ana, document.querySelector('.ws-parts .ws-ana'));
+  })();
   window.addEventListener('pagehide', () => { if (saveTimer) save(); });
   window.addEventListener('beforeprint', () => document.querySelectorAll('.ws textarea.ws-f').forEach((t) => { t.wsPrint.textContent = t.value; }));
 })();
