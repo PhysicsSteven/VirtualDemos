@@ -136,12 +136,14 @@ VDI18N.add('es', 'ws/quantum-coin', {
   "Describe tus veinte resultados para el mismo átomo. ¿Qué le hace la primera medición al estado?",
 "Predict the fractions for every row of Table {#} and compare with your counts.":
   "Predice las fracciones de cada fila de la Tabla {#} y compáralas con tus conteos.",
-"For each tilted magnet reading, find \\(\\sqrt{P(1-P)/N}\\) with P = cos²(angle/{#}). How many of your fractions lie within one of these of the prediction, and how many within two? Compare with what you would expect.":
-  "Para cada lectura del imán inclinado, encuentra \\(\\sqrt{P(1-P)/N}\\) con P = cos²(ángulo/{#}). ¿Cuántas de tus fracciones quedan a menos de una de estas de la predicción, y cuántas a menos de dos? Compáralo con lo que esperarías.",
 "Table {#} holds the answer to Before the lab {#} in its z, x (both), z row. How did your choice compare? In the z, x, z rows, putting in the x magnet lets some atoms reach the down counter that could not reach it before. How can adding a filter let more of something through, and why does keeping both x beams not bring back the all up result of the “z then z” row?":
   "La Tabla {#} contiene la respuesta de Antes del laboratorio {#} en su fila z, x (ambos), z. ¿Cómo se comparó tu elección? En las filas z, x, z, poner el imán en x deja que algunos átomos lleguen al contador de abajo al que antes no podían llegar. ¿Cómo puede agregar un filtro dejar pasar más de algo, y por qué conservar ambos haces en x no recupera el resultado de todos hacia arriba de la fila “z y luego z”?",
-"Prelab answers, the tables with their graphs, the twenty results for the same atom, the predicted and measured fractions for Table {#}, the uncertainty count, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las tablas con sus gráficas, los veinte resultados para el mismo átomo, las fracciones predichas y medidas para la Tabla {#}, el conteo de la incertidumbre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the tables with their graphs, the twenty results for the same atom, the predicted and measured fractions for Table {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tablas con sus gráficas, los veinte resultados para el mismo átomo, las fracciones predichas y medidas para la Tabla {#}, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Heads: the state":
   "Águila: el estado",
 "Number of measurements":

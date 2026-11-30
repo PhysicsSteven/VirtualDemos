@@ -78,14 +78,10 @@ The time unit is in the Setup column. Fill in $$N/N_0$$ and its natural log for 
 4. Use your $$\lambda$$ to find the activity of the 10,000 nuclei at the start, in decays per day. Check it against the number that decayed in the first 4 d.
 5. Find the mean of the ages at decay of the nuclei you followed, and compare with the mean life $$\tau = 1/\lambda$$.
 
-## Uncertainty
-
-Use the standard error of the slope to give $$T_{1/2}$$ with its uncertainty for both sample sizes. These counts all come from one sample, so each count depends on the ones before it: the standard error of the fit understates the real uncertainty, and your $$T_{1/2}$$ may sit several standard errors from the accepted value. Compare the two relative uncertainties. Does their ratio match the $$1/\sqrt{N_0}$$ you would expect?
-
 ## Questions
 
 1. Take your coin flip counts and work out, for each of steps 1 to 6, the share of the nuclei present at the start of the step that decayed during it. Were the survivors of three steps any more or less likely to decay than fresh nuclei, as Before the lab 4 asked? Explain what you found from what sets a nucleus's chance of decaying, and show how it leads to the exponential law.
 
 ## What to hand in
 
-Prelab answers, the table copies with their graphs, your values of $$\lambda$$ and $$T_{1/2}$$ with uncertainties, the ages of the nuclei you followed, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with their graphs, your values of $$\lambda$$ and $$T_{1/2}$$, the ages of the nuclei you followed, and answers to the questions. Identify simulated data.

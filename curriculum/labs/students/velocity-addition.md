@@ -68,13 +68,9 @@ Export fills the first three columns and the last (a light pulse shows as 1.00).
 ## Analysis
 
 1. Graph $$u$$ (vertical) against $$u'$$ (horizontal) for the 0.60c rocket, from the first table. Is it a straight line? Compare your ground speeds with Galileo's $$v + u'$$: where do they differ most?
-2. For the 0.60c table, graph $$u - u'$$ (vertical) against $$1 - uu'/c^2$$ (horizontal) and fit a straight line with a free intercept. Is the intercept zero within its uncertainty? Compare the slope with the 0.60c you set.
-3. Graph the mystery table the same way and find the mystery rocket's speed from its slope. Then find it directly from the Rocket time A to B column, $$v = 3.000/\Delta t$$, and say whether the two agree within their uncertainties.
+2. For the 0.60c table, graph $$u - u'$$ (vertical) against $$1 - uu'/c^2$$ (horizontal) and fit a straight line with a free intercept. Is the intercept close to zero? Compare the slope with the 0.60c you set.
+3. Graph the mystery table the same way and find the mystery rocket's speed from its slope. Then find it directly from the Rocket time A to B column, $$v = 3.000/\Delta t$$, and give the percent difference between the two.
 4. Where does the light pulse sit on each graph, and what was its timer reading? What does this say about the speed of light seen from the ground?
-
-## Uncertainty
-
-The timer reads to 0.0001 s and the beacons are exactly 3.000 light seconds apart. Find the uncertainty in $$u$$ for a probe that takes about 3.5 s, and say whether it can explain any scatter in your residuals.
 
 ## Questions
 
@@ -84,4 +80,4 @@ The timer reads to 0.0001 s and the beacons are exactly 3.000 light seconds apar
 
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the mystery rocket's speed by both methods with uncertainties, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, the mystery rocket's speed by both methods, and answers to the questions. Identify simulated data.

@@ -6,8 +6,6 @@ VDI18N.add('es', 'ws/critical-mass', {
   "Masa M (kg)",
 "Generations":
   "Generaciones",
-"Uncertainty in k":
-  "Incertidumbre en k",
 "Leaked (%)":
   "Fugados (%)",
 "Generation":
@@ -62,10 +60,8 @@ VDI18N.add('es', 'ws/critical-mass', {
   "<span>D</span>Masa M (kg)",
 "<span>E</span>Generations":
   "<span>E</span>Generaciones",
-"<span>G</span>Uncertainty in k":
-  "<span>G</span>Incertidumbre en k",
-"<span>H</span>Leaked (%)":
-  "<span>H</span>Fugados (%)",
+"<span>G</span>Leaked (%)":
+  "<span>G</span>Fugados (%)",
 "Radius R (cm), row {#}":
   "Radio R (cm), fila {#}",
 "Mass M (kg), row {#}":
@@ -74,8 +70,6 @@ VDI18N.add('es', 'ws/critical-mass', {
   "Generaciones, fila {#}",
 "k, row {#}":
   "k, fila {#}",
-"Uncertainty in k, row {#}":
-  "Incertidumbre en k, fila {#}",
 "Leaked (%), row {#}":
   "Fugados (%), fila {#}",
 "<span>A</span>Generation":
@@ -112,12 +106,12 @@ VDI18N.add('es', 'ws/critical-mass', {
   "Rodear la esfera con un material que refleja neutrones baja la masa crítica. ¿Por qué?",
 "How many of your five runs with {#} neutrons at \\(k = 1.00\\) died out, and how does that compare with your answer to Before the lab {#}? Explain why a chain with k = {#} so often dies when it starts small, even though on average each neutron is replaced by exactly one, and why that does not happen with \\(10^{20}\\) neutrons.":
   "¿Cuántas de tus cinco corridas con {#} neutrones y \\(k = 1.00\\) se extinguieron, y cómo se compara eso con tu respuesta de Antes del laboratorio {#}? Explica por qué una cadena con k = {#} se extingue tan seguido cuando empieza pequeña, aunque en promedio cada neutrón se reemplaza por exactamente uno, y por qué eso no ocurre con \\(10^{20}\\) neutrones.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Use the uncertainty in \\(k\\) near the crossing and the slope \\(dk/dR\\) of your graph to estimate the uncertainty in \\(R_c\\), and from it the uncertainty in \\(M_c\\) (note that \\(M \\propto R^3\\)).":
-  "Usa la incertidumbre en \\(k\\) cerca del cruce y la pendiente \\(dk/dR\\) de tu gráfica para estimar la incertidumbre en \\(R_c\\), y a partir de ella la incertidumbre en \\(M_c\\) (observa que \\(M \\propto R^3\\)).",
-"Prelab answers, both tables, the graphs of \\(\\ln N\\) against generation and of \\(k\\) against \\(R\\), your critical radii and masses, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, ambas tablas, las gráficas de \\(\\ln N\\) en función de la generación y de \\(k\\) en función de \\(R\\), tus radios y masas críticos, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, both tables, the graphs of \\(\\ln N\\) against generation and of \\(k\\) against \\(R\\), your critical radii and masses, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, ambas tablas, las gráficas de \\(\\ln N\\) en función de la generación y de \\(k\\) en función de \\(R\\), tus radios y masas críticos, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Share of the neutrons that escape":
   "Fracción de los neutrones que escapan",
 "Mass of the sphere":

@@ -97,13 +97,6 @@ The link opens the demo with **Two stars** pressed (at the top, next to **Star a
 3. In the "Sun and red dwarf" pair, how far is the Sun's center from the center of mass, in AU? The Sun's radius is 0.00465 AU. Is the center of mass inside the Sun or outside it?
 4. Look back at your prediction in Before the lab 4. In the Seesaw pair, which star was on the bigger circle and moved faster, and what do $$a_1$$ and $$a_2$$ in Table 1 and the slope of your graph say? Each star pulls on the other with a force of the same size; explain why the lighter star still does more of the moving.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The separation of a visual binary in AU comes from its angle on the sky times its distance from us, so a distance off by 2% makes $$a$$ off by 2%. By about how many percent is the total mass $$a^3/P^2$$ then off? Why does a small error in $$a$$ matter more than the same error in $$P$$?
-
 ## What to hand in
 
-Answers to Before the lab, the two tables with the graph and its slope, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated, except that Alpha Centauri's orbit and masses are measured values.
+Answers to Before the lab, the two tables with the graph and its slope, and your answers to Analysis and Questions. Identify simulated data: every reading in this lab is simulated, except that Alpha Centauri's orbit and masses are measured values.

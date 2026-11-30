@@ -144,14 +144,12 @@ VDI18N.add('es', 'ws/magnetic-force', {
   "El campo de la Tierra atrapa protones y electrones en los cinturones de Van Allen. ¿Por qué las partículas cargadas llegan a la atmósfera sobre todo cerca de los polos?",
 "When you added v∥, what happened to the diameter and the {#} turn time? Check them against Before the lab {#}, then use the direction of \\(q\\mathbf v\\times\\mathbf B\\) to explain why the motion along \\(\\mathbf B\\) has the effect it does on the circle and the period.":
   "Cuando añadiste v∥, ¿qué pasó con el diámetro y con el tiempo de {#} vueltas? Compáralos con Antes del laboratorio {#}, y luego usa la dirección de \\(q\\mathbf v\\times\\mathbf B\\) para explicar por qué el movimiento a lo largo de \\(\\mathbf B\\) tiene el efecto que tiene sobre el círculo y el periodo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Estimate radius uncertainty from the ruler’s screen resolution and placement. Timing several turns reduces the fractional error from starting and stopping; use simulation time rather than wall clock time. Record that the data are simulated.":
-  "Estima la incertidumbre del radio a partir de la resolución de la regla en pantalla y de cómo la colocas. Cronometrar varias vueltas reduce el error fraccional de iniciar y detener; usa el tiempo de la simulación y no el del reloj de pared. Anota que los datos son simulados.",
-"Give \\(\\lvert q\\rvert/m\\) with the standard error of the slope, and say whether it agrees with the known value within that error. Say whether your mean period agrees with \\(2\\pi m/(\\lvert q\\rvert B)\\) within the rounding of the timer reading. Give the range the mirror ratio \\(B_{\\max}/B_0\\) could have, given that {#}° smaller escapes.":
-  "Da \\(\\lvert q\\rvert/m\\) con el error estándar de la pendiente, y di si concuerda con el valor conocido dentro de ese error. Di si tu periodo medio concuerda con \\(2\\pi m/(\\lvert q\\rvert B)\\) dentro del redondeo de la lectura del cronómetro. Da el intervalo en que podría estar la razón de espejo \\(B_{\\max}/B_0\\), sabiendo que {#}° menos escapa.",
-"Prelab answers, orbit CSV, bottle table with the smallest trapped pitch angle and mirror ratio, the graph, inferred \\(\\lvert q\\rvert/m\\) and answers to the questions (and to Uncertainty, if assigned).":
-  "Respuestas del prelaboratorio, el CSV de la órbita, la tabla de la botella con el ángulo de paso atrapado más pequeño y la razón de espejo, la gráfica, el valor inferido de \\(\\lvert q\\rvert/m\\) y las respuestas a las preguntas (y de Incertidumbre, si se asigna).",
+"Prelab answers, orbit CSV, bottle table with the smallest trapped pitch angle and mirror ratio, the graph, inferred \\(\\lvert q\\rvert/m\\) and answers to the questions.":
+  "Respuestas del prelaboratorio, el CSV de la órbita, la tabla de la botella con el ángulo de paso atrapado más pequeño y la razón de espejo, la gráfica, el valor inferido de \\(\\lvert q\\rvert/m\\) y las respuestas a las preguntas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Field where the charge starts, the center of the bottle":
   "Campo donde parte la carga, el centro de la botella",
 "Largest field on the charge's path":

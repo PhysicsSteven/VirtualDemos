@@ -128,8 +128,6 @@ VDI18N.add('es', 'ws/hydrogen-atom', {
   "¿Qué superposiciones movieron el centro de la nube? Compara cada una con la regla de selección y con tu respuesta del prelaboratorio. Identifica la luz de los pares “1s” + 2p<sub>z</sub> y 2p<sub>z</sub> + 3d<sub>z²</sub> en el espectro del hidrógeno.",
 "Check that the beat period equals h/ΔE for one moving pair of your choice, using \\(h = 4.1357\\) eV·fs.":
   "Comprueba que el periodo de pulsación es igual a h/ΔE para un par en movimiento a tu elección, usando \\(h = 4.1357\\) eV·fs.",
-"The demo’s finds are random, so your means scatter; the standard error says by how much. Compare the deviation of each mean from the exact ⟨r⟩ with its standard error: about two thirds should lie within one standard error.":
-  "Los hallazgos de la demo son aleatorios, así que tus medias se dispersan; el error estándar dice cuánto. Compara la desviación de cada media respecto a la ⟨r⟩ exacta con su error estándar: cerca de dos tercios deberían quedar dentro de un error estándar.",
 "The electron in “1s” is found inside \\(r = a_0\\) about {#}% of the time. Is it ever found far outside? What does that say about the size of an atom?":
   "El electrón en “1s” se encuentra dentro de \\(r = a_0\\) cerca del {#}% de las veces. ¿Se encuentra alguna vez muy afuera? ¿Qué dice eso sobre el tamaño de un átomo?",
 "Why does the mean of the finds settle down as N grows, while each single find stays as unpredictable as the first?":
@@ -138,6 +136,10 @@ VDI18N.add('es', 'ws/hydrogen-atom', {
   "¿Qué pares movieron el centro de la nube, y coincidieron con tus elecciones de Antes del laboratorio {#}? Para cada par que mantuvo el centro quieto, usa sus lecturas (ΔE, el periodo de pulsación y el Dipolo eléctrico) para explicar qué le falta, y luego di qué necesita un par de estados para emitir luz.",
 "Prelab answers, both table copies with your graph and fit, the table of superpositions, your comparison of the means with ⟨r⟩ and with Bohr’s radii, your selection rule check, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, ambas copias de la tabla con tu gráfica y ajuste, la tabla de superposiciones, tu comparación de las medias con ⟨r⟩ y con los radios de Bohr, tu verificación de la regla de selección, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the lower state":
   "Energía del estado inferior",
 "Energy of the higher state":

@@ -74,10 +74,6 @@ Table 2. Slope against frequency (from your fits to Table 1).
 2. Compare the intercepts with $$20\log_{10}\lvert r\rvert$$ from Before the lab question 2.
 3. Graph α (vertical) against f (horizontal) from Table 2 and fit a line. Is it a straight line through the origin? Find α₀ from the slope, with its standard error, and compare with 1.09 dB/(cm MHz).
 
-## Uncertainty
-
-The model has no noise, so the scatter about each line comes from where you placed the cursor and from rounding. Press +0.1 µs and then −0.1 µs twice (0.1 µs to either side of a peak) and see how much Echo level at the cursor drops; use that to estimate the uncertainty of each L, and say whether it is large enough to matter next to the standard errors from your fits. A real measurement of α in muscle carries far larger uncertainties: published values depend on the species, the temperature and the direction of the fibers.
-
 ## Questions
 
 1. The TGC curve for 1.09 dB/(cm MHz) does not make the bone echo exactly the same height at every depth. Give the reason, from the About the demo notes.
@@ -85,4 +81,4 @@ The model has no noise, so the scatter about each line comes from where you plac
 
 ## What to hand in
 
-Prelab answers, all copies of Table 1 with their graphs, Table 2 with its graph, α₀ with its uncertainty, and answers to the questions. Identify simulated data.
+Prelab answers, all copies of Table 1 with their graphs, Table 2 with its graph, α₀, and answers to the questions. Identify simulated data.

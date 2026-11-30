@@ -98,12 +98,6 @@ VDI18N.add('es', 'ws/rc-circuits', {
   "¿Confirmó la corrida de {#} V tu respuesta a Antes del laboratorio {#}? Usa \\(\\varepsilon = IR + Q/C\\) para explicar qué hace duplicar ε a cada voltaje y cada corriente en cada instante, y qué le hace a la constante de tiempo. ¿Por qué, entonces, una resistencia mayor cambia el tiempo de carga pero no la energía final almacenada?",
 "In the “Capacitors and Dielectrics” demo, the Sparks in air setup charges two spheres through a {#} GΩ resistor until the air breaks down at \\(V_c\\), which empties them, and then the charging starts again. Use \\(V_C = \\varepsilon(1 - e^{-t/RC})\\) to show that the sparks repeat every \\(T = RC\\ln\\big(\\varepsilon/(\\varepsilon - V_c)\\big)\\). What happens when \\(\\varepsilon < V_c\\)?":
   "En la demo de “Capacitores y dieléctricos”, la configuración Chispas en el aire carga dos esferas a través de una resistencia de {#} GΩ hasta que el aire sufre ruptura en \\(V_c\\), lo que las descarga, y luego la carga empieza de nuevo. Usa \\(V_C = \\varepsilon(1 - e^{-t/RC})\\) para demostrar que las chispas se repiten cada \\(T = RC\\ln\\big(\\varepsilon/(\\varepsilon - V_c)\\big)\\). ¿Qué pasa cuando \\(\\varepsilon < V_c\\)?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Use the spacing between nearby time samples to estimate uncertainty in the {#}% crossing. Include voltage rounding and resistor uncertainty where available. Use actual timestamps from the exported data. Do not add random scatter to a deterministic trace; describe the resolution with which you read it.":
-  "Usa el espaciamiento entre muestras de tiempo cercanas para estimar la incertidumbre del cruce del {#}%. Incluye el redondeo del voltaje y la incertidumbre del resistor cuando estén disponibles. Usa los tiempos reales de los datos exportados. No añadas dispersión aleatoria a una traza determinista; describe la resolución con la que la leíste.",
-"Give each fitted \\(\\tau\\) and your value of \\(C\\) with their uncertainties, using the standard errors of the slopes, and say whether \\(C\\) agrees with the component value within its uncertainty.":
-  "Da cada \\(\\tau\\) ajustado y tu valor de \\(C\\) con sus incertidumbres, usando los errores estándar de las pendientes, y di si \\(C\\) concuerda con el valor del componente dentro de su incertidumbre.",
 "For courses that use calculus. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
   "Para cursos que usan cálculo. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
 "Write the loop rule as \\(R\\,\\frac{dQ}{dt}+\\frac{Q}{C}=\\varepsilon\\). Separate the variables, integrate from \\(Q = 0\\) at \\(t = 0\\), and derive \\(Q(t)=C\\varepsilon\\left(1-e^{-t/RC}\\right)\\). Differentiate it to get \\(I(t)\\).":
@@ -112,8 +106,12 @@ VDI18N.add('es', 'ws/rc-circuits', {
   "Integra la potencia del resistor \\(I^2R\\) desde \\(t = 0\\) hasta \\(t\\to\\infty\\) y demuestra que una carga completa calienta el resistor en \\(\\tfrac12 C\\varepsilon^2\\), sea cual sea \\(R\\). Compara con \\(H\\) y \\(U_C\\) en tu última lectura de {#} kΩ.",
 "Since \\(Q = CV_C\\), the current is \\(I = C\\,dV_C/dt\\). From your two {#} kΩ readings on either side of \\(t = \\tau\\), estimate \\(dV_C/dt\\) at \\(\\tau\\) (their difference over the time between them), and compare it with \\(I/C\\) from your reading at \\(\\tau\\). Why does the difference come out a little high?":
   "Como \\(Q = CV_C\\), la corriente es \\(I = C\\,dV_C/dt\\). Con tus dos lecturas de {#} kΩ a cada lado de \\(t = \\tau\\), estima \\(dV_C/dt\\) en \\(\\tau\\) (la diferencia de voltajes dividida entre el tiempo que las separa) y compárala con \\(I/C\\) de tu lectura en \\(\\tau\\). ¿Por qué la diferencia sale un poco alta?",
-"Prelab answers, settings and data, CSV if available, the charging and discharge fits, the graph of \\(\\tau\\) against \\(R\\), capacitance, the energy check, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, ajustes y datos, el CSV si lo hay, los ajustes de carga y descarga, la gráfica de \\(\\tau\\) contra \\(R\\), la capacitancia, la revisión de energía y las respuestas a las preguntas (y de Incertidumbre y Con cálculo, si se asignan). Identifica los datos simulados.",
+"Prelab answers, settings and data, CSV if available, the charging and discharge fits, the graph of \\(\\tau\\) against \\(R\\), capacitance, the energy check, and answers to the questions (and to With calculus, if assigned). Identify simulated data.":
+  "Respuestas previas al laboratorio, ajustes y datos, el CSV si lo hay, los ajustes de carga y descarga, la gráfica de \\(\\tau\\) contra \\(R\\), la capacitancia, la revisión de energía y las respuestas a las preguntas (y de Con cálculo, si se asigna). Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Heat given off in the resistor":
   "Calor liberado en el resistor",
 "Inductance":

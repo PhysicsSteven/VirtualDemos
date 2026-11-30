@@ -124,12 +124,12 @@ VDI18N.add('es', 'ws/magnets-oersted', {
   "Se coloca una brújula junto a un alambre que lleva corriente alterna a {#} Hz. ¿Por qué no se mueve la aguja?",
 "Look again at the cut magnet in Part {#}: its readings, the pole letters on the halves and the compass needles around them. How do they square with what you said in Before the lab {#}? Explain why the half behaves as it does, and why cutting a magnet never gives a lone north pole.":
   "Mira de nuevo el imán cortado de la Parte {#}: sus lecturas, las letras de los polos de las mitades y las agujas de las brújulas a su alrededor. ¿Cómo concuerdan con lo que dijiste en Antes del laboratorio {#}? Explica por qué la mitad se comporta como lo hace, y por qué cortar un imán nunca da un polo norte solo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model has no noise, so Parts {#} to {#} are exact model values (the angle to {#}°). In Part {#} the compass is read to about {#}°, which gives the uncertainty in your angle; work out how large it is in \\(\\tan\\theta\\) at each angle. Give the slope and intercept of each fit in Analysis {#} and {#} with their standard errors, and say whether each intercept is zero within its uncertainty. In a real experiment the wire is not infinitely long, Earth’s field varies from place to place and has a vertical part, and nearby iron and other currents disturb the needle.":
-  "El modelo no tiene ruido, así que las Partes {#} a {#} son valores exactos del modelo (el ángulo con resolución de {#}°). En la Parte {#} la brújula se lee con una resolución de unos {#}°, lo que da la incertidumbre de tu ángulo; calcula qué tan grande es en \\(\\tan\\theta\\) en cada ángulo. Da la pendiente y la ordenada al origen de cada ajuste de los Análisis {#} y {#} con sus errores estándar, y di si cada ordenada al origen es cero dentro de su incertidumbre. En un experimento real el alambre no es infinitamente largo, el campo de la Tierra varía de un lugar a otro y tiene una componente vertical, y el hierro cercano y otras corrientes perturban la aguja.",
-"Prelab answers, a Data table copy for each part, the graphs and fits, your value of \\(\\mu_0\\), your predictions for Part {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y los ajustes, tu valor de \\(\\mu_0\\), tus predicciones para la Parte {#}, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graphs and fits, your value of \\(\\mu_0\\), your predictions for Part {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y los ajustes, tu valor de \\(\\mu_0\\), tus predicciones para la Parte {#}, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Earth's horizontal field":
   "Campo horizontal de la Tierra",
 "Wire's field at the needle":

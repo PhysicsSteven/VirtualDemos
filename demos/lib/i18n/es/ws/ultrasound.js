@@ -92,14 +92,12 @@ VDI18N.add('es', 'ws/ultrasound', {
   "¿Por qué un escáner necesita gel de acoplamiento entre el transductor y la piel?",
 "The same blood was measured at {#}° and {#}° in Part {#}. How did the two shifts compare with your choice in Before the lab {#}, and why does the angle change the shift but not the speed you work out from it? In smooth (laminar) flow the spectrum spreads from zero up to a largest shift: what does that largest shift tell you, and why must the angle be known to turn it into a speed?":
   "La misma sangre se midió a {#}° y a {#}° en la Parte {#}. ¿Cómo se compararon los dos corrimientos con tu elección de Antes del laboratorio {#}, y por qué el ángulo cambia el corrimiento pero no la rapidez que obtienes de él? En un flujo suave (laminar) el espectro se extiende desde cero hasta un corrimiento máximo: ¿qué te dice ese corrimiento máximo, y por qué hay que conocer el ángulo para convertirlo en una rapidez?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model has no noise; the uncertainty is in placing the cursor on the middle of an echo or the peak of the spectrum, which you can judge by how far the cursor can move before the reading looks wrong. The spectrum’s peak has a width of about {#}/({#} ms) = {#} Hz from the length of the stretch of echo it is taken over. In a real body, absorption weakens deep echoes, the speed varies from tissue to tissue and person to person, multiple echoes add false images, and the beam angle is known only to a few degrees, which matters most near {#}°.":
-  "El modelo no tiene ruido; la incertidumbre está en colocar el cursor en el centro de un eco o en el pico del espectro, que puedes juzgar por cuánto puede moverse el cursor antes de que la lectura se vea mal. El pico del espectro tiene un ancho de unos {#}/({#} ms) = {#} Hz por la duración del tramo de eco sobre el que se calcula. En un cuerpo real, la absorción debilita los ecos profundos, la rapidez varía de un tejido a otro y de una persona a otra, los ecos múltiples agregan imágenes falsas, y el ángulo del haz se conoce solo con unos pocos grados de precisión, lo que importa más cerca de {#}°.",
-"Give the speed of sound in water from the Part {#} fit with its uncertainty, using the standard error of the slope, and say whether the intercept is zero within its uncertainty.":
-  "Da la rapidez del sonido en el agua a partir del ajuste de la Parte {#} con su incertidumbre, usando el error estándar de la pendiente, y di si la ordenada al origen es cero dentro de su incertidumbre.",
-"Prelab answers, a Data table copy for each part, the graph and fit for Part {#}, your depth calculations, the thin layer result, the blood speeds, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, tus cálculos de profundidad, el resultado de la capa delgada, las rapideces de la sangre y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graph and fit for Part {#}, your depth calculations, the thin layer result, the blood speeds, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, tus cálculos de profundidad, el resultado de la capa delgada, las rapideces de la sangre y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Depth of the boundary":
   "Profundidad de la frontera",
 "Acoustic impedance":

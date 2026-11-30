@@ -86,14 +86,16 @@ VDI18N.add('es', 'ws/photoelectric', {
   "Grafica \\(V_0\\) (vertical) en función de \\(f\\) (horizontal) para el cesio, a partir de la primera copia de la tabla. A partir de la pendiente encuentra la constante de Planck \\(h\\), y a partir de la ordenada al origen la función de trabajo \\(\\phi\\) en eV.",
 "Do the same for zinc (second copy). Do the two metals give the same slope? Should they?":
   "Haz lo mismo con el zinc (segunda copia). ¿Dan los dos metales la misma pendiente? ¿Deberían?",
-"Each stopping voltage lies between the last voltage that gave a current and the first that gave none, {#} V apart. Estimate how this step limits the uncertainty of each \\(V_0\\), and compare it with the scatter of your points about the line (the residuals). How does it limit your \\(h\\)?":
-  "Cada voltaje de frenado está entre el último voltaje que dio corriente y el primero que no dio, separados {#} V. Estima cómo limita este paso la incertidumbre de cada \\(V_0\\), y compárala con la dispersión de tus puntos alrededor de la recta (los residuos). ¿Cómo limita tu \\(h\\)?",
 "Millikan set out in {#} to disprove Einstein’s equation and ended up measuring \\(h\\) from it to within {#}%. Why was the result so convincing?":
   "Millikan se propuso en {#} refutar la ecuación de Einstein y terminó midiendo \\(h\\) con ella con una precisión de {#}%. ¿Por qué el resultado fue tan convincente?",
 "In the brightness run, how did the current at \\(V = 0\\) and the stopping voltage depend on the power, and which of your answers to Before the lab {#} held up? What would a classical wave picture of light predict, and why does the photon picture give what you saw instead?":
   "En la corrida de brillo, ¿cómo dependieron de la potencia la corriente en \\(V = 0\\) y el voltaje de frenado, y cuál de tus respuestas de Antes del laboratorio {#} se sostuvo? ¿Qué predeciría una imagen ondulatoria clásica de la luz, y por qué la imagen de fotones da en cambio lo que viste?",
-"Prelab answers, the threshold, the table copies with their graphs and fits, \\(h\\) and both work functions with uncertainties, the brightness comparison, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, el umbral, las copias de las tablas con sus gráficas y ajustes, \\(h\\) y ambas funciones de trabajo con incertidumbres, la comparación de brillo, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the threshold, the table copies with their graphs and fits, \\(h\\) and both work functions, the brightness comparison, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, el umbral, las copias de las tablas con sus gráficas y ajustes, \\(h\\) y ambas funciones de trabajo, la comparación de brillo, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Largest kinetic energy of the electrons":
   "Máxima energía cinética de los electrones",
 "Collector voltage":

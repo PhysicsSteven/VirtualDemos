@@ -98,13 +98,6 @@ Keep a separate copy for each part and label unused columns. Convert kPa, cm and
 
 1. From your Flow readings, give the standpipe heads $$h_1$$ (wide part) and $$h_2$$ (throat) for your widest and narrowest throats. Which way did the pressure change in the throat, and is that what you expected in Before the lab 4? Use Bernoulli's equation, and Newton's second law for the water as it enters the throat, to explain it. Does a higher absolute pressure necessarily mean a larger pressure difference driving flow?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Propagate depth, diameter and scale resolution. Areas depend on diameter squared, and the dynamic pressure term depends on speed squared. Small differences between large pressure heads can be poorly resolved. Distinguish measurement resolution from the ideal model's omission of viscous losses. Do not treat a cavitation warning as another ordinary steady flow data point. The beaker reads to 1 cm³ and the scale to 0.01 N, so the smallest block has the largest fractional uncertainty in its density.
-
 ## What to hand in
 
-Prelab answers, raw data/CSV, density fit, the Venturi calculations, the five metals, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, raw data/CSV, density fit, the Venturi calculations, the five metals, and answers to the questions. Identify simulated data.

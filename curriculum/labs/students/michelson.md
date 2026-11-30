@@ -88,13 +88,6 @@ Mirror displacement is the micrometer reading minus the reading where you zeroed
 1. LIGO detects gravitational waves with Michelson interferometers whose arms are 4 km long. A passing wave changes the arm lengths by about $$10^{-18}$$ m. What fraction of a fringe is that for light of 1064 nm, and why does LIGO not count fringes?
 2. Where did white light give fringes in Part 4, and is that what you said in Before the lab 4? Use $$2d = m\lambda$$ for each color in white light to explain the difference from the laser, and use your count of colored fringes to estimate how close to equal the arms must be. What is the compensator plate for, and why does it matter for white light but not for a laser?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Report the slope and intercept of each fit, the two wavelengths and $$n - 1$$ with their uncertainties, and say whether your red wavelength agrees with 632.8 nm within its uncertainty. Give the total count from the filled cell with its uncertainty and the resulting $$n - 1$$ with its uncertainty, and say how it compares in precision with the fit. The counter counts whole fringes, and you stop at the first reading where it changes, so each micrometer reading is uncertain by about one 0.1 μm step. Estimate the uncertainty of $$\lambda$$ from a single reading at 200 fringes and compare it with the uncertainty of the slope from the fit. In Part 3, the gauge reads to 0.1 kPa; how does that compare with the change in pressure for one fringe? Which matters more for $$n - 1$$: the pressure readings or the count?
-
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the wavelengths and $$n - 1$$ with comparisons, the Part 4 reading and description, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, the wavelengths and $$n - 1$$ with comparisons, the Part 4 reading and description, and answers to the questions. Identify simulated data.

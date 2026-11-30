@@ -71,13 +71,6 @@ Sketch the potential and choose three total energies. Predict turning points and
 2. Why is a local maximum of $$U$$ unstable?
 3. Can the same total energy allow two disconnected regions of motion?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-State the spacing used to estimate a slope. Small spacing can amplify rounding, while large spacing smooths local curvature. Treat this as interpretation of a model curve, not independent validation of a real potential.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -87,4 +80,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Predicted sketches, the comparison table, slope/speed calculations and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify the activity as a simulation comparison.
+Predicted sketches, the comparison table, slope/speed calculations and answers to the questions (and to With calculus, if assigned). Identify the activity as a simulation comparison.

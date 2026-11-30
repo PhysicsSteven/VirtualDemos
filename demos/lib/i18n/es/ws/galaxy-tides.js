@@ -122,12 +122,12 @@ VDI18N.add('es', 'ws/galaxy-tides', {
   "Cuando las galaxias chocan, las estrellas pasan de largo pero las nubes de gas sí se estrellan y forman brotes de estrellas nuevas. Las nubes de gas miden años luz de ancho. ¿Por qué chocan las nubes cuando las estrellas no?",
 "Look back at your guess in Before the lab {#} and at the Hits among {#} billion stars. How many stars will crash, and why was your guess right or wrong? If the stars do not crash, what pulled the long tails out of the galaxies in Part {#}?":
   "Revisa tu respuesta en Antes del laboratorio {#} y los Choques entre {#} mil millones de estrellas. ¿Cuántas estrellas chocarán, y por qué tu respuesta fue correcta o incorrecta? Si las estrellas no chocan, ¿qué sacó las colas largas de las galaxias en la Parte {#}?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model’s numbers are exact for its setup; the big uncertainty is in Andromeda’s sideways speed. Your two Andromeda runs differ only in that speed. By how many million years and how many kpc do their first passes differ? Which outcome would you quote, and how would you say it honestly?":
-  "Los números del modelo son exactos para su configuración; la gran incertidumbre está en la rapidez de lado de Andrómeda. Tus dos corridas de Andrómeda solo difieren en esa rapidez. ¿Por cuántos millones de años y cuántos kpc difieren sus primeros pasos? ¿Qué resultado citarías, y cómo lo dirías con honestidad?",
-"Prelab answers, the Data table, Analysis {#} to {#} with the formula work in Analysis {#}, and the answers to the questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated.":
-  "Las respuestas previas al laboratorio, la tabla de Datos, el Análisis {#} a {#} con el trabajo de la fórmula en el Análisis {#}, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"Prelab answers, the Data table, Analysis {#} to {#} with the formula work in Analysis {#}, and the answers to the questions. Identify simulated data: every reading in this lab is simulated.":
+  "Las respuestas previas al laboratorio, la tabla de Datos, el Análisis {#} a {#} con el trabajo de la fórmula en el Análisis {#}, y las respuestas a las preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Radius of the stretched galaxy's disk":
   "Radio del disco de la galaxia estirada",
 "Distance between the two galaxies' centers":

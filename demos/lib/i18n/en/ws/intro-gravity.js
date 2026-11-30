@@ -46,10 +46,9 @@ VDI18N.add('en', 'ws/intro-gravity', [
 "If you can jump {#} m high on Earth, how high could you jump on the Moon with the same push? Use your scale readings, and the fact that the height of a jump goes as {#}/g.",
 "The Moon is {#} km from Earth’s center, about {#} Earth radii. Use the inverse square law to find Earth’s gravity at the Moon’s distance. Newton compared this with how fast the Moon curves around Earth each month and found they agree: the same gravity that drops an apple holds the Moon in its orbit.",
 "Mars has {#} times Earth’s mass and {#} times its radius. Gravity at a planet’s surface goes as its mass divided by its radius squared. Predict Mars’s surface gravity as a fraction of Earth’s, then compare with your measured readings.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo computes its readouts from Newton’s law, so a repeated reading gives the same numbers. At sea level on Earth, compare the demo’s scale reading at the equator with its Real Earth at sea level (WGS {#}) readout. What does the demo leave out that could explain the difference?",
-"For the graph of gravity alone against \\((6.371 / r)^2\\), give the slope and intercept with their standard errors.",
-"Prelab answers, the two table copies and the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the two table copies and the graph, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Weight, the force of gravity on you",
 "Local gravity",
 "Gravity Near Earth"

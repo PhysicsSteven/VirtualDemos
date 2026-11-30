@@ -72,12 +72,12 @@ VDI18N.add('es', 'ws/collisions', {
   "En la corrida {#}, ¿cómo se compararon los cambios de cantidad de movimiento de los dos carros y cómo se compararon sus cambios de velocidad? ¿Acertó tu respuesta a Antes del laboratorio {#}? Usa la tercera ley de Newton para explicar ambas comparaciones, y por qué fuerzas de contacto iguales y opuestas conservan la cantidad de movimiento total.",
 "What external effects could spoil a real track experiment?":
   "¿Qué efectos externos podrían arruinar un experimento real en un riel?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Propagate mass and gate time resolution into momentum and energy. Gate times are rounded to {#} ms in the simulation; short crossings can have substantial fractional uncertainty. Use signed differences and a nonzero momentum scale when initial total momentum is near zero. Do not divide by zero to report a percentage error. Give the fitted slopes and intercepts in Analysis {#} to {#} with their standard errors, and say whether each agrees with its predicted value within them.":
-  "Propaga la masa y la resolución temporal de las compuertas al momento y a la energía. En la simulación los tiempos de las compuertas se redondean a {#} ms; los cruces cortos pueden tener una incertidumbre relativa considerable. Usa diferencias con signo y una escala de momento distinta de cero cuando el momento total inicial sea cercano a cero. No dividas entre cero para reportar un error porcentual. Da las pendientes y ordenadas al origen ajustadas en los Análisis {#} a {#} con sus errores estándar, y di si cada una coincide con su valor predicho dentro de ellos.",
-"Prelab answers, settings and CSV, the three graphs, inferred restitution, a center of mass calculation, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, ajustes y CSV, las tres gráficas, la restitución inferida, un cálculo del centro de masa y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, settings and CSV, the three graphs, inferred restitution, a center of mass calculation, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, ajustes y CSV, las tres gráficas, la restitución inferida, un cálculo del centro de masa y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Kinetic energy after the collision":
   "Energía cinética después de la colisión",
 "Kinetic energy before the collision":

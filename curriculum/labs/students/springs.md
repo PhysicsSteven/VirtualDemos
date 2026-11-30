@@ -86,13 +86,6 @@ Use the same period method throughout the main fit. State whether the data came 
 1. Why is a straight line fit useful compared with calculating $$k$$ from one mass?
 2. What did Acceleration a read at the far end of the swing, and as the block passed equilibrium? Does that match what you said in Before the lab 4? Use $$m\ddot x = -kx$$ to explain where the acceleration is largest and where it is zero, and say at which points the kinetic and the spring potential energy are greatest.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-For automatic periods use the displayed/CSV resolution and the stability of successive estimates. For hand timing, include start/stop uncertainty and divide elapsed time by the counted number of cycles. Do not treat a deterministic automatic readout as a noisy laboratory instrument. In a real spring, effective spring mass and nonlinearity can affect the intercept and amplitude dependence. In Analysis 2, include the slope uncertainty and any mass uncertainty in the comparison of the inferred $$k$$ with the revealed value. In the amplitude check, say whether any difference between the periods is within the resolution of the readout. If you timed oscillations, explain why the resolution of $$t/N$$ differs from that of the automatic readout.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -103,4 +96,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, settings and CSV, the graph of $$T^2$$ against $$m$$ with residuals, $$k$$, the amplitude comparison, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, settings and CSV, the graph of $$T^2$$ against $$m$$ with residuals, $$k$$, the amplitude comparison, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

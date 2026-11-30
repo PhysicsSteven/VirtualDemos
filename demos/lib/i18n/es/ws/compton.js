@@ -96,16 +96,18 @@ VDI18N.add('es', 'ws/compton', {
   "Para la misma lectura, encuentra la cantidad de movimiento del electrón \\(p_e c\\) a partir de \\(T\\) y comprueba la cantidad de movimiento a lo largo del haz (\\(E = E'\\cos\\theta + p_e c\\cos\\phi\\)) y perpendicular a él (\\(E'\\sin\\theta = p_e c\\sin\\phi\\)). Repite la comprobación con la cantidad de movimiento de Newton, \\(p_e c = \\sqrt{2Tm_ec^2}\\). ¿Cuál cuadra?",
 "What fraction of its energy does the photon lose at {#}° for each source? Why does the gamma ray lose so much more?":
   "¿Qué fracción de su energía pierde el fotón a {#}° para cada fuente? ¿Por qué el rayo gamma pierde mucho más?",
-"The spectrometer gives \\(\\lambda'\\) to {#} significant figures ({#} pm for the X-rays, {#} pm for gamma rays below {#} pm). How large an uncertainty does that put on each \\(\\Delta\\lambda\\), and on your slope? Compare with the scatter of your residuals.":
-  "El espectrómetro da \\(\\lambda'\\) a {#} cifras significativas ({#} pm para los rayos X, {#} pm para rayos gamma por debajo de {#} pm). ¿Qué incertidumbre pone eso en cada \\(\\Delta\\lambda\\), y en tu pendiente? Compara con la dispersión de tus residuos.",
 "Why does the shift not depend on the wavelength of the incoming photon, while the fraction of energy lost does?":
   "¿Por qué el corrimiento no depende de la longitud de onda del fotón incidente, mientras que la fracción de energía perdida sí?",
 "Compton also saw an unshifted line at every angle. What scatters those photons, and why is their shift too small to see?":
   "Compton también vio una línea no corrida en cada ángulo. ¿Qué dispersa esos fotones, y por qué su corrimiento es demasiado pequeño para verse?",
 "Find the Electron angle φ in the {#}° row of your molybdenum copy and set it beside your choice in Before the lab {#}. Explain the direction with momentum conservation along the beam and across it: at a small scattering angle, how large is the change in the photon’s momentum and which way does it point? Where does the electron go when the photon scatters straight back, at {#}°?":
   "Encuentra el Ángulo del electrón φ en la fila de {#}° de tu copia de molibdeno y compáralo con tu elección en Antes del laboratorio {#}. Explica la dirección con la conservación del momento a lo largo del haz y a través de él: con un ángulo de dispersión pequeño, ¿qué tan grande es el cambio en el momento del fotón y hacia dónde apunta? ¿Adónde va el electrón cuando el fotón se dispersa directo hacia atrás, a {#}°?",
-"Prelab answers, the table copies with their graphs and fits, \\(\\lambda_C\\) and \\(h\\) with uncertainties, the conservation checks, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, \\(\\lambda_C\\) y \\(h\\) con incertidumbres, las comprobaciones de conservación y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, \\(\\lambda_C\\) and \\(h\\), the conservation checks, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, \\(\\lambda_C\\) y \\(h\\), las comprobaciones de conservación y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Compton shift, λ′ − λ":
   "Corrimiento de Compton, λ′ − λ",
 "Energy of the incoming photon":

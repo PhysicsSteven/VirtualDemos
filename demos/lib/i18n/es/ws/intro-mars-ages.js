@@ -150,12 +150,12 @@ VDI18N.add('es', 'ws/intro-mars-ages', {
   "Las superficies de la demo se simulan con el mismo reloj del que lees las edades. ¿Qué parte de este laboratorio todavía te dice algo real sobre Marte?",
 "How wide was the crater in your first Part {#} reading (Mars, {#} km/s), and how close was your estimate in Before the lab {#}? Explain why an asteroid makes a crater many times its own width: think about how much energy of motion it carries at {#} km/s and what that energy does to the rock it hits.":
   "¿Qué tan ancho fue el cráter en tu primera lectura de la Parte {#} (Marte, {#} km/s), y qué tan cerca estuvo tu estimación de Antes del laboratorio {#}? Explica por qué un asteroide hace un cráter muchas veces más ancho que él mismo: piensa en cuánta energía de movimiento lleva a {#} km/s y qué le hace esa energía a la roca que golpea.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"A count of N craters is uncertain by about √N. For your count on the Olympus Mons caldera, work out √N and the age the clock gives for N + √N and N − √N craters. Do this right after you record that count, before you choose the next surface, or choose “Olympus Mons caldera” again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. The Martian clock itself is uncertain by up to about a factor of {#} for young surfaces and by a few hundred million years for old ones. Which matters more for the Olympus Mons caldera, the counting or the clock? Which for the southern highlands?":
-  "Un conteo de N cráteres tiene una incertidumbre de cerca de √N. Para tu conteo de la Caldera del Olympus Mons, calcula √N y la edad que da el reloj para N + √N y N − √N cráteres. Haz esto justo después de registrar ese conteo, antes de elegir la siguiente superficie, o elige otra vez la “Caldera del Olympus Mons” y marca de nuevo tus N cráteres. Marca √N cráteres más (sirve cualquier cráter) y lee Edad según tu conteo, luego desmarca hasta que haya N − √N marcados y léela otra vez. El reloj marciano mismo tiene una incertidumbre de hasta un factor de cerca de {#} para superficies jóvenes y de unos cientos de millones de años para las antiguas. ¿Qué importa más para la Caldera del Olympus Mons, el conteo o el reloj? ¿Y para las tierras altas del sur?",
-"Prelab answers, the three tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres tablas, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three tables, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres tablas, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Craters, Cooling and Surface Ages":
   "Cráteres, enfriamiento y edades de superficies",
 "<a>Virtual Physics Demos</a>":

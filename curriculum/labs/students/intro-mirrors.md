@@ -73,13 +73,6 @@ No hazards in the virtual lab.
 3. The largest refracting telescope ever used for research has a lens about 1 m across, while today's largest telescopes have mirrors about 10 m across. Using what you learned about light gathering, how many times more light does a 10 m mirror collect than a 1 m lens?
 4. Which color was on the outside of the spot for each lens, and is it the one you chose in Before the lab 4? Why is that color on the outside? (Hint: the screen is at the focus for yellow light; ask which colors have already crossed.) Why is the colored edge wider for flint glass than for crown glass?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo's lens is a thin lens with the glass makers' measured indices, and its mirror is a perfect sphere. Real lenses and spherical mirrors also blur the focus because rays far from the center do not cross at quite the same place as rays near it (spherical aberration). In the "close up of the focus" picture for the mirror, do the outer rays cross at exactly the same place as the inner ones? Say how this would affect a star's image. In Part 3, look at the "close up of the focus" picture and note whether the outer rays cross at the same place as the inner ones.
-
 ## What to hand in
 
-Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.

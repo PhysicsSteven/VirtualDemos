@@ -75,10 +75,6 @@ In the last column, take $$T$$ in kelvins.
 3. For the n type readings at 30, 40, 50 and 60 K, plot $$\ln n$$ against $$1/T$$ and fit a straight line. In freeze out $$n$$ varies roughly as $$e^{-E_d/2kT}$$; estimate the donor binding energy $$E_d$$ and compare it with 0.045 eV.
 4. For the p type readings, find $$np$$ at each temperature and compare it with your $$n_i^2$$ from pure silicon at the same temperature (at 200 K, extrapolate your Analysis 1 line).
 
-## Uncertainty
-
-Give $$E_g$$ from Analysis 1 with the standard error from the fit. The model holds the gap at its 300 K value; in real silicon the gap shrinks slightly as the temperature rises, so a measurement on real silicon gives a gap extrapolated to 0 K, about 1.2 eV. Which way would that shift your slope?
-
 ## Questions
 
 1. A Hall voltage is measured across an n type strip and a p type strip carrying the same current in the same magnetic field. How do the two Hall voltages differ, and why (§9.6)?
@@ -86,4 +82,4 @@ Give $$E_g$$ from Analysis 1 with the standard error from the fit. The model hol
 
 ## What to hand in
 
-Prelab answers, the data tables with the graphs from Analysis 1 to 3, your band gap with its uncertainty, the estimate of $$E_d$$, the $$np$$ check, and answers to the questions. Identify simulated data.
+Prelab answers, the data tables with the graphs from Analysis 1 to 3, your band gap, the estimate of $$E_d$$, the $$np$$ check, and answers to the questions. Identify simulated data.

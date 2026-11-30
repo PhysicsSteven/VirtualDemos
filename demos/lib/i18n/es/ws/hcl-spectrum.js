@@ -86,14 +86,16 @@ VDI18N.add('es', 'ws/hcl-spectrum', {
   "Estima el centro de la banda \\(\\tilde\\nu_0\\) a partir de las líneas a ambos lados del hueco, usando tus valores de \\(B_0\\) y \\(B_1\\). Encuentra la constante de fuerza del enlace.",
 "For each isotope pair, find the shift of the H³⁷Cl line below the H³⁵Cl line. Compare the absorbance ratio of the pairs with the abundances of ³⁵Cl ({#} %) and ³⁷Cl ({#} %).":
   "Para cada par de isótopos, encuentra el desplazamiento de la línea del H³⁷Cl por debajo de la línea del H³⁵Cl. Compara la razón de absorbancias de los pares con las abundancias del ³⁵Cl ({#} %) y del ³⁷Cl ({#} %).",
-"The cursor locks to the top of each peak and reads to {#} cm⁻¹. Estimate the uncertainty in each spacing, and use the standard errors of your fits to give uncertainties for \\(B_0\\), \\(B_1\\), the bond length and the force constant. Does the width of the lines (the resolution) limit how well you can find their centers here?":
-  "El cursor se fija en la cima de cada pico y lee hasta {#} cm⁻¹. Estima la incertidumbre de cada espaciamiento y usa los errores estándar de tus ajustes para dar incertidumbres de \\(B_0\\), \\(B_1\\), la longitud de enlace y la constante de fuerza. ¿Limita el ancho de las líneas (la resolución) qué tan bien puedes encontrar sus centros aquí?",
 "Why is the band center lower than the harmonic frequency \\(\\omega_e\\) = {#} cm⁻¹ that the vibration would have for very small oscillations?":
   "¿Por qué el centro de la banda es más bajo que la frecuencia armónica \\(\\omega_e\\) = {#} cm⁻¹ que tendría la vibración para oscilaciones muy pequeñas?",
 "Your isotope pairs give the shift directly: average it for R({#}) and P({#}), which straddle the band center, and set it beside your choice in Before the lab {#}. Then predict the shift of the band center from the reduced masses, \\(\\tilde\\nu_0\\left(1 - \\sqrt{\\mu_{35}/\\mu_{37} }\\right)\\), and compare. Explain from the reduced mass why changing the chlorine’s mass by {#} % moves the lines by the amount you measured.":
   "Tus pares de isótopos dan el desplazamiento directamente: promédialo para R({#}) y P({#}), que están a ambos lados del centro de la banda, y compáralo con tu elección de Antes del laboratorio {#}. Luego predice el desplazamiento del centro de la banda a partir de las masas reducidas, \\(\\tilde\\nu_0\\left(1 - \\sqrt{\\mu_{35}/\\mu_{37} }\\right)\\), y compara. Explica a partir de la masa reducida por qué cambiar la masa del cloro en {#} % mueve las líneas lo que mediste.",
-"Prelab answers, the table copies with your line names, \\(m\\) and spacings, the two graphs, your values of \\(B_0\\), \\(B_1\\), the bond length, the band center and the force constant with uncertainties, the isotope comparison, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con los nombres de tus líneas, \\(m\\) y los espaciados, las dos gráficas, tus valores de \\(B_0\\), \\(B_1\\), la longitud del enlace, el centro de la banda y la constante de fuerza con incertidumbres, la comparación de los isótopos y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with your line names, \\(m\\) and spacings, the two graphs, your values of \\(B_0\\), \\(B_1\\), the bond length, the band center and the force constant, the isotope comparison, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con los nombres de tus líneas, \\(m\\) y los espaciados, las dos gráficas, tus valores de \\(B_0\\), \\(B_1\\), la longitud del enlace, el centro de la banda y la constante de fuerza, la comparación de los isótopos y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Rotational constant":
   "Constante rotacional",
 "Rotational constant in the n = {#} level":

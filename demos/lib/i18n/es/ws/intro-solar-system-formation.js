@@ -168,12 +168,12 @@ VDI18N.add('es', 'ws/intro-solar-system-formation', {
   "El cinturón de asteroides está cerca de la línea de congelación. Los asteroides de su parte interior son sobre todo roca seca, mientras que muchos de su parte exterior contienen agua ligada en minerales de arcilla. ¿Cómo encaja eso con el modelo?",
 "Astronomers have found many young stars surrounded by flat disks of gas and dust. How does this support the story told in this lab?":
   "Los astrónomos han encontrado muchas estrellas jóvenes rodeadas de discos planos de gas y polvo. ¿Cómo apoya esto la historia que cuenta este laboratorio?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Each stage of the demo is a model, and a repeated run gives the same numbers, so the uncertainty comes from what the models leave out. Pick one stage and one thing its model leaves out (it is listed under The model and its formulas in the demo’s Lab section). Say whether including it would make the number you measured in that stage bigger or smaller, and why.":
-  "Cada etapa de la demo es un modelo, y una ejecución repetida da los mismos números, así que la incertidumbre viene de lo que dejan fuera los modelos. Elige una etapa y una cosa que su modelo deja fuera (está en la lista de El modelo y sus fórmulas, en la sección Laboratorio de la demo). Di si incluirla haría más grande o más pequeño el número que mediste en esa etapa, y por qué.",
-"Prelab answers, the three data tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres tablas de datos, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three data tables, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres tablas de datos, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "<a>Virtual Physics Demos</a>":
   "<a>Demos virtuales de física</a>",
 "Use the frost line to explain why Mercury, Venus, Earth and Mars are small and rocky while Jupiter, Saturn, Uranus and Neptune are large and rich in ice and gas.":

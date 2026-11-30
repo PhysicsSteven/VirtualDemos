@@ -104,14 +104,16 @@ VDI18N.add('es', 'ws/energy-bands', {
   "Para N = {#}, grafica \\(\\ln(w/1\\ \\text{eV})\\) en función de \\(d\\) y ajusta una recta. Encuentra \\(\\lambda\\) a partir de la pendiente.",
 "For each number of electrons per atom in the filling series, say whether the chain is a metal or an insulator, and explain using the number of electrons each band can hold.":
   "Para cada número de electrones por átomo de la serie de llenado, di si la cadena es un metal o un aislante, y explícalo con el número de electrones que puede tener cada banda.",
-"A chain of N atoms has a width \\(4t\\cos(\\pi/(N + 1))\\), slightly less than \\(4t\\). By what fraction does this reduce the width for N = {#}? Does it change the slope you found in Analysis {#}? Use the standard error of the slope to give \\(\\lambda\\) with its uncertainty.":
-  "Una cadena de N átomos tiene un ancho \\(4t\\cos(\\pi/(N + 1))\\), un poco menor que \\(4t\\). ¿En qué fracción reduce esto el ancho para N = {#}? ¿Cambia la pendiente que encontraste en el Análisis {#}? Usa el error estándar de la pendiente para dar \\(\\lambda\\) con su incertidumbre.",
 "Magnesium has two valence electrons per atom, which would fill an s band exactly, yet magnesium is a metal. Look back at Before the lab {#}, then at the Gap column of your width series and the spacing at which the Very long chain readout turned to a metal. What happens to the two bands as the atoms come closer, and why? Use that to explain how magnesium conducts.":
   "El magnesio tiene dos electrones de valencia por átomo, que llenarían exactamente una banda s, y sin embargo el magnesio es un metal. Vuelve a Antes del laboratorio {#}, y luego mira la columna Brecha de tu serie de anchos y el espaciamiento en el que la lectura Cadena muy larga pasó a metal. ¿Qué les pasa a las dos bandas al acercarse los átomos, y por qué? Usa eso para explicar cómo conduce el magnesio.",
 "At {#} K, \\(kT = 0.026\\) eV. The number of electrons excited across a gap is roughly proportional to \\(e^{-E_g/2kT}\\). Using Table {#}, by what factor does this differ between silicon ({#} eV) and diamond ({#} eV)? Why is one a semiconductor and the other an insulator?":
   "A {#} K, \\(kT = 0.026\\) eV. El número de electrones excitados a través de una brecha es aproximadamente proporcional a \\(e^{-E_g/2kT}\\). Con la Tabla {#}, ¿por qué factor difiere esto entre el silicio ({#} eV) y el diamante ({#} eV)? ¿Por qué uno es semiconductor y el otro aislante?",
-"Prelab answers, the data tables with the graphs of width against N, \\(\\ln w\\) against \\(d\\), your value of \\(\\lambda\\) with its uncertainty, the filling results, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las tablas de datos con las gráficas del ancho en función de N, de \\(\\ln w\\) en función de \\(d\\), tu valor de \\(\\lambda\\) con su incertidumbre, los resultados del llenado y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data tables with the graphs of width against N, \\(\\ln w\\) against \\(d\\), your value of \\(\\lambda\\), the filling results, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tablas de datos con las gráficas del ancho en función de N, de \\(\\ln w\\) en función de \\(d\\), tu valor de \\(\\lambda\\), los resultados del llenado y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the atomic level":
   "Energía del nivel atómico",
 "Band gap":

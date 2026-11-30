@@ -76,10 +76,6 @@ No hazards in the virtual lab.
 4. Plot $$U$$ against $$r$$ for H₂. Find $$r_e$$ and $$D_e$$. Compare $$r_e$$ with the 0.074 nm of §9.1. The 4.52 eV quoted there is close to the energy to break the bond, which starts from the lowest vibrational level, not from the bottom of the well, so expect your well depth $$D_e$$ to come out larger. The measured dissociation energy is $$D_0 = 4.478$$ eV; what zero point energy does that imply?
 5. Compare the bond length and well depth of H₂ and HCl from your readings. Is the shorter bond the stronger one?
 
-## Uncertainty
-
-Your separations are set to 0.001 nm and the energies are shown to 0.001 eV. Estimate how well you located each minimum: how much does the energy change between readings 0.001 nm either side of it? Use this to give an uncertainty for each $$r_0$$ or $$r_e$$, and for the depths.
-
 ## Questions
 
 1. The repulsion in the demo is a model ($$A/r^n$$). Which of your measurements depend on the model, and which would any reasonable repulsion give?

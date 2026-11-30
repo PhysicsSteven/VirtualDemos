@@ -96,12 +96,12 @@ VDI18N.add('es', 'ws/ac-reactance', {
   "En la Parte {#}, ¿cómo se comparó la corriente pico con la lectura del amperímetro? ¿Por qué los medidores de CA leen valores rms en lugar de picos?",
 "Pick Power in time (Graphs) with the capacitor or the inductor alone. What is the average power? Where does the energy go during each quarter cycle?":
   "Elige Potencia en el tiempo (Gráficas) con el capacitor o el inductor solo. ¿Cuál es la potencia promedio? ¿Adónde va la energía durante cada cuarto de ciclo?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The current has four significant figures and the phase is given to {#}°. How large is the rounding of \\(X\\) compared with the scatter of your points about the line? Report \\(C\\) and \\(L\\) with the standard errors of the slopes, and say whether the intercept of the capacitor line is zero within its standard error and whether each result agrees with the value set on the part within its standard error.":
-  "La corriente tiene cuatro cifras significativas y la fase se da a {#}°. ¿Qué tan grande es el redondeo de \\(X\\) comparado con la dispersión de tus puntos alrededor de la recta? Informa \\(C\\) y \\(L\\) con los errores estándar de las pendientes, y di si la ordenada al origen de la recta del capacitor es cero dentro de su error estándar y si cada resultado coincide con el valor fijado en la parte dentro de su error estándar.",
-"Prelab answers, the three data tables with the two graphs, \\(C\\) and \\(L\\), the phases, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres tablas de datos con las dos gráficas, \\(C\\) y \\(L\\), las fases, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three data tables with the two graphs, \\(C\\) and \\(L\\), the phases, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres tablas de datos con las dos gráficas, \\(C\\) y \\(L\\), las fases, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Peak current":
   "Corriente pico",
 "rms current":

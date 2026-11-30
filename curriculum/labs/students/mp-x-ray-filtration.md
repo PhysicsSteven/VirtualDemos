@@ -75,10 +75,6 @@ Work out ln(K/K₀) in Table 1, and the last two columns of Table 2 (the minimum
 3. Graph HVL₁ (vertical) against tube voltage (horizontal) from the first copy of Table 2. At which voltages does the model's beam meet the federal minimum?
 4. From the second copy of Table 2, graph HVL₁ (vertical) against the aluminum filtration (horizontal) for the rows with no copper (the first five rows). How much total aluminum filtration does the model need for HVL₁ ≥ 2.9 mm? Compare the effect on HVL₁ of 0.1 mm of copper with that of 1 mm of extra aluminum.
 
-## Uncertainty
-
-The model is exact, so the scatter comes from rounding: the chamber reading is given to 4 decimals and the sheets to 0.1 mm. Estimate the uncertainty of your interpolated HVL₁ from those two, and from the error of linear interpolation in ln K. In a real measurement the chamber's energy response, scatter from the sheets and the purity of the aluminum dominate.
-
 ## Questions
 
 1. The model's beam, with 2.5 mm of aluminum, falls below the federal minimum at 80 kV, while real tubes with 2.5 mm of added aluminum usually pass. Name the parts of a real tube that filter the beam before the added filter (inherent filtration). Which of them does the model include, and which does it leave out?
@@ -86,4 +82,4 @@ The model is exact, so the scatter comes from rounding: the chamber reading is g
 
 ## What to hand in
 
-Prelab answers, both tables with their graphs, HVL₁, HVL₂ and the homogeneity coefficient with uncertainties, the filtration needed to meet the federal minimum, and answers to the questions. Identify simulated data.
+Prelab answers, both tables with their graphs, HVL₁, HVL₂ and the homogeneity coefficient, the filtration needed to meet the federal minimum, and answers to the questions. Identify simulated data.

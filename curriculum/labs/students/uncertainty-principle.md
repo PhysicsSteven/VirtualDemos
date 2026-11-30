@@ -76,10 +76,6 @@ Fill in the last three columns yourself where you need them.
 4. Does Δp change as the packet spreads?
 5. Describe what Measure x did to the packet. Compare Δx and Δp just after the measurement with their values before it.
 
-## Uncertainty
-
-The demo computes Δx and Δp from ψ on a 25 pm grid. Its momentum comes from differences between neighboring points (a fourth order formula, so the grid error is about (k dx)⁴/30, a few parts in 10⁵ here); compare your Δp at launch with $$\hbar c/2\sigma$$ and say how large the remaining difference is. The grid also slows the spreading a little: on it the packet's spread of speeds comes out about 0.5 % low, so expect your $$\Delta x^2$$ slope about 1 % below $$(\hbar/2m\sigma)^2$$ and $$\hbar^2/2m$$ about 0.6 % low. Say also why recording too late, once the packet reaches the absorbing edge, would spoil Δx.
-
 ## Questions
 
 1. If you know an electron's position to within 0.1 nm, how well can you know its momentum, in eV/c? What spread of kinetic energy does that suggest for an electron in an atom?
@@ -89,4 +85,4 @@ The demo computes Δx and Δp from ψ on a 25 pm grid. Its momentum comes from d
 
 ## What to hand in
 
-Prelab answers, both table copies with their graphs and fits, your $$\hbar c$$ and $$\hbar^2/2m$$ with uncertainties and comparisons, your description of the measurement, and answers to the questions. Identify simulated data.
+Prelab answers, both table copies with their graphs and fits, your $$\hbar c$$ and $$\hbar^2/2m$$ with comparisons, your description of the measurement, and answers to the questions. Identify simulated data.

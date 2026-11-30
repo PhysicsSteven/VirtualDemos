@@ -128,12 +128,12 @@ VDI18N.add('es', 'ws/hs-simple-machines', {
   "Revisa tu predicción de Antes del laboratorio {#}. En la Parte {#}, ¿cómo se comparó la eficiencia a {#}° con la eficiencia a {#}°? Usa \\(W_\\mathrm{out} = mgh\\) y la fuerza de fricción \\(\\mu mg\\cos\\theta\\) que actúa a lo largo de los {#} m para explicar por qué la rampa más empinada, que necesita el empujón mayor, desperdicia una fracción menor del trabajo.",
 "A salesman says his pulley system has an IMA of {#} and an efficiency of {#} %. Explain, using work, why you should not buy it.":
   "Un vendedor dice que su sistema de poleas tiene una VMI de {#} y una eficiencia de {#} %. Explica, usando el trabajo, por qué no deberías comprarlo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo gives the effort to {#} N and the distances to {#} m, so your AMA and IMA are good to about three significant figures. Ask whether a difference between AMA and IMA is larger than that rounding before you call it friction. A real machine adds the weight of its pulleys and rope, which this model leaves out.":
-  "La demo da el esfuerzo a {#} N y las distancias a {#} m, así que tu VMR y tu VMI valen hasta unas tres cifras significativas. Antes de atribuir a la fricción una diferencia entre VMR y VMI, pregúntate si es mayor que ese redondeo. Una máquina real suma el peso de sus poleas y de la cuerda, que este modelo deja fuera.",
-"Prelab answers, the three copies of the Data table with the last three columns filled in, the two graphs, the work calculations of Analysis {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla de Datos con las últimas tres columnas llenas, las dos gráficas, los cálculos de trabajo del Análisis {#} y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three copies of the Data table with the last three columns filled in, the two graphs, the work calculations of Analysis {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla de Datos con las últimas tres columnas llenas, las dos gráficas, los cálculos de trabajo del Análisis {#} y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Forces and Friction, Simple machines":
   "Fuerzas y fricción, Máquinas simples"
 });

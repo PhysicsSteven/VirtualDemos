@@ -120,12 +120,12 @@ VDI18N.add('es', 'ws/camera', {
   "Una cámara no puede enfocar un objeto más cercano que su distancia focal. ¿Por qué no, usando la ecuación de la lente?",
 "In Part {#}, how did the blur at f/{#} compare with the blur at f/{#}, and with what you said in Before the lab {#}? Why, using the cone of light from one point of the object? What does the camera give up for it?":
   "En la Parte {#}, ¿cómo se comparó el desenfoque en f/{#} con el de f/{#}, y con lo que dijiste en Antes del laboratorio {#}? ¿Por qué, usando el cono de luz de un punto del objeto? ¿Qué sacrifica la cámara a cambio?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The lens to sensor distance moves in steps of {#} µm for the {#} mm lens and {#} µm for the phone, so a hand focused \\(d_s\\) is within half a step of the best one, and the smallest blur you can reach is not quite zero. The demo’s blur is exact for its thin lens; a real lens has aberrations and diffraction, which make a blur spot of a few micrometers even in perfect focus (at f/{#} diffraction alone gives a spot about {#} µm across), so real cameras cannot use very small apertures to make everything sharp. Give the standard errors of the Part {#} slope and intercept and of the focal length, and say whether the slope is \\(-1\\) within its uncertainty. Give the standard errors of the Part {#} slope and intercept.":
-  "La distancia de la lente al sensor se mueve en pasos de {#} µm para la lente de {#} mm y de {#} µm para el teléfono, así que una \\(d_s\\) enfocada a mano está a menos de medio paso de la mejor, y el menor desenfoque que puedes alcanzar no es exactamente cero. El desenfoque de la demo es exacto para su lente delgada; una lente real tiene aberraciones y difracción, que producen una mancha de desenfoque de unos micrómetros incluso con enfoque perfecto (a f/{#} la difracción sola da una mancha de unos {#} µm de diámetro), así que las cámaras reales no pueden usar aperturas muy pequeñas para hacer todo nítido. Da los errores estándar de la pendiente y de la ordenada al origen de la Parte {#} y de la distancia focal, y di si la pendiente es \\(-1\\) dentro de su incertidumbre. Da los errores estándar de la pendiente y de la ordenada al origen de la Parte {#}.",
-"Answers to Before the lab, a copy of the Data table for each part, the graph and fit for Part {#}, the comparisons for Parts {#} to {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas a Antes del laboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, las comparaciones de las Partes {#} a {#}, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Answers to Before the lab, a copy of the Data table for each part, the graph and fit for Part {#}, the comparisons for Parts {#} to {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas a Antes del laboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, las comparaciones de las Partes {#} a {#}, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Aperture diameter, f/N":
   "Diámetro de la apertura, f/N",
 "Hyperfocal distance":

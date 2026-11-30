@@ -118,8 +118,6 @@ VDI18N.add('es', 'ws/periodic-table', {
   "Encuentra \\(Z_\\mathrm{eff}\\) para cada metal alcalino. Si los electrones internos apantallaran el núcleo por completo, \\(Z_\\mathrm{eff}\\) sería {#}. ¿Lo es? Explica por qué crece al bajar por la columna.",
 "For the three exceptions, describe what changed and suggest why a half full or full d subshell might be favored.":
   "Para las tres excepciones, describe qué cambió y sugiere por qué se podría favorecer una subcapa d medio llena o llena.",
-"The ionization energies are measured values from NIST, given to many more figures than you need, so the uncertainty here is in the models, not the data. Say what \\(Z_\\mathrm{eff}\\) leaves out, and why it is only a rough guide to the screening.":
-  "Las energías de ionización son valores medidos del NIST, dados con muchas más cifras de las que necesitas, así que aquí la incertidumbre está en los modelos, no en los datos. Di qué deja fuera \\(Z_\\mathrm{eff}\\), y por qué es solo una guía aproximada del apantallamiento.",
 "Why is the ionization energy of helium higher than that of hydrogen, even though helium has two electrons sharing the 1s orbital?":
   "¿Por qué la energía de ionización del helio es mayor que la del hidrógeno, aunque el helio tiene dos electrones compartiendo el orbital 1s?",
 "What would the periodic table look like if electrons had no spin, so each orbital held only one electron?":
@@ -128,6 +126,10 @@ VDI18N.add('es', 'ws/periodic-table', {
   "Comprueba tus elecciones de Antes del laboratorio {#} con la primera copia de la tabla. Luego explica los lugares donde la IE baja dentro de una fila, de Be a B y de Mg a Al, y de N a O y de P a S: ¿en qué subcapa entra el nuevo electrón, y tiene que aparearse?",
 "Prelab answers, both table copies with their graphs, the table of exceptions, your \\(Z_\\mathrm{eff}\\) values, the explanations asked for in the Analysis, and answers to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, ambas copias de la tabla con sus gráficas, la tabla de excepciones, tus valores de \\(Z_\\mathrm{eff}\\), las explicaciones que pide el Análisis, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Ionization energy, the energy to remove the outermost electron (one quantity, not a product)":
   "Energía de ionización, la energía para quitar el electrón más externo (una sola cantidad, no un producto)",
 "Effective nuclear charge seen by the outermost electron":

@@ -101,15 +101,6 @@ Look at the two "fast" rows of Table 2 side by side. The reactions were made fas
 2. Heavy stars have more fuel, yet they die young. Explain this in one or two sentences, using the idea of fuel and burn rate.
 3. Go back to your answer to Before the lab 4. Compare it with the "Fusion runs fast" rows of Table 2: did the core settle hotter or cooler than it started, and bigger or smaller? Explain in your own words how the extra energy changed the core, and why the faster reactions ended up making no more energy than before. Why does this make the Sun a steady star?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The 10 % in the lifetime formula is a round rule: how much of a star's mass is fused before it leaves the main sequence depends on the star and on how much its core gas mixes with the gas around it. If a star fused 12 % instead of 10 %, by what factor would every lifetime in Table 1 change, and would the slope in Analysis 1 change too?
-
-Give the slope and intercept of your Analysis 1 fit with their standard errors, and say whether the intercept is zero within its uncertainty.
-
 ## What to hand in
 
-Prelab answers, both tables with the M/L column filled, the graph with its fit, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab comes from the demo's model.
+Prelab answers, both tables with the M/L column filled, the graph with its fit, the answers to the analysis section and to the questions. Identify simulated data: every reading in this lab comes from the demo's model.

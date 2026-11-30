@@ -88,14 +88,16 @@ VDI18N.add('es', 'ws/semiconductor-doping', {
   "Para las lecturas tipo n a {#}, {#}, {#} y {#} K, grafica \\(\\ln n\\) en función de \\(1/T\\) y ajusta una recta. En el congelamiento \\(n\\) varía más o menos como \\(e^{-E_d/2kT}\\); estima la energía de enlace del donador \\(E_d\\) y compárala con {#} eV.",
 "For the p type readings, find \\(np\\) at each temperature and compare it with your \\(n_i^2\\) from pure silicon at the same temperature (at {#} K, extrapolate your Analysis {#} line).":
   "Para las lecturas tipo p, encuentra \\(np\\) a cada temperatura y compáralo con tu \\(n_i^2\\) del silicio puro a la misma temperatura (a {#} K, extrapola tu recta del Análisis {#}).",
-"Give \\(E_g\\) from Analysis {#} with the standard error from the fit. The model holds the gap at its {#} K value; in real silicon the gap shrinks slightly as the temperature rises, so a measurement on real silicon gives a gap extrapolated to {#} K, about {#} eV. Which way would that shift your slope?":
-  "Da \\(E_g\\) del Análisis {#} con el error estándar del ajuste. El modelo mantiene la brecha en su valor a {#} K; en el silicio real la brecha se reduce un poco al subir la temperatura, así que una medición en silicio real da una brecha extrapolada a {#} K, de unos {#} eV. ¿Hacia dónde desplazaría eso tu pendiente?",
 "A Hall voltage is measured across an n type strip and a p type strip carrying the same current in the same magnetic field. How do the two Hall voltages differ, and why (§{#})?":
   "Se mide un voltaje Hall a través de una tira tipo n y una tira tipo p que llevan la misma corriente en el mismo campo magnético. ¿En qué difieren los dos voltajes Hall, y por qué (§{#})?",
 "Before the lab {#} is settled by your {#} K and {#} K readings. By what factor did \\(n\\) grow in pure silicon, and by what factor in the n type sample? What is \\(n\\) on the n type plateau? Explain the difference from where the n type sample’s electrons come from, and say what happened to its holes over the same {#} K, and why.":
   "Antes del laboratorio {#} se resuelve con tus lecturas a {#} K y {#} K. ¿En qué factor creció \\(n\\) en el silicio puro, y en qué factor en la muestra tipo n? ¿Cuánto vale \\(n\\) en la meseta tipo n? Explica la diferencia a partir de dónde vienen los electrones de la muestra tipo n, y di qué les pasó a sus huecos en los mismos {#} K, y por qué.",
-"Prelab answers, the data tables with the graphs from Analysis {#} to {#}, your band gap with its uncertainty, the estimate of \\(E_d\\), the \\(np\\) check, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, las tablas de datos con las gráficas de los Análisis {#} a {#}, tu banda prohibida con su incertidumbre, la estimación de \\(E_d\\), la comprobación de \\(np\\), y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data tables with the graphs from Analysis {#} to {#}, your band gap, the estimate of \\(E_d\\), the \\(np\\) check, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tablas de datos con las gráficas de los Análisis {#} a {#}, tu banda prohibida, la estimación de \\(E_d\\), la comprobación de \\(np\\), y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Donor binding energy":
   "Energía de enlace del donador",
 "Band gap":

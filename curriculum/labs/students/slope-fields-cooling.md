@@ -104,10 +104,6 @@ Table 4. The coffee, dT/dt = −0.1(T − 20) from 90 °C: Euler's method at the
 4. Graph Table 3 (accurate y against t). Between which two times does the curve rise fastest? Compare with $$t^* = \frac{1}{r}\ln\!\left(\frac{K}{5} - 1\right)$$ from your r and K, and say what y the curve has there.
 5. From Table 4, divide each error by the next one (h divided by 2 each time). What factor do you find, and what does it say about the order of Euler's method? For h = 5 min, work out the exact Euler value by hand: each step multiplies T − 20 by 1 − 0.1h, so six steps give $$20 + 70\,(0.5)^6$$. Does it match the demo?
 
-## Uncertainty
-
-Each slope you read in Tables 1 and 2 is exact for the hidden model, so the scatter about your fit is zero up to the rounding of the readout (six significant figures). Your values of k, $$T_a$$, r and K therefore come out close to the hidden ones; use the standard errors the fit gives for their uncertainty. The thermometer readings are rounded to 0.1 °C, so a model that stays within 0.05 °C of each dot agrees with them. In Table 4 the accurate value is good to about ten significant figures, far better than the errors you are measuring.
-
 ## Questions
 
 1. Look back at your guess in Before the lab 3. Was Euler's temperature at 30 min above or below the accurate one, and did halving h change the error by the factor you guessed? Use the slope field to explain why every Euler step on a cooling curve errs the same way.

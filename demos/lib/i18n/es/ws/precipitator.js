@@ -118,12 +118,12 @@ VDI18N.add('es', 'ws/precipitator', {
   "¿Por qué los precipitadores son menos eficaces con el humo muy fino, que es también el más dañino para respirar?",
 "Was the insulating dust caught as you said in Before the lab {#}? Compare the Measured efficiency and the Drift speed \\(w\\) of your two Part {#} readings at {#} m/s, soot and Insulating, κ = {#}. Can a particle whose charges cannot move through it pick up charge from the ions? Use the two drift speeds and the Deutsch equation to account for the two efficiencies.":
   "¿Se atrapó el polvo aislante como dijiste en Antes del laboratorio {#}? Compara la Eficiencia medida y la Rapidez de deriva \\(w\\) de tus dos lecturas de la Parte {#} a {#} m/s, hollín y Aislante, κ = {#}. ¿Puede una partícula cuyas cargas no se pueden mover a través de ella adquirir carga de los iones? Usa las dos rapideces de deriva y la ecuación de Deutsch para explicar las dos eficiencias.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Each particle is caught or not at random, so a measured efficiency from \\(N\\) particles has a standard uncertainty of \\(\\sqrt{\\eta(1-\\eta)/N}\\), about {#} % for \\(N = 500\\) near {#} %. The model’s approximations matter more for real precipitators: diffusion charging, which helps the smallest particles; dust knocked back off the plates; uneven gas flow; and the field near the wire being much stronger than near the plates. Find the uncertainty of each measured efficiency from the counts, with \\(N\\) the number counted. Do the measured and predicted values agree within it?":
-  "Cada partícula se captura o no al azar, así que una eficiencia medida a partir de \\(N\\) partículas tiene una incertidumbre estándar de \\(\\sqrt{\\eta(1-\\eta)/N}\\), alrededor de {#} % para \\(N = 500\\) cerca de {#} %. Las aproximaciones del modelo importan más en los precipitadores reales: la carga por difusión, que ayuda a las partículas más pequeñas; el polvo que se desprende de las placas; el flujo desigual del gas; y que el campo cerca del alambre es mucho más intenso que cerca de las placas. Encuentra la incertidumbre de cada eficiencia medida a partir de los conteos, con \\(N\\) el número contado. ¿Concuerdan los valores medidos y los predichos dentro de ella?",
-"Prelab answers, a Data table copy for each part, the graph and fit for Part {#}, the measured efficiencies, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, las eficiencias medidas y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graph and fit for Part {#}, the measured efficiencies, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, una copia de la tabla de datos para cada parte, la gráfica y el ajuste de la Parte {#}, las eficiencias medidas y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Collection efficiency, the fraction of particles caught":
   "Eficiencia de captura, la fracción de partículas capturadas",
 "Cunningham slip correction":

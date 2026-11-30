@@ -77,10 +77,6 @@ No hazards in the virtual lab.
 3. Calculate $$U$$ from the model for NaCl, KCl and CsCl, and find the percentage difference from the table for each.
 4. Do the three salts with the CsCl structure fall on the same line as the others? Should they?
 
-## Uncertainty
-
-Use the standard error of the slope from Analysis 2 to give $$\alpha$$ with its uncertainty. Is the difference from 1.7476 larger than that? The model leaves out the weak van der Waals attraction between the ions and their zero point vibration. Which way would each change the lattice energy, and so which way would each bias your value of $$\alpha$$?
-
 ## Questions
 
 1. The repulsion changes the lattice energy only by the factor $$1 - 1/n$$. By what percentage would the NaCl result change if $$n$$ were 9 instead of 8?
@@ -89,4 +85,4 @@ Use the standard error of the slope from Analysis 2 to give $$\alpha$$ with its 
 
 ## What to hand in
 
-Prelab answers, both tables with their graphs, the fitted slope and your value of $$\alpha$$ with its uncertainty, the model energies and their differences from the table, and answers to the questions. Identify simulated data.
+Prelab answers, both tables with their graphs, the fitted slope and your value of $$\alpha$$, the model energies and their differences from the table, and answers to the questions. Identify simulated data.

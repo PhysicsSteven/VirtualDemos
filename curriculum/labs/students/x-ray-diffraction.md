@@ -76,13 +76,6 @@ Use one copy of the table for each part. Export fills the first four columns; ty
 2. In Part 2, at high orders the Kβ peak of one order comes between the Kα peaks of two others. How did you tell which peak was which?
 3. From your Part 2 and Part 3 tables, give the first order Kα angle and the number of Kα peaks on NaCl and on LiF. Did LiF do what you expected in Before the lab 4? Use Bragg's law to explain how the spacing of the planes sets the angles and the number of orders for the same wavelength.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The crystal angle is set in steps of 0.05°, and each peak is about 0.3° wide. Estimate how well you can find the top of a peak, and propagate that into $$\sin\theta$$ for a low order and a high order peak. Which orders give the wavelength most precisely, and why? Use the standard error of the slope to give each wavelength and $$d$$ with an uncertainty.
-
 ## What to hand in
 
-Prelab answers, the three table copies with their graphs and fits, the wavelengths of copper Kα and molybdenum Kα and the spacing of LiF with their comparisons, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three table copies with their graphs and fits, the wavelengths of copper Kα and molybdenum Kα and the spacing of LiF with their comparisons, and answers to the questions. Identify simulated data.

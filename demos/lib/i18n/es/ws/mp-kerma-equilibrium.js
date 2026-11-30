@@ -134,16 +134,18 @@ VDI18N.add('es', 'ws/mp-kerma-equilibrium', {
   "Con la Parte {#}, ¿a qué profundidad es \\(D/K_{col} = 1\\)? Explica por qué la dosis puede superar a la kerma a mayor profundidad que esa, si no se crea energía.",
 "From the second table, graph the model’s \\(d_{max}\\) against the CSDA range of the most energetic electron. What is the relation in this model? Measured \\(d_{max}\\) for ⁶⁰Co is about {#} cm; name one thing the model leaves out that changes the real buildup.":
   "De la segunda tabla, grafica la \\(d_{max}\\) del modelo en función del alcance CSDA del electrón más energético. ¿Cuál es la relación en este modelo? La \\(d_{max}\\) medida para el ⁶⁰Co es de cerca de {#} cm; nombra una cosa que el modelo deja fuera y que cambia la acumulación real.",
-"Use Part {#}: by what factor did \\(u(D_{MC})\\) fall each time the number of histories went up four times? Compare with \\(1/\\sqrt{N}\\). How many histories would give a {#} % uncertainty at {#} cm? The model’s own uncertainty is not statistical: name the largest approximation in it and say which direction it pushes \\(\\beta\\).":
-  "Usa la Parte {#}: ¿en qué factor bajó \\(u(D_{MC})\\) cada vez que el número de historias se multiplicó por cuatro? Compara con \\(1/\\sqrt{N}\\). ¿Cuántas historias darían una incertidumbre de {#} % en {#} cm? La incertidumbre propia del modelo no es estadística: nombra su mayor aproximación y di en qué dirección empuja a \\(\\beta\\).",
 "Kerma is defined for any mass, however small, but dose equals collision kerma only under charged particle equilibrium. Why does an ion chamber in a ⁶⁰Co beam need a wall (or a buildup cap) at least as thick as the electrons’ range?":
   "La kerma se define para cualquier masa, por pequeña que sea, pero la dosis es igual a la kerma de colisión solo con equilibrio de partículas cargadas. ¿Por qué una cámara de ionización en un haz de ⁶⁰Co necesita una pared (o un capuchón de acumulación) al menos tan gruesa como el alcance de los electrones?",
 "In a proton beam the primary particles are charged. Is “kerma” a useful quantity there? What takes its place?":
   "En un haz de protones las partículas primarias tienen carga. ¿Es la “kerma” una cantidad útil ahí? ¿Qué toma su lugar?",
 "Look back at Before the lab {#}. From the Buildup against energy table, what is the ratio of \\(d_{max}\\) at {#} MeV to \\(d_{max}\\) at {#} MeV, and how does it compare with the ratio of the photon energies? Explain the ratio from the most energetic electron and its range, with your answer to Before the lab {#}. Then use the table to explain why megavoltage beams spare the skin, and why the sparing grows with energy.":
   "Mira de nuevo Antes del laboratorio {#}. De la tabla Acumulación en función de la energía, ¿cuál es la razón de \\(d_{max}\\) a {#} MeV entre \\(d_{max}\\) a {#} MeV, y cómo se compara con la razón de las energías de los fotones? Explica la razón a partir del electrón más energético y su alcance, con tu respuesta de Antes del laboratorio {#}. Luego usa la tabla para explicar por qué los haces de megavoltaje respetan la piel, y por qué ese respeto crece con la energía.",
-"Prelab answers, both copies of the first Data table with the graph from Part {#}, the energy table with its graph, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, ambas copias de la primera tabla de Datos con la gráfica de la Parte {#}, la tabla de energías con su gráfica, las respuestas de las secciones de análisis e incertidumbre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, both copies of the first Data table with the graph from Part {#}, the energy table with its graph, the answers to the analysis, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, ambas copias de la primera tabla de Datos con la gráfica de la Parte {#}, la tabla de energías con su gráfica, las respuestas del análisis, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Absorbed dose (the model's)":
   "Dosis absorbida (la del modelo)",
 "Monte Carlo dose":

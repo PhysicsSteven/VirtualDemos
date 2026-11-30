@@ -158,12 +158,12 @@ VDI18N.add('es', 'ws/pulsar-spin', {
   "La Nebulosa del Cangrejo todavía brilla con fuerza unos mil años después de su supernova. Usa la Tabla {#} para explicar de dónde viene la energía.",
 "Look back at your prediction in Before the lab {#}. How many pulses each turn did the three setups in Part {#} give, and what changed when you moved the line of sight in the last reading? Explain why one neutron star can be seen as a pulsar from one place and not at all from another, and say whether every neutron star is a pulsar to us.":
   "Revisa tu predicción de Antes del laboratorio {#}. ¿Cuántos pulsos por vuelta dieron las tres configuraciones de la Parte {#}, y qué cambió cuando moviste la línea de visión en la última lectura? Explica por qué una misma estrella de neutrones puede verse como púlsar desde un lugar y no verse para nada desde otro, e indica si toda estrella de neutrones es un púlsar para nosotros.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo, like the pulsar catalog, assumes a neutron star of radius {#} km. Measured radii are closer to {#} km. Its moment of inertia, which sets the energy lost, goes as the radius squared for the same mass. By how many percent would the Crab’s energy loss go up if its radius were {#} km instead of {#}?":
-  "La demo, como el catálogo de púlsares, supone una estrella de neutrones de {#} km de radio. Los radios medidos están más cerca de {#} km. Su momento de inercia, que fija la energía perdida, va como el radio al cuadrado para la misma masa. ¿En qué porcentaje subiría la pérdida de energía del Cangrejo si su radio fuera de {#} km en vez de {#}?",
-"Answers to Before the lab, the three tables, the pulse counts you wrote down in Part {#}, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab comes from the demo’s model, and the pulsar periods and slowing rates in Part {#} are real measurements from the ATNF Pulsar Catalogue.":
-  "Respuestas de Antes del laboratorio, las tres tablas, las cuentas de pulsos que anotaste en la Parte {#}, y tus respuestas de Análisis y Preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio vienen del modelo de la demo, y los periodos y ritmos de frenado de los púlsares de la Parte {#} son mediciones reales del Catálogo de Púlsares ATNF.",
+"Answers to Before the lab, the three tables, the pulse counts you wrote down in Part {#}, and your answers to Analysis and Questions. Identify simulated data: every reading in this lab comes from the demo’s model, and the pulsar periods and slowing rates in Part {#} are real measurements from the ATNF Pulsar Catalogue.":
+  "Respuestas de Antes del laboratorio, las tres tablas, las cuentas de pulsos que anotaste en la Parte {#}, y tus respuestas de Análisis y Preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio vienen del modelo de la demo, y los periodos y ritmos de frenado de los púlsares de la Parte {#} son mediciones reales del Catálogo de Púlsares ATNF.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnetic field at the star's surface":
   "Campo magnético en la superficie de la estrella",
 "Magnetic field of the core before the collapse":

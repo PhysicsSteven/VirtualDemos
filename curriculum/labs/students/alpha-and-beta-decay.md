@@ -95,10 +95,6 @@ Fill in Q/3 and the ratio of the mean of your decays to Q.
 2. From the second copy of Table 1, find the mean and the standard deviation of your five values of $$r_0$$. Compare with the nuclear radius $$R = r_0 A^{1/3}$$, $$r_0 \approx 1.2$$ fm, found by electron scattering (§10.1). Which emitter is the outlier?
 3. For each beta emitter in Table 2, compare the mean of your decays with the mean of the spectrum and with Q/3. Which nuclides come out above 1/3 of Q and which below? Explain using the electron's speed (is it relativistic?) and the sign of the Coulomb force on it. Since the neutrino (or antineutrino) takes the rest, what share of Q does it carry away on average?
 
-## Uncertainty
-
-Find the mean and the standard deviation of the five carbon 14 means. The standard deviation is the uncertainty of one run's mean. Is the difference between your first carbon 14 mean and the spectrum mean within it? With this uncertainty, are the differences from Q/3 in Analysis 3 real?
-
 ## Questions
 
 1. Tritium has one of the smallest Q values of any beta emitter, 18.59 keV. Why would measuring the very top of its electron spectrum, near T = Q, tell you about the neutrino's mass?

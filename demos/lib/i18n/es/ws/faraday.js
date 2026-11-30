@@ -96,10 +96,6 @@ VDI18N.add('es', 'ws/faraday', {
   "Halla las lecturas de tu corrida de {#} rad/s donde \\(\\Phi_B\\) es mayor en magnitud y donde está más cerca de cero. ¿Cuál es la fem en cada una, y concuerda con Antes del laboratorio {#}? Explica con la ley de Faraday.",
 "Why can faster magnet motion raise the peak emf without changing the area under the emf graph between the same start and end positions?":
   "¿Por qué un movimiento más rápido del imán puede aumentar la fem máxima sin cambiar el área bajo la gráfica de la fem entre las mismas posiciones inicial y final?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The readouts carry six significant figures, so rounding is not the limit; the spacing of the readings is. With readings \\(T/12\\) apart ({#}° of turning), how far from a peak can the nearest reading fall, and how much lower than the amplitude can it read? Would your trapezoid areas come out a little high or a little low, and what would halving the Advance by step do?":
-  "Las lecturas llevan seis cifras significativas, así que el redondeo no es el límite; lo es el espaciamiento de las lecturas. Con lecturas separadas \\(T/12\\) ({#}° de giro), ¿qué tan lejos de un pico puede quedar la lectura más cercana, y cuánto menos que la amplitud puede marcar? ¿Tus áreas por trapecios saldrían un poco altas o un poco bajas, y qué haría reducir a la mitad el paso de Avanzar (s)?",
 "For courses that use calculus. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
   "Para cursos que usan cálculo. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
 "For a very short interval Faraday’s law becomes \\(\\mathcal E=-N\\,d\\Phi_B/dt\\). Differentiate \\(\\Phi_B = BA\\cos(\\omega t)\\) to derive \\(\\mathcal E = NBA\\omega\\sin(\\omega t)\\), and use it to show that the emf is zero whenever the flux is largest in size.":
@@ -108,8 +104,12 @@ VDI18N.add('es', 'ws/faraday', {
   "Integra \\(NBA\\omega\\sin(\\omega t)\\) sobre un intervalo de longitud \\(\\Delta t\\) centrado en un pico y demuestra que la fem promedio en él es \\(NBA\\omega\\,\\dfrac{\\sin(\\omega\\Delta t/2)}{\\omega\\Delta t/2}\\). Calcúlala para tu intervalo del Análisis {#} y compárala con tu \\(-N\\,\\Delta\\Phi_B/\\Delta t\\).",
 "Integrate \\(\\mathcal E=-N\\,d\\Phi_B/dt\\) over a whole move to show \\(\\int\\mathcal E\\,dt=-N\\,\\Delta\\Phi_B\\). The magnet moves at a steady speed, so if a move at {#} m/s gives the flux \\(\\Phi(t)\\) (with the move starting at \\(t = 0\\)), the same move at {#} m/s gives \\(\\Phi(2t)\\). Use the chain rule to show that the emf at {#} m/s at time \\(t\\) is twice the emf at {#} m/s at time \\(2t\\), and substitute \\(u = 2t\\) to show that the integral is unchanged. Compare with the peaks of your two push in runs.":
   "Integra \\(\\mathcal E=-N\\,d\\Phi_B/dt\\) sobre todo un movimiento para demostrar que \\(\\int\\mathcal E\\,dt=-N\\,\\Delta\\Phi_B\\). El imán se mueve con rapidez constante, así que si un movimiento a {#} m/s da el flujo \\(\\Phi(t)\\) (con el movimiento comenzando en \\(t = 0\\)), el mismo movimiento a {#} m/s da \\(\\Phi(2t)\\). Usa la regla de la cadena para demostrar que la fem a {#} m/s en el tiempo \\(t\\) es el doble de la fem a {#} m/s en el tiempo \\(2t\\), y sustituye \\(u = 2t\\) para demostrar que la integral no cambia. Compara con los picos de tus dos corridas de meter el imán.",
-"Prelab answers, settings and data, flux and emf plots, the amplitude against \\(\\omega\\) graph, the magnet area check and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, ajustes y datos, gráficas de flujo y fem, la gráfica de la amplitud contra \\(\\omega\\), la comprobación del área con el imán y las respuestas a las preguntas (y de Incertidumbre y Con cálculo, si se asignan). Identifica los datos simulados.",
+"Prelab answers, settings and data, flux and emf plots, the amplitude against \\(\\omega\\) graph, the magnet area check and answers to the questions (and to With calculus, if assigned). Identify simulated data.":
+  "Respuestas del prelaboratorio, ajustes y datos, gráficas de flujo y fem, la gráfica de la amplitud contra \\(\\omega\\), la comprobación del área con el imán y las respuestas a las preguntas (y de Con cálculo, si se asigna). Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Area":
   "Área",
 "Current in the primary coil":

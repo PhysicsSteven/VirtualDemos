@@ -12,8 +12,6 @@ VDI18N.add('es', 'ws/gamma-absorption', {
   "Conteos netos",
 "Net rate R ({#}/s)":
   "Tasa neta R ({#}/s)",
-"Rate uncertainty ({#}/s)":
-  "Incertidumbre de la tasa ({#}/s)",
 "ln R":
   "ln R",
 "With calculus":
@@ -74,12 +72,10 @@ VDI18N.add('es', 'ws/gamma-absorption', {
   "<span>F</span>Conteos netos",
 "<span>G</span>Net rate R ({#}/s)":
   "<span>G</span>Tasa neta R ({#}/s)",
-"<span>H</span>Rate uncertainty ({#}/s)":
-  "<span>H</span>Incertidumbre de la tasa ({#}/s)",
-"<span>I</span>ln R":
-  "<span>I</span>ln R",
-"<span>J</span>\\(1/\\sqrt{R}\\) (√s)":
-  "<span>J</span>\\(1/\\sqrt{R}\\) (√s)",
+"<span>H</span>ln R":
+  "<span>H</span>ln R",
+"<span>I</span>\\(1/\\sqrt{R}\\) (√s)":
+  "<span>I</span>\\(1/\\sqrt{R}\\) (√s)",
 "Distance d (cm), row {#}":
   "Distancia d (cm), fila {#}",
 "Absorber, row {#}":
@@ -92,8 +88,6 @@ VDI18N.add('es', 'ws/gamma-absorption', {
   "Conteos netos, fila {#}",
 "Net rate R ({#}/s), row {#}":
   "Tasa neta R ({#}/s), fila {#}",
-"Rate uncertainty ({#}/s), row {#}":
-  "Incertidumbre de la tasa ({#}/s), fila {#}",
 "ln R, row {#}":
   "ln R, fila {#}",
 "{#}/√R (√s), row {#}":
@@ -112,10 +106,6 @@ VDI18N.add('es', 'ws/gamma-absorption', {
   "El plomo se usa como blindaje contra rayos gamma, pero también se usan el concreto y el agua. ¿Qué propiedad del absorbente importa, y cómo podría un muro grueso de concreto hacer el mismo trabajo que el plomo?",
 "Divide your {#} cm rate by your {#} cm rate. How does the factor compare with your choice in Before the lab {#}? Explain it with \\(d_0\\): what does \\(d_0\\) stand for in the crystal, and why does doubling d not double the distance that matters?":
   "Divide tu tasa a {#} cm entre tu tasa a {#} cm. ¿Cómo se compara el factor con tu elección de Antes del laboratorio {#}? Explícalo con \\(d_0\\): ¿qué representa \\(d_0\\) en el cristal, y por qué duplicar d no duplica la distancia que importa?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Report \\(\\mu/\\rho\\), the half value layer and \\(d_0\\) with their uncertainties from your fits. For Question {#}, give the factor with its uncertainty from the two rates’ uncertainties and say how many standard errors it is from {#}. For With calculus {#}, use the rate uncertainties of the two rows to say whether the difference is larger than the counting allows. Each net rate has a counting uncertainty, given in the table. Compare the relative uncertainty of the thickest lead reading with the first. How should that change the weight each point gets in the fit, and would it change your \\(\\mu/\\rho\\) much?":
-  "Informa \\(\\mu/\\rho\\), la capa hemirreductora y \\(d_0\\) con sus incertidumbres a partir de tus ajustes. Para la Pregunta {#}, da el factor con su incertidumbre a partir de las incertidumbres de las dos tasas y di a cuántos errores estándar queda de {#}. Para Con cálculo {#}, usa las incertidumbres de la tasa de las dos filas para decir si la diferencia es mayor de lo que permite el conteo. Cada tasa neta tiene una incertidumbre de conteo, dada en la tabla. Compara la incertidumbre relativa de la lectura con más plomo con la de la primera. ¿Cómo debería cambiar eso el peso que recibe cada punto en el ajuste, y cambiaría mucho tu \\(\\mu/\\rho\\)?",
 "For courses that use calculus. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
   "Para cursos que usan cálculo. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
 "A thin layer of mass thickness \\(dx\\) removes the same fraction \\((\\mu/\\rho)\\,dx\\) of the photons that reach it, so \\(dR/dx = -(\\mu/\\rho)R\\). Separate the variables and integrate from \\(R_0\\) at \\(x = 0\\) to derive \\(R = R_0\\,e^{-(\\mu/\\rho)x}\\).":
@@ -124,8 +114,12 @@ VDI18N.add('es', 'ws/gamma-absorption', {
   "La probabilidad de que un fotón sea eliminado entre \\(x\\) y \\(x + dx\\) es \\((\\mu/\\rho)\\,e^{-(\\mu/\\rho)x}\\,dx\\). Demuestra que estas probabilidades suman {#}, e integra por partes para hallar la profundidad media a la que se elimina un fotón, \\(\\bar x = \\int_0^\\infty x\\,(\\mu/\\rho)\\,e^{-(\\mu/\\rho)x}\\,dx = 1/(\\mu/\\rho)\\). Calcúlala a partir de tu \\(\\mu/\\rho\\) en g/cm² y en mm de plomo. ¿Cuántas capas hemirreductoras es?",
 "From your lead rows at {#} and {#} g/cm², estimate \\(dR/dx\\) at {#} g/cm² (their difference in \\(R\\) over the difference in \\(x\\)). Compare it with \\(-(\\mu/\\rho)R\\) from your \\(\\mu/\\rho\\) and your {#} g/cm² row.":
   "A partir de tus filas de plomo en {#} y {#} g/cm², estima \\(dR/dx\\) en {#} g/cm² (su diferencia en \\(R\\) entre la diferencia en \\(x\\)). Compárala con \\(-(\\mu/\\rho)R\\) usando tu \\(\\mu/\\rho\\) y tu fila de {#} g/cm².",
-"Prelab answers, both table copies with their graphs, \\(\\mu/\\rho\\) and the half value layer, \\(d_0\\), and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, ambas copias de la tabla con sus gráficas, \\(\\mu/\\rho\\) y la capa hemirreductora, \\(d_0\\), y las respuestas a las preguntas (y de Incertidumbre y Con cálculo, si se asignan). Identifica los datos simulados.",
+"Prelab answers, both table copies with their graphs, \\(\\mu/\\rho\\) and the half value layer, \\(d_0\\), and answers to the questions (and to With calculus, if assigned). Identify simulated data.":
+  "Respuestas del prelaboratorio, ambas copias de la tabla con sus gráficas, \\(\\mu/\\rho\\) y la capa hemirreductora, \\(d_0\\), y las respuestas a las preguntas (y de Con cálculo, si se asigna). Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Count rate":
   "Tasa de conteo",
 "Count rate with no absorber":

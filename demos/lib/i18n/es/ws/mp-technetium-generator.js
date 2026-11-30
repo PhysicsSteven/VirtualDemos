@@ -128,8 +128,8 @@ VDI18N.add('es', 'ws/mp-technetium-generator', {
   "Eluido/N_P, fila {#}",
 "Work out the last four columns of Table {#} and the last two of Table {#} yourself. For the Bateman column use \\(N_P(0) = 10\\,000\\) and B = {#}.":
   "Calcula tú mismo las últimas cuatro columnas de la Tabla {#} y las últimas dos de la Tabla {#}. Para la columna de Bateman usa \\(N_P(0) = 10\\,000\\) y B = {#}.",
-"Graph ln N_P against t (Table {#}). Find \\(\\lambda_P\\) and the ⁹⁹Mo half life from the slope, with the standard error, and compare with {#} h. (The counts are one sample followed in time, so the standard error understates the real uncertainty; see the Uncertainty section.)":
-  "Grafica ln N_P en función de t (Tabla {#}). Encuentra \\(\\lambda_P\\) y la vida media del ⁹⁹Mo a partir de la pendiente, con el error estándar, y compáralas con {#} h. (Los conteos son una sola muestra seguida en el tiempo, así que el error estándar subestima la incertidumbre real; ve la sección Incertidumbre.)",
+"Graph ln N_P against t (Table {#}). Find \\(\\lambda_P\\) and the ⁹⁹Mo half life from the slope, with the standard error, and compare with {#} h. (The counts are one sample followed in time, so the standard error understates the real uncertainty.)":
+  "Grafica ln N_P en función de t (Tabla {#}). Encuentra \\(\\lambda_P\\) y la vida media del ⁹⁹Mo a partir de la pendiente, con el error estándar, y compáralas con {#} h. (Los conteos son una sola muestra seguida en el tiempo, así que el error estándar subestima la incertidumbre real.)",
 "Graph N_D against t. Read the peak time and estimate its uncertainty from the scatter of the points near the peak. Compare with \\(t_{\\max}\\) from Before the lab question {#}.":
   "Grafica N_D en función de t. Lee el tiempo del máximo y estima su incertidumbre a partir de la dispersión de los puntos cerca del máximo. Compáralo con \\(t_{\\max}\\) de la pregunta {#} de Antes del laboratorio.",
 "Graph the pull \\((N_D - N_D^{\\text{Bateman}})/\\sqrt{N_D^{\\text{Bateman}}}\\) against t. If the counts scatter as Poisson counts about the Bateman curve, the pulls would have mean near {#} and standard deviation near {#}. Here readings {#} h apart share most of their nuclei, so neighboring pulls are correlated, and the counts come from a fixed {#}: over one run the standard deviation is typically a little below {#} (about {#}), and from run to run it can come out anywhere from about {#} to {#}. What do yours show?":
@@ -138,12 +138,14 @@ VDI18N.add('es', 'ws/mp-technetium-generator', {
   "Promedia A_D/A_P sobre las lecturas desde {#} h en adelante, con el error estándar de la media. Despeja B de la razón de equilibrio con su incertidumbre, y di si tu resultado puede distinguir B = {#} de B = {#}.",
 "Graph the eluted N_D against N_P (Table {#}). Compare the slope, with its standard error, with Y from Before the lab question {#}, and the intercept with zero.":
   "Grafica el N_D eluido en función de N_P (Tabla {#}). Compara la pendiente, con su error estándar, con Y de la pregunta {#} de Antes del laboratorio, y la ordenada al origen con cero.",
-"Each count N is a sample of a nearly Poisson process, with standard deviation about \\(\\sqrt N\\) (slightly less, since the sample is finite). Propagate \\(\\sqrt{N_D}\\) and \\(\\sqrt{N_P}\\) into each activity ratio, and say whether the scatter of your ratios from {#} h on agrees with that estimate. Readings {#} h apart are nearly independent for the daughter (two of its half lives), but not for the parent, whose count carries over from reading to reading.":
-  "Cada conteo N es una muestra de un proceso casi de Poisson, con desviación estándar de cerca de \\(\\sqrt N\\) (un poco menos, porque la muestra es finita). Propaga \\(\\sqrt{N_D}\\) y \\(\\sqrt{N_P}\\) a cada razón de actividades, y di si la dispersión de tus razones desde {#} h en adelante concuerda con esa estimación. Las lecturas separadas {#} h son casi independientes para la hija (dos de sus vidas medias), pero no para la madre, cuyo conteo se arrastra de una lectura a otra.",
 "The technetium on the column peaks near {#} h. Why does a hospital still elute every {#} h? Use your Table {#} to say how much is lost by eluting an hour late. Then go back to Before the lab {#}: from your Table {#} counts at {#} h and {#} h, find the half life with which N_D falls when nobody elutes, and use the Bateman solution to explain why it takes that value.":
   "El tecnecio en la columna tiene su pico cerca de {#} h. ¿Por qué un hospital aun así eluye cada {#} h? Usa tu Tabla {#} para decir cuánto se pierde al eluir una hora tarde. Luego regresa a Antes del laboratorio {#}: a partir de las cuentas de tu Tabla {#} a {#} h y {#} h, encuentra la vida media con la que N_D disminuye cuando nadie eluye, y usa la solución de Bateman para explicar por qué toma ese valor.",
-"Prelab answers, both tables with their graphs and fits, your ⁹⁹Mo half life, peak time and B with uncertainties, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, ambas tablas con sus gráficas y ajustes, tu vida media del ⁹⁹Mo, el tiempo del máximo y B con incertidumbres, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, both tables with their graphs and fits, your ⁹⁹Mo half life, peak time and B, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, ambas tablas con sus gráficas y ajustes, tu vida media del ⁹⁹Mo, el tiempo del máximo y B, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Activity of ⁹⁹ᵐTc, λ_D N_D":
   "Actividad del ⁹⁹ᵐTc, λ_D N_D",
 "Activity of ⁹⁹Mo, λ_P N_P":

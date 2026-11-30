@@ -84,10 +84,6 @@ Work out ln(T) = ln(rate/rate at x = 0) for both beams in Table 1.
 4. Check the first row of Table 2 against your Before the lab answers 2 and 3. Explain any difference in the weekly dose from the demo's dose rate constant.
 5. Which input in Table 2 changes the lead needed the most per factor of change? From the logarithm in Before the lab question 3, show that doubling the patient load (halving B) adds a thickness that approaches ln 2/α once $$B^{-\gamma} \gg \beta/\alpha$$, and compare that limit with the extra lead your rows give for a doubled load. Why is the step larger for a thin wall?
 
-## Uncertainty
-
-The dose rate constant itself is uncertain by a few percent (this demo's value and TG-108's differ by 3.7%), and Archer's form is a fit to calculated transmission data, not an exact law. Find how much the lead thickness changes for a 5% change in B, from your inversion formula, and say whether that is significant next to the thickness of a commercial lead sheet (1/16 inch is 1.6 mm).
-
 ## Questions
 
 1. TG-108's dose rate constant for a patient, 0.092 µSv m²/(MBq h), is 0.64 times the bare source value. Why is it smaller, and why might a design leave that factor out for the hot lab, where the activity is in a vial or syringe?
@@ -95,4 +91,4 @@ The dose rate constant itself is uncertain by a few percent (this demo's value a
 
 ## What to hand in
 
-Prelab answers, both tables with their graphs and fits, your wall thickness with its uncertainty and the narrow beam error, and answers to the questions. Identify simulated data.
+Prelab answers, both tables with their graphs and fits, your wall thickness and the narrow beam error, and answers to the questions. Identify simulated data.

@@ -128,14 +128,16 @@ VDI18N.add('es', 'ws/energy-levels', {
   "Compara cada nivel del pozo finito de {#} nm con el mismo nivel de la caja infinita de {#} nm. ¿Cuántos niveles contiene el pozo finito a cada profundidad?",
 "Compare your measured periods with h/ΔE. Why does the double well take so much longer than the box?":
   "Compara tus periodos medidos con h/ΔE. ¿Por qué el pozo doble tarda mucho más que la caja?",
-"The levels come from solving the Schrödinger equation on a grid, so they carry a small numerical error. Find it by comparing your box levels with the exact formula; does it grow with n? For the periods, estimate how well you could read the clock at the turning points, and why timing ten swings helps.":
-  "Los niveles salen de resolver la ecuación de Schrödinger en una malla, así que llevan un pequeño error numérico. Encuéntralo comparando los niveles de tu caja con la fórmula exacta; ¿crece con n? Para los periodos, estima qué tan bien podrías leer el reloj en los puntos de retorno, y por qué ayuda medir diez oscilaciones.",
 "A real electron in a molecule or a quantum dot a few nanometers across absorbs light when it jumps between levels. Would a bigger dot absorb redder or bluer light?":
   "Un electrón real en una molécula o en un punto cuántico de unos cuantos nanómetros absorbe luz cuando salta entre niveles. ¿Un punto más grande absorbería luz más roja o más azul?",
 "How did the {#} eV well compare with your guess in Before the lab {#}? Use the shape of the wave function at the walls to explain where its levels lie compared with the box’s, and how many of them a well this shallow can hold.":
   "¿Cómo se comparó el pozo de {#} eV con tu estimación de Antes del laboratorio {#}? Usa la forma de la función de onda en las paredes para explicar dónde quedan sus niveles comparados con los de la caja, y cuántos puede contener un pozo tan poco profundo.",
-"Prelab answers, the three table copies with their graphs and fits, the table of periods, \\(\\hbar^2/2m\\) and \\(mc^2\\) with uncertainties and comparisons, the comparison of the finite well with the box, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres copias de la tabla con sus gráficas y ajustes, la tabla de periodos, \\(\\hbar^2/2m\\) y \\(mc^2\\) con incertidumbres y comparaciones, la comparación del pozo finito con la caja, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the three table copies with their graphs and fits, the table of periods, \\(\\hbar^2/2m\\) and \\(mc^2\\) with comparisons, the comparison of the finite well with the box, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres copias de la tabla con sus gráficas y ajustes, la tabla de periodos, \\(\\hbar^2/2m\\) y \\(mc^2\\) con comparaciones, la comparación del pozo finito con la caja, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the lower level of the pair":
   "Energía del nivel inferior del par",
 "Energy of the upper level of the pair":

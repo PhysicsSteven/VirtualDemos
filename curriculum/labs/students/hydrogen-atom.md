@@ -85,10 +85,6 @@ Work out the last column yourself.
 5. Which superpositions moved the center of the cloud? Check each against the selection rule and your prelab answer. Identify the light from the "1s" + 2p<sub>z</sub> and 2p<sub>z</sub> + 3d<sub>z²</sub> pairs in the hydrogen spectrum.
 6. Check that the beat period equals h/ΔE for one moving pair of your choice, using $$h = 4.1357$$ eV·fs.
 
-## Uncertainty
-
-The demo's finds are random, so your means scatter; the standard error says by how much. Compare the deviation of each mean from the exact ⟨r⟩ with its standard error: about two thirds should lie within one standard error.
-
 ## Questions
 
 1. The electron in "1s" is found inside $$r = a_0$$ about 32% of the time. Is it ever found far outside? What does that say about the size of an atom?

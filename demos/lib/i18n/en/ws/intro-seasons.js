@@ -43,8 +43,8 @@ VDI18N.add('en', 'ws/intro-seasons', [
 "Use your readings at {#}° S and {#}° N on June {#} to explain why the two hemispheres have opposite seasons.",
 "The longest day in Ruston is in June, but the hottest weather usually comes in July and August. The demo shows sunlight, not temperature. What could explain the delay?",
 "Shine a flashlight straight down on a sheet of paper, then tilt the paper. Use what happens to the bright spot to explain why a low Sun warms the ground less than a high Sun.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo computes its readouts from the geometry of the orbit and the tilt, so a repeated reading gives exactly the same numbers. The uncertainty is in what the model leaves out. Name one thing about the real Earth (its air, clouds, oceans or the size of the Sun’s disk) that the demo does not include, and say whether it would make the real day longer or shorter, or the sunlight at the ground stronger or weaker.",
-"Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Reasons for Seasons"
 ]);

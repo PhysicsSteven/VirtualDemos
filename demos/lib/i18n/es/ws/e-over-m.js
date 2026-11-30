@@ -112,14 +112,12 @@ VDI18N.add('es', 'ws/e-over-m', {
   "El campo magnético terrestre también actúa sobre el haz. ¿Cómo podrías comprobar si afecta tu resultado?",
 "Compare the radius of trial {#} with that of trial {#} in your Data table, and with your guess in Before the lab {#}. Explain the ratio with \\(r = mv/(eB)\\) and \\(v = \\sqrt{2eU/m}\\): what does doubling \\(U\\) do to the speed, and doubling \\(I\\) to \\(B\\)? Electrons also lose a little energy in collisions with the helium before they reach the circle. By the same relation, does that make your measured \\(e/m\\) too high or too low?":
   "Compara el radio de la prueba {#} con el de la prueba {#} en tu tabla de Datos, y con tu estimación de Antes del laboratorio {#}. Explica la razón con \\(r = mv/(eB)\\) y \\(v = \\sqrt{2eU/m}\\): ¿qué le hace al duplicar \\(U\\) a la rapidez, y duplicar \\(I\\) a \\(B\\)? Los electrones también pierden un poco de energía en colisiones con el helio antes de llegar al círculo. Por la misma relación, ¿eso hace que tu \\(e/m\\) medida salga demasiado alta o demasiado baja?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"\\(e/m\\) depends on \\(r\\) squared, so a {#}% error in \\(r\\) becomes a {#}% error in \\(e/m\\). The same is true of \\(B\\), and so of \\(I\\) and \\(R\\). Estimate how precisely you can read each side of the circle (the beam has a width, and the virtual pointers move in {#} mm steps), and use that to estimate the uncertainty in \\(e/m\\) for one trial.":
-  "\\(e/m\\) depende de \\(r\\) al cuadrado, así que un error de {#}% en \\(r\\) se convierte en un error de {#}% en \\(e/m\\). Lo mismo vale para \\(B\\), y por lo tanto para \\(I\\) y \\(R\\). Estima con qué precisión puedes leer cada lado del círculo (el haz tiene un ancho, y los punteros virtuales se mueven en pasos de {#} mm), y úsalo para estimar la incertidumbre de \\(e/m\\) en un ensayo.",
-"Report your value of \\(e/m\\) with its uncertainty, using the standard error of the slope of your graph, and say how many standard errors it lies from the accepted value. Give the intercept with its uncertainty and say whether it is zero within that uncertainty.":
-  "Informa tu valor de \\(e/m\\) con su incertidumbre, usando el error estándar de la pendiente de tu gráfica, y di a cuántos errores estándar queda del valor aceptado. Da la ordenada al origen con su incertidumbre y di si es cero dentro de esa incertidumbre.",
-"Your prelab answers, the data table, the graph with its fit, your value of \\(e/m\\) and percent error, and answers to the questions (and to Uncertainty, if assigned). If any of your data came from the virtual apparatus, say so and give the instrument seed.":
-  "Tus respuestas previas al laboratorio, la tabla de datos, la gráfica con su ajuste, tu valor de \\(e/m\\) y su porcentaje de error, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Si alguno de tus datos vino del aparato virtual, dilo y da la semilla del instrumento.",
+"Your prelab answers, the data table, the graph with its fit, your value of \\(e/m\\) and percent error, and answers to the questions. If any of your data came from the virtual apparatus, say so and give the instrument seed.":
+  "Tus respuestas previas al laboratorio, la tabla de datos, la gráfica con su ajuste, tu valor de \\(e/m\\) y su porcentaje de error, y las respuestas a las preguntas. Si alguno de tus datos vino del aparato virtual, dilo y da la semilla del instrumento.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnetic field at the center of the coils":
   "Campo magnético en el centro de las bobinas",
 "Magnetic force on an electron":

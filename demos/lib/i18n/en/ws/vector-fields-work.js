@@ -67,9 +67,9 @@ VDI18N.add('en', 'ws/vector-fields-work', [
 "Compare the wire’s two circulations in Table {#} with your prediction in Before the lab {#}. The curl of B is zero everywhere the field is defined, yet one loop gives {#}π. Explain why Green’s theorem does not apply to that loop, and how the result is Ampère’s law, \\(\\oint \\vec B\\cdot d\\vec r = \\mu_0 I\\).",
 "Friction does negative work around any closed loop, yet it cannot be drawn as a vector field F(x, y). Why not, and why does that alone keep friction from having a potential energy?",
 "A student claims the swirl force has a potential energy U(x, y). Use one number from Table {#} to show that no such U can exist.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo’s numbers are not measurements: the same settings give the same digits every time. The derivatives are exact formulas and the line integrals are accurate to about nine significant figures, so a difference between two paths in the third or fourth figure would be real, not rounding. Say how close the gravity values in Table {#} are to each other, and whether that settles which force is conservative.",
-"Before the lab answers, the two data tables, the readings you wrote down in step E, and your answers to the Analysis and Questions (and to Uncertainty, if assigned). Say that the data are computed by the demo, not measured.",
+"Before the lab answers, the two data tables, the readings you wrote down in step E, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Column E, row {#}",
 "Heading of column E",
 "Vector Fields, Work and Curl"

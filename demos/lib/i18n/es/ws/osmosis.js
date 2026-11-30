@@ -196,14 +196,12 @@ VDI18N.add('es', 'ws/osmosis', {
   "Tu predicción (Antes del laboratorio {#}) contra lo que viste en la Parte {#}, paso {#}: ¿cuál era el volumen de la célula cuando reventó, y por qué no pudo hincharse más? Explícalo con el área de la membrana y el mayor volumen que esa área puede contener.",
 "Intravenous drips use {#} % saline. Using your Table {#}, explain what would happen to red cells if a drip were pure water, and what if it were {#} % saline.":
   "Los sueros intravenosos usan solución salina al {#} %. Con tu Tabla {#}, explica qué les pasaría a los glóbulos rojos si un suero fuera agua pura, y qué si fuera solución salina al {#} %.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The molecules in Part {#} are simulated, {#} of them, so \\(x_\\text{rms}^2\\) scatters by a few percent about \\(2Dt\\); your readings also share the same molecules, so they scatter together. From the standard error of your slope, how well does your \\(D\\) agree with the demo’s value? In Part {#} each piston reading is up to one step ({#} kPa) above the true osmotic pressure. Explain why that moves the intercept of your line but hardly changes its slope.":
-  "Las moléculas de la Parte {#} son simuladas, {#} en total, así que \\(x_\\text{rms}^2\\) se dispersa unos pocos por ciento alrededor de \\(2Dt\\); además tus lecturas comparten las mismas moléculas, así que se dispersan juntas. A partir del error estándar de tu pendiente, ¿qué tan bien concuerda tu \\(D\\) con el valor de la demo? En la Parte {#} cada lectura del pistón está hasta un paso ({#} kPa) por encima de la presión osmótica verdadera. Explica por qué eso mueve la ordenada al origen de tu recta pero casi no cambia su pendiente.",
-"Give each slope and intercept from your fits with its standard error, for glucose and hemoglobin in Part {#}, for sugar in Part {#}, and for the cell volume line in Part {#}, and say whether each intercept is zero within its standard error and whether \\(R\\) agrees with {#} J/(mol·K) within its standard error.":
-  "Da cada pendiente y ordenada al origen de tus ajustes con su error estándar, para la glucosa y la hemoglobina en la Parte {#}, para el azúcar en la Parte {#} y para la recta del volumen de la célula en la Parte {#}, y di si cada ordenada al origen es cero dentro de su error estándar y si \\(R\\) concuerda con {#} J/(mol·K) dentro de su error estándar.",
-"Your answers to Before the lab, the three Data tables with their graphs and fits, your answers to Analysis and Questions (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.":
-  "Tus respuestas a Antes del laboratorio, las tres tablas de datos con sus gráficas y ajustes, y tus respuestas a Análisis y Preguntas (y a Incertidumbre, si se asigna). Indica que tus datos vienen del aparato simulado.",
+"Your answers to Before the lab, the three Data tables with their graphs and fits, your answers to Analysis and Questions. Say that your data came from the simulated apparatus.":
+  "Tus respuestas a Antes del laboratorio, las tres tablas de datos con sus gráficas y ajustes, y tus respuestas a Análisis y Preguntas. Indica que tus datos vienen del aparato simulado.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Diffusion constant of the molecule in its medium":
   "Constante de difusión de la molécula en su medio",
 "glucose in water {#} × {#}⁻¹⁰ m²/s (Table {#})":

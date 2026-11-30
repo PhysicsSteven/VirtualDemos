@@ -88,10 +88,6 @@ No hazards in the virtual lab. In a real proton beam room, nobody stays in the r
 1. Fill in the Bragg curves table. How does $$R_{80}$$ compare with the CSDA range? How do the entrance dose and the width $$R_{20} - R_{80}$$ change with energy? What does the No straggling peak depth tell you about where the end of range is compared with the peak?
 2. Fill in the Water equivalent thickness table and compare the measured $$t_w/t$$ with the relative stopping power at 150 MeV from Part 1. Why might they differ slightly?
 
-## Uncertainty
-
-The detector depth is read to 0.01 cm, so each depth found by stepping it is uncertain by about half a step; on the distal edge the dose changes by several percent per 0.01 cm, so the dose you read at the depth nearest a level also tells you how far from the level you are. The shift behind a slab is the difference of two $$R_{80}$$ readings, so its uncertainty is larger than one reading's. The model itself differs from PSTAR by less than 0.2 mm in range from 10 to 250 MeV; compare that with your other uncertainties.
-
 ## Questions
 
 1. Treatment plans often allow 3.5 % of the range plus 1 mm for range uncertainty. For a tumor whose distal edge is 20 cm deep, how many millimeters is that, and how does it compare with the distal falloff width $$R_{20} - R_{80}$$ you measured?
@@ -99,4 +95,4 @@ The detector depth is read to 0.01 cm, so each depth found by stepping it is unc
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs, the ranges, widths and water equivalent thicknesses with uncertainties and comparisons with PSTAR, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs, the ranges, widths and water equivalent thicknesses with comparisons with PSTAR, and answers to the questions. Identify simulated data.

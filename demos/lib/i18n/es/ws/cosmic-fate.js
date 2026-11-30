@@ -180,12 +180,12 @@ VDI18N.add('es', 'ws/cosmic-fate', {
   "Con tus propias palabras, explica la cadena desde “las supernovas lejanas se ven más débiles de lo esperado” hasta “la expansión se acelera”. Usa tus números de z = {#}.",
 "Look back at your prediction in Before the lab {#} and at the last row of your Four universes table. Was the closed universe doomed to a Big Crunch? Use your Back in time table (what happens to each density as the universe grows) to explain why more dark energy than our universe has makes a closed universe expand forever, and why the Big Crunch universe falls back.":
   "Revisa tu predicción del Antes del laboratorio {#} y la última fila de tu tabla Cuatro universos. ¿Estaba condenado el universo cerrado a un Gran Colapso? Usa tu tabla Hacia atrás en el tiempo (qué pasa con cada densidad a medida que crece el universo) para explicar por qué más energía oscura que la de nuestro universo hace que un universo cerrado se expanda para siempre, y por qué el universo del Gran Colapso vuelve a juntarse.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"By how many percent does your slope differ from Planck’s \\(\\Omega_m\\) = {#}? Which reading has the most say in the slope of your line, and why? Give the slope and the intercept with their standard errors.":
-  "¿En qué porcentaje difiere tu pendiente del \\(\\Omega_m\\) = {#} de Planck? ¿Qué lectura pesa más en la pendiente de tu recta, y por qué? Da la pendiente y la ordenada al origen con sus errores estándar.",
-"Prelab answers, the three tables with the graph, its slope and intercept, and answers to the analysis and the questions (and to Uncertainty, if assigned). Identify simulated data: the expansion readings come from a model; the supernova points in the demo are real measurements.":
-  "Respuestas previas, las tres tablas con la gráfica, su pendiente y ordenada al origen, y las respuestas del análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: las lecturas de la expansión vienen de un modelo; los puntos de supernovas en la demo son mediciones reales.",
+"Prelab answers, the three tables with the graph, its slope and intercept, and answers to the analysis and the questions. Identify simulated data: the expansion readings come from a model; the supernova points in the demo are real measurements.":
+  "Respuestas previas, las tres tablas con la gráfica, su pendiente y ordenada al origen, y las respuestas del análisis y de las preguntas. Identifica los datos simulados: las lecturas de la expansión vienen de un modelo; los puntos de supernovas en la demo son mediciones reales.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Hubble constant: the Hubble parameter today":
   "Constante de Hubble: el parámetro de Hubble hoy",
 "Dark energy today as a share of the critical density":

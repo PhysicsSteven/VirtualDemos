@@ -176,14 +176,12 @@ VDI18N.add('es', 'ws/star-formation', {
   "Con tus propias palabras, ¿por qué una enana café nunca puede volverse estrella, aunque esperes muchísimo tiempo?",
 "Look back at your prediction in Before the lab {#}. In Part {#}, what did the {#} K core do, and what did the {#} K core do? Use the pressures and the values of \\(M/M_J\\) you recorded to explain why heating a cloud works against its collapse, and say whether your prediction held up. Table {#} shows how quickly it happens: at which temperature does pressure already win?":
   "Revisa tu predicción de Antes del laboratorio {#}. En la Parte {#}, ¿qué hizo el núcleo de {#} K, y qué hizo el núcleo de {#} K? Usa las presiones y los valores de \\(M/M_J\\) que registraste para explicar por qué calentar una nube va en contra de su colapso, e indica si tu predicción se cumplió. La Tabla {#} muestra qué tan pronto pasa: ¿a qué temperatura ya gana la presión?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Detailed models of the lightest stars put the dividing line at {#} \\(M_\\odot\\). By how many percent does the demo’s lightest star at {#} million K differ from that? The lesson’s round number, {#} \\(M_\\odot\\), is {#} Jupiters if Jupiter is taken as {#}/{#} of the Sun. By how many percent does that differ from your answer in Analysis {#}?":
-  "Los modelos detallados de las estrellas más ligeras ponen la línea divisoria en {#} \\(M_\\odot\\). ¿En qué porcentaje difiere de eso la estrella más ligera de la demo a {#} millones de K? El número redondo de la clase, {#} \\(M_\\odot\\), son {#} Júpiters si se toma Júpiter como {#}/{#} del Sol. ¿En qué porcentaje difiere eso de tu respuesta del Análisis {#}?",
-"Give the intercept of the Jeans mass line in Analysis {#} with its standard error, and say whether it is zero within that error.":
-  "Da la ordenada al origen de la recta de la masa de Jeans del Análisis {#} con su error estándar, y di si es cero dentro de ese error.",
-"Answers to Before the lab, the three tables with the graph and its slope, the readouts and sentences you wrote in Parts {#} and {#}, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated.":
-  "Respuestas de Antes del laboratorio, las tres tablas con la gráfica y su pendiente, las lecturas y oraciones que escribiste en las Partes {#} y {#}, y tus respuestas de Análisis y Preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"Answers to Before the lab, the three tables with the graph and its slope, the readouts and sentences you wrote in Parts {#} and {#}, and your answers to Analysis and Questions. Identify simulated data: every reading in this lab is simulated.":
+  "Respuestas de Antes del laboratorio, las tres tablas con la gráfica y su pendiente, las lecturas y oraciones que escribiste en las Partes {#} y {#}, y tus respuestas de Análisis y Preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Size of the core now, across":
   "Tamaño del núcleo ahora, de lado a lado",
 "Size of the core before the collapse, across":

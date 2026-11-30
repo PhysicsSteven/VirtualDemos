@@ -126,12 +126,12 @@ VDI18N.add('es', 'ws/rotation-curves', {
   "Una galaxia de disco inclinada un ángulo \\(i\\) desde la vista de frente muestra corrimientos Doppler de solo \\(v \\sin i\\). ¿Qué obtendrías para la masa de una galaxia si olvidaras corregir una inclinación de {#}°?",
 "Now settle your row of stars from Before the lab {#} with the orbital periods at {#} kpc and {#} kpc in your Milky Way data: how far around has the star at {#} kpc gone when the Sun has made one full orbit? A flat rotation curve does not mean the galaxy turns like a solid wheel. Explain the difference.":
   "Ahora resuelve tu fila de estrellas de Antes del laboratorio {#} con los periodos orbitales a {#} kpc y {#} kpc en tus datos de la Vía Láctea: ¿cuánto ha avanzado la estrella a {#} kpc cuando el Sol ha dado una órbita completa? Una curva de rotación plana no significa que la galaxia gire como una rueda sólida. Explica la diferencia.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model’s numbers are exact; the uncertainty is in the method. \\(M = v^2r/G\\) assumes a spherical mass, but the stars and gas are in a flat disk, which pulls harder in its own plane than a sphere of the same mass: the formula then overestimates the mass, by up to about {#}% near three scale lengths. Real speeds are also measured with scatter: the Milky Way circles shown are a fit with an uncertainty of a few km/s. Which of these effects could change your answer to Analysis {#} by more than a factor of {#}? Give the standard errors of the fitted slopes in Analysis {#} and {#}.":
-  "Los números del modelo son exactos; la incertidumbre está en el método. \\(M = v^2r/G\\) supone una masa esférica, pero las estrellas y el gas están en un disco plano, que jala con más fuerza en su propio plano que una esfera de la misma masa: la fórmula entonces sobrestima la masa, hasta cerca de {#}% a unas tres longitudes de escala. Las rapideces reales también se miden con dispersión: los círculos de la Vía Láctea que se muestran son un ajuste con una incertidumbre de unos pocos km/s. ¿Cuál de estos efectos podría cambiar tu respuesta del Análisis {#} en más de un factor de {#}? Da los errores estándar de las pendientes ajustadas de los Análisis {#} y {#}.",
-"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Mass inside radius r":
   "Masa dentro del radio r",
 "Frequency (Δf: the Doppler shift)":

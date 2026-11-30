@@ -142,14 +142,12 @@ VDI18N.add('es', 'ws/cepheid-photometry', {
   "¿Qué le haría a la curva de luz una estrella de comparación que fuera ligeramente variable?",
 "How did your choice in Before the lab {#} compare with Part {#}? Use the variance \\(\\sigma^2 = N + n_{\\text{pix}}(\\text{sky} + 5^2)\\) from Photon noise to explain where the best radius falls, and explain what V itself did as the radius grew.":
   "¿Cómo se comparó tu elección de Antes del laboratorio {#} con la Parte {#}? Usa la varianza \\(\\sigma^2 = N + n_{\\text{pix}}(\\text{sky} + 5^2)\\) de Ruido de fotones para explicar dónde cae el mejor radio, y explica qué hizo V misma al crecer el radio.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Compare the scatter of your V points about the fitted curve with the uncertainties \\(\\sigma_V\\) the demo gives. Remember that real Cepheids of one period also differ by about {#} mag in \\(M_V\\), the width of the instability strip, so one Cepheid gives the distance only to about {#}%.":
-  "Compara la dispersión de tus puntos de V alrededor de la curva ajustada con las incertidumbres \\(\\sigma_V\\) que da la demo. Recuerda que las cefeidas reales de un mismo periodo también difieren en unas {#} mag en \\(M_V\\), el ancho de la franja de inestabilidad, así que una sola cefeida da la distancia solo con una precisión de alrededor del {#} %.",
-"Give the period and the mean V from the sine fit with their uncertainties, and say whether the two periods from Analysis {#} agree within them.":
-  "Da el periodo y la V media del ajuste senoidal con sus incertidumbres, y di si los dos periodos del Análisis {#} coinciden dentro de ellas.",
-"Prelab answers, the table copies with their graphs and fits, the period and mean V, the distance to the Large Magellanic Cloud, the comparison of the aperture sizes, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data: the CCD images and the Cepheid’s light curve are simulated.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, el periodo y la V media, la distancia a la Gran Nube de Magallanes, la comparación de los tamaños de apertura, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: las imágenes CCD y la curva de luz de la cefeida son simuladas.",
+"Prelab answers, the table copies with their graphs and fits, the period and mean V, the distance to the Large Magellanic Cloud, the comparison of the aperture sizes, and answers to the questions. Identify simulated data: the CCD images and the Cepheid’s light curve are simulated.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, el periodo y la V media, la distancia a la Gran Nube de Magallanes, la comparación de los tamaños de apertura, y las respuestas a las preguntas. Identifica los datos simulados: las imágenes CCD y la curva de luz de la cefeida son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Absolute magnitude":
   "Magnitud absoluta",
 "Absolute V magnitude: the V magnitude seen from {#} pc":

@@ -72,9 +72,6 @@ The gap is the lowest p level minus the highest s level; a negative value means 
 1. Fill in the width, gap and $$\ln(w/1\ \text{eV})$$ columns from the levels in each reading. How many s levels does a chain of N atoms have? For the counting series, plot the width of the s levels against N. What does it approach?
 2. For N = 40, plot $$\ln(w/1\ \text{eV})$$ against $$d$$ and fit a straight line. Find $$\lambda$$ from the slope.
 3. For each number of electrons per atom in the filling series, say whether the chain is a metal or an insulator, and explain using the number of electrons each band can hold.
-## Uncertainty
-
-A chain of N atoms has a width $$4t\cos(\pi/(N + 1))$$, slightly less than $$4t$$. By what fraction does this reduce the width for N = 40? Does it change the slope you found in Analysis 2? Use the standard error of the slope to give $$\lambda$$ with its uncertainty.
 
 ## Questions
 
@@ -82,4 +79,4 @@ A chain of N atoms has a width $$4t\cos(\pi/(N + 1))$$, slightly less than $$4t$
 2. At 300 K, $$kT = 0.026$$ eV. The number of electrons excited across a gap is roughly proportional to $$e^{-E_g/2kT}$$. Using Table 9.4, by what factor does this differ between silicon (1.14 eV) and diamond (5.48 eV)? Why is one a semiconductor and the other an insulator?
 ## What to hand in
 
-Prelab answers, the data tables with the graphs of width against N, $$\ln w$$ against $$d$$, your value of $$\lambda$$ with its uncertainty, the filling results, and answers to the questions. Identify simulated data.
+Prelab answers, the data tables with the graphs of width against N, $$\ln w$$ against $$d$$, your value of $$\lambda$$, the filling results, and answers to the questions. Identify simulated data.

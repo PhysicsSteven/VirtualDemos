@@ -78,9 +78,6 @@ No hazards in the virtual lab.
 4. From $$B_0$$, find the moment of inertia of HCl in $$n = 0$$ and its bond length. Do the same for $$n = 1$$. By how much does the bond stretch?
 5. Estimate the band center $$\tilde\nu_0$$ from the lines either side of the gap, using your values of $$B_0$$ and $$B_1$$. Find the force constant of the bond.
 6. For each isotope pair, find the shift of the H³⁷Cl line below the H³⁵Cl line. Compare the absorbance ratio of the pairs with the abundances of ³⁵Cl (75.76 %) and ³⁷Cl (24.24 %).
-## Uncertainty
-
-The cursor locks to the top of each peak and reads to 0.01 cm⁻¹. Estimate the uncertainty in each spacing, and use the standard errors of your fits to give uncertainties for $$B_0$$, $$B_1$$, the bond length and the force constant. Does the width of the lines (the resolution) limit how well you can find their centers here?
 
 ## Questions
 
@@ -88,4 +85,4 @@ The cursor locks to the top of each peak and reads to 0.01 cm⁻¹. Estimate the
 2. Your isotope pairs give the shift directly: average it for R(0) and P(1), which straddle the band center, and set it beside your choice in Before the lab 1. Then predict the shift of the band center from the reduced masses, $$\tilde\nu_0\left(1 - \sqrt{\mu_{35}/\mu_{37} }\right)$$, and compare. Explain from the reduced mass why changing the chlorine's mass by 6 % moves the lines by the amount you measured.
 ## What to hand in
 
-Prelab answers, the table copies with your line names, $$m$$ and spacings, the two graphs, your values of $$B_0$$, $$B_1$$, the bond length, the band center and the force constant with uncertainties, the isotope comparison, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with your line names, $$m$$ and spacings, the two graphs, your values of $$B_0$$, $$B_1$$, the bond length, the band center and the force constant, the isotope comparison, and answers to the questions. Identify simulated data.

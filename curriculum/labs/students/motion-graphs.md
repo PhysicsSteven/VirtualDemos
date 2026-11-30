@@ -84,13 +84,6 @@ Add a copy of this table for each run (pressing **Clear** in the demo before the
 
 1. Side by side, how did the two cars' velocities compare? Give the two you read and set them against your answer to Before the lab 4. Use the slopes of the two $$x$$–$$t$$ lines to explain what being level says, and does not say, about the two velocities, and why the gap is largest exactly when the two velocities are equal.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Captured time and position are rounded to 0.01 s and 0.01 m. Estimate how those steps affect slopes, especially over short intervals. Use residuals and the spread from reasonable point selections; a small fit error does not include every source of error. Real measurements also involve detector calibration, sampling and drag. Repeating exact simulated points does not create independent random trials. Compare the residuals of your turning run fit with this position rounding, and give $$g$$ from the free fall fit with its uncertainty. In With calculus 2, say how large an error the 0.01 m rounding of the heights can put into each estimate.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -101,4 +94,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, labeled data and CSV files, fits and residuals, turning point and free fall results, stage area calculations and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, labeled data and CSV files, fits and residuals, turning point and free fall results, stage area calculations and answers to the questions (and to With calculus, if assigned). Identify simulated data.

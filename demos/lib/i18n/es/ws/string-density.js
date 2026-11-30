@@ -76,12 +76,12 @@ VDI18N.add('es', 'ws/string-density', {
   "¿Qué hace que un pico de resonancia tenga un ancho finito?",
 "The wavelength is \\(2L/n\\), so the wave speed is \\(v = 2Lf/n\\). Work it out from the \\(n\\) = {#} and \\(n\\) = {#} rows of your frequency scan. Was your answer to Before the lab {#} right? Use \\(f_n = (n/2L)\\sqrt{T/\\mu}\\) to explain what sets the speed of a wave on a string and why the frequency does not. Then name a physical change in a real string that would make the speed, and so the inferred density, depend on mode number.":
   "La longitud de onda es \\(2L/n\\), así que la rapidez de la onda es \\(v = 2Lf/n\\). Calcúlala a partir de las filas \\(n\\) = {#} y \\(n\\) = {#} de tu barrido de frecuencias. ¿Fue correcta tu respuesta a Antes del laboratorio {#}? Usa \\(f_n = (n/2L)\\sqrt{T/\\mu}\\) para explicar qué determina la rapidez de una onda en una cuerda y por qué no la determina la frecuencia. Luego nombra un cambio físico en una cuerda real que haría que la rapidez, y por lo tanto la densidad deducida, dependa del número de modo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Record the frequency adjustment and mass increments. The simulation’s set values are prescribed, not independent noisy measurements. For real equipment include the vibrating length measurement, mass calibration, pulley friction and uncertainty in locating resonance peaks. Do not turn adjustment increments into random error bars without justification. Give \\(\\mu\\) from each scan with its uncertainty from the standard error of the fit slope.":
-  "Registra el ajuste de frecuencia y los incrementos de masa. Los valores fijados en la simulación son prescritos, no mediciones independientes con ruido. Para equipo real incluye la medición de la longitud que vibra, la calibración de las masas, la fricción de la polea y la incertidumbre al localizar los picos de resonancia. No conviertas los incrementos de ajuste en barras de error aleatorio sin justificación. Da \\(\\mu\\) de cada barrido con su incertidumbre a partir del error estándar de la pendiente del ajuste.",
-"Prelab answers, separate data tables for both scans, plots with fits, two density estimates, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, tablas de datos separadas para ambos barridos, gráficas con ajustes, dos estimaciones de la densidad, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, separate data tables for both scans, plots with fits, two density estimates, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, tablas de datos separadas para ambos barridos, gráficas con ajustes, dos estimaciones de la densidad, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Length of the vibrating string":
   "Longitud de la cuerda que vibra",
 "Tension":

@@ -75,10 +75,6 @@ Fill in the last two columns yourself, with $$kT$$ and $$E_0$$ in keV.
 4. For the five pairs at the Sun's temperature, how does $$E_0$$ depend on the charges? Why do stars burn hydrogen long before they can burn carbon?
 5. Use your D + T readings to find by what factor $$\langle\sigma v\rangle$$ grows from $$1.57 \times 10^7$$ K to $$1.5 \times 10^8$$ K, and compare D + T with p + p at the same temperature.
 
-## Uncertainty
-
-The demo gives $$E_0$$ to 0.001 keV. Estimate the uncertainty in your slope from Analysis 1 by drawing the steepest and shallowest lines that fit your points, and say whether the difference from 2/3 is significant.
-
 ## Questions
 
 1. Fusion reactors use D + T at about $$10^8$$ K rather than p + p. Put the factor from Analysis 5 by which D + T beats p + p at $$1.57 \times 10^7$$ K next to your estimate in Before the lab 5. Can the lower barrier account for it? Compare $$3E_0/kT$$ for the two pairs: the height of the Gamow peak goes as $$e^{-3E_0/kT}$$. What else must make p + p so slow, and why is that slowness, several billion years for one proton in the Sun's core, good for life on Earth? End with two reasons from your data for burning D + T.

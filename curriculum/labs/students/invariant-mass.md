@@ -76,10 +76,6 @@ r₊ and r₋ are the radii of the positive and negative tracks. For the masses,
 3. Find the mean and standard deviation of the Λ⁰ masses and of the K⁰ masses. Compare each mean with the Particle Data Group values, 1115.68 MeV/c² and 497.61 MeV/c².
 4. For one V, find the momentum of the parent, $$\sqrt{p_+^2 + p_-^2 + 2p_+p_-\cos\theta}$$. Then find its speed and the time it took to fly from the end of the beam track to the V, in its own frame. (Measure the flight distance on the picture: the crosses are 10 cm apart.)
 
-## Uncertainty
-
-Use the spread of your three measurements of the practice event to estimate the uncertainty in each radius and in the angle. How large an uncertainty in the Λ⁰ mass does that give? Which measurement matters most? Is the scatter of your mystery Λ⁰ masses about what you expected?
-
 ## Questions
 
 1. Why do the two tracks of a V curve in opposite directions? Which way does a positive particle curve when the field points into the page?
@@ -89,4 +85,4 @@ Use the spread of your three measurements of the practice event to estimate the 
 
 ## What to hand in
 
-Prelab answers, the data table copies with your momenta and masses, the graph, your mean masses with their uncertainties, and answers to the questions. Identify simulated data.
+Prelab answers, the data table copies with your momenta and masses, the graph, your mean masses, and answers to the questions. Identify simulated data.

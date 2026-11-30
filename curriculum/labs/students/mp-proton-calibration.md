@@ -111,10 +111,6 @@ No hazards in the virtual lab. In a real treatment room, follow the center's pro
 3. The plan expects 1.000 Gy at $$z_{ref}$$. Is the machine's output consistent with that within your expanded uncertainty ($$k = 2$$)?
 4. From Part 3: by what percentage has the mystery machine's output drifted? Is the drift significant at $$k = 2$$? Which factors did you measure again in Part 3, and which did you carry over from Part 2?
 
-## Uncertainty
-
-Separate the uncertainty in Analysis 2 into what you could reduce with more readings or better instruments and what you could not.
-
 ## Questions
 
 1. The Bragg–Gray conditions require the cavity not to disturb the charged particle fluence. Why is that easier to meet for a Farmer chamber in a 150 MeV proton beam than in a low energy photon beam?
@@ -123,4 +119,4 @@ Separate the uncertainty in Analysis 2 into what you could reduce with more read
 
 ## What to hand in
 
-Prelab answers, both copies of the first Data table with their graphs, the calibration readings for Parts 2 and 3, the factor table, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.
+Prelab answers, both copies of the first Data table with their graphs, the calibration readings for Parts 2 and 3, the factor table, the answers to the analysis, and answers to the questions. Identify simulated data.

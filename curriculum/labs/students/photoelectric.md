@@ -75,10 +75,6 @@ Untick **Theory line and answers** (in the Layers fold) before you start. Every 
 2. Graph $$V_0$$ (vertical) against $$f$$ (horizontal) for cesium, from the first copy of the table. From the slope find Planck's constant $$h$$, and from the intercept the work function $$\phi$$ in eV.
 3. Do the same for zinc (second copy). Do the two metals give the same slope? Should they?
 
-## Uncertainty
-
-Each stopping voltage lies between the last voltage that gave a current and the first that gave none, 0.01 V apart. Estimate how this step limits the uncertainty of each $$V_0$$, and compare it with the scatter of your points about the line (the residuals). How does it limit your $$h$$?
-
 ## Questions
 
 1. Millikan set out in 1916 to disprove Einstein's equation and ended up measuring $$h$$ from it to within 0.5%. Why was the result so convincing?
@@ -86,4 +82,4 @@ Each stopping voltage lies between the last voltage that gave a current and the 
 
 ## What to hand in
 
-Prelab answers, the threshold, the table copies with their graphs and fits, $$h$$ and both work functions with uncertainties, the brightness comparison, and answers to the questions. Identify simulated data.
+Prelab answers, the threshold, the table copies with their graphs and fits, $$h$$ and both work functions, the brightness comparison, and answers to the questions. Identify simulated data.

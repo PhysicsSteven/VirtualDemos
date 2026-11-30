@@ -120,10 +120,6 @@ Table 4. The damped oscillation.
 4. For each row of Table 3, divide the last column (average − instantaneous) by h. What number do you get, and how is it related to the ball's acceleration? Use it to write the average velocity over [1 s, 1 s + h] as a formula in h, and check it against your answer to Before the lab 3.
 5. Look back at your prediction in Before the lab 4. Which rows of Table 4 have f″/f within 10 % of −16, and which are far off? What do the far off rows have in common (look at the size of f compared with f′)? Explain what you observed using ma = −kx − cv from Background: divide by m, and use two rows of Table 4 to find k/m and c/m. Check your values on a third row.
 
-## Uncertainty
-
-The demo's derivatives are exact: they come from the rules of calculus applied to the formula, and the readings are rounded to seven significant figures. The secant slopes in Table 3 are computed in double precision; at h = 0.0005 s they are still good to about twelve significant figures, far more than you record. Your sketches carry the real uncertainty in this lab: say how far (in x) your predicted zero crossings of f′ and f″ were from the true ones.
-
 ## Questions
 
 1. A car's position graph has a smooth peak at t = 4 s. What is its velocity at that moment, and what is the sign of its acceleration? Describe what the car is doing.

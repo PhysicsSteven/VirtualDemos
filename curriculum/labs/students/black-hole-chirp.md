@@ -106,13 +106,6 @@ Press **"Heavy pair, lower pitch"** again and press **Play**. Watch how high the
 2. The gravitational waves from GW170817 arrived 1.74 s before the gamma rays, after 130 million years. Use your Readouts table: if gravity were 0.1% slower than light, how late would the waves have been? What does the measured gap say about the speed of gravity?
 3. Return to your prediction in Before the lab 4. Using the Last stable orbit and Ringdown columns for GW150914 and the heavy pair, say whether the heavier pair ended higher or lower, by what factor, and how that factor compares with the ratio of their total masses. Explain it with the size of a black hole.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The frequencies are shown to 0.1 Hz (the ringdown to 1 Hz). For each row, multiply the last stable orbit frequency by M. By how many percent do your six products spread, and is that more or less than the rounding alone explains? Also report the slope and intercept of your fit with their uncertainties, and say whether the intercept is zero within its uncertainty.
-
 ## What to hand in
 
-Prelab answers, both tables with the graph, its slope and intercept, and answers to the analysis and the questions (and to Uncertainty, if assigned). Identify simulated data: every reading comes from the model in the demo.
+Prelab answers, both tables with the graph, its slope and intercept, and answers to the analysis and the questions. Identify simulated data: every reading comes from the model in the demo.

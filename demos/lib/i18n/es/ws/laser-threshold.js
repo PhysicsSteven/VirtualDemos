@@ -134,14 +134,16 @@ VDI18N.add('es', 'ws/laser-threshold', {
   "¿Cuál fue la salida por debajo del umbral? ¿De dónde viene esa luz?",
 "From the second table, find c from 2L × mode spacing for each L. How does the number of modes lasing change with L, and why?":
   "A partir de la segunda tabla, encuentra c a partir de 2L × separación entre modos para cada L. ¿Cómo cambia el número de modos que emiten láser con L, y por qué?",
-"The simulation has no noise, but a reading taken before the output settles is wrong; the demo records only once the output is within {#}% of its final value. Estimate the uncertainties of the slope and the threshold from each Nd:YAG fit. Say whether the measured slope efficiencies agree with the formula within those uncertainties, and why readings close to threshold would bend the line (spontaneous emission into the mode).":
-  "La simulación no tiene ruido, pero una lectura tomada antes de que la salida se estabilice es incorrecta; el demo registra solo cuando la salida está dentro de {#}% de su valor final. Estima las incertidumbres de la pendiente y del umbral a partir de cada ajuste de Nd:YAG. Di si las eficiencias de pendiente medidas concuerdan con la fórmula dentro de esas incertidumbres, y por qué las lecturas cercanas al umbral doblarían la recta (emisión espontánea hacia el modo).",
 "Real ruby lasers are pumped by a flash lamp in short pulses rather than run continuously. Use your threshold comparison to explain why.":
   "Los láseres de rubí reales se bombean con una lámpara de destello en pulsos cortos en lugar de funcionar de forma continua. Usa tu comparación de umbrales para explicar por qué.",
 "Your two Nd:YAG runs settle Before the lab {#}. Which mirror gave more output at {#} per second, and which at {#} per second? Explain what you found from the threshold and the slope efficiency of each mirror, and say what it means for choosing an output mirror.":
   "Tus dos corridas de Nd:YAG resuelven Antes del laboratorio {#}. ¿Cuál espejo dio más salida a {#} por segundo, y cuál a {#} por segundo? Explica lo que encontraste a partir del umbral y la eficiencia de pendiente de cada espejo, e indica qué significa para elegir un espejo de salida.",
-"Prelab answers, the three table copies, the graph and fit for each Nd:YAG run, the table of cavity modes, the slope efficiencies and thresholds with uncertainties and comparisons, your below threshold observations, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla, la gráfica y el ajuste de cada corrida de Nd:YAG, la tabla de modos de la cavidad, las eficiencias de pendiente y los umbrales con incertidumbres y comparaciones, tus observaciones por debajo del umbral y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the three table copies, the graph and fit for each Nd:YAG run, the table of cavity modes, the slope efficiencies and thresholds with comparisons, your below threshold observations, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla, la gráfica y el ajuste de cada corrida de Nd:YAG, la tabla de modos de la cavidad, las eficiencias de pendiente y los umbrales con comparaciones, tus observaciones por debajo del umbral y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Length of the cavity":
   "Longitud de la cavidad",
 "Threshold inversion":

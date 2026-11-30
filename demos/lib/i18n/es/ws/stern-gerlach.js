@@ -110,14 +110,16 @@ VDI18N.add('es', 'ws/stern-gerlach', {
   "Para el átomo misterioso, encuentra J a partir del número de manchas. Encuentra la separación entre manchas vecinas y, a partir de ella, el cambio en \\(\\mu_z\\) de un \\(m_J\\) al siguiente. Ese cambio es \\(g_J\\mu_\\mathrm{B}\\): encuentra \\(g_J\\).",
 "Use the mystery atom’s mass to name it. Look up its ground level in the NIST Atomic Spectra Database and check your J and \\(g_J\\) against it.":
   "Usa la masa del átomo misterioso para nombrarlo. Busca su nivel fundamental en la NIST Atomic Spectra Database y compara tus J y \\(g_J\\) con él.",
-"The beam has a height of {#} mm and every atom at one speed lands in the same place, so each spot is about as wide as the slit. Estimate how well you can set the cursor on a spot’s center, and carry that through to \\(\\mu_z\\) and \\(g_J\\). Without the selector, the spread of speeds smears the spots along z; say why that made the {#} experiment hard to measure precisely.":
-  "El haz tiene una altura de {#} mm y todos los átomos con una misma rapidez llegan al mismo lugar, así que cada mancha es más o menos tan ancha como la rendija. Estima qué tan bien puedes colocar el cursor en el centro de una mancha, y llévalo hasta \\(\\mu_z\\) y \\(g_J\\). Sin el selector, la dispersión de rapideces difumina las manchas a lo largo de z; di por qué eso hizo difícil medir con precisión el experimento de {#}.",
 "Why do Stern–Gerlach experiments use neutral atoms rather than free electrons? Think about the force a magnetic field puts on a moving charge.":
   "¿Por qué los experimentos de Stern–Gerlach usan átomos neutros en lugar de electrones libres? Piensa en la fuerza que un campo magnético ejerce sobre una carga en movimiento.",
 "Look back at Before the lab {#}. How far did the upper spot move between {#} and {#} T/m, how many spots were there, and how did the two peaks of the count compare? Explain what you saw with \\(F_z = \\mu_z\\,dB/dz\\) and the energies given in Before the lab {#}. The nucleus of silver also has a magnetic moment, about {#} times smaller than the electron’s: what would it do to the spots?":
   "Mira de nuevo Antes del laboratorio {#}. ¿Cuánto se movió la mancha superior entre {#} y {#} T/m, cuántas manchas había y cómo se compararon los dos picos del conteo? Explica lo que viste con \\(F_z = \\mu_z\\,dB/dz\\) y las energías dadas en Antes del laboratorio {#}. El núcleo de la plata también tiene un momento magnético, unas {#} veces menor que el del electrón: ¿qué le haría a las manchas?",
-"Prelab answers, your sketch of silver, the three table copies with their graphs and fits, \\(\\mu_z\\) for silver from both runs with uncertainties, J, \\(g_J\\) and the name of the mystery atom with your check against NIST, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, tu dibujo de la plata, las tres copias de la tabla con sus gráficas y ajustes, \\(\\mu_z\\) para la plata de ambas corridas con incertidumbres, J, \\(g_J\\) y el nombre del átomo misterioso con tu comprobación contra el NIST, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, your sketch of silver, the three table copies with their graphs and fits, \\(\\mu_z\\) for silver from both runs, J, \\(g_J\\) and the name of the mystery atom with your check against NIST, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, tu dibujo de la plata, las tres copias de la tabla con sus gráficas y ajustes, \\(\\mu_z\\) para la plata de ambas corridas, J, \\(g_J\\) y el nombre del átomo misterioso con tu comprobación contra el NIST, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnetic field (dB/dz: its gradient)":
   "Campo magnético (dB/dz: su gradiente)",
 "Force along z":

@@ -68,13 +68,6 @@ No hazards in the virtual lab.
 1. A cluster's turnoff is at 2 $$M_\odot$$. Use the lifetime fit to find its age. Why do astronomers date clusters this way, rather than single stars?
 2. Look at the 13 Gyr row of your table. How many stars were still on the main sequence, and what turnoff mass did the demo give? Set that beside your number in Before the lab 3, and explain the count from the lifetime fit and how many stars are born at each mass.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The cluster readings are exact counts from a random sample of 1000 stars, so each count $$N$$ has a random scatter of about $$\sqrt{N}$$. Estimate that scatter for your smallest count of stars that have left the main sequence, and use it to judge how well your slope in Analysis 1 fixes $$x$$. The lifetime fit describes typical stars, so the turnoff check in Analysis 2 is a check of the demo's model, not of real clusters. Give your value of $$x$$ with its uncertainty from the slope, and say whether it agrees with Salpeter's value within that uncertainty.
-
 ## What to hand in
 
-Prelab answers, the table copy with its graph and fit, your value of $$x$$, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the table copy with its graph and fit, your value of $$x$$, and answers to the questions. Identify simulated data.

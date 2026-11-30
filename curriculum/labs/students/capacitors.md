@@ -85,13 +85,6 @@ Use a separate copy for each scan. Fill in the last column yourself for the two 
 
 1. Which capacitor in your series network had the largest voltage, and was that your answer to Before the lab 4? Use $$Q = CV$$ and the charge on each capacitor to explain why.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Include plate area and gap resolution in the capacitance comparison. A small gap error can dominate $$C$$. For real plates, fringing and misalignment can shift the slope. The virtual model is ideal; captured rounding and setting resolution are not random instrumental noise. State which values you measured and which you calculated. Give the inferred $$\epsilon_0$$ and $$\kappa$$ with their uncertainty.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -102,4 +95,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, settings and CSV, the geometry/dielectric graphs, inferred $$\epsilon_0$$ and $$\kappa$$, network calculations, energy interpretation, and the answer to the question (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, settings and CSV, the geometry/dielectric graphs, inferred $$\epsilon_0$$ and $$\kappa$$, network calculations, energy interpretation, and the answer to the question (and to With calculus, if assigned). Identify simulated data.

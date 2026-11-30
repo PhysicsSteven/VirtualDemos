@@ -126,10 +126,6 @@ Table 4. The force plate readings.
 5. Check the trapezoid impulse in Table 2 by hand from Table 4: add the eleven readings with the trapezoid weights. Why do the trapezoid and left sums agree exactly for this table?
 6. Your two trapezoid impulses use steps of 1 ms and 2 ms. Since the trapezoid rule is second order, the better estimate is $$J \approx (4J_{1\,\text{ms}} - J_{2\,\text{ms}})/3$$. Find it, and the speed it gives the 0.43 kg ball of Before the lab 4.
 
-## Uncertainty
-
-The demo's numbers are computed, not measured: the same settings give the same digits every time. Your observed orders differ from 1, 2, 2 and 4 only because the error is not yet a single power of 1/n at small n; that difference shrinks as n grows. At large n rounding sets a floor near $$10^{-13}$$ of the integral, which Simpson's rule reaches first. For the table, the uncertainty is the unknown force between readings: estimate it from the difference between your 1 ms and 2 ms trapezoid impulses, and say how many significant figures of J you trust.
-
 ## Questions
 
 1. The midpoint sum uses one function value per piece, the same as the left sum, yet its error falls as $$1/n^2$$. Explain from a sketch why the errors on the two halves of a midpoint rectangle nearly cancel.

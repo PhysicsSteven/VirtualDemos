@@ -140,12 +140,12 @@ VDI18N.add('es', 'ws/black-holes-near', {
   "M87* tiene una masa de \\(6.5\\times10^9\\ M_\\odot\\) y está a {#} Mpc. Encuentra el diámetro angular de su sombra vista desde la Tierra, \\(2b_c/D\\), en microsegundos de arco, y compáralo con el anillo de {#} µas que obtuvo en imagen el Event Horizon Telescope en {#}. ¿Por qué la sombra es {#} veces más ancha que el horizonte?",
 "Find the \\(10^6\\) \\(M_\\odot\\) reading in your mass series. How did your guess in Before the lab {#} hold up? Explain, from where the horizon sits for a large mass and how the stretch depends on \\(r\\), why the size of the hole decides what a falling person feels there. Sagittarius A* has \\(4.3\\times10^6\\ M_\\odot\\): would a person falling into it be pulled apart before or after crossing the horizon?":
   "Encuentra la lectura de \\(10^6\\) \\(M_\\odot\\) en tu serie de masas. ¿Cómo resultó tu conjetura de Antes del laboratorio {#}? Explica, a partir de dónde queda el horizonte para una masa grande y de cómo depende el estiramiento de \\(r\\), por qué el tamaño del agujero decide lo que siente una persona que cae ahí. Sagitario A* tiene \\(4.3\\times10^6\\ M_\\odot\\): ¿una persona que cayera en él sería desgarrada antes o después de cruzar el horizonte?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s readings are exact values of its model, shown to six significant figures, so the scatter about your lines is tiny: report each slope with its standard error. A real shadow is not exact. Suppose each shadow radius were measured to {#}%. How well would the slope of your graph, and so \\(b_c\\), be known?":
-  "Las lecturas de la demo son valores exactos de su modelo, mostrados con seis cifras significativas, así que la dispersión alrededor de tus rectas es diminuta: reporta cada pendiente con su error estándar. Una sombra real no es exacta. Supón que cada radio de la sombra se midiera con {#} %. ¿Qué tan bien se conocería la pendiente de tu gráfica, y por tanto \\(b_c\\)?",
-"Prelab answers, the table copies with their graphs and fits, your values of \\(r_s\\), the black hole’s mass and \\(b_c\\), and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, tus valores de \\(r_s\\), la masa del agujero negro y \\(b_c\\), y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, your values of \\(r_s\\), the black hole’s mass and \\(b_c\\), and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, tus valores de \\(r_s\\), la masa del agujero negro y \\(b_c\\), y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnification":
   "Magnificación",
 "Distance to the black hole":

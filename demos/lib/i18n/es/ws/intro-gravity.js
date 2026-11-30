@@ -92,14 +92,12 @@ VDI18N.add('es', 'ws/intro-gravity', {
   "La Luna está a {#} km del centro de la Tierra, unos {#} radios terrestres. Usa la ley del inverso del cuadrado para encontrar la gravedad de la Tierra a la distancia de la Luna. Newton comparó esto con qué tan rápido se curva la Luna alrededor de la Tierra cada mes y encontró que coinciden: la misma gravedad que hace caer una manzana mantiene a la Luna en su órbita.",
 "Mars has {#} times Earth’s mass and {#} times its radius. Gravity at a planet’s surface goes as its mass divided by its radius squared. Predict Mars’s surface gravity as a fraction of Earth’s, then compare with your measured readings.":
   "Marte tiene {#} veces la masa de la Tierra y {#} veces su radio. La gravedad en la superficie de un planeta va como su masa dividida entre su radio al cuadrado. Predice la gravedad superficial de Marte como fracción de la de la Tierra, y luego compárala con tus lecturas medidas.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes its readouts from Newton’s law, so a repeated reading gives the same numbers. At sea level on Earth, compare the demo’s scale reading at the equator with its Real Earth at sea level (WGS {#}) readout. What does the demo leave out that could explain the difference?":
-  "La demo calcula sus lecturas con la ley de Newton, así que una lectura repetida da los mismos números. Al nivel del mar en la Tierra, compara la lectura de la báscula de la demo en el ecuador con su lectura Tierra real al nivel del mar (WGS {#}). ¿Qué deja fuera la demo que podría explicar la diferencia?",
-"For the graph of gravity alone against \\((6.371 / r)^2\\), give the slope and intercept with their standard errors.":
-  "Para la gráfica de la gravedad sola contra \\((6.371 / r)^2\\), da la pendiente y la ordenada al origen con sus errores estándar.",
-"Prelab answers, the two table copies and the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las dos copias de la tabla y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies and the graph, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las dos copias de la tabla y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Weight, the force of gravity on you":
   "Peso, la fuerza de gravedad sobre ti",
 "Local gravity":

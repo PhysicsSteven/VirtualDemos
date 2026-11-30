@@ -134,12 +134,12 @@ VDI18N.add('es', 'ws/vector-fields-work', {
   "La fricción hace trabajo negativo alrededor de cualquier lazo cerrado, y sin embargo no se puede dibujar como un campo vectorial F(x, y). ¿Por qué no, y por qué eso basta para que la fricción no tenga energía potencial?",
 "A student claims the swirl force has a potential energy U(x, y). Use one number from Table {#} to show that no such U can exist.":
   "Un estudiante afirma que la fuerza de remolino tiene una energía potencial U(x, y). Usa un número de la Tabla {#} para mostrar que no puede existir tal U.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s numbers are not measurements: the same settings give the same digits every time. The derivatives are exact formulas and the line integrals are accurate to about nine significant figures, so a difference between two paths in the third or fourth figure would be real, not rounding. Say how close the gravity values in Table {#} are to each other, and whether that settles which force is conservative.":
-  "Los números de la demostración no son mediciones: los mismos ajustes dan las mismas cifras cada vez. Las derivadas son fórmulas exactas y las integrales de línea tienen unas nueve cifras significativas, así que una diferencia entre dos trayectorias en la tercera o cuarta cifra sería real, no de redondeo. Di qué tan cerca están entre sí los valores de la gravedad en la Tabla {#}, y si eso decide qué fuerza es conservativa.",
-"Before the lab answers, the two data tables, the readings you wrote down in step E, and your answers to the Analysis and Questions (and to Uncertainty, if assigned). Say that the data are computed by the demo, not measured.":
-  "Las respuestas de Antes del laboratorio, las dos tablas de datos, las lecturas que anotaste en el paso E y tus respuestas al Análisis y a las Preguntas (y de Incertidumbre, si se asigna). Indica que los datos los calcula la demostración; no son mediciones.",
+"Before the lab answers, the two data tables, the readings you wrote down in step E, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.":
+  "Las respuestas de Antes del laboratorio, las dos tablas de datos, las lecturas que anotaste en el paso E y tus respuestas al Análisis y a las Preguntas. Indica que los datos los calcula la demostración; no son mediciones.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Column E, row {#}":
   "Columna E, fila {#}",
 "Heading of column E":

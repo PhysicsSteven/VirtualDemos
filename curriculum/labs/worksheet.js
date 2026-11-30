@@ -478,12 +478,12 @@
     'decay-chains': { demo: 'Radioactive Decay (chains)', cols: ['row', (r) => `${r.setup}, N₀ = ${r.N0}, t in ${r.unit}`, 't', 'parent', 'daughter', 'stable', null, null] },
     /* Reading | Nuclide | Z | N | A | Mass excess Δ (MeV) | B (MeV) | B/A (MeV) | B/A liquid drop (MeV) */
     'binding-energy': { demo: 'Nuclear Binding Energy', cols: ['row', 'nuclide', 'Z', 'N', 'A', 'dm_MeV', 'B_MeV', 'BA_MeV', 'BA_ldm_MeV'] },
-    /* Reading | Source | Centroid (channel) | Centroid uncertainty (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) */
-    'gamma-spectroscopy': { demo: 'Gamma Spectroscopy', cols: ['row', 'source', 'centroid_ch', 'centroid_unc', null, 'net', 'fwhm_ch', 'E_keV'] },
-    /* Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | Rate uncertainty (1/s) | ln R | 1/√R (√s) */
-    'gamma-absorption': { demo: 'Gamma Spectroscopy (absorption)', cols: ['row', 'd_cm', 'absorber', 'x_g_cm2', 'live_s', 'net', 'rate_per_s', 'rate_unc', null, null] },
-    /* Reading | Galaxy | Distance indicator | Calibration a, M (mag) | Distance d (Mpc) | Distance uncertainty (%) | Your redshift z | Recession velocity v = cz (km/s) */
-    'hubble-law': { demo: 'Cosmic Distance Ladder', cols: ['row', 'galaxy', 'indicator', (r) => `a = ${r.a}, M = ${r.M_Ia}`.replace(/-/g, '−'), 'd_Mpc', 'd_unc_pct', 'z_comb', null] },
+    /* Reading | Source | Centroid (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) */
+    'gamma-spectroscopy': { demo: 'Gamma Spectroscopy', cols: ['row', 'source', 'centroid_ch', null, 'net', 'fwhm_ch', 'E_keV'] },
+    /* Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | ln R | 1/√R (√s) */
+    'gamma-absorption': { demo: 'Gamma Spectroscopy (absorption)', cols: ['row', 'd_cm', 'absorber', 'x_g_cm2', 'live_s', 'net', 'rate_per_s', null, null] },
+    /* Reading | Galaxy | Distance indicator | Calibration a, M (mag) | Distance d (Mpc) | Your redshift z | Recession velocity v = cz (km/s) */
+    'hubble-law': { demo: 'Cosmic Distance Ladder', cols: ['row', 'galaxy', 'indicator', (r) => `a = ${r.a}, M = ${r.M_Ia}`.replace(/-/g, '−'), 'd_Mpc', 'z_comb', null] },
     /* Reading | Molecule and state | Separation r (nm) | Energy U (eV) | 1/r (1/nm) */
     'molecular-bonds': { demo: 'Molecules: Bonds and Spectra (Ionic and Covalent bond)', cols: ['row', 'molecule', 'r_nm', 'U_eV', null] },
     /* Reading | Wavenumber (cm⁻¹) | Relative absorbance | Line | m | Spacing to the next line (cm⁻¹) */
@@ -512,7 +512,7 @@
     /* Reading | Reaction | Mass before (u) | Mass after (u) | Projectile K (MeV) | Products K (MeV) | Allowed? | Q from masses (MeV) | K after − K before (MeV) */
     'nuclear-reactions': { demo: 'Nuclear Reactions, Fission and Fusion (Reactions)', cols: ['row', 'reaction', 'M_in_u', 'M_out_u', 'K_MeV', 'K_out_MeV', 'allowed', null, null] },
     /* Reading | Material | Radius R (cm) | Mass M (kg) | Generations | k | Uncertainty in k | Leaked (%) */
-    'critical-mass': { demo: 'Nuclear Reactions, Fission and Fusion (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'k_err', 'leak_pct'] },
+    'critical-mass': { demo: 'Nuclear Reactions, Fission and Fusion (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'leak_pct'] },
     /* Reading | Nuclei | T (million K) | kT (keV) | Gamow peak E₀ (keV) | Peak width (keV) | Barrier (keV) | ⟨σv⟩ (cm³/s) | ln kT | ln E₀ */
     'fusion-gamow': { demo: 'Nuclear Reactions, Fission and Fusion (Fusion)', cols: ['row', 'pair', 'T_MK', 'kT_keV', 'E0_keV', 'fwhm_keV', 'VC_keV', 'sigv_cm3_s', null, null] },
     /* Reading | Source | Activity (MBq) | Distance r (m) | Shield | Thickness x (cm) | Dose rate (µSv/h) | 1/r² (1/m²) | ln(dose rate) */
@@ -647,9 +647,9 @@
   ENABLED.push('main-sequence-fitting', 'cepheid-photometry', 'galactic-habitable-zone', 'eclipsing-binary');
   Object.assign(FROM_DEMO, {
     /* Reading | Cluster | Shift m − M | d for this shift (pc) | Stars in the fit | Mean offset | Mean square offset; star readings go to the second table:
-       Reading | Star | Type | V | B − V | Mean M | Spread of M | Nearby stars | m − M | Spectroscopic d (pc) | Uncertainty (%) | Parallax d (pc) | Ratio */
+       Reading | Star | Type | V | B − V | Mean M | Spread of M | Nearby stars | m − M | Spectroscopic d (pc) | Parallax d (pc) | Ratio */
     'main-sequence-fitting': { demo: 'Cosmic Distance Ladder', cols: ['row', 'cluster', 'shift', 'd_pc', 'n', 'mean_mag', 'ms_mag2'],
-      alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.rung === 'Spectroscopic parallax'), cols: ['row', 'star', 'spect', 'V', 'B_V', 'M_cal', 'M_sd', 'n_cal', 'mu', 'd_spec_pc', 'd_unc_pct', 'd_hip_pc', 'ratio'] }] },
+      alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.rung === 'Spectroscopic parallax'), cols: ['row', 'star', 'spect', 'V', 'B_V', 'M_cal', 'M_sd', 'n_cal', 'mu', 'd_spec_pc', 'd_hip_pc', 'ratio'] }] },
     /* Reading | Night | t (d) | Comparison | V_C | N_V | N_C | Δm | V | σ_V | Raw | Seeing (px); one night at several apertures goes to the second table:
        Reading | Radius (px) | N_V | N_C | Δm | V | σ_V */
     'cepheid-photometry': { demo: 'Cosmic Distance Ladder', cols: ['row', 'night', 't_d', 'comp', 'V_comp', 'N_V', 'N_C', 'dm', 'V', 'sigma', 'raw', 'seeing_px'],
@@ -2388,11 +2388,29 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     if (!S || typeof S !== 'object') return;
     WHO.forEach(([k]) => who[k].wsSet((S.student || {})[k] || ''));
     received = S.received || null;
-    const warn = [];
+    leftovers = [];
+    const warn = [], tableLeft = [];
+    /* A worksheet that lost a table or a column since the save (Steve 2026-11-30: the Uncertainty tables and columns went): a saved
+       table goes to the page table with the same columns when the one in its place differs, and its cells go by column name when
+       the columns changed but most names still match; a cell whose column is gone is kept with the unplaced answers. */
+    const key = (c) => (c || []).join('|'), usedT = new Set();
+    const pick = (st, ti) => {
+      if (tables[ti] && key(tables[ti].cols) === key(st.columns)) return tables[ti];
+      const same = tables.find((T, k) => !usedT.has(k) && k !== ti && key(T.cols) === key(st.columns));
+      return same || tables[ti];
+    };
     (S.tables || []).forEach((st, ti) => {
-      const T = tables[ti];
+      const T = pick(st, ti);
       if (!T) { (st.runs || []).forEach((r, ri) => leftTable(`Table ${ti + 1}, copy ${ri + 1}`, st.columns, r)); return; }
-      if ((st.columns || []).join('|') !== T.cols.join('|')) warn.push(T.heading);
+      usedT.add(tables.indexOf(T));
+      const sc = st.columns || [];
+      let map = null;
+      if (key(sc) !== key(T.cols)) {
+        const m = sc.map((n) => T.cols.indexOf(n)), hits = m.filter((i) => i >= 0).length;
+        if (hits >= Math.max(2, Math.min(sc.length, T.cols.length) - 2)) map = (c) => (c < sc.length ? m[c] : T.cols.length + c - sc.length);
+        else warn.push(T.heading);
+      }
+      const lost = [];
       (st.runs || []).forEach((sr, ri) => {
         const R = T.runs[ri] || addRun(T);
         if (R.label) R.label.wsSet(sr.label || '');
@@ -2406,9 +2424,15 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
         R.notes.wsSet(sr.notes || '');
         (sr.rows || []).forEach((cells, i) => {
           const row = R.rows[i] || newRow(T, R);
-          (cells || []).forEach((v, c) => { if (v != null && v !== '') { if (row.cells[c]) row.cells[c].wsSet(v); else if (!(T.tpl[i] && T.tpl[i][c])) warn.push(T.heading); } });   /* a fixed cell's saved text is not a lost value */
+          (cells || []).forEach((v, c0) => {
+            if (v == null || v === '') return;
+            const c = map ? map(c0) : c0;
+            if (c < 0) { lost.push(`${sc[c0]}, row ${i + 1}${T.runs.length > 1 ? ', copy ' + (ri + 1) : ''}: ${v}`); return; }
+            if (row.cells[c]) row.cells[c].wsSet(v); else if (!(T.tpl[i] && T.tpl[i][c])) warn.push(T.heading);   /* a fixed cell's saved text is not a lost value */
+          });
         });
       });
+      if (lost.length) tableLeft.push({ q: `${T.heading}: ${VDI18N.t('columns no longer on the worksheet')}`, text: lost.join('\n') });
     });
     /* Answers: same place and same question first, then the same question moved, then the same place. */
     const saved = Object.entries(S.answers || {}).map(([key, a]) => ({ key, q: (a && a.q) || '', text: (a && a.text) || '' })).filter((a) => a.text);
@@ -2421,7 +2445,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     place((a, b) => a.key === b.key && a.q === b.q);
     place((a, b) => a.q && a.q === b.q);
     place((a, b) => a.key === b.key);
-    leftovers = (S.unplaced || []).concat(saved.filter((a) => !a.done).map((a) => ({ q: a.q, text: a.text })));
+    leftovers = (S.unplaced || []).concat(tableLeft, leftovers, saved.filter((a) => !a.done).map((a) => ({ q: a.q, text: a.text })));
     showLeftovers(warn);
   }
   function leftTable(name, cols, r) {

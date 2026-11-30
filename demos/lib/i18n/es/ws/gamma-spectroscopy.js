@@ -2,8 +2,6 @@
 VDI18N.add('es', 'ws/gamma-spectroscopy', {
 "Centroid (channel)":
   "Centroide (canal)",
-"Centroid uncertainty (channel)":
-  "Incertidumbre del centroide (canal)",
 "Known energy E (keV)":
   "Energía conocida E (keV)",
 "Net counts":
@@ -62,22 +60,18 @@ VDI18N.add('es', 'ws/gamma-spectroscopy', {
   "<span>B</span>Fuente",
 "<span>C</span>Centroid (channel)":
   "<span>C</span>Centroide (canal)",
-"<span>D</span>Centroid uncertainty (channel)":
-  "<span>D</span>Incertidumbre del centroide (canal)",
-"<span>E</span>Known energy E (keV)":
-  "<span>E</span>Energía conocida E (keV)",
-"<span>F</span>Net counts":
-  "<span>F</span>Cuentas netas",
-"<span>G</span>FWHM (channel)":
-  "<span>G</span>FWHM (canal)",
-"<span>H</span>Energy from the demo’s calibration (keV)":
-  "<span>H</span>Energía según la calibración de la demo (keV)",
+"<span>D</span>Known energy E (keV)":
+  "<span>D</span>Energía conocida E (keV)",
+"<span>E</span>Net counts":
+  "<span>E</span>Cuentas netas",
+"<span>F</span>FWHM (channel)":
+  "<span>F</span>FWHM (canal)",
+"<span>G</span>Energy from the demo’s calibration (keV)":
+  "<span>G</span>Energía según la calibración de la demo (keV)",
 "Source, row {#}":
   "Fuente, fila {#}",
 "Centroid (channel), row {#}":
   "Centroide (canal), fila {#}",
-"Centroid uncertainty (channel), row {#}":
-  "Incertidumbre del centroide (canal), fila {#}",
 "Known energy E (keV), row {#}":
   "Energía conocida E (keV), fila {#}",
 "Net counts, row {#}":
@@ -94,14 +88,16 @@ VDI18N.add('es', 'ws/gamma-spectroscopy', {
   "Convierte cada FWHM a keV con tu pendiente, y encuentra la resolución FWHM/E de cada línea, y prueba si va como \\(1/\\sqrt{E}\\).",
 "Use your calibration to find the energy of each photopeak of the unknown source, and compare each with the demo’s own calibration in the last column. Which source is it?":
   "Usa tu calibración para encontrar la energía de cada fotopico de la fuente desconocida, y compara cada una con la calibración propia de la demo en la última columna. ¿Qué fuente es?",
-"Use the centroid uncertainties and the scatter of the calibration residuals to estimate the uncertainty of an energy read from your calibration. Is it small enough to tell {#} keV (zinc {#}) from {#} keV (cobalt {#})? What about {#} keV from {#} keV?":
-  "Usa las incertidumbres del centroide y la dispersión de los residuos de la calibración para estimar la incertidumbre de una energía leída con tu calibración. ¿Es lo bastante pequeña para distinguir {#} keV (zinc {#}) de {#} keV (cobalto {#})? ¿Y {#} keV de {#} keV?",
 "What makes the continuum below the photopeak, and where should it end for manganese {#}? Why would a larger crystal give a larger photopeak compared with the continuum?":
   "¿Qué produce el continuo debajo del fotopico, y dónde debería terminar para el manganeso {#}? ¿Por qué un cristal más grande daría un fotopico más grande comparado con el continuo?",
 "Which of the two lines in Before the lab {#} came out wider in keV, and which has the better resolution, FWHM/E? Explain both from the number of photoelectrons a photon of each energy makes at the photomultiplier. What, then, limits how well a scintillator, here or in a particle physics detector (§{#}), can tell two energies apart?":
   "¿Cuál de las dos líneas de Antes del laboratorio {#} salió más ancha en keV, y cuál tiene la mejor resolución, FWHM/E? Explica ambas a partir del número de fotoelectrones que produce en el fotomultiplicador un fotón de cada energía. ¿Qué limita entonces qué tan bien un centellador, aquí o en un detector de física de partículas (§{#}), puede distinguir dos energías?",
 "Prelab answers, both table copies, the calibration graph with its fit, the resolution against energy, the energies and identity of the unknown, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, ambas copias de la tabla, la gráfica de calibración con su ajuste, la resolución en función de la energía, las energías y la identidad de la desconocida, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the Compton edge":
   "Energía del borde Compton",
 "Intercept of the energy calibration":

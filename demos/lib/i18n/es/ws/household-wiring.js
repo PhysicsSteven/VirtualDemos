@@ -106,14 +106,12 @@ VDI18N.add('es', 'ws/household-wiring', {
   "¿Por qué se exigen contactos GFCI en baños y cocinas?",
 "Look at the Hot current and Neutral current columns of Part {#} and at your answer to Before the lab {#}. What does the toaster take from the moving charges, and what does it not? In which Part {#} readings are the two currents not equal, and where does the difference go?":
   "Mira las columnas Corriente de fase y Corriente neutra de la Parte {#} y tu respuesta a Antes del laboratorio {#}. ¿Qué toma la tostadora de las cargas en movimiento y qué no toma? ¿En cuáles lecturas de la Parte {#} las dos corrientes no son iguales y adónde va la diferencia?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The simulation solves the circuit exactly, and readings are shown to three or four significant figures, so the results carry no measurement scatter. The approximations are in the model: appliances as fixed resistors (a lamp’s filament has a much lower resistance when cold), copper at {#} °C (its resistance rises about {#} % per kelvin as it heats), an ideal {#} V supply, and fixed body resistances, where real values vary widely with contact area, moisture and the path through the body.":
-  "La simulación resuelve el circuito exactamente, y las lecturas se muestran a tres o cuatro cifras significativas, así que los resultados no tienen dispersión de medición. Las aproximaciones están en el modelo: aparatos como resistores fijos (el filamento de una lámpara tiene una resistencia mucho menor en frío), cobre a {#} °C (su resistencia sube alrededor de {#} % por kelvin al calentarse), una fuente ideal de {#} V y resistencias corporales fijas, cuando los valores reales varían mucho con el área de contacto, la humedad y la trayectoria a través del cuerpo.",
-"For the shortest wire in Part {#}, say how well the resistance per meter is known, given that the outlet voltage is shown to four figures.":
-  "Para el cable más corto de la Parte {#}, di qué tan bien se conoce la resistencia por metro, dado que el voltaje en el contacto se muestra con cuatro cifras.",
-"Prelab answers, a Data table copy for each part, the resistance per meter from Part {#}, your explanations of each fault, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, la resistencia por metro de la Parte {#}, tus explicaciones de cada falla y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the resistance per meter from Part {#}, your explanations of each fault, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, la resistencia por metro de la Parte {#}, tus explicaciones de cada falla y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Cross section of the wire":
   "Sección transversal del cable",
 "rms current":

@@ -102,10 +102,6 @@ No hazards in the virtual lab. A real CT scan gives a dose of ionizing radiation
 3. Graph the error against the number of views on log scales. Below the sampling rule, by what factor does the error fall each time the views double? Where does it stop improving, and how does that compare with the rule's number?
 4. Graph the ROI SD against N₀ for the ramp readings on log scales and fit a straight line (a power law). Give the exponent with its standard error. How much did the Hann filter lower the noise at 1,000,000 photons?
 
-## Uncertainty
-
-The profile in Part 1 is noise free, but the views are discrete: past about 6 cm the 720 lines through the wire spread wider than a bin, so b at a single point can be off by a few percent. The FWHM is read from a noise free profile and is exact for the model. The noise in Part 4 is random: Scan again gives a new noise pattern, and the ROI SD changes by a few percent from scan to scan, which you can check by scanning twice.
-
 ## Questions
 
 1. In Part 3, why do the streaks start at the skull's edges and run straight, and why does the 120° scan smear some edges but not others?

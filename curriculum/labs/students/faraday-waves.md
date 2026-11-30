@@ -97,13 +97,6 @@ Parts A, B, C and D each get their own copy of this table. Work out the last thr
 2. Switch the **Plot** in the Display fold to **Tongues**. The lowest tongue sits at the wavelength of a wave at f/2, the next one at a wave at f. Why does the tongue at f/2 reach down to a lower Γ than the one at f?
 3. A student repeats part C in a real lab with tap water at 30 Hz and finds the onset well above the demo's value. Name two things the demo leaves out that could explain it, and say which way each one moves the onset.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-In part A the onset is pinned only between two steps of x₀, about 6 % apart in Γ; use half that gap as its uncertainty. In part B use the standard errors of the slope and intercept that the fit gives to put an uncertainty on $$\sigma$$ and $$g$$; the depth of 20.0 mm makes $$\tanh(kd)$$ differ from 1 by less than 0.01 % even at 20 Hz. Every value here is computed by the demo, so the scatter is only rounding. In a real dish, the side walls, the meniscus and a trace of dirt on the water add damping, and measured onsets in water are often several times the demo's.
-
 ## What to hand in
 
-Prelab answers, the four copies of the Data table with the last three columns worked for part B, the graph and fit, the calculations in Analysis, your pattern sketch and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the four copies of the Data table with the last three columns worked for part B, the graph and fit, the calculations in Analysis, your pattern sketch and answers to the questions. Identify simulated data.

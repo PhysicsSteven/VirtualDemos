@@ -102,8 +102,6 @@ VDI18N.add('es', 'ws/orbital-magnetic-moment', {
   "Para la corrida a {#} T, grafica U en función de \\(m_l\\). ¿Cuántos niveles hay, qué tan separados están, y cómo se compara esa separación con \\(\\mu_\\mathrm{B}B\\)?",
 "For each \\(m_l\\) in the last run, find the angle between \\(\\mathbf{L}\\) and the field from \\(\\cos\\theta = m_l/\\sqrt{l(l+1)}\\). Check one value against the angle the demo shows with Blind off.":
   "Para cada \\(m_l\\) de la última corrida, encuentra el ángulo entre \\(\\mathbf{L}\\) y el campo a partir de \\(\\cos\\theta = m_l/\\sqrt{l(l+1)}\\). Compara un valor con el ángulo que muestra la demo con A ciegas desactivado.",
-"The model has no noise, and the readings carry six significant figures, so the scatter about your fits is only rounding. Use the standard errors of the slopes, and say how many significant figures your \\(e/(2m_e)\\) and \\(\\mu_\\mathrm{B}\\) deserve. In a real atom the electron’s spin adds its own moment, about the same size; this view leaves it out.":
-  "El modelo no tiene ruido, y las lecturas llevan seis cifras significativas, así que la dispersión alrededor de tus ajustes es solo redondeo. Usa los errores estándar de las pendientes, y di cuántas cifras significativas merecen tu \\(e/(2m_e)\\) y tu \\(\\mu_\\mathrm{B}\\). En un átomo real el espín del electrón agrega su propio momento, de un tamaño parecido; esta vista lo deja fuera.",
 "Why does \\(\\mu/L\\) come out the same for every orbit, whatever its size or speed?":
   "¿Por qué \\(\\mu/L\\) sale igual para cada órbita, sea cual sea su tamaño o su rapidez?",
 "Why can \\(\\mathbf{L}\\) never point exactly along the field, even for \\(m_l = l\\)?":
@@ -114,8 +112,12 @@ VDI18N.add('es', 'ws/orbital-magnetic-moment', {
   "La precesión de \\(\\mathbf{L}\\) alrededor de B ocurre a {#} GHz en un campo de {#} T. ¿Por qué el corrimiento de energía U es el mismo sea cual sea el punto del cono en que se encuentre \\(\\mathbf{L}\\)?",
 "Between n = {#} and n = {#}, by what factors did the area, the current and the moment change in your Bohr orbit readings? Compare them with your guess in Before the lab {#}, and explain from \\(I = e/T\\) why the moment does not keep pace with the area.":
   "Entre n = {#} y n = {#}, ¿por qué factores cambiaron el área, la corriente y el momento en tus lecturas de la órbita de Bohr? Compáralos con tu estimación de Antes del laboratorio {#}, y explica a partir de \\(I = e/T\\) por qué el momento no sigue el ritmo del área.",
-"Prelab answers, the three table copies with their graphs and fits, your values of \\(e/(2m_e)\\) and \\(\\mu_\\mathrm{B}\\) with uncertainties and comparisons, the angles from Analysis {#}, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, tus valores de \\(e/(2m_e)\\) y \\(\\mu_\\mathrm{B}\\) con incertidumbres y comparaciones, los ángulos del Análisis {#}, y respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the three table copies with their graphs and fits, your values of \\(e/(2m_e)\\) and \\(\\mu_\\mathrm{B}\\) with comparisons, the angles from Analysis {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, tus valores de \\(e/(2m_e)\\) y \\(\\mu_\\mathrm{B}\\) con comparaciones, los ángulos del Análisis {#}, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Area of the orbit":
   "Área de la órbita",
 "Current of the orbit":

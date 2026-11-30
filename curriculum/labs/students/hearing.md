@@ -128,13 +128,6 @@ The link at the top opens the demo in **Cochlea**. Readings from each part go to
 3. Noise damages the hair cells that report about 4 kHz. How far from the base of the basilar membrane are they (Table 1)? From Table 3, why does hearing recover at 8 kHz in the noise damage audiogram but not in the age audiogram? (Think about which end of the membrane each one wears out first.)
 4. A second machine, as loud as the first, is switched on beside a 70 dB machine. What is the new sound level? At 1 kHz, how many sones is that compared with one machine alone? Does twice the intensity sound twice as loud?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Report the slope of your Analysis 1 fit with its uncertainty. Sound level β moves in whole decibels, so your match in Part 3 is good only to the nearest decibel. Return to Part 3 and write down the two settings of β whose loudness levels lie just below and just above the 200 Hz tone's, with their loudness levels. From them, find by linear interpolation the β (to 0.1 dB) that gives exactly the 200 Hz tone's loudness level. How far is it from your whole number match? The contours themselves are a median over many listeners: compare your interpolation error with the difference between ISO 226 and the older curves in Analysis 4. Which is the larger doubt about how loud a tone sounds to a real person?
-
 ## What to hand in
 
-Your answers to Before the lab, Tables 1 to 3 with their calculated columns and graphs, the fits of Analysis 1, 3 and 4, and answers to the Analysis and Questions sections (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.
+Your answers to Before the lab, Tables 1 to 3 with their calculated columns and graphs, the fits of Analysis 1, 3 and 4, and answers to the Analysis and Questions sections. Say that your data came from the simulated apparatus.

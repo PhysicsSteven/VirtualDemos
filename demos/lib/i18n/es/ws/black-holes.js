@@ -134,12 +134,12 @@ VDI18N.add('es', 'ws/black-holes', {
   "Compara la magnificación de fuente puntual con la magnificación de la fuente como se dibuja cerca del pico y lejos de él. ¿Por qué difieren cerca del pico, y cuándo importaría el tamaño de una estrella real?",
 "Your Einstein radii at {#} and {#} \\(M_\\odot\\) settle Before the lab {#}. By what factor did \\(\\theta_E\\) grow? A lens ten times heavier bends light ten times more at the same \\(b\\): use where the ring forms to explain the factor you measured, and say what it does to \\(t_E\\). In a real microlensing event astronomers measure \\(t_E\\) but usually not the speed \\(v\\) or the lens distance \\(D_L\\). What can they say about the lens mass from \\(t_E\\) alone?":
   "Tus radios de Einstein a {#} y {#} \\(M_\\odot\\) resuelven Antes del laboratorio {#}. ¿En qué factor creció \\(\\theta_E\\)? Una lente diez veces más pesada desvía la luz diez veces más con el mismo \\(b\\): usa el lugar donde se forma el anillo para explicar el factor que mediste, y di qué le hace a \\(t_E\\). En un evento real de microlente los astrónomos miden \\(t_E\\) pero por lo general no la rapidez \\(v\\) ni la distancia a la lente \\(D_L\\). ¿Qué pueden decir sobre la masa de la lente solo con \\(t_E\\)?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s readings are exact values of its model, shown to six significant figures, so the scatter about your lines is tiny: report each slope with its standard error. A real light curve is not exact. Suppose each magnification near the peak were measured to {#}%. Use the slope of \\(A(u)\\) near \\(u_0\\) to estimate how well that measures \\(u_0\\).":
-  "Las lecturas de la demo son valores exactos de su modelo, mostrados con seis cifras significativas, así que la dispersión alrededor de tus rectas es diminuta: reporta cada pendiente con su error estándar. Una curva de luz real no es exacta. Supón que cada magnificación cerca del pico se midiera con un {#}% de incertidumbre. Usa la pendiente de \\(A(u)\\) cerca de \\(u_0\\) para estimar qué tan bien mide eso \\(u_0\\).",
-"Prelab answers, the table copies with their graphs and fits, your values of \\(r_s\\) per solar mass, \\(t_E\\), \\(u_0\\) and the lens mass, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas y ajustes, tus valores de \\(r_s\\) por masa solar, \\(t_E\\), \\(u_0\\) y la masa de la lente, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, your values of \\(r_s\\) per solar mass, \\(t_E\\), \\(u_0\\) and the lens mass, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas y ajustes, tus valores de \\(r_s\\) por masa solar, \\(t_E\\), \\(u_0\\) y la masa de la lente, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnification":
   "Magnificación",
 "Lens distance":

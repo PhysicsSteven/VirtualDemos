@@ -102,12 +102,12 @@ VDI18N.add('es', 'ws/dc-circuits', {
   "¿Por qué conectar una carga en un divisor cambia, en general, su voltaje de salida?",
 "Look back at Before the lab {#}. How did A2 compare with A1 in your series reading? Explain it with the junction rule and with what a bulb takes from each charge that passes through it.":
   "Mira de nuevo Antes del laboratorio {#}. ¿Cómo se comparó A2 con A1 en tu lectura en serie? Explícalo con la regla de los nodos y con lo que un foco toma de cada carga que pasa por él.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Use meter resolution and component tolerances for a real bench. For the virtual bench, captured readings have three significant figures. Propagate their rounding into junction/loop residuals rather than expecting rounded numbers to cancel exactly. A simulated zero residual is a consistency check, not evidence about meter loading in a real circuit. Give the slope of your divider graph with its standard error.":
-  "Usa la resolución de los medidores y las tolerancias de los componentes para un banco real. Para el banco virtual, las lecturas capturadas tienen tres cifras significativas. Propaga su redondeo a los residuos de nodos y mallas en vez de esperar que los números redondeados se cancelen exactamente. Un residuo simulado igual a cero es una comprobación de consistencia, no evidencia sobre la carga de los medidores en un circuito real. Da la pendiente de tu gráfica del divisor con su error estándar.",
-"Prelab answers, labeled schematics, data/CSV, equivalent resistances, divider graph, junction/loop and power checks, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, diagramas esquemáticos etiquetados, datos/CSV, resistencias equivalentes, gráfica del divisor, comprobaciones de nodos, mallas y potencia, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, labeled schematics, data/CSV, equivalent resistances, divider graph, junction/loop and power checks, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, diagramas esquemáticos etiquetados, datos/CSV, resistencias equivalentes, gráfica del divisor, comprobaciones de nodos, mallas y potencia, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "A current into a junction":
   "Una corriente que entra en un nodo",
 "A current out of a junction":

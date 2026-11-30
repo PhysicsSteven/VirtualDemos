@@ -176,12 +176,12 @@ VDI18N.add('es', 'ws/vectors', {
   "El trabajo que hace una fuerza a lo largo de un desplazamiento es \\(W = \\vec F\\cdot\\Delta\\vec r\\) y la torca de una fuerza respecto a un punto es \\(\\vec\\tau = \\vec r\\times\\vec F\\). ¿Cuál de los dos es cero cuando la fuerza es perpendicular a \\(\\vec r\\) o a \\(\\Delta\\vec r\\), y cuál es máximo entonces?",
 "The car in Before the activity {#} is the car of Part {#}(b). From your Part {#}(b) row, give the size and direction of its average acceleration (the result \\(\\Delta\\vec v\\) divided by the {#} s), say what it points toward, and compare it with your answer. Explain why it is not zero although the car’s speed never changes.":
   "El auto de Antes de la actividad {#} es el auto de la Parte {#}(b). A partir de tu fila de la Parte {#}(b), da el tamaño y la dirección de su aceleración media (el resultado \\(\\Delta\\vec v\\) dividido entre los {#} s), di hacia qué apunta y compárala con tu respuesta. Explica por qué no es cero aunque la rapidez del auto nunca cambie.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"With tips snapped to the grid every component is exact, and the demo’s results are computed from those exact values, so any difference from your answers is arithmetic or rounding, not measurement. Give magnitudes to three significant figures and angles to {#}°. On paper with a ruler and protractor, a scale drawing is good to about a millimeter and a degree, so components found from a drawing carry that uncertainty.":
-  "Con las puntas ajustadas a la cuadrícula cada componente es exacta, y los resultados de la demo se calculan con esos valores exactos, así que cualquier diferencia con tus respuestas es de aritmética o de redondeo, no de medición. Da las magnitudes con tres cifras significativas y los ángulos con precisión de {#}°. En papel, con regla y transportador, un dibujo a escala es bueno a alrededor de un milímetro y un grado, así que las componentes obtenidas de un dibujo tienen esa incertidumbre.",
-"Answers to Before the activity, the Data and Products tables, the analysis and answers to the questions (and to Uncertainty, if assigned). Identify the demo’s checks as simulated results.":
-  "Respuestas de Antes de la actividad, las tablas de datos y de productos, el análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica las comprobaciones de la demo como resultados simulados.",
+"Answers to Before the activity, the Data and Products tables, the analysis and answers to the questions. Identify the demo’s checks as simulated results.":
+  "Respuestas de Antes de la actividad, las tablas de datos y de productos, el análisis y las respuestas a las preguntas. Identifica las comprobaciones de la demo como resultados simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Vector A, or its magnitude":
   "Vector A, o su magnitud",
 "x component of A":

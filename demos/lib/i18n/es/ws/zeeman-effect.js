@@ -88,16 +88,18 @@ VDI18N.add('es', 'ws/zeeman-effect', {
   "Para cada línea del sodio, convierte los corrimientos a \\(\\Delta E/(\\mu_\\mathrm{B}B)\\). Asocia cada componente con su par de valores de \\(m_J\\), y despeja los factores g de los niveles superior e inferior. Compáralos con los valores de los Antecedentes.",
 "Explain what you saw along the field in terms of which transitions emit light in that direction.":
   "Explica lo que viste a lo largo del campo en términos de qué transiciones emiten luz en esa dirección.",
-"The model has no noise, so the scatter about your cadmium fit comes from how well you set the cursor. Estimate that, and carry it through to \\(\\mu_\\mathrm{B}\\). Your sodium g factors will differ slightly from \\(\\tfrac{2}{3}\\), \\(\\tfrac{4}{3}\\) and {#}; decide whether the difference is larger than your uncertainty, and if so, look up the electron’s g factor and explain it.":
-  "El modelo no tiene ruido, así que la dispersión alrededor de tu ajuste del cadmio viene de qué tan bien colocaste el cursor. Estímala, y llévala hasta \\(\\mu_\\mathrm{B}\\). Tus factores g del sodio diferirán un poco de \\(\\tfrac{2}{3}\\), \\(\\tfrac{4}{3}\\) y {#}; decide si la diferencia es mayor que tu incertidumbre y, si lo es, busca el factor g del electrón y explícala.",
 "In a field of {#} T, could a grating with a resolving power of {#} separate the cadmium components?":
   "En un campo de {#} T, ¿podría una rejilla con un poder de resolución de {#} separar las componentes del cadmio?",
 "Astronomers measure magnetic fields on the Sun from the Zeeman splitting of lines in sunlight. Which line would show the bigger shift in wavelength in the same field, one at {#} nm or one at {#} nm?":
   "Los astrónomos miden campos magnéticos en el Sol a partir del desdoblamiento Zeeman de líneas de la luz solar. ¿Qué línea mostraría el mayor corrimiento en longitud de onda en el mismo campo, una a {#} nm o una a {#} nm?",
 "Which of the counts in Before the lab {#} did the cadmium line show at {#} T? Explain that count from the g factors of the two levels and the rule that m changes by {#} or ±{#}, and say whether it would change at {#} T or at {#} T.":
   "¿Cuál de los conteos de Antes del laboratorio {#} mostró la línea del cadmio a {#} T? Explica ese conteo a partir de los factores g de los dos niveles y de la regla de que m cambia en {#} o ±{#}, e indica si cambiaría a {#} T o a {#} T.",
-"Prelab answers, the table copies with your graph and fit, \\(\\mu_\\mathrm{B}\\) and \\(e/m_e\\) with uncertainties and comparisons, the sodium g factors with the matching of components, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con tu gráfica y tu ajuste, \\(\\mu_\\mathrm{B}\\) y \\(e/m_e\\) con incertidumbres y comparaciones, los factores g del sodio con la correspondencia de las componentes y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with your graph and fit, \\(\\mu_\\mathrm{B}\\) and \\(e/m_e\\) with comparisons, the sodium g factors with the matching of components, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con tu gráfica y tu ajuste, \\(\\mu_\\mathrm{B}\\) y \\(e/m_e\\) con comparaciones, los factores g del sodio con la correspondencia de las componentes y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "The D₂ of the term symbol ¹D₂ (L = {#}, J = {#})":
   "El D₂ del símbolo de término ¹D₂ (L = {#}, J = {#})",
 "Energy (ΔE: the shift of a level)":

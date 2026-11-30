@@ -79,10 +79,6 @@ The current, area and angular momentum columns are those of the Bohr orbit with 
 4. For the run at 5 T, graph U against $$m_l$$. How many levels are there, how far apart are they, and how does that spacing compare with $$\mu_\mathrm{B}B$$?
 5. For each $$m_l$$ in the last run, find the angle between $$\mathbf{L}$$ and the field from $$\cos\theta = m_l/\sqrt{l(l+1)}$$. Check one value against the angle the demo shows with Blind off.
 
-## Uncertainty
-
-The model has no noise, and the readings carry six significant figures, so the scatter about your fits is only rounding. Use the standard errors of the slopes, and say how many significant figures your $$e/(2m_e)$$ and $$\mu_\mathrm{B}$$ deserve. In a real atom the electron's spin adds its own moment, about the same size; this view leaves it out.
-
 ## Questions
 
 1. Why does $$\mu/L$$ come out the same for every orbit, whatever its size or speed?
@@ -93,4 +89,4 @@ The model has no noise, and the readings carry six significant figures, so the s
 
 ## What to hand in
 
-Prelab answers, the three table copies with their graphs and fits, your values of $$e/(2m_e)$$ and $$\mu_\mathrm{B}$$ with uncertainties and comparisons, the angles from Analysis 5, and answers to the questions. Identify simulated data.
+Prelab answers, the three table copies with their graphs and fits, your values of $$e/(2m_e)$$ and $$\mu_\mathrm{B}$$ with comparisons, the angles from Analysis 5, and answers to the questions. Identify simulated data.

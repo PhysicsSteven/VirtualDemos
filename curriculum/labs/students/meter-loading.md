@@ -90,13 +90,6 @@ Table 1. Meter loading readings (ε = 12 V). Write "ideal" for the resistance of
 2. A biologist reads the voltage across a cell membrane, which acts like a 70 mV source with a resistance of about 100 MΩ, using a 10 MΩ digital voltmeter. What fraction of the true voltage does the meter show? What kind of meter is needed?
 3. Your readings in parts A and B differ from the ideal ones, yet the demo computes the circuit exactly. Is the difference an error of the computation, an error of the model, or a real effect? How could you test which, using the demo? Look back at your guess in Before the lab 1: what would you tell someone who says a meter only reads a circuit?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo's readings are exact solutions of the circuit, rounded to 3 significant figures as a meter display shows them; there is no random scatter. Near 6 V the last digit is 0.01 V, about 0.2% of the reading, so a smaller loading error cannot be seen. Say which of your rows that limits, and how you would see the smaller errors with a meter that shows more digits. Below which R is the voltmeter's effect too small to see with three significant figures?
-
 ## What to hand in
 
-Before the lab answers, the data table with your last column, the graph from Analysis 3, and your answers to the Analysis and Questions (and to Uncertainty, if assigned). Say that the data are computed by the demo, not measured.
+Before the lab answers, the data table with your last column, the graph from Analysis 3, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.

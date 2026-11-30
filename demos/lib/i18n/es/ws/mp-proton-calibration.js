@@ -144,16 +144,18 @@ VDI18N.add('es', 'ws/mp-proton-calibration', {
   "El plan espera {#} Gy en \\(z_{ref}\\). ¿Es la salida de la máquina compatible con eso dentro de tu incertidumbre expandida (\\(k = 2\\))?",
 "From Part {#}: by what percentage has the mystery machine’s output drifted? Is the drift significant at \\(k = 2\\)? Which factors did you measure again in Part {#}, and which did you carry over from Part {#}?":
   "De la Parte {#}: ¿en qué porcentaje ha derivado la salida de la máquina misteriosa? ¿Es significativa la deriva con \\(k = 2\\)? ¿Qué factores mediste de nuevo en la Parte {#}, y cuáles trasladaste de la Parte {#}?",
-"Separate the uncertainty in Analysis {#} into what you could reduce with more readings or better instruments and what you could not.":
-  "Separa la incertidumbre del Análisis {#} en lo que podrías reducir con más lecturas o mejores instrumentos y lo que no.",
 "The Bragg–Gray conditions require the cavity not to disturb the charged particle fluence. Why is that easier to meet for a Farmer chamber in a {#} MeV proton beam than in a low energy photon beam?":
   "Las condiciones de Bragg–Gray requieren que la cavidad no perturbe la fluencia de partículas cargadas. ¿Por qué es más fácil cumplirlas para una cámara Farmer en un haz de protones de {#} MeV que en un haz de fotones de baja energía?",
 "A Farmer chamber is {#} cm long. Why do scanned proton beams usually use a plane parallel chamber close to the surface instead, and why is \\(z_{ref}\\) so shallow?":
   "Una cámara Farmer mide {#} cm de largo. ¿Por qué los haces de protones barridos suelen usar en su lugar una cámara de placas paralelas cerca de la superficie, y por qué \\(z_{ref}\\) es tan poco profunda?",
 "From your two values of \\(k_s\\) at {#} V in Analysis {#}, what share of the freed charge did the chamber lose to recombination at {#} and at {#} mGy per pulse, and how does that sit with your answer to Before the lab {#}? Explain the ratio of the two shares with Boag’s \\(u\\), and say whether you would expect it to equal the ratio of the doses per pulse exactly.":
   "A partir de tus dos valores de \\(k_s\\) a {#} V en el Análisis {#}, ¿qué fracción de la carga liberada perdió la cámara por recombinación a {#} y a {#} mGy por pulso, y cómo se compara eso con tu respuesta de Antes del laboratorio {#}? Explica la razón de las dos fracciones con la \\(u\\) de Boag, y di si esperarías que fuera exactamente igual a la razón de las dosis por pulso.",
-"Prelab answers, both copies of the first Data table with their graphs, the calibration readings for Parts {#} and {#}, the factor table, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, ambas copias de la primera tabla de datos con sus gráficas, las lecturas de calibración de las Partes {#} y {#}, la tabla de factores, las respuestas de las secciones de análisis e incertidumbre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, both copies of the first Data table with their graphs, the calibration readings for Parts {#} and {#}, the factor table, the answers to the analysis, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, ambas copias de la primera tabla de datos con sus gráficas, las lecturas de calibración de las Partes {#} y {#}, la tabla de factores, las respuestas del análisis, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Beam quality of the user's beam":
   "Calidad del haz del usuario",
 "Dose to the air in the cavity":

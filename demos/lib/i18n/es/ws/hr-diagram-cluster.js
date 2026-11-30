@@ -94,12 +94,12 @@ VDI18N.add('es', 'ws/hr-diagram-cluster', {
   "El desvío de un cúmulo está en {#} \\(M_\\odot\\). Usa el ajuste de la vida para hallar su edad. ¿Por qué los astrónomos fechan así los cúmulos y no las estrellas sueltas?",
 "Look at the {#} Gyr row of your table. How many stars were still on the main sequence, and what turnoff mass did the demo give? Set that beside your number in Before the lab {#}, and explain the count from the lifetime fit and how many stars are born at each mass.":
   "Mira la fila de {#} Gyr de tu tabla. ¿Cuántas estrellas seguían en la secuencia principal, y qué masa de desvío dio la demo? Compáralo con tu número de Antes del laboratorio {#}, y explica el conteo a partir del ajuste del tiempo de vida y de cuántas estrellas nacen con cada masa.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The cluster readings are exact counts from a random sample of {#} stars, so each count \\(N\\) has a random scatter of about \\(\\sqrt{N}\\). Estimate that scatter for your smallest count of stars that have left the main sequence, and use it to judge how well your slope in Analysis {#} fixes \\(x\\). The lifetime fit describes typical stars, so the turnoff check in Analysis {#} is a check of the demo’s model, not of real clusters. Give your value of \\(x\\) with its uncertainty from the slope, and say whether it agrees with Salpeter’s value within that uncertainty.":
-  "Las lecturas del cúmulo son conteos exactos de una muestra aleatoria de {#} estrellas, así que cada conteo \\(N\\) tiene una dispersión aleatoria de unos \\(\\sqrt{N}\\). Estima esa dispersión para tu menor conteo de estrellas que han salido de la secuencia principal, y úsala para juzgar qué tan bien fija tu pendiente del Análisis {#} el valor de \\(x\\). El ajuste de la vida describe estrellas típicas, así que la comprobación del punto de desviación del Análisis {#} es una comprobación del modelo de la demo, no de cúmulos reales. Da tu valor de \\(x\\) con su incertidumbre a partir de la pendiente, y di si coincide con el valor de Salpeter dentro de esa incertidumbre.",
-"Prelab answers, the table copy with its graph and fit, your value of \\(x\\), and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, la copia de la tabla con su gráfica y ajuste, tu valor de \\(x\\) y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copy with its graph and fit, your value of \\(x\\), and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, la copia de la tabla con su gráfica y ajuste, tu valor de \\(x\\) y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Luminosity":
   "Luminosidad",
 "Mass of a star":

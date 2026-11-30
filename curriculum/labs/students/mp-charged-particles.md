@@ -69,10 +69,6 @@ No hazards in the virtual lab. In a real proton beam room, nobody stays in the r
 2. Compare the recorded CSDA ranges with PSTAR at the same energies (in mm of water).
 3. At 150 MeV, compare the mass stopping powers of bone, lung, PMMA, aluminum and lead with water's. Using the Bethe formula, explain the order from $$Z/A$$ and $$I$$ (the demo's readouts give both). Why is the relative stopping power (per centimeter) of lead so different from its mass stopping power ratio?
 
-## Uncertainty
-
-Use the fit's standard errors for slopes and intercepts. The model itself differs from PSTAR by less than 0.2 mm in range from 10 to 250 MeV; compare that with the differences you found in Analysis 2.
-
 ## Questions
 
 1. ICRU Report 90 recommends $$I$$ = 78 eV for water instead of PSTAR's 75 eV. From the Bethe formula, estimate by how much the stopping power at 150 MeV and the range would change.

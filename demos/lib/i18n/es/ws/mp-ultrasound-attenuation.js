@@ -116,14 +116,16 @@ VDI18N.add('es', 'ws/mp-ultrasound-attenuation', {
   "Compara las ordenadas al origen con \\(20\\log_{10}\\lvert r\\rvert\\) de la pregunta {#} de Antes del laboratorio.",
 "Graph α (vertical) against f (horizontal) from Table {#} and fit a line. Is it a straight line through the origin? Find α₀ from the slope, with its standard error, and compare with {#} dB/(cm MHz).":
   "Grafica α (vertical) en función de f (horizontal) a partir de la Tabla {#} y ajusta una recta. ¿Es una línea recta que pasa por el origen? Encuentra α₀ a partir de la pendiente, con su error estándar, y compara con {#} dB/(cm MHz).",
-"The model has no noise, so the scatter about each line comes from where you placed the cursor and from rounding. Press +{#} µs and then −{#} µs twice ({#} µs to either side of a peak) and see how much Echo level at the cursor drops; use that to estimate the uncertainty of each L, and say whether it is large enough to matter next to the standard errors from your fits. A real measurement of α in muscle carries far larger uncertainties: published values depend on the species, the temperature and the direction of the fibers.":
-  "El modelo no tiene ruido, así que la dispersión alrededor de cada recta viene de dónde colocaste el cursor y del redondeo. Pulsa +{#} µs y luego −{#} µs dos veces ({#} µs a cada lado de un pico) y observa cuánto baja Nivel del eco en el cursor; úsalo para estimar la incertidumbre de cada L, y di si es lo bastante grande para importar junto a los errores estándar de tus ajustes. Una medición real de α en músculo tiene incertidumbres mucho mayores: los valores publicados dependen de la especie, de la temperatura y de la dirección de las fibras.",
 "The TGC curve for {#} dB/(cm MHz) does not make the bone echo exactly the same height at every depth. Give the reason, from the About the demo notes.":
   "La curva de TGC para {#} dB/(cm MHz) no hace que el eco del hueso tenga exactamente la misma altura a cada profundidad. Da la razón, a partir de las notas de Sobre la demo.",
 "Look back at your guess in Before the lab {#} and at your {#} cm readings at {#} and {#} MHz. Which echo was weaker, by how many decibels, and why, when the reflection at the bone is the same at both frequencies? What does that mean for a scanner’s choice between penetration and resolution? Cortical bone’s α₀ is {#} dB/(cm MHz): how much is lost going through {#} cm of skull and back at {#} MHz, and what does this mean for transcranial ultrasound?":
   "Mira de nuevo tu conjetura de Antes del laboratorio {#} y tus lecturas de {#} cm a {#} y {#} MHz. ¿Cuál eco fue más débil, por cuántos decibeles y por qué, si la reflexión en el hueso es la misma a ambas frecuencias? ¿Qué significa eso para la elección de un escáner entre penetración y resolución? El α₀ del hueso cortical es de {#} dB/(cm MHz): ¿cuánto se pierde al atravesar {#} cm de cráneo, ida y vuelta, a {#} MHz, y qué significa esto para el ultrasonido transcraneal?",
-"Prelab answers, all copies of Table {#} with their graphs, Table {#} with its graph, α₀ with its uncertainty, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, todas las copias de la Tabla {#} con sus gráficas, la Tabla {#} con su gráfica, α₀ con su incertidumbre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, all copies of Table {#} with their graphs, Table {#} with its graph, α₀, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, todas las copias de la Tabla {#} con sus gráficas, la Tabla {#} con su gráfica, α₀, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Intensity of the wave":
   "Intensidad de la onda",
 "Level of the echo relative to the pulse sent":

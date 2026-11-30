@@ -78,14 +78,16 @@ VDI18N.add('es', 'ws/energy-bands-periodic', {
   "Grafica la primera brecha contra \\(V_0\\) (la primera copia de la tabla) y dibuja junto a ella la predicción \\((2V_0/\\pi)\\sin(\\pi b/a)\\). ¿Hasta qué \\(V_0\\) se cumple la predicción de potencial débil?",
 "For the barrier width series (the second copy), plot ln(width) against \\(b\\) and fit a straight line. Compare the slope with \\(-\\kappa\\), taking \\(E\\) as the middle of band {#} at \\(b = 0.10\\) nm. What does the band width have in common with a chain’s band width against spacing?":
   "Para la serie del ancho de la barrera (la segunda copia), grafica ln(ancho) en función de \\(b\\) y ajusta una línea recta. Compara la pendiente con \\(-\\kappa\\), tomando \\(E\\) como el centro de la banda {#} con \\(b = 0.10\\) nm. ¿Qué tiene en común el ancho de la banda con el ancho de banda de una cadena en función de la separación?",
-"The demo’s band edges are rounded to {#} eV. By what fraction can that change the narrowest band width and the smallest gap in your readings? Is it enough to explain the residuals of your fit in Analysis {#}? Use the standard error of the slope to say whether your slope agrees with \\(-\\kappa\\).":
-  "Los bordes de banda del demo están redondeados a {#} eV. ¿Qué fracción puede cambiar eso el ancho de banda más angosto y la brecha más pequeña en tus lecturas? ¿Basta para explicar los residuos de tu ajuste en el Análisis {#}? Usa el error estándar de la pendiente para decir si tu pendiente concuerda con \\(-\\kappa\\).",
 "The chain of atoms starts from atoms and lets their electrons hop to neighbors; the periodic potential starts from free electrons and lets the lattice reflect them. Why do both end with bands and gaps?":
   "La cadena de átomos parte de los átomos y deja que sus electrones salten a los vecinos; el potencial periódico parte de electrones libres y deja que la red los refleje. ¿Por qué ambos terminan con bandas y brechas?",
 "In Before the lab {#} you decided whether barriers {#} eV high leave a gap for an electron near {#} eV. Find the top of band {#} and the bottom of band {#} in the \\(V_0 = 1\\) eV row of the first copy, and compare them with \\(V_0\\). Explain how barriers lower than the electron’s energy can still forbid some energies, using the waves reflected by each barrier and what is special about \\(k = \\pi/a\\).":
   "En Antes del laboratorio {#} decidiste si barreras de {#} eV de altura dejan una brecha para un electrón cerca de {#} eV. Encuentra el borde superior de la banda {#} y el borde inferior de la banda {#} en la fila de \\(V_0 = 1\\) eV de la primera copia, y compáralos con \\(V_0\\). Explica cómo barreras más bajas que la energía del electrón pueden prohibir aun así algunas energías, usando las ondas reflejadas por cada barrera y lo que tiene de especial \\(k = \\pi/a\\).",
-"Prelab answers, the data table with its graphs, the comparison of the slope with \\(-\\kappa\\) with its uncertainty, and the answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, la tabla de datos con sus gráficas, la comparación de la pendiente con \\(-\\kappa\\) con su incertidumbre y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data table with its graphs, the comparison of the slope with \\(-\\kappa\\), and the answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, la tabla de datos con sus gráficas, la comparación de la pendiente con \\(-\\kappa\\) y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the electron":
   "Energía del electrón",
 "Band gap":

@@ -77,10 +77,6 @@ No hazards in the virtual lab. In a real radiobiology lab, irradiators are radia
 3. From the third table, compare 60 Gy in 20 fractions with 74 Gy in 37 for prostate cancer (α/β 1.5 Gy) and for late responding tissue (3 Gy). Why could a shorter course be at least as good for prostate cancer?
 4. From the proton tables, graph RBE against LET$$_d$$ for $$(\alpha/\beta)_x$$ = 2 and 10 Gy and fit straight lines. Find the slopes with their standard errors. At what LET$$_d$$ does the RBE pass 1.1 for each tissue? (For one of them every reading is already above 1.1: extend its line below your lowest LET.) Which tissue's RBE depends more strongly on LET, and why does the model make it so?
 
-## Uncertainty
-
-The fractionation and RBE readings come straight from the models, whose uncertainty is in their parameters. The α/β of prostate cancer is 1.5 Gy with a range of 0.8 to 2.2 Gy (Brenner and Hall 1999): find the EQD2 of 60 Gy in 20 fractions at both ends of that range, and say how much that uncertainty matters for the comparison in Analysis 3.
-
 ## Questions
 
 1. Why are tumors and early responding tissues usually given α/β ≈ 10 Gy and late responding tissues ≈ 3 Gy? What property of the cells does a large α/β reflect?
@@ -89,4 +85,4 @@ The fractionation and RBE readings come straight from the models, whose uncertai
 
 ## What to hand in
 
-Prelab answers, every Data table with its graphs, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.
+Prelab answers, every Data table with its graphs, the answers to the analysis, and answers to the questions. Identify simulated data.

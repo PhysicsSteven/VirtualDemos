@@ -36,7 +36,7 @@ VDI18N.add('en', 'ws/intro-mirrors', [
 "Lens makers reduce chromatic aberration by cementing a crown glass lens to a flint glass lens of the opposite shape. Using your results, explain in words why two glasses can do better than one.",
 "The largest refracting telescope ever used for research has a lens about {#} m across, while today’s largest telescopes have mirrors about {#} m across. Using what you learned about light gathering, how many times more light does a {#} m mirror collect than a {#} m lens?",
 "Which color was on the outside of the spot for each lens, and is it the one you chose in Before the lab {#}? Why is that color on the outside? (Hint: the screen is at the focus for yellow light; ask which colors have already crossed.) Why is the colored edge wider for flint glass than for crown glass?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo’s lens is a thin lens with the glass makers’ measured indices, and its mirror is a perfect sphere. Real lenses and spherical mirrors also blur the focus because rays far from the center do not cross at quite the same place as rays near it (spherical aberration). In the “close up of the focus” picture for the mirror, do the outer rays cross at exactly the same place as the inner ones? Say how this would affect a star’s image. In Part {#}, look at the “close up of the focus” picture and note whether the outer rays cross at the same place as the inner ones.",
-"Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data."
+"Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>."
 ]);

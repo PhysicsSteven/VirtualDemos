@@ -94,7 +94,6 @@ VDI18N.add('en', 'ws/mp-bragg-peak', [
 "Medium, row {#}",
 "Density (g/cm³), row {#}",
 "R_80 in water ÷ R_80, row {#}",
-"R₈{#} in water ÷ R₈{#}",
 "Spread out peaks",
 "<span>A</span>Target (cm)",
 "<span>B</span>Width \\(w\\) (cm)",
@@ -122,10 +121,11 @@ VDI18N.add('en', 'ws/mp-bragg-peak', [
 "From Part {#}, compare the lowest and highest dose in the target with fitted and with equal weights. Is the tilt the one your answer to Before the lab {#} expects?",
 "Fill in the Spread out peaks table. Graph the entrance dose (vertical) against the width \\(w\\) (across) for the fitted weights and fit a straight line (with an intercept). Give the slope with its uncertainty, and look at the residuals: does the entrance dose rise in proportion to the width?",
 "Fill in the Protons and photons table. Find the mean of the photons ÷ protons ratio in front of the target ({#} to {#} cm). Behind the target ({#} to {#} cm), what dose does each beam give? Where does each beam give its highest dose?",
-"The detector depth is read to {#} cm, so each depth you found by stepping it (Part {#} at {#} MeV) is uncertain by about half a step ({#} cm). On the distal edge the dose changes by several percent per {#} cm, so the dose you read at the depth nearest a level also tells you how far from the level you are. Carry the depth uncertainty into \\(R_{20} - R_{80}\\) at {#} MeV (two depths) and use the fit’s standard errors for the slopes and intercepts. The model’s CSDA ranges differ from PSTAR by less than {#} mm in water. The photon curve passes within {#} % of the measured points; it is a fit, and beyond {#} cm it is extrapolated, so treat the {#} to {#} cm photon readings as uncertain by a few percent.",
 "Real photon treatments use several fields from different directions. Why does that spare the entrance region, and why does the integral dose (the total energy put into the patient) still stay higher than for protons?",
 "How close did Before the lab {#} come to the {#} to {#} cm entrance dose in your Spread out peaks table? Set it beside the single {#} MeV peak’s entrance dose in the Single peaks table, and explain the difference from what each energy layer puts at the entrance compared with what it puts in the target. Use the same reasoning for the shape you found in Analysis {#}.",
-"Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with uncertainties and comparisons with PSTAR, and answers to the questions. Identify simulated data.",
+"Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with comparisons with PSTAR, and answers to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Photon dose at depth d",
 "here relative, {#} % at d_max",
 "Kinetic energy of the protons",
@@ -145,6 +145,5 @@ VDI18N.add('en', 'ws/mp-bragg-peak', [
 "Depth in the phantom",
 "Column E, row {#}",
 "Heading of column E",
-"Column E",
 "The Bragg Peak"
 ]);

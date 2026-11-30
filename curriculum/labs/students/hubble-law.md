@@ -63,11 +63,11 @@ No hazards in the virtual lab.
 
 ## Data
 
-| Reading | Galaxy | Distance indicator | Calibration a, M (mag) | Distance d (Mpc) | Distance uncertainty (%) | Your redshift z | Recession velocity v = cz (km/s) |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
-| | | | | | | | |
-| | | | | | | | |
+| Reading | Galaxy | Distance indicator | Calibration a, M (mag) | Distance d (Mpc) | Your redshift z | Recession velocity v = cz (km/s) |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |
 
 Work out $$v = cz$$ for each galaxy.
 
@@ -85,13 +85,6 @@ Work out $$v = cz$$ for each galaxy.
 1. $$v = cz$$ is accurate only for small $$z$$. For your most distant galaxy, use the relativistic Doppler formula, $$v/c = [(1+z)^2 - 1]/[(1+z)^2 + 1]$$, and say by how much it differs from $$cz$$. (For distant galaxies the redshift comes from the stretching of space, and neither formula is exact.)
 2. Sort your $$v/d$$ values into the near and the far galaxies. Which group kept closer to one value, and is that the group you picked in Before the lab 5? Use the 250 km/s peculiar velocities to explain the difference, and say which galaxies you would rely on to measure $$H_0$$.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Estimate how well you can match the comb, as an uncertainty in $$z$$, and convert it to km/s. Compare it with the 250 km/s peculiar velocities and with the distance uncertainties. Give $$H_0$$ from the slope in Analysis 1 and the Hubble time in Analysis 2 with their uncertainties, and compare your $$H_0$$ with the demo's fit to all 34 galaxies in Analysis 4 and with your second copy in Analysis 5, within those uncertainties. In Question 2, say which source of error dominates for your nearest galaxy and which for your farthest: the peculiar velocity or the distance error.
-
 ## What to hand in
 
-Prelab answers, both table copies, the Hubble diagram with its fit, $$H_0$$ and $$1/H_0$$, the calibration comparison, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, both table copies, the Hubble diagram with its fit, $$H_0$$ and $$1/H_0$$, the calibration comparison, and answers to the questions. Identify simulated data.

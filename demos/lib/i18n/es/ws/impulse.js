@@ -112,12 +112,6 @@ VDI18N.add('es', 'ws/impulse', {
   "¿Puede una colisión inelástica conservar el momento mientras pierde energía cinética?",
 "Why does a higher sample rate not remove a force calibration error?":
   "¿Por qué una tasa de muestreo más alta no elimina un error de calibración de la fuerza?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The virtual force readings round to {#} N and velocities to {#} m/s, without added random noise. Force CSV times round to {#} s. On a real bench include sensor zero, calibration, mass, velocity measurement and sample spacing. A constant force zero error adds an area proportional to the length of the time window you add over, so document the baseline window. Use sampling comparisons to see how sensitive the area is to the sampling; repeated identical simulated files do not reduce uncertainty.":
-  "Las lecturas de fuerza virtuales se redondean a {#} N y las velocidades a {#} m/s, sin ruido aleatorio añadido. Los tiempos del CSV de fuerza se redondean a {#} s. En un banco real, incluye el cero del sensor, la calibración, la masa, la medición de la velocidad y el espaciamiento de las muestras. Un error constante de cero en la fuerza añade un área proporcional a la longitud de la ventana de tiempo sobre la que sumas, así que documenta la ventana de la línea base. Usa las comparaciones de muestreo para ver qué tan sensible es el área al muestreo; repetir archivos simulados idénticos no reduce la incertidumbre.",
-"Discuss how the rounding of the force readings affects your areas, and give the size of that effect for the stiff spring pulse.":
-  "Analiza cómo afecta el redondeo de las lecturas de fuerza a tus áreas, y da el tamaño de ese efecto para el pulso del resorte rígido.",
 "For courses that use calculus. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
   "Para cursos que usan cálculo. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
 "While the spring is being compressed, the cart moves in simple harmonic motion: from the moment of contact the compression is \\(x = (v_1/\\omega)\\sin(\\omega t)\\) with \\(\\omega = \\sqrt{k/m}\\). Differentiate it to check that the cart meets the spring at \\(v_1\\). Then integrate \\(F = kx\\) from \\(t = 0\\) to the greatest compression, \\(t = \\pi/(2\\omega)\\), and show that this impulse is \\(mv_1\\), exactly enough to stop the cart. The unloading gives \\(m\\,e\\,v_1\\) the same way; compare the total with your run {#} area.":
@@ -126,8 +120,12 @@ VDI18N.add('es', 'ws/impulse', {
   "Usa \\(dF/dt = k\\,dx/dt\\) para demostrar que la fuerza es máxima en la máxima compresión y que la fuerza máxima es \\(v_1\\sqrt{km}\\). Calcúlala para el Resorte rígido (\\(k\\) = {#} N/m) y el Resorte blando (\\(k\\) = {#} N/m) y compara con tus lecturas máximas de las corridas {#} y {#}.",
 "At the moment of contact \\(x = 0\\) and \\(dx/dt = v_1\\), so \\(dF/dt = kv_1\\). From your run {#} force file, take the first nonzero reading and the reading {#} ms (ten samples) later, estimate \\(dF/dt\\) as their difference over the time between them, and find \\(k\\). Compare with {#} N/m.":
   "En el momento del contacto \\(x = 0\\) y \\(dx/dt = v_1\\), así que \\(dF/dt = kv_1\\). Con tu archivo de fuerza de la corrida {#}, toma la primera lectura distinta de cero y la lectura {#} ms (diez muestras) después, estima \\(dF/dt\\) como su diferencia entre el tiempo que las separa, y halla \\(k\\). Compara con {#} N/m.",
-"Prelab answers, settings and force CSVs, labeled pulse plots, reproducible area sums, signed impulse/momentum comparisons, bumper and sampling comparisons, kinetic energy analysis, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, ajustes y CSV de fuerza, gráficas de pulsos rotuladas, sumas de áreas reproducibles, comparaciones de impulso y momento con signo, comparaciones de topes y de muestreo, análisis de la energía cinética, y respuestas a las preguntas (y de Incertidumbre y Con cálculo, si se asignan). Identifica los datos simulados.",
+"Prelab answers, settings and force CSVs, labeled pulse plots, reproducible area sums, signed impulse/momentum comparisons, bumper and sampling comparisons, kinetic energy analysis, and answers to the questions (and to With calculus, if assigned). Identify simulated data.":
+  "Respuestas del prelaboratorio, ajustes y CSV de fuerza, gráficas de pulsos rotuladas, sumas de áreas reproducibles, comparaciones de impulso y momento con signo, comparaciones de topes y de muestreo, análisis de la energía cinética, y respuestas a las preguntas (y de Con cálculo, si se asigna). Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Area under the sensor's force against time":
   "Área bajo la fuerza del sensor en función del tiempo",
 "Force from the bumper":

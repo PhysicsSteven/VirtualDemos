@@ -83,10 +83,6 @@ Export fills the first seven columns. Work out Wavelength λ from $$B - A$$ with
 3. For the which slit run, find the contrast at each $$\eta$$ from Hits at A and Hits at B, and graph it (vertical) against $$\eta$$ as a fraction from 0 to 1 (horizontal). Give the slope and the intercept and compare them with $$1 - \eta$$.
 4. Why is the contrast at $$\eta = 0$$ a little below 1?
 
-## Uncertainty
-
-A count $$N$$ fluctuates by about $$\sqrt{N}$$. Estimate the uncertainty of your contrast at $$\eta = 0.6$$ and compare it with the scatter of your points about the line. For the wavelengths, how far could you move a cursor before it is clearly off the dark fringe, and what uncertainty does that put on $$\lambda$$?
-
 ## Questions
 
 1. The first few dozen electrons seem to land at random. In what sense is each electron's landing random, and what is not random?
@@ -94,4 +90,4 @@ A count $$N$$ fluctuates by about $$\sqrt{N}$$. Estimate the uncertainty of your
 
 ## What to hand in
 
-Prelab answers, the number of hits it took to see fringes, the table copies with their graphs and fits, the slope of $$\lambda$$ against $$1/(pc)$$ with its uncertainty, the contrast fit, and answers to the questions. Identify simulated data.
+Prelab answers, the number of hits it took to see fringes, the table copies with their graphs and fits, the slope of $$\lambda$$ against $$1/(pc)$$, the contrast fit, and answers to the questions. Identify simulated data.

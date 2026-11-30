@@ -106,14 +106,16 @@ VDI18N.add('es', 'ws/wave-particle-duality', {
   "Para la corrida de qué rendija, encuentra el contraste con cada \\(\\eta\\) a partir de los Impactos en A y los Impactos en B, y grafícalo (vertical) en función de \\(\\eta\\) como fracción de {#} a {#} (horizontal). Da la pendiente y la ordenada al origen y compáralas con \\(1 - \\eta\\).",
 "Why is the contrast at \\(\\eta = 0\\) a little below {#}?":
   "¿Por qué el contraste en \\(\\eta = 0\\) está un poco por debajo de {#}?",
-"A count \\(N\\) fluctuates by about \\(\\sqrt{N}\\). Estimate the uncertainty of your contrast at \\(\\eta = 0.6\\) and compare it with the scatter of your points about the line. For the wavelengths, how far could you move a cursor before it is clearly off the dark fringe, and what uncertainty does that put on \\(\\lambda\\)?":
-  "Una cuenta \\(N\\) fluctúa aproximadamente en \\(\\sqrt{N}\\). Estima la incertidumbre de tu contraste en \\(\\eta = 0.6\\) y compárala con la dispersión de tus puntos alrededor de la recta. Para las longitudes de onda, ¿cuánto podrías mover un cursor antes de que quede claramente fuera de la franja oscura, y qué incertidumbre le da eso a \\(\\lambda\\)?",
 "The first few dozen electrons seem to land at random. In what sense is each electron’s landing random, and what is not random?":
   "Las primeras decenas de electrones parecen llegar al azar. ¿En qué sentido es aleatoria la llegada de cada electrón, y qué no es aleatorio?",
 "Before the lab {#} asked what a detector that touches nothing does to the fringes. What contrast did you measure at η = {#}%, and how had Hits at A and Hits at B changed from η = {#}? If the detector does not push the electrons, why do the ones it records lose their fringes? Light behaves the same way, one photon at a time. What does the experiment say about the question “is an electron a wave or a particle?”":
   "Antes del laboratorio {#} preguntó qué le hace a las franjas un detector que no toca nada. ¿Qué contraste mediste con η = {#}%, y cómo habían cambiado Impactos en A e Impactos en B respecto de η = {#}? Si el detector no empuja a los electrones, ¿por qué los que registra pierden sus franjas? La luz se comporta igual, un fotón a la vez. ¿Qué dice el experimento sobre la pregunta “¿un electrón es una onda o una partícula?”?",
-"Prelab answers, the number of hits it took to see fringes, the table copies with their graphs and fits, the slope of \\(\\lambda\\) against \\(1/(pc)\\) with its uncertainty, the contrast fit, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, el número de impactos que hicieron falta para ver franjas, las copias de la tabla con sus gráficas y ajustes, la pendiente de \\(\\lambda\\) en función de \\(1/(pc)\\) con su incertidumbre, el ajuste del contraste y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the number of hits it took to see fringes, the table copies with their graphs and fits, the slope of \\(\\lambda\\) against \\(1/(pc)\\), the contrast fit, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, el número de impactos que hicieron falta para ver franjas, las copias de la tabla con sus gráficas y ajustes, la pendiente de \\(\\lambda\\) en función de \\(1/(pc)\\), el ajuste del contraste y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Position of cursor A":
   "Posición del cursor A",
 "Position of cursor B":

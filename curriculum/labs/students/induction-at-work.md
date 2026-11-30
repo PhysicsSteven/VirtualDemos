@@ -76,13 +76,6 @@ Strong neodymium magnets snap together hard enough to pinch skin and shatter; ke
 
 1. Which capacitor had the higher Capacitor voltage at 60 s in Part 2, and is that what you expected in Before the lab 5? Use $$Q = CV$$ to explain it, and say which capacitor stores more energy at 60 s. Then say why a shake flashlight needs a capacitor (or battery) at all.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The model is exact and has no noise; the largest EMF depends a little on when in the cycle it is read, so read it after a few seconds of steady shaking. The magnet is treated as a point dipole, which overstates the flux when it is inside the coil; the diodes are given a fixed 0.30 V drop, and the coil's inductance is left out. A real flashlight also loses energy to friction and to the magnet bouncing at the ends.
-
 ## What to hand in
 
-Prelab answers, a Data table copy for each part, the graphs, your energy balance, your descriptions for Part 4, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, a Data table copy for each part, the graphs, your energy balance, your descriptions for Part 4, and answers to the questions. Identify simulated data.

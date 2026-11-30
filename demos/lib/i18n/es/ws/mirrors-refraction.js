@@ -126,14 +126,12 @@ VDI18N.add('es', 'ws/mirrors-refraction', {
   "Para la Parte {#}, compara \\(d_i/d_o\\) con \\(-n_2/n_1\\) en cada fila. ¿Por qué una alberca parece menos profunda de lo que es?",
 "In Part {#}, where was the image (Image distance d<sub>i</sub> (traced)) with the object at {#}, {#}, {#} and {#} cm, and how does that compare with your guess in Before the lab {#}? Use the mirror equation to say where the image of a very distant object would be, and to explain how the image moves as the object comes in toward the focal point.":
   "En la Parte {#}, ¿dónde estuvo la imagen (Distancia de la imagen d<sub>i</sub> (trazada)) con el objeto a {#}, {#}, {#} y {#} cm, y cómo se compara con tu conjetura en Antes del laboratorio {#}? Usa la ecuación de los espejos para decir dónde estaría la imagen de un objeto muy lejano, y para explicar cómo se mueve la imagen cuando el objeto se acerca al foco.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model has no noise, but the image distance depends on which rays are used: the demo traces exact rays, and rays far from the axis cross at a different place from rays near it. With the object {#} cm tall and a narrow fan, the traced image of a mirror is within about {#}% of the mirror equation, and that of the refracting surface within a few percent, more near a focal point, where the image moves fast; with tall objects, wide fans or large apertures it is not, and that difference is real physics (spherical aberration), not error. Distances are given to {#} cm. A real mirror or lens surface is also not a perfect sphere, and a real image is blurred by diffraction.":
-  "El modelo no tiene ruido, pero la distancia a la imagen depende de qué rayos se usen: la demo traza rayos exactos, y los rayos lejos del eje se cruzan en un lugar distinto de los rayos cerca de él. Con el objeto de {#} cm de alto y un abanico estrecho, la imagen trazada de un espejo está dentro de alrededor del {#}% de la ecuación del espejo, y la de la superficie refractora dentro de unos pocos por ciento, más cerca de un punto focal, donde la imagen se mueve rápido; con objetos altos, abanicos anchos o aperturas grandes no lo está, y esa diferencia es física real (aberración esférica), no error. Las distancias se dan a {#} cm. Un espejo o una superficie de lente reales tampoco son esferas perfectas, y una imagen real se difumina por la difracción.",
-"Give the slopes and intercepts of your fits in Parts {#} and {#} with their standard errors.":
-  "Da las pendientes y las ordenadas al origen de tus ajustes de las Partes {#} y {#} con sus errores estándar.",
-"Prelab answers, a Data table copy for each part, the graphs and fits, your values of \\(f\\), and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y ajustes, tus valores de \\(f\\), y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graphs and fits, your values of \\(f\\), and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y ajustes, tus valores de \\(f\\), y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Radius of the refracting surface, positive when its center of curvature is on the far side":
   "Radio de la superficie refractora, positivo cuando su centro de curvatura está del lado opuesto",
 "Image distance from the refracting surface, positive for a real image on the far side":

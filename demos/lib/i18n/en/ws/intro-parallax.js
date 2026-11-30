@@ -53,7 +53,7 @@ VDI18N.add('en', 'ws/intro-parallax', [
 "Use your Part {#} readings to check your guess in Before the lab {#}. How many times smaller than the full Moon is Proxima Centauri’s parallax?",
 "Ancient Greek astronomers looked for stellar parallax and saw none, and many took that as proof that Earth does not move. The first stellar parallax was measured only in {#}, by Friedrich Bessel, for the star {#} Cygni (about {#}″). Using what you found, explain both why the Greeks saw none and what their mistake was.",
 "Use your Part {#} readings again, this time to check Before the lab {#}: give the parallaxes of Proxima Centauri, Sirius and Vega, and put the three stars in order of distance. Why can’t how bright a star looks tell you how far away it is, while its parallax can?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"Your ruler’s ends land a little to one side or the other of each image. Estimate how far off your ruler shift could be for Vega, in mas, and how much that changes the distance from your ruler. How does your ruler’s uncertainty compare with the instrument’s own position uncertainty?",
-"Prelab answers, the two copies of the Data table and the Part {#} graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data."
+"Prelab answers, the two copies of the Data table and the Part {#} graph, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>."
 ]);

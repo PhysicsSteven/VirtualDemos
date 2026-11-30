@@ -90,14 +90,16 @@ VDI18N.add('es', 'ws/meissner-effect', {
   "Llena la columna \\(T^2\\) para tus lecturas del campo crítico del plomo y grafica \\(B_c\\) en función de \\(T^2\\). A partir del ajuste, encuentra \\(B_c(0)\\) y \\(T_c\\), y compáralos con la Tabla {#}.",
 "Do the same for the mystery metal. Which metal in Table {#} is it?":
   "Haz lo mismo para el metal misterioso. ¿Qué metal de la Tabla {#} es?",
-"The field is set to {#} mT and the temperature to {#} K, and the instruments have no noise, so your critical fields are good to about half a field step. Estimate what that does to \\(B_c(0)\\) and \\(T_c\\) from your fit. Table {#} gives each metal to two or three figures, and real metals follow Equation {#} only to within a few percent; impurities, strain and the sample’s shape all shift a measured transition.":
-  "El campo se fija a {#} mT y la temperatura a {#} K, y los instrumentos no tienen ruido, así que tus campos críticos son buenos a alrededor de medio paso del campo. Estima qué le hace eso a \\(B_c(0)\\) y \\(T_c\\) de tu ajuste. La Tabla {#} da cada metal a dos o tres cifras, y los metales reales siguen la Ecuación {#} solo dentro de unos cuantos por ciento; las impurezas, la deformación y la forma de la muestra desplazan una transición medida.",
 "A small magnet floats above a superconducting disk. Use the Meissner effect to explain the force that holds it up.":
   "Un imán pequeño flota sobre un disco superconductor. Usa el efecto Meissner para explicar la fuerza que lo sostiene.",
 "A long lead wire of radius {#} mm is held at {#} K. The field at its surface is \\(\\mu_0 I/(2\\pi r)\\). What is the largest current it can carry and stay superconducting?":
   "Un alambre largo de plomo de radio {#} mm se mantiene a {#} K. El campo en su superficie es \\(\\mu_0 I/(2\\pi r)\\). ¿Cuál es la mayor corriente que puede llevar sin dejar de ser superconductor?",
 "Prelab answers, the table copies with their graphs and fits, your comparison of the superconductor and the perfect conductor, \\(B_c(0)\\) and \\(T_c\\) for lead and the mystery metal with comparisons to Table {#}, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, tu comparación del superconductor y el conductor perfecto, \\(B_c(0)\\) y \\(T_c\\) para el plomo y el metal misterioso con comparaciones con la Tabla {#}, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Applied field":
   "Campo aplicado",
 "Critical field":

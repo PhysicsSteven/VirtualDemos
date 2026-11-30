@@ -62,14 +62,12 @@ VDI18N.add('es', 'ws/springs-series-parallel', {
   "¿Cuánto se movió el bloque de {#} g a {#} g con Un resorte, y con Dos en serie? A partir de ambos, halla la constante del resorte de cada mitad de un resorte cortado, y compárala con tu respuesta a Antes del laboratorio {#}. Explica usando resortes en serie.",
 "Hanging a block in the Sandbox, how does the period of oscillation change when one spring is replaced by two of the same springs in series, and by two in parallel?":
   "Al colgar un bloque en la Caja de arena, ¿cómo cambia el periodo de oscilación cuando un resorte se sustituye por dos resortes iguales en serie, y por dos en paralelo?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The readout gives \\(y\\) to {#} cm and the block masses are exact settings, so each fit’s residuals are the rounding of the readout, and any difference between \\(k_{\\text{eff}}\\) and your prediction beyond the slope’s standard error is arithmetic or rounding in your work. Every spring in the model is exactly {#} N/m. On a real bench the largest errors would come from the springs’ own mass, from a spring constant that is not the same for every spring of one kind, and from reading the block’s position to about a millimeter against a ruler.":
-  "La lectura da \\(y\\) con una precisión de {#} cm y las masas de los bloques son ajustes exactos, así que los residuos de cada ajuste son el redondeo de la lectura, y cualquier diferencia entre \\(k_{\\text{eff}}\\) y tu predicción que supere el error estándar de la pendiente es aritmética o redondeo en tu trabajo. Cada resorte del modelo es exactamente de {#} N/m. En un banco real, los mayores errores vendrían de la masa propia de los resortes, de una constante de resorte que no es igual para todos los resortes de un mismo tipo y de leer la posición del bloque con una precisión de un milímetro aproximadamente contra una regla.",
-"Give each fitted slope and each \\(k_{\\text{eff}}\\) with its standard error, and say how many standard errors each \\(k_{\\text{eff}}\\) lies from your prediction.":
-  "Da cada pendiente ajustada y cada \\(k_{\\text{eff}}\\) con su error estándar, y di a cuántos errores estándar queda cada \\(k_{\\text{eff}}\\) de tu predicción.",
-"Prelab answers, the Springs combined tables with their fits and \\(k_{\\text{eff}}\\) values, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tablas Resortes combinados con sus ajustes y valores de \\(k_{\\text{eff}}\\), y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the Springs combined tables with their fits and \\(k_{\\text{eff}}\\) values, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tablas Resortes combinados con sus ajustes y valores de \\(k_{\\text{eff}}\\), y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Amplitude":
   "Amplitud",
 "Load held by the two springs":

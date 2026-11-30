@@ -142,12 +142,12 @@ VDI18N.add('es', 'ws/chladni', {
   "¿Por qué los patrones nodales no deben usarse como mapas directos del esfuerzo?",
 "Doubling the thickness doubles the mass of every square centimeter of plate. Using your point force readings at {#} and {#} mm, say whether the mode’s frequency went the way you chose in Before the lab {#}. Explain the result by comparing how the plate’s stiffness and its mass change with thickness.":
   "Duplicar el espesor duplica la masa de cada centímetro cuadrado de placa. Con tus lecturas de fuerza puntual a {#} y {#} mm, indica si la frecuencia del modo cambió en el sentido que elegiste en Antes del laboratorio {#}. Explica el resultado comparando cómo cambian con el espesor la rigidez de la placa y su masa.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Frequency tuning resolution, finite resonance width and ambiguous mode identification limit precision. A change in sand pattern is not automatically a new normal mode. Real plates also have uncertain thickness, support conditions and material constants. Treat simulated readings as model results rather than physical measurements.":
-  "La resolución de la sintonía de frecuencia, el ancho finito de la resonancia y la identificación ambigua de los modos limitan la precisión. Un cambio en el patrón de arena no es automáticamente un nuevo modo normal. Las placas reales también tienen espesor, condiciones de soporte y constantes del material inciertos. Trata las lecturas simuladas como resultados del modelo y no como mediciones físicas.",
-"Prelab answers, a resonance table with sketches, the thickness comparison, the Drumhead table, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, una tabla de resonancias con dibujos, la comparación de espesores, la tabla del Parche, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a resonance table with sketches, the thickness comparison, the Drumhead table, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, una tabla de resonancias con dibujos, la comparación de espesores, la tabla del Parche, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Acceleration amplitude of the plate":
   "Amplitud de aceleración de la placa",
 "Constant fixed by the free edge":

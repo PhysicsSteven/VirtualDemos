@@ -116,15 +116,6 @@ None for the virtual apparatus. Real mercury is toxic and its vapor is harmful: 
 3. Height and time. Untick **Blind** and press the setup **"Water climbs thin tubes"**: note the readout **Time to 90% of the way, tube r**. Then press **"Glycerin: slow climb"** (glycerin: $$\gamma$$ = 0.0631 N/m, $$\rho$$ = 1260 kg/m³, about 1500 times as viscous as water; Time runs 100 times faster). First work out how high glycerin climbs in the 0.25 mm tube, then press **Play** and check. Which property of the liquid sets the final height, and which sets how long it takes to get there?
 4. Soap lowers water's surface tension to 0.0370 N/m; the demo keeps its density at 1000 kg/m³ and its contact angle on glass at 0°. Using your slope from Analysis 1, predict the height of soapy water in the 0.25 mm glass tube. Then press **"Water climbs thin tubes"**, choose **Soapy water** under **Liquid**, press **Play** and check. Does soap help or hinder water climbing a clean glass tube?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo gives heights with no scatter. In a real lab you would read each height with a ruler to about ±0.5 mm, and know each tube's radius to about ±0.01 mm. For your 0.100 mm tube and your 1.00 mm tube, work out the percentage uncertainty in $$h$$ and in $$r$$. Which one limits each tube's value of $$\gamma$$? Which tubes would you trust most in a real measurement, and why? Then: the formula holds only for tubes much narrower than the capillary length, 2.72 mm for water. Which of your tubes is least well described by it?
-
-Give the slope of your $$h$$ against $$1/r$$ graph with its uncertainty, in mm², and say whether the intercept is zero within its uncertainty.
-
 ## What to hand in
 
-Your answers to Before the lab, Tables 1 to 3, the two graphs with their fits, Analysis 2 worked with units, your value of $$\gamma$$, and answers to the Questions section (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.
+Your answers to Before the lab, Tables 1 to 3, the two graphs with their fits, Analysis 2 worked with units, your value of $$\gamma$$, and answers to the Questions section. Say that your data came from the simulated apparatus.

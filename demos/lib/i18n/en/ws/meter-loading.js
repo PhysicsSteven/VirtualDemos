@@ -52,7 +52,7 @@ VDI18N.add('en', 'ws/meter-loading', [
 "Explain in terms of series and parallel resistance why a voltmeter should have a very large resistance and an ammeter a very small one. What would happen if you put an ammeter across a battery by mistake?",
 "A biologist reads the voltage across a cell membrane, which acts like a {#} mV source with a resistance of about {#} MΩ, using a {#} MΩ digital voltmeter. What fraction of the true voltage does the meter show? What kind of meter is needed?",
 "Your readings in parts A and B differ from the ideal ones, yet the demo computes the circuit exactly. Is the difference an error of the computation, an error of the model, or a real effect? How could you test which, using the demo? Look back at your guess in Before the lab {#}: what would you tell someone who says a meter only reads a circuit?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo’s readings are exact solutions of the circuit, rounded to {#} significant figures as a meter display shows them; there is no random scatter. Near {#} V the last digit is {#} V, about {#}% of the reading, so a smaller loading error cannot be seen. Say which of your rows that limits, and how you would see the smaller errors with a meter that shows more digits. Below which R is the voltmeter’s effect too small to see with three significant figures?",
-"Before the lab answers, the data table with your last column, the graph from Analysis {#}, and your answers to the Analysis and Questions (and to Uncertainty, if assigned). Say that the data are computed by the demo, not measured."
+"Before the lab answers, the data table with your last column, the graph from Analysis {#}, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>."
 ]);

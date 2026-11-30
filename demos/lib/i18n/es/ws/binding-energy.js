@@ -122,14 +122,16 @@ VDI18N.add('es', 'ws/binding-energy', {
   "A partir de la Tabla {#}, encuentra el oxígeno ligado más pesado: la línea de goteo de neutrones. ¿Cómo cambia \\(S_n\\) al añadir neutrones, y cómo alterna entre N par e impar? Explica la alternancia.",
 "Find the lightest bound oxygen: the proton drip line. Which side of the stable isotopes is the chart wider, and why?":
   "Encuentra el oxígeno ligado más ligero: la línea de goteo de protones. ¿De qué lado de los isótopos estables es más ancha la carta, y por qué?",
-"The AME2020 masses are known to a few keV or better for most stable nuclei, so the measured B/A values are good to about {#} MeV. How does that compare with the differences between the liquid drop model and the data?":
-  "Las masas de AME2020 se conocen con unos pocos keV o mejor para la mayoría de los núcleos estables, así que los valores medidos de B/A son buenos hasta unos {#} MeV. ¿Cómo se compara eso con las diferencias entre el modelo de la gota líquida y los datos?",
 "Helium {#} has a much larger B/A than its neighbors lithium {#} and helium {#}. What does that say about the alpha particle, and why are alpha particles emitted in decay?":
   "El helio {#} tiene un B/A mucho mayor que sus vecinos el litio {#} y el helio {#}. ¿Qué dice eso de la partícula alfa, y por qué se emiten partículas alfa en el decaimiento?",
 "Was your answer to the uranium part of Before the lab {#} right? Add the B values you recorded for barium {#} and krypton {#} and compare the sum with B for uranium {#}. Binding energy is the energy you would have to supply to pull a nucleus apart, so explain why a reaction that ends with more of it gives energy out, and use the same idea to say why a massive star’s core stops at iron group nuclei.":
   "¿Fue correcta tu respuesta sobre la parte del uranio de Antes del laboratorio {#}? Suma los valores de B que registraste para el bario {#} y el criptón {#} y compara la suma con B del uranio {#}. La energía de enlace es la energía que tendrías que suministrar para separar un núcleo, así que explica por qué una reacción que termina con más de ella libera energía, y usa la misma idea para decir por qué el núcleo de una estrella masiva se detiene en los núcleos del grupo del hierro.",
 "Prelab answers, the table copies and the graph of B/A against A, your Q values, the liquid drop comparison, Table {#} with the drip lines you found, and answers to the questions. Identify data taken from the demo’s tables.":
   "Respuestas previas al laboratorio, las copias de la tabla y la gráfica de B/A contra A, tus valores de Q, la comparación con la gota líquida, la Tabla {#} con las líneas de goteo que encontraste, y las respuestas a las preguntas. Identifica los datos tomados de las tablas de la demo.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Mass number, Z + N":
   "Número de masa, Z + N",
 "Binding energy":

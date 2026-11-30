@@ -114,12 +114,12 @@ VDI18N.add('es', 'ws/ubv-colors', {
   "¿Por qué los astrónomos miden un índice de color en vez de la longitud de onda del pico del espectro de cada estrella?",
 "Your Part {#} readings include both doublings of Before the lab {#}. How much did B − V change in each, and how much does the cool limit formula, with your slope from Analysis {#}, give for the hot one? Use the Rayleigh–Jeans limit, \\(B_\\lambda \\propto T/\\lambda^4\\), to explain what you found, and why a color index cannot tell a {#} K star from a {#} K star.":
   "Tus lecturas de la Parte {#} incluyen las dos duplicaciones de Antes del laboratorio {#}. ¿Cuánto cambió B − V en cada una, y cuánto da la fórmula del límite frío, con tu pendiente del Análisis {#}, para la caliente? Usa el límite de Rayleigh–Jeans, \\(B_\\lambda \\propto T/\\lambda^4\\), para explicar lo que encontraste, y por qué un índice de color no puede distinguir una estrella de {#} K de una de {#} K.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes an ideal blackbody exactly, so repeated readings agree. A measured B − V is usually good to about {#} magnitude. Use the slope from Analysis {#} to find how big a temperature error {#} in B − V gives near {#} K. Give the slope from Analysis {#}, and the temperature it gives, with their standard errors.":
-  "La demo calcula exactamente un cuerpo negro ideal, así que las lecturas repetidas coinciden. Un B − V medido suele ser bueno a unas {#} magnitudes. Usa la pendiente del Análisis {#} para encontrar qué tan grande es el error de temperatura que da {#} en B − V cerca de {#} K. Da la pendiente del Análisis {#}, y la temperatura que ella da, con sus errores estándar.",
-"Prelab answers, the data tables, the graphs with their fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tablas de datos, las gráficas con sus ajustes, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the data tables, the graphs with their fits, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tablas de datos, las gráficas con sus ajustes, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnitude through the B (blue) filter, in the color index B − V":
   "Magnitud a través del filtro B (azul), en el índice de color B − V",
 "Blackbody spectrum per unit wavelength (Planck's law)":

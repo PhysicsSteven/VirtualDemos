@@ -84,22 +84,24 @@ VDI18N.add('es', 'ws/velocity-addition', {
   "Exportar llena las primeras tres columnas y la última (un pulso de luz aparece como {#}). Calcula el resto para cada fila: \\(u = 3.000/\\Delta t\\), luego \\(u - u'\\) y \\(1 - uu'/c^2\\) con \\(u\\) y \\(u'\\) en unidades de c.",
 "Graph \\(u\\) (vertical) against \\(u'\\) (horizontal) for the {#}c rocket, from the first table. Is it a straight line? Compare your ground speeds with Galileo’s \\(v + u'\\): where do they differ most?":
   "Grafica \\(u\\) (vertical) en función de \\(u'\\) (horizontal) para el cohete a {#}c, con la primera tabla. ¿Es una recta? Compara tus rapideces respecto al suelo con la \\(v + u'\\) de Galileo: ¿dónde difieren más?",
-"For the {#}c table, graph \\(u - u'\\) (vertical) against \\(1 - uu'/c^2\\) (horizontal) and fit a straight line with a free intercept. Is the intercept zero within its uncertainty? Compare the slope with the {#}c you set.":
-  "Para la tabla de {#}c, grafica \\(u - u'\\) (vertical) en función de \\(1 - uu'/c^2\\) (horizontal) y ajusta una recta con ordenada al origen libre. ¿Es la ordenada al origen cero dentro de su incertidumbre? Compara la pendiente con la {#}c que fijaste.",
-"Graph the mystery table the same way and find the mystery rocket’s speed from its slope. Then find it directly from the Rocket time A to B column, \\(v = 3.000/\\Delta t\\), and say whether the two agree within their uncertainties.":
-  "Grafica la tabla del cohete misterioso de la misma manera y encuentra la rapidez del cohete misterioso a partir de su pendiente. Luego encuéntrala directamente a partir de la columna Tiempo del cohete de A a B, \\(v = 3.000/\\Delta t\\), y di si las dos coinciden dentro de sus incertidumbres.",
+"For the {#}c table, graph \\(u - u'\\) (vertical) against \\(1 - uu'/c^2\\) (horizontal) and fit a straight line with a free intercept. Is the intercept close to zero? Compare the slope with the {#}c you set.":
+  "Para la tabla de {#}c, grafica \\(u - u'\\) (vertical) en función de \\(1 - uu'/c^2\\) (horizontal) y ajusta una recta con ordenada al origen libre. ¿Es la ordenada al origen cercana a cero? Compara la pendiente con la {#}c que fijaste.",
+"Graph the mystery table the same way and find the mystery rocket’s speed from its slope. Then find it directly from the Rocket time A to B column, \\(v = 3.000/\\Delta t\\), and give the percent difference between the two.":
+  "Grafica la tabla del cohete misterioso de la misma manera y encuentra la rapidez del cohete misterioso a partir de su pendiente. Luego encuéntrala directamente a partir de la columna Tiempo del cohete de A a B, \\(v = 3.000/\\Delta t\\), y da la diferencia porcentual entre los dos.",
 "Where does the light pulse sit on each graph, and what was its timer reading? What does this say about the speed of light seen from the ground?":
   "¿Dónde queda el pulso de luz en cada gráfica, y cuál fue la lectura de su temporizador? ¿Qué dice esto sobre la rapidez de la luz vista desde el suelo?",
-"The timer reads to {#} s and the beacons are exactly {#} light seconds apart. Find the uncertainty in \\(u\\) for a probe that takes about {#} s, and say whether it can explain any scatter in your residuals.":
-  "El temporizador lee con resolución de {#} s y las balizas están separadas exactamente {#} segundos luz. Encuentra la incertidumbre en \\(u\\) para una sonda que tarda unos {#} s, y di si puede explicar alguna dispersión en tus residuos.",
 "The crew of the {#}c rocket watches the probe you timed at {#}c. What speed do they say it has? Use the inverse rule \\(u' = (u - v)/(1 - uv/c^2)\\).":
   "La tripulación del cohete a {#}c observa la sonda que cronometraste a {#}c. ¿Qué rapidez dicen que tiene? Usa la regla inversa \\(u' = (u - v)/(1 - uv/c^2)\\).",
 "Two rockets approach the ground station from opposite sides, each at {#}c. How fast does one move as seen from the other? Why is the answer not {#}c?":
   "Dos cohetes se acercan a la estación terrestre desde lados opuestos, cada uno a {#}c. ¿Qué tan rápido se mueve uno visto desde el otro? ¿Por qué la respuesta no es {#}c?",
 "How close did Galileo come for your {#}c probe? Find by what percentage {#}c misses your measured ground speed, and set that beside Before the lab {#}. What sets the size of Galileo’s error for a slow probe from this rocket? Below what launch speed would it come within {#}%?":
   "¿Qué tan cerca estuvo Galileo con tu sonda de {#}c? Encuentra en qué porcentaje {#}c se aleja de tu rapidez medida respecto al suelo, y compáralo con Antes del laboratorio {#}. ¿Qué determina el tamaño del error de Galileo para una sonda lenta de este cohete? ¿Por debajo de qué rapidez de lanzamiento quedaría a menos de {#}%?",
-"Prelab answers, the table copies with their graphs and fits, the mystery rocket’s speed by both methods with uncertainties, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, la rapidez del cohete misterioso por ambos métodos con incertidumbres, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the mystery rocket’s speed by both methods, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, la rapidez del cohete misterioso por ambos métodos, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Time (Δt: the probe's time from beacon A to B)":
   "Tiempo (Δt: el tiempo de la sonda de la baliza A a la B)",
 "Ground speed of the probe":

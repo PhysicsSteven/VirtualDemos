@@ -88,10 +88,6 @@ Table 2. A pendulum with L = 1.00 m, from the "Pendulums" demo.
 4. Fill in the θ₀ (rad) and 100 θ₀²/16 columns of Table 2. How well does θ₀²/16 alone predict how much longer the period is, and where does it start to fall short?
 5. From Table 2, estimate the release angle at which the period is 1% longer than T₀. How does it compare with the angle at which sin θ ≈ θ is off by 1%?
 
-## Uncertainty
-
-The numbers in both demos are computed, not measured: the same settings give the same digits. The limits here are the rounding of the readouts (four to six significant figures) and, in Table 2, that the release angle can only be set in whole degrees. Say how many significant figures your slopes in Analysis 1 deserve.
-
 ## Questions
 
 1. Many textbooks say the small angle approximation is good below about 15°. Using your results, say what "good" means there: good for sin θ itself, or for the period, and to what percent?

@@ -70,10 +70,6 @@ Fill in the last two columns yourself, with the dose rate in µSv/h.
 3. Do the same for concrete (third copy). Divide each $$\mu$$ by the density (lead 11.35 g/cm³, concrete 2.30 g/cm³) to get the mass attenuation coefficient $$\mu/\rho$$.
 4. For the ⁹⁹ᵐTc patient, compare the 8 hour dose at 1 m with the annual background of 3.5 mSv. How many days of background is it?
 
-## Uncertainty
-
-The meter shows four significant figures. How well does that fix the slope in Analysis 2? Use the spread of your points about the straight line to estimate the uncertainty in the half value layer.
-
 ## Questions
 
 1. The model counts only photons that pass straight through the shield. In a real thick shield, photons scattered by the shield also reach the meter. Would the real dose rate be higher or lower than the model's?

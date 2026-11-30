@@ -110,14 +110,16 @@ VDI18N.add('es', 'ws/quark-model', {
   "El protón y el Δ⁺ tienen los mismos quarks, y también el Λ⁰ y el Σ⁰. ¿Qué hace que las masas difieran en cada par?",
 "From your Mesons readings and the reasons you wrote down for the Not hadrons, state the rules that decide which quark combinations exist as hadrons (number of quarks and antiquarks, color, spin, the top quark). For each Not hadrons combination, name the rule it breaks.":
   "A partir de tus lecturas de Mesones y de las razones que anotaste para los No hadrones, enuncia las reglas que deciden qué combinaciones de quarks existen como hadrones (número de quarks y antiquarks, color, espín, el quark top). Para cada combinación de No hadrones, nombra la regla que incumple.",
-"Use the scatter of the decuplet masses about your fitted line to estimate the uncertainty of your Ω⁻ prediction. Does the measured mass fall within it?":
-  "Usa la dispersión de las masas del decuplete alrededor de tu recta ajustada para estimar la incertidumbre de tu predicción del Ω⁻. ¿Cae dentro de ella la masa medida?",
 "The J/ψ (c c̄) has charm {#}, but its discovery in {#} was taken as proof of the charm quark. Why?":
   "El J/ψ (c c̄) tiene encanto {#}, pero su descubrimiento en {#} se tomó como prueba del quark encanto. ¿Por qué?",
 "How did your guess in Before the lab {#} hold up? Add the masses of two u quarks and a d quark, find what fraction of the proton’s mass (from your octet readings) they make, and explain where the rest of the proton’s mass comes from.":
   "¿Cómo resultó tu conjetura de Antes del laboratorio {#}? Suma las masas de dos quarks u y un quark d, encuentra qué fracción de la masa del protón (a partir de tus lecturas del octete) forman, y explica de dónde viene el resto de la masa del protón.",
-"Prelab answers, the data table copies, both graphs with their fits, your Ω⁻ prediction with its uncertainty, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla de datos, ambas gráficas con sus ajustes, tu predicción del Ω⁻ con su incertidumbre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data table copies, both graphs with their fits, your Ω⁻ prediction, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla de datos, ambas gráficas con sus ajustes, tu predicción del Ω⁻, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Baryon number":
   "Número bariónico",
 "Third component of isospin, half of (u quarks − d quarks), antiquarks counted negative":

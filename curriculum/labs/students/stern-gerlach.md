@@ -85,10 +85,6 @@ Fill in the last column yourself for the speed run.
 4. For the mystery atom, find J from the number of spots. Find the spacing between neighboring spots, and from it the change in $$\mu_z$$ from one $$m_J$$ to the next. That change is $$g_J\mu_\mathrm{B}$$: find $$g_J$$.
 5. Use the mystery atom's mass to name it. Look up its ground level in the NIST Atomic Spectra Database and check your J and $$g_J$$ against it.
 
-## Uncertainty
-
-The beam has a height of 0.030 mm and every atom at one speed lands in the same place, so each spot is about as wide as the slit. Estimate how well you can set the cursor on a spot's center, and carry that through to $$\mu_z$$ and $$g_J$$. Without the selector, the spread of speeds smears the spots along z; say why that made the 1922 experiment hard to measure precisely.
-
 ## Questions
 
 1. Why do Stern–Gerlach experiments use neutral atoms rather than free electrons? Think about the force a magnetic field puts on a moving charge.
@@ -96,4 +92,4 @@ The beam has a height of 0.030 mm and every atom at one speed lands in the same 
 
 ## What to hand in
 
-Prelab answers, your sketch of silver, the three table copies with their graphs and fits, $$\mu_z$$ for silver from both runs with uncertainties, J, $$g_J$$ and the name of the mystery atom with your check against NIST, and answers to the questions. Identify simulated data.
+Prelab answers, your sketch of silver, the three table copies with their graphs and fits, $$\mu_z$$ for silver from both runs, J, $$g_J$$ and the name of the mystery atom with your check against NIST, and answers to the questions. Identify simulated data.

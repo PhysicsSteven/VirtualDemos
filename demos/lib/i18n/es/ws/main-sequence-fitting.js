@@ -26,8 +26,6 @@ VDI18N.add('es', 'ws/main-sequence-fitting', {
   "m - M (mag)",
 "Spectroscopic distance (pc)":
   "Distancia espectroscópica (pc)",
-"Uncertainty (%)":
-  "Incertidumbre (%)",
 "Parallax distance (pc)":
   "Distancia por paralaje (pc)",
 "Spectroscopic ÷ parallax":
@@ -120,12 +118,10 @@ VDI18N.add('es', 'ws/main-sequence-fitting', {
   "<span>I</span>\\(m - M\\) (mag)",
 "<span>J</span>Spectroscopic distance (pc)":
   "<span>J</span>Distancia espectroscópica (pc)",
-"<span>K</span>Uncertainty (%)":
-  "<span>K</span>Incertidumbre (%)",
-"<span>L</span>Parallax distance (pc)":
-  "<span>L</span>Distancia por paralaje (pc)",
-"<span>M</span>Spectroscopic ÷ parallax":
-  "<span>M</span>Espectroscópica ÷ paralaje",
+"<span>K</span>Parallax distance (pc)":
+  "<span>K</span>Distancia por paralaje (pc)",
+"<span>L</span>Spectroscopic ÷ parallax":
+  "<span>L</span>Espectroscópica ÷ paralaje",
 "Star, row {#}":
   "Estrella, fila {#}",
 "Spectral type, row {#}":
@@ -144,8 +140,6 @@ VDI18N.add('es', 'ws/main-sequence-fitting', {
   "m - M (mag), fila {#}",
 "Spectroscopic distance (pc), row {#}":
   "Distancia espectroscópica (pc), fila {#}",
-"Uncertainty (%), row {#}":
-  "Incertidumbre (%), fila {#}",
 "Parallax distance (pc), row {#}":
   "Distancia por paralaje (pc), fila {#}",
 "Spectroscopic ÷ parallax, row {#}":
@@ -164,12 +158,12 @@ VDI18N.add('es', 'ws/main-sequence-fitting', {
   "¿Por qué la calibración se hace con estrellas a menos de {#} pc y no con estrellas a menos de {#} pc?",
 "The end of Before the lab {#} asked about a cluster in which only some of the stars are pairs. Which way were your three clusters off in Analysis {#}, and is that what you expected? Explain the direction from the offsets \\(o_i(\\mu)\\) that the fit averages: what does a pair do to its own offset, and what do the single stars do?":
   "El final de Antes del laboratorio {#} preguntó por un cúmulo en el que solo algunas de las estrellas son pares. ¿En qué dirección se equivocaron tus tres cúmulos en el Análisis {#}, y es lo que esperabas? Explica la dirección a partir de las desviaciones \\(o_i(\\mu)\\) que promedia el ajuste: ¿qué le hace un par a su propia desviación, y qué hacen las estrellas simples?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"For each cluster, estimate how far the shift can move before the mean square offset rises by its own value divided by the number of stars in the fit; that change in shift is roughly the standard error of the fitted shift. Turn it into a percentage uncertainty in distance and compare it with how far off the cluster’s distance was. The spread \\(\\sigma_M\\) of M among stars of one type limits a spectroscopic distance: a spread of \\(\\sigma_M\\) in M is a fractional spread of about \\(\\frac{\\ln 10}{5}\\sigma_M = 0.46\\,\\sigma_M\\) in d. For Before the lab {#}, find the uncertainty of the spectroscopic distance in percent, and compare it with the Uncertainty (%) column for the ten stars. Give the fitted shift and distance of each cluster with its uncertainty.":
-  "Para cada cúmulo, estima cuánto puede moverse el desplazamiento antes de que la desviación cuadrática media aumente en su propio valor dividido entre el número de estrellas en el ajuste; ese cambio en el desplazamiento es aproximadamente el error estándar del desplazamiento ajustado. Conviértelo en una incertidumbre porcentual en la distancia y compárala con cuánto se desvió la distancia del cúmulo. La dispersión \\(\\sigma_M\\) de M entre las estrellas de un tipo limita una distancia espectroscópica: una dispersión de \\(\\sigma_M\\) en M es una dispersión fraccionaria de aproximadamente \\(\\frac{\\ln 10}{5}\\sigma_M = 0.46\\,\\sigma_M\\) en d. Para Antes del laboratorio {#}, encuentra la incertidumbre de la distancia espectroscópica en porcentaje, y compárala con la columna Incertidumbre (%) de las diez estrellas. Da el desplazamiento ajustado y la distancia de cada cúmulo con su incertidumbre.",
-"Prelab answers, the table copies with their graphs and fits, the fitted shift and distance of each cluster and the true distances, the mystery cluster’s distance, the comparison of the ten stars with the median ratio, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data: the clusters are simulated; the nearby stars and the ten target stars are real catalog data.":
-  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas y ajustes, el desplazamiento ajustado y la distancia de cada cúmulo y las distancias verdaderas, la distancia del cúmulo misterioso, la comparación de las diez estrellas con la razón mediana, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: los cúmulos son simulados; las estrellas cercanas y las diez estrellas objetivo son datos reales de catálogo.",
+"Prelab answers, the table copies with their graphs and fits, the fitted shift and distance of each cluster and the true distances, the mystery cluster’s distance, the comparison of the ten stars with the median ratio, and answers to the questions. Identify simulated data: the clusters are simulated; the nearby stars and the ten target stars are real catalog data.":
+  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas y ajustes, el desplazamiento ajustado y la distancia de cada cúmulo y las distancias verdaderas, la distancia del cúmulo misterioso, la comparación de las diez estrellas con la razón mediana, y las respuestas a las preguntas. Identifica los datos simulados: los cúmulos son simulados; las estrellas cercanas y las diez estrellas objetivo son datos reales de catálogo.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnitude through the B (blue) filter, in the color index B − V":
   "Magnitud a través del filtro B (azul), en el índice de color B − V",
 "Absolute magnitude: the magnitude seen from {#} pc":

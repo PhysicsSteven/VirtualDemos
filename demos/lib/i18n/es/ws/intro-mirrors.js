@@ -72,12 +72,12 @@ VDI18N.add('es', 'ws/intro-mirrors', {
   "El telescopio refractor más grande que se ha usado para investigación tiene una lente de unos {#} m de diámetro, mientras que los telescopios más grandes de hoy tienen espejos de unos {#} m de diámetro. Usando lo que aprendiste sobre la captación de luz, ¿cuántas veces más luz recoge un espejo de {#} m que una lente de {#} m?",
 "Which color was on the outside of the spot for each lens, and is it the one you chose in Before the lab {#}? Why is that color on the outside? (Hint: the screen is at the focus for yellow light; ask which colors have already crossed.) Why is the colored edge wider for flint glass than for crown glass?":
   "¿Qué color estaba en el exterior de la mancha para cada lente, y es el que elegiste en Antes del laboratorio {#}? ¿Por qué ese color está en el exterior? (Pista: la pantalla está en el foco para la luz amarilla; pregunta qué colores ya se han cruzado.) ¿Por qué el borde de color es más ancho con vidrio flint que con vidrio crown?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s lens is a thin lens with the glass makers’ measured indices, and its mirror is a perfect sphere. Real lenses and spherical mirrors also blur the focus because rays far from the center do not cross at quite the same place as rays near it (spherical aberration). In the “close up of the focus” picture for the mirror, do the outer rays cross at exactly the same place as the inner ones? Say how this would affect a star’s image. In Part {#}, look at the “close up of the focus” picture and note whether the outer rays cross at the same place as the inner ones.":
-  "La lente de la demo es una lente delgada con los índices medidos por los fabricantes de vidrio, y su espejo es una esfera perfecta. Las lentes reales y los espejos esféricos también difuminan el foco porque los rayos lejanos al centro no se cruzan exactamente en el mismo lugar que los cercanos a él (aberración esférica). En la imagen “acercamiento al foco” del espejo, ¿los rayos exteriores se cruzan exactamente en el mismo lugar que los interiores? Explica cómo afectaría esto la imagen de una estrella. En la Parte {#}, observa la imagen “acercamiento al foco” y anota si los rayos exteriores se cruzan en el mismo lugar que los interiores.",
-"Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres copias de la tabla, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres copias de la tabla, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "<a>Virtual Physics Demos</a>":
   "<a>Demos virtuales de física</a>",
 "<strong>Part {#}. A crown glass lens.</strong> Click the lens and choose Crown glass; its focal length stays {#} cm at {#} nm. Look at the “on the screen” picture again. Record a reading, export it to the worksheet, then press Clear.":

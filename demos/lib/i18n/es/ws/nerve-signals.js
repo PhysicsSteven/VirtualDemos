@@ -204,14 +204,12 @@ VDI18N.add('es', 'ws/nerve-signals', {
   "Parte {#}: da las tres derivaciones que copiaste en un instante. ¿Es la derivación II igual a la derivación I más la derivación III? ¿Por qué debe cumplirse en cada instante?",
 "Switch back to <strong>Axon</strong> and press the setup <strong>“Myelin lost”</strong>, in which internodes {#} to {#} have lost their myelin. Press <strong>Play</strong>. What happens to the impulse there? Which disease does this model, and why does a patient lose sensation or movement?":
   "Regresa a <strong>Axón</strong> y presiona la configuración <strong>“Mielina perdida”</strong>, en la que los internodos {#} a {#} perdieron su mielina. Presiona <strong>Iniciar</strong>. ¿Qué le pasa al impulso ahí? ¿Qué enfermedad modela esto, y por qué un paciente pierde sensibilidad o movimiento?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo times the impulse where the voltage at an electrode rises through {#} mV, between time steps of {#} ms (bare) or {#} ms (myelinated). The myelinated impulse jumps from node to node, so its arrival at an electrode depends a little on where in an internode the electrode sits (read the <strong>Internode length</strong> in the Readouts). Compare the scatter of your myelinated and bare points about their lines in Analysis {#} (look at the residuals). Which effect sets the uncertainty of each slope? Would wider electrode gaps help?":
-  "La demostración mide el tiempo del impulso donde el voltaje en un electrodo sube a través de {#} mV, entre pasos de tiempo de {#} ms (desnudo) o {#} ms (mielinizado). El impulso mielinizado salta de nodo en nodo, así que su llegada a un electrodo depende un poco de en qué parte de un internodo está el electrodo (lee la <strong>Longitud del internodo</strong> en las Lecturas en pantalla). Compara la dispersión de tus puntos mielinizados y desnudos respecto a sus rectas en Análisis {#} (mira los residuos). ¿Qué efecto fija la incertidumbre de cada pendiente? ¿Ayudarían separaciones de electrodos más grandes?",
-"For each straight line fit in Analysis {#} to {#}, give the slope and the intercept with their uncertainties, and say whether each intercept is zero within its uncertainty.":
-  "Para cada ajuste de recta de los Análisis {#} a {#}, da la pendiente y la ordenada al origen con sus incertidumbres, y di si cada ordenada al origen es cero dentro de su incertidumbre.",
-"Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.":
-  "Tus respuestas de Antes del laboratorio, las cuatro copias de la tabla de Datos con sus gráficas y ajustes, la tabla de ECG, y tus respuestas de Análisis y Preguntas (y de Incertidumbre, si se asigna). Di que tus datos vienen del aparato simulado.",
+"Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus.":
+  "Tus respuestas de Antes del laboratorio, las cuatro copias de la tabla de Datos con sus gráficas y ajustes, la tabla de ECG, y tus respuestas de Análisis y Preguntas. Di que tus datos vienen del aparato simulado.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Nernst potential of one kind of ion: the voltage of the inside relative to the outside at which it stops leaking":
   "Potencial de Nernst de un tipo de ion: el voltaje del interior respecto al exterior al cual deja de fugarse",
 "Nernst potential of potassium":

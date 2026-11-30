@@ -148,14 +148,12 @@ VDI18N.add('es', 'ws/sampling-aliasing', {
   "Los CD de audio usan \\(f_s\\) = {#} Hz. ¿Cuál es la frecuencia más alta que registran, y por qué el filtro antialiasing de una grabadora de CD debe pasar de dejar pasar todo a {#} kHz, el límite del oído humano, a casi nada para {#} kHz?",
 "Look at the {#} Hz row of part A, the case in Before the lab {#}. What did the converter report there, and why is more than one sample per cycle still not enough to record the tone? Use the identity in Background to name the slower sine that passes through exactly the same sample values.":
   "Mira la fila de {#} Hz de la parte A, el caso de Antes del laboratorio {#}. ¿Qué reportó ahí el convertidor, y por qué más de una muestra por ciclo todavía no basta para registrar el tono? Usa la identidad de Fondo para nombrar el seno más lento que pasa exactamente por los mismos valores de las muestras.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"A peak frequency is known only to the nearest bin, \\(\\pm\\Delta f/2\\), unless the tone falls exactly on a bin. The noise floor is itself an average of random numbers, so it scatters from one record to the next: use your three New noise readings at N = {#} to estimate that scatter, and compare it with the residuals of your fit in Analysis {#}. Every value here is computed by the demo; the noise is simulated.":
-  "Una frecuencia de pico se conoce solo hasta el bin más cercano, \\(\\pm\\Delta f/2\\), a menos que el tono caiga exactamente en un bin. El piso de ruido es en sí un promedio de números aleatorios, así que se dispersa de un registro a otro: usa tus tres lecturas de Nuevo ruido con N = {#} para estimar esa dispersión, y compárala con los residuos de tu ajuste del Análisis {#}. Cada valor aquí lo calcula el demo; el ruido es simulado.",
-"Check whether every measured peak in part A lies within \\(\\Delta f/2\\) of \\(f_a\\). For Analysis {#}, give \\(b\\) with its standard error and say how many standard errors it is from \\(-4.34\\) dB.":
-  "Comprueba si cada pico medido de la parte A cae a menos de \\(\\Delta f/2\\) de \\(f_a\\). Para el Análisis {#}, da \\(b\\) con su error estándar y di a cuántos errores estándar está de \\(-4.34\\) dB.",
-"Prelab answers, the three copies of the Data table and the Folding table, the two graphs with the fit, the calculations in Analysis, and answers to the questions (and to Uncertainty, if assigned).":
-  "Respuestas previas al laboratorio, las tres copias de la tabla de Datos y la tabla de Plegado, las dos gráficas con el ajuste, los cálculos del Análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna).",
+"Prelab answers, the three copies of the Data table and the Folding table, the two graphs with the fit, the calculations in Analysis, and answers to the questions.":
+  "Respuestas previas al laboratorio, las tres copias de la tabla de Datos y la tabla de Plegado, las dos gráficas con el ajuste, los cálculos del Análisis y las respuestas a las preguntas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Timbre and Harmonics":
   "Timbre y armónicos",
 "A {#} Hz tone is sampled at {#} Hz. Predict its apparent frequency.":

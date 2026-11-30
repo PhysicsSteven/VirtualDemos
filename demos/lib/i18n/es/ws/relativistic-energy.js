@@ -86,22 +86,24 @@ VDI18N.add('es', 'ws/relativistic-energy', {
   "pc (MeV), fila {#}",
 "Graph \\(v^2\\) (vertical) against \\(V\\) (horizontal) for the electrons. Does it follow Newton’s straight line \\(v^2/c^2 = 2K/mc^2\\) at the lowest voltages? What happens above about {#} MV?":
   "Grafica \\(v^2\\) (vertical) en función de \\(V\\) (horizontal) para los electrones. ¿Sigue la recta de Newton \\(v^2/c^2 = 2K/mc^2\\) con los voltajes más bajos? ¿Qué pasa por encima de unos {#} MV?",
-"Graph \\(\\gamma\\) (vertical) against \\(V\\) (horizontal) for the electrons, using only the readings with \\(\\gamma\\) below {#}: above that, the {#} ns timer cannot pin down \\(\\gamma\\) (see Uncertainty). Find \\(mc^2\\) from the slope and compare with {#} MeV. Is the intercept {#}?":
-  "Grafica \\(\\gamma\\) (vertical) en función de \\(V\\) (horizontal) para los electrones, usando solo las lecturas con \\(\\gamma\\) menor que {#}: por encima de eso, el cronómetro de {#} ns no puede fijar \\(\\gamma\\) (ve Incertidumbre). Encuentra \\(mc^2\\) a partir de la pendiente y compárala con {#} MeV. ¿Es la ordenada al origen {#}?",
+"Graph \\(\\gamma\\) (vertical) against \\(V\\) (horizontal) for the electrons, using only the readings with \\(\\gamma\\) below {#}: above that, the electrons all fly at nearly the speed of light, so the flight times differ by too little for the {#} ns timer to pin down \\(\\gamma\\). Find \\(mc^2\\) from the slope and compare with {#} MeV. Is the intercept {#}?":
+  "Grafica \\(\\gamma\\) (vertical) en función de \\(V\\) (horizontal) para los electrones, usando solo las lecturas con \\(\\gamma\\) menor que {#}: por encima de eso, los electrones vuelan casi a la velocidad de la luz, así que sus tiempos de vuelo difieren demasiado poco para que el cronómetro de {#} ns fije \\(\\gamma\\). Encuentra \\(mc^2\\) a partir de la pendiente y compárala con {#} MeV. ¿Es la ordenada al origen {#}?",
 "For three electron readings (low, middle and high voltage), find \\(E = K + mc^2\\) and check \\(E^2 - (pc)^2\\) against \\((mc^2)^2\\).":
   "Para tres lecturas de electrones (voltaje bajo, medio y alto), encuentra \\(E = K + mc^2\\) y compara \\(E^2 - (pc)^2\\) con \\((mc^2)^2\\).",
 "Find the mystery particle’s rest energy two ways: from the slope of \\(\\gamma\\) against \\(V\\) (again with \\(\\gamma\\) below {#}), and from the magnet alone, since \\((pc)^2 = K^2 + 2Kmc^2\\) gives \\(mc^2 = \\big((pc)^2 - K^2\\big)/(2K)\\) for each reading. Which particle is it?":
   "Encuentra la energía en reposo de la partícula misteriosa de dos maneras: a partir de la pendiente de \\(\\gamma\\) en función de \\(V\\) (de nuevo con \\(\\gamma\\) menor que {#}), y solo con el imán, ya que \\((pc)^2 = K^2 + 2Kmc^2\\) da \\(mc^2 = \\big((pc)^2 - K^2\\big)/(2K)\\) para cada lectura. ¿Qué partícula es?",
-"The timer reads to {#} ns. For the {#} MV electrons, find how much an error of {#} ns changes \\(v\\) and then \\(\\gamma\\), and explain why the time of flight is a poor way to find \\(\\gamma\\) for the fastest particles, while the bend radius is still good.":
-  "El cronómetro lee con resolución de {#} ns. Para los electrones de {#} MV, encuentra cuánto cambia \\(v\\) un error de {#} ns, y luego \\(\\gamma\\), y explica por qué el tiempo de vuelo es una mala manera de encontrar \\(\\gamma\\) para las partículas más rápidas, mientras que el radio de curvatura sigue siendo bueno.",
 "A proton and an electron are both accelerated through {#} MV. Which is faster, and which has more momentum?":
   "Un protón y un electrón se aceleran ambos con {#} MV. ¿Cuál es más rápido, y cuál tiene más momento?",
 "In Bertozzi’s experiment, the electrons stopped in an aluminum disk and warmed it; the heat confirmed that each electron carried \\(K = eV\\). Why was that check needed, if the voltage was known?":
   "En el experimento de Bertozzi, los electrones se detenían en un disco de aluminio y lo calentaban; el calor confirmó que cada electrón llevaba \\(K = eV\\). ¿Por qué se necesitaba esa comprobación, si se conocía el voltaje?",
 "Your {#} and {#} MV electron readings test Before the lab {#}. By what percentage did the flight time fall, and how close are both to light’s time over {#} m? Bertozzi’s fastest electrons had {#} MeV: what flight time would they show? Use \\(K = (\\gamma - 1)mc^2\\) to explain what doubling the energy did to the speed, and say where the added energy shows up in your readings.":
   "Tus lecturas de electrones a {#} y {#} MV ponen a prueba Antes del laboratorio {#}. ¿En qué porcentaje bajó el tiempo de vuelo, y qué tan cerca están ambos del tiempo de la luz en {#} m? Los electrones más rápidos de Bertozzi tenían {#} MeV: ¿qué tiempo de vuelo mostrarían? Usa \\(K = (\\gamma - 1)mc^2\\) para explicar qué le hizo a la rapidez duplicar la energía, e indica dónde aparece en tus lecturas la energía añadida.",
-"Prelab answers, the table copies with their graphs and fits, the electron and mystery rest energies with uncertainties and your identification, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, las energías en reposo del electrón y de la partícula misteriosa con incertidumbres y tu identificación, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the electron and mystery rest energies and your identification, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, las energías en reposo del electrón y de la partícula misteriosa y tu identificación, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnetic field of the bending magnet":
   "Campo magnético del imán de curvatura",
 "Total energy":

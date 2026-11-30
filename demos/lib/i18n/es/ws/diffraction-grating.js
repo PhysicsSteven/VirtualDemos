@@ -88,14 +88,12 @@ VDI18N.add('es', 'ws/diffraction-grating', {
   "Para la Parte {#}, encuentra la longitud de onda de cada línea del hidrógeno. Compáralas con la fórmula de Balmer, \\(1/\\lambda = R_H(1/4 - 1/n^2)\\) con \\(R_H = 1.097 \\times 10^7\\ \\mathrm{m^{-1}}\\), para \\(n\\) = {#}, {#}, {#} y {#}.",
 "In Part {#}, which laser’s first order was farther out, the He-Ne or the violet, and did Before the lab {#} call it? Explain it with the path difference \\(d\\sin\\theta\\) between neighboring slits.":
   "En la Parte {#}, ¿el primer orden de qué láser quedó más lejos, el de He-Ne o el violeta, y lo anticipó Antes del laboratorio {#}? Explícalo con la diferencia de trayectoria \\(d\\sin\\theta\\) entre rendijas vecinas.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The caliper reads to {#} mm and you place each jaw by eye on a spot a few millimeters wide. Estimate the uncertainty in \\(y\\) and propagate it to \\(\\sin\\theta\\) and to \\(\\lambda\\). Is the relative uncertainty in \\(\\lambda\\) smaller in first or in second order? A real grating’s line count is known only to its manufacturer’s tolerance, and a wall that is not square to the beam shifts the spots on one side outward; say how each would affect your results.":
-  "El calibrador lee con resolución de {#} mm y colocas cada mordaza a ojo sobre un punto de unos pocos milímetros de ancho. Estima la incertidumbre de \\(y\\) y propágala a \\(\\sin\\theta\\) y a \\(\\lambda\\). ¿Es menor la incertidumbre relativa de \\(\\lambda\\) en primer o en segundo orden? El número de líneas de una rejilla real se conoce solo con la tolerancia del fabricante, y una pared que no es perpendicular al haz desplaza hacia afuera los puntos de un lado; di cómo afectaría cada cosa a tus resultados.",
-"Give the unknown wavelength from Analysis {#} with its uncertainty, using the standard error of your readings.":
-  "Da la longitud de onda desconocida del Análisis {#} con su incertidumbre, usando el error estándar de tus lecturas.",
-"Prelab answers, a Data table copy for each part with the Part {#} graph and fit, your grating spacing, the unknown wavelength, the hydrogen wavelengths compared with the Balmer formula, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte con la gráfica y el ajuste de la Parte {#}, tu espaciado de la rejilla, la longitud de onda desconocida, las longitudes de onda del hidrógeno comparadas con la fórmula de Balmer, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part with the Part {#} graph and fit, your grating spacing, the unknown wavelength, the hydrogen wavelengths compared with the Balmer formula, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte con la gráfica y el ajuste de la Parte {#}, tu espaciado de la rejilla, la longitud de onda desconocida, las longitudes de onda del hidrógeno comparadas con la fórmula de Balmer, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Reading of caliper jaw A":
   "Lectura de la mordaza A del calibrador",
 "Reading of caliper jaw B":

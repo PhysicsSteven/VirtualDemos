@@ -55,10 +55,11 @@ VDI18N.add('en', 'ws/taylor-small-angle', [
 "At θ = {#} rad, check Lagrange’s bound for n = {#}: here f⁽⁴⁾ = sin θ, so M = sin {#}. Work out M({#})⁴/{#}! and compare it with the error |sin {#} − T₃({#})|: set Probe θ to {#} at Order n = {#} and read the error under <strong>At the probe</strong>.",
 "Fill in the θ₀ (rad) and {#} θ₀²/{#} columns of Table {#}. How well does θ₀²/{#} alone predict how much longer the period is, and where does it start to fall short?",
 "From Table {#}, estimate the release angle at which the period is {#}% longer than T₀. How does it compare with the angle at which sin θ ≈ θ is off by {#}%?",
-"The numbers in both demos are computed, not measured: the same settings give the same digits. The limits here are the rounding of the readouts (four to six significant figures) and, in Table {#}, that the release angle can only be set in whole degrees. Say how many significant figures your slopes in Analysis {#} deserve.",
 "Many textbooks say the small angle approximation is good below about {#}°. Using your results, say what “good” means there: good for sin θ itself, or for the period, and to what percent?",
 "Was your guess in Before the lab {#} right? Use Analysis {#} and the Background to explain why the period is less sensitive to the amplitude than sin θ is to θ.",
 "A pendulum clock swings out to {#}°. By what fraction is its period longer than T₀, and how many seconds a day would it lose if it were set by T₀?",
 "Before the lab answers, both data tables, the log–log graph of Table {#} with its slopes, and your answers to the Analysis and Questions. Say that the data are computed by the demos, not measured.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Taylor Polynomials and Series"
 ]);

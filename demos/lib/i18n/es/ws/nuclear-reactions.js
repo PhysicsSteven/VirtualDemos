@@ -104,14 +104,16 @@ VDI18N.add('es', 'ws/nuclear-reactions', {
   "Las tres divisiones del ²³⁵U liberan energías distintas. Encuentra su promedio y compáralo con los {#} MeV por fisión usados en el Ejemplo {#} de OpenStax.",
 "For the ²³⁹Pu decay, the detector shows how the energy is shared between the α particle and the ²³⁵U nucleus. Show that momentum conservation predicts the α particle’s share, \\(m_U/(m_U + m_\\alpha)\\).":
   "Para el decaimiento del ²³⁹Pu, el detector muestra cómo se reparte la energía entre la partícula α y el núcleo de ²³⁵U. Demuestra que la conservación del momento predice la parte de la partícula α, \\(m_U/(m_U + m_\\alpha)\\).",
-"The masses are shown to \\(10^{-7}\\) u. How large an uncertainty does that give in \\(Q\\)? Your threshold is bracketed by two readings {#} MeV apart. Is the difference between your measured threshold and the formula larger than these uncertainties?":
-  "Las masas se muestran hasta \\(10^{-7}\\) u. ¿Qué tan grande es la incertidumbre que eso da en \\(Q\\)? Tu umbral está acotado por dos lecturas separadas {#} MeV. ¿Es la diferencia entre tu umbral medido y la fórmula mayor que estas incertidumbres?",
 "The threshold of Rutherford’s reaction is about {#} MeV, but the Coulomb barrier between an α particle and a nitrogen nucleus is about {#} MeV. Why did Rutherford’s {#} MeV α particles make the reaction go readily, while α particles just above the threshold would hardly ever do so? Why does a neutron face no such barrier?":
   "El umbral de la reacción de Rutherford es de unos {#} MeV, pero la barrera de Coulomb entre una partícula α y un núcleo de nitrógeno es de unos {#} MeV. ¿Por qué las partículas α de {#} MeV de Rutherford hacían que la reacción ocurriera con facilidad, mientras que partículas α apenas por encima del umbral casi nunca lo harían? ¿Por qué un neutrón no enfrenta tal barrera?",
 "Per nucleon, how did D + T fusion compare with the splits of ²³⁵U in Analysis {#}, and how does that square with your choice in Before the lab {#}? Explain the comparison from the fraction of the reactants’ mass that each reaction turns into kinetic energy.":
   "Por nucleón, ¿cómo se compararon la fusión D + T y las divisiones del ²³⁵U en el Análisis {#}, y cómo concuerda eso con tu elección de Antes del laboratorio {#}? Explica la comparación a partir de la fracción de la masa de los reactivos que cada reacción convierte en energía cinética.",
 "Prelab answers, the data table with your two columns, the analysis with the threshold comparison, and answers to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, la tabla de datos con tus dos columnas, el análisis con la comparación del umbral, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Nucleon number (mass number)":
   "Número de nucleones (número de masa)",
 "Nucleon number of a particle before the reaction":

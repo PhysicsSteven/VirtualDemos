@@ -81,10 +81,6 @@ The Beam column gives the beam energy for a collision. The energy to spare is $$
 5. For making antiprotons, find the ratio of the total beam energy needed with a fixed target to the total needed with colliding beams. Why are new particles searched for with colliders?
 6. The ϒ(4S) has a width of 20.5 MeV (PDG 2024): its mass energy is spread over about that range. Explain why it is made only when each beam is tuned to within about 10 MeV of 5.29 GeV.
 
-## Uncertainty
-
-You found each threshold by trying beam energies. Give each threshold as a range, from the highest energy that failed to the lowest that worked. Does the formula's value fall inside each range?
-
 ## Questions
 
 1. Why can't a photon on its own turn into an electron and a positron in empty space, even if it has more than 1.022 MeV?

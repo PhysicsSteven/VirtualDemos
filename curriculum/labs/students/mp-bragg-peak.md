@@ -131,10 +131,6 @@ No hazards in the virtual lab. In a real proton treatment room, nobody stays in 
 5. Fill in the Spread out peaks table. Graph the entrance dose (vertical) against the width $$w$$ (across) for the fitted weights and fit a straight line (with an intercept). Give the slope with its uncertainty, and look at the residuals: does the entrance dose rise in proportion to the width?
 6. Fill in the Protons and photons table. Find the mean of the photons ÷ protons ratio in front of the target (0 to 5 cm). Behind the target (17 to 25 cm), what dose does each beam give? Where does each beam give its highest dose?
 
-## Uncertainty
-
-The detector depth is read to 0.01 cm, so each depth you found by stepping it (Part 1 at 150 MeV) is uncertain by about half a step (0.005 cm). On the distal edge the dose changes by several percent per 0.01 cm, so the dose you read at the depth nearest a level also tells you how far from the level you are. Carry the depth uncertainty into $$R_{20} - R_{80}$$ at 150 MeV (two depths) and use the fit's standard errors for the slopes and intercepts. The model's CSDA ranges differ from PSTAR by less than 0.2 mm in water. The photon curve passes within 0.05 % of the measured points; it is a fit, and beyond 15.2 cm it is extrapolated, so treat the 17 to 25 cm photon readings as uncertain by a few percent.
-
 ## Questions
 
 1. Real photon treatments use several fields from different directions. Why does that spare the entrance region, and why does the integral dose (the total energy put into the patient) still stay higher than for protons?
@@ -142,4 +138,4 @@ The detector depth is read to 0.01 cm, so each depth you found by stepping it (P
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with uncertainties and comparisons with PSTAR, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with comparisons with PSTAR, and answers to the questions. Identify simulated data.

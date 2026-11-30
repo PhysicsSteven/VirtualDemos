@@ -88,10 +88,6 @@ Press the "Wire, lab frame" scenario. It selects Speeds near c, an Electron as t
 4. From your fields at $$\beta_u = \beta_v = 0.5$$, find $$E^2 - c^2B^2$$ in each frame. What do you notice? Is there a magnetic field in the charge's frame, and why?
 5. For the copper wire at 10 A, compare the force per meter with $$\mu_0 I^2/2\pi r$$ for two wires carrying the same current.
 
-## Uncertainty
-
-The demo gives each force and density to four significant figures. How large an uncertainty does that rounding put on $$F'/F$$ and on $$\gamma_u\beta_u\beta_v$$? Compare it with the residuals of your fit, the uncertainty of its slope, and how far each F′/F is from $$\gamma_u$$.
-
 ## Questions
 
 1. The wire is neutral in the lab and charged in the charge's frame. Is electric charge still conserved? Where is the opposite charge in a complete circuit?
@@ -100,4 +96,4 @@ The demo gives each force and density to four significant figures. How large an 
 
 ## What to hand in
 
-Prelab answers, the table copies with the graph of the first run and its fit, the slope and intercept with uncertainties, the F′/F checks, the fields and invariant in both frames, the copper wire numbers, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with the graph of the first run and its fit, the slope and intercept, the F′/F checks, the fields and invariant in both frames, the copper wire numbers, and answers to the questions. Identify simulated data.

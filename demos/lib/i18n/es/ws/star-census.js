@@ -140,12 +140,12 @@ VDI18N.add('es', 'ws/star-census', {
   "Tu Sol a {#} pc en la Parte {#} tenía magnitud {#}. ¿Qué tan lejos podrías poner el Sol y todavía verlo a simple vista (magnitud {#})? Usa la escala de magnitudes: ¿es más o menos que {#} pc?",
 "Return to your guesses in Before the lab {#} and set them beside Table {#}. What fraction of the {#} pc neighbors can you see with your eyes, which kind of star makes up most of the neighborhood, and what are the stars you do see like? Explain why the stars in the night sky are not a fair sample of the stars around us.":
   "Regresa a tus predicciones de Antes del laboratorio {#} y ponlas junto a la Tabla {#}. ¿Qué fracción de las vecinas a {#} pc puedes ver a simple vista, qué tipo de estrella forma la mayor parte del vecindario, y cómo son las estrellas que sí ves? Explica por qué las estrellas del cielo nocturno no son una muestra justa de las estrellas que nos rodean.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Inside {#} pc there are only a few stars, so one star more or less changes the count a lot; with N stars, a count is uncertain by about \\(\\sqrt{N}\\). Work out \\(\\sqrt{N}\\) for your {#} pc and {#} pc counts, as a percentage of each count. Which of your points should you trust most when you judge the fit? Give the slope of your fit with its standard error.":
-  "Dentro de {#} pc hay solo unas pocas estrellas, así que una estrella más o menos cambia mucho el conteo; con N estrellas, un conteo tiene una incertidumbre de alrededor de \\(\\sqrt{N}\\). Calcula \\(\\sqrt{N}\\) para tus conteos a {#} pc y a {#} pc, como porcentaje de cada conteo. ¿En cuáles de tus puntos deberías confiar más al juzgar el ajuste? Da la pendiente de tu ajuste con su error estándar.",
-"Prelab answers, both tables with the r³ column filled, the graph with its fit, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). The star counts are real catalog data (HYG v3.8); the two stars and absolute magnitude readings come from the demo’s formulas.":
-  "Las respuestas previas al laboratorio, las dos tablas con la columna r³ llena, la gráfica con su ajuste, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Los conteos de estrellas son datos reales de un catálogo (HYG v3.8); las lecturas de dos estrellas y de magnitud absoluta vienen de las fórmulas del demo.",
+"Prelab answers, both tables with the r³ column filled, the graph with its fit, the answers to the analysis section and to the questions. The star counts are real catalog data (HYG v3.8); the two stars and absolute magnitude readings come from the demo’s formulas.":
+  "Las respuestas previas al laboratorio, las dos tablas con la columna r³ llena, la gráfica con su ajuste, las respuestas de la sección de análisis y de las preguntas. Los conteos de estrellas son datos reales de un catálogo (HYG v3.8); las lecturas de dos estrellas y de magnitud absoluta vienen de las fórmulas del demo.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Luminosity of a star":
   "Luminosidad de una estrella",
 "Luminosity of star A":

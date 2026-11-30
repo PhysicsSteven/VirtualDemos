@@ -84,13 +84,6 @@ The time unit is in the Setup column. Work out $$R_D/R_P = \lambda_D N_D/(\lambd
 2. Radon 222 (3.8 d) comes from radium 226 (1600 yr). What is the ratio of their activities in an old rock, and why?
 3. Read the daughter count at 48 h in your tellurium copy and set it beside your guess in Before the lab 5. The iodine 132 has been through about 21 of its half lives by then, so why is any of it left, and why that many? Use $$dN_D/dt = \lambda_P N_P - \lambda_D N_D$$ and the half life of the tellurium.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The counts are random. Estimate the uncertainty of your peak time from the spread of $$N_D$$ near the peak (about $$\sqrt{N_D}$$), and of the settled activity ratio from the scatter of its last few values.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -101,4 +94,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, both table copies with their graphs, the peak time and settled ratio, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, both table copies with their graphs, the peak time and settled ratio, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

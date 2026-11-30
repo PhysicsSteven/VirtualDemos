@@ -81,15 +81,6 @@ No hazards in the virtual lab. In a real one, the hot side of a conduction appar
 2. Wind makes a house lose heat faster. Which resistance does wind change, and why does it matter more for a window than for an insulated wall?
 3. Where did the joint of your rods end up, next to your answer to Before the lab 4? The same heat flows through both rods; use $$P = kA\,\Delta T/d$$ and the equal products you found in Analysis 5 to explain why the joint sits where it does.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The probe reads to 0.01 °C and the meter to several figures, and the model has no noise. Your positions are read to 0.1 mm; estimate what that does to a slope across the thinnest layer. Real walls have studs, gaps and moisture, and real air gaps pass heat by convection and radiation; say how each would change your heat flow.
-
-For the inside pane value of $$k$$ in With calculus 2, say how precise it can be, given that the probe reads to 0.01 °C. Report each fitted slope and each $$k$$ from Analysis 1 with its standard error.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -99,4 +90,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, your values of $$k$$ and the temperature drops with comparisons, the heat flows for each build, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, your values of $$k$$ and the temperature drops with comparisons, the heat flows for each build, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

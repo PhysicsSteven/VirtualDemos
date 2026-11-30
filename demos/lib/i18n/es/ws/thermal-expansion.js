@@ -94,12 +94,12 @@ VDI18N.add('es', 'ws/thermal-expansion', {
   "¿Por qué la dilatación propia del matraz es más importante para los líquidos con \\(\\beta\\) pequeño?",
 "Lay your water readings from {#} °C to {#} °C over your sketch from Before the lab {#}, and explain what the level did in terms of water’s density. Then use the same behavior to say why a lake freezes from the top down, and why that matters for the fish.":
   "Superpón tus lecturas del agua de {#} °C a {#} °C sobre tu bosquejo de Antes del laboratorio {#}, y explica lo que hizo el nivel en términos de la densidad del agua. Luego usa el mismo comportamiento para decir por qué un lago se congela de arriba hacia abajo, y por qué eso importa para los peces.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The gauge reads to {#} mm and the level to {#} mm, and the model has no noise. Find the relative uncertainty of a single gauge reading of about {#} mm and compare it with the scatter of your fit. In a real experiment the rod and the bath would not be at quite the same temperature; say how that would affect your \\(\\alpha\\). Give your values of \\(\\alpha\\) and \\(\\beta\\) with their uncertainties from the fits, and say whether they agree with Table {#} within those uncertainties.":
-  "El indicador lee a {#} mm y el nivel a {#} mm, y el modelo no tiene ruido. Encuentra la incertidumbre relativa de una sola lectura del indicador de alrededor de {#} mm y compárala con la dispersión de tu ajuste. En un experimento real, la varilla y el baño no estarían exactamente a la misma temperatura; di cómo afectaría eso a tu \\(\\alpha\\). Da tus valores de \\(\\alpha\\) y \\(\\beta\\) con sus incertidumbres a partir de los ajustes, y di si concuerdan con la Tabla {#} dentro de esas incertidumbres.",
-"Prelab answers, the table copies with their graphs and fits, your values of \\(\\alpha\\) and \\(\\beta\\) and comparisons, the mystery rod’s material, the temperature of water’s lowest level, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, tus valores de \\(\\alpha\\) y \\(\\beta\\) y comparaciones, el material de la varilla misteriosa, la temperatura del nivel mínimo del agua y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, your values of \\(\\alpha\\) and \\(\\beta\\) and comparisons, the mystery rod’s material, the temperature of water’s lowest level, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, tus valores de \\(\\alpha\\) y \\(\\beta\\) y comparaciones, el material de la varilla misteriosa, la temperatura del nivel mínimo del agua y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Cross section of the tube":
   "Sección transversal del tubo",
 "Length of the rod (ΔL: its change)":

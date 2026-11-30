@@ -74,9 +74,8 @@ VDI18N.add('en', 'ws/sampling-aliasing', [
 "A digital oscilloscope stores {#} samples across its screen. Set to {#} s across the screen, what is its sample rate, and what would it show for a {#} Hz signal?",
 "Audio CDs use \\(f_s\\) = {#} Hz. What is the highest frequency they record, and why must the antialiasing filter in a CD recorder fall from passing everything at {#} kHz, the top of human hearing, to almost nothing by {#} kHz?",
 "Look at the {#} Hz row of part A, the case in Before the lab {#}. What did the converter report there, and why is more than one sample per cycle still not enough to record the tone? Use the identity in Background to name the slower sine that passes through exactly the same sample values.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"A peak frequency is known only to the nearest bin, \\(\\pm\\Delta f/2\\), unless the tone falls exactly on a bin. The noise floor is itself an average of random numbers, so it scatters from one record to the next: use your three New noise readings at N = {#} to estimate that scatter, and compare it with the residuals of your fit in Analysis {#}. Every value here is computed by the demo; the noise is simulated.",
-"Check whether every measured peak in part A lies within \\(\\Delta f/2\\) of \\(f_a\\). For Analysis {#}, give \\(b\\) with its standard error and say how many standard errors it is from \\(-4.34\\) dB.",
-"Prelab answers, the three copies of the Data table and the Folding table, the two graphs with the fit, the calculations in Analysis, and answers to the questions (and to Uncertainty, if assigned).",
+"Prelab answers, the three copies of the Data table and the Folding table, the two graphs with the fit, the calculations in Analysis, and answers to the questions.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Timbre and Harmonics"
 ]);

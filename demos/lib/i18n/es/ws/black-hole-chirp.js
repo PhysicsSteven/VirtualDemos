@@ -152,12 +152,12 @@ VDI18N.add('es', 'ws/black-hole-chirp', {
   "Las ondas gravitacionales de GW170817 llegaron {#} s antes que los rayos gamma, después de {#} millones de años. Usa tu tabla Lecturas: si la gravedad fuera {#}% más lenta que la luz, ¿qué tan tarde habrían llegado las ondas? ¿Qué dice la separación medida sobre la rapidez de la gravedad?",
 "Return to your prediction in Before the lab {#}. Using the Last stable orbit and Ringdown columns for GW150914 and the heavy pair, say whether the heavier pair ended higher or lower, by what factor, and how that factor compares with the ratio of their total masses. Explain it with the size of a black hole.":
   "Regresa a tu predicción del Antes del laboratorio {#}. Con las columnas Última órbita estable y Vibración final de GW150914 y del par pesado, di si el par más pesado terminó más alto o más bajo, por qué factor, y cómo se compara ese factor con la razón de sus masas totales. Explícalo con el tamaño de un agujero negro.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The frequencies are shown to {#} Hz (the ringdown to {#} Hz). For each row, multiply the last stable orbit frequency by M. By how many percent do your six products spread, and is that more or less than the rounding alone explains? Also report the slope and intercept of your fit with their uncertainties, and say whether the intercept is zero within its uncertainty.":
-  "Las frecuencias se muestran a {#} Hz (la vibración final a {#} Hz). Para cada fila, multiplica la frecuencia de la última órbita estable por M. ¿En qué porcentaje se dispersan tus seis productos, y es eso más o menos de lo que explica el redondeo por sí solo? Informa también la pendiente y la ordenada al origen de tu ajuste con sus incertidumbres, y di si la ordenada al origen es cero dentro de su incertidumbre.",
-"Prelab answers, both tables with the graph, its slope and intercept, and answers to the analysis and the questions (and to Uncertainty, if assigned). Identify simulated data: every reading comes from the model in the demo.":
-  "Respuestas previas, las dos tablas con la gráfica, su pendiente y ordenada al origen, y las respuestas del análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: cada lectura viene del modelo de la demo.",
+"Prelab answers, both tables with the graph, its slope and intercept, and answers to the analysis and the questions. Identify simulated data: every reading comes from the model in the demo.":
+  "Respuestas previas, las dos tablas con la gráfica, su pendiente y ordenada al origen, y las respuestas del análisis y de las preguntas. Identifica los datos simulados: cada lectura viene del modelo de la demo.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy carried away by the gravitational waves":
   "Energía que se llevan las ondas gravitacionales",
 "Length of a LIGO arm":

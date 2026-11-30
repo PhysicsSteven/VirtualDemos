@@ -91,10 +91,6 @@ Work out the last column yourself.
 5. What was the output below threshold? Where does that light come from?
 6. From the second table, find c from 2L × mode spacing for each L. How does the number of modes lasing change with L, and why?
 
-## Uncertainty
-
-The simulation has no noise, but a reading taken before the output settles is wrong; the demo records only once the output is within 1% of its final value. Estimate the uncertainties of the slope and the threshold from each Nd:YAG fit. Say whether the measured slope efficiencies agree with the formula within those uncertainties, and why readings close to threshold would bend the line (spontaneous emission into the mode).
-
 ## Questions
 
 1. Real ruby lasers are pumped by a flash lamp in short pulses rather than run continuously. Use your threshold comparison to explain why.
@@ -102,4 +98,4 @@ The simulation has no noise, but a reading taken before the output settles is wr
 
 ## What to hand in
 
-Prelab answers, the three table copies, the graph and fit for each Nd:YAG run, the table of cavity modes, the slope efficiencies and thresholds with uncertainties and comparisons, your below threshold observations, and answers to the questions. Identify simulated data.
+Prelab answers, the three table copies, the graph and fit for each Nd:YAG run, the table of cavity modes, the slope efficiencies and thresholds with comparisons, your below threshold observations, and answers to the questions. Identify simulated data.

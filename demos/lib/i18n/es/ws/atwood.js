@@ -100,14 +100,12 @@ VDI18N.add('es', 'ws/atwood', {
   "Se agrega una fricción en el eje f = {#} N a una polea ideal. ¿Qué gráfica lo mostraría, y como qué?",
 "Before the lab {#} doubled both masses. How did the times and accelerations of those two runs compare, and was that what you expected? Use \\(a = (m_2 - m)g/(m + m_2)\\) to explain it: what happens to the unbalanced weight \\((m_2 - m)g\\) and to the total mass when both masses double? With m₂ much larger than m, what does a approach? With m₂ = m?":
   "Antes del laboratorio {#} duplicaba ambas masas. ¿Cómo se compararon los tiempos y las aceleraciones de esas dos corridas, y fue lo que esperabas? Usa \\(a = (m_2 - m)g/(m + m_2)\\) para explicarlo: ¿qué pasa con el peso no equilibrado \\((m_2 - m)g\\) y con la masa total cuando ambas masas se duplican? Con m₂ mucho mayor que m, ¿a qué valor se acerca a? ¿Y con m₂ = m?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The timer rounds to {#} s and the run is {#} m. Since \\(a = 2d/t^2\\), the fractional uncertainty in a is twice the fractional uncertainty in t, so the fast runs (large x) are the least precise. Find that fraction for your fastest and slowest runs and compare it with the scatter about your fit. Repeating an unchanged run in the simulation gives the same time, so the scatter here comes only from rounding; on a real bench, the reaction time of a hand timer would dominate.":
-  "El cronómetro redondea a {#} s y el recorrido es de {#} m. Como \\(a = 2d/t^2\\), la incertidumbre fraccional de a es el doble de la incertidumbre fraccional de t, así que los recorridos rápidos (x grande) son los menos precisos. Encuentra esa fracción para tus recorridos más rápido y más lento y compárala con la dispersión alrededor de tu ajuste. Repetir sin cambios un recorrido en la simulación da el mismo tiempo, así que aquí la dispersión viene solo del redondeo; en una mesa real dominaría el tiempo de reacción de un cronómetro manual.",
-"Report g from the Part {#} slope with its standard error, and the intercept with its standard error. For Part {#}, say whether the intercept is zero within its uncertainty. Then compare your two values of g with {#} m/s²: which part gives the smaller uncertainty, and why?":
-  "Informa g a partir de la pendiente de la Parte {#} con su error estándar, y la ordenada al origen con su error estándar. Para la Parte {#}, di si la ordenada al origen es cero dentro de su incertidumbre. Luego compara tus dos valores de g con {#} m/s²: ¿qué parte da la menor incertidumbre, y por qué?",
-"Prelab answers, the three tables and the CSV, both graphs with fits and residuals, your two values of g, I/r² from Part {#}, the tension comparison and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres tablas y el CSV, ambas gráficas con ajustes y residuos, tus dos valores de g, I/r² de la Parte {#}, la comparación de tensiones y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three tables and the CSV, both graphs with fits and residuals, your two values of g, I/r² from Part {#}, the tension comparison and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres tablas y el CSV, ambas gráficas con ajustes y residuos, tus dos valores de g, I/r² de la Parte {#}, la comparación de tensiones y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Moment of inertia of the pulley":
   "Momento de inercia de la polea",
 "Tension in the string":

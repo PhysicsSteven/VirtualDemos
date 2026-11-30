@@ -86,10 +86,6 @@ No hazards in the virtual lab.
 4. For the freezing table, fill in the cube root of $$\rho_c$$ and graph $$T_m$$ (vertical) against it (across). Is it a line through the origin? Use the slope and the Background formula to find $$\Gamma_m$$.
 5. Which mass starts to crystallize first, and is it brighter or fainter than the others at that moment?
 
-## Uncertainty
-
-The readings are exact values of the model, so the fits' standard errors are tiny. The larger uncertainty is in the model. Its envelope makes a 0.6 $$M_\odot$$ white dwarf begin to crystallize near $$T_{\text{eff}} \approx 3900$$ K, where detailed models give about 6000 K. Estimate, from your Mestel series, how much the age of a white dwarf at a given luminosity changes if the real envelope makes it twice as bright at the same core temperature ($$C$$ doubled): which way, and by what factor?
-
 ## Questions
 
 1. The Radius column of your Freezing and mass table answers the guess at the end of Before the lab 3: how does the 1.2 $$M_\odot$$ star compare with the 0.6 $$M_\odot$$ one? Explain why, from what holds a white dwarf up. Then use the Central density column and $$\Gamma \propto \rho^{1/3}/T$$ to explain your answer to Analysis 5.

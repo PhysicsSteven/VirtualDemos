@@ -104,12 +104,12 @@ VDI18N.add('es', 'ws/intro-tides', {
   "Ío, la luna grande más cercana a Júpiter, es comprimida por las mareas con tanta fuerza que tiene cientos de volcanes activos. Usando lo que encontraste en la Parte {#}, ¿por qué importa tanto estar cerca de un planeta gigante?",
 "In your second table, how did the Day’s range at full moon ({#} days) compare with new moon ({#} days)? Was your guess in Before the lab {#} right? At full moon the Sun and the Moon pull on Earth from opposite sides: use the two bulges each one raises to explain what you saw.":
   "En tu segunda tabla, ¿cómo se comparó el Rango del día en luna llena ({#} días) con el de luna nueva ({#} días)? ¿Fue correcta tu conjetura en Antes del laboratorio {#}? En luna llena el Sol y la Luna tiran de la Tierra desde lados opuestos: usa los dos abultamientos que levanta cada uno para explicar lo que viste.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes the pulls exactly, so a repeated reading gives the same numbers. The bigger uncertainty is in the model: name two things about the real Earth that the demo leaves out and that make real tides differ from place to place.":
-  "La demo calcula las atracciones exactamente, así que una lectura repetida da los mismos números. La incertidumbre mayor está en el modelo: nombra dos cosas de la Tierra real que la demo deja fuera y que hacen que las mareas reales cambien de un lugar a otro.",
-"Prelab answers, the two Data tables with the tide heights and high tide times in the notes, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las dos tablas de datos con las alturas de las mareas y las horas de las mareas altas en las notas, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two Data tables with the tide heights and high tide times in the notes, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las dos tablas de datos con las alturas de las mareas y las horas de las mareas altas en las notas, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Tides":
   "Mareas",
 "<a>Virtual Physics Demos</a>":

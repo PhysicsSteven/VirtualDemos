@@ -92,15 +92,6 @@ Record planet, drag setting and the number of oscillations timed. Keep length, m
 3. Why does a uniform rod differ from a point bob with the same total mass and nominal length?
 4. Why is the fixed length model unsuitable for a string bob released from rest above horizontal?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The virtual photogate rounds period to 0.001 s; length and angle are prescribed model settings, not random readings. On a real bench include length measurement, pivot location, bob size, timing and release angle uncertainty. Since $$T^2$$ is plotted, its uncertainty is approximately $$2T$$ times the period uncertainty. Propagate fit slope uncertainty to $$g$$, but also include finite amplitude, drag and length zero effects. Repeated identical simulated runs do not create independent noise. With drag on, amplitude changes during timing, so the conservative fixed amplitude curve is no longer an exact comparison.
-
-Give the slope and intercept of your length fit with their standard errors, and say whether the intercept is zero within its uncertainty. Report $$g$$ with its uncertainty, compare the size of the amplitude correction with that uncertainty, and say whether the corrected $$g$$ agrees with the demo's value within about two standard errors.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -110,4 +101,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, settings and separate data/CSV files, length fit with residuals, $$g$$ with an amplitude bias estimate, mass and amplitude comparisons, rod interpretation, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, settings and separate data/CSV files, length fit with residuals, $$g$$ with an amplitude bias estimate, mass and amplitude comparisons, rod interpretation, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

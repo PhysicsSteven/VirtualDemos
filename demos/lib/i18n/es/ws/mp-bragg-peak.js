@@ -188,8 +188,6 @@ VDI18N.add('es', 'ws/mp-bragg-peak', {
   "Densidad (g/cm³), fila {#}",
 "R_80 in water ÷ R_80, row {#}":
   "R_80 en agua ÷ R_80, fila {#}",
-"R₈{#} in water ÷ R₈{#}":
-  "R₈{#} en agua ÷ R₈{#}",
 "Spread out peaks":
   "Picos extendidos",
 "<span>A</span>Target (cm)":
@@ -244,14 +242,16 @@ VDI18N.add('es', 'ws/mp-bragg-peak', {
   "Llena la tabla Picos extendidos. Grafica la dosis de entrada (vertical) en función del ancho \\(w\\) (horizontal) para los pesos ajustados y ajusta una línea recta (con ordenada al origen). Da la pendiente con su incertidumbre, y observa los residuos: ¿la dosis de entrada aumenta en proporción al ancho?",
 "Fill in the Protons and photons table. Find the mean of the photons ÷ protons ratio in front of the target ({#} to {#} cm). Behind the target ({#} to {#} cm), what dose does each beam give? Where does each beam give its highest dose?":
   "Llena la tabla de protones y fotones. Encuentra la media de la razón fotones ÷ protones delante del blanco (de {#} a {#} cm). Detrás del blanco (de {#} a {#} cm), ¿qué dosis da cada haz? ¿Dónde da cada haz su dosis más alta?",
-"The detector depth is read to {#} cm, so each depth you found by stepping it (Part {#} at {#} MeV) is uncertain by about half a step ({#} cm). On the distal edge the dose changes by several percent per {#} cm, so the dose you read at the depth nearest a level also tells you how far from the level you are. Carry the depth uncertainty into \\(R_{20} - R_{80}\\) at {#} MeV (two depths) and use the fit’s standard errors for the slopes and intercepts. The model’s CSDA ranges differ from PSTAR by less than {#} mm in water. The photon curve passes within {#} % of the measured points; it is a fit, and beyond {#} cm it is extrapolated, so treat the {#} to {#} cm photon readings as uncertain by a few percent.":
-  "La profundidad del detector se lee con precisión de {#} cm, así que cada profundidad que encontraste moviéndolo paso a paso (Parte {#} a {#} MeV) tiene una incertidumbre de cerca de medio paso ({#} cm). En el borde distal la dosis cambia varios por ciento cada {#} cm, así que la dosis que lees a la profundidad más cercana a un nivel también te dice qué tan lejos estás de ese nivel. Lleva la incertidumbre de la profundidad a \\(R_{20} - R_{80}\\) a {#} MeV (dos profundidades) y usa los errores estándar del ajuste para las pendientes y ordenadas al origen. Los alcances CSDA del modelo difieren de PSTAR en menos de {#} mm en agua. La curva de fotones pasa a menos de {#} % de los puntos medidos; es un ajuste, y más allá de {#} cm está extrapolada, así que considera que las lecturas de fotones de {#} a {#} cm tienen una incertidumbre de unos pocos por ciento.",
 "Real photon treatments use several fields from different directions. Why does that spare the entrance region, and why does the integral dose (the total energy put into the patient) still stay higher than for protons?":
   "Los tratamientos reales con fotones usan varios campos desde distintas direcciones. ¿Por qué eso protege la región de entrada, y por qué la dosis integral (la energía total depositada en el paciente) sigue siendo mayor que con protones?",
 "How close did Before the lab {#} come to the {#} to {#} cm entrance dose in your Spread out peaks table? Set it beside the single {#} MeV peak’s entrance dose in the Single peaks table, and explain the difference from what each energy layer puts at the entrance compared with what it puts in the target. Use the same reasoning for the shape you found in Analysis {#}.":
   "¿Qué tan cerca estuvo Antes del laboratorio {#} de la dosis de entrada de {#} a {#} cm en tu tabla Picos extendidos? Compárala con la dosis de entrada del pico individual de {#} MeV en la tabla Picos individuales, y explica la diferencia a partir de lo que cada capa de energía pone a la entrada comparado con lo que pone en el blanco. Usa el mismo razonamiento para la forma que encontraste en el Análisis {#}.",
-"Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with uncertainties and comparisons with PSTAR, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, las tablas con sus gráficas y ajustes, los alcances, anchos, dosis de entrada y razones de dosis con incertidumbres y comparaciones con PSTAR, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the tables with their graphs and fits, the ranges, widths, entrance doses and dose ratios with comparisons with PSTAR, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tablas con sus gráficas y ajustes, los alcances, anchos, dosis de entrada y razones de dosis con comparaciones con PSTAR, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Photon dose at depth d":
   "Dosis de fotones a la profundidad d",
 "here relative, {#} % at d_max":
@@ -290,8 +290,6 @@ VDI18N.add('es', 'ws/mp-bragg-peak', {
   "Columna E, fila {#}",
 "Heading of column E":
   "Encabezado de la columna E",
-"Column E":
-  "Columna E",
 "The Bragg Peak":
   "El pico de Bragg",
 "<a>Virtual Physics Demos</a>":

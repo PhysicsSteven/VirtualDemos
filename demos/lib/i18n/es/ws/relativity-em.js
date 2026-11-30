@@ -110,16 +110,18 @@ VDI18N.add('es', 'ws/relativity-em', {
   "Con tus campos para \\(\\beta_u = \\beta_v = 0.5\\), encuentra \\(E^2 - c^2B^2\\) en cada marco. ¿Qué notas? ¿Hay un campo magnético en el marco de la carga, y por qué?",
 "For the copper wire at {#} A, compare the force per meter with \\(\\mu_0 I^2/2\\pi r\\) for two wires carrying the same current.":
   "Para el alambre de cobre a {#} A, compara la fuerza por metro con \\(\\mu_0 I^2/2\\pi r\\) para dos alambres que llevan la misma corriente.",
-"The demo gives each force and density to four significant figures. How large an uncertainty does that rounding put on \\(F'/F\\) and on \\(\\gamma_u\\beta_u\\beta_v\\)? Compare it with the residuals of your fit, the uncertainty of its slope, and how far each F′/F is from \\(\\gamma_u\\).":
-  "El demo da cada fuerza y cada densidad con cuatro cifras significativas. ¿Qué incertidumbre pone ese redondeo en \\(F'/F\\) y en \\(\\gamma_u\\beta_u\\beta_v\\)? Compárala con los residuos de tu ajuste, la incertidumbre de su pendiente y qué tan lejos está cada F′/F de \\(\\gamma_u\\).",
 "The wire is neutral in the lab and charged in the charge’s frame. Is electric charge still conserved? Where is the opposite charge in a complete circuit?":
   "El alambre es neutro en el laboratorio y está cargado en el marco de la carga. ¿Se sigue conservando la carga eléctrica? ¿Dónde está la carga opuesta en un circuito completo?",
 "A charge at rest beside a current carrying wire feels no force. Explain this in the lab frame and in a frame moving with the electrons.":
   "Una carga en reposo junto a un alambre con corriente no siente ninguna fuerza. Explica esto en el marco del laboratorio y en un marco que se mueve con los electrones.",
 "Your copper wire readouts answer Before the lab {#}. The electron moving with the drift sees one extra elementary charge in how many meters of wire, and how does the force per meter compare with \\(\\mu_0 I^2/2\\pi r\\)? How can a net charge this small give the whole of a force you could measure?":
   "Las lecturas de tu alambre de cobre responden Antes del laboratorio {#}. ¿En cuántos metros de alambre ve el electrón que se mueve con la deriva una carga elemental extra, y cómo se compara la fuerza por metro con \\(\\mu_0 I^2/2\\pi r\\)? ¿Cómo puede una carga neta tan pequeña dar toda una fuerza que podrías medir?",
-"Prelab answers, the table copies with the graph of the first run and its fit, the slope and intercept with uncertainties, the F′/F checks, the fields and invariant in both frames, the copper wire numbers, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con la gráfica de la primera corrida y su ajuste, la pendiente y la ordenada al origen con incertidumbres, las comprobaciones de F′/F, los campos y el invariante en ambos marcos, los números del alambre de cobre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with the graph of the first run and its fit, the slope and intercept, the F′/F checks, the fields and invariant in both frames, the copper wire numbers, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con la gráfica de la primera corrida y su ajuste, la pendiente y la ordenada al origen, las comprobaciones de F′/F, los campos y el invariante en ambos marcos, los números del alambre de cobre, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Magnetic field at the charge":
   "Campo magnético en la carga",
 "Electric field at the charge":

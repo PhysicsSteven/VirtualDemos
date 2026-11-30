@@ -8,8 +8,6 @@ VDI18N.add('es', 'ws/hubble-law', {
   "Calibración a, M (mag)",
 "Distance d (Mpc)":
   "Distancia d (Mpc)",
-"Distance uncertainty (%)":
-  "Incertidumbre de la distancia (%)",
 "Your redshift z":
   "Tu corrimiento al rojo z",
 "Recession velocity v = cz (km/s)":
@@ -70,12 +68,10 @@ VDI18N.add('es', 'ws/hubble-law', {
   "<span>D</span>Calibración a, M (mag)",
 "<span>E</span>Distance d (Mpc)":
   "<span>E</span>Distancia d (Mpc)",
-"<span>F</span>Distance uncertainty (%)":
-  "<span>F</span>Incertidumbre de la distancia (%)",
-"<span>G</span>Your redshift z":
-  "<span>G</span>Tu corrimiento al rojo z",
-"<span>H</span>Recession velocity v = cz (km/s)":
-  "<span>H</span>Velocidad de recesión v = cz (km/s)",
+"<span>F</span>Your redshift z":
+  "<span>F</span>Tu corrimiento al rojo z",
+"<span>G</span>Recession velocity v = cz (km/s)":
+  "<span>G</span>Velocidad de recesión v = cz (km/s)",
 "Galaxy, row {#}":
   "Galaxia, fila {#}",
 "Distance indicator, row {#}":
@@ -84,8 +80,6 @@ VDI18N.add('es', 'ws/hubble-law', {
   "Calibración a, M (mag), fila {#}",
 "Distance d (Mpc), row {#}":
   "Distancia d (Mpc), fila {#}",
-"Distance uncertainty (%), row {#}":
-  "Incertidumbre de la distancia (%), fila {#}",
 "Your redshift z, row {#}":
   "Tu corrimiento al rojo z, fila {#}",
 "Recession velocity v = cz (km/s), row {#}":
@@ -108,12 +102,12 @@ VDI18N.add('es', 'ws/hubble-law', {
   "\\(v = cz\\) es precisa solo para \\(z\\) pequeño. Para tu galaxia más lejana, usa la fórmula relativista de Doppler, \\(v/c = [(1+z)^2 - 1]/[(1+z)^2 + 1]\\), y di cuánto difiere de \\(cz\\). (Para galaxias lejanas el corrimiento al rojo viene del estiramiento del espacio, y ninguna fórmula es exacta.)",
 "Sort your \\(v/d\\) values into the near and the far galaxies. Which group kept closer to one value, and is that the group you picked in Before the lab {#}? Use the {#} km/s peculiar velocities to explain the difference, and say which galaxies you would rely on to measure \\(H_0\\).":
   "Ordena tus valores de \\(v/d\\) en las galaxias cercanas y las lejanas. ¿Cuál grupo se mantuvo más cerca de un solo valor, y es el grupo que elegiste en Antes del laboratorio {#}? Usa las velocidades peculiares de {#} km/s para explicar la diferencia, e indica en qué galaxias te apoyarías para medir \\(H_0\\).",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Estimate how well you can match the comb, as an uncertainty in \\(z\\), and convert it to km/s. Compare it with the {#} km/s peculiar velocities and with the distance uncertainties. Give \\(H_0\\) from the slope in Analysis {#} and the Hubble time in Analysis {#} with their uncertainties, and compare your \\(H_0\\) with the demo’s fit to all {#} galaxies in Analysis {#} and with your second copy in Analysis {#}, within those uncertainties. In Question {#}, say which source of error dominates for your nearest galaxy and which for your farthest: the peculiar velocity or the distance error.":
-  "Estima qué tan bien puedes hacer coincidir el peine, como una incertidumbre en \\(z\\), y conviértela a km/s. Compárala con las velocidades peculiares de {#} km/s y con las incertidumbres de distancia. Da \\(H_0\\) a partir de la pendiente del Análisis {#} y el tiempo de Hubble del Análisis {#} con sus incertidumbres, y compara tu \\(H_0\\) con el ajuste de la demo para las {#} galaxias en el Análisis {#} y con tu segunda copia en el Análisis {#}, dentro de esas incertidumbres. En la Pregunta {#}, di qué fuente de error domina para tu galaxia más cercana y cuál para tu más lejana: la velocidad peculiar o el error de distancia.",
-"Prelab answers, both table copies, the Hubble diagram with its fit, \\(H_0\\) and \\(1/H_0\\), the calibration comparison, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, ambas copias de la tabla, el diagrama de Hubble con su ajuste, \\(H_0\\) y \\(1/H_0\\), la comparación de calibraciones y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, both table copies, the Hubble diagram with its fit, \\(H_0\\) and \\(1/H_0\\), the calibration comparison, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, ambas copias de la tabla, el diagrama de Hubble con su ajuste, \\(H_0\\) y \\(1/H_0\\), la comparación de calibraciones y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Hubble constant":
   "Constante de Hubble",
 "Absolute magnitude":

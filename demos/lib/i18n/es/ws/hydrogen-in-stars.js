@@ -106,12 +106,12 @@ VDI18N.add('es', 'ws/hydrogen-in-stars', {
   "¿Qué explicación elegiste en Antes del laboratorio {#}? Pon tus lecturas de la Parte {#} para El Sol y la estrella A lado a lado (\\(N_2/N_1\\), \\(N_{II}/N_I\\) y la fracción en n = {#}) y di qué explicación respaldan, y por qué. Antes de la ecuación de Saha ({#}), los astrónomos pensaban que la intensidad de las líneas de una estrella indicaba su composición; Cecilia Payne la usó en {#} para mostrar que las estrellas son sobre todo hidrógeno. ¿Cómo muestra esta hoja de trabajo que unas líneas débiles de hidrógeno no significan poco hidrógeno?",
 "Ionized helium lines appear only in the hottest stars, O stars. Helium’s ionization energies ({#} eV and {#} eV) are larger than hydrogen’s. Explain why that puts helium’s lines at higher temperatures.":
   "Las líneas del helio ionizado aparecen solo en las estrellas más calientes, las estrellas O. Las energías de ionización del helio ({#} eV y {#} eV) son mayores que la del hidrógeno. Explica por qué eso pone las líneas del helio a temperaturas más altas.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model makes several approximations, stated in the demo: only the ground level counts in the partition function, the electron pressure stays fixed while T changes, and the line strength is taken to follow the share on n = {#}. Pick one and explain how it could move the peak temperature, and in which direction if you can tell. Give the slope of your fit in Analysis {#} with its uncertainty.":
-  "El modelo hace varias aproximaciones, indicadas en la demo: solo el nivel base cuenta en la función de partición, la presión electrónica se mantiene fija mientras cambia T, y se toma que la intensidad de las líneas sigue la fracción en n = {#}. Elige una y explica cómo podría mover la temperatura del pico, y en qué sentido si lo puedes decir. Da la pendiente de tu ajuste del Análisis {#} con su incertidumbre.",
-"Prelab answers, the data tables, the graphs with the fit, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tablas de datos, las gráficas con el ajuste, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the data tables, the graphs with the fit, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tablas de datos, las gráficas con el ajuste, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of level n = {#}, the ground level":
   "Energía del nivel n = {#}, el nivel base",
 "Energy of level n = {#}":

@@ -108,10 +108,6 @@ VDI18N.add('es', 'ws/ac-circuits', {
   "¿Por qué las magnitudes rms positivas de los voltajes de los tres componentes no se suman simplemente para dar el voltaje de la fuente?",
 "Why does an ideal capacitor or inductor dissipate no average power?":
   "¿Por qué un capacitor o un inductor ideal no disipa potencia promedio?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Use the frequency intervals that bracket the peak and half power crossings. Include current rounding and the uncertainty in source voltage when inferring \\(R\\). Carry the crossing uncertainty into bandwidth, then into \\(L\\) and \\(C\\). State the frequencies you typed near the peak. A narrow peak needs finer frequency steps than a broad one.":
-  "Usa los intervalos de frecuencia que acotan el pico y los cruces de media potencia. Incluye el redondeo de la corriente y la incertidumbre del voltaje de la fuente al deducir \\(R\\). Lleva la incertidumbre de los cruces al ancho de banda y luego a \\(L\\) y \\(C\\). Indica las frecuencias que escribiste cerca del pico. Un pico estrecho necesita pasos de frecuencia más finos que uno ancho.",
 "For courses that use calculus. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
   "Para cursos que usan cálculo. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
 "Driven by \\(v = V_0\\sin\\omega t\\), the loop rule is \\(L\\,\\frac{di}{dt} + Ri + \\frac{q}{C} = V_0\\sin\\omega t\\). Try the steady current \\(i = I_0\\sin(\\omega t - \\phi)\\), so \\(q = -(I_0/\\omega)\\cos(\\omega t - \\phi)\\). Substitute, write \\(\\sin\\omega t = \\sin\\big((\\omega t - \\phi) + \\phi\\big)\\), and match the \\(\\sin(\\omega t - \\phi)\\) and \\(\\cos(\\omega t - \\phi)\\) terms to show \\(I_0 = V_0/\\sqrt{R^2 + (\\omega L - 1/\\omega C)^2}\\) and \\(\\tan\\phi = (\\omega L - 1/\\omega C)/R\\).":
@@ -120,8 +116,12 @@ VDI18N.add('es', 'ws/ac-circuits', {
   "En los puntos de media potencia \\((\\omega L - 1/\\omega C)^2 = R^2\\). Resuelve las dos ecuaciones cuadráticas para la \\(\\omega\\) positiva y demuestra que las dos frecuencias angulares de media potencia difieren exactamente en \\(R/L\\), de modo que \\(\\Delta f = R/(2\\pi L)\\), y que su producto es \\(1/LC\\), de modo que \\(f_0\\) es su media geométrica. Comprueba ambas con los cruces de media potencia que encontraste en el barrido de {#} Ω.",
 "Differentiate \\(\\tan\\phi = (\\omega L - 1/\\omega C)/R\\) and show that at resonance, where \\(\\phi = 0\\), \\(d\\phi/df = 4\\pi L/R\\) (in radians per hertz). Estimate \\(d\\phi/df\\) from your {#} Ω readings just below and just above \\(f_0\\) (the difference of the phases over the difference of the frequencies) and compare, in degrees per hertz.":
   "Deriva \\(\\tan\\phi = (\\omega L - 1/\\omega C)/R\\) y demuestra que en la resonancia, donde \\(\\phi = 0\\), \\(d\\phi/df = 4\\pi L/R\\) (en radianes por hertz). Estima \\(d\\phi/df\\) con tus lecturas de {#} Ω justo por debajo y justo por encima de \\(f_0\\) (la diferencia de las fases entre la diferencia de las frecuencias) y compara, en grados por hertz.",
-"Prelab answers, the data table, current and phase graphs, inferred \\(R\\), \\(L\\) and \\(C\\), the \\(Q\\) comparison, power calculations, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, la tabla de datos, las gráficas de corriente y de fase, \\(R\\), \\(L\\) y \\(C\\) inferidas, la comparación de \\(Q\\), los cálculos de potencia y las respuestas a las preguntas (y de Incertidumbre y Con cálculo, si se asignan). Identifica los datos simulados.",
+"Prelab answers, the data table, current and phase graphs, inferred \\(R\\), \\(L\\) and \\(C\\), the \\(Q\\) comparison, power calculations, and answers to the questions (and to With calculus, if assigned). Identify simulated data.":
+  "Respuestas del prelaboratorio, la tabla de datos, las gráficas de corriente y de fase, \\(R\\), \\(L\\) y \\(C\\) inferidas, la comparación de \\(Q\\), los cálculos de potencia y las respuestas a las preguntas (y de Con cálculo, si se asigna). Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Current through the inductor":
   "Corriente en el inductor",
 "rms current":

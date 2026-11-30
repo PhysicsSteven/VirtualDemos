@@ -80,15 +80,6 @@ No hazards in the virtual lab.
 1. A friend says they saw a thin crescent moon high in the south at midnight. Could they be right? Use your moonrise and moonset times to decide.
 2. How did your answer to Before the lab 4 hold up against the eclipse year you found in Analysis 5? The Sun moves 360° along the ecliptic in 365.26 d: use your slope to find which way the line of nodes itself turns, and by how many degrees a year. How far apart are the eclipse seasons, and does each year's pair come earlier or later in the calendar than the year before?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo's readings are exact for its model, so repeating a reading gives the same numbers. The uncertainty is in the model. The real Moon's orbit is elliptical, so a real new moon can come up to about 14 hours early or late; rise times shift by an hour or more with latitude and the Moon's tilted orbit. Which of your results would change most for the real Moon: the synodic month averaged over many months, the moonrise times, or the dates of the eclipse seasons? Explain.
-
-Give each fitted slope and intercept with its standard error, and give the synodic month and the eclipse year with their uncertainties.
-
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions. Identify simulated data.

@@ -71,9 +71,10 @@ VDI18N.add('en', 'ws/derivatives-reading-graphs', [
 "Graph Table {#}: velocity (vertical) against t (horizontal), with a straight line fit. What are the slope and intercept, and what do they mean physically?",
 "For each row of Table {#}, divide the last column (average − instantaneous) by h. What number do you get, and how is it related to the ball’s acceleration? Use it to write the average velocity over [{#} s, {#} s + h] as a formula in h, and check it against your answer to Before the lab {#}.",
 "Look back at your prediction in Before the lab {#}. Which rows of Table {#} have f″/f within {#} % of −{#}, and which are far off? What do the far off rows have in common (look at the size of f compared with f′)? Explain what you observed using ma = −kx − cv from Background: divide by m, and use two rows of Table {#} to find k/m and c/m. Check your values on a third row.",
-"The demo’s derivatives are exact: they come from the rules of calculus applied to the formula, and the readings are rounded to seven significant figures. The secant slopes in Table {#} are computed in double precision; at h = {#} s they are still good to about twelve significant figures, far more than you record. Your sketches carry the real uncertainty in this lab: say how far (in x) your predicted zero crossings of f′ and f″ were from the true ones.",
 "A car’s position graph has a smooth peak at t = {#} s. What is its velocity at that moment, and what is the sign of its acceleration? Describe what the car is doing.",
 "A ball bounces off a hard floor: its velocity jumps from −{#} m/s to +{#} m/s in a very short time. Sketch the height against time around the bounce. Which feature of the graph from this lab does the bounce look like, and what does it say about the acceleration (and the force from the floor) during the bounce?",
 "Before the lab answers, your sketches from parts A and B, Tables {#} to {#}, the graph of Table {#} with its fit, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Functions and Their Derivatives"
 ]);

@@ -79,10 +79,6 @@ No hazards in the virtual lab.
 4. From your threshold times, how long after the Big Bang did protons and antiprotons stop being made? Electrons and positrons? Which of the book's eras are these in?
 5. Compare the peak frequencies you read at $$z$$ = 1090 and $$z$$ = 0. Is their ratio $$1 + z$$? Compare the two photon densities with your answer to Before the lab question 4.
 
-## Uncertainty
-
-The book gives its eras with rough times, for example 10⁻⁴³ s for a temperature of 10³² K. Read the demo's time for 10³² K from the graph (it is earlier than the slider reaches, but the curve is drawn back to 10⁻⁴⁵ s) and compare. Which parts of the curve rest on physics tested in the laboratory, and which are extrapolations? (Accelerators reach energies of about 10⁴ GeV.)
-
 ## Questions
 
 1. Why does the temperature fall a little more slowly than $$t^{-1/2}$$ around 10⁻⁵ s and around 1 s? (Look at the $$g_*$$ graph.)

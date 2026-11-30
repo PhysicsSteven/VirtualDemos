@@ -97,10 +97,6 @@ No hazards in the virtual lab.
 4. From Part 1, at which depth is $$D/K_{col} = 1$$? Explain why the dose can exceed the kerma deeper than that, when no energy is created.
 5. From the second table, graph the model's $$d_{max}$$ against the CSDA range of the most energetic electron. What is the relation in this model? Measured $$d_{max}$$ for ⁶⁰Co is about 0.5 cm; name one thing the model leaves out that changes the real buildup.
 
-## Uncertainty
-
-Use Part 4: by what factor did $$u(D_{MC})$$ fall each time the number of histories went up four times? Compare with $$1/\sqrt{N}$$. How many histories would give a 0.1 % uncertainty at 0.80 cm? The model's own uncertainty is not statistical: name the largest approximation in it and say which direction it pushes $$\beta$$.
-
 ## Questions
 
 1. Kerma is defined for any mass, however small, but dose equals collision kerma only under charged particle equilibrium. Why does an ion chamber in a ⁶⁰Co beam need a wall (or a buildup cap) at least as thick as the electrons' range?
@@ -109,4 +105,4 @@ Use Part 4: by what factor did $$u(D_{MC})$$ fall each time the number of histor
 
 ## What to hand in
 
-Prelab answers, both copies of the first Data table with the graph from Part 2, the energy table with its graph, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.
+Prelab answers, both copies of the first Data table with the graph from Part 2, the energy table with its graph, the answers to the analysis, and answers to the questions. Identify simulated data.

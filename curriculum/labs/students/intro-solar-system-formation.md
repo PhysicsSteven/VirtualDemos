@@ -91,13 +91,6 @@ The demo opens on "The whole story". Watch it once to see where each part fits, 
 2. The asteroid belt lies near the frost line. Asteroids in its inner part are mostly dry rock, while many in its outer part contain water bound in clay minerals. How does that fit the model?
 3. Astronomers have found many young stars surrounded by flat disks of gas and dust. How does this support the story told in this lab?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Each stage of the demo is a model, and a repeated run gives the same numbers, so the uncertainty comes from what the models leave out. Pick one stage and one thing its model leaves out (it is listed under The model and its formulas in the demo's Lab section). Say whether including it would make the number you measured in that stage bigger or smaller, and why.
-
 ## What to hand in
 
-Prelab answers, the three data tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three data tables, the answers to the analysis section and to the questions. Identify simulated data.

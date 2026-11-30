@@ -68,11 +68,11 @@ No hazards in the virtual lab.
 
 **Spectroscopic parallax.**
 
-| Reading | Star | Spectral type | Apparent magnitude $$V$$ | B − V | Mean $$M$$ of this type (mag) | Spread of $$M$$ (mag) | Nearby stars of this type | $$m - M$$ (mag) | Spectroscopic distance (pc) | Uncertainty (%) | Parallax distance (pc) | Spectroscopic ÷ parallax |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | | |
-| | | | | | | | | | | | | |
-| | | | | | | | | | | | | |
+| Reading | Star | Spectral type | Apparent magnitude $$V$$ | B − V | Mean $$M$$ of this type (mag) | Spread of $$M$$ (mag) | Nearby stars of this type | $$m - M$$ (mag) | Spectroscopic distance (pc) | Parallax distance (pc) | Spectroscopic ÷ parallax |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
+| | | | | | | | | | | | |
 
 ## Analysis
 
@@ -87,13 +87,6 @@ No hazards in the virtual lab.
 2. Why is the calibration made from stars within 25 pc and not from stars within 200 pc?
 3. The end of Before the lab 1 asked about a cluster in which only some of the stars are pairs. Which way were your three clusters off in Analysis 2, and is that what you expected? Explain the direction from the offsets $$o_i(\mu)$$ that the fit averages: what does a pair do to its own offset, and what do the single stars do?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-For each cluster, estimate how far the shift can move before the mean square offset rises by its own value divided by the number of stars in the fit; that change in shift is roughly the standard error of the fitted shift. Turn it into a percentage uncertainty in distance and compare it with how far off the cluster's distance was. The spread $$\sigma_M$$ of M among stars of one type limits a spectroscopic distance: a spread of $$\sigma_M$$ in M is a fractional spread of about $$\frac{\ln 10}{5}\sigma_M = 0.46\,\sigma_M$$ in d. For Before the lab 3, find the uncertainty of the spectroscopic distance in percent, and compare it with the Uncertainty (%) column for the ten stars. Give the fitted shift and distance of each cluster with its uncertainty.
-
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the fitted shift and distance of each cluster and the true distances, the mystery cluster's distance, the comparison of the ten stars with the median ratio, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data: the clusters are simulated; the nearby stars and the ten target stars are real catalog data.
+Prelab answers, the table copies with their graphs and fits, the fitted shift and distance of each cluster and the true distances, the mystery cluster's distance, the comparison of the ten stars with the median ratio, and answers to the questions. Identify simulated data: the clusters are simulated; the nearby stars and the ten target stars are real catalog data.

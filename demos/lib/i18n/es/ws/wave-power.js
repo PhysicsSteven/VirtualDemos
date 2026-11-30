@@ -78,14 +78,12 @@ VDI18N.add('es', 'ws/wave-power', {
   "¿Por qué el valor acoplado del absorbedor \\(b = \\sqrt{T\\mu}\\) depende tanto de la tensión como de la densidad?",
 "Did the soft absorber in Part {#} do what you expected in Before the lab {#}? Use your powers at {#}, {#} and {#} m to say, and explain why the soft end’s power depends on \\(L\\) while the matched end’s does not. If at some length the soft end takes more than the matched one, where does the extra power come from, given that the driver’s amplitude is the same?":
   "¿Hizo el absorbedor blando de la Parte {#} lo que esperabas en Antes del laboratorio {#}? Usa tus potencias a {#}, {#} y {#} m para decirlo, y explica por qué la potencia del extremo blando depende de \\(L\\) mientras que la del extremo acoplado no. Si en alguna longitud el extremo blando toma más que el acoplado, ¿de dónde sale la potencia extra, dado que la amplitud del excitador es la misma?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The meter in the simulation is exact and the settings are exact, so the points lie on the predicted lines. Any departure from a straight line in your graphs is a real physical effect or a mistake in the table, not noise. On a real apparatus include the measurement of the driver’s amplitude (hard to read at the {#} mm level), damping in the string itself, reflections at an imperfect absorber, the pulley’s friction and the calibration of a real power or velocity sensor.":
-  "El medidor de la simulación es exacto y los ajustes son exactos, así que los puntos caen sobre las rectas predichas. Cualquier desviación de una recta en tus gráficas es un efecto físico real o un error en la tabla, no ruido. En un aparato real incluye la medición de la amplitud del excitador (difícil de leer al nivel de {#} mm), el amortiguamiento en la cuerda misma, las reflexiones en un absorbedor imperfecto, la fricción de la polea y la calibración de un sensor real de potencia o de velocidad.",
-"Give the slope of each fit with its standard error, and give each value of \\(\\mu\\) with its uncertainty.":
-  "Da la pendiente de cada ajuste con su error estándar, y da cada valor de \\(\\mu\\) con su incertidumbre.",
-"Prelab answers, a Data table copy for each part, graphs with fits, your values of \\(\\mu\\) for String B and the unknown string, the comparison of mismatched and matched ends, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, una copia de la tabla de Datos para cada parte, las gráficas con ajustes, tus valores de \\(\\mu\\) para la Cuerda B y la cuerda desconocida, la comparación de extremos desacoplados y acoplados, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, graphs with fits, your values of \\(\\mu\\) for String B and the unknown string, the comparison of mismatched and matched ends, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, una copia de la tabla de Datos para cada parte, las gráficas con ajustes, tus valores de \\(\\mu\\) para la Cuerda B y la cuerda desconocida, la comparación de extremos desacoplados y acoplados, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Amplitude of the driver":
   "Amplitud del excitador",
 "Length of the string":

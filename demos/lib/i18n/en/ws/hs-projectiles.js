@@ -51,8 +51,8 @@ VDI18N.add('en', 'ws/hs-projectiles', [
 "Work out \\(R = v_0^2 \\sin 2\\theta / g\\) for each angle in Part {#} and compare with your measured ranges.",
 "Look back at your guess in Before the lab {#}. What flight times did the shots at {#} m/s and {#} m/s have? Use the separate sideways and up and down motions to explain the result: what does the sideways speed change, and what does it not change?",
 "A soccer player can kick at {#}° or at {#}° and get the same range. Which kick stays in the air longer? Use your Part {#} shots (the Shots list gives T) or the formulas to explain why a goalkeeper might prefer one of them.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo gives positions and ranges to {#} cm and times to {#} s, so a slope from several points is good to about three significant figures. A difference between your \\(g\\) and {#} m/s² smaller than that rounding is not a real difference. Give the slope in Analysis {#} and your \\(g\\) with their uncertainties, and say whether your \\(g\\) agrees with {#} m/s² within them. With air resistance on, the results would change: a real ball would fall short of these ranges.",
-"Prelab answers, the three copies of the Data table with the last two columns filled in for Part {#}, the flight times from Part {#}, the four graphs, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the three copies of the Data table with the last two columns filled in for Part {#}, the flight times from Part {#}, the four graphs, and answers to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Projectile Range"
 ]);

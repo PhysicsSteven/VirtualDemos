@@ -67,8 +67,8 @@ VDI18N.add('en', 'ws/faraday-waves', [
 "Look back at Before the lab {#}. How many times a second did the surface rise and fall at {#} Hz, and does that match your prediction? Use the swing in Background to explain why the surface moves at half the drive frequency.",
 "Switch the <strong>Plot</strong> in the Display fold to <strong>Tongues</strong>. The lowest tongue sits at the wavelength of a wave at f/{#}, the next one at a wave at f. Why does the tongue at f/{#} reach down to a lower Γ than the one at f?",
 "A student repeats part C in a real lab with tap water at {#} Hz and finds the onset well above the demo’s value. Name two things the demo leaves out that could explain it, and say which way each one moves the onset.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"In part A the onset is pinned only between two steps of x₀, about {#} % apart in Γ; use half that gap as its uncertainty. In part B use the standard errors of the slope and intercept that the fit gives to put an uncertainty on \\(\\sigma\\) and \\(g\\); the depth of {#} mm makes \\(\\tanh(kd)\\) differ from {#} by less than {#} % even at {#} Hz. Every value here is computed by the demo, so the scatter is only rounding. In a real dish, the side walls, the meniscus and a trace of dirt on the water add damping, and measured onsets in water are often several times the demo’s.",
-"Prelab answers, the four copies of the Data table with the last three columns worked for part B, the graph and fit, the calculations in Analysis, your pattern sketch and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the four copies of the Data table with the last three columns worked for part B, the graph and fit, the calculations in Analysis, your pattern sketch and answers to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Chladni Plates"
 ]);

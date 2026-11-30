@@ -110,8 +110,6 @@ VDI18N.add('es', 'ws/taylor-small-angle', {
   "Llena las columnas θ₀ (rad) y {#} θ₀²/{#} de la Tabla {#}. ¿Qué tan bien predice θ₀²/{#} por sí sola cuánto más largo es el periodo, y dónde empieza a quedarse corta?",
 "From Table {#}, estimate the release angle at which the period is {#}% longer than T₀. How does it compare with the angle at which sin θ ≈ θ is off by {#}%?":
   "A partir de la Tabla {#}, estima el ángulo de liberación en el que el periodo es {#}% más largo que T₀. ¿Cómo se compara con el ángulo en el que sen θ ≈ θ tiene un error de {#}%?",
-"The numbers in both demos are computed, not measured: the same settings give the same digits. The limits here are the rounding of the readouts (four to six significant figures) and, in Table {#}, that the release angle can only be set in whole degrees. Say how many significant figures your slopes in Analysis {#} deserve.":
-  "Los números de ambas demos se calculan, no se miden: los mismos ajustes dan las mismas cifras. Los límites aquí son el redondeo de las lecturas en pantalla (de cuatro a seis cifras significativas) y, en la Tabla {#}, que el ángulo de liberación solo se puede fijar en grados enteros. Di cuántas cifras significativas merecen tus pendientes del Análisis {#}.",
 "Many textbooks say the small angle approximation is good below about {#}°. Using your results, say what “good” means there: good for sin θ itself, or for the period, and to what percent?":
   "Muchos libros de texto dicen que la aproximación de ángulo pequeño es buena por debajo de unos {#}°. Con tus resultados, di qué significa “buena” ahí: buena para sen θ mismo, o para el periodo, y con qué porcentaje.",
 "Was your guess in Before the lab {#} right? Use Analysis {#} and the Background to explain why the period is less sensitive to the amplitude than sin θ is to θ.":
@@ -120,6 +118,10 @@ VDI18N.add('es', 'ws/taylor-small-angle', {
   "Un reloj de péndulo oscila hasta {#}°. ¿En qué fracción es su periodo más largo que T₀, y cuántos segundos al día atrasaría si se hubiera ajustado con T₀?",
 "Before the lab answers, both data tables, the log–log graph of Table {#} with its slopes, and your answers to the Analysis and Questions. Say that the data are computed by the demos, not measured.":
   "Las respuestas de Antes del laboratorio, ambas tablas de datos, la gráfica log–log de la Tabla {#} con sus pendientes, y tus respuestas al Análisis y a las Preguntas. Indica que los datos los calculan las demos; no son mediciones.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Taylor Polynomials and Series":
   "Polinomios y series de Taylor"
 });

@@ -81,10 +81,6 @@ Export fills every column but the last two. Fill in 1/V for the first table and 
 3. Use your fit to find Z for the mystery target, and name it. Then check it with both of your mystery readings: pick the element you named in the Target menu, set Tube voltage V to 70 kV, and put the cursor on its Kα₁ and Kβ₁ peaks. Do both wavelengths match your mystery Kα₁ and Kβ₁? If not, try its neighbors.
 4. Look at the two Kα lines of tungsten. Why are there two, and why are they so close together compared with the gap to Kβ₁?
 
-## Uncertainty
-
-The spectrum has no noise, but the start of the bremsstrahlung and the peaks of the lines have to be judged by eye. Estimate how well you can set the cursor at each, and carry it through to h and to the mystery Z. Moseley's law itself is an approximation; say whether your points scatter about the straight line by more than your cursor uncertainty.
-
 ## Questions
 
 1. Before Moseley, the periodic table was ordered by atomic mass, and cobalt (58.93 u) came after nickel (58.69 u). How would X-ray spectra settle the order?
@@ -92,4 +88,4 @@ The spectrum has no noise, but the start of the bremsstrahlung and the peaks of 
 
 ## What to hand in
 
-Prelab answers, the three table copies with their graphs and fits, your value of h with its uncertainty, the slope and intercept of your Moseley plot with comparisons, the mystery Z and element, the K edge observation, and answers to the questions. Identify simulated data.
+Prelab answers, the three table copies with their graphs and fits, your value of h, the slope and intercept of your Moseley plot with comparisons, the mystery Z and element, the K edge observation, and answers to the questions. Identify simulated data.

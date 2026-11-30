@@ -124,12 +124,12 @@ VDI18N.add('es', 'ws/induction-at-work', {
   "Para la Parte {#}, explica cada observación a partir de la ley de Faraday: por qué la pluma quieta desaparece, por qué un deslizamiento más rápido da pulsos más altos, y cómo el número aún puede leerse con un deslizamiento irregular.",
 "Which capacitor had the higher Capacitor voltage at {#} s in Part {#}, and is that what you expected in Before the lab {#}? Use \\(Q = CV\\) to explain it, and say which capacitor stores more energy at {#} s. Then say why a shake flashlight needs a capacitor (or battery) at all.":
   "¿Qué capacitor tuvo el mayor Voltaje del capacitor a {#} s en la Parte {#}, y es lo que esperabas en Antes del laboratorio {#}? Usa \\(Q = CV\\) para explicarlo y di qué capacitor almacena más energía a {#} s. Luego di por qué una linterna de sacudida necesita un capacitor (o una batería) en absoluto.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model is exact and has no noise; the largest EMF depends a little on when in the cycle it is read, so read it after a few seconds of steady shaking. The magnet is treated as a point dipole, which overstates the flux when it is inside the coil; the diodes are given a fixed {#} V drop, and the coil’s inductance is left out. A real flashlight also loses energy to friction and to the magnet bouncing at the ends.":
-  "El modelo es exacto y no tiene ruido; la FEM máxima depende un poco de en qué momento del ciclo se lee, así que léela después de unos segundos de sacudir de forma constante. El imán se trata como un dipolo puntual, lo que sobrestima el flujo cuando está dentro de la bobina; a los diodos se les da una caída fija de {#} V, y la inductancia de la bobina se deja fuera. Una linterna real también pierde energía por fricción y por los rebotes del imán en los extremos.",
-"Prelab answers, a Data table copy for each part, the graphs, your energy balance, your descriptions for Part {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas, tu balance de energía, tus descripciones de la Parte {#}, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graphs, your energy balance, your descriptions for Part {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas, tu balance de energía, tus descripciones de la Parte {#}, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Amplitude of the shake":
   "Amplitud de la sacudida",
 "Remanence of the magnet":

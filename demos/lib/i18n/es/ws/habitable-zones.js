@@ -184,14 +184,12 @@ VDI18N.add('es', 'ws/habitable-zones', {
   "Tu lectura de Próxima b dice si está en la zona habitable de Próxima Centauri. Da dos razones por las que un planeta tan cerca de una enana roja podría aun así ser un lugar difícil para la vida.",
 "Look again at your pick in Before the lab {#}. Use your Table {#} readings for the stars of {#} and {#} solar masses (their zones and lifetimes) and what you saw on the time line to say whether your pick holds up, and explain why a brighter star is not a better home for complex life.":
   "Vuelve a ver tu elección en Antes del laboratorio {#}. Usa tus lecturas de la Tabla {#} para las estrellas de {#} y {#} masas solares (sus zonas y sus vidas) y lo que viste en la línea de tiempo para decir si tu elección se sostiene, y explica por qué una estrella más brillante no es un mejor hogar para la vida compleja.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Each civilization in the simulated Galaxy is born at a random time, so the number transmitting at the end of a run scatters around \\(N\\) by roughly \\(\\sqrt{N}\\). For each row of Table {#}, is your Transmitting now value within \\(\\sqrt{N}\\) of \\(N\\)? The factors themselves are far less certain: if \\(f_i\\) could be anything from {#} to {#}, by how many times could \\(N\\) change?":
-  "Cada civilización de la Galaxia simulada nace en un momento al azar, así que el número que transmite al final de una corrida varía alrededor de \\(N\\) en más o menos \\(\\sqrt{N}\\). Para cada fila de la Tabla {#}, ¿tu valor de Transmitiendo ahora está a menos de \\(\\sqrt{N}\\) de \\(N\\)? Los factores mismos son mucho más inciertos: si \\(f_i\\) pudiera valer cualquier cosa entre {#} y {#}, ¿cuántas veces podría cambiar \\(N\\)?",
-"For the Analysis {#} fit, give the slope and the intercept with their standard errors, and say whether the intercept is zero within its error.":
-  "Para el ajuste del Análisis {#}, da la pendiente y la ordenada al origen con sus errores estándar, y di si la ordenada al origen es cero dentro de su error.",
-"Prelab answers, the completed tables and the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data: the star rules and measured values are cited in the demo, but the Galaxy and its civilizations are simulated.":
-  "Las respuestas previas al laboratorio, las tablas completas y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: las reglas de las estrellas y los valores medidos están citados en el demo, pero la Galaxia y sus civilizaciones son simuladas.",
+"Prelab answers, the completed tables and the graph, the answers to the analysis section and to the questions. Identify simulated data: the star rules and measured values are cited in the demo, but the Galaxy and its civilizations are simulated.":
+  "Las respuestas previas al laboratorio, las tablas completas y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados: las reglas de las estrellas y los valores medidos están citados en el demo, pero la Galaxia y sus civilizaciones son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Years a civilization keeps transmitting":
   "Años que una civilización sigue transmitiendo",
 "Length of the clock Earth's history is squeezed onto":

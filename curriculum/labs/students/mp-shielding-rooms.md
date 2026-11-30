@@ -104,10 +104,6 @@ Table 4. "Proton room, forward wall".
 4. Graph log₁₀ of the neutron dose at the door against the maze length (Table 3, first copy). Is it a straight line? Find its slope at long maze lengths and compare with $$-1/\mathrm{TVD}$$, TVD = 2.06 √S₁ with S₁ = 6 m². Why does the line bend at the shortest maze lengths?
 5. Graph the concrete thickness against ln(N/10¹³) (Table 4). Fit a line and compare the slope with λ = 52 cm. Explain why the slope comes out a little smaller.
 
-## Uncertainty
-
-Each room's numbers rest on a workload, an occupancy and a source term that are estimates, often to a factor of two. From your Table 4 fit, how much concrete does a factor of two in the source term change? From Table 1, how much lead? Say which room is the more sensitive to such an error in absolute thickness, and which in relative thickness.
-
 ## Questions
 
 1. Why does a linac vault have a maze, and why does an 18 MV vault need polyethylene in its door when a 6 MV vault needs only a little lead or none?

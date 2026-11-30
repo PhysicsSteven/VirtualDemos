@@ -132,12 +132,12 @@ VDI18N.add('es', 'ws/intro-aberrations', {
   "¿Por qué casi todos los grandes telescopios de investigación usan espejos y no lentes? Da dos razones de este laboratorio.",
 "Your “Hubble in {#}” reading in the first table was taken at its best focus. Give its Strehl ratio and half light diameter next to those of “Hubble fixed ({#})”: does that settle your answer to Before the lab {#}? Using your results for the spherical mirror, explain why no focus setting could make Hubble’s {#} images sharp. Hubble’s mistake was found only after launch: what would its star have looked like a little inside and a little outside the focus, a test that would have shown the problem on the ground?":
   "Tu lectura de “Hubble en {#}” de la primera tabla se tomó en su mejor enfoque. Da su razón de Strehl y su diámetro de media luz junto a los de “Hubble corregido ({#})”: ¿eso resuelve tu respuesta a Antes del laboratorio {#}? Usando tus resultados para el espejo esférico, explica por qué ningún ajuste de enfoque podía hacer nítidas las imágenes del Hubble de {#}. El error del Hubble se descubrió solo después del lanzamiento: ¿cómo se habría visto su estrella un poco dentro y un poco fuera del foco, una prueba que habría mostrado el problema en tierra?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"You found each best focus by eye from the Strehl ratio. For the single lens in red light, how far (in mm) can you move the camera from your best focus before the Strehl ratio drops by {#}? Use that as the uncertainty of each best focus, and say whether your blue to red gap in Analysis {#} agrees with {#} mm ÷ {#} within it.":
-  "Encontraste cada mejor foco a ojo, con la razón de Strehl. Para la lente simple en luz roja, ¿cuánto (en mm) puedes mover la cámara desde tu mejor foco antes de que la razón de Strehl baje {#}? Usa eso como la incertidumbre de cada mejor foco y di si tu separación de azul a rojo del Análisis {#} coincide con {#} mm ÷ {#} dentro de ella.",
-"Prelab answers, the three tables and the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres tablas y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three tables and the graph, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres tablas y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Telescope Aberrations":
   "Aberraciones de telescopios",
 "<a>Virtual Physics Demos</a>":

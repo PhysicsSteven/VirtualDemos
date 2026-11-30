@@ -166,12 +166,12 @@ VDI18N.add('es', 'ws/quasar-engine', {
   "En tu tabla del chorro, ¿cuál es la rapidez aparente a {#}°, con la burbuja moviéndose justo de lado en el cielo? ¿Por qué la ilusión necesita un chorro que apunte casi hacia nosotros?",
 "Look back at your guess in Before the lab {#} and at the {#}° reading. Did the blob seem to cross the sky faster than light? Explain, from the time between the arrivals of its light, how that can happen while the blob itself moves slower than light.":
   "Revisa tu respuesta en Antes del laboratorio {#} y la lectura a {#}°. ¿Pareció la burbuja cruzar el cielo más rápido que la luz? Explica, con el tiempo entre las llegadas de su luz, cómo puede pasar eso mientras la burbuja misma se mueve más lento que la luz.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Nobody can see η directly: it ranges from about {#}% for a black hole that does not spin to {#}% for one that spins as fast as possible. If a quasar gives out \\(5.7\\times10^{38}\\) W, how much gas a year must it swallow at {#}% and at {#}%?":
-  "Nadie puede ver η directamente: va de cerca de {#}% para un agujero negro que no gira a {#}% para uno que gira lo más rápido posible. Si un cuásar emite \\(5.7\\times10^{38}\\) W, ¿cuánto gas al año debe tragar a {#}% y a {#}%?",
-"Prelab answers, the three Data tables with the graph, Analysis {#} to {#} with your work, and the answers to the questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated.":
-  "Las respuestas previas al laboratorio, las tres tablas de Datos con la gráfica, el Análisis {#} a {#} con tu trabajo y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"Prelab answers, the three Data tables with the graph, Analysis {#} to {#} with your work, and the answers to the questions. Identify simulated data: every reading in this lab is simulated.":
+  "Las respuestas previas al laboratorio, las tres tablas de Datos con la gráfica, el Análisis {#} a {#} con tu trabajo y las respuestas a las preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Biggest size of the region that changes":
   "Tamaño máximo de la región que cambia",
 "Power given out":

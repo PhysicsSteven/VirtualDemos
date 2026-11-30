@@ -84,14 +84,16 @@ VDI18N.add('es', 'ws/thermal-history', {
   "A partir de tus tiempos umbral, ¿cuánto tiempo después del Big Bang se dejaron de producir protones y antiprotones? ¿Y electrones y positrones? ¿En qué eras del libro están?",
 "Compare the peak frequencies you read at \\(z\\) = {#} and \\(z\\) = {#}. Is their ratio \\(1 + z\\)? Compare the two photon densities with your answer to Before the lab question {#}.":
   "Compara las frecuencias del pico que leíste en \\(z\\) = {#} y \\(z\\) = {#}. ¿Su cociente es \\(1 + z\\)? Compara las dos densidades de fotones con tu respuesta a la pregunta {#} de Antes del laboratorio.",
-"The book gives its eras with rough times, for example {#}⁻⁴³ s for a temperature of {#}³² K. Read the demo’s time for {#}³² K from the graph (it is earlier than the slider reaches, but the curve is drawn back to {#}⁻⁴⁵ s) and compare. Which parts of the curve rest on physics tested in the laboratory, and which are extrapolations? (Accelerators reach energies of about {#}⁴ GeV.)":
-  "El libro da sus eras con tiempos aproximados, por ejemplo {#}⁻⁴³ s para una temperatura de {#}³² K. Lee en la gráfica el tiempo de la demo para {#}³² K (es anterior a lo que alcanza el deslizador, pero la curva se dibuja hasta {#}⁻⁴⁵ s) y compara. ¿Qué partes de la curva se basan en física probada en el laboratorio, y cuáles son extrapolaciones? (Los aceleradores alcanzan energías de unos {#}⁴ GeV.)",
 "Why does the temperature fall a little more slowly than \\(t^{-1/2}\\) around {#}⁻⁵ s and around {#} s? (Look at the \\(g_*\\) graph.)":
   "¿Por qué la temperatura baja un poco más despacio que \\(t^{-1/2}\\) alrededor de {#}⁻⁵ s y alrededor de {#} s? (Mira la gráfica de \\(g_*\\).)",
 "What did your Peak wavelength reading at \\(z\\) = {#} say about Before the lab {#}? In which part of the spectrum was the radiation brightest when it was set free, and why do we receive it as microwaves? At decoupling \\(kT\\) is only about {#} eV, far less than {#} eV, yet the hydrogen was still ionized until then. Why? (There are more than a billion photons for every proton.)":
   "¿Qué dijo tu lectura de Longitud de onda del máximo con \\(z\\) = {#} sobre Antes del laboratorio {#}? ¿En qué parte del espectro era más brillante la radiación cuando se liberó, y por qué la recibimos como microondas? En el desacoplamiento \\(kT\\) es solo de unos {#} eV, mucho menos que {#} eV, y sin embargo el hidrógeno siguió ionizado hasta entonces. ¿Por qué? (Hay más de mil millones de fotones por cada protón.)",
 "Prelab answers, the table copies with the graph and its two slopes, the threshold times, the microwave background readings, and answers to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, las copias de la tabla con la gráfica y sus dos pendientes, los tiempos umbral, las lecturas del fondo de microondas y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Temperature of the radiation":
   "Temperatura de la radiación",
 "Temperature of the radiation today":

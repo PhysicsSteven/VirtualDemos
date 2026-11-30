@@ -101,10 +101,6 @@ Fill in $$T^2$$ and the many atom prediction $$1 - (T/T_c)^2$$ (zero above $$T_c
 5. Graph $$N_0/N$$ (vertical, in %) against $$T^2$$ (horizontal) for the first copy of Table 2 (400 atoms, 5 to 30 nK) and fit a straight line. From the intercept and the slope, find the temperature at which the line reaches zero, your measured $$T_c$$. Compare with the $$T_c$$ readout and the intercept with 100 %.
 6. Do the same for the 100 atom cloud (second copy of Table 2). By what factor do the two measured $$T_c$$ values differ, and what does the formula predict for four times as many atoms?
 
-## Uncertainty
-
-The demo has no noise: every reading is an exact average, rounded as the readouts show it. So the residuals of the $$\lambda_T^2$$ fit show only rounding. Estimate the uncertainty of that slope from the fit, carry it through to the mass, and say whether your mass agrees with 86.909 u within it.
-
 ## Questions
 
 1. The electrons in a metal (Vol. 3, §9.4) are packed so closely that their de Broglie waves overlap strongly even at room temperature, yet they do not all drop into one state. Why not?

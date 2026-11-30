@@ -94,16 +94,18 @@ VDI18N.add('es', 'ws/pn-junction', {
   "A partir de la ordenada al origen a {#} K, encuentra \\(I_0\\) y compárala con el valor fijado.",
 "Complete the LED table. How well does the photon energy match the band gap?":
   "Completa la tabla de LED. ¿Qué tan bien coincide la energía del fotón con la banda prohibida?",
-"Use the standard errors of your slopes to give each value of \\(e/k\\) with its uncertainty. Why should readings below about {#} V be left out of the straight line fit? Estimate how large the \\(-1\\) in the diode equation is compared with \\(e^{eV/kT}\\) at {#} V and at {#} V.":
-  "Usa los errores estándar de tus pendientes para dar cada valor de \\(e/k\\) con su incertidumbre. ¿Por qué deben dejarse fuera del ajuste de la recta las lecturas por debajo de unos {#} V? Estima qué tan grande es el \\(-1\\) de la ecuación del diodo comparado con \\(e^{eV/kT}\\) a {#} V y a {#} V.",
 "Does the depletion region get wider or narrower in forward bias? Explain using the barrier.":
   "¿La región de agotamiento se hace más ancha o más angosta en polarización directa? Explícalo usando la barrera.",
 "Silicon makes poor LEDs, and the first bright blue LEDs needed gallium nitride. Use your LED table to explain why a blue LED needs a wide gap material.":
   "El silicio produce LED deficientes, y los primeros LED azules brillantes necesitaron nitruro de galio. Usa tu tabla de LED para explicar por qué un LED azul necesita un material con una banda prohibida ancha.",
 "Read your {#} V currents at {#} K and {#} K: did the current go the way you chose in Before the lab {#}? From the intercepts, by what factor does \\(I_0\\) change between the two temperatures, and why does it change so much more than the slope? Use that to explain the result.":
   "Lee tus corrientes de {#} V a {#} K y {#} K: ¿la corriente cambió en el sentido que elegiste en Antes del laboratorio {#}? A partir de las ordenadas al origen, ¿por qué factor cambia \\(I_0\\) entre las dos temperaturas, y por qué cambia mucho más que la pendiente? Úsalo para explicar el resultado.",
-"Prelab answers, the data tables with the graphs, your values of \\(e/k\\) with their uncertainties, \\(I_0\\) from the intercepts, the LED table, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, las tablas de datos con las gráficas, tus valores de \\(e/k\\) con sus incertidumbres, \\(I_0\\) a partir de las ordenadas al origen, la tabla de LED y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data tables with the graphs, your values of \\(e/k\\), \\(I_0\\) from the intercepts, the LED table, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tablas de datos con las gráficas, tus valores de \\(e/k\\), \\(I_0\\) a partir de las ordenadas al origen, la tabla de LED y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Band gap":
   "Banda prohibida",
 "Saturation current":

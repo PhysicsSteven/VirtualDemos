@@ -96,12 +96,12 @@ VDI18N.add('es', 'ws/intro-blackbody', {
   "Los astrónomos miden las temperaturas de las estrellas sin tocarlas nunca. Describe cómo, usando lo que aprendiste aquí.",
 "Which star’s curve was higher at {#} nm, and does that match your answer to Before the lab {#}? Using Wien’s law and the Stefan and Boltzmann law from the Background, explain how the hotter star can give off more red light than the red star from each square meter and still look blue white.":
   "¿La curva de qué estrella fue mayor en {#} nm, y concuerda con tu respuesta a Antes del laboratorio {#}? Usando la ley de Wien y la ley de Stefan y Boltzmann del Fondo, explica cómo la estrella más caliente puede emitir más luz roja por cada metro cuadrado que la estrella roja y aun así verse blanco azulada.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes an ideal blackbody, so a repeated reading gives exactly the same numbers. Real stars have dark absorption lines, and the light from their surface is not quite a blackbody’s. Would a star’s measured color still give a good estimate of its temperature? Explain briefly.":
-  "La demo calcula un cuerpo negro ideal, así que una lectura repetida da exactamente los mismos números. Las estrellas reales tienen líneas oscuras de absorción, y la luz de su superficie no es exactamente la de un cuerpo negro. ¿El color medido de una estrella seguiría dando una buena estimación de su temperatura? Explica brevemente.",
-"Prelab answers, the two table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Blackbody Radiation":
   "Radiación de cuerpo negro",
 "<a>Virtual Physics Demos</a>":

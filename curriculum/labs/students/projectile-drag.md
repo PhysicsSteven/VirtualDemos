@@ -76,14 +76,6 @@ On a real projectile bench, keep the landing area clear and follow the instructo
 
 Keep separate trajectory and range scans. Record ball mass, diameter, drag coefficient and air density above the drag table.
 
-**Table 2: many launches (for the Uncertainty section).** $$v_0$$ = 40 m/s, no air, $$\sigma_\theta$$ = 1.0°, $$\sigma_v/v_0$$ = 1.0%.
-
-| Angle $$\theta$$ (°) | Launches $$n$$ | Mean range $$\bar R$$ (m) | Standard deviation $$\sigma$$ (m) | Standard error $$\sigma/\sqrt n$$ (m) |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
-
 ## Analysis
 
 1. Fit $$x$$ against $$t$$ and $$y$$ against $$t$$. Infer horizontal velocity and $$g$$; compare the fitted initial vertical velocity with $$v_0 \sin\theta$$.
@@ -95,15 +87,6 @@ Keep separate trajectory and range scans. Record ball mass, diameter, drag coeff
 1. Did the ball cover as much ground per time step late in the flight as early on? Give both steps and check them against your answer to Before the lab 4. Name the forces on the ball in flight, and use them to explain why its horizontal motion can be uniform while its vertical motion accelerates.
 2. Is a shorter observed range enough to prove that $$g$$ is larger?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Report the fit parameters and both estimates of $$g$$ with their uncertainties. Many launches: A real launcher never fires two shots exactly alike. With air resistance off, a baseball at 40 m/s and 45° from the ground, and a spread of 1.0° in angle and 1.0% in speed, fire 10 launches, then 90 more, then 900 more, and record the number of launches, the mean range, the standard deviation and the standard error after each. Use the Many launches panel: set **Angle spread σθ** to 1.0° and **Speed spread σv/v₀** to 1.0%, press **10** (n = 10), then **10** nine more times (n = 100), then **100** nine times (n = 1000); read Launches n, Mean range, Standard deviation σ and Standard error σ/√n after each. Changing the angle starts a new set. Repeat at 30°. Record these in Table 2 by hand. Then answer these. From Table 2, how do the standard deviation and the standard error change as n grows from 10 to 1000? Which one tells you how well you know the mean range, and which one how far a single shot may land from it? In vacuum $$R = v_0^2\sin 2\theta/g$$, so to first order $$\sigma_R^2 = \left(\frac{\partial R}{\partial\theta}\sigma_\theta\right)^2 + \left(\frac{\partial R}{\partial v_0}\sigma_v\right)^2$$ with $$\partial R/\partial v_0 = 2R/v_0$$ and $$\partial R/\partial\theta = 2v_0^2\cos 2\theta/g$$ (θ in radians). Work out $$\sigma_R$$ at 30° and at 45° and compare with your σ for 1000 launches. Why does the angle spread add almost nothing at 45°?
-
-Use the resolution of the position and time dots and the rounding of the range. Include launch speed uncertainty when inferring $$g$$ from a range slope; speed is squared. In a real bench, include angle and height alignment. Deterministic simulation points do not acquire random uncertainty merely by repeating them. State whether errors come from reading, numerical approximation or an unsuitable model.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -113,4 +96,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, settings and CSV, trajectory and range fits, both estimates of $$g$$, the drag comparison and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, settings and CSV, trajectory and range fits, both estimates of $$g$$, the drag comparison and answers to the questions (and to With calculus, if assigned). Identify simulated data.

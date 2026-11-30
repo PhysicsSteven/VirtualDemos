@@ -80,12 +80,12 @@ VDI18N.add('es', 'ws/dispersion', {
   "¿Qué color desvió más el prisma en la Parte {#}, y qué dicen los valores de Desviación mínima δ de tus filas de vidrio crown en {#} y {#} nm? Compáralos con tu respuesta a Antes del laboratorio {#} y explica el orden con \\(v = c/n\\) y la ley de Snell. La misma diferencia de rapidez aparece en una fibra: un pulso de luz blanca entra a una fibra óptica larga. ¿Por qué es más largo cuando sale?",
 "Why is the dispersion of air hard to notice, although air does have an index above {#}?":
   "¿Por qué cuesta notar la dispersión del aire, aunque el aire sí tiene un índice mayor que {#}?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model’s indices come from the published Sellmeier formulas, which reproduce measured indices to about the fifth decimal place over the visible range (the older diamond formula less well); the reading gives them to five decimal places. Real glass varies a little from melt to melt, and its index changes with temperature (by a few parts in a million per kelvin for crown glass). The prism is assumed to be a perfect {#}° wedge. Give \\(A_C\\) and \\(B_C\\) for crown and flint with their standard errors from the fits.":
-  "Los índices del modelo vienen de las fórmulas de Sellmeier publicadas, que reproducen los índices medidos hasta cerca del quinto decimal en el intervalo visible (la fórmula más antigua del diamante, no tan bien); la lectura los da con cinco decimales. El vidrio real varía un poco de una fundición a otra, y su índice cambia con la temperatura (unas pocas partes por millón por kelvin para el vidrio crown). Se supone que el prisma es una cuña perfecta de {#}°. Da \\(A_C\\) y \\(B_C\\) para el crown y el flint con sus errores estándar de los ajustes.",
-"Prelab answers, a Data table copy for each material, the graphs and Cauchy fits, your table of spreads, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada material, las gráficas y ajustes de Cauchy, tu tabla de separaciones y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each material, the graphs and Cauchy fits, your table of spreads, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada material, las gráficas y ajustes de Cauchy, tu tabla de separaciones y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Apex angle of the prism":
   "Ángulo de vértice del prisma",
 "Cauchy coefficient A":

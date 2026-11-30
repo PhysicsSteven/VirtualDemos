@@ -44,12 +44,16 @@ VDI18N.add('es', 'ws/intro-scale', {
   "Neptuno está a unas {#} au del Sol. ¿Aproximadamente cuántos kilómetros son? Muestra la multiplicación en notación científica.",
 "Voyager {#}, launched in {#}, is the most distant spacecraft and has already passed the heliopause, the edge of the Sun’s wind. What fraction of the way to the nearest star, Proxima Centauri, has it gone: about half, about a tenth, about a hundredth, or less than a thousandth? Pick one and give a reason.":
   "Voyager {#}, lanzada en {#}, es la nave espacial más lejana y ya ha pasado la heliopausa, el borde del viento del Sol. ¿Qué fracción del camino hacia la estrella más cercana, Próxima Centauri, ha recorrido: cerca de la mitad, cerca de una décima, cerca de una centésima o menos de una milésima? Elige una y da una razón.",
+"Part {#}":
+  "Parte {#}",
 "<strong>A tour of the scales.</strong> Start at your fingertip and press Fly out until you see the whole Milky Way (press it again to pause). Then use the Go to menu to visit Earth (diameter), Moon’s orbit (diameter), Earth’s orbit (diameter), Neptune’s orbit (diameter), heliopause (the Voyager spacecraft are labeled there) and nearest stars, and at each write the Width of the view readout (in meters) in your notes.":
   "<strong>Un recorrido por las escalas.</strong> Empieza en la yema de tu dedo y presiona Alejar hasta que veas toda la Vía Láctea (presiónalo otra vez para pausar). Luego usa el menú Ir a para visitar Tierra (diámetro), Órbita de la Luna (diámetro), Órbita de la Tierra (diámetro), Órbita de Neptuno (diámetro), heliopausa (ahí están rotuladas las naves Voyager) y estrellas más cercanas, y en cada una anota en tus notas la lectura Ancho de la vista (en metros).",
+"Earth is {#} × {#}⁷ m across and Neptune’s orbit is {#} × {#}¹² m across. How many powers of ten (how many times wider by a factor of {#}) do you zoom out to go from Earth to Neptune’s orbit?":
+  "La Tierra mide {#} × {#}⁷ m de diámetro y la órbita de Neptuno mide {#} × {#}¹² m de diámetro. ¿Cuántas potencias de diez (cuántas veces más ancho por un factor de {#}) alejas la vista para ir de la Tierra a la órbita de Neptuno?",
+"The nearest star, Proxima Centauri, is {#} ly away. How many au is that? How many times farther is it than Neptune?":
+  "La estrella más cercana, Próxima Centauri, está a {#} a. l. ¿Cuántas au son? ¿Cuántas veces más lejos está que Neptuno?",
 "<strong>The planets.</strong> Choose Earth’s orbit (diameter) in the Go to menu: the labels give the average distances of Mercury, Venus, Earth and Mars. Then choose Neptune’s orbit (diameter) for Jupiter to Pluto (Pluto is a dwarf planet). If a label is off the edge, scroll out a little. Type each distance into the Average distance from the Sun (au) column. For the Voyager {#} row, choose heliopause and use the distance on the Voyager {#} label (its distance in {#}).":
   "<strong>Los planetas.</strong> Elige Órbita de la Tierra (diámetro) en el menú Ir a: las etiquetas dan las distancias medias de Mercurio, Venus, la Tierra y Marte. Luego elige Órbita de Neptuno (diámetro) para Júpiter hasta Plutón (Plutón es un planeta enano). Si una etiqueta queda fuera del borde, aleja un poco la vista. Escribe cada distancia en la columna Distancia media al Sol (au). Para la fila de la Voyager {#}, elige heliopausa y usa la distancia de la etiqueta de la Voyager {#} (su distancia en {#}).",
-"<strong>Convert.</strong> For each row, multiply the distance in au by {#} × {#}⁸ km and write it in the Distance (km) column, and multiply it by {#} min and write it in the Light travel time from the Sun (min) column.":
-  "<strong>Convierte.</strong> Para cada fila, multiplica la distancia en au por {#} × {#}⁸ km y escríbela en la columna Distancia (km), y multiplícala por {#} min y escríbela en la columna Tiempo de viaje de la luz desde el Sol (min).",
 "<span>A</span>Object":
   "<span>A</span>Objeto",
 "<span>B</span>Average distance from the Sun (au)":
@@ -68,16 +72,14 @@ VDI18N.add('es', 'ws/intro-scale', {
   "Plutón",
 "Voyager {#}":
   "Voyager {#}",
+"The planets are not evenly spaced. How much farther from the Sun is Neptune than Earth? How does the gap between Mars and Jupiter compare with the gap between Earth and Mars?":
+  "Los planetas no están igualmente espaciados. ¿Cuánto más lejos del Sol está Neptuno que la Tierra? ¿Cómo se compara la separación entre Marte y Júpiter con la separación entre la Tierra y Marte?",
+"<strong>Convert.</strong> For each row, multiply the distance in au by {#} × {#}⁸ km and write it in the Distance (km) column, and multiply it by {#} min and write it in the Light travel time from the Sun (min) column.":
+  "<strong>Convierte.</strong> Para cada fila, multiplica la distancia en au por {#} × {#}⁸ km y escríbela en la columna Distancia (km), y multiplícala por {#} min y escríbela en la columna Tiempo de viaje de la luz desde el Sol (min).",
 "Graph the light travel time (vertical axis) against the distance in au (horizontal axis). What shape is the graph? What does its slope mean, and how does it compare with {#} min per au?":
   "Grafica el tiempo de viaje de la luz (eje vertical) contra la distancia en au (eje horizontal). ¿Qué forma tiene la gráfica? ¿Qué significa su pendiente y cómo se compara con {#} min por au?",
 "How many hours does light take to reach Neptune? Voyager {#} sends its radio messages at the speed of light. About how long does a message from Voyager {#} take to reach Earth?":
   "¿Cuántas horas tarda la luz en llegar a Neptuno? La Voyager {#} envía sus mensajes de radio a la velocidad de la luz. ¿Aproximadamente cuánto tarda un mensaje de la Voyager {#} en llegar a la Tierra?",
-"The planets are not evenly spaced. How much farther from the Sun is Neptune than Earth? How does the gap between Mars and Jupiter compare with the gap between Earth and Mars?":
-  "Los planetas no están igualmente espaciados. ¿Cuánto más lejos del Sol está Neptuno que la Tierra? ¿Cómo se compara la separación entre Marte y Júpiter con la separación entre la Tierra y Marte?",
-"Earth is {#} × {#}⁷ m across and Neptune’s orbit is {#} × {#}¹² m across. How many powers of ten (how many times wider by a factor of {#}) do you zoom out to go from Earth to Neptune’s orbit?":
-  "La Tierra mide {#} × {#}⁷ m de diámetro y la órbita de Neptuno mide {#} × {#}¹² m de diámetro. ¿Cuántas potencias de diez (cuántas veces más ancho por un factor de {#}) alejas la vista para ir de la Tierra a la órbita de Neptuno?",
-"The nearest star, Proxima Centauri, is {#} ly away. How many au is that? How many times farther is it than Neptune?":
-  "La estrella más cercana, Próxima Centauri, está a {#} a. l. ¿Cuántas au son? ¿Cuántas veces más lejos está que Neptuno?",
 "Make a scale model in your head. If the Sun ({#} million km across) were a grapefruit {#} cm across, how far away would Earth be, and how big would Earth be? How far away would Neptune be? Proxima Centauri?":
   "Haz un modelo a escala en tu cabeza. Si el Sol ({#} millones de km de diámetro) fuera una toronja de {#} cm de diámetro, ¿a qué distancia estaría la Tierra y qué tan grande sería? ¿A qué distancia estaría Neptuno? ¿Y Próxima Centauri?",
 "A radio command to a rover on Mars takes several minutes to arrive. Why can’t the rover be driven like a remote control car from Earth?":
@@ -86,6 +88,10 @@ VDI18N.add('es', 'ws/intro-scale', {
   "Divide la distancia de Voyager {#} en la tabla de Datos entre la distancia a Próxima Centauri en ua del Análisis {#}. ¿Qué fracción del camino ha recorrido Voyager {#}, y cómo se compara con tu elección en Antes del laboratorio {#}? ¿Qué te dice sobre lo separadas que están las estrellas en comparación con los planetas? Úsalo para explicar por qué los astrónomos usan ua dentro del sistema solar y años luz para las estrellas, en lugar de kilómetros para todo.",
 "Prelab answers, the completed Data table with its graph, the answers to the analysis section and to the questions.":
   "Respuestas del prelaboratorio, la tabla de datos completa con su gráfica, las respuestas de la sección de análisis y de las preguntas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Column E, row {#}":
   "Columna E, fila {#}",
 "Object, row {#}":

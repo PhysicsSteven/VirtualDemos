@@ -166,12 +166,14 @@ VDI18N.add('es', 'ws/white-dwarf-cooling', {
   "Para la tabla de congelación, llena la raíz cúbica de \\(\\rho_c\\) y grafica \\(T_m\\) (vertical) en función de ella (horizontal). ¿Es una recta que pasa por el origen? Usa la pendiente y la fórmula del Fondo para encontrar \\(\\Gamma_m\\).",
 "Which mass starts to crystallize first, and is it brighter or fainter than the others at that moment?":
   "¿Qué masa empieza a cristalizar primero, y es más brillante o más tenue que las demás en ese momento?",
-"The readings are exact values of the model, so the fits’ standard errors are tiny. The larger uncertainty is in the model. Its envelope makes a {#} \\(M_\\odot\\) white dwarf begin to crystallize near \\(T_{\\text{eff}} \\approx 3900\\) K, where detailed models give about {#} K. Estimate, from your Mestel series, how much the age of a white dwarf at a given luminosity changes if the real envelope makes it twice as bright at the same core temperature (\\(C\\) doubled): which way, and by what factor?":
-  "Las lecturas son valores exactos del modelo, así que los errores estándar de los ajustes son diminutos. La incertidumbre mayor está en el modelo. Su envoltura hace que una enana blanca de {#} \\(M_\\odot\\) empiece a cristalizar cerca de \\(T_{\\text{eff}} \\approx 3900\\) K, donde los modelos detallados dan unos {#} K. Estima, a partir de tu serie de Mestel, cuánto cambia la edad de una enana blanca a una luminosidad dada si la envoltura real la hace el doble de brillante a la misma temperatura del núcleo (\\(C\\) duplicada): ¿en qué sentido, y por qué factor?",
 "The Radius column of your Freezing and mass table answers the guess at the end of Before the lab {#}: how does the {#} \\(M_\\odot\\) star compare with the {#} \\(M_\\odot\\) one? Explain why, from what holds a white dwarf up. Then use the Central density column and \\(\\Gamma \\propto \\rho^{1/3}/T\\) to explain your answer to Analysis {#}.":
   "La columna Radio de tu tabla Congelación y masa responde la estimación del final de Antes del laboratorio {#}: ¿cómo se compara la estrella de {#} \\(M_\\odot\\) con la de {#} \\(M_\\odot\\)? Explica por qué, a partir de lo que sostiene a una enana blanca. Luego usa la columna Densidad central y \\(\\Gamma \\propto \\rho^{1/3}/T\\) para explicar tu respuesta del Análisis {#}.",
 "Prelab answers, the table copies with their graphs and fits, the slopes, \\(\\Gamma_m\\), and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, las pendientes, \\(\\Gamma_m\\) y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Constant of the envelope law L = C M T_c^{#}":
   "Constante de la ley de la envoltura L = C M T_c^{#}",
 "Coulomb coupling of the ions":

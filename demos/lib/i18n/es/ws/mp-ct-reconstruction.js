@@ -144,14 +144,16 @@ VDI18N.add('es', 'ws/mp-ct-reconstruction', {
   "Grafica el error contra el número de vistas en escalas logarítmicas. Por debajo de la regla de muestreo, ¿en qué factor baja el error cada vez que se duplican las vistas? ¿Dónde deja de mejorar y cómo se compara eso con el número de la regla?",
 "Graph the ROI SD against N₀ for the ramp readings on log scales and fit a straight line (a power law). Give the exponent with its standard error. How much did the Hann filter lower the noise at {#} photons?":
   "Grafica la DE de la ROI en función de N₀ para las lecturas de la rampa en escalas logarítmicas y ajusta una recta (una ley de potencia). Da el exponente con su error estándar. ¿Cuánto bajó el filtro de Hann el ruido con {#} fotones?",
-"The profile in Part {#} is noise free, but the views are discrete: past about {#} cm the {#} lines through the wire spread wider than a bin, so b at a single point can be off by a few percent. The FWHM is read from a noise free profile and is exact for the model. The noise in Part {#} is random: Scan again gives a new noise pattern, and the ROI SD changes by a few percent from scan to scan, which you can check by scanning twice.":
-  "El perfil de la Parte {#} no tiene ruido, pero las vistas son discretas: más allá de unos {#} cm las {#} líneas que pasan por el alambre se separan más que una celda, así que b en un solo punto puede desviarse unos pocos por ciento. El FWHM se lee de un perfil sin ruido y es exacto para el modelo. El ruido de la Parte {#} es aleatorio: Escanear de nuevo da un nuevo patrón de ruido, y la DE de la ROI cambia unos pocos por ciento de un escaneo a otro, lo que puedes comprobar escaneando dos veces.",
 "In Part {#}, why do the streaks start at the skull’s edges and run straight, and why does the {#}° scan smear some edges but not others?":
   "En la Parte {#}, ¿por qué las rayas empiezan en los bordes del cráneo y van rectas, y por qué el escaneo de {#}° difumina algunos bordes pero no otros?",
 "Before the lab {#} asked what ten times the photons does to the noise. Take the ROI SD at {#} and at {#} photons from your table, and set their ratio beside your prediction and beside the exponent from Analysis {#}. Explain the exponent from the photon counting in the Background, and say how many times the dose it would take to halve the noise.":
   "Antes del laboratorio {#} preguntó qué le hace al ruido tener diez veces más fotones. Toma la DE de la ROI con {#} y con {#} fotones de tu tabla, y pon su razón junto a tu predicción y junto al exponente del Análisis {#}. Explica el exponente a partir del conteo de fotones en el Fondo, y di cuántas veces tendría que aumentar la dosis para reducir el ruido a la mitad.",
 "Prelab answers, the four tables with their graphs and fits, the wire’s μ from your fit, the scaling of the FWHM with bin width and of the noise with photons, and answers to the questions. Identify simulated data.":
   "Respuestas de la prelaboratorio, las cuatro tablas con sus gráficas y ajustes, el μ del alambre a partir de tu ajuste, el escalamiento del FWHM con el ancho de celda y del ruido con los fotones, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Column E, row {#}":
   "Columna E, fila {#}",
 "Heading of column E":

@@ -76,10 +76,6 @@ Export fills every column but the last. Work out the last column yourself from t
 3. For each sodium line, convert the shifts to $$\Delta E/(\mu_\mathrm{B}B)$$. Match each component to its pair of $$m_J$$ values, and solve for the g factors of the upper and lower levels. Compare them with the values in the Background.
 4. Explain what you saw along the field in terms of which transitions emit light in that direction.
 
-## Uncertainty
-
-The model has no noise, so the scatter about your cadmium fit comes from how well you set the cursor. Estimate that, and carry it through to $$\mu_\mathrm{B}$$. Your sodium g factors will differ slightly from $$\tfrac{2}{3}$$, $$\tfrac{4}{3}$$ and 2; decide whether the difference is larger than your uncertainty, and if so, look up the electron's g factor and explain it.
-
 ## Questions
 
 1. In a field of 0.1 T, could a grating with a resolving power of 10,000 separate the cadmium components?
@@ -88,4 +84,4 @@ The model has no noise, so the scatter about your cadmium fit comes from how wel
 
 ## What to hand in
 
-Prelab answers, the table copies with your graph and fit, $$\mu_\mathrm{B}$$ and $$e/m_e$$ with uncertainties and comparisons, the sodium g factors with the matching of components, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with your graph and fit, $$\mu_\mathrm{B}$$ and $$e/m_e$$ with comparisons, the sodium g factors with the matching of components, and answers to the questions. Identify simulated data.

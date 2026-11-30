@@ -81,14 +81,10 @@ No hazards in the virtual lab. In the real lab, the sources and X-ray beams used
 3. From the Z dependence table, graph ln $$\tau_a$$ against ln Z. Is it a straight line? Find the slope $$n$$ and its standard error, so that $$\tau_a \propto Z^n$$ at 100 keV. Is $$n$$ between 3 and 5?
 4. From the water and lead readings at 1 MeV, divide each $$\mu/\rho$$ by the electrons per gram (your Before the lab question 1) to get the attenuation per electron. Lead has fewer electrons per gram than water: how does its attenuation per electron at 1 MeV compare with water's, and which process makes up the difference? Use the shares in the table.
 
-## Uncertainty
-
-The coefficients come from the NIST XCOM and SRD 126 tables, so a repeated reading gives the same values; the tables leave out photonuclear absorption, which NIST notes can add 5 % to 10 % to the total cross section near its peak, between about 10 and 30 MeV. Compare the Z dependence you found in Analysis 3 with the range of 3 to 5 that the simple argument gives, and say what limits the precision of the slope.
-
 ## Questions
 
 1. Set your answers to Before the lab 4 beside your water and lead readings at 100 keV and at 1 MeV: how many times more does a gram of lead attenuate than a gram of water at each energy, and a centimeter (lead's density is 11.35 g/cm³)? Explain what you find at each energy from which process carries most of $$\mu/\rho$$ there, and say what that tells you about why lead is chosen for diagnostic X-rays.
 
 ## What to hand in
 
-Prelab answers, every Data table with its graphs, the answers to the analysis and uncertainty sections, and the answer to the question. Identify simulated data.
+Prelab answers, every Data table with its graphs, the answers to the analysis, and the answer to the question. Identify simulated data.

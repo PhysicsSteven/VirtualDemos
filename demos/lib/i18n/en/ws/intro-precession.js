@@ -47,8 +47,8 @@ VDI18N.add('en', 'ws/intro-precession', [
 "Precession moves the place where the Sun crosses the celestial equator in March by {#} arcseconds per year (an arcsecond is {#}/{#} of a degree). How many years does it take to move {#}°? About how far has it moved in the {#} years since the zodiac signs were named, and why does that mean the Sun is no longer in “your” constellation on your birthday?",
 "If Earth spun more slowly, but the Sun and Moon pulled on its bulge with the same torque, would its precession be faster or slower? Use what you found with the wheel.",
 "What did the far end of the axle do in your {#} rpm run, and how long did one turn around the post take? Did it go the way you expected in Before the lab {#}? Using the Precession paragraph of the Background, explain why the torque from the wheel’s weight swings the axle sideways around the post instead of tipping the far end down.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The gate times each turn to {#} s, and the model has no friction, so a repeated reading gives the same time. A real gyroscope has friction at the pivot and in the axle bearing, so its spin slowly runs down. Using your results, would a real gyroscope’s turns around the post get faster or slower as it runs down? Explain.",
-"Prelab answers, the two table copies with the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the two table copies with the graph, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Gyroscope Precession"
 ]);

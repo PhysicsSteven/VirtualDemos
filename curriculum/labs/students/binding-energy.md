@@ -90,10 +90,6 @@ Table 2. Building nuclei.
 6. From Table 2, find the heaviest bound oxygen: the neutron drip line. How does $$S_n$$ change as neutrons are added, and how does it alternate between even and odd N? Explain the alternation.
 7. Find the lightest bound oxygen: the proton drip line. Which side of the stable isotopes is the chart wider, and why?
 
-## Uncertainty
-
-The AME2020 masses are known to a few keV or better for most stable nuclei, so the measured B/A values are good to about 0.0001 MeV. How does that compare with the differences between the liquid drop model and the data?
-
 ## Questions
 
 1. Helium 4 has a much larger B/A than its neighbors lithium 6 and helium 3. What does that say about the alpha particle, and why are alpha particles emitted in decay?

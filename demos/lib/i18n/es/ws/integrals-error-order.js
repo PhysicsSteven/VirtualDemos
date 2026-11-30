@@ -160,8 +160,6 @@ VDI18N.add('es', 'ws/integrals-error-order', {
   "Comprueba a mano el impulso del trapecio de la Tabla {#} a partir de la Tabla {#}: suma las once lecturas con los pesos del trapecio. ¿Por qué las sumas del trapecio y de la regla izquierda coinciden exactamente en esta tabla?",
 "Your two trapezoid impulses use steps of {#} ms and {#} ms. Since the trapezoid rule is second order, the better estimate is \\(J \\approx (4J_{1\\,\\text{ms}} - J_{2\\,\\text{ms}})/3\\). Find it, and the speed it gives the {#} kg ball of Before the lab {#}.":
   "Tus dos impulsos del trapecio usan pasos de {#} ms y {#} ms. Como la regla del trapecio es de segundo orden, la mejor estimación es \\(J \\approx (4J_{1\\,\\text{ms}} - J_{2\\,\\text{ms}})/3\\). Encuéntrala, y la rapidez que da a la pelota de {#} kg de Antes del laboratorio {#}.",
-"The demo’s numbers are computed, not measured: the same settings give the same digits every time. Your observed orders differ from {#}, {#}, {#} and {#} only because the error is not yet a single power of {#}/n at small n; that difference shrinks as n grows. At large n rounding sets a floor near \\(10^{-13}\\) of the integral, which Simpson’s rule reaches first. For the table, the uncertainty is the unknown force between readings: estimate it from the difference between your {#} ms and {#} ms trapezoid impulses, and say how many significant figures of J you trust.":
-  "Los números de la demo se calculan, no se miden: los mismos ajustes dan las mismas cifras cada vez. Tus órdenes observados difieren de {#}, {#}, {#} y {#} solo porque con n pequeña el error todavía no es una sola potencia de {#}/n; esa diferencia disminuye al crecer n. Con n grande el redondeo fija un piso cerca de \\(10^{-13}\\) de la integral, que la regla de Simpson alcanza primero. Para la tabla, la incertidumbre es la fuerza desconocida entre lecturas: estímala a partir de la diferencia entre tus impulsos del trapecio de {#} ms y de {#} ms, y di cuántas cifras significativas de J consideras confiables.",
 "The midpoint sum uses one function value per piece, the same as the left sum, yet its error falls as \\(1/n^2\\). Explain from a sketch why the errors on the two halves of a midpoint rectangle nearly cancel.":
   "La suma del punto medio usa un valor de la función por pieza, igual que la suma izquierda, y sin embargo su error disminuye como \\(1/n^2\\). Explica con un bosquejo por qué los errores de las dos mitades de un rectángulo de punto medio casi se cancelan.",
 "Press <strong>“Simpson is exact for a cubic”</strong>. Simpson’s error stays at rounding level for every n. Explain from the way Simpson’s rule fits the curve why it is exact for a cubic and not for e^(x/{#}).":
@@ -170,6 +168,10 @@ VDI18N.add('es', 'ws/integrals-error-order', {
   "Un compañero muestrea una colisión de {#} ms de duración con un sensor de fuerza que lee cada {#} ms. Con lo que encontraste en la parte C, explica por qué el impulso que calcula podría estar muy equivocado, y qué frecuencia de lectura pedirías.",
 "Before the lab answers, Tables {#} to {#}, the log–log graph of Table {#}, the observed orders, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.":
   "Las respuestas de Antes del laboratorio, las Tablas {#} a {#}, la gráfica log–log de la Tabla {#}, los órdenes observados y tus respuestas al Análisis y a las Preguntas. Indica que los datos los calcula la demo; no son mediciones.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Neutron mass":
   "Masa del neutrón",
 "{#} × {#}⁻²⁷ kg (CODATA {#})":

@@ -96,12 +96,12 @@ VDI18N.add('es', 'ws/electron-diffraction', {
   "El espaciado entre las láminas de grafito es de {#} nm, y aun así no aparece ningún anillo para él. ¿Por qué? (Prueba la configuración “Por qué solo dos anillos”.)",
 "How did \\(D_1\\) and \\(D_2\\) change from {#} to {#} kV in Part {#}, and was that your answer to Before the lab {#}? Account for the change, and its factor, with de Broglie’s relation and Bragg’s law.":
   "¿Cómo cambiaron \\(D_1\\) y \\(D_2\\) de {#} a {#} kV en la Parte {#}, y fue tu respuesta a Antes del laboratorio {#}? Explica el cambio, y su factor, con la relación de de Broglie y la ley de Bragg.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Each ring is a band about {#} mm wide, so placing a mark on its middle is uncertain by a few tenths of a millimeter, and the ruler reads to {#} mm. Estimate the uncertainty of one diameter, and compare it with the scatter of your points about the line. What uncertainty does that give one wavelength? Give \\(h\\) with uncertainties, from the standard error of the slope and from the spread of the row by row values (standard deviation divided by \\(\\sqrt{n}\\)); which is smaller, and why? Does the accepted value lie within your uncertainty?":
-  "Cada anillo es una banda de unos {#} mm de ancho, así que colocar una marca en su centro tiene una incertidumbre de unas pocas décimas de milímetro, y la regla lee con una precisión de {#} mm. Estima la incertidumbre de un diámetro y compárala con la dispersión de tus puntos respecto a la recta. ¿Qué incertidumbre da eso para una longitud de onda? Da \\(h\\) con incertidumbres, a partir del error estándar de la pendiente y de la dispersión de los valores fila por fila (desviación estándar entre \\(\\sqrt{n}\\)); ¿cuál es menor, y por qué? ¿Está el valor aceptado dentro de tu incertidumbre?",
-"Prelab answers, the tube seed, the table with its wavelengths, the comparison with \\(h/p\\), the graph and fit, Planck’s constant and comparisons, the magnet observations, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, la semilla del tubo, la tabla con sus longitudes de onda, la comparación con \\(h/p\\), la gráfica y el ajuste, la constante de Planck y comparaciones, las observaciones del imán y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the tube seed, the table with its wavelengths, the comparison with \\(h/p\\), the graph and fit, Planck’s constant and comparisons, the magnet observations, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, la semilla del tubo, la tabla con sus longitudes de onda, la comparación con \\(h/p\\), la gráfica y el ajuste, la constante de Planck y comparaciones, las observaciones del imán y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Order of the diffraction maximum":
   "Orden del máximo de difracción",
 "Diameter of a ring":

@@ -81,10 +81,6 @@ To build a hadron, pick a flavor in the menu of each Quark row (none leaves a ro
 3. The proton and the Δ⁺ have the same quarks, and so do the Λ⁰ and the Σ⁰. What makes the masses differ in each pair?
 4. From your Mesons readings and the reasons you wrote down for the Not hadrons, state the rules that decide which quark combinations exist as hadrons (number of quarks and antiquarks, color, spin, the top quark). For each Not hadrons combination, name the rule it breaks.
 
-## Uncertainty
-
-Use the scatter of the decuplet masses about your fitted line to estimate the uncertainty of your Ω⁻ prediction. Does the measured mass fall within it?
-
 ## Questions
 
 1. The J/ψ (c c̄) has charm 0, but its discovery in 1974 was taken as proof of the charm quark. Why?
@@ -92,4 +88,4 @@ Use the scatter of the decuplet masses about your fitted line to estimate the un
 
 ## What to hand in
 
-Prelab answers, the data table copies, both graphs with their fits, your Ω⁻ prediction with its uncertainty, and answers to the questions. Identify simulated data.
+Prelab answers, the data table copies, both graphs with their fits, your Ω⁻ prediction, and answers to the questions. Identify simulated data.

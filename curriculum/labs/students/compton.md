@@ -76,10 +76,6 @@ Work out $$1 - \cos\theta$$ and the shift $$\Delta\lambda = \lambda' - \lambda$$
 4. For the same reading, find the electron's momentum $$p_e c$$ from $$T$$ and check momentum along the beam ($$E = E'\cos\theta + p_e c\cos\phi$$) and across it ($$E'\sin\theta = p_e c\sin\phi$$). Repeat the check with Newton's momentum, $$p_e c = \sqrt{2Tm_ec^2}$$. Which one balances?
 5. What fraction of its energy does the photon lose at 180° for each source? Why does the gamma ray lose so much more?
 
-## Uncertainty
-
-The spectrometer gives $$\lambda'$$ to 5 significant figures (0.001 pm for the X-rays, 0.0001 pm for gamma rays below 10 pm). How large an uncertainty does that put on each $$\Delta\lambda$$, and on your slope? Compare with the scatter of your residuals.
-
 ## Questions
 
 1. Why does the shift not depend on the wavelength of the incoming photon, while the fraction of energy lost does?
@@ -88,4 +84,4 @@ The spectrometer gives $$\lambda'$$ to 5 significant figures (0.001 pm for the X
 
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, $$\lambda_C$$ and $$h$$ with uncertainties, the conservation checks, and answers to the questions. Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, $$\lambda_C$$ and $$h$$, the conservation checks, and answers to the questions. Identify simulated data.

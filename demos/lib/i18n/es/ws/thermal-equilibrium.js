@@ -78,14 +78,12 @@ VDI18N.add('es', 'ws/thermal-equilibrium', {
   "Se pone un termómetro en una taza de café. ¿Por qué debes esperar antes de leerlo, y con qué está en equilibrio el termómetro cuando lo lees?",
 "Look back at your guess in Before the lab {#} and at the final temperature of your “Hot metal, cool water” run. Which body’s temperature changed more? Explain why from \\(mc\\) for each body and the heat each gave or took, and use the same idea to say why coastal towns have milder temperature swings than inland towns.":
   "Vuelve a tu estimación de Antes del laboratorio {#} y a la temperatura final de tu corrida “Metal caliente, agua fría”. ¿La temperatura de qué cuerpo cambió más? Explica por qué a partir de \\(mc\\) de cada cuerpo y el calor que cada uno cedió o tomó, y usa la misma idea para decir por qué los pueblos costeros tienen variaciones de temperatura más suaves que los del interior.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The thermometers read to {#} °C. As the two temperatures close in, \\(T_A - T_B\\) becomes small, so its relative uncertainty grows; say which readings you left out of the fit in Analysis {#} and why. For the mystery metal, propagate the {#} °C reading uncertainty through the formula for \\(c\\). In a real lab, heat lost to the container and the air would make your \\(c\\) come out wrong; say in which direction.":
-  "Los termómetros leen a {#} °C. A medida que las dos temperaturas se acercan, \\(T_A - T_B\\) se vuelve pequeña, así que su incertidumbre relativa crece; di qué lecturas dejaste fuera del ajuste del Análisis {#} y por qué. Para el metal misterioso, propaga la incertidumbre de lectura de {#} °C a través de la fórmula de \\(c\\). En un laboratorio real, el calor perdido hacia el recipiente y el aire haría que tu \\(c\\) saliera mal; di en qué dirección.",
-"Give each fitted slope and each time constant from Analysis {#} and {#} with its uncertainty. Say whether the heat the aluminum lost and the heat the water gained in Analysis {#} agree within the {#} °C reading uncertainty.":
-  "Da cada pendiente ajustada y cada constante de tiempo de los Análisis {#} y {#} con su incertidumbre. Di si el calor que perdió el aluminio y el calor que ganó el agua en el Análisis {#} concuerdan dentro de la incertidumbre de lectura de {#} °C.",
-"Prelab answers, the settings for each run, the table copies with their graphs and fits, the final temperatures, time constants and mystery specific heat with comparisons, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, los ajustes de cada corrida, las copias de la tabla con sus gráficas y ajustes, las temperaturas finales, las constantes de tiempo y el calor específico misterioso con comparaciones, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the settings for each run, the table copies with their graphs and fits, the final temperatures, time constants and mystery specific heat with comparisons, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, los ajustes de cada corrida, las copias de la tabla con sus gráficas y ajustes, las temperaturas finales, las constantes de tiempo y el calor específico misterioso con comparaciones, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Cross section of the bar":
   "Sección transversal de la barra",
 "Length of the bar":

@@ -80,11 +80,12 @@ VDI18N.add('en', 'ws/integrals-error-order', [
 "From your n = {#} rows and the order of each rule, estimate the n each of the left, trapezoid and Simpson rules would need for an error of \\(1 \\times 10^{-6}\\). Which rule reaches that accuracy with the fewest function values?",
 "Check the trapezoid impulse in Table {#} by hand from Table {#}: add the eleven readings with the trapezoid weights. Why do the trapezoid and left sums agree exactly for this table?",
 "Your two trapezoid impulses use steps of {#} ms and {#} ms. Since the trapezoid rule is second order, the better estimate is \\(J \\approx (4J_{1\\,\\text{ms}} - J_{2\\,\\text{ms}})/3\\). Find it, and the speed it gives the {#} kg ball of Before the lab {#}.",
-"The demo’s numbers are computed, not measured: the same settings give the same digits every time. Your observed orders differ from {#}, {#}, {#} and {#} only because the error is not yet a single power of {#}/n at small n; that difference shrinks as n grows. At large n rounding sets a floor near \\(10^{-13}\\) of the integral, which Simpson’s rule reaches first. For the table, the uncertainty is the unknown force between readings: estimate it from the difference between your {#} ms and {#} ms trapezoid impulses, and say how many significant figures of J you trust.",
 "The midpoint sum uses one function value per piece, the same as the left sum, yet its error falls as \\(1/n^2\\). Explain from a sketch why the errors on the two halves of a midpoint rectangle nearly cancel.",
 "Press <strong>“Simpson is exact for a cubic”</strong>. Simpson’s error stays at rounding level for every n. Explain from the way Simpson’s rule fits the curve why it is exact for a cubic and not for e^(x/{#}).",
 "A classmate samples a {#} ms long collision with a force sensor that reads every {#} ms. Using what you found in part C, explain why the impulse they compute could be badly off, and what reading rate you would ask for.",
 "Before the lab answers, Tables {#} to {#}, the log–log graph of Table {#}, the observed orders, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Neutron mass",
 "{#} × {#}⁻²⁷ kg (CODATA {#})",
 "Riemann Sums and Integrals"

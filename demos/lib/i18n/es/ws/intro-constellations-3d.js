@@ -104,12 +104,12 @@ VDI18N.add('es', 'ws/intro-constellations-3d', {
   "El polvo entre las estrellas atenúa un poco las estrellas lejanas, y la demo lo deja fuera. ¿Incluirlo haría más brillantes o más tenues las magnitudes absolutas de las estrellas más lejanas?",
 "Find Rigel and Bellatrix in your Part {#} rows. Which is farther, how do their Visible light values compare, and is that what you guessed in Before the lab {#}? Using the Background’s idea of absolute magnitude, explain why a star that looks brighter is not necessarily closer.":
   "Halla Rigel y Bellatrix en tus filas de la Parte {#}. ¿Cuál está más lejos, cómo se comparan sus valores de Luz visible y es lo que supusiste en Antes del laboratorio {#}? Usando la idea de magnitud absoluta del Fondo, explica por qué una estrella que se ve más brillante no necesariamente está más cerca.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"A star’s distance is {#} divided by its parallax: a parallax of {#} milliarcsecond (mas) means {#} parsecs, or {#} ly. Alnilam’s parallax is about {#} mas. If that measurement could be off by {#} mas either way, what range of distances in light years could Alnilam have? How would that change its absolute magnitude and its visible light output? Why are the distances of the Big Dipper stars much more certain?":
-  "La distancia de una estrella es {#} dividido entre su paralaje: un paralaje de {#} milisegundo de arco (mas) significa {#} pársecs, o {#} a. l. El paralaje de Alnilam es de unos {#} mas. Si esa medición pudiera desviarse {#} mas en cualquier sentido, ¿qué intervalo de distancias en años luz podría tener Alnilam? ¿Cómo cambiaría eso su magnitud absoluta y la luz visible que emite? ¿Por qué las distancias de las estrellas del Gran Cucharón son mucho más seguras?",
-"Prelab answers, the side view sketch of Orion, the table, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, el dibujo de la vista de lado de Orión, la tabla, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the side view sketch of Orion, the table, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, el dibujo de la vista de lado de Orión, la tabla, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Visible light output of the star":
   "Luz visible que emite la estrella",
 "Visible light output of the Sun":

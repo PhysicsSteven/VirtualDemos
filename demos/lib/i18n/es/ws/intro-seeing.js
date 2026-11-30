@@ -132,12 +132,12 @@ VDI18N.add('es', 'ws/intro-seeing', {
   "Con óptica adaptativa, un telescopio grande en una montaña puede ser más nítido que el Hubble en luz infrarroja. Usando tus resultados, explica por qué todavía vale la pena construir telescopios espaciales.",
 "Through the same air in green light, how did the {#} m telescope’s long exposure compare with the {#} m one, in half light diameter and in {#} λ/D? Was your prediction in Before the lab {#} right? Use the seeing disk, λ ÷ r₀, and the {#} λ/D readout to explain what you saw.":
   "A través del mismo aire en luz verde, ¿cómo se compara la exposición larga del telescopio de {#} m con la del de {#} m, en diámetro de media luz y en {#} λ/D? ¿Fue correcta tu predicción en Antes del laboratorio {#}? Usa el disco de seeing, λ ÷ r₀, y la lectura de {#} λ/D para explicar lo que viste.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"In Part {#}, let the air move between three more snapshots of the {#} m telescope in green light and write down each half light diameter. How much do they change from moment to moment? Why is the long exposure a steadier measure of the seeing than any one snapshot?":
-  "En la Parte {#}, deja que el aire se mueva entre tres instantáneas más del telescopio de {#} m en luz verde y anota cada diámetro de media luz. ¿Cuánto cambian de un momento a otro? ¿Por qué la exposición larga es una medida más estable del seeing que cualquier instantánea?",
-"Prelab answers, the two tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las dos tablas, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two tables, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las dos tablas, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Telescope Aberrations":
   "Aberraciones de telescopios",
 "Mystery":

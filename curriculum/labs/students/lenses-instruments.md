@@ -88,13 +88,6 @@ Before each part, predict what you will see. Then measure.
 
 1. What did the picture do when you moved the screen 2 cm in Part 2, and which of your choices in Before the lab 3 does that match? Explain, from where the rays from one point of the object meet, why the picture looks the way it does at each screen position. Then use the thin lens equation to find how far a phone camera lens with $$f = 4.0$$ mm must move to change focus from a distant scene to an object 10 cm away.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The model has no noise, and its lenses are ideal thin lenses, so the traced image distances agree with the thin lens equation to the 0.01 cm they are given to. Your own uncertainty is in where you put the object and the lenses. Real lenses have thickness, spherical aberration and dispersion (color fringes).
-
 ## What to hand in
 
-Prelab answers, a Data table copy for each part, the graphs and fits, the camera screen distances, the Depth table with its graph, and the answer to the question (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, a Data table copy for each part, the graphs and fits, the camera screen distances, the Depth table with its graph, and the answer to the question. Identify simulated data.

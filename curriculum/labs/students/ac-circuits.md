@@ -88,13 +88,6 @@ Add rows for every frequency. Keep the two resistance sweeps separate. With the 
 2. Why do the positive rms magnitudes of the three component voltages not simply add to the source voltage?
 3. Why does an ideal capacitor or inductor dissipate no average power?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Use the frequency intervals that bracket the peak and half power crossings. Include current rounding and the uncertainty in source voltage when inferring $$R$$. Carry the crossing uncertainty into bandwidth, then into $$L$$ and $$C$$. State the frequencies you typed near the peak. A narrow peak needs finer frequency steps than a broad one.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -105,4 +98,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, the data table, current and phase graphs, inferred $$R$$, $$L$$ and $$C$$, the $$Q$$ comparison, power calculations, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, the data table, current and phase graphs, inferred $$R$$, $$L$$ and $$C$$, the $$Q$$ comparison, power calculations, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

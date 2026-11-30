@@ -148,12 +148,12 @@ VDI18N.add('es', 'ws/galaxy-center', {
   "Elige <strong>“La niebla de Herschel”</strong> en Los cúmulos de Shapley y lee su pista. ¿Por qué contar estrellas en todas las direcciones a lo largo de la Vía Láctea puso a Herschel cerca del centro, y por qué los cúmulos de Shapley escaparon de la misma trampa?",
 "Go back to your guess in Before the lab {#} and to the {#} ly row. How fast does the star really move, and how far is that from the Ghost speed? Your answer to Analysis {#} says the mass keeps growing as you go out. If the mass really sat near the center, how would the speeds and masses in your table look instead? What does the real table say about mass we cannot see?":
   "Regresa a tu respuesta en Antes del laboratorio {#} y a la fila de {#} al. ¿Qué tan rápido se mueve de verdad la estrella, y qué tan lejos está eso de la rapidez del fantasma? Tu respuesta al Análisis {#} dice que la masa sigue creciendo al alejarte. Si la masa de verdad estuviera cerca del centro, ¿cómo se verían en cambio las rapideces y las masas de tu tabla? ¿Qué dice la tabla real sobre masa que no podemos ver?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The measured speeds scatter by a few km/s around the curve the demo uses. The mass goes as \\(v^2\\), so a {#}% error in v gives about a {#}% error in M. A wrong luminosity for the RR Lyrae stars moves every cluster by the same factor. Which of these two would have mattered more to Shapley, and why?":
-  "Las rapideces medidas se dispersan unos km/s alrededor de la curva que usa el demo. La masa va como \\(v^2\\), así que un error de {#}% en v da cerca de {#}% de error en M. Una luminosidad equivocada de las RR Lyrae mueve todos los cúmulos por el mismo factor. ¿Cuál de las dos le habría importado más a Shapley, y por qué?",
-"Prelab answers, both Data tables with your graph, Analysis {#} to {#} with the numbers you worked out and the answers to the questions (and to Uncertainty, if assigned). Identify simulated data: the cluster positions and brightnesses are real catalog data; the orbits are a model built on a measured rotation curve.":
-  "Las respuestas previas al laboratorio, las dos tablas de Datos con tu gráfica, el Análisis {#} a {#} con los números que calculaste y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: las posiciones y los brillos de los cúmulos son datos reales de catálogo; las órbitas son un modelo construido sobre una curva de rotación medida.",
+"Prelab answers, both Data tables with your graph, Analysis {#} to {#} with the numbers you worked out and the answers to the questions. Identify simulated data: the cluster positions and brightnesses are real catalog data; the orbits are a model built on a measured rotation curve.":
+  "Las respuestas previas al laboratorio, las dos tablas de Datos con tu gráfica, el Análisis {#} a {#} con los números que calculaste y las respuestas a las preguntas. Identifica los datos simulados: las posiciones y los brillos de los cúmulos son datos reales de catálogo; las órbitas son un modelo construido sobre una curva de rotación medida.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Light the star gives out, in Suns":
   "Luz que emite la estrella, en soles",
 "Mass inside the star's orbit":

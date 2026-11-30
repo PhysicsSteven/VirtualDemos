@@ -70,14 +70,10 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "El hielo flota con cerca de {#}/{#} de él bajo el agua. Un bloque de corteza de densidad {#} kg/m³ flota sobre roca del manto de densidad {#} kg/m³. ¿Qué fracción del bloque esperas que quede bajo el nivel del manto?",
 "Now a block of continental crust like the one in item {#} is made thicker, from {#} km to {#} km, so it is much heavier. Do you expect its top to stand higher above the mantle, lower, or at the same height? Why?":
   "Ahora un bloque de corteza continental como el del punto {#} se hace más grueso, de {#} km a {#} km, por lo que es mucho más pesado. ¿Esperas que su parte superior quede más alta sobre el manto, más baja o a la misma altura? ¿Por qué?",
+"Part {#}":
+  "Parte {#}",
 "<strong>Part {#}: weigh the core of Mars.</strong> ({#}) Choose Layers and the setup “Mars”. Leave Core density and Mantle density as they are. ({#}) Set Core radius to {#}, {#}, {#}, {#}, {#} and {#} km in turn (click its readout to type the value, then press Enter) and press Record reading at each. ({#}) Press Export to worksheet (the first Data table), then Clear.":
   "<strong>Parte {#}: pesa el núcleo de Marte.</strong> ({#}) Elige Capas y la configuración “Marte”. Deja Densidad del núcleo y Densidad del manto como están. ({#}) Pon Radio del núcleo en {#}, {#}, {#}, {#}, {#} y {#} km por turno (haz clic en su lectura para escribir el valor y luego presiona Enter) y presiona Registrar lectura en cada uno. ({#}) Presiona Exportar a la hoja (la primera tabla de Datos) y luego Borrar.",
-"<strong>Part {#}: five worlds.</strong> ({#}) Choose each of the setups “Mercury: a huge core”, “Venus”, “Earth: core and mantle”, “Mars” and “Moon: a tiny core” in turn, and press Record reading once for each without changing anything. ({#}) Press Export to worksheet (the second Data table), then Clear.":
-  "<strong>Parte {#}: cinco mundos.</strong> ({#}) Elige por turno cada una de las configuraciones “Mercurio: un núcleo enorme”, “Venus”, “Tierra: núcleo y manto”, “Marte” y “Luna: un núcleo diminuto”, y presiona Registrar lectura una vez por cada una sin cambiar nada. ({#}) Presiona Exportar a la hoja (la segunda tabla de Datos) y luego Borrar.",
-"<strong>Part {#}: plates or a lid.</strong> ({#}) Choose Convection and the setup “Earth: moving plates”, set Steps a frame to {#} (it runs faster), and press Play. ({#}) Watch the clock above the picture (t = … Myr). When it passes {#} Myr, press Pause (the Play button), then Record reading, then Play again; do the same at about {#} Myr. ({#}) Do the same for the setups “Venus: one stiff lid” and “Mars: plumes that stay put”; their clocks run much faster, reaching {#} Myr within a few seconds, so be ready to pause. While each runs, watch the orange arrows at the surface and where the hot rock rises. ({#}) Press Export to worksheet to send the six readings to the third Data table, then Clear.":
-  "<strong>Parte {#}: placas o una tapa.</strong> ({#}) Elige Convección y la configuración “Tierra: placas en movimiento”, pon Pasos por cuadro en {#} (corre más rápido) y presiona Iniciar. ({#}) Observa el reloj arriba de la imagen (t = … millones de años). Cuando pase de {#} millones de años, presiona Pausa (el botón Iniciar), luego Registrar lectura y luego Iniciar otra vez; haz lo mismo a unos {#} millones de años. ({#}) Haz lo mismo con las configuraciones “Venus: una sola tapa rígida” y “Marte: plumas que se quedan en su lugar”; sus relojes corren mucho más rápido y llegan a {#} millones de años en unos segundos, así que prepárate para pausar. Mientras corre cada una, observa las flechas naranjas en la superficie y dónde sube la roca caliente. ({#}) Presiona Exportar a la hoja para enviar las seis lecturas a la tercera tabla de Datos y luego Borrar.",
-"<strong>Part {#}: floating crust.</strong> ({#}) Choose Floating crust and the setup “Continent and ocean floor”, and press Record reading (it records a row for each block). ({#}) Set Continent: crust thickness to {#}, {#} and {#} km in turn (click its readout to type the value) and record a reading at each. ({#}) Press Export to worksheet (the fourth Data table).":
-  "<strong>Parte {#}: corteza flotante.</strong> ({#}) Elige Corteza flotante y la configuración “Continente y fondo oceánico”, y presiona Registrar lectura (registra una fila por cada bloque). ({#}) Pon Continente: espesor de la corteza en {#}, {#} y {#} km por turno (haz clic en su lectura para escribir el valor) y registra una lectura en cada uno. ({#}) Presiona Exportar a la hoja (la cuarta tabla de Datos).",
 "<span>C</span>Core radius (km)":
   "<span>C</span>Radio del núcleo (km)",
 "<span>D</span>Core share of the volume (%)":
@@ -94,6 +90,14 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "Densidad media del modelo (kg/m³), fila {#}",
 "Model C/MR², row {#}":
   "C/MR² del modelo, fila {#}",
+"Graph the model mean density (y) against the core’s share of the volume (x) for Part {#}. Is it a straight line? Read its intercept: the mean density with no core. Which density in the demo does it equal?":
+  "Grafica la densidad media del modelo (y) contra la fracción del volumen en el núcleo (x) para la Parte {#}. ¿Es una línea recta? Lee su ordenada al origen: la densidad media sin núcleo. ¿A qué densidad de la demo es igual?",
+"From your graph, what core share of the volume gives Mars’s measured mean density, {#} kg/m³? Which of your Part {#} core radii gives the share closest to it? Compare it with the radius the InSight seismometer found, {#} km.":
+  "A partir de tu gráfica, ¿qué fracción del volumen en el núcleo da la densidad media medida de Marte, {#} kg/m³? ¿Cuál de tus radios del núcleo de la Parte {#} da la fracción más cercana a ella? Compárala con el radio que encontró el sismómetro InSight, {#} km.",
+"In Part {#}, what happened to C/MR² as the core grew? With no core it is {#}: why?":
+  "En la Parte {#}, ¿qué le pasó a C/MR² conforme creció el núcleo? Sin núcleo vale {#}: ¿por qué?",
+"<strong>Part {#}: five worlds.</strong> ({#}) Choose each of the setups “Mercury: a huge core”, “Venus”, “Earth: core and mantle”, “Mars” and “Moon: a tiny core” in turn, and press Record reading once for each without changing anything. ({#}) Press Export to worksheet (the second Data table), then Clear.":
+  "<strong>Parte {#}: cinco mundos.</strong> ({#}) Elige por turno cada una de las configuraciones “Mercurio: un núcleo enorme”, “Venus”, “Tierra: núcleo y manto”, “Marte” y “Luna: un núcleo diminuto”, y presiona Registrar lectura una vez por cada una sin cambiar nada. ({#}) Presiona Exportar a la hoja (la segunda tabla de Datos) y luego Borrar.",
 "<span>D</span>Core share of the mass (%)":
   "<span>D</span>Fracción de la masa en el núcleo (%)",
 "<span>E</span>Model C/MR²":
@@ -104,6 +108,10 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "Fracción de la masa en el núcleo (%), fila {#}",
 "Measured C/MR², row {#}":
   "C/MR² medido, fila {#}",
+"For the five worlds in Part {#}, which has the largest share of its mass in its core, and which the smallest? Rank them.":
+  "De los cinco mundos de la Parte {#}, ¿cuál tiene la mayor fracción de su masa en el núcleo y cuál la menor? Ordénalos.",
+"<strong>Part {#}: plates or a lid.</strong> ({#}) Choose Convection and the setup “Earth: moving plates”, set Steps a frame to {#} (it runs faster), and press Play. ({#}) Watch the clock above the picture (t = … Myr). When it passes {#} Myr, press Pause (the Play button), then Record reading, then Play again; do the same at about {#} Myr. ({#}) Do the same for the setups “Venus: one stiff lid” and “Mars: plumes that stay put”; their clocks run much faster, reaching {#} Myr within a few seconds, so be ready to pause. While each runs, watch the orange arrows at the surface and where the hot rock rises. ({#}) Press Export to worksheet to send the six readings to the third Data table, then Clear.":
+  "<strong>Parte {#}: placas o una tapa.</strong> ({#}) Elige Convección y la configuración “Tierra: placas en movimiento”, pon Pasos por cuadro en {#} (corre más rápido) y presiona Iniciar. ({#}) Observa el reloj arriba de la imagen (t = … millones de años). Cuando pase de {#} millones de años, presiona Pausa (el botón Iniciar), luego Registrar lectura y luego Iniciar otra vez; haz lo mismo a unos {#} millones de años. ({#}) Haz lo mismo con las configuraciones “Venus: una sola tapa rígida” y “Marte: plumas que se quedan en su lugar”; sus relojes corren mucho más rápido y llegan a {#} millones de años en unos segundos, así que prepárate para pausar. Mientras corre cada una, observa las flechas naranjas en la superficie y dónde sube la roca caliente. ({#}) Presiona Exportar a la hoja para enviar las seis lecturas a la tercera tabla de Datos y luego Borrar.",
 "<span>C</span>Time (Myr)":
   "<span>C</span>Tiempo (millones de años)",
 "<span>D</span>Surface speed (cm/yr)":
@@ -128,6 +136,10 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "Plumas ascendentes, fila {#}",
 "The lid, row {#}":
   "La tapa, fila {#}",
+"In Part {#}, average the surface speed of your two Earth readings, and do the same for Venus and for Mars. On which planet does the surface move?":
+  "En la Parte {#}, promedia la rapidez de la superficie de tus dos lecturas de la Tierra, y haz lo mismo para Venus y para Marte. ¿En qué planeta se mueve la superficie?",
+"<strong>Part {#}: floating crust.</strong> ({#}) Choose Floating crust and the setup “Continent and ocean floor”, and press Record reading (it records a row for each block). ({#}) Set Continent: crust thickness to {#}, {#} and {#} km in turn (click its readout to type the value) and record a reading at each. ({#}) Press Export to worksheet (the fourth Data table).":
+  "<strong>Parte {#}: corteza flotante.</strong> ({#}) Elige Corteza flotante y la configuración “Continente y fondo oceánico”, y presiona Registrar lectura (registra una fila por cada bloque). ({#}) Pon Continente: espesor de la corteza en {#}, {#} y {#} km por turno (haz clic en su lectura para escribir el valor) y registra una lectura en cada uno. ({#}) Presiona Exportar a la hoja (la cuarta tabla de Datos).",
 "<span>B</span>Block":
   "<span>B</span>Bloque",
 "<span>C</span>Crust thickness (km)":
@@ -148,16 +160,6 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "Altura sobre el manto (km), fila {#}",
 "Root below (km), row {#}":
   "Raíz debajo (km), fila {#}",
-"Graph the model mean density (y) against the core’s share of the volume (x) for Part {#}. Is it a straight line? Read its intercept: the mean density with no core. Which density in the demo does it equal?":
-  "Grafica la densidad media del modelo (y) contra la fracción del volumen en el núcleo (x) para la Parte {#}. ¿Es una línea recta? Lee su ordenada al origen: la densidad media sin núcleo. ¿A qué densidad de la demo es igual?",
-"From your graph, what core share of the volume gives Mars’s measured mean density, {#} kg/m³? Which of your Part {#} core radii gives the share closest to it? Compare it with the radius the InSight seismometer found, {#} km.":
-  "A partir de tu gráfica, ¿qué fracción del volumen en el núcleo da la densidad media medida de Marte, {#} kg/m³? ¿Cuál de tus radios del núcleo de la Parte {#} da la fracción más cercana a ella? Compárala con el radio que encontró el sismómetro InSight, {#} km.",
-"In Part {#}, what happened to C/MR² as the core grew? With no core it is {#}: why?":
-  "En la Parte {#}, ¿qué le pasó a C/MR² conforme creció el núcleo? Sin núcleo vale {#}: ¿por qué?",
-"For the five worlds in Part {#}, which has the largest share of its mass in its core, and which the smallest? Rank them.":
-  "De los cinco mundos de la Parte {#}, ¿cuál tiene la mayor fracción de su masa en el núcleo y cuál la menor? Ordénalos.",
-"In Part {#}, average the surface speed of your two Earth readings, and do the same for Venus and for Mars. On which planet does the surface move?":
-  "En la Parte {#}, promedia la rapidez de la superficie de tus dos lecturas de la Tierra, y haz lo mismo para Venus y para Marte. ¿En qué planeta se mueve la superficie?",
 "In Part {#}, divide the root below by the crust thickness for the continent. Compare with your answer to Before the lab {#}.":
   "En la Parte {#}, divide la raíz debajo entre el espesor de la corteza para el continente. Compara con tu respuesta a Antes del laboratorio {#}.",
 "By how many km does the average continent ({#} km thick) stand higher than the ocean floor ({#} km thick)? Earth’s average land is {#} km above sea level and its average sea floor {#} km below it. Compare.":
@@ -168,6 +170,10 @@ VDI18N.add('es', 'ws/intro-inside-a-planet', {
   "Mira tus lecturas del continente en {#}, {#} y {#} km de la cuarta tabla. ¿Qué hicieron la Altura sobre el manto y la Raíz bajo el manto cuando la corteza se hizo más gruesa, y cuánto más alto quedó el continente por cada {#} km más de corteza? ¿Acertó tu respuesta a Antes del laboratorio {#}? Usando la idea de corteza flotante del Fondo, explica por qué el bloque más grueso y pesado queda más alto, y qué pasa con su raíz.",
 "Prelab answers, the four data tables, your graph from Analysis {#}, the answers to the analysis section and to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las cuatro tablas de datos, tu gráfica del Análisis {#}, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "The demo has three parts, chosen at the top of the picture: Layers, Convection and Floating crust. Each shows the planet cut in half in 3D, or a flat drawing.":
   "La demo tiene tres partes, que se eligen arriba de la imagen: Capas, Convección y Corteza flotante. Cada una muestra el planeta cortado a la mitad en 3D, o un dibujo plano.",
 "<strong>Part {#}: plates or a lid.</strong> ({#}) Choose Convection and the setup Earth: moving plates, set Steps a frame to {#} (it runs faster), and press Play. ({#}) Press Record reading when the clock passes {#} Myr and again at about {#} Myr; it keeps running while you record. ({#}) Do the same for the setups Venus: one stiff lid and Mars: plumes that stay put. While each runs, watch the orange arrows at the surface and where the hot rock rises. ({#}) Press Export to worksheet to send the six readings to the third Data table, then Clear.":

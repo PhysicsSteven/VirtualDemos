@@ -142,15 +142,6 @@ One copy of this table for each of Parts 2, 3 and 4 (bare) and 4 (myelinated). T
 4. Part 6: give the three leads you copied at one instant. Does lead II equal lead I plus lead III? Why must that hold at every instant?
 5. Switch back to **Axon** and press the setup **"Myelin lost"**, in which internodes 12 to 14 have lost their myelin. Press **Play**. What happens to the impulse there? Which disease does this model, and why does a patient lose sensation or movement?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo times the impulse where the voltage at an electrode rises through 0 mV, between time steps of 0.004 ms (bare) or 0.001 ms (myelinated). The myelinated impulse jumps from node to node, so its arrival at an electrode depends a little on where in an internode the electrode sits (read the **Internode length** in the Readouts). Compare the scatter of your myelinated and bare points about their lines in Analysis 1 (look at the residuals). Which effect sets the uncertainty of each slope? Would wider electrode gaps help?
-
-For each straight line fit in Analysis 1 to 3, give the slope and the intercept with their uncertainties, and say whether each intercept is zero within its uncertainty.
-
 ## What to hand in
 
-Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.
+Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus.

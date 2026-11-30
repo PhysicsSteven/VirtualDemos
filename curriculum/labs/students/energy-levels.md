@@ -86,10 +86,6 @@ Work out the last column yourself for levels n = 1 to 4 of each infinite box.
 4. Compare each level of the 2.00 nm finite well with the same level of the 2.00 nm infinite box. How many levels does the finite well hold at each depth?
 5. Compare your measured periods with h/ΔE. Why does the double well take so much longer than the box?
 
-## Uncertainty
-
-The levels come from solving the Schrödinger equation on a grid, so they carry a small numerical error. Find it by comparing your box levels with the exact formula; does it grow with n? For the periods, estimate how well you could read the clock at the turning points, and why timing ten swings helps.
-
 ## Questions
 
 1. A real electron in a molecule or a quantum dot a few nanometers across absorbs light when it jumps between levels. Would a bigger dot absorb redder or bluer light?
@@ -97,4 +93,4 @@ The levels come from solving the Schrödinger equation on a grid, so they carry 
 
 ## What to hand in
 
-Prelab answers, the three table copies with their graphs and fits, the table of periods, $$\hbar^2/2m$$ and $$mc^2$$ with uncertainties and comparisons, the comparison of the finite well with the box, and answers to the questions. Identify simulated data.
+Prelab answers, the three table copies with their graphs and fits, the table of periods, $$\hbar^2/2m$$ and $$mc^2$$ with comparisons, the comparison of the finite well with the box, and answers to the questions. Identify simulated data.

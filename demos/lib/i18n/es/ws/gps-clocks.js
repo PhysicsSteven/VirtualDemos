@@ -110,14 +110,12 @@ VDI18N.add('es', 'ws/gps-clocks', {
   "Los relojes de los satélites GPS se construyen para marchar a {#} MHz en el suelo de modo que en órbita marchen a {#} MHz vistos desde la Tierra. Encuentra el desfase fraccional y compáralo con la diferencia fraccional neta de ritmo de tu lectura GPS.",
 "In your orbit scan, what were the Gravity part, Speed part and Net gain for the space station and for GPS? Does each clock gain or lose, as you said in Before the lab {#}? Using the two parts of each reading, explain why.":
   "En tu barrido de órbitas, ¿cuáles fueron la Parte de gravedad, la Parte de rapidez y la Ganancia neta para la estación espacial y para el GPS? ¿Cada reloj gana o pierde, como dijiste en Antes del laboratorio {#}? Usando las dos partes de cada lectura, explica por qué.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The gains are recorded to six significant figures and the radii are exact settings, so the scatter about your fits is only rounding; use the standard error of each slope. The straight lines in the Background drop terms of order \\((GM/Rc^2)^2\\), about {#} × {#}⁻¹⁹, far below what the readouts show. The real GPS system has to allow for what the model leaves out: say which of Earth’s flattening, the satellites’ slightly eccentric orbits, or the Sun and Moon you expect to matter, and why.":
-  "Las ganancias se registran con seis cifras significativas y los radios son ajustes exactos, así que la dispersión alrededor de tus ajustes es solo redondeo; usa el error estándar de cada pendiente. Las rectas de los Antecedentes omiten términos del orden de \\((GM/Rc^2)^2\\), unos {#} × {#}⁻¹⁹, muy por debajo de lo que muestran las lecturas. El sistema GPS real tiene que tomar en cuenta lo que el modelo omite: di cuál de estos esperas que importe, el achatamiento de la Tierra, las órbitas ligeramente excéntricas de los satélites, o el Sol y la Luna, y por qué.",
-"Give \\(GM/c^2\\) from your fit with its uncertainty, using the standard error of the slope.":
-  "Da \\(GM/c^2\\) de tu ajuste con su incertidumbre, usando el error estándar de la pendiente.",
-"Prelab answers, the three table copies with their graphs and fits, \\(GM/c^2\\), the radius where the effects cancel, the one day drift, the tower comparison and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres copias de la tabla con sus gráficas y ajustes, \\(GM/c^2\\), el radio donde los efectos se cancelan, la deriva de un día, la comparación de las torres y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three table copies with their graphs and fits, \\(GM/c^2\\), the radius where the effects cancel, the one day drift, the tower comparison and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres copias de la tabla con sus gráficas y ajustes, \\(GM/c^2\\), el radio donde los efectos se cancelan, la deriva de un día, la comparación de las torres y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Mass of the Earth":
   "Masa de la Tierra",
 "Distance of the ground clock from Earth's center":

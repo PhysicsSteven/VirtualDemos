@@ -90,14 +90,16 @@ VDI18N.add('es', 'ws/mp-charged-particles', {
   "Compara los alcances CSDA registrados con PSTAR a las mismas energías (en mm de agua).",
 "At {#} MeV, compare the mass stopping powers of bone, lung, PMMA, aluminum and lead with water’s. Using the Bethe formula, explain the order from \\(Z/A\\) and \\(I\\) (the demo’s readouts give both). Why is the relative stopping power (per centimeter) of lead so different from its mass stopping power ratio?":
   "A {#} MeV, compara los poderes de frenado másicos del hueso, el pulmón, el PMMA, el aluminio y el plomo con el del agua. Usando la fórmula de Bethe, explica el orden a partir de \\(Z/A\\) e \\(I\\) (las lecturas de la demo dan ambos). ¿Por qué el poder de frenado relativo (por centímetro) del plomo es tan distinto de su razón de poderes de frenado másicos?",
-"Use the fit’s standard errors for slopes and intercepts. The model itself differs from PSTAR by less than {#} mm in range from {#} to {#} MeV; compare that with the differences you found in Analysis {#}.":
-  "Usa los errores estándar del ajuste para las pendientes y las ordenadas al origen. El modelo mismo difiere de PSTAR en menos de {#} mm de alcance de {#} a {#} MeV; compáralo con las diferencias que encontraste en el Análisis {#}.",
 "ICRU Report {#} recommends \\(I\\) = {#} eV for water instead of PSTAR’s {#} eV. From the Bethe formula, estimate by how much the stopping power at {#} MeV and the range would change.":
   "El Informe ICRU {#} recomienda \\(I\\) = {#} eV para el agua en lugar de los {#} eV de PSTAR. Con la fórmula de Bethe, estima cuánto cambiarían el poder de frenado a {#} MeV y el alcance.",
 "Was Before the lab {#} right? Compare the alpha particle’s stopping power and range from Part {#} ({#}) with the proton’s at {#} MeV, as ratios. Account for both ratios with the \\(z^2\\) in the Bethe formula and the range integral \\(R(E) = \\int_0^E dE'/S(E')\\).":
   "¿Tenía razón Antes del laboratorio {#}? Compara el poder de frenado y el alcance de la partícula alfa de la Parte {#} ({#}) con los del protón a {#} MeV, como razones. Explica ambas razones con el \\(z^2\\) de la fórmula de Bethe y la integral del alcance \\(R(E) = \\int_0^E dE'/S(E')\\).",
 "Prelab answers, the table with its graph and fit, the comparisons with PSTAR, the stopping powers of the materials, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, la tabla con su gráfica y ajuste, las comparaciones con PSTAR, los poderes de frenado de los materiales y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Charge number of the particle (its charge is ze)":
   "Número de carga de la partícula (su carga es ze)",
 "Charge number of the particle ({#} for a proton)":

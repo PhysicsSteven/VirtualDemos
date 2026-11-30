@@ -41,9 +41,9 @@ VDI18N.add('en', 'ws/intro-spectra', [
 "A glowing cloud of gas in space shows a bright red line at {#} nm. What element is in the cloud, and is it hot thin gas or cool gas in front of a star?",
 "Why does a light bulb’s filament give a continuous spectrum, with no lines, even though it is made of atoms of one element, tungsten?",
 "Look at your Part {#} notes: with which source button did hydrogen’s strip show dark lines (Continuous is the lamp alone, Absorption the lamp shining through cool hydrogen)? Was hydrogen one of the mystery star’s elements in Part {#} when Check said you had them all? Does that bear out what you concluded in Before the lab {#}? Use the electrons’ energy levels to explain why a dark line at one of hydrogen’s wavelengths shows that hydrogen is there rather than missing.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The wavelengths in the demo are measured values from NIST, given to a hundredth of a nanometer or better. A real hand spectroscope can be read to about {#} to {#} nm. Would that be good enough to tell sodium’s two yellow lines apart? Would it be good enough to tell sodium’s lines from hydrogen’s red line? Explain.",
-"Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Column E, row {#}",
 "Heading of column E",
 "Spectra Explorer"

@@ -94,12 +94,12 @@ VDI18N.add('es', 'ws/intro-precession', {
   "Si la Tierra girara más despacio, pero el Sol y la Luna jalaran su abultamiento con la misma torca, ¿su precesión sería más rápida o más lenta? Usa lo que encontraste con la rueda.",
 "What did the far end of the axle do in your {#} rpm run, and how long did one turn around the post take? Did it go the way you expected in Before the lab {#}? Using the Precession paragraph of the Background, explain why the torque from the wheel’s weight swings the axle sideways around the post instead of tipping the far end down.":
   "¿Qué hizo el extremo lejano del eje en tu corrida de {#} rpm, y cuánto tardó una vuelta alrededor del poste? ¿Fue como esperabas en Antes del laboratorio {#}? Usando el párrafo Precesión del Fondo, explica por qué el torque del peso de la rueda hace girar el eje de lado alrededor del poste en vez de inclinar hacia abajo el extremo lejano.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The gate times each turn to {#} s, and the model has no friction, so a repeated reading gives the same time. A real gyroscope has friction at the pivot and in the axle bearing, so its spin slowly runs down. Using your results, would a real gyroscope’s turns around the post get faster or slower as it runs down? Explain.":
-  "La compuerta mide cada vuelta con resolución de {#} s, y el modelo no tiene fricción, así que una lectura repetida da el mismo tiempo. Un giroscopio real tiene fricción en el pivote y en el cojinete del eje, así que su giro se va frenando lentamente. Usando tus resultados, ¿las vueltas de un giroscopio real alrededor del poste se volverían más rápidas o más lentas al frenarse? Explica.",
-"Prelab answers, the two table copies with the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las dos copias de la tabla con la gráfica, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies with the graph, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las dos copias de la tabla con la gráfica, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Gyroscope Precession":
   "Precesión del giroscopio",
 "<a>Virtual Physics Demos</a>":

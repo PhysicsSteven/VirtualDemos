@@ -186,8 +186,6 @@ VDI18N.add('es', 'ws/mp-shielding-rooms', {
   "Grafica el log₁₀ de la dosis de neutrones en la puerta en función de la longitud del laberinto (Tabla {#}, primera copia). ¿Es una línea recta? Encuentra su pendiente para longitudes largas del laberinto y compárala con \\(-1/\\mathrm{TVD}\\), TVD = {#} √S₁ con S₁ = {#} m². ¿Por qué se dobla la línea en las longitudes más cortas del laberinto?",
 "Graph the concrete thickness against ln(N/{#}¹³) (Table {#}). Fit a line and compare the slope with λ = {#} cm. Explain why the slope comes out a little smaller.":
   "Grafica el espesor de concreto en función de ln(N/{#}¹³) (Tabla {#}). Ajusta una recta y compara la pendiente con λ = {#} cm. Explica por qué la pendiente sale un poco menor.",
-"Each room’s numbers rest on a workload, an occupancy and a source term that are estimates, often to a factor of two. From your Table {#} fit, how much concrete does a factor of two in the source term change? From Table {#}, how much lead? Say which room is the more sensitive to such an error in absolute thickness, and which in relative thickness.":
-  "Los números de cada sala se basan en una carga de trabajo, una ocupación y un término fuente que son estimaciones, a menudo con un factor de dos de incertidumbre. Con tu ajuste de la Tabla {#}, ¿cuánto concreto cambia un factor de dos en el término fuente? Con la Tabla {#}, ¿cuánto plomo? Di qué sala es más sensible a un error así en espesor absoluto, y cuál en espesor relativo.",
 "Why does a linac vault have a maze, and why does an {#} MV vault need polyethylene in its door when a {#} MV vault needs only a little lead or none?":
   "¿Por qué un búnker de linac tiene un laberinto, y por qué un búnker de {#} MV necesita polietileno en su puerta cuando uno de {#} MV necesita solo un poco de plomo o nada?",
 "In the proton room, {#} nA of the {#} nA the cyclotron makes is lost before the treatment room, mostly in the degrader. Where should the thickest walls of a proton center be, and why?":
@@ -196,6 +194,10 @@ VDI18N.add('es', 'ws/mp-shielding-rooms', {
   "Compara la “barrera primaria de {#} MV” de la Tabla {#} con la fila de {#} pacientes de la Tabla {#}: ¿cómo resultó Antes del laboratorio {#}? El haz de protones deposita mucha menos energía que el de un linac. ¿Qué lleva la dosis a través de la pared de la sala de protones, y por qué requiere tanto concreto?",
 "Prelab answers, the four tables with their graphs and fits, your door design, and answers to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, las cuatro tablas con sus gráficas y ajustes, tu diseño de puerta, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Transmission the barrier may allow, the fraction of the unshielded dose that may pass":
   "Transmisión que puede permitir la barrera, la fracción de la dosis sin blindaje que puede pasar",
 "Transmission a secondary wall may allow for the head leakage":

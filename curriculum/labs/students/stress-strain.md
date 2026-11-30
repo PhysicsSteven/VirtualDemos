@@ -84,13 +84,6 @@ Save each elastic series separately. For yield cycles, pair each peak load with 
 2. Can a material be stiff yet have a low yield stress?
 3. Why can an unloaded yielded wire remain longer even though its stress is zero?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Report each slope and each Young's modulus with its uncertainty from the fit, and say whether the two moduli agree within those uncertainties. The virtual dial rounds to 0.001 mm. Diameter controls are specified settings in the ideal model; their 0.05 mm adjustment step is not random measurement error. For a real wire, estimate diameter uncertainty from the measuring tool and variation along the wire. Since $$A$$ depends on $$d^2$$, its fractional uncertainty is approximately twice that of diameter. Include length and slope uncertainty in $$Y$$. A tiny fit error does not eliminate calibration errors. For yielding, use load step brackets and the smallest detectable residual extension; repeated exact simulation readings do not supply random scatter.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -100,4 +93,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, wire dimensions, a separate copy of the data table for each elastic series, both fits with residuals, Young's modulus estimates, the yield onset bracket with unloading evidence, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, wire dimensions, a separate copy of the data table for each elastic series, both fits with residuals, Young's modulus estimates, the yield onset bracket with unloading evidence, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

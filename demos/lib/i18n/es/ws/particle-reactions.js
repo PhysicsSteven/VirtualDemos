@@ -120,14 +120,16 @@ VDI18N.add('es', 'ws/particle-reactions', {
   "Para producir antiprotones, encuentra la razón entre la energía total del haz necesaria con un blanco fijo y la energía total necesaria con haces en colisión. ¿Por qué se buscan partículas nuevas con colisionadores?",
 "The ϒ(4S) has a width of {#} MeV (PDG {#}): its mass energy is spread over about that range. Explain why it is made only when each beam is tuned to within about {#} MeV of {#} GeV.":
   "La ϒ(4S) tiene un ancho de {#} MeV (PDG {#}): su energía de masa está repartida en aproximadamente ese intervalo. Explica por qué solo se produce cuando cada haz se ajusta a menos de unos {#} MeV de {#} GeV.",
-"You found each threshold by trying beam energies. Give each threshold as a range, from the highest energy that failed to the lowest that worked. Does the formula’s value fall inside each range?":
-  "Encontraste cada umbral probando energías del haz. Da cada umbral como un intervalo, desde la energía más alta que falló hasta la más baja que funcionó. ¿Cae el valor de la fórmula dentro de cada intervalo?",
 "Why can’t a photon on its own turn into an electron and a positron in empty space, even if it has more than {#} MeV?":
   "¿Por qué un fotón por sí solo no puede convertirse en un electrón y un positrón en el espacio vacío, aunque tenga más de {#} MeV?",
 "What threshold did you find for p + p → p + p + π⁰, and how far was it from your guess in Before the lab {#}? Explain, from momentum conservation and the energy W in the center of mass frame, why the beam must bring so much more than the pion’s rest energy.":
   "¿Qué umbral encontraste para p + p → p + p + π⁰, y qué tan lejos estuvo de tu conjetura en Antes del laboratorio {#}? Explica, a partir de la conservación del momento y de la energía W en el marco del centro de masa, por qué el haz debe aportar mucho más que la energía en reposo del pión.",
 "Prelab answers, the data table copies with your predictions and the verdicts, the threshold ranges, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las copias de la tabla de datos con tus predicciones y los veredictos, los intervalos de los umbrales, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Baryon number":
   "Número bariónico",
 "Kinetic energy of the beam":

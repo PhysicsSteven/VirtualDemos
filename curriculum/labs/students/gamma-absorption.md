@@ -57,11 +57,11 @@ No hazards in the virtual lab. Lead is toxic if swallowed: wash your hands after
 
 ## Data
 
-| Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | Rate uncertainty (1/s) | ln R | $$1/\sqrt{R}$$ (√s) |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
+| Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | ln R | $$1/\sqrt{R}$$ (√s) |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
 
 Work out $$\ln R$$ (with $$R$$ in 1/s) for the lead readings and $$1/\sqrt{R}$$ for the distance readings.
 
@@ -77,13 +77,6 @@ Work out $$\ln R$$ (with $$R$$ in 1/s) for the lead readings and $$1/\sqrt{R}$$ 
 1. Lead is used for shielding gamma rays, but concrete and water are used too. What property of the absorber matters, and how could a thick wall of concrete do the same job as lead?
 2. Divide your 5 cm rate by your 10 cm rate. How does the factor compare with your choice in Before the lab 3? Explain it with $$d_0$$: what does $$d_0$$ stand for in the crystal, and why does doubling d not double the distance that matters?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Report $$\mu/\rho$$, the half value layer and $$d_0$$ with their uncertainties from your fits. For Question 2, give the factor with its uncertainty from the two rates' uncertainties and say how many standard errors it is from 4. For With calculus 3, use the rate uncertainties of the two rows to say whether the difference is larger than the counting allows. Each net rate has a counting uncertainty, given in the table. Compare the relative uncertainty of the thickest lead reading with the first. How should that change the weight each point gets in the fit, and would it change your $$\mu/\rho$$ much?
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -94,4 +87,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, both table copies with their graphs, $$\mu/\rho$$ and the half value layer, $$d_0$$, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, both table copies with their graphs, $$\mu/\rho$$ and the half value layer, $$d_0$$, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

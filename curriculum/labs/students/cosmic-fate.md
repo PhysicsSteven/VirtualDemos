@@ -111,13 +111,6 @@ The last row is the universe of Before the lab 4. Look at the curve in the Expan
 2. In your own words, explain the chain from "distant supernovae look fainter than expected" to "the expansion is speeding up". Use your z = 0.50 numbers.
 3. Look back at your prediction in Before the lab 4 and at the last row of your Four universes table. Was the closed universe doomed to a Big Crunch? Use your Back in time table (what happens to each density as the universe grows) to explain why more dark energy than our universe has makes a closed universe expand forever, and why the Big Crunch universe falls back.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-By how many percent does your slope differ from Planck's $$\Omega_m$$ = 0.315? Which reading has the most say in the slope of your line, and why? Give the slope and the intercept with their standard errors.
-
 ## What to hand in
 
-Prelab answers, the three tables with the graph, its slope and intercept, and answers to the analysis and the questions (and to Uncertainty, if assigned). Identify simulated data: the expansion readings come from a model; the supernova points in the demo are real measurements.
+Prelab answers, the three tables with the graph, its slope and intercept, and answers to the analysis and the questions. Identify simulated data: the expansion readings come from a model; the supernova points in the demo are real measurements.

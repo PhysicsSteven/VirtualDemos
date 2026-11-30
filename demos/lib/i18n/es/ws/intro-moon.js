@@ -118,12 +118,12 @@ VDI18N.add('es', 'ws/intro-moon', {
   "¿Por qué no hay un eclipse de Sol en cada luna nueva y un eclipse de Luna en cada luna llena?",
 "According to NASA’s eclipse list (eclipse.gsfc.nasa.gov), the eclipses of {#} are an annular solar eclipse on February {#}, a faint (penumbral) lunar eclipse on February {#}, penumbral lunar eclipses on July {#} and August {#}, and a total solar eclipse on August {#}. Group them into eclipse seasons. How far apart are the seasons, and does that agree with your answer to Analysis {#}?":
   "Según la lista de eclipses de la NASA (eclipse.gsfc.nasa.gov), los eclipses de {#} son un eclipse anular de Sol el {#} de febrero, un eclipse de Luna tenue (penumbral) el {#} de febrero, eclipses de Luna penumbrales el {#} de julio y el {#} de agosto, y un eclipse total de Sol el {#} de agosto. Agrúpalos en temporadas de eclipses. ¿Qué tan separadas están las temporadas, y coincide eso con tu respuesta al Análisis {#}?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s readings are exact for its model, so a repeated reading gives the same numbers. The model leaves things out: the real Moon’s orbit is an ellipse, so a real new moon can come several hours earlier or later than in the model, and real rise and set times change with your latitude and the time of year. Which of your results would you trust most for the real Moon, and which least? Explain.":
-  "Las lecturas de la demo son exactas para su modelo, así que una lectura repetida da los mismos números. El modelo deja cosas fuera: la órbita real de la Luna es una elipse, así que una luna nueva real puede llegar varias horas antes o después que en el modelo, y las horas reales de salida y puesta cambian con tu latitud y la época del año. ¿En cuáles de tus resultados confiarías más para la Luna real, y en cuáles menos? Explica.",
-"Prelab answers, the two table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Moon Phases":
   "Fases de la Luna",
 "<a>Virtual Physics Demos</a>":

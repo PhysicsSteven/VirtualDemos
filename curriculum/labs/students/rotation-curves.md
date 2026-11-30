@@ -77,13 +77,6 @@ No hazards in the virtual lab.
 1. A disk galaxy tilted by an angle $$i$$ from face on shows Doppler shifts of only $$v \sin i$$. What would you get for the mass of a galaxy if you forgot to correct for a tilt of 30°?
 2. Now settle your row of stars from Before the lab 4 with the orbital periods at 8.2 kpc and 20 kpc in your Milky Way data: how far around has the star at 20 kpc gone when the Sun has made one full orbit? A flat rotation curve does not mean the galaxy turns like a solid wheel. Explain the difference.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The model's numbers are exact; the uncertainty is in the method. $$M = v^2r/G$$ assumes a spherical mass, but the stars and gas are in a flat disk, which pulls harder in its own plane than a sphere of the same mass: the formula then overestimates the mass, by up to about 35% near three scale lengths. Real speeds are also measured with scatter: the Milky Way circles shown are a fit with an uncertainty of a few km/s. Which of these effects could change your answer to Analysis 3 by more than a factor of 2? Give the standard errors of the fitted slopes in Analysis 1 and 3.
-
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions. Identify simulated data.

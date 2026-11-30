@@ -102,12 +102,12 @@ VDI18N.add('es', 'ws/bonds-and-latent-heat', {
   "El argón real se funde a {#} K y hierve a {#} K a {#} atm, con calores latentes de {#} kJ/mol y {#} kJ/mol. Compara tus valores con estos, y da una razón por la que esta pequeña muestra simulada difiere.",
 "What did the speed colors and the Kinetic energy readout on the boiling plateau show about the liquid and vapor atoms, and does that match Before the lab {#}? Explain it from what temperature measures, and say where the latent heat of vaporization went.":
   "¿Qué mostraron los colores de rapidez y la lectura Energía cinética en la meseta de ebullición sobre los átomos del líquido y del vapor, y coincide con Antes del laboratorio {#}? Explícalo a partir de lo que mide la temperatura, y di a dónde fue el calor latente de vaporización.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The sample has only {#} atoms, so its temperature and bond energy wander by a few percent even with the averaging; the plateaus are noisy, not perfectly flat. Estimate the spread of the temperature readings on each plateau and use it as the uncertainty of the melting and boiling temperatures. The start and end of each plateau are uncertain by about the spacing of your readings, which limits the latent heats. Give the heat capacity from the solid fit with its standard error.":
-  "La muestra tiene solo {#} átomos, así que su temperatura y su energía de enlace varían unos cuantos por ciento aun con el promedio; las mesetas tienen ruido, no son perfectamente planas. Estima la dispersión de las lecturas de temperatura en cada meseta y úsala como la incertidumbre de las temperaturas de fusión y de ebullición. El inicio y el final de cada meseta tienen una incertidumbre de más o menos la separación entre tus lecturas, lo que limita los calores latentes. Da la capacidad calorífica del ajuste del sólido con su error estándar.",
-"Prelab answers, both table copies with their graphs, the melting and boiling temperatures, latent heats and heat capacity, the comparison with real argon, and the answer to the question (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, ambas copias de la tabla con sus gráficas, las temperaturas de fusión y de ebullición, los calores latentes y la capacidad calorífica, la comparación con el argón real y la respuesta a la pregunta (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, both table copies with their graphs, the melting and boiling temperatures, latent heats and heat capacity, the comparison with real argon, and the answer to the question. Identify simulated data.":
+  "Respuestas previas al laboratorio, ambas copias de la tabla con sus gráficas, las temperaturas de fusión y de ebullición, los calores latentes y la capacidad calorífica, la comparación con el argón real y la respuesta a la pregunta. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Molar heat capacity, dQ/dT":
   "Capacidad calorífica molar, dQ/dT",
 "KE: kinetic energy of the atoms":

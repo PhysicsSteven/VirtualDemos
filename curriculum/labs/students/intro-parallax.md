@@ -76,13 +76,6 @@ No hazards in the virtual lab.
 3. Ancient Greek astronomers looked for stellar parallax and saw none, and many took that as proof that Earth does not move. The first stellar parallax was measured only in 1838, by Friedrich Bessel, for the star 61 Cygni (about 0.3″). Using what you found, explain both why the Greeks saw none and what their mistake was.
 4. Use your Part 1 readings again, this time to check Before the lab 4: give the parallaxes of Proxima Centauri, Sirius and Vega, and put the three stars in order of distance. Why can't how bright a star looks tell you how far away it is, while its parallax can?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Your ruler's ends land a little to one side or the other of each image. Estimate how far off your ruler shift could be for Vega, in mas, and how much that changes the distance from your ruler. How does your ruler's uncertainty compare with the instrument's own position uncertainty?
-
 ## What to hand in
 
-Prelab answers, the two copies of the Data table and the Part 2 graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the two copies of the Data table and the Part 2 graph, the answers to the analysis section and to the questions. Identify simulated data.

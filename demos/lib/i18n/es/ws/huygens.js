@@ -128,12 +128,12 @@ VDI18N.add('es', 'ws/huygens', {
   "Un haz de luz cruza una placa gruesa de vidrio en ángulo y sale paralelo a su dirección original. ¿Por qué?",
 "In Part {#}, how did the first dark direction change between {#} and {#} wavelengths, and did it go the way you said in Before the lab {#}? Explain it with the wavelets from the opening. Why does light through a doorway not spread noticeably while sound does?":
   "En la Parte {#}, ¿cómo cambió la primera dirección oscura entre {#} y {#} longitudes de onda, y fue en el sentido que dijiste en Antes del laboratorio {#}? Explícalo con las ondículas de la abertura. ¿Por qué la luz que pasa por una puerta no se dispersa de forma notable mientras que el sonido sí?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model is exact, and the angles are given to {#}°, so the scatter is negligible; the angle of incidence is set in whole degrees. The indices are those of Table {#} at {#} nm; real indices change with the wavelength (dispersion), with temperature and, for gases, with pressure. The opening model is two dimensional (a slit, not a round hole) and the first dark direction is the far field result.":
-  "El modelo es exacto, y los ángulos se dan con resolución de {#}°, así que la dispersión es despreciable; el ángulo de incidencia se fija en grados enteros. Los índices son los de la Tabla {#} a {#} nm; los índices reales cambian con la longitud de onda (dispersión), con la temperatura y, para los gases, con la presión. El modelo de la abertura es bidimensional (una rendija, no un agujero redondo) y la primera dirección oscura es el resultado de campo lejano.",
-"Prelab answers, a Data table copy for each part, the graphs and fits, your values of \\(c\\) and the index of crown glass, the critical angle, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y los ajustes, tus valores de \\(c\\) y del índice del vidrio crown, el ángulo crítico, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graphs and fits, your values of \\(c\\) and the index of crown glass, the critical angle, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, las gráficas y los ajustes, tus valores de \\(c\\) y del índice del vidrio crown, el ángulo crítico, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Distance traveled":
   "Distancia recorrida",
 "Width of the opening":

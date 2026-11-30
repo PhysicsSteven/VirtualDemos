@@ -106,12 +106,12 @@ VDI18N.add('es', 'ws/binary-masses', {
   "En el par “Sol y enana roja”, ¿a qué distancia está el centro del Sol del centro de masa, en UA? El radio del Sol es de {#} UA. ¿El centro de masa está dentro del Sol o fuera de él?",
 "Look back at your prediction in Before the lab {#}. In the Seesaw pair, which star was on the bigger circle and moved faster, and what do \\(a_1\\) and \\(a_2\\) in Table {#} and the slope of your graph say? Each star pulls on the other with a force of the same size; explain why the lighter star still does more of the moving.":
   "Revisa tu predicción de Antes del laboratorio {#}. En el par del Balancín, ¿cuál estrella estaba en el círculo más grande y se movía más rápido, y qué dicen \\(a_1\\) y \\(a_2\\) de la Tabla {#} y la pendiente de tu gráfica? Cada estrella jala a la otra con una fuerza del mismo tamaño; explica por qué la estrella más ligera de todos modos hace más del movimiento.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The separation of a visual binary in AU comes from its angle on the sky times its distance from us, so a distance off by {#}% makes \\(a\\) off by {#}%. By about how many percent is the total mass \\(a^3/P^2\\) then off? Why does a small error in \\(a\\) matter more than the same error in \\(P\\)?":
-  "La separación de una binaria visual en UA sale de su ángulo en el cielo por su distancia a nosotros, así que una distancia equivocada en {#}% hace que \\(a\\) esté equivocada en {#}%. ¿En aproximadamente qué porcentaje está equivocada entonces la masa total \\(a^3/P^2\\)? ¿Por qué un error pequeño en \\(a\\) importa más que el mismo error en \\(P\\)?",
-"Answers to Before the lab, the two tables with the graph and its slope, and your answers to Analysis and Questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated, except that Alpha Centauri’s orbit and masses are measured values.":
-  "Respuestas de Antes del laboratorio, las dos tablas con la gráfica y su pendiente, y tus respuestas de Análisis y Preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas, excepto que la órbita y las masas de Alfa Centauri son valores medidos.",
+"Answers to Before the lab, the two tables with the graph and its slope, and your answers to Analysis and Questions. Identify simulated data: every reading in this lab is simulated, except that Alpha Centauri’s orbit and masses are measured values.":
+  "Respuestas de Antes del laboratorio, las dos tablas con la gráfica y su pendiente, y tus respuestas de Análisis y Preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas, excepto que la órbita y las masas de Alfa Centauri son valores medidos.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Luminosity of a star":
   "Luminosidad de una estrella",
 "Mass of a star":

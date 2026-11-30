@@ -83,10 +83,6 @@ The sample always has 2000 nucleons, so a count of $$n$$ neutrons means $$n/p = 
 4. Fill the Y column of the lifetime and deuterium copies, and plot $$Y$$ (vertical) against $$\tau$$ (horizontal) from the lifetime copy. Which of the three settings changes $$Y$$ the most over its range (compare the Y columns of the freeze out, lifetime and deuterium copies)? Explain why, using the decay law.
 5. For the deuterium readings, fill the last column with $$\ln$$(neutrons left at $$t_D$$) and plot it (vertical) against $$t_D$$ (horizontal). Find the slope and the neutron lifetime from it.
 
-## Uncertainty
-
-Each run is a random sample of 2000 nucleons. Use the standard deviation from Analysis 1 to say how large a change in $$Y$$ you could detect with one run, and estimate how many nucleons you would need to measure $$Y$$ to ±0.004, as well as the astronomers do. (The spread of a count $$N$$ is about $$\sqrt N$$.)
-
 ## Questions
 
 1. The observed helium fraction is the same in old stars and gas clouds all over the universe. Why is that strong evidence for the Big Bang?

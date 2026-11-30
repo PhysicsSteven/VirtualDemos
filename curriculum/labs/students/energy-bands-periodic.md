@@ -58,10 +58,6 @@ Fill in the width of band 1 (its top minus its bottom) and its natural log.
 2. Plot the first gap against $$V_0$$ (the first copy of the table), and draw the prediction $$(2V_0/\pi)\sin(\pi b/a)$$ beside it. Up to what $$V_0$$ does the weak potential prediction hold?
 3. For the barrier width series (the second copy), plot ln(width) against $$b$$ and fit a straight line. Compare the slope with $$-\kappa$$, taking $$E$$ as the middle of band 1 at $$b = 0.10$$ nm. What does the band width have in common with a chain's band width against spacing?
 
-## Uncertainty
-
-The demo's band edges are rounded to 0.001 eV. By what fraction can that change the narrowest band width and the smallest gap in your readings? Is it enough to explain the residuals of your fit in Analysis 3? Use the standard error of the slope to say whether your slope agrees with $$-\kappa$$.
-
 ## Questions
 
 1. The chain of atoms starts from atoms and lets their electrons hop to neighbors; the periodic potential starts from free electrons and lets the lattice reflect them. Why do both end with bands and gaps?
@@ -69,4 +65,4 @@ The demo's band edges are rounded to 0.001 eV. By what fraction can that change 
 
 ## What to hand in
 
-Prelab answers, the data table with its graphs, the comparison of the slope with $$-\kappa$$ with its uncertainty, and the answers to the questions. Identify simulated data.
+Prelab answers, the data table with its graphs, the comparison of the slope with $$-\kappa$$, and the answers to the questions. Identify simulated data.

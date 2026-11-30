@@ -59,11 +59,11 @@ No hazards in the virtual lab. Real check sources are sealed and weak (about 1 Â
 
 ## Data
 
-| Reading | Source | Centroid (channel) | Centroid uncertainty (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
-| | | | | | | | |
-| | | | | | | | |
+| Reading | Source | Centroid (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+| | | | | | | |
+| | | | | | | |
 
 Type the known energy of each line yourself. The last column is filled only when the demo has a calibration of its own (the "Unknown source" setup has one).
 
@@ -72,10 +72,6 @@ Type the known energy of each line yourself. The last column is filled only when
 1. Graph the known energy against the centroid channel for the calibration sources. Find the slope $$b$$ (keV per channel) and the intercept $$a$$. Are the residuals small enough for a straight line?
 2. Convert each FWHM to keV with your slope, and find the resolution FWHM/E for each line, and test whether it goes as $$1/\sqrt{E}$$.
 3. Use your calibration to find the energy of each photopeak of the unknown source, and compare each with the demo's own calibration in the last column. Which source is it?
-
-## Uncertainty
-
-Use the centroid uncertainties and the scatter of the calibration residuals to estimate the uncertainty of an energy read from your calibration. Is it small enough to tell 1115.5 keV (zinc 65) from 1173.2 keV (cobalt 60)? What about 1332.5 keV from 1274.5 keV?
 
 ## Questions
 

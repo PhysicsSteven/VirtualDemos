@@ -156,14 +156,12 @@ VDI18N.add('es', 'ws/timbre', {
   "Un chasquido corto tiene una dispersión amplia de frecuencias, un tono largo y constante una angosta. Explica esto a partir de \\(\\Delta x\\,\\Delta k \\ge 1/2\\), usando \\(x = vt\\) y \\(k = 2\\pi f/v\\).",
 "Which of your answers to Before the lab {#} held up in the Change phase runs? Say what changed and what stayed put, and explain each from the rms formula in Background and from where the crests of the harmonics fall. Then say what a comparison of steady spectra alone still leaves out of a real instrument’s sound.":
   "¿Cuáles de tus respuestas de Antes del laboratorio {#} se sostuvieron en las corridas de Cambiar la fase? Di qué cambió y qué se quedó igual, y explica cada cosa a partir de la fórmula del rms de Fondo y de dónde caen las crestas de los armónicos. Luego di qué deja todavía fuera la comparación de espectros estacionarios solos respecto del sonido de un instrumento real.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"State the resolution of the frequency and amplitude controls and how closely you can read waveform timing. Compare calculations with the displayed digits rather than inventing random scatter. If you estimate a peak from a plotted curve, give a reading interval. Listening impressions are observations, but they are not calibrated measurements of amplitude or loudness.":
-  "Indica la resolución de los controles de frecuencia y de amplitud y con qué precisión puedes leer los tiempos de la forma de onda. Compara los cálculos con los dígitos mostrados en vez de inventar una dispersión aleatoria. Si estimas un pico a partir de una curva graficada, da un intervalo de lectura. Las impresiones al escuchar son observaciones, pero no son mediciones calibradas de amplitud o sonoridad.",
-"Give the slope and intercept of your Analysis {#} fit with their standard errors, and say whether the intercept is zero within its standard error.":
-  "Da la pendiente y la ordenada al origen de tu ajuste del Análisis {#} con sus errores estándar, y di si la ordenada al origen es cero dentro de su error estándar.",
-"Prelab answers, the table and screenshots, dB and rms calculations, period explanations, the Wave packets table with its graph, and answers to the questions (and to Uncertainty, if assigned). State whether you listened as well as using the plots.":
-  "Respuestas previas al laboratorio, la tabla y las capturas de pantalla, los cálculos de dB y rms, las explicaciones de los periodos, la tabla de Paquetes de ondas con su gráfica, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Indica si escuchaste además de usar las gráficas.",
+"Prelab answers, the table and screenshots, dB and rms calculations, period explanations, the Wave packets table with its graph, and answers to the questions. State whether you listened as well as using the plots.":
+  "Respuestas previas al laboratorio, la tabla y las capturas de pantalla, los cálculos de dB y rms, las explicaciones de los periodos, la tabla de Paquetes de ondas con su gráfica, y las respuestas a las preguntas. Indica si escuchaste además de usar las gráficas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Wave number":
   "Número de onda",
 "Position along the wave":

@@ -100,14 +100,10 @@ No hazards in the virtual lab. In a real radiobiology lab, irradiators are radia
 4. From the assay table, check the plating efficiency and every surviving fraction and its standard error from the colony counts (Before the lab question 3). Graph ln SF against $$D$$ and fit a quadratic. Find α and β of the mystery line with their standard errors, and so α/β, SF2 and the dose $$D_{10}$$ that leaves 10 % surviving. Does the fit's intercept agree with zero?
 5. Why does the procedure seed more cells at higher doses? Use the counts you would get at 8 Gy from only 200 cells to explain, with Before the lab question 3.
 
-## Uncertainty
-
-Only the assay readings carry random error here: the survival and oxygen readings come straight from the model, whose uncertainty is in its parameters. For each dose in the assay table, compare the spread of the three flask counts with the square root of their mean: do they agree, as they should for counting statistics alone? Real assays scatter more than Poisson counting, from clumps of cells, uneven plating and colonies that merge.
-
 ## Questions
 
 1. Hypoxic cells in a tumor are the ones that tend to survive. Was your answer to Before the lab 4 right? Read the OER column at 1, 2 and 10 Gy, and explain from your α and β in air and without oxygen (Analyses 1 and 2) why the OER changes with dose the way it does. Which of these values matters most for a course given in 2 Gy fractions?
 
 ## What to hand in
 
-Prelab answers, every Data table with its graphs, the answers to the analysis and uncertainty sections, and the answer to the question. Identify simulated data: every assay count here is simulated.
+Prelab answers, every Data table with its graphs, the answers to the analysis, and the answer to the question. Identify simulated data: every assay count here is simulated.

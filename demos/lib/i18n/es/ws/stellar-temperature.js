@@ -134,12 +134,12 @@ VDI18N.add('es', 'ws/stellar-temperature', {
   "Una estrella M fría y una estrella O caliente muestran líneas de hidrógeno débiles. Usa la Tabla {#} y la Tabla {#} para decir si es por la misma razón.",
 "Look back at your answer to Before the lab {#} and at the calcium in your table and in the Payne bars. Where has Rigel’s calcium gone, and why does that make its lines weak? Did you get it right, and what does this tell you about reading a star’s make up from how strong its lines are?":
   "Revisa tu respuesta a Antes del laboratorio {#} y el calcio en tu tabla y en las barras de Payne. ¿A dónde se fue el calcio de Rigel, y por qué eso hace débiles sus líneas? ¿Acertaste, y qué te dice esto sobre leer la composición de una estrella a partir de la intensidad de sus líneas?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The temperatures in the setups are round values, good to perhaps {#} %. If Betelgeuse were {#} % hotter than {#} K, by what percentage would its peak wavelength change? Would it still be class M? Give Wien’s constant from the slope with its standard error.":
-  "Las temperaturas de las configuraciones son valores redondos, buenos quizá a un {#} %. Si Betelgeuse estuviera un {#} % más caliente que {#} K, ¿en qué porcentaje cambiaría la longitud de onda de su pico? ¿Seguiría siendo de clase M? Da la constante de Wien a partir de la pendiente con su error estándar.",
-"Prelab answers, both tables with the {#}/T column filled, the graph with its fit, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab comes from the demo’s model.":
-  "Las respuestas previas al laboratorio, las dos tablas con la columna {#}/T llena, la gráfica con su ajuste, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio vienen del modelo del demo.",
+"Prelab answers, both tables with the {#}/T column filled, the graph with its fit, the answers to the analysis section and to the questions. Identify simulated data: every reading in this lab comes from the demo’s model.":
+  "Las respuestas previas al laboratorio, las dos tablas con la columna {#}/T llena, la gráfica con su ajuste, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio vienen del modelo del demo.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Surface temperature of the star":
   "Temperatura superficial de la estrella",
 "Wien's constant":

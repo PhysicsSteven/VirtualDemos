@@ -50,10 +50,10 @@ VDI18N.add('es', 'ws/intro-telescope', {
   "Nunca mires al Sol a través de un telescopio, unos binoculares o una cámara sin un filtro solar adecuado: la luz solar concentrada puede cegarte al instante. No hay riesgos en el laboratorio virtual.",
 "To change a part, click it on the rail (or in the list of parts under Build); to type an exact value, click the number beside a slider.":
   "Para cambiar una pieza, haz clic en ella en el riel (o en la lista de piezas en Construir); para escribir un valor exacto, haz clic en el número junto a un control.",
+"Part {#}":
+  "Parte {#}",
 "<strong>Part {#}. Magnification.</strong> Choose the “Keplerian telescope”, which looks at the full Moon. Set Eye pupil diameter to {#} mm, its size at night. Record a reading (the {#} cm eyepiece). Then ({#}) click the eyepiece and set Focal length to {#} cm; ({#}) set Eyepiece: position z to {#} cm, which is f₁ + f₂ behind the objective (the final image is then at infinity); ({#}) press Put it at the exit pupil; ({#}) record a reading. Do the same with a {#} cm eyepiece at position z = {#} cm. As you go, watch the Exit pupil and Image brightness readouts (for Question {#}). Export the three readings to the worksheet, then press Clear.":
   "<strong>Parte {#}. Aumento.</strong> Elige el “Telescopio kepleriano”, que mira la luna llena. Pon Diámetro de la pupila del ojo en {#} mm, su tamaño de noche. Registra una lectura (el ocular de {#} cm). Luego ({#}) haz clic en el ocular y pon Distancia focal en {#} cm; ({#}) pon Ocular: posición z en {#} cm, que es f₁ + f₂ detrás del objetivo (la imagen final queda entonces en el infinito); ({#}) presiona Ponerlo en la pupila de salida; ({#}) registra una lectura. Haz lo mismo con un ocular de {#} cm en la posición z = {#} cm. Mientras avanzas, observa las lecturas Pupila de salida y Brillo de la imagen (para la Pregunta {#}). Exporta las tres lecturas a la hoja y luego presiona Borrar.",
-"<strong>Part {#}. Light gathering.</strong> Choose the “Keplerian telescope” again and check that Eye pupil diameter is still {#} mm. Keeping the {#} cm eyepiece, click the objective and record a reading with its Clear diameter D set to {#}, {#}, {#}, {#}, {#} and {#} cm (six readings). Export them to the worksheet.":
-  "<strong>Parte {#}. Captación de luz.</strong> Elige otra vez el “Telescopio kepleriano” y comprueba que Diámetro de la pupila del ojo siga en {#} mm. Conservando el ocular de {#} cm, haz clic en el objetivo y registra una lectura con su Diámetro libre D en {#}, {#}, {#}, {#}, {#} y {#} cm (seis lecturas). Expórtalas a la hoja.",
 "<span>B</span>Objective focal length f₁ (cm)":
   "<span>B</span>Distancia focal del objetivo f₁ (cm)",
 "<span>C</span>Eyepiece focal length f₂ (cm)":
@@ -90,6 +90,8 @@ VDI18N.add('es', 'ws/intro-telescope', {
   "Para cada lectura de la Parte {#}, divide f₁ entre f₂ y compara el resultado con el aumento M que midió la demo. (Ignora el signo menos: solo significa que la vista está de cabeza.)",
 "The full Moon is {#}° across. How big does it look through the telescope with the {#} cm eyepiece? The true field is the piece of sky you can see at once: does the whole Moon fit in the view with each eyepiece? How does the true field change as the eyepiece gets shorter?":
   "La Luna llena mide {#}° de ancho. ¿Qué tan grande se ve por el telescopio con el ocular de {#} cm? El campo real es el pedazo de cielo que puedes ver a la vez: ¿cabe toda la Luna en la vista con cada ocular? ¿Cómo cambia el campo real cuando el ocular es más corto?",
+"<strong>Part {#}. Light gathering.</strong> Choose the “Keplerian telescope” again and check that Eye pupil diameter is still {#} mm. Keeping the {#} cm eyepiece, click the objective and record a reading with its Clear diameter D set to {#}, {#}, {#}, {#}, {#} and {#} cm (six readings). Export them to the worksheet.":
+  "<strong>Parte {#}. Captación de luz.</strong> Elige otra vez el “Telescopio kepleriano” y comprueba que Diámetro de la pupila del ojo siga en {#} mm. Conservando el ocular de {#} cm, haz clic en el objetivo y registra una lectura con su Diámetro libre D en {#}, {#}, {#}, {#}, {#} y {#} cm (seis lecturas). Expórtalas a la hoja.",
 "Graph Light from a star (up) against D² (across) for Part {#}. Is it a straight line through the origin? What does that tell you about how the light gathered depends on the diameter?":
   "Grafica Luz de una estrella (arriba) contra D² (a lo ancho) para la Parte {#}. ¿Es una línea recta que pasa por el origen? ¿Qué te dice eso sobre cómo depende del diámetro la luz que se capta?",
 "Divide {#} by the slope of your graph and take the square root. Compare the result with the diameter of the eye’s pupil, {#} cm. Why does the pupil’s size appear here?":
@@ -108,6 +110,10 @@ VDI18N.add('es', 'ws/intro-telescope', {
   "¿Por qué los astrónomos construyen telescopios con espejos cada vez más grandes, si las estrellas que observan seguirían siendo puntos con cualquier aumento?",
 "Prelab answers, the two table copies, the graph, the answers to the analysis section and to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, las dos copias de la tabla, la gráfica, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Diameter of the objective":
   "Diámetro del objetivo",
 "Focal length of the objective, the large front lens":

@@ -118,12 +118,12 @@ VDI18N.add('es', 'ws/galton-board', {
   "Después de que cinco bolas seguidas hayan caído en la mitad derecha, ¿es más probable que la siguiente vaya a la izquierda? Explica.",
 "Your {#} row and {#} row readings in Table {#} settle Before the lab {#}: by what factor did s grow when the rows went up four times? Explain that factor from the independence of the bounces (what adds from one row to the next, the deviations or their squares?). Then check Label bins by net steps (random walk) on the card and use the same reasoning to say how much farther a molecule diffusing for four times as long gets.":
   "Tus lecturas de {#} filas y {#} filas en la Tabla {#} resuelven Antes del laboratorio {#}: ¿por qué factor creció s cuando las filas aumentaron cuatro veces? Explica ese factor a partir de la independencia de los rebotes (¿qué se suma de una fila a la siguiente: las desviaciones o sus cuadrados?). Luego marca Etiquetar casillas por pasos netos (caminata aleatoria) en la tarjeta y usa el mismo razonamiento para decir cuánto más lejos llega una molécula que se difunde durante cuatro veces más tiempo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The sample mean of N balls has a standard error of about \\(s/\\sqrt{N}\\). Find it for your {#} and {#} ball readings, and decide whether each sample mean agrees with {#} within two standard errors. Give the fit uncertainty of each slope in Analysis {#} and {#}, and say whether the slope agrees with the binomial value within it.":
-  "La media muestral de N bolas tiene un error estándar de aproximadamente \\(s/\\sqrt{N}\\). Encuéntralo para tus lecturas de {#} y {#} bolas, y decide si cada media muestral concuerda con {#} dentro de dos errores estándar. Da la incertidumbre del ajuste de cada pendiente en los Análisis {#} y {#}, y di si la pendiente coincide con el valor binomial dentro de ella.",
-"Prelab answers, the tables with their graphs, your slopes compared with the binomial, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tablas con sus gráficas, tus pendientes comparadas con la binomial, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the tables with their graphs, your slopes compared with the binomial, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tablas con sus gráficas, tus pendientes comparadas con la binomial, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Number of balls dropped":
   "Número de bolas que se dejaron caer",
 "Number of microstates of a macrostate: here the number of paths that end in a bin":

@@ -88,9 +88,9 @@ VDI18N.add('en', 'ws/intro-planet-temperatures', [
 "From the Keeping an atmosphere table: which world keeps no gas at all, and which gas does Earth lose? Use the escape speeds and temperatures to explain both.",
 "Look up Mercury in your Part {#} readings (its temperature with no greenhouse and its measured temperature) and Venus’s surface temperature in the model in Part {#}. Which is hotter, and is that what you thought in Before the lab {#}? Venus gets less starlight than Mercury and reflects more of it: use the greenhouse effect to explain how its surface can still be the hotter one. Without its greenhouse, Earth would average about {#} K. What would that mean for the oceans? Is the greenhouse effect good or bad for Earth?",
 "Proxima Centauri b gets about {#}% of the starlight Earth gets and sits inside its star’s habitable zone. Does that tell us it has liquid water? Name two things about the planet that we would need to know.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo computes its temperatures from a balance of energy, so a repeated reading gives exactly the same numbers. The uncertainty is in what the model leaves out and in the measured temperatures. Mars’s surface swings from about {#} K at night to {#} K in the afternoon at the Viking {#} landing site, around an average of about {#} K. Using your Part {#} and Part {#} readings, explain why Mars’s greenhouse warming is much less certain than Venus’s.",
-"Prelab answers, the three copies of the first Data table and its graph, the Habitable zone and Keeping an atmosphere tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the three copies of the first Data table and its graph, the Habitable zone and Keeping an atmosphere tables, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Starlight falling on each square meter at the planet",
 "Distance of the planet from its star",
 "Share of the ground's heat radiation that escapes to space ({#} means no greenhouse)"

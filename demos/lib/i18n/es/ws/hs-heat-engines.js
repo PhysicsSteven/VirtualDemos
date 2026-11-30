@@ -176,12 +176,12 @@ VDI18N.add('es', 'ws/hs-heat-engines', {
   "Revisa tu predicción de Antes del laboratorio {#}. ¿Qué eficiencias encontraste a {#} K y a {#} K? Explica con \\(\\eta_\\mathrm{C} = 1 - T_c/T_h\\) por qué duplicar \\(T_h\\) no duplica la eficiencia, y qué tendría que pasar para que la eficiencia llegara al {#} %.",
 "A freezer keeps its inside at {#} K in a kitchen at {#} K. From your results, why does the freezer use more electricity on a hot day, or when it is set colder?":
   "Un congelador mantiene su interior a {#} K en una cocina a {#} K. Según tus resultados, ¿por qué el congelador gasta más electricidad en un día caluroso, o cuando se ajusta más frío?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo gives energies to three or four significant figures, so the efficiencies and COPs you work out should match the formulas to about {#} %. Check that any difference is no bigger than that before you call it real. A real engine has friction and leaks heat, so it falls well short of these ideal values.":
-  "La demo da las energías con tres o cuatro cifras significativas, así que las eficiencias y los COP que calcules deben coincidir con las fórmulas en aproximadamente {#} %. Comprueba que cualquier diferencia no sea mayor que eso antes de considerarla real. Un motor real tiene fricción y pierde calor, así que queda muy por debajo de estos valores ideales.",
-"Prelab answers, the three copies of the Data table and Table {#} with the calculated columns filled in, the graph of Analysis {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Las respuestas previas al laboratorio, las tres copias de la tabla de Datos y la Tabla {#} con las columnas calculadas llenas, la gráfica del Análisis {#} y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Indica que los datos son simulados.",
+"Prelab answers, the three copies of the Data table and Table {#} with the calculated columns filled in, the graph of Analysis {#}, and answers to the questions. Identify simulated data.":
+  "Las respuestas previas al laboratorio, las tres copias de la tabla de Datos y la Tabla {#} con las columnas calculadas llenas, la gráfica del Análisis {#} y las respuestas a las preguntas. Indica que los datos son simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Heat Engine Cycles":
   "Ciclos de máquinas térmicas"
 });

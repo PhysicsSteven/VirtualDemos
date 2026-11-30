@@ -110,12 +110,12 @@ VDI18N.add('es', 'ws/transformers', {
   "Si la pérdida en la línea disminuye como \\(1/V^2\\), ¿por qué las líneas de transmisión no operan a voltajes aún más altos?",
 "Follow the \\(I_P\\) column of your Part {#} table from no load to the {#} Ω and {#} Ω loads. Does it match your answer to Before the lab {#}? The two coils are not connected by any wire: use Lenz’s law and the flux in the core to explain what the primary current did, and say where the power delivered to the load comes from.":
   "Sigue la columna \\(I_P\\) de tu tabla de la Parte {#} desde sin carga hasta las cargas de {#} Ω y {#} Ω. ¿Concuerda con tu respuesta a Antes del laboratorio {#}? Las dos bobinas no están conectadas por ningún alambre: usa la ley de Lenz y el flujo en el núcleo para explicar qué hizo la corriente del primario, y di de dónde viene la potencia entregada a la carga.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The meters show four significant figures and the recorded readings carry six, and the ideal model has no other uncertainty, so your slopes in Analysis {#} and {#} should match the predictions closely; say how closely, using the standard errors of your fits. The real model rests on stated choices (core permeability, wire, coupling) that a real transformer would only approximate: name one that would most change your Part {#} results, and in which direction.":
-  "Los medidores muestran cuatro cifras significativas y las lecturas registradas llevan seis, y el modelo ideal no tiene otra incertidumbre, así que tus pendientes de los Análisis {#} y {#} deberían coincidir mucho con las predicciones; di qué tanto, usando los errores estándar de tus ajustes. El modelo real se basa en elecciones declaradas (permeabilidad del núcleo, alambre, acoplamiento) que un transformador real solo aproximaría: nombra la que más cambiaría tus resultados de la Parte {#}, y en qué sentido.",
-"Prelab answers, the settings for each part, the table copies with their graphs and fits, the comparisons in the Analysis, the efficiencies, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, los ajustes de cada parte, las copias de la tabla con sus gráficas y ajustes, las comparaciones del Análisis, las eficiencias y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the settings for each part, the table copies with their graphs and fits, the comparisons in the Analysis, the efficiencies, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, los ajustes de cada parte, las copias de la tabla con sus gráficas y ajustes, las comparaciones del Análisis, las eficiencias y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Current in the line":
   "Corriente en la línea",
 "rms primary current":

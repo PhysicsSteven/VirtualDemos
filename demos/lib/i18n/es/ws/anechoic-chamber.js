@@ -98,12 +98,12 @@ VDI18N.add('es', 'ws/anechoic-chamber', {
   "Al aire libre, lejos de los edificios, se está cerca de un campo libre. ¿Por qué el sonido al aire libre aun así no baja exactamente {#} dB por duplicación a gran distancia?",
 "From your Part {#} and Part {#} tables, by how many decibels does the level fall between {#} m and {#} m in the chamber, and in the bare room? Set those beside what you decided in Before the lab {#}, then account for the bare room’s numbers: what is the meter hearing at {#} m and at {#} m there?":
   "A partir de tus tablas de la Parte {#} y la Parte {#}, ¿cuántos decibeles cae el nivel entre {#} m y {#} m en la cámara y en la sala desnuda? Compáralos con lo que decidiste en Antes del laboratorio {#}, y luego explica los números de la sala desnuda: ¿qué oye el medidor a {#} m y a {#} m ahí?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The meter reads to {#} dB and the direct sound is exact. The reflected sound comes from a ray trace with a finite number of rays, a scatter of a few percent in the reflected energy, which matters only where the reflections are a large part of the level. Give each fitted slope and intercept with its standard error. On a real chamber add the source not being a point at short range, its directionality, reflections from the wire floor, the microphone stand and the person measuring, and background noise from outside the chamber.":
-  "El medidor lee con resolución de {#} dB y el sonido directo es exacto. El sonido reflejado sale de un trazado con un número finito de rayos, una dispersión de unos pocos por ciento en la energía reflejada, que solo importa donde las reflexiones son una parte grande del nivel. Da cada pendiente y ordenada al origen ajustadas con su error estándar. En una cámara real agrega que la fuente no es puntual a corta distancia, su direccionalidad, las reflexiones del piso de malla, del soporte del micrófono y de la persona que mide, y el ruido de fondo de fuera de la cámara.",
-"Prelab answers, a Data table copy for each part, graphs with fits, the source power, the wedge cutoff, the critical distance of the room, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, gráficas con ajustes, la potencia de la fuente, el corte de las cuñas, la distancia crítica de la sala, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, graphs with fits, the source power, the wedge cutoff, the critical distance of the room, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte, gráficas con ajustes, la potencia de la fuente, el corte de las cuñas, la distancia crítica de la sala, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Room's total absorption":
   "Absorción total de la sala",
 "Sound intensity":

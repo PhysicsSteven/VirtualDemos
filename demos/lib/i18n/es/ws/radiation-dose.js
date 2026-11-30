@@ -94,8 +94,6 @@ VDI18N.add('es', 'ws/radiation-dose', {
   "Haz lo mismo con el concreto (tercera copia). Divide cada \\(\\mu\\) entre la densidad (plomo {#} g/cm³, concreto {#} g/cm³) para obtener el coeficiente de atenuación másico \\(\\mu/\\rho\\).",
 "For the ⁹⁹ᵐTc patient, compare the {#} hour dose at {#} m with the annual background of {#} mSv. How many days of background is it?":
   "Para el paciente con ⁹⁹ᵐTc, compara la dosis en {#} horas a {#} m con el fondo anual de {#} mSv. ¿A cuántos días de fondo equivale?",
-"The meter shows four significant figures. How well does that fix the slope in Analysis {#}? Use the spread of your points about the straight line to estimate the uncertainty in the half value layer.":
-  "El medidor muestra cuatro cifras significativas. ¿Qué tan bien fija eso la pendiente del Análisis {#}? Usa la dispersión de tus puntos alrededor de la recta para estimar la incertidumbre de la capa hemirreductora.",
 "The model counts only photons that pass straight through the shield. In a real thick shield, photons scattered by the shield also reach the meter. Would the real dose rate be higher or lower than the model’s?":
   "El modelo cuenta solo los fotones que atraviesan el blindaje en línea recta. En un blindaje grueso real, los fotones dispersados por el blindaje también llegan al medidor. ¿La tasa de dosis real sería mayor o menor que la del modelo?",
 "Why is ⁹⁹ᵐTc, with its {#} hour half life and single {#} keV γ ray, so useful for medical imaging?":
@@ -104,6 +102,10 @@ VDI18N.add('es', 'ws/radiation-dose', {
   "Resuelve Antes del laboratorio {#} con tus valores de \\(\\mu/\\rho\\) del Análisis {#}: ¿qué fracción de la tasa de dosis pasa a través de cada pared de {#} g/cm²? ¿Qué material detiene más fotones por gramo, y cuál por centímetro? Si solo la densidad fijara el blindaje, las dos paredes serían iguales. ¿Qué de la manera en que los rayos γ interactúan con los átomos del plomo hace la diferencia?",
 "Prelab answers, the data tables with your columns, the graphs for distance, lead and concrete, your values of μ and the half value layers, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las tablas de datos con tus columnas, las gráficas de distancia, plomo y concreto, tus valores de μ y las capas hemirreductoras, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Dose rate behind the shield":
   "Tasa de dosis detrás del blindaje",
 "Dose rate with no shield":

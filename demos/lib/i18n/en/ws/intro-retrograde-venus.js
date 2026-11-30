@@ -39,8 +39,8 @@ VDI18N.add('en', 'ws/intro-retrograde-venus', [
 "Galileo saw Venus go through a full set of phases, from a thin crescent to nearly full, and saw it look small when nearly full. Which world model in your data can produce that? Explain why Ptolemy’s arrangement, with Venus’s epicycle always between Earth and the Sun, cannot.",
 "Choose “Copernicus’s circles miss” and press Play to run through the close opposition of {#}, watching the Off from the real sky readout. How far off is Mars from the real sky at its worst? Why did Copernicus’s simple circles not fit the sky better than Ptolemy’s epicycles, even though the Sun really is at the center? (Hint: what shape is Mars’s real orbit?)",
 "Choose “Earth held still (Tycho)”. Mars traces a loop around Earth. How does this loop compare with Ptolemy’s epicycle? Galileo’s observation of Venus ruled out Ptolemy’s model. Did it rule out Tycho’s? Explain.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The real sky positions come from NASA JPL orbit data and are good to about {#}° for Mars, far finer than you can read off the sky strip. Ptolemy’s model in the demo was fitted to the real sky, and it is still off by up to about {#}° for Mars. Tycho Brahe measured planet positions without a telescope to about {#} or {#} arcminutes ({#}/{#} of a degree is one arcminute), and Kepler threw out one of his own circle models of Mars because it missed Tycho’s observations by {#} arcminutes ({#}°). Could Tycho’s observations tell Ptolemy’s model and the real sky apart for Mars? Explain using these numbers.",
-"Answers to Before the activity, both copies of the table with your graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Answers to Before the activity, both copies of the table with your graph, the answers to the analysis section and to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Retrograde Motion and World Models"
 ]);

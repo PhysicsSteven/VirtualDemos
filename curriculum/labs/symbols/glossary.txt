@@ -173,7 +173,6 @@ n_f | Neutrons at freeze out
 t_f | Time of freeze out | s
 Y | Helium mass fraction
 Y_p | Observed primordial helium mass fraction
-N | A count (its spread is about √N)
 e [^] | Euler's number, the base of natural logarithms | | 2.71828…
 bar nu_e | Electron antineutrino
 
@@ -546,7 +545,6 @@ N_0 | Neutrons in the first generation
 L | Share of the neutrons that escape
 R_c | Critical radius, where k = 1 | cm
 M_c | Critical mass | kg
-M | Mass of the sphere | kg
 bar nu | Average number of neutrons released per fission | | 2.44 for slow neutrons in ²³⁵U
 
 == dc-circuits ==
@@ -775,7 +773,6 @@ D | Diameter of a ring | mm
 d_1 | Plane spacing that makes the inner ring | nm
 d_2 | Plane spacing that makes the outer ring | nm
 a | Lattice constant of a graphite sheet (its rings repeat every a) | nm
-n | Number of rows
 m [m\lambda] | Order of the diffraction maximum
 m [=m=1] | Order of the diffraction maximum
 
@@ -867,8 +864,6 @@ R_J | Radius of Jupiter | R⊕
 M_J | Mass of Jupiter | M⊕
 M_oplus | Mass of the Earth | kg
 M_odot | Mass of the Sun | kg
-N | Number of readings averaged
-sigma | Scatter of single readings
 
 == faraday ==
 N | Number of turns
@@ -1015,8 +1010,6 @@ k | @k_B
 R | @R
 V_2 | Final volume | m³
 V_1 | Starting volume | m³
-k [\sqrt{k}] | Number of separate times all the molecules gathered on the left
-k [=k] | Number of separate times all the molecules gathered on the left
 
 == fusion-gamow ==
 T | Temperature of the gas | K
@@ -1933,7 +1926,6 @@ A_D | Activity of ⁹⁹ᵐTc, λ_D N_D | h⁻¹
 A_P | Activity of ⁹⁹Mo, λ_P N_P | h⁻¹
 t_max | Time after an elution when the ⁹⁹ᵐTc count peaks | h
 Y | ⁹⁹ᵐTc nuclei on the column at a daily elution, per ⁹⁹Mo nucleus
-N | A number of counted nuclei
 
 == mp-ultrasound-attenuation ==
 e | @euler
@@ -2141,7 +2133,6 @@ d | Diameter of a particle | μm
 s | Distance from the wire to a plate | m
 L | Plate length | m
 u | Gas speed | m/s
-N | Number of particles counted
 eta [\exp] | Collection efficiency, the fraction of particles caught
 eta [1-\eta] | Collection efficiency, the fraction of particles caught
 
@@ -2163,12 +2154,6 @@ A | Cross section of the ball | m²
 v | Speed of the ball | m/s
 theta | Launch angle | °
 y_0 | Launch height | m
-sigma_theta | Spread (standard deviation) of the launch angle | °
-sigma_v | Spread (standard deviation) of the launch speed | m/s
-n | Number of launches
-bar R | Mean range of the launches | m
-sigma | Standard deviation of the ranges | m
-sigma_R | Spread of the range expected to first order | m
 
 == quantum-tunneling ==
 m | Mass of the electron | kg
@@ -3226,7 +3211,6 @@ V | Volume of the ball | m³
 v_infty | Speed the ball would have in an unbounded liquid | m/s
 lambda | Diameter ratio, d/D
 c | Slope of Kv against d² | 1/(m·s)
-s | Spacing of the marks | m
 D [D(\lambda)] | Denominator of the wall correction, a polynomial in λ (a pure number)
 
 == wave-particle-duality ==
@@ -3253,7 +3237,6 @@ I_12 | Pattern with both slits open
 N_max | Hits in a bright fringe
 N_min | Hits in a dark fringe
 calV | Fringe visibility (contrast)
-N | Number of hits
 
 == wave-power ==
 mu | Linear mass density of the string | kg/m
@@ -3558,7 +3541,6 @@ V_i | Apparent V magnitude of star i | mag
 M_ridge | Absolute magnitude of the calibrated ridge line at that color | mag
 B | Magnitude through the B (blue) filter, in the color index B − V | mag
 V | Apparent magnitude through the V (visual) filter | mag
-sigma_M | Spread (standard deviation) of M among nearby stars of one spectral type | mag
 b | Linear coefficient of the quadratic fit of mean square offset against shift
 c | Quadratic coefficient of the quadratic fit of mean square offset against shift
 
@@ -3641,7 +3623,6 @@ p | Chance of bouncing right at each peg
 mu | Mean of the bin number, np
 sigma | Standard deviation of the bin number, √(np(1 − p))
 N | Number of balls dropped
-s | Sample standard deviation of the bin numbers of the balls dropped
 S | Entropy | J/K
 Omega | Number of microstates of a macrostate: here the number of paths that end in a bin
 
@@ -3692,7 +3673,6 @@ psi | The spin state
 P_up | Probability that a measurement gives up
 gamma | Angle between the spin's direction and the measurement axis | °
 N | Number of measurements
-P | Probability of up (or heads), cos²(angle/2)
 
 == ubv-colors ==
 F_1 | Brightness of the first star
@@ -3718,8 +3698,6 @@ lambda_V | One wavelength standing for the whole V filter, about 550 nm | nm
 N | Number of blocks in the chain, or of pucks along each side of the grid
 N [~oscillations] | Number of full oscillations timed
 N [~count] | Number of full oscillations timed
-N [~time of] | Number of full oscillations timed
-N [~factor] | Number of full oscillations timed
 p | Number of half waves of the grid mode along x (across the grid), 1 to N
 q | Number of half waves of the grid mode along y (up the grid), 1 to N
 t | Time of N oscillations on the stopwatch | s

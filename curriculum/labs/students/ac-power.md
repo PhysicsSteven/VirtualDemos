@@ -81,13 +81,6 @@ Part 1 goes in the first copy of the table and Part 2 in the second. Fill in the
 2. Suppose the wires from the source to the load have a resistance of 0.50 Ω in all. Ignoring the small change they would make to the current, find the power lost in them with S1 open and with C1 = 100 µF switched in.
 3. What happens to the phase and the source current when C1 is larger than the value from Analysis 4? Is that better or worse than leaving S1 open?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The phase is rounded to 0.1° and the current to four significant figures. Estimate the largest error these give in $$I_{\rm rms}\sin\phi$$, and compare it with the scatter about your line. Use the standard errors of the fit for the slope and for the capacitance of part 4.
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -97,4 +90,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Prelab answers, both data tables and the graph, the slope and the capacitance for unit power factor, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Prelab answers, both data tables and the graph, the slope and the capacitance for unit power factor, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

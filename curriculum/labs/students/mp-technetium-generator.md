@@ -80,15 +80,11 @@ Work out the last four columns of Table 1 and the last two of Table 2 yourself. 
 
 ## Analysis
 
-1. Graph ln N_P against t (Table 1). Find $$\lambda_P$$ and the ⁹⁹Mo half life from the slope, with the standard error, and compare with 65.924 h. (The counts are one sample followed in time, so the standard error understates the real uncertainty; see the Uncertainty section.)
+1. Graph ln N_P against t (Table 1). Find $$\lambda_P$$ and the ⁹⁹Mo half life from the slope, with the standard error, and compare with 65.924 h. (The counts are one sample followed in time, so the standard error understates the real uncertainty.)
 2. Graph N_D against t. Read the peak time and estimate its uncertainty from the scatter of the points near the peak. Compare with $$t_{\max}$$ from Before the lab question 2.
 3. Graph the pull $$(N_D - N_D^{\text{Bateman}})/\sqrt{N_D^{\text{Bateman}}}$$ against t. If the counts scatter as Poisson counts about the Bateman curve, the pulls would have mean near 0 and standard deviation near 1. Here readings 2 h apart share most of their nuclei, so neighboring pulls are correlated, and the counts come from a fixed 10,000: over one run the standard deviation is typically a little below 1 (about 0.9), and from run to run it can come out anywhere from about 0.7 to 1.3. What do yours show?
 4. Average A_D/A_P over the readings from 72 h on, with the standard error of the mean. Solve the equilibrium ratio for B with its uncertainty, and say whether your result can tell B = 0.886 from B = 1.
 5. Graph the eluted N_D against N_P (Table 2). Compare the slope, with its standard error, with Y from Before the lab question 4, and the intercept with zero.
-
-## Uncertainty
-
-Each count N is a sample of a nearly Poisson process, with standard deviation about $$\sqrt N$$ (slightly less, since the sample is finite). Propagate $$\sqrt{N_D}$$ and $$\sqrt{N_P}$$ into each activity ratio, and say whether the scatter of your ratios from 72 h on agrees with that estimate. Readings 24 h apart are nearly independent for the daughter (two of its half lives), but not for the parent, whose count carries over from reading to reading.
 
 ## Questions
 
@@ -96,4 +92,4 @@ Each count N is a sample of a nearly Poisson process, with standard deviation ab
 
 ## What to hand in
 
-Prelab answers, both tables with their graphs and fits, your ⁹⁹Mo half life, peak time and B with uncertainties, and answers to the questions. Identify simulated data.
+Prelab answers, both tables with their graphs and fits, your ⁹⁹Mo half life, peak time and B, and answers to the questions. Identify simulated data.

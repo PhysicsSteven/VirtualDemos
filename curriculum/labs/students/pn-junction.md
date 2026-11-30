@@ -79,10 +79,6 @@ No hazards in the virtual lab.
 3. From the intercept at 300 K, find $$I_0$$ and compare it with the setting.
 4. Complete the LED table. How well does the photon energy match the band gap?
 
-## Uncertainty
-
-Use the standard errors of your slopes to give each value of $$e/k$$ with its uncertainty. Why should readings below about 0.1 V be left out of the straight line fit? Estimate how large the $$-1$$ in the diode equation is compared with $$e^{eV/kT}$$ at 0.10 V and at 0.05 V.
-
 ## Questions
 
 1. Does the depletion region get wider or narrower in forward bias? Explain using the barrier.
@@ -91,4 +87,4 @@ Use the standard errors of your slopes to give each value of $$e/k$$ with its un
 
 ## What to hand in
 
-Prelab answers, the data tables with the graphs, your values of $$e/k$$ with their uncertainties, $$I_0$$ from the intercepts, the LED table, and answers to the questions. Identify simulated data.
+Prelab answers, the data tables with the graphs, your values of $$e/k$$, $$I_0$$ from the intercepts, the LED table, and answers to the questions. Identify simulated data.

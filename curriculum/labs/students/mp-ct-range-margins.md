@@ -90,10 +90,6 @@ No hazards in the virtual lab. A real CT scan gives the patient a dose of ionizi
 2. Compare the prostate on the substitute curve with the margin. Would a margin of 3.5 % + 1 mm protect against using the wrong calibration method? Look at "Brain, no margin": by how much is the target missed, and why is no margin at all never used?
 3. Fill in the budget table from the Range uncertainty budget (Paganetti 2012) table in the demo's Lab fold (each line is one standard deviation), and combine the percentage terms in quadrature, with and without the term for local lateral inhomogeneities. Multiply by 1.5 to give the totals at 1.5 standard deviations, as Paganetti does, and compare with 3.5 % + 1 mm. Which of the errors you measured in Part 1 (the CT number error, the 10 % low I value reading and the substitute curve) are in the budget, and which would a margin never be meant to cover?
 
-## Uncertainty
-
-The fits use equal weights, so their standard errors come from the scatter of the points about the line; the range error against the CT number error is not exactly linear in lung, so look at the residuals before quoting a slope. The demo's patients are sketched layers of tissue, so compare patterns, not absolute millimeters, with a real plan. Paganetti puts the I values at ±1.5 % in range.
-
 ## Questions
 
 1. The margin 3.5 % + 1 mm has a part that grows with the range and a part of fixed size. Using the budget table you filled in, name two sources of uncertainty for each part and say why each belongs there.
@@ -101,4 +97,4 @@ The fits use equal weights, so their standard errors come from the scatter of th
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs and fits, the range error slopes with uncertainties and your prediction, the budget, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs and fits, the range error slopes and your prediction, the budget, and answers to the questions. Identify simulated data.

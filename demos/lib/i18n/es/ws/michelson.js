@@ -12,6 +12,8 @@ VDI18N.add('es', 'ws/michelson', {
   "Conteo de franjas N",
 "Michelson Interferometer | VirtualDemos":
   "Interferómetro de Michelson | VirtualDemos",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
 "Michelson Interferometer":
   "Interferómetro de Michelson",
 "Textbook: OpenStax <em>University Physics</em>, Vol. {#}, §{#} (with §{#} for the index of refraction). Access for free at https://openstax.org/details/books/university-physics-volume-{#}.":
@@ -100,12 +102,10 @@ VDI18N.add('es', 'ws/michelson', {
   "LIGO detecta ondas gravitacionales con interferómetros de Michelson cuyos brazos miden {#} km. Una onda que pasa cambia la longitud de los brazos en unos \\(10^{-18}\\) m. ¿Qué fracción de una franja es eso para luz de {#} nm, y por qué LIGO no cuenta franjas?",
 "Where did white light give fringes in Part {#}, and is that what you said in Before the lab {#}? Use \\(2d = m\\lambda\\) for each color in white light to explain the difference from the laser, and use your count of colored fringes to estimate how close to equal the arms must be. What is the compensator plate for, and why does it matter for white light but not for a laser?":
   "¿Dónde dio franjas la luz blanca en la Parte {#}, y es eso lo que dijiste en Antes del laboratorio {#}? Usa \\(2d = m\\lambda\\) para cada color de la luz blanca para explicar la diferencia con el láser, y usa tu conteo de franjas de colores para estimar qué tan iguales deben ser los brazos. ¿Para qué sirve la placa compensadora, y por qué importa con luz blanca pero no con un láser?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Report the slope and intercept of each fit, the two wavelengths and \\(n - 1\\) with their uncertainties, and say whether your red wavelength agrees with {#} nm within its uncertainty. Give the total count from the filled cell with its uncertainty and the resulting \\(n - 1\\) with its uncertainty, and say how it compares in precision with the fit. The counter counts whole fringes, and you stop at the first reading where it changes, so each micrometer reading is uncertain by about one {#} μm step. Estimate the uncertainty of \\(\\lambda\\) from a single reading at {#} fringes and compare it with the uncertainty of the slope from the fit. In Part {#}, the gauge reads to {#} kPa; how does that compare with the change in pressure for one fringe? Which matters more for \\(n - 1\\): the pressure readings or the count?":
-  "Reporta la pendiente y la ordenada al origen de cada ajuste, las dos longitudes de onda y \\(n - 1\\) con sus incertidumbres, y di si tu longitud de onda roja concuerda con {#} nm dentro de su incertidumbre. Da el conteo total de la celda llena con su incertidumbre y el \\(n - 1\\) resultante con su incertidumbre, y di cómo se compara en precisión con el ajuste. El contador cuenta franjas enteras, y te detienes en la primera lectura donde cambia, así que cada lectura del micrómetro tiene una incertidumbre de alrededor de un paso de {#} μm. Estima la incertidumbre de \\(\\lambda\\) a partir de una sola lectura en {#} franjas y compárala con la incertidumbre de la pendiente del ajuste. En la Parte {#}, el manómetro lee a {#} kPa; ¿cómo se compara eso con el cambio de presión para una franja? ¿Qué importa más para \\(n - 1\\): las lecturas de presión o el conteo?",
-"Prelab answers, the table copies with their graphs and fits, the wavelengths and \\(n - 1\\) with comparisons, the Part {#} reading and description, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las longitudes de onda y \\(n - 1\\) con comparaciones, la lectura y la descripción de la Parte {#}, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the wavelengths and \\(n - 1\\) with comparisons, the Part {#} reading and description, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las longitudes de onda y \\(n - 1\\) con comparaciones, la lectura y la descripción de la Parte {#}, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Length of the gas cell":
   "Longitud de la celda de gas",
 "Number of fringes that pass a fixed point":

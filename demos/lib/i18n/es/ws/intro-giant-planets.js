@@ -72,14 +72,10 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "Si una órbita fuera un círculo perfecto, ¿cambiaría el estiramiento de una luna durante su órbita? ¿Qué significaría eso para el calentamiento de marea?",
 "Jupiter has {#} times Earth’s mass and Neptune only {#} times. Guess which planet is denser, Jupiter or Neptune, or whether they are about the same, and say why.":
   "Júpiter tiene {#} veces la masa de la Tierra y Neptuno solo {#} veces. Adivina qué planeta es más denso, Júpiter o Neptuno, o si son aproximadamente iguales, y explica por qué.",
+"Part {#}":
+  "Parte {#}",
 "<strong>Part {#}: weighing Jupiter and Saturn with their moons.</strong> ({#}) Press Moons in the strip at the top and set Planet to Jupiter. ({#}) For each of Io, Europa, Ganymede and Callisto, choose the moon in the Moon list and press Record reading. ({#}) Press Export to worksheet, then Clear. ({#}) Set Planet to Saturn, choose Titan in the Moon list, press Record reading, then press Export to worksheet; this one reading goes into a second copy of the first table. ({#}) In each copy, work out \\(a^3\\) and \\(P^2\\) for each moon from its Distance \\(a\\) and Period \\(P\\) columns.":
   "<strong>Parte {#}: pesar Júpiter y Saturno con sus lunas.</strong> ({#}) Presiona Lunas en la barra de arriba y pon Planeta en Júpiter. ({#}) Para cada una de Ío, Europa, Ganímedes y Calisto, elige la luna en la lista Luna y presiona Registrar lectura. ({#}) Presiona Exportar a la hoja y luego Borrar. ({#}) Pon Planeta en Saturno, elige Titán en la lista Luna, presiona Registrar lectura y luego presiona Exportar a la hoja; esta lectura va a una segunda copia de la primera tabla. ({#}) En cada copia, calcula \\(a^3\\) y \\(P^2\\) para cada luna a partir de sus columnas Distancia \\(a\\) y Periodo \\(P\\).",
-"<strong>Part {#}: the four giants.</strong> Press Planets in the strip. Click each of Jupiter, Saturn, Uranus, Neptune and Earth in the picture in turn (Show Earth for scale must be ticked for Earth) and press Record reading after each. Press Export to worksheet, then Clear.":
-  "<strong>Parte {#}: los cuatro gigantes.</strong> Presiona Planetas en la barra. Haz clic por turno en cada uno de Júpiter, Saturno, Urano, Neptuno y la Tierra en la imagen (Mostrar la Tierra como escala debe estar marcado para la Tierra) y presiona Registrar lectura después de cada uno. Presiona Exportar a la hoja y luego Borrar.",
-"<strong>Part {#}: tearing a moon apart.</strong> ({#}) Press Rings in the strip, set Planet to Saturn and press the Ice button under Test moon’s density ({#} g/cm³). ({#}) Set Test moon’s distance to {#} R: click its readout (the number beside the slider), type {#} and press Enter. ({#}) Press Play and watch Orbits so far in the Readouts; when it passes {#}, press Pause, then Record reading. ({#}) Repeat steps {#} and {#} with the distance at {#}, {#} and {#} R; moving the slider puts the moon back together. ({#}) Press the Rock button ({#} g/cm³), set the distance to {#} R and do step {#} once more. ({#}) Press Export to worksheet, then Clear.":
-  "<strong>Parte {#}: desgarrar una luna.</strong> ({#}) Presiona Anillos en la barra, pon Planeta en Saturno y presiona el botón Hielo en Densidad de la luna de prueba ({#} g/cm³). ({#}) Pon Distancia de la luna de prueba en {#} R: haz clic en su lectura (el número junto al control), escribe {#} y pulsa Enter. ({#}) Presiona Iniciar y observa Órbitas hasta ahora en las Lecturas en pantalla; cuando pase de {#}, presiona Pausa y luego Registrar lectura. ({#}) Repite los pasos {#} y {#} con la distancia en {#}, {#} y {#} R; al mover el control la luna se vuelve a armar. ({#}) Presiona el botón Roca ({#} g/cm³), pon la distancia en {#} R y haz el paso {#} una vez más. ({#}) Presiona Exportar a la hoja y luego Borrar.",
-"<strong>Part {#}: Io’s tidal heating.</strong> Press Io’s tides in the strip. Set Io’s eccentricity e to {#}, {#}, {#} (Io’s real value) and {#} in turn (click its readout beside the slider to type each value, then press Enter) and press Record reading at each. Press Export to worksheet.":
-  "<strong>Parte {#}: el calentamiento de marea de Ío.</strong> Presiona Mareas de Ío en la barra. Pon Excentricidad de Ío e en {#}, {#}, {#} (el valor real de Ío) y {#} por turno (haz clic en su lectura junto al control para escribir cada valor y luego pulsa Enter) y presiona Registrar lectura en cada uno. Presiona Exportar a la hoja.",
 "<span>B</span>Moon":
   "<span>B</span>Luna",
 "<span>C</span>Distance \\(a\\) (planet radii)":
@@ -108,6 +104,14 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "a³ (radios del planeta³)",
 "P² (days²)":
   "P² (días²)",
+"Graph \\(a^3\\) (vertical axis) against \\(P^2\\) (horizontal axis) for Jupiter’s four moons. Is it a straight line? Find its slope. For Saturn, work out Titan’s \\(a^3 \\div P^2\\) from the second copy of the table.":
+  "Grafica \\(a^3\\) (eje vertical) contra \\(P^2\\) (eje horizontal) para las cuatro lunas de Júpiter. ¿Es una línea recta? Halla su pendiente. Para Saturno, calcula \\(a^3 \\div P^2\\) de Titán a partir de la segunda copia de la tabla.",
+"The slope is the planet’s mass divided by the cube of its radius (in some units), and so is Titan’s \\(a^3 \\div P^2\\) for Saturn. Divide Jupiter’s slope by Saturn’s number, then multiply by the cube of Jupiter’s radius over Saturn’s radius (use the equatorial radii from the Planets table). This gives Jupiter’s mass over Saturn’s. Compare it with the masses in the Planets table.":
+  "La pendiente es la masa del planeta dividida entre el cubo de su radio (en ciertas unidades), y lo mismo es \\(a^3 \\div P^2\\) de Titán para Saturno. Divide la pendiente de Júpiter entre el número de Saturno y luego multiplica por el cubo del radio de Júpiter entre el radio de Saturno (usa los radios ecuatoriales de la tabla de Planetas). Esto da la masa de Júpiter entre la de Saturno. Compárala con las masas de la tabla de Planetas.",
+"Look at the densities of Jupiter’s four moons, from Io outward. What is the pattern? Which moons are mostly rock and which have a lot of ice?":
+  "Observa las densidades de las cuatro lunas de Júpiter, de Ío hacia fuera. ¿Cuál es el patrón? ¿Qué lunas son principalmente roca y cuáles tienen mucho hielo?",
+"<strong>Part {#}: the four giants.</strong> Press Planets in the strip. Click each of Jupiter, Saturn, Uranus, Neptune and Earth in the picture in turn (Show Earth for scale must be ticked for Earth) and press Record reading after each. Press Export to worksheet, then Clear.":
+  "<strong>Parte {#}: los cuatro gigantes.</strong> Presiona Planetas en la barra. Haz clic por turno en cada uno de Júpiter, Saturno, Urano, Neptuno y la Tierra en la imagen (Mostrar la Tierra como escala debe estar marcado para la Tierra) y presiona Registrar lectura después de cada uno. Presiona Exportar a la hoja y luego Borrar.",
 "Planets":
   "Planetas",
 "<span>C</span>Mass (Earth = {#})":
@@ -130,6 +134,10 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "Achatamiento (%), fila {#}",
 "Axial tilt (°), row {#}":
   "Inclinación del eje (°), fila {#}",
+"From the Planets table: which planet is less dense than water? Are all four giants less dense than Earth?":
+  "De la tabla Planetas: ¿qué planeta es menos denso que el agua? ¿Los cuatro gigantes son menos densos que la Tierra?",
+"<strong>Part {#}: tearing a moon apart.</strong> ({#}) Press Rings in the strip, set Planet to Saturn and press the Ice button under Test moon’s density ({#} g/cm³). ({#}) Set Test moon’s distance to {#} R: click its readout (the number beside the slider), type {#} and press Enter. ({#}) Press Play and watch Orbits so far in the Readouts; when it passes {#}, press Pause, then Record reading. ({#}) Repeat steps {#} and {#} with the distance at {#}, {#} and {#} R; moving the slider puts the moon back together. ({#}) Press the Rock button ({#} g/cm³), set the distance to {#} R and do step {#} once more. ({#}) Press Export to worksheet, then Clear.":
+  "<strong>Parte {#}: desgarrar una luna.</strong> ({#}) Presiona Anillos en la barra, pon Planeta en Saturno y presiona el botón Hielo en Densidad de la luna de prueba ({#} g/cm³). ({#}) Pon Distancia de la luna de prueba en {#} R: haz clic en su lectura (el número junto al control), escribe {#} y pulsa Enter. ({#}) Presiona Iniciar y observa Órbitas hasta ahora en las Lecturas en pantalla; cuando pase de {#}, presiona Pausa y luego Registrar lectura. ({#}) Repite los pasos {#} y {#} con la distancia en {#}, {#} y {#} R; al mover el control la luna se vuelve a armar. ({#}) Presiona el botón Roca ({#} g/cm³), pon la distancia en {#} R y haz el paso {#} una vez más. ({#}) Presiona Exportar a la hoja y luego Borrar.",
 "Rings":
   "Anillos",
 "<span>C</span>Moon density (g/cm³)":
@@ -152,6 +160,12 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "Órbitas, fila {#}",
 "Largest piece (%), row {#}":
   "Pedazo más grande (%), fila {#}",
+"From the Rings table: between which two distances did the ice moon come apart? Was that inside or outside the orange Roche limit? What happened to the rock moon at {#} Saturn radii, where the ice moon came apart, and why?":
+  "Según la tabla de Anillos: ¿entre qué dos distancias se deshizo la luna de hielo? ¿Fue dentro o fuera del límite de Roche naranja? ¿Qué le pasó a la luna de roca a {#} radios de Saturno, donde se deshizo la luna de hielo, y por qué?",
+"Saturn’s main rings reach out to about {#} Saturn radii, and its nearest big moon, Mimas, orbits at {#} Saturn radii. Use Part {#} to explain why there is a ring close in and moons farther out.":
+  "Los anillos principales de Saturno llegan hasta unos {#} radios de Saturno, y su luna grande más cercana, Mimas, orbita a {#} radios de Saturno. Usa la Parte {#} para explicar por qué hay un anillo cerca y lunas más lejos.",
+"<strong>Part {#}: Io’s tidal heating.</strong> Press Io’s tides in the strip. Set Io’s eccentricity e to {#}, {#}, {#} (Io’s real value) and {#} in turn (click its readout beside the slider to type each value, then press Enter) and press Record reading at each. Press Export to worksheet.":
+  "<strong>Parte {#}: el calentamiento de marea de Ío.</strong> Presiona Mareas de Ío en la barra. Pon Excentricidad de Ío e en {#}, {#}, {#} (el valor real de Ío) y {#} por turno (haz clic en su lectura junto al control para escribir cada valor y luego pulsa Enter) y presiona Registrar lectura en cada uno. Presiona Exportar a la hoja.",
 "Io":
   "Ío",
 "<span>B</span>Eccentricity \\(e\\)":
@@ -166,18 +180,6 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "Calentamiento de marea (W), fila {#}",
 "Heat per square meter (W/m²), row {#}":
   "Calor por metro cuadrado (W/m²), fila {#}",
-"Graph \\(a^3\\) (vertical axis) against \\(P^2\\) (horizontal axis) for Jupiter’s four moons. Is it a straight line? Find its slope. For Saturn, work out Titan’s \\(a^3 \\div P^2\\) from the second copy of the table.":
-  "Grafica \\(a^3\\) (eje vertical) contra \\(P^2\\) (eje horizontal) para las cuatro lunas de Júpiter. ¿Es una línea recta? Halla su pendiente. Para Saturno, calcula \\(a^3 \\div P^2\\) de Titán a partir de la segunda copia de la tabla.",
-"The slope is the planet’s mass divided by the cube of its radius (in some units), and so is Titan’s \\(a^3 \\div P^2\\) for Saturn. Divide Jupiter’s slope by Saturn’s number, then multiply by the cube of Jupiter’s radius over Saturn’s radius (use the equatorial radii from the Planets table). This gives Jupiter’s mass over Saturn’s. Compare it with the masses in the Planets table.":
-  "La pendiente es la masa del planeta dividida entre el cubo de su radio (en ciertas unidades), y lo mismo es \\(a^3 \\div P^2\\) de Titán para Saturno. Divide la pendiente de Júpiter entre el número de Saturno y luego multiplica por el cubo del radio de Júpiter entre el radio de Saturno (usa los radios ecuatoriales de la tabla de Planetas). Esto da la masa de Júpiter entre la de Saturno. Compárala con las masas de la tabla de Planetas.",
-"Look at the densities of Jupiter’s four moons, from Io outward. What is the pattern? Which moons are mostly rock and which have a lot of ice?":
-  "Observa las densidades de las cuatro lunas de Júpiter, de Ío hacia fuera. ¿Cuál es el patrón? ¿Qué lunas son principalmente roca y cuáles tienen mucho hielo?",
-"From the Planets table: which planet is less dense than water? Are all four giants less dense than Earth?":
-  "De la tabla Planetas: ¿qué planeta es menos denso que el agua? ¿Los cuatro gigantes son menos densos que la Tierra?",
-"From the Rings table: between which two distances did the ice moon come apart? Was that inside or outside the orange Roche limit? What happened to the rock moon at {#} Saturn radii, where the ice moon came apart, and why?":
-  "Según la tabla de Anillos: ¿entre qué dos distancias se deshizo la luna de hielo? ¿Fue dentro o fuera del límite de Roche naranja? ¿Qué le pasó a la luna de roca a {#} radios de Saturno, donde se deshizo la luna de hielo, y por qué?",
-"Saturn’s main rings reach out to about {#} Saturn radii, and its nearest big moon, Mimas, orbits at {#} Saturn radii. Use Part {#} to explain why there is a ring close in and moons farther out.":
-  "Los anillos principales de Saturno llegan hasta unos {#} radios de Saturno, y su luna grande más cercana, Mimas, orbita a {#} radios de Saturno. Usa la Parte {#} para explicar por qué hay un anillo cerca y lunas más lejos.",
 "From the Io table: when you doubled the eccentricity from {#} to {#}, how many times did the heating go up? From {#} to {#}? What rule does that suggest? What happens at \\(e = 0\\)?":
   "Según la tabla de Ío: cuando duplicaste la excentricidad de {#} a {#}, ¿cuántas veces aumentó el calentamiento? ¿Y de {#} a {#}? ¿Qué regla sugiere eso? ¿Qué pasa con \\(e = 0\\)?",
 "Find Jupiter and Neptune in your Planets table. Which is denser, and is that what you guessed in Before the lab {#}? Using what the giants are made of, explain why the most massive planet is not the densest. Saturn’s mean density is less than water’s, yet near its center the gas is squeezed to many times the density of water: how can both be true?":
@@ -186,6 +188,10 @@ VDI18N.add('es', 'ws/intro-giant-planets', {
   "Presiona la configuración “Europa estira la órbita de Ío”, donde las lunas se atraen entre sí e Ío empieza en un círculo perfecto. Corre a {#} días por segundo; déjala correr unos {#} días (unos dos minutos) mientras observas la gráfica de la excentricidad de Ío. Luego marca Quitar a Europa (el reloj empieza otra vez desde el día {#}) y córrela otros {#} días. ¿Qué hace la excentricidad de Ío cada vez? ¿Está el punto medio de la oscilación cerca de la {#} medida de Ío, y por qué la gráfica sube bastante por encima de ella? Usa esto para explicar de dónde viene la órbita ovalada de la Parte {#}.",
 "Prelab answers, both copies of the first Data table with the graph of Jupiter’s moons, the Planets, Rings and Io tables, the answers to the analysis section and to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las dos copias de la primera tabla de datos con la gráfica de las lunas de Júpiter, las tablas de Planetas, Anillos e Ío, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "A moon's orbital period, once around its planet":
   "El periodo orbital de una luna, una vuelta alrededor de su planeta",
 "A moon's average distance from the center of its planet":

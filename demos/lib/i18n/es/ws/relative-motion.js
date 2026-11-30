@@ -142,12 +142,12 @@ VDI18N.add('es', 'ws/relative-motion', {
   "Un pasajero en un tren que se mueve a velocidad constante deja caer una moneda. ¿Dónde cae? ¿Dónde caería si el tren estuviera frenando?",
 "In your steady cart readings, what was the time in the air at a cart speed of {#}, and at {#} m/s? Does that bear out what you said in Before the lab {#}? Use the ball’s vertical motion to explain how the cart’s speed affects the time in the air.":
   "En tus lecturas con el carrito a rapidez constante, ¿cuál fue el tiempo en el aire con una rapidez del carrito de {#}, y de {#} m/s? ¿Confirma eso lo que dijiste en Antes del laboratorio {#}? Usa el movimiento vertical de la pelota para explicar cómo afecta la rapidez del carrito al tiempo en el aire.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo rounds the time in the air to {#} s, distances along the track to {#} m and \\(\\Delta x\\) to {#} cm; the settings are exact. Estimate how much that rounding could change your slopes, and compare with the fit’s standard errors. Give each slope with its standard error and \\(g\\) with its uncertainty. On a real track, list what would add scatter: the cart’s speed changing slightly along the track, the launcher’s timing and aim, air resistance, and how well you can see where the ball lands.":
-  "La demo redondea el tiempo en el aire a {#} s, las distancias a lo largo de la pista a {#} m y \\(\\Delta x\\) a {#} cm; los ajustes son exactos. Estima cuánto podría cambiar ese redondeo tus pendientes, y compáralo con los errores estándar del ajuste. Da cada pendiente con su error estándar y \\(g\\) con su incertidumbre. En una pista real, enumera lo que agregaría dispersión: que la rapidez del carrito cambie un poco a lo largo de la pista, el tiempo y la puntería del lanzador, la resistencia del aire, y qué tan bien puedes ver dónde cae la pelota.",
-"Prelab answers, the three table copies with their graphs and fits, the time in the air and \\(g\\) from each graph, the incline comparison, the launch velocity calculation and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, el tiempo en el aire y \\(g\\) de cada gráfica, la comparación del plano inclinado, el cálculo de la velocidad de lanzamiento y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three table copies with their graphs and fits, the time in the air and \\(g\\) from each graph, the incline comparison, the launch velocity calculation and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, el tiempo en el aire y \\(g\\) de cada gráfica, la comparación del plano inclinado, el cálculo de la velocidad de lanzamiento y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Acceleration of the cart":
   "Aceleración del carrito",
 "Time in the air":

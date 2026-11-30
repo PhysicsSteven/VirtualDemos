@@ -80,10 +80,6 @@ No hazards in the virtual lab. In a real one, liquid helium and liquid nitrogen 
 4. Fill in the $$T^2$$ column for your critical field readings for lead and graph $$B_c$$ against $$T^2$$. From the fit, find $$B_c(0)$$ and $$T_c$$, and compare them with Table 9.5.
 5. Do the same for the mystery metal. Which metal in Table 9.5 is it?
 
-## Uncertainty
-
-The field is set to 0.05 mT and the temperature to 0.01 K, and the instruments have no noise, so your critical fields are good to about half a field step. Estimate what that does to $$B_c(0)$$ and $$T_c$$ from your fit. Table 9.5 gives each metal to two or three figures, and real metals follow Equation 9.39 only to within a few percent; impurities, strain and the sample's shape all shift a measured transition.
-
 ## Questions
 
 1. A small magnet floats above a superconducting disk. Use the Meissner effect to explain the force that holds it up.

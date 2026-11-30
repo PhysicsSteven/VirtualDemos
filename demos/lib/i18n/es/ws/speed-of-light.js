@@ -92,14 +92,12 @@ VDI18N.add('es', 'ws/speed-of-light', {
   "¿Por qué \\(c\\) es ahora un número exacto sin incertidumbre? ¿Qué determina en cambio una medición como esta?",
 "Your two slopes answer Before the lab {#}: by what factor did the shift grow from {#} m to {#} m (Analysis {#})? If it had grown like \\(D^2\\), what factor would you have found? Use the magnification of L2, \\(A/(D + B)\\), to explain the factor you did measure.":
   "Tus dos pendientes responden Antes del laboratorio {#}: ¿en qué factor creció el desplazamiento de {#} m a {#} m (Análisis {#})? Si hubiera crecido como \\(D^2\\), ¿qué factor habrías encontrado? Usa el aumento de L2, \\(A/(D + B)\\), para explicar el factor que sí mediste.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"How precisely can you center the crosshair, compared with the jitter of the spot? How does that compare with the largest shift you measured? Find the relative uncertainty of \\(c\\) from the slope and say whether the meter’s {#}% jitter or your micrometer readings limit it. In a real lab the distances \\(D\\), \\(B\\) and \\(A\\) would add to it.":
-  "¿Con qué precisión puedes centrar la retícula, comparada con la fluctuación de la mancha? ¿Cómo se compara eso con el mayor desplazamiento que mediste? Encuentra la incertidumbre relativa de \\(c\\) a partir de la pendiente y di si la limita la fluctuación del {#}% del medidor o tus lecturas del micrómetro. En un laboratorio real las distancias \\(D\\), \\(B\\) y \\(A\\) se sumarían a ella.",
-"Give \\(c\\) from the fit and from the pair method with uncertainties, using the standard error of the slope, and say whether each value agrees with the exact value within its uncertainty. Say which run gives the more precise result, and why.":
-  "Da \\(c\\) a partir del ajuste y del método de pares con incertidumbres, usando el error estándar de la pendiente, y di si cada valor concuerda con el valor exacto dentro de su incertidumbre. Indica qué corrida da el resultado más preciso, y por qué.",
-"Prelab answers, the bench seed and dimensions, the table copies with their graphs and fits, \\(c\\) from the fit and from the pair method, the comparison of the two paths, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, la semilla y las dimensiones del banco, las copias de la tabla con sus gráficas y ajustes, \\(c\\) a partir del ajuste y del método de pares, la comparación de las dos trayectorias, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the bench seed and dimensions, the table copies with their graphs and fits, \\(c\\) from the fit and from the pair method, the comparison of the two paths, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, la semilla y las dimensiones del banco, las copias de la tabla con sus gráficas y ajustes, \\(c\\) a partir del ajuste y del método de pares, la comparación de las dos trayectorias, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Distance from S to lens L2":
   "Distancia de S a la lente L2",
 "Distance from L2 to the turning mirror":

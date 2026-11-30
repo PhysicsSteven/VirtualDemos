@@ -106,13 +106,6 @@ High voltage sources used to charge real rods can give painful shocks; discharge
 
 1. Your Part 1 balance readings at +20 and −20 nC settle Before the lab 3. What did they show? Explain it with the bound charge on the ball's two sides. Which way does a thin stream of water ($$\kappa = 80$$) bend near a positive rod, and near a negative one, and why? Suppose the ball also carried a small net charge: how would the readings at $$+q$$ and $$-q$$ then differ, and how could you combine them to separate the Coulomb force from the polarization force?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The balance reads to 0.01 mg, about 0.1 µN. That is negligible for readings of tens of milligrams but large for the smallest ones (the far gaps of Part 2 and the small charges of Part 1), so weigh which points to trust in each fit. The geometry is exact in the model; on real apparatus the gap is hard to set to better than about a millimeter, and since $$F$$ varies roughly as $$1/D^5$$ a 1 mm error at $$D = 4$$ cm changes the force by about 12%. Real rods also carry their charge spread along their length, not at a point, and stray charge on the ball or post would add a Coulomb force that does depend on the sign of $$q$$. Since $$F_{\text{dip}}$$ goes as $$D^{-5}$$, a 1% error in $$D$$ gives about a 5% error in the force. Which pair of neighboring Part 2 readings is the least reliable, given the balance's resolution? How much would your Mystery insulator's $$\kappa$$ change if its force were off by 5 µN?
-
 ## With calculus
 
 For courses that use calculus. This section is not counted in the 75 minutes; do it when your instructor assigns it.
@@ -123,4 +116,4 @@ For courses that use calculus. This section is not counted in the 75 minutes; do
 
 ## What to hand in
 
-Answers to Before the lab, the data tables, the graphs with residuals and slopes, the ratios $$F/F_{\text{dip}}$$, your value of the Mystery insulator's $$\kappa$$, and answers to the questions (and to Uncertainty and With calculus, if assigned). Identify simulated data.
+Answers to Before the lab, the data tables, the graphs with residuals and slopes, the ratios $$F/F_{\text{dip}}$$, your value of the Mystery insulator's $$\kappa$$, and answers to the questions (and to With calculus, if assigned). Identify simulated data.

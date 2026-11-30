@@ -80,10 +80,6 @@ Work out $$Z_\mathrm{eff} = n\sqrt{IE/13.606\ \mathrm{eV}}$$ yourself.
 3. Find $$Z_\mathrm{eff}$$ for each alkali metal. If the inner electrons screened the nucleus completely, $$Z_\mathrm{eff}$$ would be 1. Is it? Explain why it grows down the column.
 4. For the three exceptions, describe what changed and suggest why a half full or full d subshell might be favored.
 
-## Uncertainty
-
-The ionization energies are measured values from NIST, given to many more figures than you need, so the uncertainty here is in the models, not the data. Say what $$Z_\mathrm{eff}$$ leaves out, and why it is only a rough guide to the screening.
-
 ## Questions
 
 1. Why is the ionization energy of helium higher than that of hydrogen, even though helium has two electrons sharing the 1s orbital?

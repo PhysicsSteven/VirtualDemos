@@ -1,5 +1,5 @@
 {
- "about": "Labels for every worksheet (2026-11-16): min is student minutes working alone with the demo open (rounded to 5; time audit of 2026-11-16, recounted after the cuts and splits), math is algebra or calculus (calculus only when the student must differentiate, integrate or solve a differential equation), level is intro or upper, needs is what a student should know first (needs_es in Mexican Spanish, a draft), why_math notes the reason for the math call. Read by tools/courses.py (tools/activities.py) for the topic pages, the home page filter and search. Since 2026-11-20 the minutes of intro worksheets leave out their Uncertainty section, which is assigned by the instructor (docs/handouts.md).",
+ "about": "Labels for every worksheet (2026-11-16): min is student minutes working alone with the demo open (rounded to 5; time audit of 2026-11-16, recounted after the cuts and splits), math is algebra or calculus (calculus only when the student must differentiate, integrate or solve a differential equation), level is intro or upper, needs is what a student should know first (needs_es in Mexican Spanish, a draft), why_math notes the reason for the math call. Read by tools/courses.py (tools/activities.py) for the topic pages, the home page filter and search. Since 2026-11-30 worksheets have no Uncertainty section (Steve); the upper level sheets that had a required one were lowered by 5 minutes (docs/handouts.md).",
  "worksheets": {
   "ac-circuits": {
    "min": 70,
@@ -34,7 +34,7 @@
    "why_math": "Scaling arguments and linear fits only"
   },
   "alpha-and-beta-decay": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Radioactive decay and half life; quantum tunneling; relativistic energy; logarithms and linear fits",
@@ -66,7 +66,7 @@
    "why_math": "Algebra from two force equations; linear fits"
   },
   "big-bang-helium": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Exponential decay and half life; protons and neutrons; rest energy; natural logarithms",
@@ -82,7 +82,7 @@
    "why_math": "Kepler's third law as a ratio, the seesaw ratio, and one straight line graph of one velocity against the other"
   },
   "binding-energy": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Mass and energy, E = mc²; nuclear structure; binding energy per nucleon; reading graphs",
@@ -130,7 +130,7 @@
    "why_math": "Slopes and plugging into given formulas"
   },
   "bose-einstein-condensation": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "de Broglie wavelength; particle in a box; energy levels; Boltzmann factor; fitting a line",
@@ -242,7 +242,7 @@
    "why_math": "given formulas; plugging in"
   },
   "compton": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Photon energy and momentum; relativistic energy and momentum; conservation laws; fitting a line",
@@ -434,7 +434,7 @@
    "why_math": "plugging into given formulas; slopes"
   },
   "energy-bands": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Quantum energy levels; wave function overlap; Pauli exclusion; natural log and slopes",
@@ -442,7 +442,7 @@
    "why_math": "given cosine formula; log line fit"
   },
   "energy-bands-periodic": {
-   "min": 60,
+   "min": 55,
    "math": "algebra",
    "level": "upper",
    "needs": "Schrödinger equation; free electron energy; tunneling; natural logs and line fits",
@@ -450,7 +450,7 @@
    "why_math": "given formulas; log line fit"
   },
   "energy-levels": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Standing waves; quantized energy of a particle in a box; harmonic oscillator; line fits",
@@ -538,7 +538,7 @@
    "why_math": "combinations, logs, plug into formulas"
   },
   "fusion-gamow": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Coulomb repulsion; quantum tunneling; Maxwell–Boltzmann energy distribution; logarithmic graphs",
@@ -586,7 +586,7 @@
    "why_math": "Logarithms linearize the exponential; slopes only"
   },
   "gamma-spectroscopy": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Gamma rays from nuclear levels; photon energy; Compton scattering; fitting a line",
@@ -642,7 +642,7 @@
    "why_math": "given formulas; plugging in; one straight line graph"
   },
   "hcl-spectrum": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Quantized vibration and rotation; selection rule; reduced mass; fitting a line",
@@ -738,7 +738,7 @@
    "why_math": "Snell's law and sine formulas"
   },
   "hydrogen-atom": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Wave function and probability; hydrogen energy levels; quantum numbers; selection rules",
@@ -1066,7 +1066,7 @@
    "why_math": "Ratios and given tide formulas"
   },
   "invariant-mass": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Relativistic energy and momentum; conservation in decays; charged particle circling in a magnetic field",
@@ -1114,7 +1114,7 @@
    "why_math": "Given formulas, fits to transformed data"
   },
   "laser-threshold": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Photon energy; energy levels and stimulated emission; standing waves in a cavity",
@@ -1122,7 +1122,7 @@
    "why_math": "Plugging into formulas, linear fits"
   },
   "lattice-energy": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Coulomb potential energy; ionic bonding; crystal structure of NaCl; fitting a line",
@@ -1210,7 +1210,7 @@
    "why_math": "student fits and reads graphs; no calculus steps"
   },
   "meissner-effect": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Magnetic field and magnetic moment; superconductivity and zero resistance; straight line fits",
@@ -1242,7 +1242,7 @@
    "why_math": "Given image equations, reciprocal graphs"
   },
   "molecular-bonds": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Coulomb energy; potential energy curves; exclusion principle; ionic and covalent bonds",
@@ -1266,7 +1266,7 @@
    "why_math": "Slopes, areas and quadratic fits only"
   },
   "mp-bragg-peak": {
-   "min": 80,
+   "min": 75,
    "math": "algebra",
    "level": "upper",
    "needs": "Proton stopping power and range; Bragg peak; photon attenuation; percent depth dose",
@@ -1274,7 +1274,7 @@
    "why_math": "Power law formulas, linear fits"
   },
   "mp-charged-particles": {
-   "min": 55,
+   "min": 50,
    "math": "calculus",
    "level": "upper",
    "needs": "Stopping power and the Bethe formula; range of protons; log log fits; derivatives",
@@ -1282,7 +1282,7 @@
    "why_math": "Derive stopping power from range power law"
   },
   "mp-charged-particles-bragg": {
-   "min": 45,
+   "min": 40,
    "math": "algebra",
    "level": "upper",
    "needs": "Stopping power and proton range; Bragg peak; relative stopping power",
@@ -1290,7 +1290,7 @@
    "why_math": "Ratios and given formulas only"
   },
   "mp-ct-range": {
-   "min": 65,
+   "min": 60,
    "math": "algebra",
    "level": "upper",
    "needs": "CT numbers and electron density; relative stopping power of protons; linear fits",
@@ -1298,7 +1298,7 @@
    "why_math": "Linear fits and ratios"
   },
   "mp-ct-range-margins": {
-   "min": 60,
+   "min": 55,
    "math": "calculus",
    "level": "upper",
    "needs": "Bethe stopping power; proton range and water equivalent depth; error propagation",
@@ -1306,7 +1306,7 @@
    "why_math": "Partial derivative of Bethe formula shown"
   },
   "mp-ct-reconstruction": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "X-ray attenuation and CT numbers; projections of an image; counting statistics",
@@ -1314,7 +1314,7 @@
    "why_math": "student fits and reads graphs; no calculus steps"
   },
   "mp-kerma-equilibrium": {
-   "min": 75,
+   "min": 70,
    "math": "calculus",
    "level": "upper",
    "needs": "Photon attenuation; kerma and absorbed dose; charged particle equilibrium; integrals",
@@ -1322,7 +1322,7 @@
    "why_math": "Set up and evaluate dose integral"
   },
   "mp-photon-interactions": {
-   "min": 65,
+   "min": 60,
    "math": "algebra",
    "level": "upper",
    "needs": "Photoelectric effect, Compton scattering, pair production; attenuation coefficients; log log graphs",
@@ -1330,7 +1330,7 @@
    "why_math": "Tables, ratios and log fits"
   },
   "mp-photon-interactions-beams": {
-   "min": 70,
+   "min": 65,
    "math": "calculus",
    "level": "upper",
    "needs": "Exponential attenuation and half value layer; photon interactions; beam hardening; log graphs",
@@ -1338,7 +1338,7 @@
    "why_math": "Derive HVL and slope from differential equation"
   },
   "mp-proton-calibration": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Ionization chambers; absorbed dose to water; correction factors; uncertainty combination",
@@ -1346,7 +1346,7 @@
    "why_math": "First order approximation, reciprocal linear fits"
   },
   "mp-proton-qa": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Proton range and Bragg peak; percent error and standard deviation; fitting a line",
@@ -1354,7 +1354,7 @@
    "why_math": "Plug into given formulas, fit lines"
   },
   "mp-radiobiology": {
-   "min": 70,
+   "min": 65,
    "math": "calculus",
    "level": "upper",
    "needs": "Exponential decay and natural logs; derivative of a function; fitting a quadratic",
@@ -1362,7 +1362,7 @@
    "why_math": "Differentiates ln S in prelab"
   },
   "mp-radiobiology-fractionation": {
-   "min": 65,
+   "min": 60,
    "math": "algebra",
    "level": "upper",
    "needs": "Linear quadratic survival model; solving a quadratic equation; fitting a line",
@@ -1370,7 +1370,7 @@
    "why_math": "Algebraic derivation from given formula"
   },
   "mp-shielding-barrier": {
-   "min": 75,
+   "min": 70,
    "math": "calculus",
    "level": "upper",
    "needs": "Exponential attenuation of photons; inverse square law; natural logs; integrating an exponential",
@@ -1378,7 +1378,7 @@
    "why_math": "Student integrates the decay factor"
   },
   "mp-shielding-rooms": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Inverse square law; exponential attenuation of radiation; logarithms and tenth value layers",
@@ -1386,7 +1386,7 @@
    "why_math": "Plugging into given shielding formulas"
   },
   "mp-technetium-generator": {
-   "min": 75,
+   "min": 70,
    "math": "calculus",
    "level": "upper",
    "needs": "Radioactive decay and half life; exponentials and logs; setting a derivative to zero",
@@ -1394,7 +1394,7 @@
    "why_math": "Maximizes N_D by differentiating"
   },
   "mp-ultrasound-attenuation": {
-   "min": 75,
+   "min": 70,
    "math": "calculus",
    "level": "upper",
    "needs": "Wave intensity and decibels; exponential decay; logarithms; fitting a line",
@@ -1402,7 +1402,7 @@
    "why_math": "Derives dI/dx from dp/dx"
   },
   "mp-x-ray-filtration": {
-   "min": 75,
+   "min": 70,
    "math": "calculus",
    "level": "upper",
    "needs": "Exponential attenuation and half value layer; natural logs; derivative of a log",
@@ -1434,7 +1434,7 @@
    "why_math": "Given formulas, trig and line fits"
   },
   "nuclear-reactions": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Conservation of charge and nucleon number; mass energy E = mc²; conservation of momentum",
@@ -1450,7 +1450,7 @@
    "why_math": "student fits and reads graphs; no calculus steps"
   },
   "orbital-magnetic-moment": {
-   "min": 70,
+   "min": 65,
    "math": "algebra",
    "level": "upper",
    "needs": "Current loops and magnetic moment; angular momentum; Bohr model and quantum numbers",
@@ -1458,7 +1458,7 @@
    "why_math": "Algebra with given relations, line fits"
   },
   "particle-reactions": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Conservation laws; relativistic energy and momentum; particle families and interactions",
@@ -1474,7 +1474,7 @@
    "why_math": "Differential equation given, not solved"
   },
   "periodic-table": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Quantum numbers and the exclusion principle; electron shells; ionization energy",
@@ -1482,7 +1482,7 @@
    "why_math": "Counting and plugging into one formula"
   },
   "photoelectric": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Photon energy E = hf; work function; frequency and wavelength; slope and intercept",
@@ -1498,7 +1498,7 @@
    "why_math": "Plug into given laws, fit lines"
   },
   "pn-junction": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Semiconductors, p type and n type; the exponential Boltzmann factor; natural logs",
@@ -1546,7 +1546,7 @@
    "why_math": "ratios, squares and powers of ten; no graph"
   },
   "quantum-coin": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Probability; superposition and measurement of a two state system; spin; trig functions",
@@ -1554,7 +1554,7 @@
    "why_math": "Squares, cosines and line fits"
   },
   "quantum-tunneling": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Wave function and the Schrödinger equation idea; barrier and step; exponentials and logs",
@@ -1562,7 +1562,7 @@
    "why_math": "Given transmission formulas, log fit"
   },
   "quark-model": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Quarks, charge, baryon number and strangeness; conservation laws; fitting a line",
@@ -1578,7 +1578,7 @@
    "why_math": "powers of ten and ratios; one straight line graph"
   },
   "radiation-dose": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Inverse square law; exponential attenuation; natural logs; absorbed and equivalent dose",
@@ -1586,7 +1586,7 @@
    "why_math": "Logs and line fits"
   },
   "radioactive-decay": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Probability and random decay; exponential decay; half life; natural logs",
@@ -1610,7 +1610,7 @@
    "why_math": "Kinematics formulas, line fits"
   },
   "relativistic-energy": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Relativistic energy and momentum; gamma factor; circular motion in a magnetic field",
@@ -1626,7 +1626,7 @@
    "why_math": "Plugging into given formulas, fitting lines"
   },
   "relativity-em": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Length contraction; relativistic velocity addition; magnetic force on a moving charge",
@@ -1754,7 +1754,7 @@
    "why_math": "Plugging into given formulas, fitting lines"
   },
   "semiconductor-doping": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Energy bands and band gap; Boltzmann factor; exponentials and logarithms",
@@ -1818,7 +1818,7 @@
    "why_math": "Plugging into given formulas, fitting lines"
   },
   "spin-resonance": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Electron spin and magnetic moment; energy levels in a magnetic field; photon energy",
@@ -1898,7 +1898,7 @@
    "why_math": "Wien's law; ratios; one straight line graph"
   },
   "stern-gerlach": {
-   "min": 80,
+   "min": 75,
    "math": "algebra",
    "level": "upper",
    "needs": "Magnetic moment; electron spin and quantized angular momentum; force on a magnetic moment",
@@ -1978,7 +1978,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "thermal-history": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Blackbody radiation; expansion and redshift; reading log graphs and slopes",
@@ -2042,7 +2042,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "uncertainty-principle": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Wave functions and wave packets; de Broglie wavelength; position and momentum spreads",
@@ -2074,7 +2074,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "velocity-addition": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Special relativity postulates; Galilean velocity addition; Lorentz factor",
@@ -2090,7 +2090,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "wave-particle-duality": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "de Broglie wavelength; two slit interference; photons and electrons as quanta",
@@ -2106,7 +2106,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "white-dwarf-cooling": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Luminosity and stellar structure; white dwarfs; reading log log graphs and slopes",
@@ -2130,7 +2130,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "x-ray-spectra": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Photon energy and wavelength; Bragg's law; Bohr model energy levels",
@@ -2138,7 +2138,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "zeeman-effect": {
-   "min": 75,
+   "min": 70,
    "math": "algebra",
    "level": "upper",
    "needs": "Atomic energy levels; magnetic moment and spin; angular momentum quantum numbers",

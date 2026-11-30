@@ -79,13 +79,6 @@ No hazards in the virtual lab.
 
 1. Back to the first part of Before the lab 2. In your main sequence table, how long did the 1.9 $$M_\odot$$ star live compared with the 1 $$M_\odot$$ star, and how much more luminous was it? Explain the difference with fuel over the rate of using it. Then choose "Massive star": how long does a 15 $$M_\odot$$ star live, compared with the Sun, and how does its life end?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The single star readings are exact values of the model, but the model itself is approximate: the fits describe typical stars, and the later phases are schematic. Report each slope with its standard error.
-
 ## What to hand in
 
-Prelab answers, the table copies with their graphs and fits, the exponents $$a$$ and the lifetime power, the Sun's largest radius and the share of its life on the main sequence, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the table copies with their graphs and fits, the exponents $$a$$ and the lifetime power, the Sun's largest radius and the share of its life on the main sequence, and answers to the questions. Identify simulated data.

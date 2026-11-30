@@ -126,14 +126,16 @@ VDI18N.add('es', 'ws/big-bang-helium', {
   "Llena la columna Y de las copias de vida media y de deuterio, y grafica \\(Y\\) (vertical) en función de \\(\\tau\\) (horizontal) a partir de la copia de vida media. ¿Cuál de los tres ajustes cambia más a \\(Y\\) en su intervalo (compara las columnas Y de las copias de congelamiento, vida media y deuterio)? Explica por qué, usando la ley de decaimiento.",
 "For the deuterium readings, fill the last column with \\(\\ln\\)(neutrons left at \\(t_D\\)) and plot it (vertical) against \\(t_D\\) (horizontal). Find the slope and the neutron lifetime from it.":
   "Para las lecturas de deuterio, llena la última columna con \\(\\ln\\)(neutrones restantes en \\(t_D\\)) y grafícala (vertical) en función de \\(t_D\\) (horizontal). Encuentra la pendiente y, con ella, la vida media del neutrón.",
-"Each run is a random sample of {#} nucleons. Use the standard deviation from Analysis {#} to say how large a change in \\(Y\\) you could detect with one run, and estimate how many nucleons you would need to measure \\(Y\\) to ±{#}, as well as the astronomers do. (The spread of a count \\(N\\) is about \\(\\sqrt N\\).)":
-  "Cada corrida es una muestra aleatoria de {#} nucleones. Usa la desviación estándar del Análisis {#} para decir qué tan grande es el cambio en \\(Y\\) que podrías detectar con una corrida, y estima cuántos nucleones necesitarías para medir \\(Y\\) con ±{#}, tan bien como lo hacen los astrónomos. (La dispersión de un conteo \\(N\\) es de cerca de \\(\\sqrt N\\).)",
 "The observed helium fraction is the same in old stars and gas clouds all over the universe. Why is that strong evidence for the Big Bang?":
   "La fracción de helio observada es la misma en estrellas viejas y nubes de gas de todo el universo. ¿Por qué es esa una prueba sólida del Big Bang?",
 "Look back at Before the lab {#}, and compare \\(Y\\) at {#} MeV with \\(Y\\) at {#} MeV in your freeze out copy. Explain what you see with the equilibrium ratio \\(n/p = e^{-\\Delta m c^2/kT}\\) and the formula for \\(Y\\): what does the moment of freeze out lock in, and why does that decide how much helium forms minutes later?":
   "Mira de nuevo Antes del laboratorio {#}, y compara \\(Y\\) a {#} MeV con \\(Y\\) a {#} MeV en tu copia de congelamiento. Explica lo que ves con la razón de equilibrio \\(n/p = e^{-\\Delta m c^2/kT}\\) y la fórmula de \\(Y\\): ¿qué fija el momento del congelamiento, y por qué eso decide cuánto helio se forma minutos después?",
 "Prelab answers, the table copies with their graphs and slopes, your value of \\(kT_f\\) for the observed helium, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y pendientes, tu valor de \\(kT_f\\) para el helio observado y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "A count (its spread is about √N)":
   "Un conteo (su dispersión es de cerca de √N)",
 "Freeze out temperature (kT_f is its energy)":

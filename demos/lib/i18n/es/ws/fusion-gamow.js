@@ -112,12 +112,14 @@ VDI18N.add('es', 'ws/fusion-gamow', {
   "Para los cinco pares a la temperatura del Sol, ¿cómo depende \\(E_0\\) de las cargas? ¿Por qué las estrellas queman hidrógeno mucho antes de poder quemar carbono?",
 "Use your D + T readings to find by what factor \\(\\langle\\sigma v\\rangle\\) grows from \\(1.57 \\times 10^7\\) K to \\(1.5 \\times 10^8\\) K, and compare D + T with p + p at the same temperature.":
   "Usa tus lecturas de D + T para encontrar en qué factor crece \\(\\langle\\sigma v\\rangle\\) de \\(1.57 \\times 10^7\\) K a \\(1.5 \\times 10^8\\) K, y compara D + T con p + p a la misma temperatura.",
-"The demo gives \\(E_0\\) to {#} keV. Estimate the uncertainty in your slope from Analysis {#} by drawing the steepest and shallowest lines that fit your points, and say whether the difference from {#}/{#} is significant.":
-  "La demo da \\(E_0\\) con una precisión de {#} keV. Estima la incertidumbre de tu pendiente del Análisis {#} trazando las rectas más empinada y más suave que se ajusten a tus puntos, y di si la diferencia con {#}/{#} es significativa.",
 "Fusion reactors use D + T at about \\(10^8\\) K rather than p + p. Put the factor from Analysis {#} by which D + T beats p + p at \\(1.57 \\times 10^7\\) K next to your estimate in Before the lab {#}. Can the lower barrier account for it? Compare \\(3E_0/kT\\) for the two pairs: the height of the Gamow peak goes as \\(e^{-3E_0/kT}\\). What else must make p + p so slow, and why is that slowness, several billion years for one proton in the Sun’s core, good for life on Earth? End with two reasons from your data for burning D + T.":
   "Los reactores de fusión usan D + T a unos \\(10^8\\) K en lugar de p + p. Pon el factor del Análisis {#} por el que D + T supera a p + p a \\(1.57 \\times 10^7\\) K junto a tu estimación de Antes del laboratorio {#}. ¿Puede la barrera más baja explicarlo? Compara \\(3E_0/kT\\) para los dos pares: la altura del pico de Gamow va como \\(e^{-3E_0/kT}\\). ¿Qué más debe hacer tan lento a p + p, y por qué esa lentitud, varios miles de millones de años para un protón en el núcleo del Sol, es buena para la vida en la Tierra? Termina con dos razones, a partir de tus datos, para quemar D + T.",
 "Prelab answers, the data tables with your columns, the graph of \\(\\ln E_0\\) against \\(\\ln kT\\) with its slopes, and answers to the questions. Identify simulated data.":
   "Respuestas previas al laboratorio, las tablas de datos con tus columnas, la gráfica de \\(\\ln E_0\\) contra \\(\\ln kT\\) con sus pendientes, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Mass number":
   "Número de masa",
 "Collision energy":

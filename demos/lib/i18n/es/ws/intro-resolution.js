@@ -100,12 +100,12 @@ VDI18N.add('es', 'ws/intro-resolution', {
   "El espejo de la demo es perfecto y está por encima del aire. ¿Por qué los astrónomos ponen telescopios en el espacio o en montañas altas?",
 "At {#} ly, what did Intensity at the cursor I/I₀ read at {#}× and at {#}×, and what did the picture show? Does that match what you expected in Before the lab {#}? Using Light spreads in the Background, explain why magnifying the picture cannot separate the two stars, and say what would.":
   "A {#} ly, ¿qué marcó Intensidad en el cursor I/I₀ a {#}× y a {#}×, y qué mostró la imagen? ¿Coincide con lo que esperabas en Antes del laboratorio {#}? Usando Cómo se dispersa la luz del Fondo, explica por qué ampliar la imagen no puede separar las dos estrellas, y di qué sí lo haría.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The distance between the stars moves in steps of {#} light year, so your smallest resolved distance can be off by up to one step. For the {#} m mirror, what fraction of your reading is one step? Is the uncertainty bigger for the large mirrors or the small ones? Say how one step compares with the differences between your angles and the rule’s in Analysis {#}, {#} and {#}. Real telescopes on the ground are also blurred by the moving air above them (“seeing”). Would that make the real smallest angle bigger or smaller than the demo’s?":
-  "La distancia entre las estrellas cambia en pasos de {#} año luz, así que tu distancia resuelta más pequeña puede desviarse hasta un paso. Para el espejo de {#} m, ¿qué fracción de tu lectura es un paso? ¿La incertidumbre es mayor para los espejos grandes o para los pequeños? Explica cómo se compara un paso con las diferencias entre tus ángulos y los de la regla en los Análisis {#}, {#} y {#}. Los telescopios reales en tierra también se emborronan por el aire en movimiento sobre ellos (la “turbulencia atmosférica”). ¿Eso haría el ángulo mínimo real mayor o menor que el de la demo?",
-"Prelab answers, the two table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las dos copias de la tabla, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Diameter of the mirror":
   "Diámetro del espejo",
 "Wavelength of the light":

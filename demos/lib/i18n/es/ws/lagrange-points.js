@@ -144,12 +144,12 @@ VDI18N.add('es', 'ws/lagrange-points', {
   "Explica por qué una partícula con \\(C\\) mayor que la \\(C\\) en L1 nunca puede cruzar de cerca de la Tierra a cerca de la Luna, aunque nada le bloquea el camino.",
 "A Lagrange point is often described as the place where the two gravities cancel. Find L1 for \\(\\mu = 10^{-3}\\) in your first table and set it beside the {#} \\(a\\) of Before the lab {#}: where did it land? Explain from the rotating frame why L1 is not where the pulls are equal, and why the same description fails at L4, where both masses pull the particle toward them.":
   "A menudo se describe un punto de Lagrange como el lugar donde las dos gravedades se cancelan. Encuentra L1 para \\(\\mu = 10^{-3}\\) en tu primera tabla y compáralo con los {#} \\(a\\) de Antes del laboratorio {#}: ¿dónde quedó? Explica desde el marco en rotación por qué L1 no está donde las atracciones son iguales, y por qué la misma descripción falla en L4, donde las dos masas atraen a la partícula hacia ellas.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo integrates the equations of motion numerically. Its own check is the drift of \\(C\\), which should stay exactly constant: read \\(\\lvert\\Delta C/C\\rvert\\) (the readout <strong>Drift since launch</strong> in the rail; the table has no column for it) for your last comet reading. How large is it compared with the changes in \\(C\\) you would need to explain any of the changes in the comet’s orbit? Give the standard errors of the slopes in Analysis {#} and {#} and say whether each slope agrees with its predicted value within them.":
-  "La demo integra numéricamente las ecuaciones de movimiento. Su propia comprobación es la deriva de \\(C\\), que debería mantenerse exactamente constante: lee \\(\\lvert\\Delta C/C\\rvert\\) (la lectura <strong>Deriva desde el lanzamiento</strong> en el panel; la tabla no tiene columna para ella) para tu última lectura del cometa. ¿Qué tan grande es comparada con los cambios en \\(C\\) que necesitarías para explicar cualquiera de los cambios en la órbita del cometa? Da los errores estándar de las pendientes de los Análisis {#} y {#} y di si cada pendiente concuerda con su valor predicho dentro de ellos.",
-"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Semimajor axis of the comet's orbit about the Sun":
   "Semieje mayor de la órbita del cometa alrededor del Sol",
 "Eccentricity of the comet's orbit about the Sun":

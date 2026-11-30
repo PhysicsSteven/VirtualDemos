@@ -119,13 +119,6 @@ At the end of each of Parts 2 and 3 press **Export to worksheet**, then **Clear*
 1. Why must the clap be in line with the two microphones for $$\Delta t = d/v$$ to hold?
 2. How did the race compare with your order in Before the lab 4, and did the densest material win? Use $$v = \sqrt{\text{stiffness}/\rho}$$ to explain why solids carry sound faster than gases, and what density alone gets wrong about the order.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-In Part 2, clap four more times at $$d = 1.00$$ m, so that you have five readings there, and record each. Report $$v$$ from the slope of your Part 2 graph with its uncertainty. From the five claps at $$d = 1.00$$ m, find the spread of $$\Delta t$$ in samples, and explain why using several spacings and the slope is better than one clap at one spacing. For Part 3, say whether $$v_{20}/v_{-10}$$ agrees with $$\sqrt{T_{20}/T_{-10}}$$ within its uncertainty. Each $$\Delta t$$ is a whole number of 20.8 μs samples, and the start of the count falls at a random point within a sample, so a single reading can be off by up to one sample. That is a larger fraction of $$\Delta t$$ at small $$d$$. The fit's slope uncertainty reflects this scatter. Distances are set to 0.01 m in the simulation. On a real bench add the measurement of $$d$$, the size of the microphones, the clap not being exactly in line, the trigger level of each channel and the air's humidity and temperature.
-
 ## What to hand in
 
-Prelab answers, the Data table copies for each part, the Wave table and the Race table, graphs with fits, your values of $$v$$ and their comparison with theory, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the Data table copies for each part, the Wave table and the Race table, graphs with fits, your values of $$v$$ and their comparison with theory, and answers to the questions. Identify simulated data.

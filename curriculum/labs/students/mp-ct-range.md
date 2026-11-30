@@ -94,10 +94,6 @@ No hazards in the virtual lab. A real CT scan gives the patient a dose of ionizi
 3. Graph the stoichiometric curve's RSP against $$H$$ for the soft tissues (adipose to skin) and fit a straight line (with an intercept). Give the slope per HU with its standard error: the change in the planned stopping power ratio for a 1 HU error in soft tissue.
 4. Fill in the last three columns of the third table: each slab's range shift (the range without the slab minus the range with it, in mm), its RSP measured (the range shift over the slab thickness) and the curve against measured, 100 (RSP from the curve / RSP measured − 1). Give each RSP measured an uncertainty from the 0.1 mm reading noise. Does the measured RSP depend on the slab thickness? Which mysteries sit off the curve by more than their uncertainty? Press Show the answer for each, and explain the largest miss from the tissue's composition.
 
-## Uncertainty
-
-The pixel noise (10 HU at 120 kV) averages down over each 490 pixel region to about 0.5 HU, so two scans differ by about a HU; compare the two 120 kV scans to see it. The slab's RSP has an uncertainty of 0.1 mm divided by the slab thickness. The fits use equal weights, so their standard errors come from the scatter of the points about the line. The tissues' compositions and I values are tabulated values with their own uncertainty, which the demo does not add.
-
 ## Questions
 
 1. Why does the stoichiometric method use the plastics only to learn the scanner, and not as points on the curve?
@@ -105,4 +101,4 @@ The pixel noise (10 HU at 120 kV) averages down over each 490 pixel region to ab
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs and fits, the curves' errors on the tissues, the mystery RSPs with uncertainties, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs and fits, the curves' errors on the tissues, the mystery RSPs, and answers to the questions. Identify simulated data.

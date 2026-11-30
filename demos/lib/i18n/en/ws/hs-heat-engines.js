@@ -88,8 +88,8 @@ VDI18N.add('en', 'ws/hs-heat-engines', [
 "For each refrigerator reading, compare the COP from the energies with \\(T_c/(T_h - T_c)\\). How does the COP change as the cold side gets colder?",
 "Look back at your guess in Before the lab {#}. What efficiencies did you find at {#} K and {#} K? Explain with \\(\\eta_\\mathrm{C} = 1 - T_c/T_h\\) why doubling \\(T_h\\) does not double the efficiency, and what would have to happen for the efficiency to reach {#} %.",
 "A freezer keeps its inside at {#} K in a kitchen at {#} K. From your results, why does the freezer use more electricity on a hot day, or when it is set colder?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.",
-"The demo gives energies to three or four significant figures, so the efficiencies and COPs you work out should match the formulas to about {#} %. Check that any difference is no bigger than that before you call it real. A real engine has friction and leaks heat, so it falls well short of these ideal values.",
-"Prelab answers, the three copies of the Data table and Table {#} with the calculated columns filled in, the graph of Analysis {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.",
+"Prelab answers, the three copies of the Data table and Table {#} with the calculated columns filled in, the graph of Analysis {#}, and answers to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.",
 "Heat Engine Cycles"
 ]);

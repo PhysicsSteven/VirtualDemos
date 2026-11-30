@@ -88,12 +88,14 @@ VDI18N.add('es', 'ws/radioactive-decay', {
   "Usa tu \\(\\lambda\\) para encontrar la actividad de los {#} núcleos al inicio, en decaimientos por día. Compruébala con el número que decayó en los primeros {#} d.",
 "Find the mean of the ages at decay of the nuclei you followed, and compare with the mean life \\(\\tau = 1/\\lambda\\).":
   "Encuentra la media de las edades al decaer de los núcleos que seguiste, y compárala con la vida promedio \\(\\tau = 1/\\lambda\\).",
-"Use the standard error of the slope to give \\(T_{1/2}\\) with its uncertainty for both sample sizes. These counts all come from one sample, so each count depends on the ones before it: the standard error of the fit understates the real uncertainty, and your \\(T_{1/2}\\) may sit several standard errors from the accepted value. Compare the two relative uncertainties. Does their ratio match the \\(1/\\sqrt{N_0}\\) you would expect?":
-  "Usa el error estándar de la pendiente para dar \\(T_{1/2}\\) con su incertidumbre para ambos tamaños de muestra. Todos estos conteos vienen de una sola muestra, así que cada conteo depende de los anteriores: el error estándar del ajuste subestima la incertidumbre real, y tu \\(T_{1/2}\\) puede quedar a varios errores estándar del valor aceptado. Compara las dos incertidumbres relativas. ¿Su razón concuerda con el \\(1/\\sqrt{N_0}\\) que esperarías?",
 "Take your coin flip counts and work out, for each of steps {#} to {#}, the share of the nuclei present at the start of the step that decayed during it. Were the survivors of three steps any more or less likely to decay than fresh nuclei, as Before the lab {#} asked? Explain what you found from what sets a nucleus’s chance of decaying, and show how it leads to the exponential law.":
   "Toma tus cuentas de volados y calcula, para cada uno de los pasos {#} a {#}, la fracción de los núcleos presentes al inicio del paso que decayó durante él. ¿Los sobrevivientes de tres pasos eran más o menos propensos a decaer que los núcleos nuevos, como preguntó Antes del laboratorio {#}? Explica lo que encontraste a partir de lo que fija la probabilidad de decaer de un núcleo, y muestra cómo lleva a la ley exponencial.",
-"Prelab answers, the table copies with their graphs, your values of \\(\\lambda\\) and \\(T_{1/2}\\) with uncertainties, the ages of the nuclei you followed, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas, tus valores de \\(\\lambda\\) y \\(T_{1/2}\\) con incertidumbres, las edades de los núcleos que seguiste, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs, your values of \\(\\lambda\\) and \\(T_{1/2}\\), the ages of the nuclei you followed, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de las tablas con sus gráficas, tus valores de \\(\\lambda\\) y \\(T_{1/2}\\), las edades de los núcleos que seguiste, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Number of parents left":
   "Número de núcleos madre restantes",
 "Starting number of parents":

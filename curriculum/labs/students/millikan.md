@@ -124,13 +124,6 @@ The $$q$$ column is the size of each charge, without its sign.
 3. Tick **Work out r and q with plain Stokes drag (no slip correction)** in Lab and read drop 1's $$q$$ again. By what percentage does it change? Would the charges of all your drops still bunch at whole numbers of one value? Would that value be $$e$$?
 4. Does your data show that charge is quantized? Could all your charges also be whole numbers of $$e/2$$ or $$e/3$$? What would you need to rule that out (think of the ionizing source, which changes a drop's charge by a small amount at a time)?
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Each time carries the Brownian jiggle of the drop. Estimate how far a drop of radius 0.5 µm wanders by Brownian motion in 25 s (about $$\sqrt{2Dt}$$, with $$D = 2.7\times10^{-11}$$ m²/s for this drop), and what percentage of the 1.00 mm timing distance that is. How does that compare with the scatter of your $$q/n$$ values? Which drops would you time more often to improve your $$e$$, and why? Give your value of $$e$$ with its standard error (the standard deviation of the $$q/n$$ values divided by the square root of the number of drops), and say how many standard errors it is from the accepted value $$e = 1.602176634\times10^{-19}$$ C. For the fit in Analysis 4, give the slope with its uncertainty, and say whether the intercept is zero within its uncertainty.
-
 ## What to hand in
 
-Your answers to Before the lab, the Data table with its graph and fit, Analysis 1 worked by hand with units, your value of $$e$$, and answers to the questions (and to Uncertainty, if assigned). Say that your data came from the simulated apparatus.
+Your answers to Before the lab, the Data table with its graph and fit, Analysis 1 worked by hand with units, your value of $$e$$, and answers to the questions. Say that your data came from the simulated apparatus.

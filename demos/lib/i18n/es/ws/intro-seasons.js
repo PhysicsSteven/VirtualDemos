@@ -86,12 +86,12 @@ VDI18N.add('es', 'ws/intro-seasons', {
   "El día más largo en Ruston es en junio, pero el clima más caluroso suele llegar en julio y agosto. La demo muestra la luz solar, no la temperatura. ¿Qué podría explicar el retraso?",
 "Shine a flashlight straight down on a sheet of paper, then tilt the paper. Use what happens to the bright spot to explain why a low Sun warms the ground less than a high Sun.":
   "Ilumina una hoja de papel con una linterna desde justo arriba, y luego inclina el papel. Usa lo que le pasa a la mancha brillante para explicar por qué un Sol bajo calienta el suelo menos que un Sol alto.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes its readouts from the geometry of the orbit and the tilt, so a repeated reading gives exactly the same numbers. The uncertainty is in what the model leaves out. Name one thing about the real Earth (its air, clouds, oceans or the size of the Sun’s disk) that the demo does not include, and say whether it would make the real day longer or shorter, or the sunlight at the ground stronger or weaker.":
-  "La demo calcula sus lecturas a partir de la geometría de la órbita y de la inclinación, así que una lectura repetida da exactamente los mismos números. La incertidumbre está en lo que el modelo deja fuera. Nombra algo de la Tierra real (su aire, sus nubes, sus océanos o el tamaño del disco del Sol) que la demo no incluye, y di si haría el día real más largo o más corto, o la luz solar en el suelo más intensa o más débil.",
-"Prelab answers, the three table copies, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las tres copias de la tabla, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three table copies, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tres copias de la tabla, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Reasons for Seasons":
   "Las causas de las estaciones",
 "<a>Virtual Physics Demos</a>":

@@ -89,14 +89,10 @@ Table 2. Magnets in a row.
 4. Describe your twenty results for the same atom. What does the first measurement do to the state?
 5. Predict the fractions for every row of Table 2 and compare with your counts.
 
-## Uncertainty
-
-For each tilted magnet reading, find $$\sqrt{P(1-P)/N}$$ with P = cos²(angle/2). How many of your fractions lie within one of these of the prediction, and how many within two? Compare with what you would expect.
-
 ## Questions
 
 1. Table 2 holds the answer to Before the lab 4 in its z, x (both), z row. How did your choice compare? In the z, x, z rows, putting in the x magnet lets some atoms reach the down counter that could not reach it before. How can adding a filter let more of something through, and why does keeping both x beams not bring back the all up result of the "z then z" row?
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs, the twenty results for the same atom, the predicted and measured fractions for Table 2, the uncertainty count, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs, the twenty results for the same atom, the predicted and measured fractions for Table 2, and answers to the questions. Identify simulated data.

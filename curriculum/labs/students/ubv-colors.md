@@ -97,13 +97,6 @@ No hazards in the virtual lab.
 3. Why do astronomers measure a color index instead of the peak wavelength of each star's spectrum?
 4. Your Part 1 readings include both doublings of Before the lab 5. How much did B − V change in each, and how much does the cool limit formula, with your slope from Analysis 2, give for the hot one? Use the Rayleigh–Jeans limit, $$B_\lambda \propto T/\lambda^4$$, to explain what you found, and why a color index cannot tell a 30,000 K star from a 50,000 K star.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The demo computes an ideal blackbody exactly, so repeated readings agree. A measured B − V is usually good to about 0.01 magnitude. Use the slope from Analysis 2 to find how big a temperature error 0.01 in B − V gives near 3000 K. Give the slope from Analysis 2, and the temperature it gives, with their standard errors.
-
 ## What to hand in
 
-Prelab answers, the data tables, the graphs with their fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the data tables, the graphs with their fits, the answers to the analysis section and to the questions. Identify simulated data.

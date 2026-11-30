@@ -133,10 +133,6 @@ No hazards in the virtual lab. In a real treatment room, nobody stays in the roo
 5. Fill in the Spot shift and gamma table from Part 4. At each criterion, find the largest shift that still passes 95 %. Why do the criteria differ, and why do the failing points sit on the edges of the field?
 6. Compare the passing rates for the +3 mm range error at 11 cm and at 14.2 cm. Explain from the shape of the spread out peak. What does this say about where to measure, and about what gamma analysis in one plane can miss? Look too at the reading with spots 20 % larger: which QA, daily or patient, catches that fault, and why does the other miss it?
 
-## Uncertainty
-
-Each daily reading carries the reading noise you measured in Analysis 1; quote QA results to that precision. The fits in Analyses 3 and 4 use equal weights, so their standard errors come from the scatter of the points about the line; carry them into $$p$$ and into the predicted crossing day (for the crossing day, the slope's uncertainty usually dominates). The passing rates count points: with about 150 points above the threshold, one point is about 0.7 %. The spot sizes in air are another machine's, and the noise levels and day to day variation are the demo's choices, so compare patterns, not absolute numbers, with a real machine.
-
 ## Questions
 
 1. The plan is computed on a 1 mm grid, but each chamber averages the dose over a face 4.5 mm across. Where in the field does that averaging matter, and in which direction does it push the measured dose?
@@ -144,4 +140,4 @@ Each daily reading carries the reading noise you measured in Analysis 1; quote Q
 
 ## What to hand in
 
-Prelab answers, the tables with their graphs and fits, the noise levels, the Bragg–Kleeman exponent, the drift rate and predicted crossing day with uncertainties, the gamma passing rates with your conclusions, and answers to the questions. Identify simulated data.
+Prelab answers, the tables with their graphs and fits, the noise levels, the Bragg–Kleeman exponent, the drift rate and predicted crossing day, the gamma passing rates with your conclusions, and answers to the questions. Identify simulated data.

@@ -164,14 +164,16 @@ VDI18N.add('es', 'ws/bose-einstein-condensation', {
   "Grafica \\(N_0/N\\) (vertical, en %) en función de \\(T^2\\) (horizontal) para la primera copia de la Tabla {#} ({#} átomos, de {#} a {#} nK) y ajusta una línea recta. A partir de la ordenada al origen y la pendiente, encuentra la temperatura a la que la recta llega a cero, tu \\(T_c\\) medida. Compara con la lectura \\(T_c\\) y con la ordenada al origen de {#} %.",
 "Do the same for the {#} atom cloud (second copy of Table {#}). By what factor do the two measured \\(T_c\\) values differ, and what does the formula predict for four times as many atoms?":
   "Haz lo mismo con la nube de {#} átomos (segunda copia de la Tabla {#}). ¿Por qué factor difieren los dos valores medidos de \\(T_c\\), y qué predice la fórmula para cuatro veces más átomos?",
-"The demo has no noise: every reading is an exact average, rounded as the readouts show it. So the residuals of the \\(\\lambda_T^2\\) fit show only rounding. Estimate the uncertainty of that slope from the fit, carry it through to the mass, and say whether your mass agrees with {#} u within it.":
-  "El demo no tiene ruido: cada lectura es un promedio exacto, redondeado como lo muestran las lecturas. Así que los residuos del ajuste de \\(\\lambda_T^2\\) muestran solo el redondeo. Estima la incertidumbre de esa pendiente a partir del ajuste, propágala hasta la masa y di si tu masa concuerda con {#} u dentro de ella.",
 "The electrons in a metal (Vol. {#}, §{#}) are packed so closely that their de Broglie waves overlap strongly even at room temperature, yet they do not all drop into one state. Why not?":
   "Los electrones de un metal (Vol. {#}, §{#}) están tan juntos que sus ondas de de Broglie se traslapan mucho incluso a temperatura ambiente, y aun así no caen todos a un mismo estado. ¿Por qué no?",
 "Before the lab {#} asked what share of {#} atoms sits in the ground state at {#} nK. Read it from your {#} nK row in the first copy of Table {#}, with the overlap \\(N\\lambda_T^2/L^2\\) on the same row. Why does comparing \\(k_B T\\) with the gap to the first excited level not decide the share? Explain with \\(\\langle n \\rangle\\) and the overlap.":
   "Antes del laboratorio {#} preguntó qué fracción de {#} átomos está en el estado base a {#} nK. Léela de tu fila de {#} nK en la primera copia de la Tabla {#}, con el traslape \\(N\\lambda_T^2/L^2\\) en la misma fila. ¿Por qué comparar \\(k_B T\\) con la brecha al primer nivel excitado no decide la fracción? Explica con \\(\\langle n \\rangle\\) y el traslape.",
 "Prelab answers, both tables with their computed columns, the \\(\\lambda_T^2\\) graph and fit with your mass, the trap graphs and fits with your measured \\(T_c\\) values, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, ambas tablas con sus columnas calculadas, la gráfica y el ajuste de \\(\\lambda_T^2\\) con tu masa, las gráficas y los ajustes de la trampa con tus valores medidos de \\(T_c\\), y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "<a>Virtual Physics Demos</a>":
   "<a>Demos virtuales de física</a>",
 "How should the touch temperature change if you double the number of atoms? If you double the box side? If you use sodium {#} ({#} u) instead of rubidium?":

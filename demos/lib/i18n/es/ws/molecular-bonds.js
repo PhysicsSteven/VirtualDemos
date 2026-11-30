@@ -78,14 +78,16 @@ VDI18N.add('es', 'ws/molecular-bonds', {
   "Grafica \\(U\\) en función de \\(r\\) para el H₂. Encuentra \\(r_e\\) y \\(D_e\\). Compara \\(r_e\\) con los {#} nm de la §{#}. Los {#} eV que se citan ahí están cerca de la energía para romper el enlace, que parte del nivel vibracional más bajo, no del fondo del pozo, así que espera que tu profundidad del pozo \\(D_e\\) salga mayor. La energía de disociación medida es \\(D_0 = 4.478\\) eV; ¿qué energía de punto cero implica eso?",
 "Compare the bond length and well depth of H₂ and HCl from your readings. Is the shorter bond the stronger one?":
   "Compara la longitud de enlace y la profundidad del pozo del H₂ y del HCl a partir de tus lecturas. ¿Es el enlace más corto el más fuerte?",
-"Your separations are set to {#} nm and the energies are shown to {#} eV. Estimate how well you located each minimum: how much does the energy change between readings {#} nm either side of it? Use this to give an uncertainty for each \\(r_0\\) or \\(r_e\\), and for the depths.":
-  "Tus separaciones se fijan con precisión de {#} nm y las energías se muestran con precisión de {#} eV. Estima qué tan bien ubicaste cada mínimo: ¿cuánto cambia la energía entre lecturas a {#} nm a cada lado? Usa esto para dar una incertidumbre para cada \\(r_0\\) o \\(r_e\\), y para las profundidades.",
 "The repulsion in the demo is a model (\\(A/r^n\\)). Which of your measurements depend on the model, and which would any reasonable repulsion give?":
   "La repulsión en la demo es un modelo (\\(A/r^n\\)). ¿Cuáles de tus mediciones dependen del modelo, y cuáles daría cualquier repulsión razonable?",
 "Set your well depths for NaCl and H₂ beside your choice in Before the lab {#}, and explain the comparison: what does it cost to make the ions, and why does the NaCl minimum sit so much farther out than the H₂ minimum?":
   "Compara las profundidades de pozo que obtuviste para NaCl y H₂ con tu elección en Antes del laboratorio {#}, y explica la comparación: ¿cuánto cuesta formar los iones, y por qué el mínimo del NaCl queda mucho más lejos que el mínimo del H₂?",
 "Prelab answers, the table copies with the \\(1/r\\) column, the graphs, your values of \\(r_0\\), \\(D\\), \\(r_e\\) and \\(D_e\\) compared with the book, the comparison of H₂ and HCl, and answers to the questions. Identify simulated data.":
   "Respuestas del prelaboratorio, las copias de la tabla con la columna \\(1/r\\), las gráficas, tus valores de \\(r_0\\), \\(D\\), \\(r_e\\) y \\(D_e\\) comparados con el libro, la comparación del H₂ y el HCl, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Strength of the model repulsion":
   "Intensidad de la repulsión del modelo",
 "Dissociation energy of the ionic bond":

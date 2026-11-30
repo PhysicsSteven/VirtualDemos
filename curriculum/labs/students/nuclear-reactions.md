@@ -74,10 +74,6 @@ The last two columns are yours: work out $$Q$$ from the masses, and the gain in 
 4. The three splits of ²³⁵U release different energies. Find their average and compare it with the 200 MeV per fission used in OpenStax Example 10.10.
 5. For the ²³⁹Pu decay, the detector shows how the energy is shared between the α particle and the ²³⁵U nucleus. Show that momentum conservation predicts the α particle's share, $$m_U/(m_U + m_\alpha)$$.
 
-## Uncertainty
-
-The masses are shown to $$10^{-7}$$ u. How large an uncertainty does that give in $$Q$$? Your threshold is bracketed by two readings 0.01 MeV apart. Is the difference between your measured threshold and the formula larger than these uncertainties?
-
 ## Questions
 
 1. The threshold of Rutherford's reaction is about 1.5 MeV, but the Coulomb barrier between an α particle and a nitrogen nucleus is about 4.2 MeV. Why did Rutherford's 7.69 MeV α particles make the reaction go readily, while α particles just above the threshold would hardly ever do so? Why does a neutron face no such barrier?

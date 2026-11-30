@@ -94,12 +94,12 @@ VDI18N.add('es', 'ws/x-ray-diffraction', {
   "En la Parte {#}, en órdenes altos el pico Kβ de un orden cae entre los picos Kα de otros dos. ¿Cómo distinguiste qué pico era cuál?",
 "From your Part {#} and Part {#} tables, give the first order Kα angle and the number of Kα peaks on NaCl and on LiF. Did LiF do what you expected in Before the lab {#}? Use Bragg’s law to explain how the spacing of the planes sets the angles and the number of orders for the same wavelength.":
   "A partir de tus tablas de la Parte {#} y de la Parte {#}, da el ángulo del Kα de primer orden y el número de picos Kα en NaCl y en LiF. ¿Hizo el LiF lo que esperabas en Antes del laboratorio {#}? Usa la ley de Bragg para explicar cómo el espaciamiento de los planos determina los ángulos y el número de órdenes para la misma longitud de onda.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The crystal angle is set in steps of {#}°, and each peak is about {#}° wide. Estimate how well you can find the top of a peak, and propagate that into \\(\\sin\\theta\\) for a low order and a high order peak. Which orders give the wavelength most precisely, and why? Use the standard error of the slope to give each wavelength and \\(d\\) with an uncertainty.":
-  "El ángulo del cristal se fija en pasos de {#}°, y cada pico mide unos {#}° de ancho. Estima qué tan bien puedes encontrar la cima de un pico, y propágalo a \\(\\sin\\theta\\) para un pico de orden bajo y uno de orden alto. ¿Qué órdenes dan la longitud de onda con más precisión, y por qué? Usa el error estándar de la pendiente para dar cada longitud de onda y \\(d\\) con una incertidumbre.",
-"Prelab answers, the three table copies with their graphs and fits, the wavelengths of copper Kα and molybdenum Kα and the spacing of LiF with their comparisons, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, las longitudes de onda de Kα del cobre y de Kα del molibdeno y el espaciado del LiF con sus comparaciones, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three table copies with their graphs and fits, the wavelengths of copper Kα and molybdenum Kα and the spacing of LiF with their comparisons, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla con sus gráficas y ajustes, las longitudes de onda de Kα del cobre y de Kα del molibdeno y el espaciado del LiF con sus comparaciones, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Atomic number of the anode metal":
   "Número atómico del metal del ánodo",
 "Spacing of the crystal planes":

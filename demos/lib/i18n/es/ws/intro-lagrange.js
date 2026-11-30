@@ -108,12 +108,12 @@ VDI18N.add('es', 'ws/intro-lagrange', {
   "La nave Lucy, lanzada en {#}, visitará varios de los troyanos de Júpiter. ¿Por qué creen los astrónomos que estos asteroides podrían ser restos de la época en que se formaron los planetas?",
 "In your Sun–Earth reading from Part {#}, the L1 distance from the smaller body is how far L1 is from Earth, in Sun to Earth separations. The Sun’s and Earth’s pulls are equal and opposite {#} separations (about {#} km) from Earth. Which of the three places in Before the lab {#} is L1? Using Keeping pace in the Background, explain why an object that keeps pace with Earth at L1 cannot be where the two pulls cancel.":
   "En tu lectura Sol–Tierra de la Parte {#}, la distancia de L1 al cuerpo menor es qué tan lejos está L1 de la Tierra, en separaciones Sol–Tierra. Las atracciones del Sol y de la Tierra son iguales y opuestas a {#} separaciones (unos {#} km) de la Tierra. ¿Cuál de los tres lugares de Antes del laboratorio {#} es L1? Usando Mantener el paso del Fondo, explica por qué un objeto que mantiene el paso con la Tierra en L1 no puede estar donde las dos atracciones se cancelan.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo computes the Lagrange points exactly for its model, so the readings repeat. Name two ways the real Sun, Earth and Moon differ from the model, and say which spacecraft or asteroid each would affect.":
-  "La demo calcula los puntos de Lagrange exactamente para su modelo, así que las lecturas se repiten. Nombra dos maneras en que el Sol, la Tierra y la Luna reales difieren del modelo, y di qué nave o asteroide afectaría cada una.",
-"Prelab answers, the two copies of the Data table with the notes from Part {#}, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las dos copias de la tabla de datos con las notas de la Parte {#}, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two copies of the Data table with the notes from Part {#}, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las dos copias de la tabla de datos con las notas de la Parte {#}, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Lagrange Points":
   "Puntos de Lagrange",
 "<a>Virtual Physics Demos</a>":

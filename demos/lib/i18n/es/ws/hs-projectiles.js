@@ -102,12 +102,12 @@ VDI18N.add('es', 'ws/hs-projectiles', {
   "Revisa tu predicción de Antes del laboratorio {#}. ¿Qué tiempos de vuelo tuvieron los tiros a {#} m/s y a {#} m/s? Usa los movimientos separados, lateral y de subida y bajada, para explicar el resultado: ¿qué cambia la rapidez lateral y qué no cambia?",
 "A soccer player can kick at {#}° or at {#}° and get the same range. Which kick stays in the air longer? Use your Part {#} shots (the Shots list gives T) or the formulas to explain why a goalkeeper might prefer one of them.":
   "Un futbolista puede patear a {#}° o a {#}° y lograr el mismo alcance. ¿Qué patada se queda más tiempo en el aire? Usa tus tiros de la Parte {#} (la lista de Tiros da T) o las fórmulas para explicar por qué un portero podría preferir una de ellas.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo gives positions and ranges to {#} cm and times to {#} s, so a slope from several points is good to about three significant figures. A difference between your \\(g\\) and {#} m/s² smaller than that rounding is not a real difference. Give the slope in Analysis {#} and your \\(g\\) with their uncertainties, and say whether your \\(g\\) agrees with {#} m/s² within them. With air resistance on, the results would change: a real ball would fall short of these ranges.":
-  "La demo da las posiciones y los alcances al {#} cm y los tiempos a {#} s, así que una pendiente de varios puntos vale hasta unas tres cifras significativas. Una diferencia entre tu \\(g\\) y {#} m/s² menor que ese redondeo no es una diferencia real. Da la pendiente del Análisis {#} y tu \\(g\\) con sus incertidumbres, y di si tu \\(g\\) coincide con {#} m/s² dentro de ellas. Con resistencia del aire los resultados cambiarían: una pelota real se quedaría corta de estos alcances.",
-"Prelab answers, the three copies of the Data table with the last two columns filled in for Part {#}, the flight times from Part {#}, the four graphs, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres copias de la tabla de Datos con las últimas dos columnas llenas para la Parte {#}, los tiempos de vuelo de la Parte {#}, las cuatro gráficas y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the three copies of the Data table with the last two columns filled in for Part {#}, the flight times from Part {#}, the four graphs, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres copias de la tabla de Datos con las últimas dos columnas llenas para la Parte {#}, los tiempos de vuelo de la Parte {#}, las cuatro gráficas y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Projectile Range":
   "Alcance de proyectiles"
 });

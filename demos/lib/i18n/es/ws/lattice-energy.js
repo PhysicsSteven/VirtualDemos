@@ -116,16 +116,18 @@ VDI18N.add('es', 'ws/lattice-energy', {
   "Calcula \\(U\\) con el modelo para NaCl, KCl y CsCl, y encuentra la diferencia porcentual con la tabla para cada uno.",
 "Do the three salts with the CsCl structure fall on the same line as the others? Should they?":
   "¿Caen las tres sales con la estructura del CsCl sobre la misma recta que las demás? ¿Deberían?",
-"Use the standard error of the slope from Analysis {#} to give \\(\\alpha\\) with its uncertainty. Is the difference from {#} larger than that? The model leaves out the weak van der Waals attraction between the ions and their zero point vibration. Which way would each change the lattice energy, and so which way would each bias your value of \\(\\alpha\\)?":
-  "Usa el error estándar de la pendiente del Análisis {#} para dar \\(\\alpha\\) con su incertidumbre. ¿Es la diferencia con {#} mayor que eso? El modelo omite la débil atracción de van der Waals entre los iones y su vibración de punto cero. ¿En qué sentido cambiaría cada una la energía de red, y por lo tanto en qué sentido sesgaría cada una tu valor de \\(\\alpha\\)?",
 "The repulsion changes the lattice energy only by the factor \\(1 - 1/n\\). By what percentage would the NaCl result change if \\(n\\) were {#} instead of {#}?":
   "La repulsión cambia la energía de red solo por el factor \\(1 - 1/n\\). ¿En qué porcentaje cambiaría el resultado del NaCl si \\(n\\) fuera {#} en lugar de {#}?",
 "The book’s Example {#} finds \\(r_0\\) from the density of NaCl, {#} g/cm³, and its molar mass, {#} g/mol. Show that \\(r_0 = (M/2N_A\\rho)^{1/3}\\) gives about {#} nm, and explain the factor of {#}.":
   "El Ejemplo {#} del libro encuentra \\(r_0\\) a partir de la densidad del NaCl, {#} g/cm³, y de su masa molar, {#} g/mol. Muestra que \\(r_0 = (M/2N_A\\rho)^{1/3}\\) da cerca de {#} nm, y explica el factor de {#}.",
 "Twelve shells later, how did your guess in Before the lab {#} hold up? Use the net charge each shell carries, and the way the number of ions in a shell grows with its distance, to explain why adding by shells fails while adding by neutral cubes settles on {#}.":
   "Doce capas después, ¿cómo resistió tu estimación de Antes del laboratorio {#}? Usa la carga neta que lleva cada capa, y la manera en que el número de iones de una capa crece con su distancia, para explicar por qué sumar por capas falla mientras que sumar por cubos neutros se asienta en {#}.",
-"Prelab answers, both tables with their graphs, the fitted slope and your value of \\(\\alpha\\) with its uncertainty, the model energies and their differences from the table, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, ambas tablas con sus gráficas, la pendiente ajustada y tu valor de \\(\\alpha\\) con su incertidumbre, las energías del modelo y sus diferencias con la tabla, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, both tables with their graphs, the fitted slope and your value of \\(\\alpha\\), the model energies and their differences from the table, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, ambas tablas con sus gráficas, la pendiente ajustada y tu valor de \\(\\alpha\\), las energías del modelo y sus diferencias con la tabla, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Lattice energy of one ion pair":
   "Energía de red de un par de iones",
 "{#} eV per pair = {#} kJ/mol":

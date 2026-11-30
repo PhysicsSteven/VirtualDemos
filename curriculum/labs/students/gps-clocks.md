@@ -87,15 +87,6 @@ Open Lab and tick Blind for the orbit scan and the ground clock at rest scan, so
 1. GPS satellite clocks are built to tick at 10.22999999543 MHz on the ground so that in orbit they tick at 10.23 MHz as seen from Earth. Find the fractional offset and compare it with the net fractional rate difference from your GPS reading.
 2. In your orbit scan, what were the Gravity part, Speed part and Net gain for the space station and for GPS? Does each clock gain or lose, as you said in Before the lab 4? Using the two parts of each reading, explain why.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-The gains are recorded to six significant figures and the radii are exact settings, so the scatter about your fits is only rounding; use the standard error of each slope. The straight lines in the Background drop terms of order $$(GM/Rc^2)^2$$, about 5 × 10⁻¹⁹, far below what the readouts show. The real GPS system has to allow for what the model leaves out: say which of Earth's flattening, the satellites' slightly eccentric orbits, or the Sun and Moon you expect to matter, and why.
-
-Give $$GM/c^2$$ from your fit with its uncertainty, using the standard error of the slope.
-
 ## What to hand in
 
-Prelab answers, the three table copies with their graphs and fits, $$GM/c^2$$, the radius where the effects cancel, the one day drift, the tower comparison and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three table copies with their graphs and fits, $$GM/c^2$$, the radius where the effects cancel, the one day drift, the tower comparison and answers to the questions. Identify simulated data.

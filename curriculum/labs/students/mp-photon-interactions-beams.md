@@ -82,10 +82,6 @@ The buildup $$B$$ is the broad beam $$K/K_0$$ divided by $$e^{-\mu t}$$ with the
 3. A water shield for ¹³⁷Cs is designed with the narrow beam law to transmit 10 % of the kerma. What thickness does that give? Using your water readings, by what factor would the real broad beam kerma behind it exceed the design? Graph ln $$(K/K_0)$$ against $$t$$ and extend a line through your last three points to estimate the thickness that really brings the kerma down to 10 %. Why is that estimate uncertain?
 4. From the 80 kVp readings, graph HVL₁ against the aluminum filtration. How do HVL₁, $$h$$ and the mean energy change as filtration is added? Explain with your answer to Before the lab question 2.
 
-## Uncertainty
-
-The narrow and broad beam values come from counting simulated photons, so they scatter from run to run. For the narrow beam, $$T$$ is a binomial proportion: show that its standard error should be $$\sqrt{T(1-T)/N}$$ and compare that with the standard error the demo gives for one of your readings. Say whether it agrees with $$e^{-\mu t}$$. Finally, say how many photons you would need to measure $$B$$ at 30 cm of water to 0.5 %.
-
 ## Questions
 
 1. At megavoltage energies Compton scattering wins in every material, so $$\mu/\rho$$ is nearly the same for all of them and only the mass in the way counts; concrete is therefore the usual material for the walls of a treatment room. Using the buildup factors you measured, say what a designer must add to a thickness found from the narrow beam law, and why.
@@ -94,4 +90,4 @@ The narrow and broad beam values come from counting simulated photons, so they s
 
 ## What to hand in
 
-Prelab answers, every Data table with its graphs, the answers to the analysis and uncertainty sections, and answers to the questions. Identify simulated data.
+Prelab answers, every Data table with its graphs, the answers to the analysis, and answers to the questions. Identify simulated data.

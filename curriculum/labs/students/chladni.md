@@ -109,13 +109,6 @@ Keep the mode identity and driver position with every comparison.
 1. Why should nodal patterns not be used as direct maps of stress?
 2. Doubling the thickness doubles the mass of every square centimeter of plate. Using your point force readings at 1.00 and 2.00 mm, say whether the mode's frequency went the way you chose in Before the lab 2. Explain the result by comparing how the plate's stiffness and its mass change with thickness.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Frequency tuning resolution, finite resonance width and ambiguous mode identification limit precision. A change in sand pattern is not automatically a new normal mode. Real plates also have uncertain thickness, support conditions and material constants. Treat simulated readings as model results rather than physical measurements.
-
 ## What to hand in
 
-Prelab answers, a resonance table with sketches, the thickness comparison, the Drumhead table, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, a resonance table with sketches, the thickness comparison, the Drumhead table, and answers to the questions. Identify simulated data.

@@ -106,12 +106,12 @@ VDI18N.add('es', 'ws/van-de-graaff', {
   "Una persona de pie sobre un banco aislante toca el domo mientras se carga. ¿Por qué se le para el cabello?",
 "Set the {#} μA row of Part {#} beside the {#} μA row. What happened to the highest voltage and to the time to spark, and how does that fit your answer to Before the lab {#}? Use the breakdown field of air to explain what the belt current changes and what it does not.":
   "Pon la fila de {#} μA de la Parte {#} junto a la fila de {#} μA. ¿Qué pasó con el mayor voltaje y con el tiempo hasta la chispa, y cómo concuerda eso con tu respuesta a Antes del laboratorio {#}? Usa el campo de ruptura del aire para explicar qué cambia la corriente de la banda y qué no cambia.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The model is exact, so Parts {#} and {#} have no scatter. In Part {#} the count is a whole number and the run starts with an empty dome, so the time per spark from a count over {#} s is uncertain by up to one spark in the count. On a real generator, the breakdown field depends on humidity, pressure and the smoothness of the dome; charge leaks away through damp air and the column, so the dome may never reach \\(E_b R\\); and the dome is not far from other objects, which changes its capacitance.":
-  "El modelo es exacto, así que las Partes {#} y {#} no tienen dispersión. En la Parte {#} la cuenta es un número entero y la corrida empieza con el domo vacío, así que el tiempo por chispa a partir de una cuenta en {#} s tiene una incertidumbre de hasta una chispa en la cuenta. En un generador real, el campo de ruptura depende de la humedad, la presión y lo liso del domo; la carga se escapa por el aire húmedo y por la columna, así que el domo puede no llegar nunca a \\(E_b R\\); y el domo no está lejos de otros objetos, lo que cambia su capacitancia.",
-"Prelab answers, a Data table copy for each part, the graphs and fits, your breakdown field, \\(\\varepsilon_0\\) and time per spark, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, una copia de la tabla de Datos para cada parte, las gráficas y los ajustes, tu campo de ruptura, \\(\\varepsilon_0\\) y tiempo por chispa, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part, the graphs and fits, your breakdown field, \\(\\varepsilon_0\\) and time per spark, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, una copia de la tabla de Datos para cada parte, las gráficas y los ajustes, tu campo de ruptura, \\(\\varepsilon_0\\) y tiempo por chispa, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Capacitance of the dome":
   "Capacitancia del domo",
 "Field just outside the dome":

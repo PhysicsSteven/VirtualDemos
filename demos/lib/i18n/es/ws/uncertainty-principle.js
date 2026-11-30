@@ -98,8 +98,6 @@ VDI18N.add('es', 'ws/uncertainty-principle', {
   "¿Cambia Δp al esparcirse el paquete?",
 "Describe what Measure x did to the packet. Compare Δx and Δp just after the measurement with their values before it.":
   "Describe lo que Medir x le hizo al paquete. Compara Δx y Δp justo después de la medición con sus valores antes de ella.",
-"The demo computes Δx and Δp from ψ on a {#} pm grid. Its momentum comes from differences between neighboring points (a fourth order formula, so the grid error is about (k dx)⁴/{#}, a few parts in {#}⁵ here); compare your Δp at launch with \\(\\hbar c/2\\sigma\\) and say how large the remaining difference is. The grid also slows the spreading a little: on it the packet’s spread of speeds comes out about {#} % low, so expect your \\(\\Delta x^2\\) slope about {#} % below \\((\\hbar/2m\\sigma)^2\\) and \\(\\hbar^2/2m\\) about {#} % low. Say also why recording too late, once the packet reaches the absorbing edge, would spoil Δx.":
-  "La demo calcula Δx y Δp a partir de ψ en una cuadrícula de {#} pm. Su momento viene de diferencias entre puntos vecinos (una fórmula de cuarto orden, así que el error de la cuadrícula es de unos (k dx)⁴/{#}, unas pocas partes en {#}⁵ aquí); compara tu Δp al lanzarlo con \\(\\hbar c/2\\sigma\\) y di qué tan grande es la diferencia que queda. La cuadrícula también frena un poco la dispersión: en ella, la dispersión de velocidades del paquete sale alrededor de {#} % baja, así que espera que tu pendiente de \\(\\Delta x^2\\) quede alrededor de {#} % por debajo de \\((\\hbar/2m\\sigma)^2\\) y que \\(\\hbar^2/2m\\) salga alrededor de {#} % baja. Di también por qué registrar demasiado tarde, una vez que el paquete llega al borde absorbente, arruinaría Δx.",
 "If you know an electron’s position to within {#} nm, how well can you know its momentum, in eV/c? What spread of kinetic energy does that suggest for an electron in an atom?":
   "Si conoces la posición de un electrón con una precisión de {#} nm, ¿qué tan bien puedes conocer su momento, en eV/c? ¿Qué dispersión de energía cinética sugiere eso para un electrón en un átomo?",
 "A grain of dust of mass \\(10^{-15}\\) kg is located to within {#} μm. How long would its position spread take to double? Why don’t we see quantum spreading of everyday objects?":
@@ -108,8 +106,12 @@ VDI18N.add('es', 'ws/uncertainty-principle', {
   "Después de Medir x, el paquete es estrecho de nuevo. ¿El momento del electrón se volvió más o menos incierto? ¿Qué dice eso sobre medir la posición con precisión?",
 "Set your guess in Before the lab {#} beside your spreading run: what were Δx, Δp and their product at {#} fs and at {#} fs? Explain what Δp did for this free electron, and whether the change in the product squares with the uncertainty principle. Use Δp to explain, too, why a narrower packet spreads faster.":
   "Pon tu estimación de Antes del laboratorio {#} junto a tu corrida de esparcimiento: ¿cuáles fueron Δx, Δp y su producto a {#} fs y a {#} fs? Explica qué hizo Δp para este electrón libre, y si el cambio en el producto concuerda con el principio de incertidumbre. Usa también Δp para explicar por qué un paquete más angosto se esparce más rápido.",
-"Prelab answers, both table copies with their graphs and fits, your \\(\\hbar c\\) and \\(\\hbar^2/2m\\) with uncertainties and comparisons, your description of the measurement, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, ambas copias de la tabla con sus gráficas y ajustes, tus \\(\\hbar c\\) y \\(\\hbar^2/2m\\) con incertidumbres y comparaciones, tu descripción de la medición, y respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, both table copies with their graphs and fits, your \\(\\hbar c\\) and \\(\\hbar^2/2m\\) with comparisons, your description of the measurement, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, ambas copias de la tabla con sus gráficas y ajustes, tus \\(\\hbar c\\) y \\(\\hbar^2/2m\\) con comparaciones, tu descripción de la medición, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy that goes with k₀":
   "Energía que corresponde a k₀",
 "Imaginary unit, √−{#}":

@@ -140,8 +140,6 @@ VDI18N.add('es', 'ws/mp-charged-particles-bragg', {
   "Alcance PSTAR (cm), fila {#}",
 "R_80 − PSTAR (mm), row {#}":
   "R_80 − PSTAR (mm), fila {#}",
-"R₈{#} − PSTAR (mm)":
-  "R₈{#} − PSTAR (mm)",
 "Water equivalent thickness":
   "Espesor equivalente en agua",
 "<span>A</span>Slab":
@@ -172,20 +170,20 @@ VDI18N.add('es', 'ws/mp-charged-particles-bragg', {
   "t_w/t medido, fila {#}",
 "Relative stopping power from Part {#}, row {#}":
   "Poder de frenado relativo de la Parte {#}, fila {#}",
-"R₈{#} with the slab (cm)":
-  "R₈{#} con la placa (cm)",
 "Fill in the Bragg curves table. How does \\(R_{80}\\) compare with the CSDA range? How do the entrance dose and the width \\(R_{20} - R_{80}\\) change with energy? What does the No straggling peak depth tell you about where the end of range is compared with the peak?":
   "Llena la tabla de curvas de Bragg. ¿Cómo se compara \\(R_{80}\\) con el alcance CSDA? ¿Cómo cambian la dosis de entrada y el ancho \\(R_{20} - R_{80}\\) con la energía? ¿Qué te dice la profundidad del pico de Sin fluctuación sobre dónde está el final del alcance comparado con el pico?",
 "Fill in the Water equivalent thickness table and compare the measured \\(t_w/t\\) with the relative stopping power at {#} MeV from Part {#}. Why might they differ slightly?":
   "Llena la tabla de espesor equivalente en agua y compara el \\(t_w/t\\) medido con el poder de frenado relativo a {#} MeV de la Parte {#}. ¿Por qué podrían diferir un poco?",
-"The detector depth is read to {#} cm, so each depth found by stepping it is uncertain by about half a step; on the distal edge the dose changes by several percent per {#} cm, so the dose you read at the depth nearest a level also tells you how far from the level you are. The shift behind a slab is the difference of two \\(R_{80}\\) readings, so its uncertainty is larger than one reading’s. The model itself differs from PSTAR by less than {#} mm in range from {#} to {#} MeV; compare that with your other uncertainties.":
-  "La profundidad del detector se lee con precisión de {#} cm, así que cada profundidad encontrada al avanzar paso a paso tiene una incertidumbre de más o menos medio paso; en el borde distal la dosis cambia varios por ciento cada {#} cm, así que la dosis que lees a la profundidad más cercana a un nivel también te dice qué tan lejos estás de ese nivel. El desplazamiento detrás de una placa es la diferencia de dos lecturas de \\(R_{80}\\), así que su incertidumbre es mayor que la de una sola lectura. El modelo mismo difiere de PSTAR en menos de {#} mm de alcance de {#} a {#} MeV; compáralo con tus otras incertidumbres.",
 "Treatment plans often allow {#} % of the range plus {#} mm for range uncertainty. For a tumor whose distal edge is {#} cm deep, how many millimeters is that, and how does it compare with the distal falloff width \\(R_{20} - R_{80}\\) you measured?":
   "Los planes de tratamiento suelen permitir {#} % del alcance más {#} mm por la incertidumbre del alcance. Para un tumor cuyo borde distal está a {#} cm de profundidad, ¿cuántos milímetros son, y cómo se compara eso con el ancho de la caída distal \\(R_{20} - R_{80}\\) que mediste?",
 "Before the lab {#} asked how far a centimeter of lead pulls the peak back. Give the shift you measured and lead’s mass stopping power at {#} MeV as a fraction of water’s (Part {#}). Explain what you find from the electrons the proton passes, since it loses its energy to them: how many there are in a gram of each material, and how tightly they are bound.":
   "Antes del laboratorio {#} preguntó cuánto retrocede el pico un centímetro de plomo. Da el corrimiento que mediste y el poder de frenado másico del plomo a {#} MeV como fracción del del agua (Parte {#}). Explica lo que encuentras a partir de los electrones por los que pasa el protón, ya que pierde su energía en ellos: cuántos hay en un gramo de cada material, y qué tan fuertemente están ligados.",
-"Prelab answers, the tables with their graphs, the ranges, widths and water equivalent thicknesses with uncertainties and comparisons with PSTAR, and answers to the questions. Identify simulated data.":
-  "Respuestas previas al laboratorio, las tablas con sus gráficas, los alcances, anchos y espesores equivalentes de agua con incertidumbres y comparaciones con PSTAR, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the tables with their graphs, the ranges, widths and water equivalent thicknesses with comparisons with PSTAR, and answers to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las tablas con sus gráficas, los alcances, anchos y espesores equivalentes de agua con comparaciones con PSTAR, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Kinetic energy of the particle":
   "Energía cinética de la partícula",
 "Kinetic energy, the variable of integration":

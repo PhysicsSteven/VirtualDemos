@@ -87,13 +87,6 @@ No hazards in the virtual lab.
 3. The demo's surfaces are simulated from the same clock you read the ages from. What part of this lab still tells you something real about Mars?
 4. How wide was the crater in your first Part 2 reading (Mars, 10 km/s), and how close was your estimate in Before the lab 4? Explain why an asteroid makes a crater many times its own width: think about how much energy of motion it carries at 10 km/s and what that energy does to the rock it hits.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-A count of N craters is uncertain by about √N. For your count on the Olympus Mons caldera, work out √N and the age the clock gives for N + √N and N − √N craters. Do this right after you record that count, before you choose the next surface, or choose "Olympus Mons caldera" again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. The Martian clock itself is uncertain by up to about a factor of 2 for young surfaces and by a few hundred million years for old ones. Which matters more for the Olympus Mons caldera, the counting or the clock? Which for the southern highlands?
-
 ## What to hand in
 
-Prelab answers, the three tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three tables, the answers to the analysis section and to the questions. Identify simulated data.

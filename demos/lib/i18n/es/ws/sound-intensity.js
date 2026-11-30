@@ -96,12 +96,12 @@ VDI18N.add('es', 'ws/sound-intensity', {
   "¿Por qué el sonido real al aire libre a menudo baja más rápido que {#} dB por duplicación a grandes distancias?",
 "In Part {#}, what did the meter read at {#} m and at {#} m, and which choice in Before the lab {#} does that match? Explain the step from the intensity: what happens to \\(I\\) when \\(r\\) doubles, and what does a factor in \\(I\\) do to \\(\\beta\\)?":
   "En la Parte {#}, ¿qué leyó el medidor a {#} m y a {#} m, y a cuál opción de Antes del laboratorio {#} corresponde? Explica el paso a partir de la intensidad: ¿qué le pasa a \\(I\\) cuando \\(r\\) se duplica, y qué le hace a \\(\\beta\\) un factor en \\(I\\)?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The meter reads to {#} dB and there is no noise, so the scatter about the line comes only from that rounding: {#} dB is a {#} % change in intensity. On a real field, add reflections from the ground and nearby objects (they can add or cancel by several decibels), the source not being a point at short range, wind and background noise, and the meter’s own calibration (often ±{#} dB). Give the slope and the intercept of the Part {#} and Part {#} fits with their uncertainties, and the powers with theirs.":
-  "El medidor lee con resolución de {#} dB y no hay ruido, así que la dispersión alrededor de la recta proviene solo de ese redondeo: {#} dB es un cambio de {#} % en la intensidad. En un campo real agrega las reflexiones del suelo y de objetos cercanos (pueden sumar o cancelar varios decibeles), que la fuente no es puntual a corta distancia, el viento y el ruido de fondo, y la calibración propia del medidor (a menudo ±{#} dB). Da la pendiente y la ordenada al origen de los ajustes de la Parte {#} y de la Parte {#} con sus incertidumbres, y las potencias con las suyas.",
-"Prelab answers, a Data table copy for each part with the last two columns filled, graphs with fits, your values of the slope and of the powers, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte con las últimas dos columnas llenas, gráficas con ajustes, tus valores de la pendiente y de las potencias, y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, a Data table copy for each part with the last two columns filled, graphs with fits, your values of the slope and of the powers, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, una copia de la tabla de datos para cada parte con las últimas dos columnas llenas, gráficas con ajustes, tus valores de la pendiente y de las potencias, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Intensity":
   "Intensidad",
 "Threshold of hearing":

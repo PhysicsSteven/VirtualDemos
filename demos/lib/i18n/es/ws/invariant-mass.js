@@ -96,8 +96,6 @@ VDI18N.add('es', 'ws/invariant-mass', {
   "Encuentra la media y la desviación estándar de las masas del Λ⁰ y de las masas del K⁰. Compara cada media con los valores del Particle Data Group, {#} MeV/c² y {#} MeV/c².",
 "For one V, find the momentum of the parent, \\(\\sqrt{p_+^2 + p_-^2 + 2p_+p_-\\cos\\theta}\\). Then find its speed and the time it took to fly from the end of the beam track to the V, in its own frame. (Measure the flight distance on the picture: the crosses are {#} cm apart.)":
   "Para una V, encuentra la cantidad de movimiento de la partícula madre, \\(\\sqrt{p_+^2 + p_-^2 + 2p_+p_-\\cos\\theta}\\). Luego encuentra su rapidez y el tiempo que tardó en volar del final de la traza del haz a la V, en su propio marco. (Mide la distancia de vuelo en la imagen: las cruces están separadas {#} cm.)",
-"Use the spread of your three measurements of the practice event to estimate the uncertainty in each radius and in the angle. How large an uncertainty in the Λ⁰ mass does that give? Which measurement matters most? Is the scatter of your mystery Λ⁰ masses about what you expected?":
-  "Usa la dispersión de tus tres mediciones del evento de práctica para estimar la incertidumbre de cada radio y del ángulo. ¿Qué incertidumbre en la masa del Λ⁰ da eso? ¿Qué medición importa más? ¿Es la dispersión de tus masas misteriosas del Λ⁰ aproximadamente la que esperabas?",
 "Why do the two tracks of a V curve in opposite directions? Which way does a positive particle curve when the field points into the page?":
   "¿Por qué las dos trazas de una V se curvan en sentidos opuestos? ¿Hacia dónde se curva una partícula positiva cuando el campo apunta hacia dentro de la página?",
 "A π⁺π⁻ guess for a Λ⁰ decay can, by chance, give a mass close to the K⁰ mass. What else in the picture could help you tell the two apart?":
@@ -106,8 +104,12 @@ VDI18N.add('es', 'ws/invariant-mass', {
   "El Gran Colisionador de Hadrones curva protones de {#} TeV/c con imanes de {#} T. Encuentra el radio de su trayectoria y compáralo con la circunferencia del anillo de {#} km.",
 "In your Λ⁰ decays, which track carried more momentum, the proton or the pion, and by how much? Set that beside your choice in Before the lab {#}, and explain it using what you found in Before the lab {#} about the decay seen from the Λ⁰’s own frame.":
   "En tus decaimientos de Λ⁰, ¿qué huella llevó más momento, el protón o el pión, y por cuánto? Compáralo con tu elección de Antes del laboratorio {#}, y explícalo usando lo que encontraste en Antes del laboratorio {#} sobre el decaimiento visto desde el marco propio del Λ⁰.",
-"Prelab answers, the data table copies with your momenta and masses, the graph, your mean masses with their uncertainties, and answers to the questions. Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla de datos con tus cantidades de movimiento y masas, la gráfica, tus masas medias con sus incertidumbres, y las respuestas a las preguntas. Identifica los datos simulados.",
+"Prelab answers, the data table copies with your momenta and masses, the graph, your mean masses, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla de datos con tus cantidades de movimiento y masas, la gráfica, tus masas medias, y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Energy of the first particle":
   "Energía de la primera partícula",
 "Energy of the second particle":

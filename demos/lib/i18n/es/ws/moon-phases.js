@@ -134,14 +134,12 @@ VDI18N.add('es', 'ws/moon-phases', {
   "Un amigo dice que vio una luna creciente delgada alta en el sur a medianoche. ¿Podría tener razón? Usa tus horas de salida y puesta de la Luna para decidir.",
 "How did your answer to Before the lab {#} hold up against the eclipse year you found in Analysis {#}? The Sun moves {#}° along the ecliptic in {#} d: use your slope to find which way the line of nodes itself turns, and by how many degrees a year. How far apart are the eclipse seasons, and does each year’s pair come earlier or later in the calendar than the year before?":
   "¿Cómo se sostuvo tu respuesta de Antes del laboratorio {#} frente al año de eclipses que encontraste en el Análisis {#}? El Sol se mueve {#}° a lo largo de la eclíptica en {#} d: usa tu pendiente para encontrar en qué sentido gira la línea de nodos misma, y cuántos grados por año. ¿Qué tan separadas están las temporadas de eclipses, y el par de cada año llega antes o después en el calendario que el del año anterior?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s readings are exact for its model, so repeating a reading gives the same numbers. The uncertainty is in the model. The real Moon’s orbit is elliptical, so a real new moon can come up to about {#} hours early or late; rise times shift by an hour or more with latitude and the Moon’s tilted orbit. Which of your results would change most for the real Moon: the synodic month averaged over many months, the moonrise times, or the dates of the eclipse seasons? Explain.":
-  "Las lecturas de la demo son exactas para su modelo, así que repetir una lectura da los mismos números. La incertidumbre está en el modelo. La órbita real de la Luna es elíptica, así que una luna nueva real puede llegar hasta unas {#} horas antes o después; las horas de salida cambian una hora o más con la latitud y con la órbita inclinada de la Luna. ¿Cuál de tus resultados cambiaría más para la Luna real: el mes sinódico promediado sobre muchos meses, las horas de salida de la Luna o las fechas de las temporadas de eclipses? Explica.",
-"Give each fitted slope and intercept with its standard error, and give the synodic month and the eclipse year with their uncertainties.":
-  "Da cada pendiente y ordenada al origen ajustada con su error estándar, y da el mes sinódico y el año de eclipses con sus incertidumbres.",
-"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs and fits, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas y ajustes, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Elongation, the angle between the Moon and the Sun seen from Earth":
   "Elongación, el ángulo entre la Luna y el Sol visto desde la Tierra",
 "Sidereal month":

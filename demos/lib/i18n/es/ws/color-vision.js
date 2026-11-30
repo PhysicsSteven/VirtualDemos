@@ -84,12 +84,12 @@ VDI18N.add('es', 'ws/color-vision', {
   "¿Qué color hicieron juntas las lámparas roja y verde, y qué esperabas en Antes del laboratorio {#}? Usa los valores L, M y S de esa lectura para explicarlo. ¿Por qué mezclar pintura roja y verde da un café oscuro?",
 "Magenta appears in no rainbow. Use the cone signals of red + blue to explain why no single wavelength looks magenta.":
   "El magenta no aparece en ningún arcoíris. Usa las señales de los conos de rojo + azul para explicar por qué ninguna longitud de onda sola se ve magenta.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo’s numbers come from tabulated color matching functions and a model of the lamps, so they carry no random scatter. Name two things that would make real cone signals differ from these numbers for a real person (for example, how cone sensitivities vary between people).":
-  "Los números de la demo vienen de funciones de igualación de color tabuladas y de un modelo de las lámparas, así que no tienen dispersión aleatoria. Nombra dos cosas que harían que las señales reales de los conos de una persona real difieran de estos números (por ejemplo, cómo varían las sensibilidades de los conos entre personas).",
-"Prelab answers, the table copies with their graphs, the additivity check, the metamer comparison, the colored filter comparisons, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas, la comprobación de la aditividad, la comparación de los metámeros, las comparaciones de los filtros de color, y respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the table copies with their graphs, the additivity check, the metamer comparison, the colored filter comparisons, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las copias de la tabla con sus gráficas, la comprobación de la aditividad, la comparación de los metámeros, las comparaciones de los filtros de color, y respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "L cone signal: the light weighted by the long wavelength cones' sensitivity and added over all wavelengths":
   "Señal del cono L: la luz ponderada por la sensibilidad de los conos de longitud de onda larga y sumada sobre todas las longitudes de onda",
 "M cone signal: the light weighted by the middle wavelength cones' sensitivity and added over all wavelengths":

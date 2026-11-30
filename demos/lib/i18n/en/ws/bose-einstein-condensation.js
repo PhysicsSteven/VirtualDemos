@@ -82,8 +82,9 @@ VDI18N.add('en', 'ws/bose-einstein-condensation', [
 "Look at \\(N_0\\) and \\(N_0/N\\) at the touch for each row of the second copy of Table {#}. Which settings change the number of atoms in the ground state at the touch, and which do not? What happens to the share as \\(N\\) grows?",
 "Graph \\(N_0/N\\) (vertical, in %) against \\(T^2\\) (horizontal) for the first copy of Table {#} ({#} atoms, {#} to {#} nK) and fit a straight line. From the intercept and the slope, find the temperature at which the line reaches zero, your measured \\(T_c\\). Compare with the \\(T_c\\) readout and the intercept with {#} %.",
 "Do the same for the {#} atom cloud (second copy of Table {#}). By what factor do the two measured \\(T_c\\) values differ, and what does the formula predict for four times as many atoms?",
-"The demo has no noise: every reading is an exact average, rounded as the readouts show it. So the residuals of the \\(\\lambda_T^2\\) fit show only rounding. Estimate the uncertainty of that slope from the fit, carry it through to the mass, and say whether your mass agrees with {#} u within it.",
 "The electrons in a metal (Vol. {#}, §{#}) are packed so closely that their de Broglie waves overlap strongly even at room temperature, yet they do not all drop into one state. Why not?",
 "Before the lab {#} asked what share of {#} atoms sits in the ground state at {#} nK. Read it from your {#} nK row in the first copy of Table {#}, with the overlap \\(N\\lambda_T^2/L^2\\) on the same row. Why does comparing \\(k_B T\\) with the gap to the first excited level not decide the share? Explain with \\(\\langle n \\rangle\\) and the overlap.",
-"Prelab answers, both tables with their computed columns, the \\(\\lambda_T^2\\) graph and fit with your mass, the trap graphs and fits with your measured \\(T_c\\) values, and answers to the questions. Identify simulated data."
+"Prelab answers, both tables with their computed columns, the \\(\\lambda_T^2\\) graph and fit with your mass, the trap graphs and fits with your measured \\(T_c\\) values, and answers to the questions. Identify simulated data.",
+"<span>Feedback</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>."
 ]);

@@ -154,12 +154,12 @@ VDI18N.add('es', 'ws/cluster-dark-matter', {
   "Las rapideces, el gas caliente y la luz desviada se basan en física distinta: órbitas, presión del gas y desviación de la luz. ¿Están de acuerdo tus tres respuestas (Análisis {#}, {#} y {#}) en que la mayor parte de la masa no se ve? ¿Por qué importa que tres métodos distintos estén de acuerdo?",
 "Compare your prediction in Before the lab {#} with what the mass map showed in Part {#}, with and without dark matter. If dark matter were just more gas we had not counted, where would the map peak? Why is the Bullet Cluster hard to explain by changing the law of gravity instead of adding dark matter?":
   "Compara tu predicción en Antes del laboratorio {#} con lo que mostró el mapa de masa en la Parte {#}, con y sin materia oscura. Si la materia oscura fuera solo más gas que no habíamos contado, ¿dónde tendría su pico el mapa? ¿Por qué es difícil explicar el Cúmulo Bala cambiando la ley de la gravedad en lugar de agregar materia oscura?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The spread σ is measured from about {#} galaxies, so it is uncertain by about \\(1/\\sqrt{2 \\times 500}\\), roughly {#}%. How large is the resulting uncertainty in the mass, which goes as σ²? Is it big enough to explain the gap between the mass the speeds need and the stars and gas?":
-  "La dispersión σ se mide con unas {#} galaxias, así que su incertidumbre es de cerca de \\(1/\\sqrt{2 \\times 500}\\), más o menos {#}%. ¿Qué tan grande es la incertidumbre que resulta en la masa, que va como σ²? ¿Es suficiente para explicar la diferencia entre la masa que requieren las rapideces y las estrellas y el gas?",
-"Prelab answers, both Data tables with the graph, Analysis {#} to {#} with your work and the answers to the questions (and to Uncertainty, if assigned). Identify simulated data: every reading in this lab is simulated.":
-  "Las respuestas previas al laboratorio, las dos tablas de Datos con la gráfica, el Análisis {#} a {#} con tu trabajo y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"Prelab answers, both Data tables with the graph, Analysis {#} to {#} with your work and the answers to the questions. Identify simulated data: every reading in this lab is simulated.":
+  "Las respuestas previas al laboratorio, las dos tablas de Datos con la gráfica, el Análisis {#} a {#} con tu trabajo y las respuestas a las preguntas. Identifica los datos simulados: todas las lecturas de este laboratorio son simuladas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Gravitational constant in kpc, km/s and solar masses":
   "Constante gravitacional en kpc, km/s y masas solares",
 "Mass inside radius R":

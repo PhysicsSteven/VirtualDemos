@@ -174,10 +174,10 @@ VDI18N.add('es', 'ws/hs-energy-skate', {
   "Revisa tu predicción de Antes del laboratorio {#}. ¿Qué rapidez tenían cerca del fondo los patinadores de {#} kg y de {#} kg? Usa \\(mg(y_0 - y) = \\tfrac12 mv^2\\) para explicar por qué la masa no importa, aunque el patinador más pesado tenga el doble de energía potencial.",
 "A roller coaster designer wants a car to make it round a loop with a top radius of {#} m. How far above the top of the loop must the car start if there is no friction? Why would a real designer start it higher than that?":
   "Una diseñadora de montañas rusas quiere que un carro complete un rizo con un radio de {#} m en la cima. ¿Qué tan arriba de la cima del rizo debe salir el carro si no hay fricción? ¿Por qué una diseñadora real lo haría salir más alto?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo gives heights and speeds to {#} m and {#} m/s, so \\(v^2\\) is good to about {#} %, and your slope in Analysis {#} should come within a few tenths of a percent of \\(2g\\). In Part {#} each arrow press moves the start by {#} % of the track, about {#} m in height, so your bracket for the lowest start is about that wide. Pausing just off the top of the loop changes the speed and normal force you read: try it twice and see how much your \\(R\\) changes.":
-  "La demo da las alturas y las rapideces a {#} m y {#} m/s, así que \\(v^2\\) vale hasta cerca del {#} %, y tu pendiente del Análisis {#} debería quedar a unas décimas de por ciento de \\(2g\\). En la Parte {#} cada flecha mueve el inicio {#} % de la pista, unos {#} m de altura, así que tu intervalo para la salida mínima tiene más o menos ese ancho. Pausar un poco antes o después de la cima cambia la rapidez y la fuerza normal que lees: inténtalo dos veces y mira cuánto cambia tu \\(R\\).",
-"Prelab answers, the three tables with the calculated columns filled in, the graph of Analysis {#}, the calculations of Analysis {#}, and answers to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, las tres tablas con las columnas calculadas llenas, la gráfica del Análisis {#}, los cálculos del Análisis {#} y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados."
+"Prelab answers, the three tables with the calculated columns filled in, the graph of Analysis {#}, the calculations of Analysis {#}, and answers to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, las tres tablas con las columnas calculadas llenas, la gráfica del Análisis {#}, los cálculos del Análisis {#} y las respuestas a las preguntas. Identifica los datos simulados.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>."
 });

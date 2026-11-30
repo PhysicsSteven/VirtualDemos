@@ -86,12 +86,12 @@ VDI18N.add('es', 'ws/magnetic-force-hall', {
   "¿Por qué el voltaje Hall puede revelar el signo de los portadores cuando una medición ordinaria de resistencia no puede?",
 "Once the sample labels are revealed (Analysis {#}), how does copper’s Hall voltage at {#} mA and {#} T compare with germanium’s, and does that bear out Before the lab {#}? Use the balance of the electric and magnetic forces on the drifting carriers to explain the size of copper’s Hall voltage.":
   "Una vez reveladas las etiquetas de las muestras (el Análisis {#}), ¿cómo se compara el voltaje Hall del cobre a {#} mA y {#} T con el del germanio, y confirma eso Antes del laboratorio {#}? Usa el equilibrio de las fuerzas eléctrica y magnética sobre los portadores en deriva para explicar el tamaño del voltaje Hall del cobre.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Estimate the uncertainty in \\(V_H\\) from the digits the Hall voltage now readout shows, and in \\(B\\) and \\(I\\) from the steps of their sliders. Read the voltage only after the build up has finished. Record that the data are simulated. Give the slope of your graph of \\(V_H\\) against \\(B_z\\) and the inferred \\(n\\) with their uncertainties.":
-  "Estima la incertidumbre de \\(V_H\\) a partir de los dígitos que muestra la lectura Voltaje Hall ahora, y la de \\(B\\) e \\(I\\) a partir de los pasos de sus controles. Lee el voltaje solo después de que haya terminado la acumulación. Anota que los datos son simulados. Da la pendiente de tu gráfica de \\(V_H\\) en función de \\(B_z\\) y la \\(n\\) deducida con sus incertidumbres.",
-"Prelab answers, Hall data and polarity sketch, the graph, inferred \\(n\\), scaling checks and answers to the questions (and to Uncertainty, if assigned).":
-  "Respuestas previas al laboratorio, datos Hall y esquema de la polaridad, la gráfica, \\(n\\) deducida, comprobaciones de escala y respuestas a las preguntas (y de Incertidumbre, si se asigna).",
+"Prelab answers, Hall data and polarity sketch, the graph, inferred \\(n\\), scaling checks and answers to the questions.":
+  "Respuestas previas al laboratorio, datos Hall y esquema de la polaridad, la gráfica, \\(n\\) deducida, comprobaciones de escala y respuestas a las preguntas.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":
+  "¿Algo de esta hoja de trabajo o de su demo es confuso o no funciona? <a>Cuéntanos en un formulario corto</a>.",
 "Field component out of the page":
   "Componente del campo hacia fuera de la página",
 "Magnetic force":
