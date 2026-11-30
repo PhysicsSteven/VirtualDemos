@@ -89,13 +89,6 @@ Press Export to worksheet to send all five readings. They fill the perihelion, a
 2. A spacecraft going to Mars can coast on an orbit around the Sun whose perihelion is at Earth's orbit (1.00 AU) and whose aphelion is at Mars's orbit (1.52 AU). Find the semi major axis and period of that orbit. How many days does the trip from Earth to Mars, half of one orbit, take?
 3. Jupiter's moons follow Kepler's laws around Jupiter. Would $$T^2 = a^3$$, with $$T$$ in years and $$a$$ in AU, give the right periods for them? Explain why or why not.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-Each ruler point is only as good as your placement, and the timer depends on when you paused. Give the slope and intercept of your Analysis 3 graph with their standard errors, and say whether each agrees with the third law within its uncertainty. Which of your measurements do you think is least certain: a distance at the near end of a small orbit, a distance at the far end of a big one, or a period? How would zooming in, or timing several orbits and dividing, change it?
-
 ## What to hand in
 
-Prelab answers, the completed Data table and graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the completed Data table and graph, the answers to the analysis section and to the questions. Identify simulated data.

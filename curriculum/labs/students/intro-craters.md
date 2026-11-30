@@ -88,13 +88,6 @@ No hazards in the virtual lab.
 2. Chicxulub, the crater of the impact that ended the age of dinosaurs 66 million years ago, is about 180 km wide. Using Part 1, about how big was the asteroid?
 3. In Part 1 (6), was the crater at 20° round or stretched, and how wide was it next to the one at 45°? Hold that up against your guess in Before the lab 4. Think about where the asteroid's energy goes in the first moment of the hit, and use it to explain the crater's shape and what the slant did to its size.
 
-## Uncertainty
-
-For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when your instructor assigns it.
-{: .ws-assigned}
-
-A count of N craters is uncertain by about √N, because where the asteroids land is random. Take your Mare Tranquillitatis count, work out √N, and find the age the clock gives for N + √N and for N − √N craters. Do this right after you record that count, before you choose the next surface, or choose "Mare Tranquillitatis" again and mark your N craters again. Mark √N more craters (any craters will do) and read Age from your count, then unmark until N − √N are marked and read it again. How many million years is the age uncertain by?
-
 ## What to hand in
 
-Prelab answers, the three tables, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.
+Prelab answers, the three tables, the answers to the analysis section and to the questions. Identify simulated data.

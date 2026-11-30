@@ -118,12 +118,8 @@ VDI18N.add('es', 'ws/intro-kepler', {
   "Una nave que va a Marte puede avanzar sin propulsión en una órbita alrededor del Sol cuyo perihelio está en la órbita de la Tierra ({#} UA) y cuyo afelio está en la órbita de Marte ({#} UA). Encuentra el semieje mayor y el periodo de esa órbita. ¿Cuántos días tarda el viaje de la Tierra a Marte, la mitad de una órbita?",
 "Jupiter’s moons follow Kepler’s laws around Jupiter. Would \\(T^2 = a^3\\), with \\(T\\) in years and \\(a\\) in AU, give the right periods for them? Explain why or why not.":
   "Las lunas de Júpiter siguen las leyes de Kepler alrededor de Júpiter. ¿Daría \\(T^2 = a^3\\), con \\(T\\) en años y \\(a\\) en UA, los periodos correctos para ellas? Explica por qué sí o por qué no.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"Each ruler point is only as good as your placement, and the timer depends on when you paused. Give the slope and intercept of your Analysis {#} graph with their standard errors, and say whether each agrees with the third law within its uncertainty. Which of your measurements do you think is least certain: a distance at the near end of a small orbit, a distance at the far end of a big one, or a period? How would zooming in, or timing several orbits and dividing, change it?":
-  "Cada punto de la regla es tan bueno como tu colocación, y el cronómetro depende de cuándo pausaste. Da la pendiente y la ordenada al origen de tu gráfica del Análisis {#} con sus errores estándar, y di si cada una coincide con la tercera ley dentro de su incertidumbre. ¿Cuál de tus mediciones crees que es la menos segura: una distancia en el extremo cercano de una órbita pequeña, una distancia en el extremo lejano de una grande, o un periodo? ¿Cómo la cambiaría acercar la vista, o medir el tiempo de varias órbitas y dividir?",
-"Prelab answers, the completed Data table and graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas del prelaboratorio, la tabla de datos completa y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the completed Data table and graph, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas del prelaboratorio, la tabla de datos completa y la gráfica, las respuestas de la sección de análisis y las respuestas a las preguntas. Identifica los datos simulados.",
 "<span>Feedback</span>":
   "<span>Comentarios</span>",
 "Is something on this worksheet or its demo confusing, or not working? <a>Tell us in a short form</a>.":

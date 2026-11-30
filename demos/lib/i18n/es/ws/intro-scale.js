@@ -84,12 +84,8 @@ VDI18N.add('es', 'ws/intro-scale', {
   "Una orden de radio a un vehículo explorador en Marte tarda varios minutos en llegar. ¿Por qué no se puede manejar el vehículo desde la Tierra como un carrito de control remoto?",
 "Divide your Voyager {#} distance in the Data table by Proxima Centauri’s distance in au from Analysis {#}. What fraction of the way has Voyager {#} gone, and how does that compare with your pick in Before the lab {#}? What does it tell you about how far apart the stars are compared with the planets? Use it to explain why astronomers use au inside the solar system and light years for the stars, instead of kilometers for everything.":
   "Divide la distancia de Voyager {#} en la tabla de Datos entre la distancia a Próxima Centauri en ua del Análisis {#}. ¿Qué fracción del camino ha recorrido Voyager {#}, y cómo se compara con tu elección en Antes del laboratorio {#}? ¿Qué te dice sobre lo separadas que están las estrellas en comparación con los planetas? Úsalo para explicar por qué los astrónomos usan ua dentro del sistema solar y años luz para las estrellas, en lugar de kilómetros para todo.",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The average distances in the labels come from the orbits, so they are exact for the model. Real distances change because the orbits are ellipses, not circles. Mars is {#} au from the Sun at its closest and {#} au at its farthest. How many minutes does the light travel time to Mars change between those two points? Is that a large change compared with your table value?":
-  "Las distancias medias de las etiquetas vienen de las órbitas, así que son exactas para el modelo. Las distancias reales cambian porque las órbitas son elipses, no círculos. Marte está a {#} au del Sol en su punto más cercano y a {#} au en el más lejano. ¿Cuántos minutos cambia el tiempo de viaje de la luz a Marte entre esos dos puntos? ¿Es un cambio grande comparado con el valor de tu tabla?",
-"Prelab answers, the completed Data table with its graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned).":
-  "Respuestas del prelaboratorio, la tabla de datos completa con su gráfica, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna).",
+"Prelab answers, the completed Data table with its graph, the answers to the analysis section and to the questions.":
+  "Respuestas del prelaboratorio, la tabla de datos completa con su gráfica, las respuestas de la sección de análisis y de las preguntas.",
 "Column E, row {#}":
   "Columna E, fila {#}",
 "Object, row {#}":

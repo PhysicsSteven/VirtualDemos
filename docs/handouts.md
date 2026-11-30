@@ -34,19 +34,16 @@ the result the sheet takes as given, and use the student's own data with a numer
 minutes. worksheet.js gives it answer boxes (ids `with-calculus-N`) and leaves it out of Your progress until the student starts
 it. Keys answer it like any other section. A sheet that needed calculus in its main body (Faraday, Impulse) moved that part here.
 
-## Uncertainty on intro worksheets (Steve 2026-11-20)
+## No uncertainty sections (Steve 2026-11-30)
 
-Steve: intro students need no uncertainty discussion, or it is labeled as not required for them. On every intro worksheet
-(Astro 2203, the astronomy, Physics I and II, Thermodynamics, Acoustics, intro Modern Physics, College Physics and high school
-sheets) all uncertainty work lives in the h2 "Uncertainty", placed after Questions (before With calculus), opening with the same
-note on every sheet: "For courses that treat measurement uncertainty. This section is not counted in the 75 minutes; do it when
-your instructor assigns it." with `{: .ws-assigned}` under it. worksheet.js counts a section carrying that class in Your
-progress only once the student starts it. The required part asks for no uncertainty: no "with its uncertainty" or standard
-errors in Before the lab, Procedure, Analysis, Questions or What to hand in, which ends its answers clause with "(and to
-Uncertainty, if assigned)". Comparing a result with a known value, residuals and judging a fit stay in the required part. Upper
-level sheets (Modern Physics, Medical Physics) and the sheets about uncertainty itself (Measurement Uncertainty, Statistics for
-physics, the calculus sheets on numerical error) keep Uncertainty required, in its old place. A new intro worksheet follows the
-same pattern.
+Steve: "given the nature of a virtual lab, uncertainty is difficult to talk about, and I'd rather avoid it and leave it for the
+hands-on demos in real labs." Worksheets have no Uncertainty section and ask for no measurement uncertainty: no standard errors,
+error bars, "within its uncertainty" or uncertainty columns in Before the lab, Procedure, Data, Analysis, Questions or What to
+hand in. Comparing a result with a known value (percent difference), residuals and judging how well a fit follows the points
+stay. Uncertainty that is the physics itself stays too (the Heisenberg relation, photon counting noise as a technique, clinical
+range margins). The exceptions are the sheets whose subject is uncertainty or statistics: Measurement Uncertainty, Statistics for
+physics (g-statistics, counting-statistics), Estimation and evidence, Measurement and units, and the Statistics course sheets. This
+replaces the 2026-11-20 rule (an instructor assigned Uncertainty section on intro sheets). A new worksheet follows it.
 
 ## Self checks (checks.js)
 

@@ -106,12 +106,8 @@ VDI18N.add('es', 'ws/intro-telescope', {
   "A través del telescopio la Luna se ve más grande pero no más brillante que a simple vista, mientras que una estrella se ve muchas veces más brillante. ¿Qué diferencia entre una estrella y la Luna explica esto?",
 "Why do astronomers build telescopes with bigger and bigger mirrors, when the stars they look at would stay points at any magnification?":
   "¿Por qué los astrónomos construyen telescopios con espejos cada vez más grandes, si las estrellas que observan seguirían siendo puntos con cualquier aumento?",
-"For courses that treat measurement uncertainty. This section is not counted in the {#} minutes; do it when your instructor assigns it.":
-  "Para cursos que tratan la incertidumbre de medición. Esta sección no cuenta dentro de los {#} minutos; hazla cuando tu profesor la asigne.",
-"The demo traces ideal lenses, so a repeated reading gives exactly the same numbers. Name two things a real telescope has that the demo leaves out (think about the lenses, the light and the air above the telescope), and say for each whether it would make the view sharper or blurrier.":
-  "La demo traza lentes ideales, así que una lectura repetida da exactamente los mismos números. Nombra dos cosas que tiene un telescopio real y que la demo deja fuera (piensa en las lentes, la luz y el aire sobre el telescopio), y di para cada una si haría la vista más nítida o más borrosa.",
-"Prelab answers, the two table copies, the graph, the answers to the analysis section and to the questions (and to Uncertainty, if assigned). Identify simulated data.":
-  "Respuestas previas al laboratorio, las dos copias de la tabla, la gráfica, las respuestas de la sección de análisis y de las preguntas (y de Incertidumbre, si se asigna). Identifica los datos simulados.",
+"Prelab answers, the two table copies, the graph, the answers to the analysis section and to the questions. Identify simulated data.":
+  "Respuestas previas al laboratorio, las dos copias de la tabla, la gráfica, las respuestas de la sección de análisis y de las preguntas. Identifica los datos simulados.",
 "Diameter of the objective":
   "Diámetro del objetivo",
 "Focal length of the objective, the large front lens":
