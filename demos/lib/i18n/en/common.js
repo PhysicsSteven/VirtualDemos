@@ -1382,5 +1382,8 @@ VDI18N.add('en', 'common', [
 "Record reading ({#} recorded)",
 "Record reading<span>{#}</span>",
 "Send the recorded readings to the worksheet",
-"Part {n}"
+"Part {n}",
+"{n} points. Least squares quadratic y = a + bx + cx² with all three coefficients free and equal weights. What the coefficients tell you is for you to work out.",
+"{n} points. Least squares line with a free intercept and equal weights. What the slope tells you is for you to work out.",
+"{n} points. Least squares fit with all {k} parameters free and equal weights, found by a search over starting values and then iteration (Levenberg–Marquardt). {note} What the parameters tell you is for you to work out."
 ]);

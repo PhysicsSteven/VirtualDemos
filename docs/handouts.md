@@ -42,8 +42,9 @@ error bars, "within its uncertainty" or uncertainty columns in Before the lab, P
 hand in. Comparing a result with a known value (percent difference), residuals and judging how well a fit follows the points
 stay. Uncertainty that is the physics itself stays too (the Heisenberg relation, photon counting noise as a technique, clinical
 range margins). The exceptions are the sheets whose subject is uncertainty or statistics: Measurement Uncertainty, Statistics for
-physics (g-statistics, counting-statistics), Estimation and evidence, Measurement and units, and the Statistics course sheets. This
-replaces the 2026-11-20 rule (an instructor assigned Uncertainty section on intro sheets). A new worksheet follows it.
+physics (g-statistics, counting-statistics), Estimation and evidence, Measurement and units, and the Statistics course sheets. The fit box under a graph shows ± standard
+errors, error bars and weighted fits only on those sheets (`UNC_SHEETS` and every mp- sheet in worksheet.js); elsewhere it shows the
+fitted values alone (Steve 2026-11-30). This replaces the 2026-11-20 rule (an instructor assigned Uncertainty section on intro sheets). A new worksheet follows it.
 
 ## Self checks (checks.js)
 

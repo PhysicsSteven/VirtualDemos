@@ -2765,5 +2765,11 @@ VDI18N.add('es', 'common', {
 "Send the recorded readings to the worksheet":
   "Envía las lecturas registradas a la hoja",
 "Part {n}":
-  "Parte {n}"
+  "Parte {n}",
+"{n} points. Least squares quadratic y = a + bx + cx² with all three coefficients free and equal weights. What the coefficients tell you is for you to work out.":
+  "{n} puntos. Cuadrática de mínimos cuadrados y = a + bx + cx² con los tres coeficientes libres y pesos iguales. Lo que te dicen los coeficientes te toca a ti averiguarlo.",
+"{n} points. Least squares line with a free intercept and equal weights. What the slope tells you is for you to work out.":
+  "{n} puntos. Recta de mínimos cuadrados con ordenada al origen libre y pesos iguales. Lo que te dice la pendiente te toca a ti averiguarlo.",
+"{n} points. Least squares fit with all {k} parameters free and equal weights, found by a search over starting values and then iteration (Levenberg–Marquardt). {note} What the parameters tell you is for you to work out.":
+  "{n} puntos. Ajuste de mínimos cuadrados con los {k} parámetros libres y pesos iguales, encontrado con una búsqueda sobre valores iniciales y luego iteración (Levenberg–Marquardt). {note} Lo que te dicen los parámetros te toca a ti averiguarlo."
 });

@@ -1742,6 +1742,13 @@
   })(m[1]);
   if (!m || ENABLED.indexOf(m[1]) < 0) return;
   const SLUG = m[1], KEY = 'vd-worksheet:' + SLUG, VERSION = 1;
+  /* Uncertainty in the fit box (Steve 2026-11-30: no uncertainty on worksheets where it is not the point). Only these sheets,
+     where uncertainty is the subject or the practice, show ± standard errors, error bars and weighted fits; every other sheet
+     shows the fitted values alone. */
+  const UNC_SHEETS = ['measurement-uncertainty', 'g-statistics', 'counting-statistics', 'estimation-and-evidence', 'measurement-and-units',
+    'central-limit-theorem', 'ci-coverage', 'describing-data', 'errors-and-power', 'one-way-anova', 'regression-fit', 'sampling-methods',
+    'ws-chi-square', 'ws-probability', 'cepheid-photometry', 'intro-parallax', 'hydrogen-atom'];
+  const UNC_ON = UNC_SHEETS.includes(SLUG) || /^mp-/.test(SLUG);
   const body = document.querySelector('.markdown-body') || document.body;
   const h1 = body.querySelector('h1[id]') || body.querySelector('h1');
   const TITLE = h1 ? h1.textContent.trim() : SLUG;
@@ -1940,7 +1947,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
       el('li', { text: 'A range such as B1:B6 goes inside a function, which uses only the cells in it that hold numbers. A formula that uses an empty cell stays empty.' }),
       el('li', { text: 'Fill down (under the table, or Ctrl+D in the cell below) copies a formula down its column and moves its row numbers along. Put $ before a row number, as in B$1 or $B$1, to keep it fixed.' }),
       el('li', { text: 'Add a column gives a table a column of your own for a calculation; type its heading, with the unit in parentheses, as in v² (m²/s²). Your columns can go on the graph too.' }),
-      el('li', { text: 'Error bars on y, under a graph, takes each point\'s uncertainty from a column you choose (add a column for it if the table has none). The fit then weights each point by 1/σ² and reports χ², its degrees of freedom and the chance P of a χ² that large.' }),
+      UNC_ON ? el('li', { text: 'Error bars on y, under a graph, takes each point\'s uncertainty from a column you choose (add a column for it if the table has none). The fit then weights each point by 1/σ² and reports χ², its degrees of freedom and the chance P of a χ² that large.' }) : null,
       el('li', { text: 'A cell shows its result; click it to see or change the formula. The PDF, the CSV and the graph use the results; Save to a file keeps the formulas.' })])]));
 
   /* ---------- sections: walk the h2 headings ---------- */
@@ -2532,7 +2539,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     R.axesSel.log = logBox;
     R.graph = el('div', { 'data-i18n-skip': SKIP });
     const box = el('div', { class: 'ws-plot' }, [el('h3', { text: 'Graph' }),
-      el('div', { class: 'ws-axes' }, [el('label', {}, ['Vertical axis (y) ', pick('y', 'Column for the vertical axis')]), el('label', {}, ['Horizontal axis (x) ', pick('x', 'Column for the horizontal axis')]), el('label', {}, [logBox, ' Log scales'])].concat(curve ? [] : [el('label', {}, ['Fit ', fit]), el('label', {}, ['Error bars on y ', pick('err', 'Column holding the uncertainty of each y value, for error bars and a weighted fit')])])),
+      el('div', { class: 'ws-axes' }, [el('label', {}, ['Vertical axis (y) ', pick('y', 'Column for the vertical axis')]), el('label', {}, ['Horizontal axis (x) ', pick('x', 'Column for the horizontal axis')]), el('label', {}, [logBox, ' Log scales'])].concat(curve ? [] : [el('label', {}, ['Fit ', fit])].concat(UNC_ON ? [el('label', {}, ['Error bars on y ', pick('err', 'Column holding the uncertainty of each y value, for error bars and a weighted fit')])] : []))),
       R.graph]);
     after.appendChild(box);
     axesOptions(T, R);
@@ -2550,7 +2557,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
       R.axes[k] = s.value;
     });
   }
-  const errOf = (R) => (R.axes && R.axes.err != null ? R.axes.err : '');
+  const errOf = (R) => (UNC_ON && R.axes && R.axes.err != null ? R.axes.err : '');
   const setAxes = (R, a) => { if (!R.axesSel) return; R.axes = { x: (a && a.x) || '', y: (a && a.y) || '' }; if (a && a.fit && FIT_KINDS.some((k) => k[0] === a.fit)) R.axes.fit = a.fit; if (a && a.err) R.axes.err = a.err; if (a && a.log) R.axes.log = true; if (R.axesSel.log) R.axesSel.log.checked = !!R.axes.log; R.axesSel.x.value = R.axes.x; R.axesSel.y.value = R.axes.y; R.axesSel.fit.value = R.axes.fit || ''; if (R.axesSel.err) R.axesSel.err.value = R.axes.err || ''; };
   const numOf = (f) => { if (!f) return NaN; if (f.calc) return f.calc.num; const t = String(f.value).trim().replace('−', '-').replace(/,/g, ''); return t && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? +t : NaN; };
   function fitLine(xs, ys) {
@@ -2588,7 +2595,12 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const sup = (k) => (k < 0 ? '⁻' : '') + String(Math.abs(k)).split('').map((c) => SUPD[+c]).join('');
   function pm(v, e, unit, n, exact, k3) {   /* k3: true for a quadratic (three coefficients come from the points, not two), or the number of parameters */
-    const np = k3 === true ? 3 : k3 || 2, u = unit ? ' ' + unit : '', need = np + 1, ok = n >= need && !exact && e > 0 && isFinite(e);
+    const np = k3 === true ? 3 : k3 || 2, u = unit ? ' ' + unit : '', need = np + 1, ok = UNC_ON && n >= need && !exact && e > 0 && isFinite(e);
+    if (!UNC_ON) {   /* the value alone, to five significant figures (six when the points lie exactly on the curve) */
+      const sg = exact ? 6 : 5, vr = +(+v).toPrecision(sg), a = Math.abs(vr), k = a > 0 && (a < 1e-3 || a >= 1e5) ? Math.floor(Math.log10(a)) : 0;
+      if (k) return `${(vr / Math.pow(10, k)).toFixed(sg - 1)} × 10${sup(k)}${u}`;
+      return `${vr.toFixed(a > 0 ? Math.max(0, sg - 1 - Math.floor(Math.log10(a))) : 0)}${u}`;   /* trailing zeros kept: 1.0000, not 1 */
+    }
     const p = ok ? Math.floor(Math.log10(e)) - 1 : 0, vr = ok ? Math.round(v / Math.pow(10, p)) * Math.pow(10, p) : +v.toPrecision(exact ? 6 : 4);
     const big = Math.max(Math.abs(vr), ok ? e : 0);
     const k = big > 0 && (big < 1e-3 || big >= 1e5) ? +big.toExponential(3).split('e')[1] : 0, sc = Math.pow(10, k), tail = k ? ` × 10${sup(k)}` : '';
@@ -2704,6 +2716,9 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     lines.forEach(([name, v, e, u], i) => { if (i || f.quad) res.appendChild(el('br')); res.appendChild(el('b', { text: (name === 'slope' ? VDI18N.t('slope') : name === 'intercept' ? VDI18N.t('intercept') : name) + ': ' })); res.appendChild(document.createTextNode(pm(v, e, u, f.n, f.exact, f.quad))); });
     box.appendChild(res);
     if (f.weighted) { chiText(box, f, errName); return; }
+    if (!UNC_ON) { box.appendChild(el('p', { class: 'ws-pnote', text: f.quad
+      ? VDI18N.t('{n} points. Least squares quadratic y = a + bx + cx² with all three coefficients free and equal weights. What the coefficients tell you is for you to work out.', { n: f.n })
+      : VDI18N.t('{n} points. Least squares line with a free intercept and equal weights. What the slope tells you is for you to work out.', { n: f.n }) })); return; }
     box.appendChild(el('p', { class: 'ws-pnote', text: f.quad
       ? VDI18N.t('{n} points. Least squares quadratic y = a + bx + cx² with all three coefficients free and equal weights; uncertainties are standard errors from the scatter about the curve (n − 3 degrees of freedom). What the coefficients tell you is for you to work out.', { n: f.n })
       : VDI18N.t('{n} points. Least squares line with a free intercept and equal weights; uncertainties are standard errors from the scatter about the line (n − 2 degrees of freedom). What the slope tells you is for you to work out.', { n: f.n }) }));
@@ -2742,6 +2757,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     f.names.forEach((nm, i) => { res.appendChild(el('br')); res.appendChild(el('b', { text: nm + ': ' })); res.appendChild(document.createTextNode(pm(f.p[i], f.se[i], U[FIT_UNITS[f.kind][i]], f.n, f.exact, f.npar))); });
     box.appendChild(res);
     if (f.weighted) { chiText(box, f, P.errName, FIT_NOTES[f.kind]); return; }
+    if (!UNC_ON) { box.appendChild(el('p', { class: 'ws-pnote', text: VDI18N.t('{n} points. Least squares fit with all {k} parameters free and equal weights, found by a search over starting values and then iteration (Levenberg–Marquardt). {note} What the parameters tell you is for you to work out.', { n: f.n, k: f.npar, note: FIT_NOTES[f.kind] }).replace(/  +/g, ' ') })); return; }
     box.appendChild(el('p', { class: 'ws-pnote', text: VDI18N.t('{n} points. Least squares fit with all {k} parameters free and equal weights, found by a search over starting values and then iteration (Levenberg–Marquardt); uncertainties are standard errors from the scatter about the curve (n − {k} degrees of freedom) and the curvature of the fit at its best values. {note} What the parameters tell you is for you to work out.', { n: f.n, k: f.npar, note: FIT_NOTES[f.kind] }).replace(/  +/g, ' ') }));
   }
 
