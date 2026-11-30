@@ -1665,6 +1665,9 @@
     'intro-inside-a-planet': { tables: [1, 2, 3, 4], analysis: [1, 1, 1, 2, 3, 4, 4] },
     'intro-giant-planets': { tables: [1, 2, 3, 4], analysis: [1, 1, 1, 2, 3, 3, 4] },
     'comet-tails': { tables: [1, 2, 3], analysis: [1, 1, 2, 3, 3] },
+    /* intro-scale became the Week 1 required sheet on 2026-11-30 (Steve). Part 1, the tour, is notes only and takes Analysis 4 and
+       5 (powers of ten, Proxima); the one table is typed in Part 2 and finished in Part 3 (Convert), so it sits in Part 2 */
+    'intro-scale': { tables: [2], analysis: [3, 3, 2, 1, 1] },
   };
   /* With calculus (Steve, 2026-11-19): a closing section on some worksheets for courses that use calculus, outside the 75
      minutes. It gets answer boxes like Questions, but counts toward Your progress only once the student has started it, so a

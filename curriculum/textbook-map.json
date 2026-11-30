@@ -2224,7 +2224,7 @@
             "gyroscope"
           ],
           "dates": "Dec 2 to 7",
-          "required": "intro-celestial-sphere",
+          "required": "intro-scale",
           "note": "Day 1, the sky and the celestial sphere: powers of ten, light as a ruler, a scale model of the solar system, the celestial sphere and circumpolar stars. Day 2, the Sun and the Moon: seasons from the tilt, the noon Sun through the year, the phases of the Moon, angular size and eclipses.",
           "aliases": [
             "intro",
