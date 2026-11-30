@@ -12,8 +12,8 @@ VDI18N.add('es', 'demo/units', {
   "la luz en {#} ns ≈ {#} cm ({#} cm)",
 "basketball ≈ {#} cm":
   "balón de básquetbol ≈ {#} cm",
-"A person, {#} m tall. Every object from here up to the mountains is drawn at its true size; the landscape itself is an illustration.":
-  "Una persona de {#} m de estatura. Cada objeto desde aquí hasta las montañas está dibujado a su tamaño real; el paisaje en sí es una ilustración.",
+"A person, {#} m tall, in Ruston, Louisiana. Every object from here up to the clouds is drawn at its true size; the landscape itself is an illustration.":
+  "Una persona de {#} m de estatura, en Ruston, Luisiana. Todo objeto desde aquí hasta las nubes está dibujado a su tamaño real; el paisaje en sí es una ilustración.",
 "width of view: {#} m ({#}⁰·⁶)":
   "ancho de la vista: {#} m ({#}⁰·⁶)",
 "light crosses it in {#} ns ·":
@@ -202,8 +202,8 @@ VDI18N.add('es', 'demo/units', {
   "mano",
 "person":
   "persona",
-"Mount Everest (height)":
-  "Monte Everest (altura)",
+"thunderstorm over north Louisiana (height)":
+  "tormenta eléctrica sobre el norte de Luisiana (altura)",
 "edge of space":
   "límite del espacio",
 "Earth (diameter)":
@@ -244,10 +244,10 @@ VDI18N.add('es', 'demo/units', {
   "<b>Átomo y núcleo.</b> Radio del protón {#} fm (CODATA {#}). Radio de carga del carbono {#} {#} fm (Angeli y Marinova {#}); los {#} nucleones se colocan a mano, ya que los nucleones no tienen posiciones fijas. El resplandor de los electrones es la densidad a partir de orbitales de Slater con cargas efectivas de Clementi y Raimondi, una aproximación; los anchos de los átomos son radios de van der Waals (Bondi {#}).",
 "<b>Inside the cell.</b> The DNA is a simplified B DNA model ({#} nm per base pair, {#} base pairs a turn, {#} nm wide) with hydrogens left out. Nucleosome about {#} nm, nuclear pore about {#} nm, nucleus {#} μm, skin cell about {#} μm, flat surface cells about {#} μm: typical sizes, and the cells, chromatin and mitochondria are placed at random.":
   "<b>Dentro de la célula.</b> El ADN es un modelo simplificado de ADN B ({#} nm por par de bases, {#} pares de bases por vuelta, {#} nm de ancho) sin los hidrógenos. Nucleosoma de unos {#} nm, poro nuclear de unos {#} nm, núcleo de {#} μm, célula de la piel de unos {#} μm, células planas de la superficie de unos {#} μm: tamaños típicos, y las células, la cromatina y las mitocondrias se colocan al azar.",
-"<b>Hand and land.</b> Fingerprint ridges {#} mm apart and a {#} cm hand are typical adult values. The park, town and fields are an illustration. Mount Everest {#} m, Lhotse {#} m, Nuptse {#} m and Makalu {#} m are real heights; their ridgelines are drawn, not surveyed. Atmosphere layers are the usual round figures.":
-  "<b>Mano y terreno.</b> Crestas de la huella digital separadas {#} mm y una mano de {#} cm son valores típicos de un adulto. El parque, el pueblo y los campos son una ilustración. El monte Everest de {#} m, el Lhotse de {#} m, el Nuptse de {#} m y el Makalu de {#} m son alturas reales; sus crestas están dibujadas, no medidas. Las capas de la atmósfera son las cifras redondas habituales.",
-"<b>Earth.</b> NASA Blue Marble and Earth at Night images (public domain, NASA Earth Observatory), mapped onto a sphere in this page and seen from above northern Canada. The lighting is chosen to show the continents, not the true day and night of any date.":
-  "<b>La Tierra.</b> Imágenes Blue Marble y Earth at Night de la NASA (dominio público, NASA Earth Observatory), proyectadas sobre una esfera en esta página y vistas desde arriba del norte de Canadá. La iluminación se eligió para mostrar los continentes, no el día y la noche reales de ninguna fecha.",
+"<b>Hand and land.</b> Fingerprint ridges {#} mm apart and a {#} cm hand are typical adult values. The park, the town of Ruston, Louisiana, and the land around it are an illustration; the trees, clouds and thunderstorm are typical sizes for north Louisiana. Driskill Mountain {#} m (USGS) and Mount Everest {#} m are real heights. Atmosphere layers are the usual round figures.":
+  "<b>Mano y paisaje.</b> Crestas de huella digital separadas {#} mm y una mano de {#} cm son valores típicos de un adulto. El parque, el pueblo de Ruston, Luisiana, y el terreno a su alrededor son una ilustración; los árboles, las nubes y la tormenta tienen tamaños típicos del norte de Luisiana. El monte Driskill, {#} m (USGS), y el monte Everest, {#} m, son alturas reales. Las capas de la atmósfera son las cifras redondas de costumbre.",
+"<b>Earth.</b> NASA Blue Marble and Earth at Night images (public domain, NASA Earth Observatory), mapped onto a sphere in this page: seen from the side with Ruston, Louisiana, on top, then turned to look down from above {#}° N on Ruston's meridian. The lighting is chosen to show the continents, not the true day and night of any date.":
+  "<b>La Tierra.</b> Imágenes Blue Marble y Earth at Night de la NASA (dominio público, NASA Earth Observatory), proyectadas sobre una esfera en esta página: vistas de lado con Ruston, Luisiana, arriba, y luego giradas para mirar desde arriba de los {#}° N sobre el meridiano de Ruston. La iluminación se eligió para mostrar los continentes, no el día y la noche reales de ninguna fecha.",
 "<b>Solar system.</b> Planet positions for {#} October {#} from the JPL approximate orbital elements (Standish), with every orbit drawn flat in one plane; each planet's label gives its average distance from the Sun (the semimajor axis of its orbit, from the same elements); asteroid, Kuiper belt and Oort cloud dots are placed at random. Voyager distances for {#}; heliopause drawn as a circle, its real shape is uncertain.":
   "<b>Sistema solar.</b> Posiciones de los planetas para el {#} de octubre de {#} a partir de los elementos orbitales aproximados del JPL (Standish), con todas las órbitas dibujadas planas en un solo plano; la etiqueta de cada planeta da su distancia media al Sol (el semieje mayor de su órbita, de los mismos elementos); los puntos del cinturón de asteroides, del cinturón de Kuiper y de la nube de Oort se colocan al azar. Distancias de las Voyager para {#}; la heliopausa se dibuja como un círculo, su forma real es incierta.",
 "<b>Stars and galaxies.</b> Star directions and distances from standard catalogs (Wolfram StarData); the Milky Way is a model, with the Sun {#} ly from the center (GRAVITY {#}). Galaxy, group and cluster distances are approximate published values; the view turns into the supergalactic frame (de Vaucouleurs) past the Local Group. The cosmic web pattern and the mottling of the cosmic microwave background are illustrations; the observable universe is {#} × {#}²⁶ m across.":
@@ -580,18 +580,20 @@ VDI18N.add('es', 'demo/units', {
   "ancho de la vista: {#} × {#}⁻³ m ({#}⁻³·⁰)",
 "width of view: {#} m ({#}⁰·⁰)":
   "ancho de la vista: {#} m ({#}⁰·⁰)",
+"Ruston":
+  "Ruston",
 "{#} stories, {#} m":
   "{#} pisos, {#} m",
-"{#} story tower, {#} m":
-  "torre de {#} pisos, {#} m",
+"radio tower, {#} m":
+  "torre de radio, {#} m",
 "water tower":
   "tanque de agua",
 "light in {#} μs ≈ {#} m":
   "luz en {#} μs ≈ {#} m",
 "Statue of Liberty, ground to torch: {#} m":
   "Estatua de la Libertad, del suelo a la antorcha: {#} m",
-"A {#} story building is about {#} m tall; an airliner is about {#} m long.":
-  "Un edificio de {#} pisos mide unos {#} m de alto; un avión de pasajeros mide unos {#} m de largo.",
+"The town of Ruston, drawn as an illustration. A {#} story building is about {#} m tall; an airliner is about {#} m long.":
+  "El pueblo de Ruston, dibujado como ilustración. Un edificio de {#} pisos mide unos {#} m de alto; un avión de pasajeros mide unos {#} m de largo.",
 "width of view: {#} m ({#}³·⁰)":
   "ancho de la vista: {#} m ({#}³·⁰)",
 "light crosses it in {#} μs ·":
@@ -612,8 +614,8 @@ VDI18N.add('es', 'demo/units', {
   "borde del espacio (línea de Kármán): a {#} km de altura",
 "light in {#} ms ≈ {#} km":
   "luz en {#} ms ≈ {#} km",
-"Earth's curve. The air up to {#} km is only {#}% of Earth's radius deep.":
-  "La curvatura de la Tierra. El aire hasta {#} km es apenas {#}% del radio de la Tierra.",
+"Earth's curve, with Ruston on top. The air up to {#} km is only {#}% of Earth's radius deep. Zoom out and the view turns to look down on North America.":
+  "La curvatura de la Tierra, con Ruston arriba. El aire hasta {#} km tiene un espesor de solo el {#}% del radio de la Tierra. Aleja la vista y gira para mirar Norteamérica desde arriba.",
 "width of view: {#} × {#}⁶ m ({#}⁶·⁰)":
   "ancho de la vista: {#} × {#}⁶ m ({#}⁶·⁰)",
 "light crosses it in {#} ms ·":
@@ -748,6 +750,8 @@ VDI18N.add('es', 'demo/units', {
   "El universo observable, de unos {#} mil millones de al de diámetro. La luz más lejana que podemos ver es el fondo cósmico de microondas, liberado {#} años después de la Gran Explosión.",
 "width of view: {#} × {#}²⁶ m ({#}²⁶·⁹)":
   "ancho de la vista: {#} × {#}²⁶ m ({#}²⁶·⁹)",
+"Mount Everest (height)":
+  "Monte Everest (altura)",
 "<span><a><span>Vectors and Relative Motion</span> <span>→</span></a></span>":
   "<span><a><span>Vectores y movimiento relativo</span> <span>→</span></a></span>",
 "<b>For comparison.</b> Rounded sizes are marked ≈ or about; light travel distances use c = {#} m/s exactly.":
@@ -842,8 +846,28 @@ VDI18N.add('es', 'demo/units', {
   "Calculadora: no es un número finito",
 "Running product after each factor, low to high (the answer is hidden in Blind)":
   "Producto acumulado después de cada factor, de bajo a alto (la respuesta está oculta en A ciegas)",
-"Mount Everest: {#} m high":
-  "Monte Everest: {#} m de altura",
 "Close":
-  "Cerrar"
+  "Cerrar",
+"thunderstorm: its top about {#} km up":
+  "tormenta eléctrica: su cima a unos {#} km de altura",
+"North Louisiana around Ruston: pine forest and farms. At true scale the land is flat; the state's highest point, Driskill Mountain, {#} km away, is {#} m above sea level. A summer thunderstorm can reach {#} km or more, above where airliners cruise.":
+  "El norte de Luisiana alrededor de Ruston: bosque de pinos y granjas. A escala real el terreno es plano; el punto más alto del estado, el monte Driskill, a {#} km, está a {#} m sobre el nivel del mar. Una tormenta de verano puede llegar a {#} km o más, por encima de donde vuelan los aviones de pasajeros.",
+"Earth, {#} km across, seen from above North America with Ruston marked: NASA's Blue Marble image (cloud free), with city lights from NASA's Earth at Night on the night side. The lighting is chosen to show the continents.":
+  "La Tierra, de {#} km de diámetro, vista desde arriba de Norteamérica con Ruston marcado: la imagen Blue Marble de la NASA (sin nubes), con las luces de las ciudades de Earth at Night de la NASA en el lado nocturno. La iluminación se eligió para mostrar los continentes.",
+"airliner cruising at {#} km":
+  "avión de pasajeros en crucero a {#} km",
+"airliner cruising at {#} km (drawn larger than true size)":
+  "avión de pasajeros en crucero a {#} km (dibujado más grande que su tamaño real)",
+"pine forest and farms: trees about {#} m tall":
+  "bosque de pinos y granjas: árboles de unos {#} m de alto",
+"fair weather clouds, {#} to {#} km up":
+  "nubes de buen tiempo, de {#} a {#} km de altura",
+"anvil: the storm spreads out at the top of the troposphere":
+  "yunque: la tormenta se extiende en lo alto de la troposfera",
+"rain":
+  "lluvia",
+"Ruston, Louisiana":
+  "Ruston, Luisiana",
+"Mount Everest, {#} m high":
+  "monte Everest, {#} m de alto"
 });

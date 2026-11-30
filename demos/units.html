@@ -175,8 +175,8 @@ table.grid th { color: var(--muted); font-weight: 700; }
         <details class="fold"><summary>Sources and approximations</summary><div class="foldbody">
           <p class="hint"><b>Atom and nucleus.</b> Proton radius 0.84075 fm (CODATA 2022). Carbon 12 charge radius 2.4702 fm (Angeli and Marinova 2013); the 12 nucleons are placed by hand, since nucleons have no fixed positions. The electron glow is the density from Slater orbitals with Clementi and Raimondi effective charges, an approximation; atom widths are van der Waals radii (Bondi 1964).</p>
           <p class="hint"><b>Inside the cell.</b> The DNA is a simplified B DNA model (0.34 nm per base pair, 10.5 base pairs a turn, 2 nm wide) with hydrogens left out. Nucleosome about 11 nm, nuclear pore about 120 nm, nucleus 6 μm, skin cell about 15 μm, flat surface cells about 35 μm: typical sizes, and the cells, chromatin and mitochondria are placed at random.</p>
-          <p class="hint"><b>Hand and land.</b> Fingerprint ridges 0.48 mm apart and a 19 cm hand are typical adult values. The park, town and fields are an illustration. Mount Everest 8,849 m, Lhotse 8,516 m, Nuptse 7,861 m and Makalu 8,485 m are real heights; their ridgelines are drawn, not surveyed. Atmosphere layers are the usual round figures.</p>
-          <p class="hint"><b>Earth.</b> NASA Blue Marble and Earth at Night images (public domain, NASA Earth Observatory), mapped onto a sphere in this page and seen from above northern Canada. The lighting is chosen to show the continents, not the true day and night of any date.</p>
+          <p class="hint"><b>Hand and land.</b> Fingerprint ridges 0.48 mm apart and a 19 cm hand are typical adult values. The park, the town of Ruston, Louisiana, and the land around it are an illustration; the trees, clouds and thunderstorm are typical sizes for north Louisiana. Driskill Mountain 163 m (USGS) and Mount Everest 8,849 m are real heights. Atmosphere layers are the usual round figures.</p>
+          <p class="hint"><b>Earth.</b> NASA Blue Marble and Earth at Night images (public domain, NASA Earth Observatory), mapped onto a sphere in this page: seen from the side with Ruston, Louisiana, on top, then turned to look down from above 40° N on Ruston's meridian. The lighting is chosen to show the continents, not the true day and night of any date.</p>
           <p class="hint"><b>Solar system.</b> Planet positions for 23 October 2026 from the JPL approximate orbital elements (Standish), with every orbit drawn flat in one plane; each planet's label gives its average distance from the Sun (the semimajor axis of its orbit, from the same elements); asteroid, Kuiper belt and Oort cloud dots are placed at random. Voyager distances for 2026; heliopause drawn as a circle, its real shape is uncertain.</p>
           <p class="hint"><b>Stars and galaxies.</b> Star directions and distances from standard catalogs (Wolfram StarData); the Milky Way is a model, with the Sun 26,670 ly from the center (GRAVITY 2019). Galaxy, group and cluster distances are approximate published values; the view turns into the supergalactic frame (de Vaucouleurs) past the Local Group. The cosmic web pattern and the mottling of the cosmic microwave background are illustrations; the observable universe is 8.8 × 10²⁶ m across.</p>
           <p class="hint"><b>For comparison.</b> Rounded sizes are marked ≈ or about; light travel distances and the time light takes to cross the view use c = 299,792,458 m/s exactly. Past about 10²⁵ m (a billion light years) the universe expands while the light travels, so width ÷ c is no longer a real crossing time; the page says so there.</p>
@@ -278,7 +278,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 
   // the zoom: one nested path of objects at true size, in meters. The origin is one carbon atom in the DNA of a skin cell in the fingertip
   // of a person holding up a hand, palm out; each object on the path contains the next one in, so zooming never jumps. Sources: the page.
-  const RE_ = 6.371e6, AU = 1.495978707e11, LY = 9.4607304725808e15, GROUND = -1.55, A0 = 5.29177210544e-11, FM = 1e-15, NM = 1e-9, UM = 1e-6;
+  const RE_ = 6.371e6, AU = 1.495978707e11, LY = 9.4607304725808e15, GROUND = -1.55, STORM_X = 7000, A0 = 5.29177210544e-11, FM = 1e-15, NM = 1e-9, UM = 1e-6;
   // carbon-12: rms charge radius 2.4702 fm (Angeli and Marinova 2013); 12 nucleons (proton charge radius 0.84075 fm, CODATA 2022) at the
   // corners of an icosahedron 1.45 fm from the center, turned so that no corner faces the viewer straight on
   const NUC = (() => { const f = (1 + Math.sqrt(5)) / 2, v = [], R = 1.45 / Math.hypot(1, f);
@@ -363,7 +363,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     { id: 'tip', name: 'fingertip', size: 1.6e-2, x: 0, y: 0.002 },
     { id: 'hand', name: 'hand', size: 0.19, x: -0.012, y: -0.078, out: [8, 30] },
     { id: 'person', name: 'person', size: 1.7, x: 0.3, y: GROUND + 0.85 },
-    { id: 'everest', name: 'Mount Everest (height)', lab: 'Mount Everest: 8,849 m high', size: 8849, x: 25000, y: GROUND + 8849 / 2 },   /* lab: the two-figure label read 8800 m beside the summit's 8,849 m (student view, 2026-11-15) */
+    { id: 'storm', name: 'thunderstorm over north Louisiana (height)', lab: 'thunderstorm: its top about 12 km up', size: 1.3e4, x: STORM_X, y: GROUND + 6500, camX: 0, camY: 0.4 },   /* was Mount Everest, 25 km to the side: the zoom jumped from the town to an unrelated mountain range (Steve, 2026-11-30); the view now stays on Ruston and its own sky */
     { id: 'sky', name: 'edge of space', lab: 'edge of space (Kármán line): 100 km up', size: 3e5, x: 0, y: GROUND + 3.5e4, inn: [0.04, 0.15], out: [40, 200] },
     { id: 'earth', name: 'Earth (diameter)', size: 2 * RE_, x: 0, y: GROUND - RE_, out: [3000, 3e5] },
     { id: 'moon', name: 'Moon\'s orbit (diameter)', size: 2 * 3.844e8, x: 0, y: GROUND - RE_ },
@@ -382,7 +382,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     { id: 'universe', name: 'observable universe', size: 8.8e26, x: 0, y: 0 },
     // backgrounds for some stages: drawn and faded the same way, but never labeled or followed by the camera
     { id: 'bgWater', bg: true, size: 1.4e-8, x: 0, y: 0 }, { id: 'bgPark', bg: true, size: 30, x: 0, y: GROUND + 4 }, { id: 'bgTown', bg: true, size: 600, x: 0, y: GROUND + 30 },
-    { id: 'bgPeaks', bg: true, size: 4.5e4, x: 25000, y: GROUND + 4e3, out: [60, 240] }
+    { id: 'bgLand', bg: true, size: 4.5e4, x: 0, y: GROUND + 4e3, out: [60, 240] }
   ];
   // things the same size, drawn beside the scene for comparison when they are 4% to 32% of the view; ≈ marks rounded values
   const CMP = [['xray', 'X-ray (copper Kα), wavelength 0.154 nm', 1.5406e-10], ['h', 'hydrogen atom, 2a₀ ≈ 0.106 nm', 2 * A0], ['las', 'light in 1 attosecond ≈ 0.30 nm', 2.99792458e-10],
@@ -390,7 +390,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     ['ecoli', 'E. coli bacterium ≈ 2 μm', 2e-6], ['rbc', 'red blood cell ≈ 8 μm', 8e-6], ['hair', 'human hair, about 70 μm wide', 7e-5], ['egg', 'human egg cell ≈ 0.12 mm', 1.2e-4],
     ['mite', 'house dust mite ≈ 0.3 mm', 3e-4], ['quarter', 'US quarter, 24.26 mm', 0.02426], ['ball', 'basketball ≈ 24 cm', 0.2385], ['lns', 'light in 1 ns ≈ 30 cm (29.98 cm)', 0.299792458],
     ['giraffe', 'giraffe, up to about 5.5 m', 5.5], ['whale', 'blue whale, up to about 30 m', 30], ['liberty', 'Statue of Liberty, ground to torch: 93 m', 93], ['lus', 'light in 1 μs ≈ 300 m', 299.792458],
-    ['eiffel', 'Eiffel Tower, 330 m', 330], ['burj', 'Burj Khalifa, 828 m', 828], ['marathon', 'a marathon, 42.195 km', 42195], ['lms', 'light in 1 ms ≈ 300 km', 2.99792458e5],
+    ['eiffel', 'Eiffel Tower, 330 m', 330], ['burj', 'Burj Khalifa, 828 m', 828], ['everest', 'Mount Everest, 8,849 m high', 8849], ['marathon', 'a marathon, 42.195 km', 42195], ['lms', 'light in 1 ms ≈ 300 km', 2.99792458e5],
     ['moonB', 'the Moon, 3,475 km', 3.4748e6], ['jupiter', 'Jupiter, 142,984 km', 1.42984e8], ['ls', 'light in 1 s ≈ 300,000 km', 2.99792458e8], ['sun', 'the Sun, 1.39 million km', 1.3914e9],
     ['lmin', 'light in 1 minute ≈ 18 million km', 1.798754748e10], ['lh', 'light in 1 hour ≈ 7.2 au', 1.0792528488e12], ['ld', 'light in 1 day ≈ 173 au', 2.59020683712e13], ['ly', 'light in 1 year: 1 ly ≈ 9.46 × 10¹⁵ m', LY]];
   // visibility of an object of pixel size P on a screen W pixels wide: fades in from 4 to 24 px, out from 1.5 to 6 screen widths
@@ -717,7 +717,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     const oort = R(3200, () => { const a = r() * 6.283, d = 2e3 + (1e5 - 2e3) * Math.pow(r(), 1.6), c = 2 * r() - 1; return [d * Math.sqrt(1 - c * c) * Math.cos(a), d * Math.sqrt(1 - c * c) * Math.sin(a)]; });
     const filler = R(900, () => { const d = 40 * Math.cbrt(r()), c = 2 * r() - 1, a = r() * 6.283, k = r(); return [d * Math.sqrt(1 - c * c) * Math.cos(a), d * Math.sqrt(1 - c * c) * Math.sin(a), k < 0.75 ? 'M' : k < 0.88 ? 'K' : k < 0.96 ? 'G' : 'F']; });
     const gcs = R(70, () => { const a = r() * 6.283, d = 1.5e7 + 3.4e8 * Math.sqrt(r()); return [d * Math.cos(a), d * Math.sin(a), (r() - 0.5) * 6e7, 2e6 + r() * 8e6]; }), gfill = R(4200, () => { const c = gcs[(r() * gcs.length) | 0], t = r() * 6.283, q = c[3] * Math.sqrt(-2 * Math.log(1 - r() * 0.999)); return r() < 0.7 ? [c[0] + q * Math.cos(t), c[1] + q * Math.sin(t), c[2] + (r() - 0.5) * c[3], r()] : [(r() - 0.5) * 7e8, (r() - 0.5) * 7e8, (r() - 0.5) * 1.4e8, r()]; });
-    const grass = R(260, () => [(r() - 0.5) * 60, r(), r()]), clouds = R(14, () => [(r() - 0.5) * 9e4, 1500 + r() * 4500, 0.6 + r() * 1.4]);
+    const grass = R(260, () => [(r() - 0.5) * 60, r(), r()]), clouds = R(14, () => [(r() - 0.5) * 5e4, 1000 + r() * 1500, 0.6 + r() * 1.4]);   /* fair weather cumulus over north Louisiana, 1 to 2.5 km up */
     return { water, ions, sea, belt, trojans, kuiper, oort, filler, gfill, grass, clouds, r }; })();
   // ---- chromatin: our linker DNA runs along x through the origin between two nucleosomes; other fibers wander nearby
   const CHROM = (() => { const r = rng(5), nucs = [], paths = [], RW = 4.2e-9, lim = PORE[1] - 45e-9;
@@ -753,16 +753,26 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       const n = Math.ceil(turns * Math.min(900, Math.max(80, 2 * Math.PI * 4.5e-3 * F.k / 3))); for (let i = 0; i <= n; i++) { const th = 0.6 + i / n * turns * 2 * Math.PI, q = ridgeAt(th); if (!vis(q)) { pen = false; continue; } const px = F.X(q[0]) + off * step, py = F.Y(q[1]) + off * step; pen ? ctx.lineTo(px, py) : ctx.moveTo(px, py); pen = true; } ctx.stroke(); }
     ctx.restore(); }
   // ---- the Earth image: NASA Blue Marble (cloud free) by day and NASA Earth at Night city lights, both public domain, drawn as an
-  // orthographic globe seen from above 62° N, 93° W with north up; the person (by Mount Everest, 28.0° N 86.9° E) is on the top edge
-  const IMG = { day: null, night: null, globe: null, want: false };
-  function loadEarth() { if (IMG.want) return; IMG.want = true; const ld = (src, k) => { const im = new Image(); im.onload = () => { IMG[k] = im; if (IMG.day && IMG.night) { IMG.globe = null; setTimeout(() => { globe(); draw(); }, 0); } }; im.src = src; };
+  // orthographic globe with north up, on Ruston's meridian. While Earth's curve shows, the person (in Ruston, Louisiana, 32.531° N
+  // 92.638° W) is on the top edge, as in the side view; zooming out from a view 10^6.2 m wide to 10^7.2 m, the view turns about the
+  // east-west axis until it looks down from above 40° N, so North America faces us with Ruston on it (the turn: Steve, 2026-11-30)
+  const RUSTON = [32.5308, -92.6375], GLOBE_LAT = [RUSTON[0] - 90, 40], turnAt = (z) => smooth(6.2, 7.2, z);
+  const IMG = { day: null, night: null, want: false, tex: null, cache: new Map(), hiT: 0 };
+  function loadEarth() { if (IMG.want) return; IMG.want = true; const ld = (src, k) => { const im = new Image(); im.onload = () => { IMG[k] = im; if (IMG.day && IMG.night) { IMG.cache.clear(); setTimeout(() => { globe(0); draw(); }, 0); setTimeout(() => globe(1), 1500); } };   /* both ends of the turn ready early, so neither stalls a zoom */ im.src = src; };
     const E = window.VD_EARTH; if (!E) return; ld(E.day, 'day'); ld(E.night, 'night'); }
   setTimeout(loadEarth, 400);   /* fetch the Earth pictures soon after the page opens, so the globe is ready before anyone zooms out to it */
   const LIGHT = (() => { const v = [-0.62, 0.3, 0.72], n = Math.hypot(...v); return v.map((c) => c / n); })();
-  function globe() { if (IMG.globe) return IMG.globe; if (!IMG.day || !IMG.night) return null; const D = 900, c = document.createElement('canvas'); c.width = c.height = D; const g = c.getContext('2d');
+  function globeAxes(t) { const la = (GLOBE_LAT[0] + (GLOBE_LAT[1] - GLOBE_LAT[0]) * t) * D2R, lo = RUSTON[1] * D2R;
+    return { C: [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], N: [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)], E: [-Math.sin(lo), Math.cos(lo), 0] }; }
+  /* the globe at the turn of the current zoom: the two end views at full size; views partway through the turn at 1/60 steps and
+     a smaller size, so a frame stays quick while the view turns, then redrawn at full size once the zoom rests there */
+  function globe(t = turnAt(S.zoom)) { if (!IMG.day || !IMG.night) return null; const key = t <= 0 ? 0 : t >= 1 ? 1 : Math.max(1, Math.min(59, Math.round(t * 60))) / 60;
+    let c = IMG.cache.get(key); if (!c) { if (IMG.cache.size > 8) for (const kk of IMG.cache.keys()) if (kk !== 0 && kk !== 1) { IMG.cache.delete(kk); break; } c = globeImage(key, key === 0 || key === 1 ? 900 : 420); IMG.cache.set(key, c); }
+    if (c.width < 900) { clearTimeout(IMG.hiT); IMG.hiT = setTimeout(() => { if (Math.abs(turnAt(S.zoom) - key) <= 1 / 120) { IMG.cache.set(key, globeImage(key, 900)); draw(); } }, 250); }
+    return c; }
+  function globeImage(key, D) { const c = document.createElement('canvas'); c.width = c.height = D; const g = c.getContext('2d');
     const tex = (im) => { const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const q = t.getContext('2d'); q.drawImage(im, 0, 0); return { w: im.width, h: im.height, d: q.getImageData(0, 0, im.width, im.height).data }; };
-    const td = tex(IMG.day), tn = tex(IMG.night), out = g.createImageData(D, D), o = out.data, la = 62.012 * D2R, lo = -93.075 * D2R;
-    const C = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], Nn = [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)], E = [-Math.sin(lo), Math.cos(lo), 0];
+    if (!IMG.tex) IMG.tex = [tex(IMG.day), tex(IMG.night)]; const [td, tn] = IMG.tex, out = g.createImageData(D, D), o = out.data, { C, N: Nn, E } = globeAxes(key);
     for (let j = 0; j < D; j++) for (let i = 0; i < D; i++) { const u = (i + 0.5) / D * 2 - 1, v = 1 - (j + 0.5) / D * 2, q = u * u + v * v; if (q > 1) continue; const w = Math.sqrt(1 - q);
       const px = u * E[0] + v * Nn[0] + w * C[0], py = u * E[1] + v * Nn[1] + w * C[1], pz = u * E[2] + v * Nn[2] + w * C[2], lat = Math.asin(pz), lon = Math.atan2(py, px);
       const tx = Math.min(td.w - 1, ((lon + Math.PI) / (2 * Math.PI) * td.w) | 0), ty = Math.min(td.h - 1, ((Math.PI / 2 - lat) / Math.PI * td.h) | 0), k = (ty * td.w + tx) * 4;
@@ -770,7 +780,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       const cosL = u * LIGHT[0] + v * LIGHT[1] + w * LIGHT[2], day = Math.max(0, Math.min(1, (cosL + 0.06) / 0.5)), lam = 0.08 + 0.92 * Math.pow(Math.max(0, cosL), 0.7) * day + 0.0;
       const city = Math.max(0, (tn.d[kn] + tn.d[kn + 1]) / 2 - 70) / 185 * (1 - day), dusk = Math.max(0, 1 - Math.abs(cosL) / 0.08) * 0.12 * w, edge = 0.75 + 0.25 * w, m = (j * D + i) * 4;
       o[m] = Math.min(255, (td.d[k] * lam + 255 * city * 1.0 + 255 * dusk * 0.6) * edge); o[m + 1] = Math.min(255, (td.d[k + 1] * lam + 205 * city + 110 * dusk * 0.6) * edge); o[m + 2] = Math.min(255, (td.d[k + 2] * lam + 120 * city + 40 * dusk) * edge); o[m + 3] = 255; }
-    g.putImageData(out, 0, 0); IMG.globe = c; return c; }
+    g.putImageData(out, 0, 0); return c; }
   // ---- the Milky Way, drawn once: a barred spiral 100,000 ly across, with the Sun 26,670 ly from the center. Arms are logarithmic
   // spirals of pitch 12° (Norma, Scutum-Centaurus, Sagittarius-Carina, Perseus); their positions, the bar and the colors are approximate
   let MW = null;
@@ -852,8 +862,8 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     person(x, y, r, a, F) { personDraw(F, a); },
     bgPark(x, y, r, a, F) { parkDraw(F, a); },
     bgTown(x, y, r, a, F) { townDraw(F, a); },
-    bgPeaks(x, y, r, a, F) { peaksDraw(F, a, false); },
-    everest(x, y, r, a, F) { peaksDraw(F, a, true); },
+    bgLand(x, y, r, a, F) { landDraw(F, a); },
+    storm(x, y, r, a, F) { stormDraw(F, a); },
     sky(x, y, r, a, F) { skyDraw(F, a); },
     earth(x, y, r, a, F) { earthDraw(x, y, r, a, F); },
     moon(x, y, r, a, F) { ctx.globalAlpha = a * 0.7; ctx.strokeStyle = 'rgba(228,217,202,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = a;
@@ -1031,31 +1041,35 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     for (let i = 0; i < 70; i++) { const hx = (i < 35 ? -420 + i * 11.2 : 40 + (i - 35) * 11.6) + r() * 2, w = 7 + r() * 3, h = 4.5 + r() * 2.5; if (!onScr(X(hx), gy, w * k + 2)) { r(); continue; } ctx.fillStyle = mixc('#c9a27a', '#e5d6bd', r()); ctx.fillRect(X(hx), gy - h * k, w * k, h * k); ctx.fillStyle = mixc('#7a3d32', '#69635b', r()); ctx.beginPath(); ctx.moveTo(X(hx - 0.4), gy - h * k); ctx.lineTo(X(hx + w / 2), gy - (h + 2.6) * k); ctx.lineTo(X(hx + w + 0.4), gy - h * k); ctx.fill(); }
     for (let i = 0; i < 40; i++) tree(F, (i < 20 ? -400 + i * 19 : 50 + (i - 20) * 18) + 5, 8 + (i * 37 % 9), i % 5 ? 'oak' : 'pine', i);
     const block = (bx, w, h, floors, col) => { ctx.fillStyle = col; ctx.fillRect(X(bx), gy - h * k, w * k, h * k); if (h / floors * k > 3) { ctx.fillStyle = 'rgba(238,231,222,0.85)'; for (let f = 0; f < floors; f++) for (let c = 0; c < w / 3.5 - 1; c++) ctx.fillRect(X(bx + 1.2 + c * 3.5), gy - (f + 0.65) * h / floors * k, 1.8 * k, 0.45 * h / floors * k); } };
-    block(70, 24, 30, 10, '#b7a99a'); block(-150, 32, 150, 40, '#a09382'); block(-115, 26, 96, 26, '#aca59b'); block(200, 20, 45, 12, '#c2b3a3');
+    block(70, 24, 30, 10, '#b7a99a'); block(-115, 26, 18, 5, '#aca59b'); block(200, 20, 45, 12, '#c2b3a3');
+    ctx.strokeStyle = '#a7463a'; ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.moveTo(X(-150), gy); ctx.lineTo(X(-150), gy - 150 * k); ctx.stroke(); ctx.strokeStyle = 'rgba(80,70,60,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); for (const f of [0.35, 0.7, 1]) { ctx.moveTo(X(-150), gy - 150 * f * k); ctx.lineTo(X(-150 - 70 * f), gy); ctx.moveTo(X(-150), gy - 150 * f * k); ctx.lineTo(X(-150 + 70 * f), gy); } ctx.stroke(); ctx.fillStyle = '#e8483a'; ctx.beginPath(); ctx.arc(X(-150), gy - 150 * k, Math.max(1.5, 1 * k), 0, 7); ctx.fill();   /* a guyed radio tower in place of the 40 story tower, which no town like Ruston has (2026-11-30) */
     ctx.fillStyle = '#a7a29b'; ctx.fillRect(X(300), gy - 32 * k, 1.5 * k, 32 * k); ctx.fillRect(X(309), gy - 32 * k, 1.5 * k, 32 * k); ctx.beginPath(); ctx.ellipse(X(305.5), gy - 38 * k, 8 * k, 6 * k, 0, 0, 7); ctx.fill();
     const ax = X(-260), ay = Y(GROUND + 600), L = 37.6 * k; ctx.fillStyle = '#f2eee9'; ctx.save(); ctx.translate(ax, ay); ctx.rotate(-0.18); ctx.beginPath(); ctx.ellipse(0, 0, L / 2, L * 0.055, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-L * 0.08, 0); ctx.lineTo(L * 0.1, L * 0.02); ctx.lineTo(-L * 0.18, L * 0.25); ctx.fill(); ctx.beginPath(); ctx.moveTo(-L * 0.42, 0); ctx.lineTo(-L * 0.5, -L * 0.2); ctx.lineTo(-L * 0.36, -L * 0.03); ctx.fill(); ctx.restore();
-    if (labOK(300 * k)) { tag('10 stories, 30 m', X(70), gy - 31 * k); tag('40 story tower, 150 m', X(-155), gy - 152 * k); tag('airliner, 38 m long, 600 m up', ax + L * 0.6, ay); tag('water tower', X(298), gy - 46 * k); } }
-  // mountains: Everest (8,849 m) with Nuptse (7,861 m), the South Col (7,906 m) and Lhotse (8,516 m) beside it, Makalu (8,485 m) behind;
-  // ridgelines between the real summits are generated (midpoint displacement), and the landscape around them is an illustration
-  const MTN = (() => { const r = rng(71), DX = 22500;
-    const frac = (ctrl, depth, rough) => { let pts = ctrl.map(([x, h]) => [x + DX, h]); for (let d = 0; d < depth; d++) { const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const [x0, h0] = pts[i - 1], [x1, h1] = pts[i], L = x1 - x0; out.push([(x0 + x1) / 2 + (r() - 0.5) * L * 0.12, Math.max(0, (h0 + h1) / 2 + (r() - 0.5) * L * rough)], pts[i]); } pts = out; } return pts; };
-    return { main: frac([[-9500, 0], [-5200, 3900], [-1800, 7861], [300, 7350], [2500, 8849], [3900, 7906], [5500, 8516], [7800, 7000], [9800, 7400], [14500, 0]], 6, 0.32),
-      back: frac([[-16000, 0], [-12500, 6900], [-9000, 5600], [-4000, 6600], [11000, 7200], [16500, 8485], [24000, 6100], [34000, 0]], 6, 0.32),
-      tops: [[-1800, 7861], [2500, 8849], [5500, 8516], [9800, 7400]].map(([x, h]) => [x + DX, h]), btops: [[-12500, 6900], [16500, 8485], [11000, 7200]].map(([x, h]) => [x + DX, h]) }; })();
-  const snowAt = (x) => 5600 + 350 * Math.sin(x / 700) + 250 * Math.sin(x / 310);
-  function peaksDraw(F, a, main) { const X = F.X, Y = F.Y, k = F.k; if (9000 * k < 6) return; ctx.globalAlpha = a; const P = main ? MTN.main : MTN.back, G = GROUND;
-    const sil = () => { ctx.beginPath(); ctx.moveTo(X(P[0][0]), Y(G)); for (const [u, h] of P) ctx.lineTo(X(u), Y(G + h)); ctx.lineTo(X(P[P.length - 1][0]), Y(G)); ctx.closePath(); };
-    const body = ctx.createLinearGradient(0, Y(G + 8849), 0, Y(G)); body.addColorStop(0, main ? '#a3998d' : '#c4baac'); body.addColorStop(1, main ? '#5e564c' : '#988c7d'); ctx.fillStyle = body; sil(); ctx.fill();
-    ctx.save(); sil(); ctx.clip();
-    for (const [tx, th] of main ? MTN.tops : MTN.btops) { ctx.fillStyle = main ? 'rgba(40,32,22,0.32)' : 'rgba(68,57,42,0.2)'; ctx.beginPath(); ctx.moveTo(X(tx), Y(G + th)); ctx.lineTo(X(tx + th * 0.95), Y(G)); ctx.lineTo(X(tx + th * 0.08), Y(G)); ctx.closePath(); ctx.fill(); }
-    ctx.fillStyle = main ? '#f9f7f4' : '#f3eee7'; let run = []; const flush = () => { if (run.length > 1) { ctx.beginPath(); run.forEach(([u, h], i) => (i ? ctx.lineTo(X(u), Y(G + h)) : ctx.moveTo(X(u), Y(G + h)))); for (let i = run.length - 1; i >= 0; i--) { const u = run[i][0]; ctx.lineTo(X(u), Y(G + snowAt(u) - 500 * Math.pow(Math.max(0, Math.sin(u / 430 + Math.sin(u / 170))), 4))); } ctx.closePath(); ctx.fill(); } run = []; };
-    for (const q of P) { if (q[1] > snowAt(q[0])) run.push(q); else flush(); } flush();
-    if (main) { ctx.strokeStyle = 'rgba(63,54,42,0.18)'; ctx.lineWidth = Math.max(1, 30 * k); const r = rng(9); for (let i = 0; i < 18; i++) { const q = P[(r() * P.length) | 0]; if (q[1] < 3000) continue; ctx.beginPath(); ctx.moveTo(X(q[0]), Y(G + q[1])); ctx.lineTo(X(q[0] + (r() - 0.3) * 900), Y(G + q[1] - 600 - r() * 1600)); ctx.stroke(); } }
-    ctx.restore();
-    if (main) { for (const [cx, h, sz] of PTS.clouds) { const px = X(cx + 22500), py = Y(G + h); if (!onScr(px, py, 3000 * k)) continue; ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(px + (i - 2) * 420 * sz * k, py - Math.sin(i * 1.3) * 160 * sz * k, 380 * sz * k, 0, 7); ctx.fill(); } }
-      const ax = X(15000), ay = Y(G + 11000), L = Math.max(5, 38 * k); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, 25 * k); ctx.beginPath(); ctx.moveTo(ax - L / 2, ay); ctx.lineTo(ax - L / 2 - 4000 * k, ay); ctx.stroke(); ctx.fillStyle = '#4e463c'; ctx.fillRect(ax - L / 2, ay - L * 0.06, L, L * 0.12);
-      if (labOK(1e4 * k)) { tag(L > 6 ? 'airliner cruising at 11 km' : 'airliner cruising at 11 km (drawn larger than true size)', ax + 8, ay); tag('Nuptse, 7,861 m', X(20700) - 40, Y(G + 7861) - 6); tag('summit of Everest, 8,849 m', X(25000) + 8, Y(G + 8849)); tag('Lhotse, 8,516 m', X(28000) + 8, Y(G + 8516)); } }
-    else if (labOK(2e4 * k)) tag('Makalu, 8,485 m', X(39000) + 8, Y(G + 8485)); }
+    if (labOK(300 * k)) { tag('10 stories, 30 m', X(70), gy - 31 * k); tag('radio tower, 150 m', X(-147), gy - 152 * k); tag('airliner, 38 m long, 600 m up', ax + L * 0.6, ay); tag('water tower', X(298), gy - 46 * k); } }
+  // north Louisiana around Ruston, at true size: pine forest (canopy about 25 m) with farm fields, the rest of the town, fair weather
+  // clouds, a summer thunderstorm a few km east and an airliner at cruise height. The land is an illustration: the hills here rise only
+  // tens of meters, so at true scale it is flat (Driskill Mountain, the state's highest point, 163 m above sea level, USGS, is 27 km away)
+  const LAND = (() => { const r = rng(71); return { houses: Array.from({ length: 320 }, () => { const s = r() < 0.5 ? -1 : 1; return [s * (430 + 1900 * Math.pow(r(), 1.4)), 7 + r() * 5, 4 + r() * 3, r()]; }),
+    fields: Array.from({ length: 90 }, () => [(r() - 0.5) * 3.6e5, 300 + r() * 900]) }; })();
+  const canopyAt = (x) => { const ax = Math.abs(x); if (ax < 2400) return 0; for (const [fx, fw] of LAND.fields) if (Math.abs(x - fx) < fw / 2) return 0; return 22 + 3 * Math.sin(x / 37) + 2.5 * Math.sin(x / 13.3 + 1); };
+  function landDraw(F, a) { const X = F.X, Y = F.Y, k = F.k, gy = Y(GROUND); if (3e4 * k < 6) return; ctx.globalAlpha = a; ground(F, a, ['#78a553', '#4a7638']);
+    const xl = -X(0) / k, xr = (W - X(0)) / k, st = Math.max(6, 2 / k); ctx.fillStyle = '#2e5a35'; ctx.beginPath(); ctx.moveTo(0, gy);
+    for (let x = Math.max(xl, -2e5); x <= Math.min(xr, 2e5) + st; x += st) ctx.lineTo(X(x), gy - Math.max(canopyAt(x) ? 1 : 0, canopyAt(x) * k)); ctx.lineTo(W, gy); ctx.closePath(); ctx.fill();
+    if (8 * k > 0.6) for (const [hx, w, h, c] of LAND.houses) { if (!onScr(X(hx), gy, w * k + 2)) continue; ctx.fillStyle = mixc('#c9a27a', '#e5d6bd', c); ctx.fillRect(X(hx), gy - Math.max(1, h * k), Math.max(1, w * k), Math.max(1, h * k)); }
+    for (const [cx, h, sz] of PTS.clouds) { const px = X(cx), py = Y(GROUND + h); if (!onScr(px, py, 3000 * k)) continue; ctx.fillStyle = 'rgba(255,255,255,0.88)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(px + (i - 2) * 300 * sz * k, py - Math.sin(i * 1.3) * 120 * sz * k, 280 * sz * k, 0, 7); ctx.fill(); } ctx.fillStyle = 'rgba(160,170,185,0.4)'; ctx.beginPath(); ctx.ellipse(px, py + 150 * sz * k, 700 * sz * k, Math.max(1, 110 * sz * k), 0, 0, 7); ctx.fill(); }   /* the flat, shaded base */
+    const ax = X(-14000), ay = Y(GROUND + 11000), L = Math.max(5, 38 * k); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, 25 * k); ctx.beginPath(); ctx.moveTo(ax - L / 2, ay); ctx.lineTo(ax - L / 2 - 4000 * k, ay); ctx.stroke(); ctx.fillStyle = '#4e463c'; ctx.fillRect(ax - L / 2, ay - L * 0.06, L, L * 0.12);
+    if (labOK(1e4 * k)) { tag(L > 6 ? 'airliner cruising at 11 km' : 'airliner cruising at 11 km (drawn larger than true size)', ax + 8, ay); tag('Ruston', X(0) - 20, gy - 40); tag('pine forest and farms: trees about 25 m tall', X(-9000), gy - 22); const c = PTS.clouds.find((q) => onScr(X(q[0]), Y(GROUND + q[1]), -60)); if (c) tag('fair weather clouds, 1 to 2.5 km up', X(c[0]) + 30, Y(GROUND + c[1]) - 26); } }
+  // a summer thunderstorm (cumulonimbus): base about 1.2 km, tower about 7 km wide, anvil spreading at 10 to 12 km, an overshooting top
+  // about 13 km. Real storms here vary widely: tops of 12 to 15 km are common in summer. Drawn as an illustration at true size
+  function stormDraw(F, a) { const X = F.X, Y = F.Y, k = F.k, G = GROUND, sx = STORM_X; if (12e3 * k < 8) return; ctx.globalAlpha = a;
+    const body = ctx.createLinearGradient(0, Y(G + 13000), 0, Y(G + 1200)); body.addColorStop(0, '#fbf8f3'); body.addColorStop(0.55, '#dedbd6'); body.addColorStop(1, '#8e8f95'); ctx.fillStyle = body;
+    /* the tower's outline bulges in cauliflower turrets, 0.4 to 0.9 km across, drawn as overlapping arcs in the same fill */
+    ctx.beginPath(); ctx.moveTo(X(sx - 3600), Y(G + 1200)); ctx.lineTo(X(sx - 3400), Y(G + 10300)); ctx.lineTo(X(sx - 9000), Y(G + 10600)); ctx.quadraticCurveTo(X(sx - 9600), Y(G + 11300), X(sx - 8000), Y(G + 11800)); ctx.lineTo(X(sx - 1200), Y(G + 12000)); ctx.quadraticCurveTo(X(sx), Y(G + 13500), X(sx + 1300), Y(G + 12000));
+    ctx.lineTo(X(sx + 13500), Y(G + 11900)); ctx.quadraticCurveTo(X(sx + 15500), Y(G + 11200), X(sx + 13000), Y(G + 10500)); ctx.lineTo(X(sx + 3400), Y(G + 10100)); ctx.lineTo(X(sx + 3500), Y(G + 1200)); ctx.closePath(); ctx.fill();
+    for (const [u, v, rr] of STORM.puffs) { ctx.beginPath(); ctx.arc(X(sx + u), Y(G + v), rr * k, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(110,120,135,0.45)'; ctx.lineWidth = Math.max(1, 90 * k); for (let i = 0; i < 16; i++) { const u = -3300 + i * 440; ctx.beginPath(); ctx.moveTo(X(sx + u), Y(G + 1200)); ctx.lineTo(X(sx + u - 500), Y(G)); ctx.stroke(); }
+    if (labOK(1e4 * k)) { tag('anvil: the storm spreads out at the top of the troposphere', X(sx + 4200), Y(G + 12700)); tag('rain', X(sx + 4000), Y(G + 600)); } }
+  const STORM = (() => { const r = rng(23), puffs = []; for (let v = 1500; v < 10200; v += 420 + r() * 260) for (const s of [-1, 1]) puffs.push([s * (3300 + r() * 300) + (r() - 0.5) * 300, v, 420 + r() * 480]); return { puffs }; })();
   // the atmosphere in layers over Earth's curve: troposphere to 12 km, stratosphere to 50 km (ozone layer 15 to 35 km),
   // mesosphere to 85 km (meteors burn up about 80 to 110 km), thermosphere above (aurora about 100 to 300 km); the space station about 400 km up
   function skyDraw(F, a) { const X = F.X, Y = F.Y, k = F.k, ex = X(0), ey = Y(GROUND - RE_), R0 = RE_ * k; if (100e3 * k < 8) return;
@@ -1076,8 +1090,9 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     loadEarth(); const gl = globe(); glow(x, y, r * 1.06, '110,170,255', 0.65); if (gl) ctx.drawImage(gl, x - r, y - r, 2 * r, 2 * r); else sph(x, y, r, '#8fc1ef', '#1d4f87');
     ctx.globalAlpha = a * 0.6; ctx.strokeStyle = 'rgba(150,200,255,0.8)'; ctx.lineWidth = Math.max(1, r * 0.012); ctx.beginPath(); ctx.arc(x, y, r * 1.004, 0, 7); ctx.stroke(); ctx.globalAlpha = a;
     if (r < 0.6 * W) { ctx.lineWidth = 1; ctx.setLineDash([3, 5]); for (const [rr, lab, col] of [[RE_ + 4.15e5, 'space station', '#ffd34d'], [2.656e7, 'GPS satellites, 20,200 km up', '#4cd08f'], [4.2164e7, 'geostationary orbit, 35,786 km up', '#e2b350']]) { ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, rr * F.k, 0, 7); ctx.stroke(); if (labOK(r * 6) && rr > 2e7) tag(lab, x + rr * F.k * 0.7 + 4, y - rr * F.k * 0.71, { c: col }); } ctx.setLineDash([]); }
-    if (labOK(r * 1.5)) { for (const [n, la, lo] of [['North America', 42, -100], ['Greenland', 74, -41], ['Europe', 52, 12], ['Asia', 62, 95], ['Pacific Ocean', 32, -150], ['South America', -8, -60], ['Africa', 18, 15]]) { const q = geoXY(la, lo); if (q) tag(n, x + q[0] * r, y - q[1] * r, { dark: true }); } tag('Mount Everest is on the top edge', x - r * 0.3, y - r * 1.03, { dark: true }); } }
-  function geoXY(la, lo) { la *= D2R; lo *= D2R; const a = 62.012 * D2R, b = -93.075 * D2R, p = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], C = [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)], N = [-Math.sin(a) * Math.cos(b), -Math.sin(a) * Math.sin(b), Math.cos(a)], E = [-Math.sin(b), Math.cos(b), 0], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; return dot(p, C) > 0.15 ? [dot(p, E), dot(p, N)] : null; }
+    if (labOK(r * 1.5)) { for (const [n, la, lo] of [['North America', 42, -100], ['Greenland', 74, -41], ['Europe', 52, 12], ['Asia', 62, 95], ['Pacific Ocean', 32, -150], ['South America', -8, -60], ['Africa', 18, 15]]) { const q = geoXY(la, lo); if (q) tag(n, x + q[0] * r, y - q[1] * r, { dark: true }); } }
+    const rq = geoXY(...RUSTON); if (rq && r > 6 && !S.blind) { const px = x + rq[0] * r, py = y - rq[1] * r; ctx.globalAlpha = a; ctx.fillStyle = '#ffd34d'; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 7); ctx.fill(); ctx.stroke(); if (r > 0.04 * W) tag('Ruston, Louisiana', px + 7, py, { c: '#ffe08a', dark: true }); } }
+  function geoXY(la, lo) { la *= D2R; lo *= D2R; const { C, N, E } = globeAxes(turnAt(S.zoom)), p = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; return dot(p, C) > 0.15 ? [dot(p, E), dot(p, N)] : null; }
   function moonBall(x, y, r, side) { sph(x, y, r, '#f2f2ee', '#8d8d88'); if (r > 6) { for (const [u, v, s] of [[-0.25, -0.35, 0.3], [0.12, -0.32, 0.18], [0.32, -0.05, 0.2], [0.58, -0.18, 0.12], [-0.5, 0.0, 0.34], [-0.1, 0.33, 0.18], [0.4, 0.28, 0.17], [-0.32, 0.36, 0.12]]) glow(x + u * r, y + v * r, s * r * 1.3, '60,60,66', 0.55); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(x - 0.12 * r, y + 0.62 * r, Math.max(1, 0.035 * r), 0, 7); ctx.fill(); }   /* near side maria, approximate; Tycho crater near the bottom */
     if (side) { const g = ctx.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.55, 'rgba(0,0,0,0)'); g.addColorStop(0.62, 'rgba(11,9,6,0.92)'); g.addColorStop(1, 'rgba(11,9,6,0.95)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r + 0.5, 0, 7); ctx.fill(); } }
   const PCOL = { Mercury: '#b9b2a8', Venus: '#f1dba1', Earth: '#6fa8ff', Mars: '#e07850', Jupiter: '#e2c08e', Saturn: '#ecd59a', Uranus: '#a6e4ea', Neptune: '#6c86ff', Pluto: '#d6bfa6' };
@@ -1136,13 +1151,15 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       case 'giraffe': { const h = P, c = '#d9a35a'; ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x + h * 0.32, yb - h * 0.52, h * 0.2, h * 0.09, -0.15, 0, 7); ctx.fill(); for (const lx of [0.18, 0.24, 0.4, 0.46]) ctx.fillRect(x + h * lx, yb - h * 0.5, h * 0.025, h * 0.5); ctx.beginPath(); ctx.moveTo(x + h * 0.44, yb - h * 0.58); ctx.lineTo(x + h * 0.56, yb - h * 0.95); ctx.lineTo(x + h * 0.6, yb - h * 0.93); ctx.lineTo(x + h * 0.5, yb - h * 0.5); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + h * 0.6, yb - h * 0.95, h * 0.06, h * 0.03, 0.4, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(120,70,30,0.6)'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(x + h * (0.2 + (i % 3) * 0.08), yb - h * (0.48 + Math.floor(i / 3) * 0.03), h * 0.02, 0, 7); ctx.fill(); } return h * 0.68; }
       case 'whale': { const L = P; ctx.fillStyle = '#927c5f'; ctx.beginPath(); ctx.moveTo(x, yb - L * 0.06); ctx.quadraticCurveTo(x + L * 0.25, yb - L * 0.16, x + L * 0.8, yb - L * 0.06); ctx.lineTo(x + L, yb - L * 0.11); ctx.lineTo(x + L * 0.96, yb - L * 0.05); ctx.lineTo(x + L, yb); ctx.lineTo(x + L * 0.8, yb - L * 0.035); ctx.quadraticCurveTo(x + L * 0.3, yb + L * 0.01, x, yb - L * 0.06); ctx.fill(); return L; }
       case 'liberty': { const h = P; ctx.fillStyle = '#8fa08e'; ctx.fillRect(x, yb - h * 0.5, h * 0.3, h * 0.5); ctx.fillStyle = '#6fb5a0'; ctx.beginPath(); ctx.moveTo(x + h * 0.08, yb - h * 0.5); ctx.lineTo(x + h * 0.11, yb - h * 0.86); ctx.lineTo(x + h * 0.19, yb - h * 0.86); ctx.lineTo(x + h * 0.22, yb - h * 0.5); ctx.fill(); ctx.beginPath(); ctx.arc(x + h * 0.15, yb - h * 0.89, h * 0.035, 0, 7); ctx.fill(); ctx.fillRect(x + h * 0.19, yb - h * 0.99, h * 0.025, h * 0.14); ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.arc(x + h * 0.2, yb - h, h * 0.02, 0, 7); ctx.fill(); return h * 0.3; }
+      case 'everest': { const h = P, w = h * 1.6, pk = [[0, 0], [0.16, 0.42], [0.27, 0.36], [0.4, 0.89], [0.47, 0.85], [0.55, 1], [0.64, 0.9], [0.72, 0.96], [0.82, 0.62], [1, 0]];   /* Everest with Nuptse and Lhotse beside it, an outline */
+        const sil = () => { ctx.beginPath(); ctx.moveTo(x, yb); for (const [u, v] of pk) ctx.lineTo(x + u * w, yb - v * h); ctx.closePath(); }; ctx.fillStyle = '#8b8174'; sil(); ctx.fill(); ctx.save(); sil(); ctx.clip(); ctx.fillStyle = '#f6f3ee'; ctx.fillRect(x, yb - h, w, h * 0.34); ctx.restore(); return w; }
       case 'eiffel': { const h = P, w = h * 125 / 330; ctx.strokeStyle = '#8a6a4a'; ctx.fillStyle = '#8a6a4a'; ctx.lineWidth = Math.max(1, h * 0.012); ctx.beginPath(); ctx.moveTo(x, yb); ctx.quadraticCurveTo(x + w * 0.38, yb - h * 0.4, x + w * 0.48, yb - h * 0.97); ctx.moveTo(x + w, yb); ctx.quadraticCurveTo(x + w * 0.62, yb - h * 0.4, x + w * 0.52, yb - h * 0.97); ctx.stroke(); ctx.fillRect(x + w * 0.49, yb - h, w * 0.02, h * 0.05); for (const f of [0.17, 0.35, 0.83]) { const half = w * (0.5 - 0.36 * Math.pow(f, 0.6)); ctx.fillRect(x + w / 2 - half, yb - h * f, 2 * half, Math.max(1, h * 0.01)); } ctx.beginPath(); ctx.arc(x + w / 2, yb, w * 0.27, Math.PI, 0); ctx.stroke(); return w; }
       case 'burj': { const h = P, w = h * 0.12; ctx.fillStyle = '#d0c6ba'; for (let i = 0; i < 8; i++) { const f = i / 8, ww = w * (1 - f * 0.85); ctx.fillRect(x + (w - ww) / 2, yb - h * (f + 0.125) * 0.8, ww, h * 0.125 * 0.8 + 1); } ctx.fillRect(x + w * 0.47, yb - h, w * 0.06, h * 0.25); return w; }
       case 'moonB': moonBall(x + P / 2, yb - P / 2, P / 2, null); return P;
       case 'jupiter': { sph(x + P / 2, yb - P / 2, P / 2, '#f4e0c0', '#b0835a'); ctx.save(); ctx.beginPath(); ctx.arc(x + P / 2, yb - P / 2, P / 2, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(150,95,60,0.45)'; for (const f of [0.3, 0.42, 0.58, 0.7]) ctx.fillRect(x, yb - P * f - P * 0.03, P, P * 0.05); ctx.fillStyle = 'rgba(190,80,50,0.7)'; ctx.beginPath(); ctx.ellipse(x + P * 0.65, yb - P * 0.38, P * 0.07, P * 0.04, 0, 0, 7); ctx.fill(); ctx.restore(); return P; }
       case 'sun': { glow(x + P / 2, yb - P / 2, P * 0.75, '255,200,90', 0.5); const g = ctx.createRadialGradient(x + P / 2, yb - P / 2, 0, x + P / 2, yb - P / 2, P / 2); g.addColorStop(0, '#fff6d0'); g.addColorStop(0.7, '#ffc34a'); g.addColorStop(1, '#e07a1a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + P / 2, yb - P / 2, P / 2, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(120,50,10,0.6)'; ctx.beginPath(); ctx.arc(x + P * 0.62, yb - P * 0.58, P * 0.015, 0, 7); ctx.arc(x + P * 0.4, yb - P * 0.45, P * 0.01, 0, 7); ctx.fill(); return P; }
     } return P; }
-  const ASP = (id) => ({ ecoli: 1.5, giraffe: 0.68, liberty: 0.3, eiffel: 125 / 330, burj: 0.12 })[id] || 1;
+  const ASP = (id) => ({ everest: 1.6, ecoli: 1.5, giraffe: 0.68, liberty: 0.3, eiffel: 125 / 330, burj: 0.12 })[id] || 1;
   function trayDraw() { const p = ps(), show = []; for (const [id, name, size] of CMP) { const P = size * W / 10 ** S.zoom, al = smooth(0.04 * W, 0.08 * W, P) * (1 - smooth(0.24 * W, 0.32 * W, P)); if (al > 0.02) show.push([id, name, P, al]); } if (!show.length) return;
     const yb = Hh - 64 * p, maxW = W < 640 ? W - 32 * p : W * 0.62; let x = W - 18 * p; const placed = [];
     for (const it of show.reverse()) { const P = it[2], wd = P * ASP(it[0]), tw = Math.min(170 * p, Math.max(wd, 90 * p)); if (W - 18 * p - (x - tw) > maxW) break; x -= tw; placed.push([...it, x + (tw - wd) / 2, tw]); x -= 12 * p; }
@@ -1168,13 +1185,13 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     [-3.1, -2.4, 'Fingerprint ridges, about 0.48 mm apart, with sweat pores along them. A grain of sand is about one ridge wide.'],
     [-2.4, -1.35, 'A fingertip, about 1.6 cm wide; its ridges make a whorl.'],
     [-1.35, -0.55, 'A hand, about 19 cm from the wrist to the tip of the middle finger.'],
-    [-0.55, 0.75, 'A person, 1.7 m tall. Every object from here up to the mountains is drawn at its true size; the landscape itself is an illustration.'],
+    [-0.55, 0.75, 'A person, 1.7 m tall, in Ruston, Louisiana. Every object from here up to the clouds is drawn at its true size; the landscape itself is an illustration.'],
     [0.75, 1.8, 'A house about 8 m wide, a car 4.5 m long, trees 5 to 15 m tall.'],
-    [1.8, 3.2, 'A 10 story building is about 30 m tall; an airliner is about 38 m long.'],
-    [3.2, 4.6, 'Mount Everest, 8,849 m above sea level. Airliners cruise at about 11 km, above most of the weather.'],
+    [1.8, 3.2, 'The town of Ruston, drawn as an illustration. A 10 story building is about 30 m tall; an airliner is about 38 m long.'],
+    [3.2, 4.6, 'North Louisiana around Ruston: pine forest and farms. At true scale the land is flat; the state\'s highest point, Driskill Mountain, 27 km away, is 163 m above sea level. A summer thunderstorm can reach 12 km or more, above where airliners cruise.'],
     [4.6, 5.9, 'The atmosphere: the weather and most of the air are in the lowest 12 km. Space begins, by convention, at 100 km; the space station orbits about 400 km up.'],
-    [5.9, 6.85, `Earth's curve. The air up to 100 km is only ${(100 / 6371 * 100).toFixed(1)}% of Earth's radius deep.`],
-    [6.85, 7.9, 'Earth, 12,742 km across: NASA\'s Blue Marble image (cloud free), with city lights from NASA\'s Earth at Night on the night side. The lighting is chosen to show the continents.'],
+    [5.9, 6.85, `Earth's curve, with Ruston on top. The air up to 100 km is only ${(100 / 6371 * 100).toFixed(1)}% of Earth's radius deep. Zoom out and the view turns to look down on North America.`],
+    [6.85, 7.9, 'Earth, 12,742 km across, seen from above North America with Ruston marked: NASA\'s Blue Marble image (cloud free), with city lights from NASA\'s Earth at Night on the night side. The lighting is chosen to show the continents.'],
     [7.9, 9.5, `The Moon is 384,400 km away; its light takes ${(3.844e8 / 299792458).toFixed(2)} s to reach us. Earth and Moon are at true size.`],
     [9.5, 12.6, `The inner planets where they are on 23 October 2026. Sunlight takes ${(AU / 299792458 / 60).toFixed(1)} minutes to reach Earth.`],
     [12.6, 13.85, 'Out to Neptune, 30 au from the Sun. The planets are dots far larger than their true size; at this scale even the Sun would be smaller than a pixel.'],
@@ -1200,8 +1217,11 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     const p = ps(), view = 10 ** S.zoom, k = W / view, cx = W / 2, cy = Hh / 2 + 10 * p;
     if (S.zoom > 2) loadEarth(); BAS = basis(smooth(22.6, 23.4, S.zoom)); for (const o of ZOOM) if (o.gal) { const q = glb(...o.gal); o.x = q[0]; o.y = q[1]; }
     // the camera drifts to center whichever object on the path about fills the view (weights smooth in the zoom, so it glides)
-    let sw = 0, mx = 0, my = 0; for (const o of ZOOM) { if (o.bg || o.side) continue; const P = o.size * k, w = zoomAlpha(P, W) * Math.exp(-((Math.log10(P / (0.6 * W))) ** 2) / 0.18); sw += w; mx += w * o.x; my += w * o.y; }
-    const camX = sw > 1e-12 ? mx / sw : 0, camY = sw > 1e-12 ? my / sw : 0, X = (x) => cx + (x - camX) * k, Y = (y) => cy - (y - camY) * k, F = { X, Y, k };
+    let sw = 0, mx = 0, my = 0; for (const o of ZOOM) { if (o.bg || o.side) continue; const P = o.size * k, w = zoomAlpha(P, W) * Math.exp(-((Math.log10(P / (0.6 * W))) ** 2) / 0.18); sw += w; mx += w * (o.camX != null ? o.camX : o.x); my += w * (o.camY != null ? GROUND + o.camY * Hh / k : o.y); }   /* camX, camY: the thunderstorm stands to the east, but the view stays on Ruston, its ground a tenth of the way up the picture */
+    let camX = sw > 1e-12 ? mx / sw : 0, camY = sw > 1e-12 ? my / sw : 0;
+    /* while the globe turns, the camera follows Ruston across it, then settles on Earth's center */
+    const fol = smooth(5.95, 6.3, S.zoom) * (1 - smooth(6.8, 7.25, S.zoom)); if (fol > 0) { const { N, E } = globeAxes(turnAt(S.zoom)), la = RUSTON[0] * D2R, lo = RUSTON[1] * D2R, q = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)], d = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; camX += fol * (d(q, E) * RE_ - camX); camY += fol * (GROUND - RE_ + d(q, N) * RE_ - camY); }
+    const X = (x) => cx + (x - camX) * k, Y = (y) => cy - (y - camY) * k, F = { X, Y, k };
     ctx.fillStyle = bgAt(S.zoom); ctx.fillRect(0, 0, W, Hh); LABELS = CAPBOX ? [CAPBOX] : [];
     const labels = [];
     for (const o of ORDER) { const P = o.size * k, a = alphaOf(o, P); if (a < 0.01) continue;
@@ -1331,7 +1351,7 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
      was when that caption's range is narrower than the object) (student view calls, 2026-11-15) */
   const STOPCAP = { proton: 'A proton', nucleus: 'The nucleus of a carbon', inner: "Carbon's two inner", atom: 'One carbon atom', dna: 'DNA: two',
     nucleosome: 'In the nucleus, DNA wraps', pore: 'A nuclear pore', cnucleus: 'The cell nucleus', skincell: 'Living skin cells', ridge: 'Fingerprint ridges',
-    tip: 'A fingertip', hand: 'A hand', person: 'A person', everest: 'Mount Everest', sky: 'The atmosphere', earth: 'Earth, 12,742', moon: 'The Moon is',
+    tip: 'A fingertip', hand: 'A hand', person: 'A person', storm: 'North Louisiana', sky: 'The atmosphere', earth: 'Earth, 12,742', moon: 'The Moon is',
     solar: 'The inner planets', planets: 'Out to Neptune', helio: 'The heliosphere', oort: 'The Oort cloud', stars: 'The nearest stars', neigh: 'Stars within',
     bright: 'Most of the bright', galaxy: 'The Milky Way', local: 'The Local Group', virgo: 'The view turns', laniakea: 'Laniakea', universe: 'The observable' };
   const stopZoom = (o) => {
