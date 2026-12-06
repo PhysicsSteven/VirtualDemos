@@ -12,6 +12,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Rigel",
 "Betelgeuse":
   "Betelgeuse",
+"Aldebaran":
+  "Aldebarán",
 "Fomalhaut":
   "Fomalhaut",
 "Adhara":
@@ -36,8 +38,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Tú",
 "March equinox ♈":
   "Equinoccio de marzo ♈",
-"Aldebaran":
-  "Aldebarán",
 "The Sky and the Celestial Sphere":
   "El cielo y la esfera celeste",
 "<a>The sky from Earth</a>":
@@ -54,6 +54,10 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Un día por segundo, a la misma hora del reloj cada noche",
 "{#} day/s":
   "{#} día/s",
+"Seven days each second with the clock running: the Sun goes round once for every day":
+  "Siete días cada segundo con el reloj corriendo: el Sol da una vuelta por cada día",
+"{#} week/s":
+  "{#} semana/s",
 "{#} years each second, on the same date and clock time":
   "{#} años por segundo, en la misma fecha y hora del reloj",
 "{#} yr/s":
@@ -460,6 +464,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Sol del equinoccio de marzo",
 "Midnight Sun":
   "Sol de medianoche",
+"The Sun's spiral through a year":
+  "La espiral del Sol a lo largo de un año",
 "The Moon through a month":
   "La Luna durante un mes",
 "Total solar eclipse, {#}":
@@ -584,6 +590,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Nombres de las estrellas",
 "Daily path of the selected object":
   "Camino diario del objeto seleccionado",
+"The Sun's spiral through the year":
+  "La espiral del Sol a lo largo del año",
 "Always up and never up zones":
   "Zonas siempre arriba y nunca arriba",
 "Moon's path and its nodes":
@@ -592,6 +600,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Círculo de precesión del polo",
 "Daylight hides the stars":
   "La luz del día oculta las estrellas",
+"Alt (°)":
+  "Alt (°)",
 "<span>Blind: hide the highest and lowest altitudes, rising and setting, the pole's altitude, and the star distances</span>":
   "<span>A ciegas: ocultar las alturas máxima y mínima, la salida y la puesta, la altura del polo y las distancias de las estrellas</span>",
 "altitude h: sin h = sin φ sin δ + cos φ cos δ cos H, H = LST − α":
@@ -602,8 +612,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Las direcciones se calculan como vectores. La Tierra gira según el ángulo de rotación terrestre de las Convenciones del IERS ({#}), medido desde el Origen Intermedio Celeste, que la demo lleva junto con el polo en movimiento; el polo y la eclíptica se mueven según la precesión de largo plazo de Vondrák, Capitaine y Wallace ({#}), válida para {#} {#} años antes y después de {#}. Se deja fuera la nutación (hasta {#}″), y también la aberración de la luz de las estrellas (hasta {#}″; la posición del Sol sí la incluye) y la refracción, que en el cielo real eleva lo que está en el horizonte cerca de medio grado: aquí el Sol se pone cuando su centro llega al horizonte. Las posiciones de las estrellas son las posiciones J2000 del catálogo desplazadas según sus movimientos propios (sin velocidad radial). El Sol se calcula según Meeus cap. {#} (cerca de {#}°), la Luna según Meeus cap. {#} (cerca de {#}″), vistos desde tu lugar en la Tierra, lo cual importa para los eclipses. Los eclipses comparan los dos discos vistos desde tu lugar (solares) o la Luna con la sombra de la Tierra, con sus radios tomados del Explanatory Supplement ({#}) (lunares); la Luna se toma como una esfera lisa, así que los tiempos de contacto coinciden con las predicciones de la NASA con una diferencia de cerca de un minuto: la totalidad en Dallas el {#} de abril de {#} va de {#}:{#}:{#} a {#}:{#}:{#} UT aquí y de {#}:{#}:{#} a {#}:{#}:{#} UT en las tablas de la NASA. Ambos son ajustes hechos para fechas dentro de unos pocos miles de años de {#}, así que lejos de hoy son aproximados; la precesión y las estrellas no dependen de ellos. Las horas son la hora estándar del huso horario más cercano a tu longitud (longitud/{#}, redondeada), sin horario de verano; ΔT = TT − UT según Espenak y Meeus ({#}), con una diferencia de cerca de {#} s respecto al valor medido hoy y una estimación en el pasado y el futuro lejanos. Las fechas usan el calendario gregoriano extendido hacia atrás en el tiempo, con el año {#} para el {#} a. C. Las imágenes: la vista del horizonte es una proyección estereográfica (conserva las formas, los tamaños crecen hacia los bordes), todo el cielo es un mapa azimutal equidistante con el cenit en el centro, y la carta estelar grafica la ascensión recta contra la declinación de la fecha. Los puntos de las estrellas crecen con el brillo; el Sol y la Luna se dibujan más grandes que en la realidad, salvo en el recuadro del eclipse, que está a escala.",
 "Stars: the Yale Bright Star Catalogue, 5th revised edition (Hoffleit and Warren {#}; CDS catalog V/{#}), every star to visual magnitude {#} ({#} stars): J2000 positions, magnitudes, colors and proper motions. Star names from the IAU Working Group on Star Names. Constellation boundaries: the IAU boundaries (Delporte {#}) as tabulated by Roman ({#}; CDS catalog VI/{#}), used to name the constellation of any point. The figures joining the stars are the usual simple outlines, drawn for this demo.":
   "Estrellas: el Yale Bright Star Catalogue, 5.ª edición revisada (Hoffleit y Warren {#}; catálogo CDS V/{#}), todas las estrellas hasta magnitud visual {#} ({#} estrellas): posiciones J2000, magnitudes, colores y movimientos propios. Nombres de estrellas del Grupo de Trabajo de la UAI sobre Nombres de Estrellas. Límites de las constelaciones: los límites de la UAI (Delporte {#}) tabulados por Roman ({#}; catálogo CDS VI/{#}), usados para nombrar la constelación de cualquier punto. Las figuras que unen las estrellas son los contornos simples habituales, dibujados para esta demo.",
-"Alt (°)":
-  "Alt (°)",
 "<span>Feedback</span>":
   "<span>Comentarios</span>",
 "<a><span>Reasons for Seasons</span> <span>→</span></a>":
@@ -818,6 +826,22 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "altura +{#}°, azimut {#}° <small>ONO</small>",
 "On the June solstice the Sun is {#}° north of the celestial equator. In Ruston it rises north of east, climbs to {#}° − {#}° + {#}° = {#}° at noon and sets north of west, after about {#} hours.":
   "En el solsticio de junio el Sol está {#}° al norte del ecuador celeste. En Ruston sale al norte del este, sube hasta {#}° − {#}° + {#}° = {#}° al mediodía y se pone al norte del oeste, después de unas {#} horas.",
+"The selected object is The Sun.":
+  "El objeto seleccionado es El Sol.",
+"Facing E, centered {#}° up, {#}° across.":
+  "Mirando al E, centrado a {#}° de altura, {#}° de lado.",
+"Local standard time Jun {#}, {#}, {#}:{#}, UTC−{#}.":
+  "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC−{#}.",
+"It is in the constellation Taurus.":
+  "Está en la constelación Tauro.",
+"Its altitude is −{#}°, azimuth {#}°.":
+  "Su altura es −{#}°, acimut {#}°.",
+"It is below the horizon.":
+  "Está bajo el horizonte.",
+"Highest altitude +{#}°, lowest −{#}°.":
+  "Altura máxima +{#}°, mínima −{#}°.",
+"The Moon is {#}% lit and below the horizon.":
+  "La Luna está iluminada al {#} % y bajo el horizonte.",
 "Dec {#}":
   "{#} dic",
 "Dec {#}, {#} · {#}:{#}":
@@ -842,24 +866,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Alphecca",
 "Dschubba":
   "Dschubba",
-"The selected object is The Sun.":
-  "El objeto seleccionado es El Sol.",
-"Facing SE, centered {#}° up, {#}° across.":
-  "Mirando al SE, centrado a {#}° de altura, {#}° de lado.",
-"Local standard time Dec {#}, {#}, {#}:{#}, UTC−{#}.":
-  "Hora estándar local: dic {#}, {#}, {#}:{#}, UTC−{#}.",
-"It is in the constellation Sagittarius.":
-  "Está en la constelación Sagitario.",
-"Its altitude is −{#}°, azimuth {#}°.":
-  "Su altura es −{#}°, acimut {#}°.",
-"It is below the horizon.":
-  "Está bajo el horizonte.",
-"Declination −{#}°, right ascension {#} hours.":
-  "Declinación −{#}°, ascensión recta {#} horas.",
-"Highest altitude +{#}°, lowest −{#}°.":
-  "Altura máxima +{#}°, mínima −{#}°.",
-"The Moon is {#}% lit and below the horizon.":
-  "La Luna está iluminada al {#} % y bajo el horizonte.",
 "Mar {#}":
   "{#} mar",
 "Mar {#}, {#} · {#}:{#}":
@@ -900,12 +906,12 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "El observador está en Tromsø, Noruega.",
 "Local standard time Jun {#}, {#}, {#}:{#}, UTC+{#}.":
   "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC+{#}.",
-"It is in the constellation Taurus.":
-  "Está en la constelación Tauro.",
 "The Sun's altitude is +{#}°.":
   "La altura del Sol es +{#}°.",
 "NW":
   "NO",
+"Seven days each second from the March equinox of {#}, seen from Ruston. Every day the Earth turns once and carries the Sun round the sky on a circle parallel to the celestial equator, while the Sun moves about {#}° a day east along the ecliptic. Because the Earth’s axis is tilted ε = {#}° to its orbit, that slow drift moves the Sun north or south of the equator, so the daily circles stack into a spiral. The spiral climbs to declination +{#}° at the June solstice, where the Sun’s motion along the ecliptic is parallel to the equator for a moment, and turns back; it reaches −{#}° at the December solstice and turns back again. In the whole sky view each loop is one day’s arc: high and long in June, low and short in December. The last week is drawn as one continuous spiral; before that, one day’s loop is kept for each week, since the {#} turns of a year lie too close together to tell apart. While it runs at {#} week/s the ground view keeps a night sky, so day and night do not flash.":
+  "Siete días cada segundo desde el equinoccio de marzo de {#}, visto desde Ruston. Cada día la Tierra gira una vez y lleva al Sol alrededor del cielo en un círculo paralelo al ecuador celeste, mientras el Sol avanza unos {#}° al día hacia el este a lo largo de la eclíptica. Como el eje de la Tierra está inclinado ε = {#}° respecto a su órbita, ese lento avance mueve al Sol al norte o al sur del ecuador, así que los círculos diarios se apilan en una espiral. La espiral sube hasta la declinación +{#}° en el solsticio de junio, donde el movimiento del Sol a lo largo de la eclíptica es por un momento paralelo al ecuador, y da la vuelta; llega a −{#}° en el solsticio de diciembre y vuelve a dar la vuelta. En la vista de todo el cielo cada vuelta es el arco de un día: alto y largo en junio, bajo y corto en diciembre. La última semana se dibuja como una espiral continua; antes de eso se conserva la vuelta de un día por cada semana, porque las {#} vueltas de un año quedan demasiado juntas para distinguirlas. Mientras corre a {#} semana/s, la vista desde el suelo mantiene un cielo nocturno, para que el día y la noche no parpadeen.",
 "{#}° <small>WSW</small>":
   "{#}° <small>OSO</small>",
 "Waxing crescent, {#}% lit":
@@ -956,6 +962,16 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Guiza, Egipto, en el {#} a. C., más o menos cuando se construyó la Gran Pirámide. La precesión ha girado el eje de la Tierra, y el polo norte celeste estaba entonces cerca de Thuban, en Dragón; Polaris estaba a más de {#}° de él. El cielo gira en cambio alrededor de Thuban.",
 "Thuban":
   "Thuban",
+"The selected object is Thuban.":
+  "El objeto seleccionado es Thuban.",
+"The whole sky seen from the ground, with the zenith in the middle and the horizon at the edge.":
+  "Todo el cielo visto desde el suelo, con el cenit en el centro y el horizonte en el borde.",
+"The observer is in Giza, Egypt.":
+  "El observador está en Guiza, Egipto.",
+"Local standard time Mar {#}, {#} BC (year −{#}), {#}:{#}, UTC+{#}.":
+  "Hora estándar local: mar {#}, {#} a. C. (año −{#}), {#}:{#}, UTC+{#}.",
+"It is in the constellation Draco.":
+  "Está en la constelación Dragón.",
 "Vega <small>α Lyr</small>":
   "Vega <small>α Lyr</small>",
 "Vega, {#}° from the north celestial pole":
@@ -974,10 +990,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Polo norte celeste allá",
 "Five hundred years each second, on the same date and clock time. The Earth’s axis sweeps out a cone like a spinning top’s: the celestial pole circles the ecliptic pole once in about {#} {#} years, staying {#}° from it. The pole star changes, and the March equinox point slides west along the zodiac, about {#}° every {#} years, from Taurus through Aries into Pisces.":
   "Quinientos años por segundo, en la misma fecha y hora del reloj. El eje de la Tierra describe un cono como el de un trompo: el polo celeste da una vuelta al polo de la eclíptica una vez cada {#} {#} años, aproximadamente, manteniéndose a {#}° de él. La estrella polar cambia, y el punto del equinoccio de marzo se desliza hacia el oeste a lo largo del zodiaco, cerca de {#}° cada {#} años, de Tauro a Aries y luego a Piscis.",
-"The selected object is North celestial pole.":
-  "El objeto seleccionado es el polo norte celeste.",
-"Local standard time Mar {#}, {#} BC (year −{#}), {#}:{#}, UTC−{#}.":
-  "Hora estándar local: mar {#}, {#} a. C. (año −{#}), {#}:{#}, UTC−{#}.",
 "{#}° <small>WNW</small>":
   "{#}° <small>ONO</small>",
 "Dec {#}, {#}, {#}:{#} <small>UTC+{#}</small>":
@@ -986,16 +998,20 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "altura +{#}°, azimut {#}° <small>ENE</small>",
 "Madrid, Spain, at {#}° N, at {#}:{#} on the December solstice (UTC+{#}, the time zone nearest its longitude; Spain itself keeps UTC+{#}). The Sun is {#}° below the horizon and the Moon, {#}% lit, is high in the sky. Press Go to the antipode: {#}° S, {#}° E is on the North Island of New Zealand, where at the same moment it is {#}:{#} the next morning in midsummer, the Sun is {#}° up and the Moon is down. The half of the sky under Madrid's horizon is the half over New Zealand's. The Sun climbs to {#}° there today and only {#}° in Madrid.":
   "Madrid, España, a {#}° N, a las {#}:{#} en el solsticio de diciembre (UTC+{#}, el huso horario más cercano a su longitud; España en sí usa UTC+{#}). El Sol está {#}° bajo el horizonte y la Luna, {#}% iluminada, está alta en el cielo. Pulsa Ir al antípoda: {#}° S, {#}° E está en la Isla Norte de Nueva Zelanda, donde en el mismo instante son las {#}:{#} de la mañana siguiente en pleno verano, el Sol está a {#}° de altura y la Luna está abajo. La mitad del cielo bajo el horizonte de Madrid es la mitad que está sobre el de Nueva Zelanda. Hoy el Sol sube hasta {#}° allá y solo {#}° en Madrid.",
-"The whole sky seen from the ground, with the zenith in the middle and the horizon at the edge.":
-  "Todo el cielo visto desde el suelo, con el cenit en el centro y el horizonte en el borde.",
 "The observer is in Madrid, Spain.":
   "El observador está en Madrid, España.",
 "Local standard time Dec {#}, {#}, {#}:{#}, UTC+{#}.":
   "Hora estándar local: dic {#}, {#}, {#}:{#}, UTC+{#}.",
+"It is in the constellation Sagittarius.":
+  "Está en la constelación Sagitario.",
+"Declination −{#}°, right ascension {#} hours.":
+  "Declinación −{#}°, ascensión recta {#} horas.",
 "Time runs at {#} minutes each second.":
   "El tiempo corre a {#} minutos por segundo.",
 "altitude +{#}°, azimuth {#}° <small>E</small>":
   "altura +{#}°, azimut {#}° <small>E</small>",
+"Local standard time Dec {#}, {#}, {#}:{#}, UTC−{#}.":
+  "Hora estándar local: dic {#}, {#}, {#}:{#}, UTC−{#}.",
 "The observer is in Dallas, Texas.":
   "El observador está en Dallas, Texas.",
 "Never rises":
@@ -1010,6 +1026,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Altura máxima −{#}°, mínima −{#}°.",
 "altitude +{#}°, azimuth {#}° <small>SE</small>":
   "altura +{#}°, azimut {#}° <small>SE</small>",
+"Alnitak":
+  "Alnitak",
 "{#}° <small>SW</small>":
   "{#}° <small>SO</small>",
 "The observer is in Quito, Ecuador.":
@@ -1022,8 +1040,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "{#}° <small>SSO</small>",
 "The observer is in Sydney, Australia.":
   "El observador está en Sídney, Australia.",
-"The observer is in Giza, Egypt.":
-  "El observador está en Guiza, Egipto.",
 "altitude −{#}°, azimuth {#}° <small>SSE</small>":
   "altura −{#}°, azimut {#}° <small>SSE</small>",
 "The observer is in the South Pole.":
@@ -1034,6 +1050,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Gibosa creciente, {#}% iluminada",
 "The selected object is The Moon.":
   "El objeto seleccionado es la Luna.",
+"The selected object is North celestial pole.":
+  "El objeto seleccionado es el polo norte celeste.",
 "South celestial pole there":
   "Polo sur celeste allá",
 "altitude +{#}°, azimuth {#}° <small>S</small>":
@@ -1112,6 +1130,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Algenib <small>γ Peg</small>",
 "Algenib there":
   "Algenib allá",
+"altitude −{#}°, azimuth {#}° <small>E</small>":
+  "altura −{#}°, azimut {#}° <small>E</small>",
 "The selected object is Algenib.":
   "El objeto seleccionado es Algenib.",
 "It is in the constellation Pegasus.":
@@ -1130,8 +1150,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Algol <small>β Per</small>",
 "Algol there":
   "Algol allá",
-"altitude −{#}°, azimuth {#}° <small>E</small>":
-  "altura −{#}°, azimut {#}° <small>E</small>",
 "The selected object is Algol.":
   "El objeto seleccionado es Algol.",
 "It is in the constellation Perseus.":
@@ -1364,8 +1382,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Eltanin allá",
 "The selected object is Eltanin.":
   "El objeto seleccionado es Eltanin.",
-"It is in the constellation Draco.":
-  "Está en la constelación Dragón.",
 "Enif <small>ε Peg</small>":
   "Enif <small>ε Peg</small>",
 "Enif there":
@@ -1660,8 +1676,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Sulafat allá",
 "The selected object is Sulafat.":
   "El objeto seleccionado es Sulafat.",
-"The selected object is Thuban.":
-  "El objeto seleccionado es Thuban.",
 "The selected object is Vega.":
   "El objeto seleccionado es Vega.",
 "Zosma <small>δ Leo</small>":
@@ -1674,6 +1688,8 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Zubenelgenubi <small>α² Lib</small>",
 "Zubenelgenubi there":
   "Zubenelgenubi allá",
+"altitude +{#}°, azimuth {#}° <small>NW</small>":
+  "altura +{#}°, azimut {#}° <small>NO</small>",
 "The selected object is Zubenelgenubi.":
   "El objeto seleccionado es Zubenelgenubi.",
 "It is in the constellation Libra.":
@@ -1688,8 +1704,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "La vista es desde el Sol, como se ve la figura en el cielo.",
 "λ Ori":
   "λ Ori",
-"Alnitak":
-  "Alnitak",
 "Mintaka":
   "Mintaka",
 "Orion: the {#} stars of the figure lie from {#} to {#} light years away. They only look like a group because they are in nearly the same direction from us. Distances are from parallaxes measured by the Hipparcos satellite; the farther a star, the smaller its parallax, so the farthest distances here are the least certain. M is the absolute magnitude, how bright the star would look from {#} parsecs ({#} light years), with dust left out.":
@@ -2290,12 +2304,12 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "δ Crv · {#} a. l.",
 "ε Crv · {#} ly":
   "ε Crv · {#} a. l.",
-"The stars of the constellation Corvus placed at their distances from the Sun.":
-  "Las estrellas de la constelación Cuervo colocadas a sus distancias del Sol.",
 "The selected object is γ Crv.":
   "El objeto seleccionado es γ Crv.",
 "It is in the constellation Corvus.":
   "Está en la constelación Cuervo.",
+"The stars of the constellation Corvus placed at their distances from the Sun.":
+  "Las estrellas de la constelación Cuervo colocadas a sus distancias del Sol.",
 "λ Dra":
   "λ Dra",
 "κ Dra":
@@ -2470,12 +2484,12 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "λ Psc · {#} a. l.",
 "κ Psc · {#} ly":
   "κ Psc · {#} a. l.",
+"The stars of the constellation Pisces placed at their distances from the Sun.":
+  "Las estrellas de la constelación Piscis colocadas a sus distancias del Sol.",
 "The selected object is η Psc.":
   "El objeto seleccionado es η Psc.",
 "It is in the constellation Pisces.":
   "Está en la constelación Piscis.",
-"The stars of the constellation Pisces placed at their distances from the Sun.":
-  "Las estrellas de la constelación Piscis colocadas a sus distancias del Sol.",
 "δ UMi":
   "δ UMi",
 "ε UMi":
@@ -2532,18 +2546,16 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "Las estrellas de la constelación Virgo colocadas a sus distancias del Sol.",
 "Local standard time Jan {#}, {#}, {#}:{#}, UTC+{#}.":
   "Hora estándar local: ene {#}, {#}, {#}:{#}, UTC+{#}.",
-"Facing E, centered {#}° up, {#}° across.":
-  "Mirando al E, centrado a {#}° de altura, {#}° de lado.",
 "Local standard time Apr {#}, {#}, {#}:{#}, UTC+{#}.":
   "Hora estándar local: abr {#}, {#}, {#}:{#}, UTC+{#}.",
-"Local standard time Jun {#}, {#}, {#}:{#}, UTC−{#}.":
-  "Hora estándar local: jun {#}, {#}, {#}:{#}, UTC−{#}.",
+"Facing SE, centered {#}° up, {#}° across.":
+  "Mirando al SE, centrado a {#}° de altura, {#}° de lado.",
 "Local standard time Mar {#}, {#}, {#}:{#}, UTC−{#}.":
   "Hora estándar local: mar {#}, {#}, {#}:{#}, UTC−{#}.",
 "Local standard time Apr {#}, {#}, {#}:{#}, UTC−{#}.":
   "Hora estándar local: abr {#}, {#}, {#}:{#}, UTC−{#}.",
-"Local standard time Mar {#}, {#} BC (year −{#}), {#}:{#}, UTC+{#}.":
-  "Hora estándar local: mar {#}, {#} a. C. (año −{#}), {#}:{#}, UTC+{#}.",
+"Local standard time Mar {#}, {#} BC (year −{#}), {#}:{#}, UTC−{#}.":
+  "Hora estándar local: mar {#}, {#} a. C. (año −{#}), {#}:{#}, UTC−{#}.",
 "λ Ori (clicked)":
   "λ Ori (con clic)",
 "λ Ori there":
@@ -3286,8 +3298,6 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "ε Vir (con clic)",
 "ε Vir there":
   "ε Vir allá",
-"altitude +{#}°, azimuth {#}° <small>NW</small>":
-  "altura +{#}°, azimut {#}° <small>NO</small>",
 "The selected object is ε Vir.":
   "El objeto seleccionado es ε Vir.",
 "δ Vir (clicked)":
@@ -3308,10 +3318,20 @@ VDI18N.add('es', 'demo/celestial-sphere', {
   "β Vir allá",
 "The selected object is β Vir.":
   "El objeto seleccionado es β Vir.",
+"δ = +{#}°, June solstice":
+  "δ = +{#}°, solsticio de junio",
+"δ = −{#}°, December solstice":
+  "δ = −{#}°, solsticio de diciembre",
 "Use two fingers to slide the chart":
   "Usa dos dedos para deslizar la carta",
 "Use two fingers to look around":
   "Usa dos dedos para mirar alrededor",
+"Type a date and time, like {ex}":
+  "Escribe una fecha y hora, como {ex}",
+"Years run from {lo} to {hi}":
+  "Los años van de {lo} a {hi}",
+"{mon} has {n} days":
+  "{mon} tiene {n} días",
 "Place, date and time":
   "Lugar, fecha y hora",
 "Place":
@@ -3541,11 +3561,5 @@ VDI18N.add('es', 'demo/celestial-sphere', {
 "Dec {#}, {#} BC (year −{#}), each night at {#}:{#}":
   "{#} dic {#} a. C. (año −{#}), cada noche a las {#}:{#}",
 "Type a date and time, then press Enter":
-  "Escribe una fecha y hora, y luego presiona Enter",
-"Type a date and time, like {ex}":
-  "Escribe una fecha y hora, como {ex}",
-"Years run from {lo} to {hi}":
-  "Los años van de {lo} a {hi}",
-"{mon} has {n} days":
-  "{mon} tiene {n} días"
+  "Escribe una fecha y hora, y luego presiona Enter"
 });

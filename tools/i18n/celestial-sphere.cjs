@@ -14,4 +14,6 @@ module.exports = async (page, grab) => {
     }
   }
   await page.evaluate(() => window.__cs && window.__cs.setDepth(false)).catch(() => {});
+  /* the Sun's spiral setup: its two labeled turning circles are drawn only while the spiral is on */
+  await page.click('[data-p="spiral"]').catch(() => {}); await page.waitForTimeout(300); await grab(page);
 };

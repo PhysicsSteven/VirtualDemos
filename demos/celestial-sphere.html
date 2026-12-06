@@ -117,6 +117,7 @@
           <button type="button" data-s="m10" aria-pressed="true">10 min/s</button>
           <button type="button" data-s="h1" aria-pressed="false">1 h/s</button>
           <button type="button" data-s="d1" aria-pressed="false" title="One day each second, at the same clock time every night">1 day/s</button>
+          <button type="button" data-s="w1" aria-pressed="false" title="Seven days each second with the clock running: the Sun goes round once for every day">1 week/s</button>
           <button type="button" data-s="y" aria-pressed="false" title="500 years each second, on the same date and clock time">500 yr/s</button>
         </div>
         <button type="button" class="btn" id="nowBtn" title="Set the date and time to now">Now</button>
@@ -200,6 +201,7 @@
           <button type="button" data-p="december" aria-pressed="false">December solstice Sun</button>
           <button type="button" data-p="equinox" aria-pressed="false">March equinox Sun</button>
           <button type="button" data-p="midnight" aria-pressed="false">Midnight Sun</button>
+          <button type="button" data-p="spiral" aria-pressed="false">The Sun's spiral through a year</button>
           <button type="button" data-p="moonmonth" aria-pressed="false">The Moon through a month</button>
           <button type="button" data-p="solar" aria-pressed="false">Total solar eclipse, 2024</button>
           <button type="button" data-p="lunar" aria-pressed="false">Total lunar eclipse, 2025</button>
@@ -246,6 +248,7 @@
           <label><input type="checkbox" id="tBound">Constellation boundaries</label>
           <label><input type="checkbox" id="tNames" checked>Star names</label>
           <label><input type="checkbox" id="tPath" checked>Daily path of the selected object</label>
+          <label><input type="checkbox" id="tSpiral">The Sun's spiral through the year</label>
           <label><input type="checkbox" id="tCaps">Always up and never up zones</label>
           <label><input type="checkbox" id="tMoonOrb">Moon's path and its nodes</label>
           <label><input type="checkbox" id="tPrec">The pole's precession circle</label>
@@ -556,10 +559,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     giza: { name: 'Giza, Egypt', lat: 29.98, lon: 31.13 }, southpole: { name: 'the South Pole', lat: -90, lon: 0 },
     madrid: { name: 'Madrid, Spain', lat: 40.42, lon: -3.70 },
   };
-  const SPEEDS = { m1: 60, m10: 600, h1: 3600, d1: 86400, y: 500 };
+  const SPEEDS = { m1: 60, m10: 600, h1: 3600, d1: 86400, w1: 604800, y: 500 };
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const S = { place: 'ruston', lat: 32.52, lon: -92.64, jd: 0, run: false, speed: 'm10', view: 'horizon', face: 180, fov: 120, tilt: 30, sel: 'star:' + BYNAME.Polaris,
-    clockF: null, chartOff: 0, yearF: 2027, preset: 'tonight', blind: false };
+    clockF: null, chartOff: 0, yearF: 2027, preset: 'tonight', blind: false, sp0: null };
   let dirty = true, last = 0;
   const zone = () => Math.round(S.lon / 15);
   const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
@@ -631,6 +634,34 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return precCache;
   }
   function pathLine(v) { const d = raDec(K.P, v).dec; if (Math.abs(d) > 89.7) return null; return { k: 'path', pts: circle(K.P.g, K.P.e, K.P.n, Math.sin(d * D2R)) }; }
+  /* The Sun's spiral (Steve 2026-12-06): the Sun's direction every half hour from the trail start S.sp0 up to now, at most a
+     year back. Each day the turning Earth carries the Sun once round the sky on a circle of nearly fixed declination, while the
+     Sun creeps about 1° a day east along the ecliptic, so its declination drifts between +ε and −ε: a helix wound once a day,
+     which turns back at each solstice. Sun longitude from sunLon (Meeus ch. 25) once a day and interpolated (error below 0.001°);
+     the Earth's turn from the Earth rotation angle, 1.00273781191135448 turns per UT day. Geocentric: the Sun's parallax,
+     8.8″, is far below a pixel. The trail is drawn in the frame of the ground now, so it lines up with the Sun's dot. */
+  const SPIRAL_STEP = 1 / 48, ERA_RATE = TAU * 1.00273781191135448, sunLonDay = new Map();
+  function sunLonAt(jd) {
+    const d0 = Math.floor(jd), get = (d) => { let v = sunLonDay.get(d); if (v == null) { if (sunLonDay.size > 4000) sunLonDay.clear(); v = sunLon((d + K.dT / 86400 - J2000) / 36525).lon; sunLonDay.set(d, v); } return v; };
+    const a = get(d0), b = get(d0 + 1); return a + (wrap(b - a + 180, 360) - 180) * (jd - d0);
+  }
+  /* the Sun's direction at time t, in the frame of the ground now */
+  function sunTrailAt(t) {
+    const P = K.P, u = eclDir(P, sunLonAt(t), 0), x = dot(u, P.g), y = dot(u, P.e), r = -ERA_RATE * (t - S.jd), c = Math.cos(r), sn = Math.sin(r);
+    return comb(x * c - y * sn, P.g, x * sn + y * c, P.e, dot(u, P.n), P.n);
+  }
+  /* the last week as one continuous spiral (the last day brightest); before that, one whole day's loop for each week back, up to
+     a year, so the turns stay far enough apart to see (the true spiral has 365 turns a year, too close to tell apart) */
+  function spiralLines() {
+    if (S.sp0 == null || S.sp0 > S.jd) S.sp0 = S.jd;
+    const P = K.P, t0 = Math.max(S.sp0, S.jd - 366), wk = [], day = [], out = [];
+    for (let k = Math.floor(Math.min(7, S.jd - t0) / SPIRAL_STEP); k >= 0; k--) { const t = S.jd - k * SPIRAL_STEP, v = sunTrailAt(t); if (k >= 48) wk.push(v); if (k <= 48) day.push(v); }
+    for (let m = 7; S.jd - m - 1 >= t0; m += 7) { const pts = []; for (let k = 48; k >= 0; k--) pts.push(sunTrailAt(S.jd - m - k * SPIRAL_STEP)); out.push({ k: 'spiralOld', pts }); }
+    const ez = Math.sin(P.eps); out.push({ k: 'trop', pts: circle(P.g, P.e, P.n, ez) }, { k: 'trop', pts: circle(P.g, P.e, P.n, -ez) });
+    if (!$('tEq').checked) out.push({ k: 'eq', pts: circle(P.g, P.e, P.n, 0) });
+    if (wk.length > 1) out.push({ k: 'spiral', pts: wk }); if (day.length > 1) out.push({ k: 'spiralNow', pts: day });
+    return out;
+  }
   let figCache = null;
   function figLines() { if (!figCache) figCache = SKY.figures.map((fg) => ({ k: 'fig', con: fg[0], pts: fg.slice(1).map(sv) })); return figCache; }
   let boundCache = null;
@@ -649,8 +680,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function tokens() { const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim(); TK = { ecl: g('--ecl'), eq: g('--eq'), hor: g('--hor'), sel: g('--sel'), moon: g('--moon'), pole: g('--pole'), mono: g('--font-mono') || 'monospace', ui: g('--font-ui') || 'sans-serif' }; }
   /* lines on the night sky keep the dark theme colors in both themes (the sky is dark either way) */
   const LC = { eq: 'rgba(105,160,255,0.75)', eq0: 'rgba(105,160,255,0.55)', grid: 'rgba(105,160,255,0.22)', aa: 'rgba(95,208,138,0.30)', ecl: 'rgba(242,193,78,0.85)', mo: 'rgba(213,206,196,0.65)',
-    cap: 'rgba(183,148,255,0.55)', prec: 'rgba(183,148,255,0.85)', path: 'rgba(255,138,80,0.85)', fig: 'rgba(212,195,173,0.45)', bound: 'rgba(150,120,170,0.35)' };
-  const LW = { eq: 1.4, eq0: 1, grid: 0.8, aa: 0.8, ecl: 1.6, mo: 1.1, cap: 1.2, prec: 1.4, path: 1.6, fig: 1, bound: 0.8 };
+    cap: 'rgba(183,148,255,0.55)', prec: 'rgba(183,148,255,0.85)', path: 'rgba(255,138,80,0.85)', spiralOld: 'rgba(255,214,110,0.30)', spiral: 'rgba(255,214,110,0.60)', spiralNow: 'rgba(255,226,140,0.95)', trop: 'rgba(255,214,110,0.55)', fig: 'rgba(212,195,173,0.45)', bound: 'rgba(150,120,170,0.35)' };
+  const LW = { eq: 1.4, eq0: 1, grid: 0.8, aa: 0.8, ecl: 1.6, mo: 1.1, cap: 1.2, prec: 1.4, path: 1.6, spiralOld: 0.9, spiral: 1.2, spiralNow: 2, trop: 1.1, fig: 1, bound: 0.8 };
   function skyRGB(h) {
     const st = [[-18, [5, 7, 13]], [-12, [9, 14, 30]], [-6, [26, 40, 76]], [0, [74, 102, 152]], [8, [88, 136, 200]], [20, [104, 156, 222]]];
     if (h <= st[0][0]) return st[0][1]; for (let k = 1; k < st.length; k++) if (h <= st[k][0]) { const a = st[k - 1], b = st[k], t = (h - a[0]) / (b[0] - a[0]); return a[1].map((c, j) => Math.round(c + t * (b[1][j] - c))); }
@@ -726,6 +757,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if ($('tMoonOrb').checked) L.push(moonOrbit().line);
     if ($('tPrec').checked) L.push(precLine());
     if ($('tPath').checked) { const p = pathLine(selInfo().v); if (p) L.push(p); }
+    if ($('tSpiral').checked) L.push(...spiralLines());
     return L;
   }
   function drawStarsOut(ctx, C, pass, s) {
@@ -774,6 +806,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.fillStyle = '#ffe9b0'; ctx.beginPath(); ctx.arc(hd[0], hd[1], 3 * s, 0, TAU); ctx.fill(); label(ctx, 'You', hd[0] + 6, hd[1] - 4, { size: 11, color: '#ffe9b0' });
     if ($('tPrec').checked) for (const m of precLine().marks) { const q = L(m.v); if (!q.f) continue; ctx.fillStyle = '#b794ff'; ctx.beginPath(); ctx.arc(q.p[0], q.p[1], 2 * s, 0, TAU); ctx.fill(); label(ctx, m.y > 0 ? `AD ${m.y}` : `${-m.y} BC`, q.p[0] + 5, q.p[1], { size: 10, color: '#d6c4ff' }); }
     if ($('tMoonOrb').checked) { const mo = moonOrbit(); for (const [v, t] of [[mo.asc, '☊ node'], [mo.desc, '☋ node']]) { const q = L(v); if (!q.f) continue; ctx.fillStyle = '#d5cec4'; ctx.fillRect(q.p[0] - 2.5, q.p[1] - 2.5, 5, 5); label(ctx, t, q.p[0] + 6, q.p[1], { size: 10, color: '#d5cec4' }); } }
+    /* the two circles the Sun's spiral turns back at, labeled at their right hand end on the near side */
+    if ($('tSpiral').checked) { const ez = Math.sin(K.P.eps), e = f(K.P.eps / D2R, 1);
+      for (const [z, t] of [[ez, `δ = +${e}°, June solstice`], [-ez, `δ = −${e}°, December solstice`]]) { let best = null; for (const v of circle(K.P.g, K.P.e, K.P.n, z, 72)) { const q = L(v); if (C.front(q.l) && (!best || q.p[0] > best.p[0])) best = q; } if (best) label(ctx, t, best.p[0] + 6, best.p[1], { size: 10.5, color: '#ffd66e' }); } }
     /* Sun and Moon on the sphere (drawn larger than life) */
     const su = L(K.sun.u), mu = L(K.moon.u);
     if (!G3on) {
@@ -816,7 +851,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.stroke();
   }
   function drawSky() {
-    const ctx = cSky, Pj = skyProj(), s = Pj.s, W = SW, H = SH, sunAlt = altAz(K, K.sunT.u).alt;
+    /* at 1 week/s day and night would alternate seven times a second, a flashing screen: the sky then stays dark (WCAG 2.3.1) */
+    const ctx = cSky, Pj = skyProj(), s = Pj.s, W = SW, H = SH, sunAlt = S.run && S.speed === 'w1' ? -18 : altAz(K, K.sunT.u).alt;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const rgb = Pj.kind === 'chart' ? [5, 7, 13] : skyRGB(sunAlt), bg = `rgb(${rgb.join(',')})`;
     ctx.fillStyle = Pj.kind === 'dome' ? '#0c0906' : bg; ctx.fillRect(0, 0, W, H);
@@ -824,7 +860,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (Pj.kind === 'chart') { ctx.save(); ctx.beginPath(); ctx.rect(Pj.cx - Pj.HS * 15 * Pj.kd, Pj.cy - 90 * Pj.kd, 2 * Pj.HS * 15 * Pj.kd, 180 * Pj.kd); ctx.clip(); drawChartBelow(ctx, Pj); }
     const lim = Pj.kind === 'chart' ? 9 : magLimit(sunAlt);
     /* lines */
-    const lines = collectLines().filter((ln) => !(Pj.kind !== 'chart' && ln.k === 'grid' && false));
+    const lines = collectLines().filter((ln) => !(Pj.kind === 'chart' && /^spiral/.test(ln.k)));   /* on the star chart the spiral would wrap round 365 times */
     for (const ln of lines) strokeSky(ctx, Pj, ln.pts, LC[ln.k], LW[ln.k] * s, Pj.kind === 'chart');
     /* stars */
     const kSz = Pj.kind === 'horizon' ? Math.min(1.25, Math.max(0.8, 120 / S.fov)) : 1;
@@ -985,7 +1021,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (g3Ep !== svEp) { for (let i = 0; i < NS; i++) { g.pos[3 * i] = SV[3 * i]; g.pos[3 * i + 1] = SV[3 * i + 1]; g.pos[3 * i + 2] = SV[3 * i + 2]; } g.stars.geometry.attributes.position.needsUpdate = true; g3Ep = svEp; }
     const lines = collectLines(), used = {};
     for (const ln of lines) { const L = g.lineFor(ln.k), a = L.geometry.attributes.position, n0 = used[ln.k] || 0; let n = n0;
-      for (let k = 1; k < ln.pts.length && n < 19998; k++) { const p = K.loc(ln.pts[k - 1]), q = K.loc(ln.pts[k]); a.array.set(p, 3 * n); a.array.set(q, 3 * n + 3); n += 2; }
+      for (let k = 1; k < ln.pts.length && n < a.count - 2; k++) { const p = K.loc(ln.pts[k - 1]), q = K.loc(ln.pts[k]); a.array.set(p, 3 * n); a.array.set(q, 3 * n + 3); n += 2; }
       used[ln.k] = n; }
     for (const k in g.LINES) { const L = g.LINES[k]; L.geometry.setDrawRange(0, used[k] || 0); L.geometry.attributes.position.needsUpdate = true; L.visible = !!used[k]; }
     const sl = K.loc(K.sunT.u), ml = K.loc(K.moonT.u); g.sun.position.set(sl[0], sl[1], sl[2]); g.moon.position.set(ml[0], ml[1], ml[2]);
@@ -1198,17 +1234,19 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     precess: { place: 'ruston', at: [-3000, 3, 20, '21:00'], speed: 'y', view: 'chart', sel: 'ncp', show: { tPrec: true, tEcl: true }, dim: '3d',
       hint: 'Five hundred years each second, on the same date and clock time. The Earth’s axis sweeps out a cone like a spinning top’s: the celestial pole circles the ecliptic pole once in about 25 800 years, staying 23.4° from it. The pole star changes, and the March equinox point slides west along the zodiac, about 1° every 72 years, from Taurus through Aries into Pisces.' },
   };
+  PRESETS.spiral = { place: 'ruston', at: [2027, 3, 20, '12:00'], speed: 'w1', view: 'dome', sel: 'sun', show: { tSpiral: true, tPath: false, tEq: false, tEcl: false, tFig: false, tNames: false }, dim: '3d',
+    hint: 'Seven days each second from the March equinox of 2027, seen from Ruston. Every day the Earth turns once and carries the Sun round the sky on a circle parallel to the celestial equator, while the Sun moves about 1° a day east along the ecliptic. Because the Earth’s axis is tilted ε = 23.4° to its orbit, that slow drift moves the Sun north or south of the equator, so the daily circles stack into a spiral. The spiral climbs to declination +23.4° at the June solstice, where the Sun’s motion along the ecliptic is parallel to the equator for a moment, and turns back; it reaches −23.4° at the December solstice and turns back again. In the whole sky view each loop is one day’s arc: high and long in June, low and short in December. The last week is drawn as one continuous spiral; before that, one day’s loop is kept for each week, since the 365 turns of a year lie too close together to tell apart. While it runs at 1 week/s the ground view keeps a night sky, so day and night do not flash.' };
   PRESETS.antipodes = { place: 'madrid', at: [2026, 12, 21, '22:00'], speed: 'm10', view: 'dome', sel: 'sun', show: { tAltAz: true },
     hint: 'Madrid, Spain, at 40.4° N, at 22:00 on the December solstice (UTC+0, the time zone nearest its longitude; Spain itself keeps UTC+1). The Sun is 57.3° below the horizon and the Moon, 93% lit, is high in the sky. Press Go to the antipode: 40.4° S, 176.3° E is on the North Island of New Zealand, where at the same moment it is 10:00 the next morning in midsummer, the Sun is 57.3° up and the Moon is down. The half of the sky under Madrid\'s horizon is the half over New Zealand\'s. The Sun climbs to 73.0° there today and only 26.1° in Madrid.' };
-  const TOGGLES = ['tAltAz', 'tEq', 'tEcl', 'tFig', 'tBound', 'tNames', 'tPath', 'tCaps', 'tMoonOrb', 'tPrec', 'tDay'];
-  const BASE_SHOW = { tAltAz: false, tEq: true, tEcl: true, tFig: true, tBound: false, tNames: true, tPath: true, tCaps: false, tMoonOrb: false, tPrec: false, tDay: true };
+  const TOGGLES = ['tAltAz', 'tEq', 'tEcl', 'tFig', 'tBound', 'tNames', 'tPath', 'tCaps', 'tMoonOrb', 'tPrec', 'tDay', 'tSpiral'];
+  const BASE_SHOW = { tAltAz: false, tEq: true, tEcl: true, tFig: true, tBound: false, tNames: true, tPath: true, tCaps: false, tMoonOrb: false, tPrec: false, tDay: true, tSpiral: false };
   function setView(v) { S.view = v; for (const b of document.querySelectorAll('#skySeg button')) b.setAttribute('aria-pressed', String(b.dataset.v === v)); $('faceSeg').hidden = v !== 'horizon'; dirty = true; notes(); }
   function markFace() { for (const b of document.querySelectorAll('#faceSeg button')) b.setAttribute('aria-pressed', String(Math.abs(wrap(S.face - +b.dataset.f + 180, 360) - 180) < 1)); notes(); }
   function setSpeed(k) { const was = S.run; if (was) setRun(false); S.speed = k; for (const b of document.querySelectorAll('#speedSeg button')) b.setAttribute('aria-pressed', String(b.dataset.s === k)); if (was) setRun(true); }
   function selByName(n) { return n === 'sun' || n === 'moon' || n === 'ncp' || n === 'scp' ? n : 'star:' + BYNAME[n]; }
   let presetAt = null;
   function applyPreset(k) {
-    const p = PRESETS[k]; setRun(false); S.preset = k; S.chartOff = 0;
+    const p = PRESETS[k]; setRun(false); S.preset = k; S.chartOff = 0; S.sp0 = null;
     const pl = PLACES[p.place]; S.place = p.place; S.lat = pl.lat; S.lon = pl.lon;
     const [y, m, d, t] = p.at, [hh, mm] = t.split(':').map(Number); S.jd = jdLocal(y, m, d, hh * 60 + mm); presetAt = S.jd;
     setSpeed(p.speed); setView(p.view); if (p.face != null) { S.face = p.face; S.tilt = 30; S.fov = 120; markFace(); }
@@ -1339,6 +1377,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sLon').addEventListener('input', (e) => { const c = local(S.jd), mins = Math.round(c.h * 60); S.lon = +e.target.value; if (S.place !== 'custom' && Math.abs(S.lon - PLACES[S.place].lon) > 0.005) S.place = 'custom'; S.jd = jdLocal(c.y, c.m, c.d, mins); custom(); syncSliders(); dirty = true; readouts(true); });
   for (const id of ['sYear', 'sDay', 'sTime']) $(id).addEventListener('input', () => { if (S.run) setRun(false); fromSliders(); custom(); syncSliders(); dirty = true; readouts(true); });
   for (const id of TOGGLES) $(id).addEventListener('change', () => { dirty = true; });
+  $('tSpiral').addEventListener('change', (e) => { if (e.target.checked) S.sp0 = null; });
   $('find').addEventListener('change', (e) => select(e.target.value));
   $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; readouts(true); });
   (function fillFind() {
@@ -1626,7 +1665,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* what each picture shows now, for a screen reader (VD.describe): where and when, what is selected, the Sun and Moon */
   if (window.VD && VD.describe) {
     const SPEEDSAY = { m1: 'Time runs at 1 minute each second.', m10: 'Time runs at 10 minutes each second.', h1: 'Time runs at 1 hour each second.',
-      d1: 'Time runs at 1 day each second, at the same clock time every night.', y: 'Time runs at 500 years each second, on the same date and clock time.' };
+      d1: 'Time runs at 1 day each second, at the same clock time every night.', w1: 'Time runs at 7 days each second, with the clock running.', y: 'Time runs at 500 years each second, on the same date and clock time.' };
     const when = () => {
       const c = local(S.jd), z = zone();
       return [S.place === 'custom' ? `The observer is at ${latText(S.lat)}, ${lonText(S.lon)}.` : `The observer is in ${placeName(S.place, S.lat, S.lon)}.`,
