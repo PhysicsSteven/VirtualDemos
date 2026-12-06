@@ -1659,18 +1659,20 @@
     if (dock.dataset.where === 'float') dock.classList.add('vd-rd-float');   /* last in a bar floating over the picture: it wraps under, the controls stay put */
     if (inRail) { if (host) { toOver(); dock.dataset.where = 'over'; } else toRail(); }
     else {
-      var h0 = bar.getBoundingClientRect().height;
-      bar.insertBefore(dock, bar.querySelector(':scope > .vd-end') || bar.querySelector(':scope > #vdTools') || null);
-      /* a strip that grew a row now runs under a card or panel floating over the picture: float the dock instead */
       var stage = bar.closest('.stage') || bar.parentElement;
-      var hits = function () {
+      /* the cards and panels floating over the picture that the strip runs under (a strip that grew a row, or a bar floating at
+         the right of the picture that grew leftward, as in Room Acoustics, where it hid Clap under the setup card) */
+      var under = function () {
         var B = bar.getBoundingClientRect();
-        return B.height > h0 + 12 && [].some.call(stage.querySelectorAll('*'), function (e) {
+        return [].filter.call(stage.querySelectorAll('*'), function (e) {
           if (bar.contains(e) || e.contains(bar) || !e.getClientRects().length) return false;
           var cs = getComputedStyle(e); if (cs.position !== 'absolute' && cs.position !== 'fixed' || cs.visibility === 'hidden' || e.tagName === 'CANVAS') return false;
           var r = e.getBoundingClientRect(); return r.width > 30 && r.height > 20 && r.top < B.bottom - 1 && r.bottom > B.top + 1 && r.left < B.right && r.right > B.left;
         });
       };
+      var u0 = under();
+      bar.insertBefore(dock, bar.querySelector(':scope > .vd-end') || bar.querySelector(':scope > #vdTools') || null);
+      var hits = function () { return under().some(function (e) { return u0.indexOf(e) < 0; }); };
       /* a strip that grew a row now runs under a card or panel floating over the picture: try the short labels (Record,
          Export) so the dock fits the strip's own row, else float the dock over the picture */
       if (hits()) {
