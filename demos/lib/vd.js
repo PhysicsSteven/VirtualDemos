@@ -1590,7 +1590,10 @@
     '.vd-rd-msg a { color: var(--accent); margin-left: 4px; }',
     '.vd-rd-msg[hidden], .vd-rd[hidden] { display: none; }',
     ':root[data-projector="on"] .vd-rd .btn { min-height: 40px; }',
-    '.vd-rd.vd-rd-rail { position: sticky; top: 8px; z-index: 5; margin: 0 0 10px; display: flex; flex-wrap: wrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }',
+    '.vd-rd.vd-rd-float { order: 99; }',
+    '.vd-rd.vd-rd-over { position: absolute; z-index: 4; margin: 0; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }',
+    '.vd-rd.vd-rd-over .vd-rd-msg { left: 0; right: auto; }',
+    '.vd-rd.vd-rd-rail { order: -1; position: sticky; top: 8px; z-index: 5; margin: 0 0 10px; display: flex; flex-wrap: wrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }',
     '.vd-rd.vd-rd-rail .btn { flex: 1 1 auto; justify-content: center; }',
     '.vd-rd.vd-rd-rail .vd-rd-msg { left: 0; right: auto; }',
     '@media (max-width: 820px) { .vd-rd { margin-left: 0; } .vd-rd .btn { min-height: 36px; } .vd-rd-msg { left: 0; right: auto; } }',
@@ -1600,39 +1603,91 @@
     o = o || {};
     var q = function (x) { return typeof x === 'string' ? document.querySelector(x) : (x || null); };
     var mk = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    var sec = q(o.sec) || document.querySelector('.vd-readings');
-    if (!sec || !sec.querySelector('.vd-rec')) return null;
+    /* the sidebar's Record button: a .vd-readings section's .vd-rec, or a demo's own Readings section whose buttons carry
+       .vd-rec and .vd-export (Kepler's Laws and 35 others, 2026-12-06). A demo with one per scene presses the one on show. */
+    var recs = function () { return [].slice.call(document.querySelectorAll(o.sec ? '.vd-rec' : '.vd-readings .vd-rec, .rail .vd-rec')).filter(function (b) { return !o.sec || q(o.sec).contains(b); }); };
+    var onShow = function (b) { for (var e = b; e && e !== document.body; e = e.parentElement) if (e.hidden || getComputedStyle(e).display === 'none') return false; return true; };
+    var cur = function () { var a = recs(); return a.filter(onShow)[0] || a[0] || null; };
+    var secOf = function (b) { return b.closest('.vd-readings') || b.closest('section') || b.parentElement; };
+    var b0 = cur(); if (!b0) return null;
     if (document.querySelector('.vd-rd')) return document.querySelector('.vd-rd');
-    /* the strip of time controls across the top of the picture; a demo with none, or with only a small bar floating over its
-       picture (where a setup card or the picture itself would cover the dock), gets it at the top of the sidebar, held in view */
-    var bar = q(o.bar) || [].filter.call(document.querySelectorAll('.vd-panel, .stage-ctl'), function (e) { return !e.classList.contains('viewbar') && getComputedStyle(e).position !== 'absolute'; })[0], inRail = !bar;
+    var sec = secOf(b0);
+    /* the strip of time controls across the top of the picture, else the small bar floating over the picture (.viewbar, as in
+       Kepler's Laws: Steve 2026-12-06 wants Record by the Play and Reset buttons there too) */
+    var strips = [].filter.call(document.querySelectorAll('.vd-panel, .stage-ctl, .viewbar'), function (e) { return !e.closest('.rail') && !e.closest('[hidden]'); });
+    var fixed = function (e) { return !e.classList.contains('viewbar') && getComputedStyle(e).position !== 'absolute'; };
+    var bar = q(o.bar) || strips.filter(fixed)[0] || strips[0], inRail = !bar;
     var rail = sec.closest('.rail');
     if (!bar && !rail) return null;
     if (!document.getElementById('vd-rd-css')) { var st = mk('style'); st.id = 'vd-rd-css'; st.textContent = DOCK_CSS; document.head.appendChild(st); }
     var dock = mk('div', 'vd-rd'); dock.setAttribute('role', 'group'); dock.setAttribute('aria-label', 'Readings');
     var rec = mk('button', 'btn vd-rd-rec'), n = mk('span', 'vd-rd-n', '0'), ex = mk('button', 'btn vd-rd-export', 'Export to worksheet');
     rec.type = ex.type = 'button';
-    rec.appendChild(document.createTextNode('Record reading')); rec.appendChild(n);
+    var own = !b0.closest('.vd-readings'), lab = own ? b0.textContent.trim().replace(/\s+/g, ' ') : '';
+    rec.appendChild(document.createTextNode(lab || 'Record reading')); rec.appendChild(n);
     rec.title = 'Record the reading now (the table is under Readings in the sidebar)';
     ex.title = 'Send the recorded readings to the worksheet';
     var msg = mk('p', 'vd-rd-msg'); msg.hidden = true; msg.setAttribute('aria-live', 'polite');
     dock.appendChild(rec); dock.appendChild(ex); dock.appendChild(msg);
     var toRail = function () { dock.classList.add('vd-rd-rail'); rail.insertBefore(dock, rail.firstChild); };
-    if (inRail) toRail();
+    /* no strip to sit in, or a strip that would grow a row under a card floating over the picture (Steve 2026-12-06: Record by
+       the picture everywhere, not in the sidebar): the dock floats over the picture, at the first of the top middle, top left,
+       top right (a row lower if need be), bottom right and bottom left (under the strip, if any) that no button, card or label of the demo covers */
+    var host = (bar && (bar.closest('.pane') || bar.parentElement)) || document.querySelector('.stage .pane.main, #mainPane, .stage .pane, .stage');
+    if (host && getComputedStyle(host).position === 'static') host = null;
+    var place = function () {
+      var H = host.getBoundingClientRect(), w = dock.offsetWidth, h = dock.offsetHeight, m = 8;
+      var y0 = bar && host.contains(bar) ? Math.max(m, bar.getBoundingClientRect().bottom - H.top + 6) : m, y1 = H.height - h - m;
+      var obs = [].filter.call(host.querySelectorAll('*'), function (e) {
+        if (dock.contains(e) || e.contains(dock) || e.tagName === 'CANVAS' || !e.getClientRects().length) return false;
+        var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
+        var r = e.getBoundingClientRect(); if (r.width * r.height > 0.4 * H.width * H.height || r.width < 12 || r.height < 10) return false;
+        return cs.position === 'absolute' || cs.position === 'fixed' || !!e.closest('.vd-panel, .stage-ctl, .viewbar, .seg');
+      }).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - H.left, r.top - H.top, r.right - H.left, r.bottom - H.top]; });
+      var spots = [];   /* the top middle, left and right, then a row lower (under a strip of tabs over the picture), then the bottom corners */
+      [y0, y0 + h + 6].forEach(function (y) { spots.push([(H.width - w) / 2, y], [m, y], [H.width - w - m, y]); });
+      spots.push([H.width - w - m, y1], [m, y1]);
+      var free = spots.filter(function (p) { return !obs.some(function (r) { return p[0] < r[2] && p[0] + w > r[0] && p[1] < r[3] && p[1] + h > r[1]; }); })[0] || spots[0];
+      dock.style.left = Math.round(free[0]) + 'px'; dock.style.top = Math.round(free[1]) + 'px';
+    };
+    var toOver = function () {
+      dock.classList.remove('vd-rd-float'); dock.classList.add('vd-rd-over'); host.appendChild(dock); place();
+      var rq = 0; window.addEventListener('resize', function () { cancelAnimationFrame(rq); rq = requestAnimationFrame(place); });
+      setTimeout(place, 700); if (document.fonts) document.fonts.ready.then(place);   /* labels and bars a demo lays out late */
+    };
+    dock.dataset.where = inRail ? 'rail' : bar.classList.contains('viewbar') || getComputedStyle(bar).position === 'absolute' ? 'float' : 'strip';
+    if (dock.dataset.where === 'float') dock.classList.add('vd-rd-float');   /* last in a bar floating over the picture: it wraps under, the controls stay put */
+    if (inRail) { if (host) { toOver(); dock.dataset.where = 'over'; } else toRail(); }
     else {
       var h0 = bar.getBoundingClientRect().height;
       bar.insertBefore(dock, bar.querySelector(':scope > .vd-end') || bar.querySelector(':scope > #vdTools') || null);
-      /* a strip that grew a row now runs under a card or panel floating over the picture: the sidebar holds the dock instead */
-      var B = bar.getBoundingClientRect(), stage = bar.closest('.stage') || bar.parentElement;
-      if (B.height > h0 + 2 && rail && [].some.call(stage.querySelectorAll('*'), function (e) {
-        if (bar.contains(e) || e.contains(bar) || !e.getClientRects().length) return false;
-        var cs = getComputedStyle(e); if (cs.position !== 'absolute' && cs.position !== 'fixed' || cs.visibility === 'hidden' || e.tagName === 'CANVAS') return false;
-        var r = e.getBoundingClientRect(); return r.width > 30 && r.height > 20 && r.top < B.bottom - 1 && r.bottom > B.top + 1 && r.left < B.right && r.right > B.left;
-      })) toRail();
+      /* a strip that grew a row now runs under a card or panel floating over the picture: float the dock instead */
+      var stage = bar.closest('.stage') || bar.parentElement;
+      var hits = function () {
+        var B = bar.getBoundingClientRect();
+        return B.height > h0 + 12 && [].some.call(stage.querySelectorAll('*'), function (e) {
+          if (bar.contains(e) || e.contains(bar) || !e.getClientRects().length) return false;
+          var cs = getComputedStyle(e); if (cs.position !== 'absolute' && cs.position !== 'fixed' || cs.visibility === 'hidden' || e.tagName === 'CANVAS') return false;
+          var r = e.getBoundingClientRect(); return r.width > 30 && r.height > 20 && r.top < B.bottom - 1 && r.bottom > B.top + 1 && r.left < B.right && r.right > B.left;
+        });
+      };
+      /* a strip that grew a row now runs under a card or panel floating over the picture: try the short labels (Record,
+         Export) so the dock fits the strip's own row, else float the dock over the picture */
+      if (hits()) {
+        var t0 = rec.firstChild.nodeValue;
+        rec.firstChild.nodeValue = 'Record'; ex.textContent = 'Export'; dock.classList.add('vd-rd-short');
+        if (hits()) {
+          rec.firstChild.nodeValue = t0; ex.textContent = 'Export to worksheet'; dock.classList.remove('vd-rd-short');
+          if (host) { toOver(); dock.dataset.where = 'over-card'; } else if (rail) { toRail(); dock.dataset.where = 'rail-card'; }
+        } else dock.dataset.where = 'strip-short';
+      }
     }
-    var status = sec.querySelector('.status'), timer = 0, last = -1;
+    var status, timer = 0, last = -1, tb;
+    /* a demo's own table counts its rows (not the "No readings yet" row); one with no table shows no count */
+    var rows = function () { return [].filter.call(tb.rows, function (r) { return !r.querySelector('.empty, td[colspan]'); }).length; };
     function count() {
-      var k = typeof window.vdReadings === 'function' ? window.vdReadings() : sec.querySelectorAll('tbody [data-del]').length;
+      var k = !own && typeof window.vdReadings === 'function' ? window.vdReadings() : !tb ? 0 : own ? rows() : sec.querySelectorAll('tbody [data-del]').length;
+      n.hidden = own && !tb;
       n.textContent = String(k); if (k) n.removeAttribute('data-zero'); else n.setAttribute('data-zero', '');
       rec.setAttribute('aria-label', 'Record reading (' + k + ' recorded)');
       if (last >= 0 && k > last) { n.classList.remove('vd-bump'); void n.offsetWidth; n.classList.add('vd-bump'); }
@@ -1645,16 +1700,17 @@
       msg.hidden = false; clearTimeout(timer);
       timer = setTimeout(function () { msg.hidden = true; }, msg.querySelector('a') ? 9000 : 2600);
     }
-    rec.addEventListener('click', function () { sec.querySelector('.vd-rec').click(); count(); echo(); });
+    rec.addEventListener('click', function () { var b = cur(); if (b) b.click(); count(); echo(); });
     ex.addEventListener('click', function () { var b = sec.querySelector('.vd-export'); if (b) b.click(); echo(); });
     msg.addEventListener('click', function (e) { if (!e.target.closest('a')) msg.hidden = true; });
-    var tb = sec.querySelector('tbody');
-    if (tb) new MutationObserver(count).observe(tb, { childList: true, subtree: true });
-    count();
-    /* a demo that hides its Readings section in some mode hides the dock with it */
-    var shown = function () { var h = !!sec.closest('[hidden]'); if (dock.hidden !== h) dock.hidden = h; };   /* only on a change: setting it fires the observer again */
-    new MutationObserver(shown).observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
-    shown();
+    var mo = new MutationObserver(count);
+    /* follow the Readings section on show (a demo with one per scene); a demo that hides it in some mode hides the dock with it */
+    var follow = function () {
+      var b = cur(); if (b) { var s2 = secOf(b); if (s2 !== sec || tb === undefined) { sec = s2; tb = sec.querySelector('tbody'); status = sec.querySelector('.status, [role="status"]'); mo.disconnect(); if (tb) mo.observe(tb, { childList: true, subtree: true }); last = -1; count(); } }
+      var h = !b || !onShow(sec); if (dock.hidden !== h) dock.hidden = h;   /* only on a change: setting it fires the observer again */
+    };
+    new MutationObserver(follow).observe(document.body, { attributes: true, attributeFilter: ['hidden', 'style', 'class'], subtree: true });
+    follow();
     return dock;
   };
 

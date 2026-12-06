@@ -286,8 +286,8 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
         <h2>Readings</h2>
         <div class="inline"><label for="sbNosc">Oscillations counted, N</label><input type="number" class="num" id="sbNosc" min="1" max="200" step="1" value="10"></div>
         <div class="btnrow">
-          <button type="button" class="btn primary" id="sbCapture">Record reading</button>
-          <button type="button" class="btn" id="sbExport">Export to worksheet</button>
+          <button type="button" class="vd-rec btn primary" id="sbCapture">Record reading</button>
+          <button type="button" class="vd-export btn" id="sbExport">Export to worksheet</button>
           <button type="button" class="btn" id="sbClear">Clear</button>
         </div>
         <p class="status" id="sbCapStatus" aria-live="polite"></p>
@@ -404,8 +404,8 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
       <section class="nosb">
         <h2>Readings</h2>
         <div class="btnrow">
-          <button type="button" class="btn primary" id="capture">Record reading</button>
-          <button type="button" class="btn" id="exportCsv">Export to worksheet</button>
+          <button type="button" class="vd-rec btn primary" id="capture">Record reading</button>
+          <button type="button" class="vd-export btn" id="exportCsv">Export to worksheet</button>
           <button type="button" class="btn" id="clearRows">Clear</button>
         </div>
         <p class="status" id="capStatus" aria-live="polite"></p>

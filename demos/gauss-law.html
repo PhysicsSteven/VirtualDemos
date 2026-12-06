@@ -315,8 +315,8 @@ table.rows .empty td { color: var(--muted); font-family: var(--font-ui); white-s
       <section data-mode="flux">
         <h2>Readings</h2>
         <div class="btnrow">
-          <button type="button" class="btn primary" id="capture">Record reading</button>
-          <button type="button" class="btn" id="expTab">Export to worksheet</button>
+          <button type="button" class="vd-rec btn primary" id="capture">Record reading</button>
+          <button type="button" class="vd-export btn" id="expTab">Export to worksheet</button>
           <button type="button" class="btn" id="clearTab">Clear</button>
         </div>
         <label class="check"><input type="checkbox" id="tPred" checked><span>Show predicted flux Q<sub>enc</sub>/ε₀</span></label>
@@ -406,8 +406,8 @@ table.rows .empty td { color: var(--muted); font-family: var(--font-ui); white-s
       <section data-mode="sym" hidden>
         <h2>Readings</h2>
         <div class="btnrow">
-          <button type="button" class="btn primary" id="symCapture">Record reading</button>
-          <button type="button" class="btn" id="symExp">Export to worksheet</button>
+          <button type="button" class="vd-rec btn primary" id="symCapture">Record reading</button>
+          <button type="button" class="vd-export btn" id="symExp">Export to worksheet</button>
           <button type="button" class="btn" id="symClear">Clear</button>
         </div>
         <div class="twrap"><table class="rows" id="symTbl"><caption class="sr">Recorded symmetry readings: distribution, Gaussian surface distance and the field from Gauss's law in N/C</caption><thead><tr><th>#</th><th>Distribution</th><th>r or h (cm)</th><th class="b">E (N/C)</th></tr></thead><tbody></tbody></table></div>

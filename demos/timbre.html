@@ -412,8 +412,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         </dl>
         <table class="ftab" id="smpTab"></table>
         <div class="chips">
-          <button type="button" class="btn" id="smpRec">Record this reading</button>
-          <button type="button" class="btn" id="smpToWs">Export to worksheet</button>
+          <button type="button" class="vd-rec btn" id="smpRec">Record this reading</button>
+          <button type="button" class="vd-export btn" id="smpToWs">Export to worksheet</button>
           <button type="button" class="btn" id="smpClear">Clear</button>
         </div>
         <p class="hint" id="smpStatus" role="status">Each record adds one row: f₁, f_s, N, the window, the filter and the noise, with the strongest peak, its level, the bins within 40 dB of it and the noise floor.</p>
@@ -427,8 +427,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       <section>
         <h2>Readings</h2>
         <div class="chips">
-          <button type="button" class="btn" id="recTone">Record harmonics 1 to 6</button>
-          <button type="button" class="btn" id="toWs">Export to worksheet</button>
+          <button type="button" class="vd-rec btn" id="recTone">Record harmonics 1 to 6</button>
+          <button type="button" class="vd-export btn" id="toWs">Export to worksheet</button>
           <button type="button" class="btn" id="clearRec">Clear</button>
         </div>
         <p class="hint" id="capStatus" role="status">Each record adds six rows, harmonics 1 to 6 of the tone as it is now: frequency, amplitude relative to the strongest partial, level in dB and phase, with the RMS and the repetition period on the first row.</p>

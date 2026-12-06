@@ -2762,6 +2762,12 @@ VDI18N.add('es', 'common', {
   "Registrar lectura ({#} registradas)",
 "Record reading<span>{#}</span>":
   "Registrar lectura<span>{#}</span>",
+"Record<span>{#}</span>":
+  "Registrar<span>{#}</span>",
+"Record":
+  "Registrar",
+"Export":
+  "Exportar",
 "Send the recorded readings to the worksheet":
   "Envía las lecturas registradas a la hoja",
 "Part {n}":
