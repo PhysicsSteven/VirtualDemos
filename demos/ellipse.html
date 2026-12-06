@@ -1,0 +1,534 @@
+<!doctype html>
+<!-- © 2026 Steven Anderson. All rights reserved. Not licensed for copying or reuse; terms at https://physicssteven.github.io/VirtualDemos/LICENSE.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lib/theme.js"></script>
+<link rel="stylesheet" href="lib/vd.css">
+<script src="lib/vd.js"></script>
+<script src="lib/vdpanel.js"></script>
+<title>Drawing an Ellipse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* only what this demo needs beyond demos/lib/vd.css: the cork board, the paper, the tacks, string and pencil, and the Set up card's place */
+:root { --cork: #b98d5c; --cork2: #a87b4b; --paper: #fbf6ea; --grid: #d9cfbd; --grid2: #c4b69f; --lead: #3d3a36; --old: #a59c8f; --twine: #8a6a3c;
+  --tack: #c23f2c; --sun: #e3a21a; --guide: #6b5a43; --mark: #a7740b; --good: #2f7d4a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cork: #4a3a28; --cork2: #3f3021; --paper: #24211c; --grid: #37322a; --grid2: #4a4337;
+  --lead: #e8e2d6; --old: #7d766b; --twine: #d6b47f; --tack: #ff7660; --sun: #f2c14e; --guide: #c9b796; --mark: #e2b350; --good: #6cc48a; } }
+:root[data-theme="dark"] { --cork: #4a3a28; --cork2: #3f3021; --paper: #24211c; --grid: #37322a; --grid2: #4a4337;
+  --lead: #e8e2d6; --old: #7d766b; --twine: #d6b47f; --tack: #ff7660; --sun: #f2c14e; --guide: #c9b796; --mark: #e2b350; --good: #6cc48a; }
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(440px, 1fr); min-height: 580px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
+.stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.scene { position: relative; min-height: 0; }
+.scene canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.setup-card { position: absolute; z-index: 3; right: 12px; top: 62px; width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; }
+.setup-card .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.status { font-size: 0.86rem; color: var(--muted); margin: 0; min-height: 1.3em; }
+@media (max-width: 820px) { .stage { grid-template-rows: auto auto; min-height: 0; } .scene { height: 460px; } .setup-card { position: static; width: auto; margin: 8px; } }
+</style>
+<link rel="stylesheet" id="vd-paper" href="lib/paper.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div>
+      <h1>Drawing an Ellipse</h1>
+      <p>Push two thumbtacks into the paper, tie a string between them and pull it tight with a pencil. Every point the pencil reaches is the same total distance from the two tacks, and that is an ellipse. Draw one, change the tacks and the string, then name its parts.</p>
+    </div>
+    <div class="bar-right">
+      <div class="units mono">cm</div>
+      <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
+      <button type="button" class="proj" id="proj" aria-pressed="false">Projector</button>
+      <!-- vd-qr --><button type="button" class="vd-qr" data-url="https://physicssteven.github.io/VirtualDemos/demos/ellipse.html" title="Show a large QR code to open this demo on a phone" aria-label="Show QR code for phones"><svg viewBox="0 0 41 41" role="img" aria-label="QR code for https://physicssteven.github.io/VirtualDemos/demos/ellipse.html" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M2 2h7v1h-7zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h4v1h-4zM20 2h2v1h-2zM23 2h1v1h-1zM25 2h4v1h-4zM30 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h4v1h-4zM22 4h3v1h-3zM26 4h4v1h-4zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h3v1h-3zM27 5h1v1h-1zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM14 6h3v1h-3zM19 6h1v1h-1zM21 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h3v1h-3zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h2v1h-2zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h2v1h-2zM23 9h1v1h-1zM26 9h4v1h-4zM2 10h1v1h-1zM5 10h6v1h-6zM13 10h2v1h-2zM18 10h1v1h-1zM20 10h4v1h-4zM25 10h2v1h-2zM28 10h4v1h-4zM34 10h1v1h-1zM36 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM22 11h3v1h-3zM28 11h2v1h-2zM33 11h3v1h-3zM37 11h1v1h-1zM4 12h2v1h-2zM7 12h6v1h-6zM14 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM29 12h5v1h-5zM36 12h1v1h-1zM38 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM19 13h2v1h-2zM24 13h1v1h-1zM29 13h10v1h-10zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM35 14h1v1h-1zM38 14h1v1h-1zM3 15h3v1h-3zM9 15h3v1h-3zM14 15h2v1h-2zM17 15h3v1h-3zM21 15h1v1h-1zM24 15h2v1h-2zM28 15h3v1h-3zM34 15h2v1h-2zM2 16h3v1h-3zM8 16h1v1h-1zM10 16h3v1h-3zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h4v1h-4zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h2v1h-2zM34 16h3v1h-3zM38 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h5v1h-5zM16 17h1v1h-1zM19 17h3v1h-3zM25 17h1v1h-1zM28 17h6v1h-6zM35 17h3v1h-3zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h2v1h-2zM15 18h5v1h-5zM21 18h3v1h-3zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM32 18h1v1h-1zM36 18h3v1h-3zM2 19h2v1h-2zM5 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h1v1h-1zM25 19h2v1h-2zM28 19h2v1h-2zM31 19h1v1h-1zM35 19h2v1h-2zM2 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h4v1h-4zM19 20h1v1h-1zM22 20h2v1h-2zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h3v1h-3zM35 20h2v1h-2zM38 20h1v1h-1zM5 21h3v1h-3zM10 21h3v1h-3zM14 21h2v1h-2zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h2v1h-2zM32 21h4v1h-4zM38 21h1v1h-1zM2 22h2v1h-2zM5 22h1v1h-1zM7 22h3v1h-3zM15 22h1v1h-1zM17 22h3v1h-3zM26 22h1v1h-1zM28 22h8v1h-8zM2 23h4v1h-4zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h4v1h-4zM16 23h2v1h-2zM21 23h5v1h-5zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h2v1h-2zM3 24h2v1h-2zM7 24h2v1h-2zM11 24h3v1h-3zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM24 24h3v1h-3zM29 24h2v1h-2zM33 24h1v1h-1zM35 24h1v1h-1zM38 24h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM19 25h1v1h-1zM21 25h4v1h-4zM30 25h7v1h-7zM2 26h2v1h-2zM5 26h2v1h-2zM8 26h1v1h-1zM10 26h2v1h-2zM15 26h6v1h-6zM23 26h1v1h-1zM26 26h1v1h-1zM32 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM9 27h6v1h-6zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h2v1h-2zM27 27h4v1h-4zM34 27h2v1h-2zM2 28h2v1h-2zM6 28h1v1h-1zM8 28h3v1h-3zM12 28h2v1h-2zM15 28h2v1h-2zM18 28h1v1h-1zM21 28h2v1h-2zM24 28h3v1h-3zM28 28h2v1h-2zM34 28h1v1h-1zM36 28h3v1h-3zM2 29h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h2v1h-2zM22 29h1v1h-1zM24 29h2v1h-2zM28 29h1v1h-1zM30 29h4v1h-4zM35 29h3v1h-3zM2 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h2v1h-2zM14 30h3v1h-3zM22 30h1v1h-1zM26 30h2v1h-2zM30 30h7v1h-7zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM20 31h3v1h-3zM24 31h1v1h-1zM26 31h2v1h-2zM30 31h1v1h-1zM34 31h1v1h-1zM36 31h2v1h-2zM2 32h7v1h-7zM10 32h2v1h-2zM13 32h1v1h-1zM17 32h2v1h-2zM21 32h1v1h-1zM23 32h5v1h-5zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM38 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM13 33h2v1h-2zM18 33h5v1h-5zM24 33h2v1h-2zM27 33h1v1h-1zM29 33h2v1h-2zM34 33h1v1h-1zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h4v1h-4zM15 34h1v1h-1zM23 34h4v1h-4zM28 34h7v1h-7zM37 34h1v1h-1zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h2v1h-2zM14 35h3v1h-3zM18 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM26 35h1v1h-1zM28 35h2v1h-2zM31 35h2v1h-2zM35 35h1v1h-1zM37 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM13 36h1v1h-1zM15 36h8v1h-8zM24 36h3v1h-3zM29 36h1v1h-1zM34 36h1v1h-1zM37 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h2v1h-2zM18 37h2v1h-2zM21 37h2v1h-2zM24 37h2v1h-2zM28 37h1v1h-1zM34 37h5v1h-5zM2 38h7v1h-7zM10 38h1v1h-1zM12 38h1v1h-1zM14 38h2v1h-2zM17 38h2v1h-2zM22 38h1v1h-1zM26 38h1v1h-1zM30 38h4v1h-4zM35 38h1v1h-1zM38 38h1v1h-1z"/></svg></button><!-- /vd-qr -->
+    </div>
+  </header>
+
+  <main class="bench">
+    <div class="stage" id="stage">
+      <div class="stage-ctl">
+        <button type="button" class="btn attn" id="go">Play</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <span class="status" id="clockNote">Play: the pencil goes once around in 8 s</span>
+      </div>
+      <div class="scene" id="scene">
+        <canvas id="can" tabindex="0" role="img" aria-label="Two thumbtacks on a sheet of graph paper with a loop of string tied between them and a pencil pulling the string tight. Drag the pencil around to draw an ellipse, or drag a tack to move it. The left and right arrow keys move the pencil around."></canvas>
+      </div>
+      <div class="setup-card" id="setupCard" role="group" aria-label="Set up the tacks and the string">
+        <span class="card-title">Tacks and string</span>
+        <div><div class="slider-head"><label for="sL">String length 2a</label><output id="oL" for="sL"></output></div><input type="range" id="sL" min="10" max="50" step="0.5"></div>
+        <div><div class="slider-head"><label for="sC">Distance between the tacks 2c</label><output id="oC" for="sC"></output></div><input type="range" id="sC" min="0" max="49" step="0.1"></div>
+        <label class="check"><input type="checkbox" id="cNames"><span>Name the parts</span></label>
+        <label class="check"><input type="checkbox" id="cLens"><span>Lengths a, b and c</span></label>
+        <label class="check"><input type="checkbox" id="cTri"><span>The a, b, c triangle</span></label>
+        <label class="check"><input type="checkbox" id="cSun"><span>Sun at one focus (an orbit)</span></label>
+        <label class="check"><input type="checkbox" id="cGrid"><span>Graph paper, 1 cm squares</span></label>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <section>
+        <h2>Setups</h2>
+        <div class="chips" id="presets">
+          <button type="button" data-p="start" aria-pressed="true">Tacks apart: a 3, 4, 5 ellipse</button>
+          <button type="button" data-p="circle" aria-pressed="false">Tacks together: a circle</button>
+          <button type="button" data-p="earth" aria-pressed="false">Earth's orbit, e = 0.017</button>
+          <button type="button" data-p="mars" aria-pressed="false">Mars's orbit, e = 0.093</button>
+          <button type="button" data-p="mercury" aria-pressed="false">Mercury's orbit, e = 0.206</button>
+          <button type="button" data-p="pluto" aria-pressed="false">Pluto's orbit, e = 0.249</button>
+          <button type="button" data-p="halley" aria-pressed="false">Halley's Comet, e = 0.967</button>
+        </div>
+        <details class="more" open><summary>About this setup</summary><p class="hint" id="presetHint"></p></details>
+        <p class="status" id="status" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2>Label it yourself</h2>
+        <label class="check"><input type="checkbox" id="cQuiz"><span>Drag the names onto the ellipse</span></label>
+        <p class="hint">The names wait in a tray under the paper. Drop each one on the circle it belongs to; a wrong one goes back to the tray. Keys: N picks the next name, ← → pick a circle, Enter drops it.</p>
+      </section>
+      <section>
+        <h2>Readouts</h2>
+        <dl class="readout" id="out"></dl>
+      </section>
+      <section>
+        <details class="fold"><summary>Lab</summary><div class="foldbody">
+        <label class="check"><input type="checkbox" id="labBlind"><span>Blind: hide b and e (measure them on the graph paper first)</span></label>
+        <details class="more"><summary>The geometry and its formulas</summary>
+        <p class="formula">d₁ + d₂ = 2a   c² = a² − b²   e = c/a   b = a√(1 − e²)   perihelion a(1 − e)   aphelion a(1 + e)</p>
+        <p class="hint">The string has length 2a and is tied to the two tacks, the foci, 2c apart. Pulled tight, it makes two straight pieces d₁ and d₂ that always add to 2a, so the pencil traces every point whose distances to the two foci add to 2a: the definition of an ellipse. At the end of the long axis the string doubles back, so the center to that vertex is a, the semimajor axis. Straight above the center the two pieces are equal, each a, and they make a right triangle with legs b (the semiminor axis) and c (center to focus): b² + c² = a². The eccentricity e = c/a runs from 0 (the tacks together: a circle) toward 1 (the tacks as far apart as the string allows: a long thin ellipse). In an orbit the Sun sits at one focus and nothing at the other; the nearest and farthest points from the Sun are perihelion and aphelion. Play moves the pencil around the center at a steady angle; that is a way of drawing, not how fast a planet moves (Kepler's second law: see Kepler's Laws). Eccentricities: Standish, JPL Keplerian elements (J2000) for the planets and Pluto, and the JPL Small Body Database for Halley's Comet, as in Kepler's Laws.</p></details>
+        </div></details>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  // ==CORE START==
+  /* An ellipse drawn with two tacks and a string. Lengths in cm, angles in radians. Runs in Node: curriculum/validation/test_ellipse.cjs */
+  function elDist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
+  /* the ellipse a string of length L tied to tacks F1 and F2 traces: center, a, b, c, e and the direction th of the major axis */
+  function elFromFoci(F1, F2, L) {
+    var c = elDist(F1, F2) / 2, a = L / 2, b = Math.sqrt(Math.max(0, a * a - c * c));
+    var th = c > 1e-9 ? Math.atan2(F2.y - F1.y, F2.x - F1.x) : 0;
+    return { cx: (F1.x + F2.x) / 2, cy: (F1.y + F2.y) / 2, a: a, b: b, c: c, e: a > 0 ? c / a : 0, th: th };
+  }
+  /* a point given in the ellipse's own frame (u along the major axis toward F2, v along the minor axis) */
+  function elWorld(E, u, v) { var co = Math.cos(E.th), si = Math.sin(E.th); return { x: E.cx + u * co - v * si, y: E.cy + u * si + v * co }; }
+  /* the point of the ellipse seen from its center in the world direction phi: r = ab / √((b cos ψ)² + (a sin ψ)²), ψ = phi − th */
+  function elRay(E, phi) {
+    var ps = phi - E.th, r = E.a * E.b / Math.sqrt(Math.pow(E.b * Math.cos(ps), 2) + Math.pow(E.a * Math.sin(ps), 2));
+    if (!isFinite(r)) r = E.a;
+    return { x: E.cx + r * Math.cos(phi), y: E.cy + r * Math.sin(phi) };
+  }
+  /* move a tack to P while the other stays at Q: the string (length L) stops it at frac·L from Q, so the ellipse never flattens to a line */
+  function elClampTack(P, Q, L, frac) {
+    var d = elDist(P, Q), m = (frac || 0.98) * L;
+    if (d <= m) return { x: P.x, y: P.y };
+    return { x: Q.x + (P.x - Q.x) * m / d, y: Q.y + (P.y - Q.y) * m / d };
+  }
+  /* perihelion and aphelion distances from the focus (Sun) */
+  function elPeri(a, e) { return a * (1 - e); }
+  function elAph(a, e) { return a * (1 + e); }
+  // ==CORE END==
+  if (typeof document === 'undefined') return;
+
+  const $ = (id) => document.getElementById(id);
+  /* eccentricities as in Kepler's Laws: Earth, Mars, Mercury (VDC.eMerc) and Pluto from Standish's J2000 elements, Halley from the JPL SBDB */
+  const eMerc = window.VDC && VDC.eMerc ? VDC.eMerc : 0.2056;
+  const PRESETS = {
+    start: { L: 40, e: 0.6, hint: 'A 40 cm string between tacks 24 cm apart, so a = 20 cm and c = 12 cm. Straight above the center the two halves of the string are 20 cm each, so b² = 20² − 12² and b = 16 cm: a 3, 4, 5 triangle four times over. e = c/a = 0.6. Press Play, or drag the pencil around.' },
+    circle: { L: 40, e: 0, hint: 'Both tacks in one hole: the string is a radius of 20 cm both ways, every point is 20 cm from the center, and the ellipse is a circle. c = 0, so e = 0 and b = a.' },
+    earth: { L: 40, e: 0.0167, hint: 'Earth\'s orbit drawn with a 40 cm string: the tacks are only 0.67 cm apart and b is 99.986% of a. By eye it is a circle; what you notice is that the Sun (one tack) is a little off center.' },
+    mars: { L: 40, e: 0.0934, hint: 'Mars: e = 0.093 puts the tacks 3.7 cm apart on a 40 cm string, yet b is still 99.56% of a. Orbits look round long before e is small; the Sun sitting off center is the giveaway, which is how Kepler found it from Tycho\'s Mars data.' },
+    mercury: { L: 40, e: eMerc, hint: 'Mercury, the most eccentric planet: e = 0.206, tacks 8.2 cm apart. b is 97.9% of a, but aphelion (24.1 cm here) is 1.52 times as far from the Sun as perihelion (15.9 cm).' },
+    pluto: { L: 40, e: 0.2488, hint: 'Pluto: e = 0.249. At perihelion it comes closer to the Sun than Neptune ever does. The tacks are 10 cm apart on a 40 cm string.' },
+    halley: { L: 40, e: 0.967, hint: 'Halley\'s Comet: e = 0.967, the tacks almost the whole string apart (38.7 cm). The ellipse is long and thin, b = 5.1 cm against a = 20 cm, and its perihelion (0.66 cm from the Sun tack) is 60 times closer than its aphelion.' },
+  };
+  const BOARD = { w: 56, h: 50 };   /* the part of the paper in view, cm (the sheet itself runs on past the edges) */
+  const START = 0.9;   /* the pencil's opening place, radians from the major axis: off the axis so both pieces of string show */
+  const S = { preset: 'start', L: 40, F1: { x: -12, y: 0 }, F2: { x: 12, y: 0 }, ang: 0, free: null, run: false, left: 0,
+    strokes: [], gkey: '', cover: new Uint8Array(180), names: true, lens: false, tri: false, sun: false, grid: true, blind: false,
+    quiz: false, chips: [], pick: -1, hot: 0, tries: 0, msg: '' };
+  const can = $('can'), ctx = can.getContext('2d');
+  let W = 0, H = 0, dpr = 1, T = null, G = null, drag = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ps = () => (document.documentElement.getAttribute('data-projector') === 'on' ? 1.3 : 1);
+  const f = (v, d = 1) => (!isFinite(v) ? '—' : v.toFixed(d).replace('-', '−'));
+  const VDI18N = window.VDI18N || { t: (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o && k in o ? o[k] : m)) };
+  function tokens() { const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
+    T = { canvas: g('--canvas'), ink: g('--ink'), muted: g('--muted'), line: g('--line'), surface: g('--surface'), accent: g('--accent'), cork: g('--cork'), cork2: g('--cork2'),
+      paper: g('--paper'), grid: g('--grid'), grid2: g('--grid2'), lead: g('--lead'), old: g('--old'), twine: g('--twine'), tack: g('--tack'), sun: g('--sun'),
+      guide: g('--guide'), mark: g('--mark'), good: g('--good'), mono: g('--font-mono'), ui: g('--font-ui') }; }
+  const E = () => elFromFoci(S.F1, S.F2, S.L);
+  const geoKey = () => [S.F1.x, S.F1.y, S.F2.x, S.F2.y, S.L].map((v) => v.toFixed(3)).join(',');
+
+  // ---------- the view: paper in cm, y up ----------
+  function layout() {
+    const p = ps(), card = $('setupCard'), cardOn = getComputedStyle(card).position === 'absolute';
+    const right = cardOn ? card.offsetWidth + 20 : 0, tray = S.quiz ? trayHeight() : 0;
+    const aw = W - right, ah = H - tray, s = Math.max(2, Math.min(aw / BOARD.w, ah / BOARD.h));
+    G = { p, s, ox: aw / 2, oy: ah / 2, tray, trayTop: H - tray };
+  }
+  const X = (x) => G.ox + x * G.s, Y = (y) => G.oy - y * G.s;
+  const toWorld = (px, py) => ({ x: (px - G.ox) / G.s, y: (G.oy - py) / G.s });
+  const scr = (P) => [X(P.x), Y(P.y)];
+
+  // ---------- the pencil ----------
+  function pencil() { return S.free ? S.free : elRay(E(), S.ang); }
+  function taut() { return !S.free; }
+  /* ink along the ellipse from angle a0 to a1 (radians, the short way unless 'dir' is given), at most 2° a step */
+  function inkArc(a0, a1) {
+    const el = E(); let st = S.strokes[S.strokes.length - 1];
+    if (!st || st.key !== S.gkey || st.broken) { st = { key: S.gkey, pts: [], broken: false }; S.strokes.push(st); }
+    let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const n = Math.max(1, Math.ceil(Math.abs(d) / (Math.PI / 90)));
+    if (!st.pts.length) st.pts.push(elRay(el, a0));
+    for (let i = 1; i <= n; i++) { const a = a0 + d * i / n, q = elRay(el, a); st.pts.push(q); coverMark(a); }
+    coverMark(a0);
+  }
+  function coverMark(a) { let k = Math.floor(((a - E().th) / (2 * Math.PI) % 1 + 1) % 1 * 180); S.cover[Math.min(179, k)] = 1; }
+  const covered = () => S.cover.reduce((s, v) => s + v, 0) / 180;
+  function breakStroke() { const st = S.strokes[S.strokes.length - 1]; if (st) st.broken = true; }
+  /* the tacks or string moved: the drawing so far stays on the paper (fainter), the next one starts fresh */
+  function geomChanged() {
+    const k = geoKey(); if (k === S.gkey) return;
+    breakStroke(); S.gkey = k; S.cover = new Uint8Array(180); S.free = null;
+    S.strokes = S.strokes.filter((st) => st.pts.length > 1).slice(-12);
+  }
+  function movePencilTo(w) {
+    const el = E(), d = elDist(w, S.F1) + elDist(w, S.F2), phi = Math.atan2(w.y - el.cy, w.x - el.cx);
+    if (d < S.L - 0.05) { if (taut()) breakStroke(); S.free = { x: w.x, y: w.y }; S.ang = phi; return; }
+    const was = taut() ? S.ang : null; S.free = null;
+    if (was === null) { breakStroke(); S.ang = phi; inkArc(phi, phi); } else { inkArc(was, phi); S.ang = phi; }
+  }
+
+  // ---------- label it yourself ----------
+  const CHIPS = [['focus', 'Focus'], ['focus', 'Focus'], ['center', 'Center'], ['vertex', 'Vertex'], ['vertex', 'Vertex'], ['major', 'Major axis'], ['minor', 'Minor axis'],
+    ['a', 'a: semimajor axis'], ['b', 'b: semiminor axis'], ['c', 'c: center to focus']];
+  const nm = (t) => (window.VDI18N && VDI18N.t ? VDI18N.t(t) : t);   /* a chip's name, translated, to put inside a sentence */
+  function chipText(c) { if (!S.sun) return c.text; if (c.kind === 'focus') return c.i === 0 ? 'Sun (a focus)' : 'Empty focus'; if (c.kind === 'vertex') return c.i === 3 ? 'Perihelion' : 'Aphelion'; return c.text; }
+  function newChips() { S.chips = CHIPS.map(([kind, text], i) => ({ i, kind, text, at: null, x: 0, y: 0 })); S.pick = -1; S.hot = 0; S.tries = 0; }
+  /* the circles to drop names on, in the ellipse's own frame (cm) plus a sideways nudge in pixels (dv) */
+  function targets() {
+    const el = E(), at = (u, v, dv, du) => { const q = elWorld(el, u, v), nx = -Math.sin(el.th), ny = Math.cos(el.th), mx = Math.cos(el.th), my = Math.sin(el.th);
+      return [X(q.x) + nx * (dv || 0) + mx * (du || 0), Y(q.y) - ny * (dv || 0) - my * (du || 0)]; };
+    const peri = S.sun ? 'peri' : 'vertex', aph = S.sun ? 'aph' : 'vertex', f1 = S.sun ? 'sun' : 'focus', f2 = S.sun ? 'empty' : 'focus';
+    const p = G.p;
+    return [
+      { id: 'f1', kind: f1, xy: at(-el.c, 0, -16 * p) }, { id: 'f2', kind: f2, xy: at(el.c, 0, -16 * p) }, { id: 'ctr', kind: 'center', xy: at(0, 0, -16 * p) },
+      { id: 'v1', kind: peri, xy: at(-el.a, 0, 0) }, { id: 'v2', kind: aph, xy: at(el.a, 0, 0) },
+      { id: 'maj', kind: 'major', xy: at(-(el.a + el.c) / 2, 0, 0) }, { id: 'min', kind: 'minor', xy: at(0, -el.b * 0.6, 0) },
+      { id: 'a', kind: 'a', xy: at(el.a / 2, 0, 14 * p) }, { id: 'c', kind: 'c', xy: at(el.c / 2, 0, -22 * p) }, { id: 'b', kind: 'b', xy: at(0, el.b / 2, 0, -14 * p) },
+    ];
+  }
+  /* with the Sun on, the tacks and vertices are named for the orbit, and the Sun tack F1 is the focus by perihelion (its end of the axis, -a) */
+  function chipKind(c) { if (!S.sun) return c.kind; if (c.kind === 'focus') return c.i === 0 ? 'sun' : 'empty'; if (c.kind === 'vertex') return c.i === 3 ? 'peri' : 'aph'; return c.kind; }
+  function trayHeight() { const p = ps(); return (W < 520 ? 3 : 2) * 30 * p + 16 * p; }
+  function trayLayout() {
+    const p = G.p; ctx.font = `${11 * p}px ${T.ui}`; let x = 10 * p, y = G.trayTop + 10 * p;
+    for (const c of S.chips) {
+      if (c.at) continue;
+      const w = ctx.measureText(chipText(c)).width + 18 * p;
+      if (x + w > W - 8 * p) { x = 10 * p; y += 30 * p; }
+      c.w = w; c.h = 24 * p; if (!(drag && drag.chip === c)) { c.x = x; c.y = y; } x += w + 8 * p;
+    }
+  }
+  function dropChip(c, tgt) {
+    if (!tgt) return;
+    if (S.chips.some((o) => o.at === tgt.id)) { S.msg = 'That circle already has its name.'; return; }
+    S.tries++;
+    if (chipKind(c) === tgt.kind) { c.at = tgt.id; const n = S.chips.filter((o) => o.at).length; S.msg = n === S.chips.length ? VDI18N.t('All {n} parts named, in {t} tries.', { n: S.chips.length, t: S.tries }) : VDI18N.t('Right: {name}.', { name: nm(chipText(c)) }); }
+    else S.msg = VDI18N.t('Not that one: "{name}" goes somewhere else.', { name: nm(chipText(c)) });
+  }
+
+  // ---------- drawing ----------
+  function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function label(txt, x, y, al, bl, col, size, bold) {
+    const p = G.p; ctx.font = `${bold ? 700 : 400} ${size * p}px ${T.ui}`; ctx.textAlign = al; ctx.textBaseline = bl;
+    ctx.lineWidth = 3.5 * p; ctx.strokeStyle = T.paper; ctx.lineJoin = 'round'; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y);
+  }
+  function tack(P, sun) {
+    const [x, y] = scr(P), p = G.p, r = 7 * p;
+    if (sun) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4); g.addColorStop(0, T.sun); g.addColorStop(0.45, T.sun); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.arc(x + 2 * p, y + 3 * p, r, 0, 2 * Math.PI); ctx.fill();
+    const g2 = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g2.addColorStop(0, '#fff6'); g2.addColorStop(0.35, sun ? T.sun : T.tack); g2.addColorStop(1, sun ? T.mark : T.tack);
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  function bracket(P, Q, off, txt, col) {
+    /* a dimension line from P to Q (world), pushed off sideways by off pixels, with end ticks and its text in the middle */
+    const p = G.p, [x1, y1] = scr(P), [x2, y2] = scr(Q), L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+    const nx = -(y2 - y1) / L, ny = (x2 - x1) / L, ox = nx * off, oy = ny * off;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6 * p; ctx.setLineDash([]); ctx.beginPath();
+    ctx.moveTo(x1 + ox, y1 + oy); ctx.lineTo(x2 + ox, y2 + oy);
+    ctx.moveTo(x1 + ox - nx * 5 * p, y1 + oy - ny * 5 * p); ctx.lineTo(x1 + ox + nx * 5 * p, y1 + oy + ny * 5 * p);
+    ctx.moveTo(x2 + ox - nx * 5 * p, y2 + oy - ny * 5 * p); ctx.lineTo(x2 + ox + nx * 5 * p, y2 + oy + ny * 5 * p); ctx.stroke();
+    if (!txt) return;
+    const s = Math.sign(off) || 1; label(txt, (x1 + x2) / 2 + ox + nx * 12 * p * s, (y1 + y2) / 2 + oy + ny * 12 * p * s, 'center', 'middle', col, 12, true);
+  }
+  function draw() {
+    if (!T || !W) return; layout(); const p = G.p, s = G.s, el = E();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* cork board */
+    ctx.fillStyle = T.cork; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = T.cork2; for (let i = 0; i < 240; i++) { const x = (i * 97.13) % W, y = (i * 53.71 + (i % 7) * 31) % H; ctx.fillRect(x, y, 2, 2); }
+    /* paper and graph lines */
+    const px0 = X(-40), py0 = Y(32), pw = 80 * s, ph = 64 * s;
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(px0 + 3, py0 + 4, pw, ph);
+    ctx.fillStyle = T.paper; ctx.fillRect(px0, py0, pw, ph);
+    ctx.save(); ctx.beginPath(); ctx.rect(px0, py0, pw, ph); ctx.clip();
+    if (S.grid) {
+      for (let k = -40; k <= 40; k++) { const major = k % 5 === 0; if (!major && s < 4) continue; ctx.strokeStyle = major ? T.grid2 : T.grid; ctx.lineWidth = major ? 1 : 0.6;
+        ctx.beginPath(); ctx.moveTo(X(k), py0); ctx.lineTo(X(k), py0 + ph); ctx.stroke(); }
+      for (let k = -32; k <= 32; k++) { const major = k % 5 === 0; if (!major && s < 4) continue; ctx.strokeStyle = major ? T.grid2 : T.grid; ctx.lineWidth = major ? 1 : 0.6;
+        ctx.beginPath(); ctx.moveTo(px0, Y(k)); ctx.lineTo(px0 + pw, Y(k)); ctx.stroke(); }
+    }
+    /* the pencil lines on the paper: older drawings fainter */
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const st of S.strokes) {
+      if (st.pts.length < 2) continue; ctx.strokeStyle = st.key === S.gkey ? T.lead : T.old; ctx.lineWidth = (st.key === S.gkey ? 2.2 : 1.6) * p;
+      ctx.beginPath(); st.pts.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Y(q.y)) : ctx.moveTo(X(q.x), Y(q.y)))); ctx.stroke();
+    }
+    /* guides: axes, center, labels */
+    const quiz = S.quiz, showNames = S.names && !quiz, showLens = S.lens && !quiz;
+    const VL = elWorld(el, -el.a, 0), VR = elWorld(el, el.a, 0), CT = elWorld(el, 0, el.b), CB = elWorld(el, 0, -el.b), C = { x: el.cx, y: el.cy };
+    if (showNames || showLens || S.tri || quiz) {
+      ctx.strokeStyle = T.guide; ctx.lineWidth = 1 * p; ctx.setLineDash([6 * p, 5 * p]); ctx.beginPath();
+      ctx.moveTo(X(VL.x), Y(VL.y)); ctx.lineTo(X(VR.x), Y(VR.y)); ctx.moveTo(X(CT.x), Y(CT.y)); ctx.lineTo(X(CB.x), Y(CB.y)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = T.guide; for (const q of [C, VL, VR]) { ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), 3 * p, 0, 2 * Math.PI); ctx.fill(); }
+    }
+    if (S.tri) {
+      const F2 = elWorld(el, el.c, 0); ctx.fillStyle = 'rgba(167,116,11,0.16)'; ctx.beginPath(); ctx.moveTo(X(C.x), Y(C.y)); ctx.lineTo(X(F2.x), Y(F2.y)); ctx.lineTo(X(CT.x), Y(CT.y)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = T.mark; ctx.lineWidth = 2 * p; ctx.stroke();
+      /* the right angle at the center */
+      const u = elWorld(el, 6 / s, 0), v = elWorld(el, 6 / s, 6 / s), w = elWorld(el, 0, 6 / s);
+      if (el.c > 0.5 && el.b > 0.5) { ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(X(u.x), Y(u.y)); ctx.lineTo(X(v.x), Y(v.y)); ctx.lineTo(X(w.x), Y(w.y)); ctx.stroke(); }
+      const mid = elWorld(el, el.c / 2, el.b / 2); label(VDI18N.t('a = {x} cm', { x: f(el.a) }), X(mid.x) + 8 * p, Y(mid.y) - 6 * p, 'left', 'bottom', T.mark, 12, true);
+      if (!S.blind) label(VDI18N.t('a² = b² + c²: {a}² = {b}² + {c}²', { a: f(el.a), b: f(el.b), c: f(el.c) }), X(C.x), Y(CB.y) + 22 * p, 'center', 'top', T.mark, 12, false);
+    }
+    if (showLens || quiz) {   /* in Label it yourself the three lengths are drawn without their names */
+      bracket(C, VR, -14 * p, quiz ? '' : VDI18N.t('a = {x} cm', { x: f(el.a) }), T.mark);
+      if (el.c > 0.05) bracket(C, elWorld(el, el.c, 0), 22 * p, quiz ? '' : VDI18N.t('c = {x} cm', { x: f(el.c) }), T.mark);
+      bracket(C, CT, -14 * p, quiz ? '' : S.blind ? 'b = ?' : VDI18N.t('b = {x} cm', { x: f(el.b) }), T.mark);
+    }
+    if (showNames) {
+      const n = elWorld(el, 0, 1), o = elWorld(el, 0, 0), up = [n.x - o.x, -(n.y - o.y)];
+      const nudge = (q, d) => [X(q.x) + up[0] * d * p, Y(q.y) + up[1] * d * p];
+      let q = nudge(C, -16); label('center', q[0], q[1], 'center', 'middle', T.guide, 12, false);
+      if (S.sun) { q = nudge(VL, 16); label('perihelion', q[0], q[1], 'center', 'middle', T.guide, 12, false); q = nudge(VR, 16); label('aphelion', q[0], q[1], 'center', 'middle', T.guide, 12, false); }
+      else { q = nudge(VL, 16); label('vertex', q[0], q[1], 'center', 'middle', T.guide, 12, false); q = nudge(VR, 16); label('vertex', q[0], q[1], 'center', 'middle', T.guide, 12, false); }
+      /* the major axis name sits above the axis where there is room: between F₁ and the vertex, else between the center and F₁ */
+      const room = 110 * p, uMj = (el.a - el.c) * s >= room || el.c * s < room ? -(el.a + el.c) / 2 : -el.c / 2;
+      q = nudge(elWorld(el, uMj, 0), 14); label('major axis', q[0], q[1], 'center', 'middle', T.guide, 11, false);
+      const mn = elWorld(el, 0, -el.b * 0.6); label('minor axis', X(mn.x) + 8 * p, Y(mn.y), 'left', 'middle', T.guide, 11, false);
+    }
+    /* the string: two straight pieces when tight, a sagging loop when slack */
+    const P = pencil(), [qx, qy] = scr(P);
+    ctx.strokeStyle = T.twine; ctx.lineWidth = 1.8 * p;
+    for (const F of [S.F1, S.F2]) {
+      const [fx, fy] = scr(F); ctx.beginPath(); ctx.moveTo(fx, fy);
+      if (taut()) ctx.lineTo(qx, qy);
+      else { const slack = Math.max(0, S.L - elDist(P, S.F1) - elDist(P, S.F2)), sag = Math.min(60, Math.sqrt(slack) * 3) * s / 5, mx = (fx + qx) / 2, my = (fy + qy) / 2;
+        ctx.quadraticCurveTo(mx, my + sag, qx, qy); }
+      ctx.stroke();
+    }
+    /* tacks (the Sun on F1 when the orbit names are on) and their names */
+    tack(S.F1, S.sun); tack(S.F2, false);
+    if (showNames) {
+      const n = elWorld(el, 0, 1), o = elWorld(el, 0, 0), dn = [n.x - o.x, -(n.y - o.y)], close = el.c * s < 40 * p;
+      label(S.sun ? 'Sun at a focus' : 'focus F₁', X(S.F1.x) - dn[0] * 20 * p - (close ? 30 * p : 0), Y(S.F1.y) - dn[1] * 20 * p, 'center', 'middle', T.ink, 12, true);
+      label(S.sun ? 'empty focus' : 'focus F₂', X(S.F2.x) - dn[0] * 20 * p + (close ? 30 * p : 0), Y(S.F2.y) - dn[1] * 20 * p + (close ? 16 * p : 0), 'center', 'middle', T.ink, 12, true);
+    } else if (!quiz) { label('F₁', X(S.F1.x) - 12 * p, Y(S.F1.y) + 14 * p, 'center', 'middle', T.ink, 12, true); label('F₂', X(S.F2.x) + 12 * p, Y(S.F2.y) + 14 * p, 'center', 'middle', T.ink, 12, true); }
+    /* the pencil: a short yellow pencil leaning out from the center, its tip at the point */
+    {
+      const dx = qx - X(el.cx), dy = qy - Y(el.cy), d = Math.hypot(dx, dy) || 1, ux = dx / d * 0.5 + 0.5, uy = dy / d * 0.5 - 0.6, ul = Math.hypot(ux, uy) || 1;
+      const ex = ux / ul, ey = uy / ul, len = 46 * p, wd = 5 * p, bx = qx + ex * len, by = qy + ey * len, nx = -ey, ny = ex;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.moveTo(qx + 3 * p, qy + 4 * p); ctx.lineTo(bx + nx * wd + 3 * p, by + ny * wd + 4 * p); ctx.lineTo(bx - nx * wd + 3 * p, by - ny * wd + 4 * p); ctx.closePath(); ctx.fill();
+      const tx = qx + ex * 12 * p, ty = qy + ey * 12 * p;
+      ctx.fillStyle = '#e8c48a'; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(tx + nx * wd, ty + ny * wd); ctx.lineTo(tx - nx * wd, ty - ny * wd); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#3d3a36'; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(qx + ex * 4 * p + nx * 1.7 * p, qy + ey * 4 * p + ny * 1.7 * p); ctx.lineTo(qx + ex * 4 * p - nx * 1.7 * p, qy + ey * 4 * p - ny * 1.7 * p); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e9b62c'; ctx.beginPath(); ctx.moveTo(tx + nx * wd, ty + ny * wd); ctx.lineTo(bx + nx * wd, by + ny * wd); ctx.lineTo(bx - nx * wd, by - ny * wd); ctx.lineTo(tx - nx * wd, ty - ny * wd); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d98b8b'; ctx.beginPath(); ctx.moveTo(bx + nx * wd, by + ny * wd); ctx.lineTo(bx + ex * 7 * p + nx * wd, by + ey * 7 * p + ny * wd); ctx.lineTo(bx + ex * 7 * p - nx * wd, by + ey * 7 * p - ny * wd); ctx.lineTo(bx - nx * wd, by - ny * wd); ctx.closePath(); ctx.fill();
+      if (drag && drag.what === 'pen' || !taut()) { ctx.strokeStyle = taut() ? T.good : T.tack; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.arc(qx, qy, 9 * p, 0, 2 * Math.PI); ctx.stroke(); }
+    }
+    ctx.restore();
+    /* the string's two pieces, on the paper's corner */
+    if (!quiz) {
+      const d1 = elDist(P, S.F1), d2 = elDist(P, S.F2), x0 = px0 + 10 * p, y0 = py0 + 10 * p;
+      label(VDI18N.t('d₁ + d₂ = {a} + {b} = {s} cm', { a: f(d1), b: f(d2), s: f(d1 + d2) }), Math.max(8 * p, x0), Math.max(8 * p, y0), 'left', 'top', taut() ? T.ink : T.tack, 12, true);
+      label(taut() ? VDI18N.t('string tight: always 2a = {x} cm', { x: f(S.L) }) : 'string slack: pull the pencil outward to draw', Math.max(8 * p, x0), Math.max(8 * p, y0) + 18 * p, 'left', 'top', T.muted, 11, false);
+    }
+    /* label it yourself: circles to drop on, names placed, and the tray */
+    if (quiz) {
+      const tg = targets(); ctx.font = `${11 * p}px ${T.ui}`;
+      tg.forEach((t, i) => {
+        const c = S.chips.find((o) => o.at === t.id), [x, y] = t.xy;
+        if (c) { const txt = chipText(c), w = ctx.measureText(txt).width + 12 * p; ctx.fillStyle = T.good; roundRect(x - w / 2, y - 10 * p, w, 20 * p, 6 * p); ctx.fill();
+          ctx.fillStyle = T.paper; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y); return; }
+        ctx.fillStyle = T.paper; ctx.strokeStyle = (S.pick >= 0 && i === S.hot) ? T.accent : T.guide; ctx.lineWidth = (S.pick >= 0 && i === S.hot ? 3 : 1.6) * p; ctx.setLineDash([3 * p, 3 * p]);
+        ctx.beginPath(); ctx.arc(x, y, 10 * p, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = T.guide; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x, y + 0.5);
+      });
+      ctx.fillStyle = T.surface; ctx.fillRect(0, G.trayTop, W, G.tray); ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, G.trayTop + 0.5); ctx.lineTo(W, G.trayTop + 0.5); ctx.stroke();
+      trayLayout();
+      const left = S.chips.filter((c) => !c.at);
+      if (!left.length) label(VDI18N.t('All {n} parts named. Turn it off and on to try again.', { n: S.chips.length }), 10 * p, G.trayTop + 12 * p, 'left', 'top', T.good, 12, true);
+      for (const c of left) if (!(drag && drag.chip === c)) chipDraw(c);
+      if (drag && drag.chip) chipDraw(drag.chip, true);
+    }
+  }
+  function chipDraw(c, lift) {
+    const p = G.p, picked = S.pick === c.i; ctx.font = `${11 * p}px ${T.ui}`;
+    ctx.fillStyle = lift ? 'rgba(0,0,0,0.25)' : 'transparent'; if (lift) { roundRect(c.x + 3 * p, c.y + 4 * p, c.w, c.h, 7 * p); ctx.fill(); }
+    ctx.fillStyle = T.paper; ctx.strokeStyle = picked ? T.accent : T.ink; ctx.lineWidth = (picked ? 2.5 : 1.2) * p; roundRect(c.x, c.y, c.w, c.h, 7 * p); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = T.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(chipText(c), c.x + c.w / 2, c.y + c.h / 2 + 0.5);
+  }
+
+  // ---------- readouts ----------
+  function readouts() {
+    const el = E(), P = pencil(), d1 = elDist(P, S.F1), d2 = elDist(P, S.F2), dd = (a, b, cls) => `<div${cls ? ` class="${cls}"` : ''}><dt>${a}</dt><dd>${b}</dd></div>`;
+    let h = dd('String length 2a', `${f(S.L)} cm`) + dd('Semimajor axis a', `${f(el.a, 2)} cm`) + dd('Center to focus c', `${f(el.c, 2)} cm`);
+    if (S.blind) h += '<div class="wide"><dt>Semiminor axis b and eccentricity e</dt><dd class="ok">hidden: measure b, then work out e = c/a</dd></div>';
+    else h += dd('Semiminor axis b', `${f(el.b, 2)} cm`) + dd('Eccentricity e = c/a', f(el.e, 3)) + dd('b/a = √(1 − e²)', f(el.a ? el.b / el.a : NaN, 4));
+    if (S.sun && !S.blind) h += dd('Perihelion a(1 − e)', `${f(elPeri(el.a, el.e), 2)} cm`) + dd('Aphelion a(1 + e)', `${f(elAph(el.a, el.e), 2)} cm`);
+    h += dd('Pencil to F₁ d₁', `${f(d1, 2)} cm`) + dd('Pencil to F₂ d₂', `${f(d2, 2)} cm`) + dd('d₁ + d₂', `${f(d1 + d2, 2)} cm`);
+    h += dd('Drawn so far', `${Math.round(100 * covered())}% of the way around`, 'wide');
+    if (S.quiz) h += dd('Names placed', VDI18N.t('{n} of {m}', { n: S.chips.filter((c) => c.at).length, m: S.chips.length }), 'wide');
+    $('out').innerHTML = h;
+  }
+  function status() { $('status').textContent = S.msg; }
+  function drawAll() { draw(); readouts(); status(); }
+
+  // ---------- controls ----------
+  function sync() {
+    const el = E();
+    $('sL').value = S.L; $('oL').textContent = `${f(S.L)} cm`; $('sC').max = String(Math.floor(0.98 * S.L * 10) / 10); $('sC').value = (2 * el.c).toFixed(1); $('oC').textContent = `${f(2 * el.c)} cm`;
+    $('cNames').checked = S.names; $('cLens').checked = S.lens; $('cTri').checked = S.tri; $('cSun').checked = S.sun; $('cGrid').checked = S.grid; $('cQuiz').checked = S.quiz;
+    for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
+    $('go').textContent = S.run ? 'Pause' : 'Play'; $('go').classList.toggle('attn', !S.run && covered() < 0.99);
+  }
+  function setRun(on) { S.run = on; if (on && S.left <= 0) S.left = 2 * Math.PI; if (on) S.free = null; sync(); }
+  /* tacks symmetric about the middle of the paper along the major axis, string L, separation 2c */
+  function placeTacks(L, sep) {
+    const el = E(), cx = el.cx, cy = el.cy, th = el.th, h = Math.min(sep, 0.98 * L) / 2;
+    S.L = L; S.F1 = { x: cx - h * Math.cos(th), y: cy - h * Math.sin(th) }; S.F2 = { x: cx + h * Math.cos(th), y: cy + h * Math.sin(th) };
+  }
+  function clearPaper() { S.strokes = []; S.cover = new Uint8Array(180); S.gkey = geoKey(); S.free = null; }
+  function applyPreset(k) {
+    const c = PRESETS[k], h = c.L / 2 * c.e; S.preset = k; S.run = false; S.left = 0; S.L = c.L; S.F1 = { x: -h, y: 0 }; S.F2 = { x: h, y: 0 };
+    S.ang = START; clearPaper(); S.msg = ''; if (S.quiz) newChips();
+    $('presetHint').textContent = c.hint; sync(); drawAll();
+  }
+  for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
+  const custom = () => { S.preset = 'custom'; };
+  $('sL').addEventListener('input', (e) => { const el = E(); custom(); placeTacks(+e.target.value, 2 * el.c); geomChanged(); sync(); drawAll(); });
+  $('sC').addEventListener('input', (e) => { custom(); placeTacks(S.L, +e.target.value); geomChanged(); sync(); drawAll(); });
+  const tog = (id, key) => $(id).addEventListener('change', (e) => { S[key] = e.target.checked; drawAll(); });
+  tog('cNames', 'names'); tog('cLens', 'lens'); tog('cTri', 'tri'); tog('cGrid', 'grid');
+  $('cSun').addEventListener('change', (e) => { S.sun = e.target.checked; if (S.quiz) newChips(); drawAll(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; drawAll(); });
+  $('cQuiz').addEventListener('change', (e) => {
+    S.quiz = e.target.checked; S.msg = '';
+    if (S.quiz) { if (E().e < 0.45 || E().e > 0.8) applyPreset('start'); newChips(); S.msg = 'Drag each name from the tray onto its circle.'; }
+    sync(); drawAll(); resize();
+  });
+  $('go').addEventListener('click', () => setRun(!S.run));
+  $('reset').addEventListener('click', () => { S.run = false; S.left = 0; S.ang = START; clearPaper(); S.msg = ''; if (S.quiz) newChips(); sync(); drawAll(); });
+
+  /* pointer: grab a tack, the pencil or a name chip; anywhere else on the paper also takes the pencil */
+  const at = (e) => { const r = can.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function hit(x, y) {
+    const p = G.p, near = (P, r) => Math.hypot(x - X(P.x), y - Y(P.y)) < r * p;
+    if (S.quiz) { for (const c of S.chips.slice().reverse()) if (!c.at && x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return { what: 'chip', chip: c }; if (y > G.trayTop) return null; }
+    const P = pencil();
+    if (near(P, 16)) return { what: 'pen' };
+    if (near(S.F2, 16)) return { what: 'F2' };
+    if (near(S.F1, 16)) return { what: 'F1' };
+    return S.quiz ? null : { what: 'pen', jump: true };
+  }
+  can.addEventListener('pointermove', (e) => {
+    if (!G) return; const [x, y] = at(e);
+    if (!drag) { const h = hit(x, y); can.style.cursor = h && !h.jump ? 'grab' : h ? 'crosshair' : 'default'; return; }
+    const w = toWorld(x, y);
+    if (drag.what === 'pen') { movePencilTo(w); }
+    else if (drag.what === 'F1' || drag.what === 'F2') {
+      const other = drag.what === 'F1' ? S.F2 : S.F1, q = elClampTack({ x: Math.max(-BOARD.w / 2 + 1, Math.min(BOARD.w / 2 - 1, w.x)), y: Math.max(-BOARD.h / 2 + 1, Math.min(BOARD.h / 2 - 1, w.y)) }, other, S.L, 0.98);
+      S[drag.what] = q; custom(); geomChanged(); sync();
+    } else if (drag.what === 'chip') { drag.chip.x = x - drag.dx; drag.chip.y = y - drag.dy; }
+    draw(); readouts();
+  });
+  can.addEventListener('pointerdown', (e) => {
+    if (!G) return; const [x, y] = at(e), h = hit(x, y); if (!h) return;
+    if (S.run) setRun(false);
+    drag = h; can.setPointerCapture(e.pointerId); can.style.cursor = 'grabbing';
+    if (h.what === 'chip') { drag.dx = x - h.chip.x; drag.dy = y - h.chip.y; S.pick = h.chip.i; }
+    if (h.what === 'pen') { const w = toWorld(x, y); movePencilTo(w); }
+    e.preventDefault(); draw(); readouts();
+  });
+  const up = (e) => {
+    if (!drag) return;
+    if (drag.what === 'chip') {
+      const c = drag.chip, cx = c.x + c.w / 2, cy = c.y + c.h / 2, tg = targets(); let best = null, bd = 34 * G.p;
+      for (const t of tg) { const d = Math.hypot(t.xy[0] - cx, t.xy[1] - cy); if (d < bd && !S.chips.some((o) => o.at === t.id)) { bd = d; best = t; } }
+      if (best) dropChip(c, best); S.pick = -1;
+    }
+    drag = null; can.style.cursor = 'grab'; drawAll(); sync();
+  };
+  can.addEventListener('pointerup', up); can.addEventListener('pointercancel', up);
+  can.addEventListener('keydown', (e) => {
+    if (S.quiz && (e.key === 'n' || e.key === 'N')) { const left = S.chips.filter((c) => !c.at); if (left.length) { const k = left.findIndex((c) => c.i === S.pick); S.pick = left[(k + 1) % left.length].i; S.msg = VDI18N.t('Picked "{name}": ← → choose a circle, Enter drops it.', { name: nm(chipText(S.chips[S.pick])) }); } drawAll(); e.preventDefault(); return; }
+    if (S.quiz && S.pick >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const n = targets().length; S.hot = (S.hot + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; draw(); e.preventDefault(); return; }
+    if (S.quiz && S.pick >= 0 && e.key === 'Enter') { dropChip(S.chips[S.pick], targets()[S.hot]); S.pick = -1; drawAll(); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (S.run) setRun(false);
+      const d = (e.shiftKey ? 0.5 : 3) * Math.PI / 180 * (e.key === 'ArrowLeft' ? 1 : -1);
+      if (!taut()) { S.free = null; breakStroke(); }
+      inkArc(S.ang, S.ang + d); S.ang += d; drawAll(); sync(); e.preventDefault();
+    }
+  });
+
+  /* Play: the pencil goes once around the center in 8 s, at a steady angle */
+  let last = performance.now(), lastRead = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (S.run) {
+      const da = Math.min(S.left, (reduce ? 4 : 1) * 2 * Math.PI / 8 * dt); inkArc(S.ang, S.ang + da); S.ang += da; S.left -= da;
+      if (S.left <= 1e-9) { S.left = 0; S.run = false; S.msg = S.quiz ? S.msg : VDI18N.t('Done: an ellipse with e = {e}. Move a tack or change the string, then draw another.', { e: f(E().e, 3) }); sync(); status(); }
+      draw(); if (now - lastRead > 120) { readouts(); lastRead = now; }
+    }
+    requestAnimationFrame(frame);
+  }
+  function resize() { dpr = window.devicePixelRatio || 1; const r = $('scene').getBoundingClientRect(); W = r.width; H = r.height; can.width = Math.round(W * dpr); can.height = Math.round(H * dpr); drawAll(); }
+  const retheme = () => { tokens(); drawAll(); };
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme); } catch (_) {}
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  VD.projector({ onChange: resize });
+  VD.fitStage();
+  if (window.VD && VD.describe) VD.describe(can, () => {
+    const el = E(), P = pencil(), o = [];
+    o.push(el.c < 0.01 ? VDI18N.t('Both tacks in one spot and a string {L} cm long: a circle of radius {a} cm.', { L: f(S.L), a: f(el.a) }) : VDI18N.t('Two tacks {s} cm apart and a string {L} cm long.', { s: f(2 * el.c), L: f(S.L) }));
+    o.push(VDI18N.t('Semimajor axis a = {a} cm, center to focus c = {c} cm.', { a: f(el.a, 2), c: f(el.c, 2) }));
+    if (!S.blind) o.push(VDI18N.t('Semiminor axis b = {b} cm, eccentricity e = {e}.', { b: f(el.b, 2), e: f(el.e, 3) }));
+    o.push(taut() ? VDI18N.t('The string is tight: d₁ = {a} cm, d₂ = {b} cm, together {s} cm.', { a: f(elDist(P, S.F1), 2), b: f(elDist(P, S.F2), 2), s: f(elDist(P, S.F1) + elDist(P, S.F2), 2) }) : 'The string is slack, so the pencil does not draw.');
+    o.push({ t: VDI18N.t('Drawn {n}% of the way around.', { n: Math.round(100 * covered()) }), live: !S.run });
+    if (S.quiz) o.push(VDI18N.t('{n} of {m} names placed.', { n: S.chips.filter((c) => c.at).length, m: S.chips.length }));
+    return o;
+  });
+  tokens(); new ResizeObserver(resize).observe($('scene'));
+  applyPreset('start'); resize();
+  window.__el = { S, E, applyPreset, drawAll, setRun, movePencilTo, targets, dropChip, newChips, chipKind, toWorld, scr: (P) => (G ? scr(P) : null) };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(retheme);
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>/* the shared control panel (demos/lib/vdpanel.js): the time controls in one group at the left of the strip */
+if (window.VD && VD.panel) VD.panel({ play: '#go', clock: '#clockNote' });</script>
+</body>
+</html>

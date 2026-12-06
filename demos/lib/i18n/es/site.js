@@ -1,7 +1,7 @@
 /* site in es: English key, translation (tools/i18n.cjs todo and merge; see demos/lib/i18n.md) */
 VDI18N.add('es', 'site', {
-"Impulse and Momentum":
-  "Impulso y momento",
+"Quantum Coin Toss":
+  "Volado cuántico",
 "See the recent changes to the site":
   "Ve los cambios recientes del sitio",
 "What’s new":
@@ -26,6 +26,8 @@ VDI18N.add('es', 'site', {
   "<span>Celular, laptop o proyector</span>",
 "<a><span>Teaching notes</span></a>":
   "<a><span>Notas para la enseñanza</span></a>",
+"<span>Quantum Coin Toss →</span>":
+  "<span>Volado cuántico →</span>",
 "Teaching with the site":
   "Enseñar con el sitio",
 "Projector mode and a QR code on every demo, so students follow on their phones":
@@ -178,6 +180,8 @@ VDI18N.add('es', 'site', {
   "Fuentes de energía",
 "How much uranium, gas, coal, food, battery, falling water or wind it takes to supply a given amount of energy: energy per kilogram across eight powers of ten.":
   "Cuánto uranio, gas, carbón, comida, batería, agua que cae o viento se necesita para suministrar una cantidad dada de energía: energía por kilogramo a lo largo de ocho potencias de diez.",
+"Impulse and Momentum":
+  "Impulso y momento",
 "Bounce a cart off a force sensor and show that the area under the force against time graph equals its change of momentum. Soft and stiff bumpers give the same impulse with very different forces.":
   "Haz rebotar un carrito contra un sensor de fuerza y muestra que el área bajo la gráfica de fuerza contra tiempo es igual a su cambio de momento. Las defensas suaves y las rígidas dan el mismo impulso con fuerzas muy distintas.",
 "Collisions and Momentum":
@@ -228,6 +232,10 @@ VDI18N.add('es', 'site', {
   "El experimento de Cavendish",
 "Swing two large lead spheres beside a torsion balance and watch a laser spot {#} m away creep a few centimeters as gravity twists the fiber; time the swing, find G, and weigh the Earth.":
   "Acerca dos esferas grandes de plomo a una balanza de torsión y observa cómo un punto láser a {#} m de distancia se desplaza unos centímetros mientras la gravedad tuerce la fibra; cronometra la oscilación, encuentra G y pesa la Tierra.",
+"Drawing an Ellipse":
+  "Cómo dibujar una elipse",
+"Push in two thumbtacks, tie a string between them and pull it tight with a pencil: the pencil draws an ellipse, because the two pieces of string always add to the same length. Move the tacks, change the string, put the Sun on one tack, and name the foci, axes, a, b, c and the eccentricity, or drag the names on yourself. Setups for a circle and the orbits of Earth, Mars, Mercury, Pluto and Halley's Comet.":
+  "Clava dos tachuelas, amarra un hilo entre ellas y ténsalo con un lápiz: el lápiz dibuja una elipse, porque los dos tramos del hilo siempre suman lo mismo. Mueve las tachuelas, cambia el hilo, pon el Sol en una tachuela y nombra los focos, los ejes, a, b, c y la excentricidad, o arrastra tú los nombres. Configuraciones para un círculo y las órbitas de la Tierra, Marte, Mercurio, Plutón y el cometa Halley.",
 "Kepler's Laws":
   "Leyes de Kepler",
 "Launch a planet by dragging its velocity arrow. Watch ellipses form, equal areas sweep out in equal times, and the orbit land on P² = a³/M with the real planets.":
@@ -610,8 +618,6 @@ VDI18N.add('es', 'site', {
   "Experimento de Franck–Hertz",
 "Sweep the accelerating voltage across a mercury tube and watch the collector current drop every {#} V, then mark the peaks and fit their spacing like in the lab. Switch to neon to see glowing layers march toward the cathode.":
   "Barre el voltaje de aceleración en un tubo de mercurio y observa cómo la corriente del colector cae cada {#} V; luego marca los picos y ajusta su espaciamiento como en el laboratorio. Cambia a neón para ver capas luminosas que avanzan hacia el cátodo.",
-"Quantum Coin Toss":
-  "Volado cuántico",
 "An ordinary coin beside a quantum coin in a superposition, then the spin of an atom on a Bloch sphere and Stern–Gerlach magnets in a row. Measure many and compare the counts with |amplitude|².":
   "Una moneda ordinaria junto a una moneda cuántica en superposición, luego el espín de un átomo en una esfera de Bloch e imanes de Stern–Gerlach en fila. Mide muchas y compara los conteos con |amplitud|².",
 "Condensates: Interference and Vortices":
@@ -884,6 +890,8 @@ VDI18N.add('es', 'site', {
   "<a>Integrales, series y cambio <span>{#}</span></a>",
 "<a>Space, vectors and fields <span>{#}</span></a>":
   "<a>Espacio, vectores y campos <span>{#}</span></a>",
+"<a>Geometry and conic sections <span>{#}</span></a>":
+  "<a>Geometría y secciones cónicas <span>{#}</span></a>",
 "<a>Probability and data <span>{#}</span></a>":
   "<a>Probabilidad y datos <span>{#}</span></a>",
 "<a>Statistical inference <span>{#}</span></a>":
@@ -2362,6 +2370,10 @@ VDI18N.add('es', 'site', {
   "<a>Equivalencia y pruebas de la gravedad</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: Gravity or Acceleration?<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: ¿Gravedad o aceleración?<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"<a>Drawing an Ellipse</a>":
+  "<a>Cómo dibujar una elipse</a>",
+"<a>Open demo</a>":
+  "<a>Abrir demo</a>",
 "<a>Lagrange Points</a>":
   "<a>Puntos de Lagrange</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet {#}: Orbits Near the Lagrange Points<span>{#} min · algebra</span></a> <a>Worksheet {#}: Lagrange Points: Trojan Asteroids and Parking Spots in Space (Astro {#})<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -2516,8 +2528,8 @@ VDI18N.add('es', 'site', {
   "<span>{#} al {#} de dic.</span>",
 "Required":
   "Obligatorio",
-"<a>Open demo</a> <a>Worksheet: The Sky and the Celestial Sphere<span>{#} min · algebra</span></a>":
-  "<a>Abrir demo</a> <a>Hoja de trabajo: El cielo y la esfera celeste<span>{#} min · álgebra</span></a>",
+"<a>Open demo</a> <a>Worksheet: How Big Is the Solar System?<span>{#} min · algebra</span></a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar?<span>{#} min · álgebra</span></a>",
 "Supplementary":
   "Complementario",
 "<span>{#} demos and {#} worksheets, not handed in</span>":
@@ -2526,10 +2538,10 @@ VDI18N.add('es', 'site', {
   "Las clases de esta semana",
 "Day {#}, the sky and the celestial sphere: powers of ten, light as a ruler, a scale model of the solar system, the celestial sphere and circumpolar stars. Day {#}, the Sun and the Moon: seasons from the tilt, the noon Sun through the year, the phases of the Moon, angular size and eclipses.":
   "Día {#}, el cielo y la esfera celeste: potencias de diez, la luz como regla, un modelo a escala del sistema solar, la esfera celeste y las estrellas circumpolares. Día {#}, el Sol y la Luna: las estaciones por la inclinación, el Sol del mediodía a lo largo del año, las fases de la Luna, el tamaño angular y los eclipses.",
-"More with The Sky and the Celestial Sphere: <a>Start here</a> <span>({#} min)</span> · <a>Worksheet {#}: Constellations in 3D</a> · <a>Notes</a>":
-  "Más con El cielo y la esfera celeste: <a>Empieza aquí</a> <span>({#} min)</span> · <a>Hoja de trabajo {#}: Constelaciones en 3D</a> · <a>Notas</a>",
-"<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: How Big Is the Solar System?<span>{#} min · algebra</span></a> <a>Notes</a>":
-  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar?<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"More with Units, Scales and Estimates: <a>Start here</a> <span>({#} min)</span> · <a>Notes</a>":
+  "Más con Unidades, escalas y estimaciones: <a>Empieza aquí</a> <span>({#} min)</span> · <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet {#}: The Sky and the Celestial Sphere<span>{#} min · algebra</span></a> <a>Worksheet {#}: Constellations in 3D<span>{#} min · algebra</span></a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo {#}: El cielo y la esfera celeste<span>{#} min · álgebra</span></a> <a>Hoja de trabajo {#}: Constelaciones en 3D<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet {#}: Why We Have Seasons<span>{#} min · algebra</span></a> <a>Worksheet {#}: Sidereal Days, Solar Days and Sundials<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo {#}: Por qué tenemos estaciones<span>{#} min · álgebra</span></a> <a>Hoja de trabajo {#}: Días sidéreos, días solares y relojes de sol<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: Phases of the Moon and Eclipse Seasons<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -2582,8 +2594,8 @@ VDI18N.add('es', 'site', {
   "Examen {#} · Unidad {#}: El cielo, la gravedad y la luz",
 "<span>Test review</span><span>Wed Jan {#}</span>":
   "<span>Repaso para el examen</span><span>Mié {#} de ene.</span>",
-"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
-  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
 "Week {#} · Unit {#}, Days {#} and {#}: Forming planets, their temperatures and habitable zones":
   "Semana {#} · Unidad {#}, días {#} y {#}: La formación de los planetas, sus temperaturas y las zonas habitables",
 "<span>Jan {#} to {#}, after Test {#}</span>":
@@ -3990,8 +4002,8 @@ VDI18N.add('es', 'site', {
   "<span>Capítulo {#}</span> Órbitas y gravedad <span>{#} secciones · {#} demos</span>",
 "<span>{#}</span><span>The Laws of Planetary Motion</span>":
   "<span>{#}</span><span>Las leyes del movimiento planetario</span>",
-"<a>Kepler's Laws</a> · <a>Worksheet: Kepler's Laws from Earth to Pluto (Astro {#})</a> · <a>Worksheet: Kepler's Third Law</a>":
-  "<a>Leyes de Kepler</a> · <a>Hoja de trabajo: Las leyes de Kepler de la Tierra a Plutón (Astro {#})</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Worksheet: Kepler's Laws from Earth to Pluto (Astro {#})</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Hoja de trabajo: Las leyes de Kepler de la Tierra a Plutón (Astro {#})</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
 "<span>{#}</span><span>Newton’s Great Synthesis</span>":
   "<span>{#}</span><span>La gran síntesis de Newton</span>",
 "<a>Forces and Friction</a> · <a>Rotation and Torque</a>":
@@ -4720,8 +4732,8 @@ VDI18N.add('es', 'site', {
   "<a>El experimento de Cavendish</a> · <a>Laboratorio de la fuerza del inverso del cuadrado</a> · <a>Gravedad cerca de la Tierra</a> · <a>Hoja de trabajo: Medir G</a> · <a>Hoja de trabajo: Cómo cambia g con la altura y la latitud</a>",
 "<span>{#}</span><span>Satellites and Kepler’s Laws: An Argument for Simplicity</span>":
   "<span>{#}</span><span>Satélites y leyes de Kepler: un argumento a favor de la simplicidad</span>",
-"<a>Kepler's Laws</a> · <a>Worksheet: Kepler's Third Law</a>":
-  "<a>Leyes de Kepler</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
 "<span>Chapter {#}</span> Work, Energy, and Energy Resources <span>{#} sections · {#} demos</span>":
   "<span>Capítulo {#}</span> Trabajo, energía y recursos energéticos <span>{#} secciones · {#} demos</span>",
 "<span>{#}</span><span>Work: The Scientific Definition</span>":
@@ -6020,8 +6032,8 @@ VDI18N.add('es', 'site', {
   "<span>{#}:{#}</span><span>Área y longitud de arco en coordenadas polares</span><span><a>Curvas y movimiento</a></span>",
 "<span>{#}:{#}</span><span>Conic Sections</span>":
   "<span>{#}:{#}</span><span>Secciones cónicas</span>",
-"<a>Curves and Motion</a> · <a>Kepler's Laws</a> · <a>Worksheet: Kepler's Third Law</a>":
-  "<a>Curvas y movimiento</a> · <a>Leyes de Kepler</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Curves and Motion</a> · <a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Curvas y movimiento</a> · <a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
 "Volume {#}: Vectors, several variables, multiple integrals and vector calculus":
   "Volumen {#}: vectores, varias variables, integrales múltiples y cálculo vectorial",
 "<span>Chapter {#}</span> Vectors in Space <span>{#} sections · {#} demos</span>":
@@ -6884,6 +6896,8 @@ VDI18N.add('es', 'site', {
   "<a>Integrales, series y cambio</a>",
 "<a>Space, vectors and fields</a>":
   "<a>Espacio, vectores y campos</a>",
+"<a>Geometry and conic sections</a>":
+  "<a>Geometría y secciones cónicas</a>",
 "<a>Probability and data</a>":
   "<a>Probabilidad y datos</a>",
 "<a>Statistical inference</a>":
@@ -6960,6 +6974,14 @@ VDI18N.add('es', 'site', {
   "<b>Antes de la hoja de trabajo:</b> Raíces cuadradas y potencias de diez; qué es la luminosidad de una estrella; leer una gráfica de línea recta",
 "<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: Habitable Zones and the Drake Equation<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: Zonas habitables y la ecuación de Drake<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"Geometry and conic sections · Virtual Physics Demos":
+  "Geometría y secciones cónicas · Demos virtuales de física",
+"Geometry and conic sections":
+  "Geometría y secciones cónicas",
+"Draw an ellipse with two thumbtacks and a string, and name its foci, axes and eccentricity.":
+  "Dibuja una elipse con dos tachuelas y un hilo, y nombra sus focos, sus ejes y su excentricidad.",
+"Geometry and conic sections demos":
+  "Demos de geometría y secciones cónicas",
 "Gravitation and orbits · Virtual Physics Demos":
   "Gravitación y órbitas · Demos virtuales de física",
 "Newton's gravity, Kepler's laws, tides and orbital resonance.":
@@ -6976,6 +6998,8 @@ VDI18N.add('es', 'site', {
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo {#}: Cómo cambia g con la altura y la latitud<span>{#} min · álgebra</span></a> <a>Hoja de trabajo {#}: La gravedad del suelo a la órbita (Astro {#})<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "<b>Before the worksheet:</b> Newton's law of gravitation; torque; torsion pendulum period; small angle approximation":
   "<b>Antes de la hoja de trabajo:</b> Ley de la gravitación de Newton; torque; periodo del péndulo de torsión; aproximación de ángulos pequeños",
+"Also under <a>Geometry and conic sections</a>":
+  "También en <a>Geometría y secciones cónicas</a>",
 "<b>Before the worksheets:</b> {#}. Newton's law of gravitation; ellipses and orbits; angular momentum; fitting a line · {#}. Ellipses, perihelion and aphelion; Kepler's three laws; graphing a slope":
   "<b>Antes de las hojas de trabajo:</b> {#}. Ley de gravitación de Newton; elipses y órbitas; momento angular; ajuste de una recta · {#}. Elipses, perihelio y afelio; las tres leyes de Kepler; pendiente de una gráfica",
 "<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet {#}: Kepler's Third Law<span>{#} min · algebra</span></a> <a>Worksheet {#}: Kepler's Laws from Earth to Pluto (Astro {#})<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -7098,12 +7122,12 @@ VDI18N.add('es', 'site', {
   "<span>OpenStax Vol. {#} · Cap. {#}, {#}–{#}, {#}–{#}, {#}, {#} · Vol. {#} · Cap. {#} · Vol. {#} · Cap. {#}</span>",
 "Integrals, series and change demos":
   "Demos de integrales, series y cambio",
-"<a>Open demo</a> <a>Worksheet: How Fast Do Riemann Sums Converge?</a> <a>Notes</a>":
-  "<a>Abrir demo</a> <a>Hoja de trabajo: ¿Qué tan rápido convergen las sumas de Riemann?</a> <a>Notas</a>",
-"<a>Open demo</a> <a>Worksheet: The Small Angle Approximation: How Small Is Small?</a> <a>Notes</a>":
-  "<a>Abrir demo</a> <a>Hoja de trabajo: La aproximación de ángulo pequeño: ¿qué tan pequeño es pequeño?</a> <a>Notas</a>",
-"<a>Open demo</a> <a>Worksheet: Slope Fields: Cooling Tea and a Growing Culture</a> <a>Notes</a>":
-  "<a>Abrir demo</a> <a>Hoja de trabajo: Campos de pendientes: té que se enfría y un cultivo que crece</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: How Fast Do Riemann Sums Converge?</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: ¿Qué tan rápido convergen las sumas de Riemann?</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: The Small Angle Approximation: How Small Is Small?</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: La aproximación de ángulo pequeño: ¿qué tan pequeño es pequeño?</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: Slope Fields: Cooling Tea and a Growing Culture</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: Campos de pendientes: té que se enfría y un cultivo que crece</a> <a>Notas</a>",
 "<b>Before the worksheet:</b> Simple harmonic motion; conservation of energy; slopes on log scale graphs":
   "<b>Antes de la hoja de trabajo:</b> Movimiento armónico simple; conservación de la energía; pendientes en gráficas logarítmicas",
 "<a>Open demo</a> <a>Worksheet: How Good Is a Computed Motion?<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -7506,8 +7530,8 @@ VDI18N.add('es', 'site', {
   "Demos de espacio, vectores y campos",
 "<b>Before the worksheet:</b> Vectors and components; work as force times displacement; partial derivatives; integrals along a parameter":
   "<b>Antes de la hoja de trabajo:</b> Vectores y componentes; el trabajo como fuerza por desplazamiento; derivadas parciales; integrales a lo largo de un parámetro",
-"<a>Open demo</a> <a>Worksheet: Work Along Different Paths<span>{#} min · calculus</span></a> <a>Notes</a>":
-  "<a>Abrir demo</a> <a>Hoja de trabajo: Trabajo por distintas trayectorias<span>{#} min · cálculo</span></a> <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: Work Along Different Paths<span>{#} min · calculus</span></a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: Trabajo por distintas trayectorias<span>{#} min · cálculo</span></a> <a>Notas</a>",
 "Stars · Virtual Physics Demos":
   "Estrellas · Demos virtuales de física",
 "The Sun inside and out, starlight and magnitudes, spectral classes, the HR diagram, binary stars, the gas between the stars, star birth, inside a star, white dwarfs, neutron stars and black holes.":
@@ -7600,6 +7624,28 @@ VDI18N.add('es', 'site', {
   "{n} demos tienen una actividad así.",
 "No demo has that combination. A Start here needs no math; try Any.":
   "Ninguna demo tiene esa combinación. Un Empieza aquí no necesita matemáticas; prueba Cualquiera.",
+"<a>Open demo</a> <a>Worksheet: The Sky and the Celestial Sphere<span>{#} min · algebra</span></a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: El cielo y la esfera celeste<span>{#} min · álgebra</span></a>",
+"More with The Sky and the Celestial Sphere: <a>Start here</a> <span>({#} min)</span> · <a>Worksheet {#}: Constellations in 3D</a> · <a>Notes</a>":
+  "Más con El cielo y la esfera celeste: <a>Empieza aquí</a> <span>({#} min)</span> · <a>Hoja de trabajo {#}: Constelaciones en 3D</a> · <a>Notas</a>",
+"<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: How Big Is the Solar System?<span>{#} min · algebra</span></a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar?<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
+"<a>Kepler's Laws</a> · <a>Worksheet: Kepler's Laws from Earth to Pluto (Astro {#})</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Leyes de Kepler</a> · <a>Hoja de trabajo: Las leyes de Kepler de la Tierra a Plutón (Astro {#})</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Kepler's Laws</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Leyes de Kepler</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Curves and Motion</a> · <a>Kepler's Laws</a> · <a>Worksheet: Kepler's Third Law</a>":
+  "<a>Curvas y movimiento</a> · <a>Leyes de Kepler</a> · <a>Hoja de trabajo: Tercera ley de Kepler</a>",
+"<a>Open demo</a> <a>Worksheet: How Fast Do Riemann Sums Converge?</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: ¿Qué tan rápido convergen las sumas de Riemann?</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Worksheet: The Small Angle Approximation: How Small Is Small?</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: La aproximación de ángulo pequeño: ¿qué tan pequeño es pequeño?</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Worksheet: Slope Fields: Cooling Tea and a Growing Culture</a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: Campos de pendientes: té que se enfría y un cultivo que crece</a> <a>Notas</a>",
+"<a>Open demo</a> <a>Worksheet: Work Along Different Paths<span>{#} min · calculus</span></a> <a>Notes</a>":
+  "<a>Abrir demo</a> <a>Hoja de trabajo: Trabajo por distintas trayectorias<span>{#} min · cálculo</span></a> <a>Notas</a>",
 "<span>Terminal Velocity →</span>":
   "<span>Velocidad terminal →</span>",
 "<span>{#} more demos and {#} worksheets, not handed in</span>":
@@ -7764,8 +7810,6 @@ VDI18N.add('es', 'site', {
   "<a>Abrir demo</a> <a>Hoja de trabajo: Cómo describir un conjunto de datos: centro, dispersión y una medición mala</a>",
 "<a>Open demo</a> <a>Worksheet: Dice and Cards: Predict, Simulate, Compare</a>":
   "<a>Abrir demo</a> <a>Hoja de trabajo: Dados y cartas: predice, simula, compara</a>",
-"<a>Open demo</a>":
-  "<a>Abrir demo</a>",
 "<a>Open demo</a> <a>Worksheet {#}: How You Sample Matters</a> <a>Worksheet {#}: The Central Limit Theorem</a>":
   "<a>Abrir demo</a> <a>Hoja de trabajo {#}: Importa cómo muestreas</a> <a>Hoja de trabajo {#}: El teorema del límite central</a>",
 "<a>Open demo</a> <a>Worksheet: What {#} % Confident Means</a>":

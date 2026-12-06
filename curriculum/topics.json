@@ -74,6 +74,7 @@
       "gravity-near-earth",
       "force-lab",
       "cavendish",
+      "ellipse",
       "kepler-orbits",
       "tides",
       "lagrange-points",
@@ -511,6 +512,14 @@
       "surfaces-and-gradients",
       "multiple-integrals",
       "vector-fields"
+     ]
+    },
+    {
+     "id": "geometry-conics",
+     "title": "Geometry and conic sections",
+     "blurb": "Draw an ellipse with two thumbtacks and a string, and name its foci, axes and eccentricity.",
+     "demos": [
+      "ellipse"
      ]
     },
     {

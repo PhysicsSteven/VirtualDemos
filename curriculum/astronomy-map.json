@@ -164,7 +164,8 @@
      "sec": "3.1",
      "title": "The Laws of Planetary Motion",
      "demos": [
-      "kepler-orbits"
+      "kepler-orbits",
+      "ellipse"
      ],
      "worksheets": [
       "intro-kepler",

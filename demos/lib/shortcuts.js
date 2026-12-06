@@ -16,6 +16,11 @@ window.VD_SHORTCUTS = {
     [", .", "Turn the 3D view", "on the picture"]
   ],
   "active-galaxies": [],
+  "ellipse": [
+    ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the picture"],
+    ["N", "Label it yourself: pick the next name", "on the picture"],
+    ["← → Enter", "Label it yourself: choose a circle for the picked name, then drop it", "on the picture"]
+  ],
   "nerve-signals": [
     ["A B", "Pick recording electrode A or B (Axon)", "on the picture"],
     ["← →", "Move the picked electrode along the axon", "on the picture"],

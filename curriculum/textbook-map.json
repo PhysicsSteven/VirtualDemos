@@ -2136,6 +2136,7 @@
             }
           ],
           "demos": [
+            "ellipse",
             "lagrange-points",
             "exoplanets",
             "planet-temperatures",
@@ -2243,6 +2244,7 @@
           "demos": [
             "retrograde-motion",
             "kepler-orbits",
+            "ellipse",
             "gravity-near-earth"
           ],
           "dates": "Dec 9 to 14",
@@ -9507,6 +9509,21 @@
       ],
       "title": "Kepler's Laws",
       "url": "demos/kepler-orbits.html"
+    },
+    {
+      "demo": "ellipse",
+      "course": [
+        "astro-2203",
+        "astro"
+      ],
+      "sections": [],
+      "role": "demo",
+      "beyond_book": true,
+      "status": "usable",
+      "note": "New 2026-12-06 (Claude, Steve asked for a thumbtack and string ellipse demo): two tacks (foci), a string of length 2a and a pencil that draws only when the string is tight, so d1 + d2 = 2a everywhere; names the foci, center, vertices, axes, a, b, c and e, the a, b, c triangle, perihelion and aphelion with the Sun on one tack, and a Label it yourself mode. Setups: a 3, 4, 5 ellipse, a circle, Earth, Mars, Mercury, Pluto and Halley. Astro 2203 Week 2 beside Kepler's Laws (supplementary); also Mathematics, Geometry and conic sections. No worksheet (Steve has not asked for one).",
+      "title": "Drawing an Ellipse",
+      "url": "demos/ellipse.html",
+      "handouts": []
     },
     {
       "demo": "kundts-tube",

@@ -430,7 +430,8 @@
      "sec": "6.6",
      "title": "Satellites and Kepler’s Laws: An Argument for Simplicity",
      "demos": [
-      "kepler-orbits"
+      "kepler-orbits",
+      "ellipse"
      ],
      "worksheets": [
       "kepler-orbits"

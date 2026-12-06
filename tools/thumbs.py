@@ -55,6 +55,7 @@ OVERRIDES = {
     "life-in-the-universe": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__life.setMode('drake'); window.__life.applyPreset('ex1m'); window.__life.setRun(true);"},
     "force-lab": {"wait": 800, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__fl.applyPreset('c1');"},
     "granular-flow": {"wait": 600, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__gf.applyPreset('drum3'); window.__gf.runTo(16);"},
+    "ellipse": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; const E = window.__el; E.S.lens = true; E.movePencilTo({x: 12, y: 13}); for (let i = 0; i < 228; i++) E.movePencilTo(E.toWorld ? {x: 30 * Math.cos(i / 31.8), y: 30 * Math.sin(i / 31.8)} : {x: 0, y: 0}); E.drawAll();"},
     "galton-board": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__gb.S.fast = true; window.__gb.drop(400); window.__gb.S.fast = false; window.__gb.drawAll();"},
     "millikan": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__mk.applyPreset('rise'); window.__mk.step(6); window.__mk.drawAll();"},
     "rotating-frames": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__rf.applyPreset('rider'); window.__rf.S.force = false; window.__rf.run(1.0);"},

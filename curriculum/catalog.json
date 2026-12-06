@@ -2417,6 +2417,19 @@
       "within groups",
       "test of two variances"
      ]
+    },
+    {
+     "demo": "ellipse",
+     "title": "Drawing an Ellipse",
+     "desc": "Push in two thumbtacks, tie a string between them and pull it tight with a pencil: the pencil draws an ellipse, because the two pieces of string always add to the same length. Move the tacks, change the string, put the Sun on one tack, and name the foci, axes, a, b, c and the eccentricity, or drag the names on yourself. Setups for a circle and the orbits of Earth, Mars, Mercury, Pluto and Halley's Comet.",
+     "tags": [
+      "ellipse",
+      "foci",
+      "eccentricity",
+      "conic sections",
+      "Kepler's first law",
+      "perihelion and aphelion"
+     ]
     }
    ]
   }
