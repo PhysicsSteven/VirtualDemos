@@ -146,6 +146,8 @@ VDI18N.add('es', 'demo/charged-particles', {
   "<a>Hoja de trabajo {#}: Poder de frenado y alcance (Física Médica)</a>",
 "<a>Worksheet {#}: The Bragg Peak and Slabs (Medical Physics)</a>":
   "<a>Hoja de trabajo {#}: El pico de Bragg y las placas (Física Médica)</a>",
+"<span>Show fewer</span>":
+  "<span>Ver menos</span>",
 "Proton {#} MeV":
   "Protón {#} MeV",
 "Bone in the way":
@@ -250,6 +252,8 @@ VDI18N.add('es', 'demo/charged-particles', {
   "dosis (%)",
 "σ ends (cm)":
   "σ finales (cm)",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
 "kinetic energy T (MeV), proton":
   "energía cinética T (MeV), protón",
 "mass stopping power S/ρ (MeV cm²/g)":
@@ -284,8 +288,12 @@ VDI18N.add('es', 'demo/charged-particles', {
   "ajuste a PSTAR de {#} a {#} MeV: R = {#} × {#}⁻³ E^{#}",
 "NIST PSTAR at this energy":
   "NIST PSTAR a esta energía",
+"Zoomed in: the tank now reaches {len}":
+  "Acercamiento: el tanque ahora llega a {len}",
 "Protons of {#} MeV, the lowest energy of a typical proton therapy machine: PSTAR range {#} mm. The peak is higher compared with the entrance than at {#} MeV, since there is less straggling and fewer nuclear losses.":
   "Protones de {#} MeV, la energía más baja de una máquina típica de protonterapia: alcance PSTAR {#} mm. El pico es más alto respecto a la entrada que a {#} MeV, ya que hay menos fluctuación y menos pérdidas nucleares.",
+"Zoomed out: the tank now reaches {len}":
+  "Alejamiento: el tanque ahora llega a {len}",
 "Protons of {#} MeV, the top of a compact therapy cyclotron: PSTAR range {#} mm. Range straggling is about {#} % of the range, so this peak is the widest; about a quarter of the protons are lost to nuclear reactions on the way.":
   "Protones de {#} MeV, el máximo de un ciclotrón compacto de terapia: alcance PSTAR {#} mm. La fluctuación del alcance es de alrededor de {#} % del alcance, así que este pico es el más ancho; cerca de una cuarta parte de los protones se pierde por reacciones nucleares en el camino.",
 "Compact bone (ICRU), {#} cm":
@@ -366,8 +374,6 @@ VDI18N.add('es', 'demo/charged-particles', {
   "Agua después",
 "Carried away (neutrons, gammas)":
   "Se lleva fuera (neutrones, gammas)",
-"A slim patient: {#} mm of skin, {#} cm of fat and {#} cm of muscle, then water for the organs beyond. The {#} MeV peak sits at {#} cm, {#} cm past the muscle. Compare the Large patient setup.":
-  "Un paciente delgado: {#} mm de piel, {#} cm de grasa y {#} cm de músculo, y luego agua para los órganos que siguen. El pico de {#} MeV queda a {#} cm, {#} cm después del músculo. Compáralo con la configuración Paciente corpulento.",
 "The beam first crosses these body layers.":
   "El haz cruza primero estas capas del cuerpo.",
 "Skin, {#} mm":
@@ -376,6 +382,10 @@ VDI18N.add('es', 'demo/charged-particles', {
   "Grasa, {#} cm",
 "Muscle, {#} cm":
   "Músculo, {#} cm",
+"Bone, {#} mm":
+  "Hueso, {#} mm",
+"A slim patient: {#} mm of skin, {#} cm of fat and {#} cm of muscle, then water for the organs beyond. The {#} MeV peak sits at {#} cm, {#} cm past the muscle. Compare the Large patient setup.":
+  "Un paciente delgado: {#} mm de piel, {#} cm de grasa y {#} cm de músculo, y luego agua para los órganos que siguen. El pico de {#} MeV queda a {#} cm, {#} cm después del músculo. Compáralo con la configuración Paciente corpulento.",
 "The same anatomy with {#} cm of fat instead of {#} cm. Fat stops protons a little less than water per centimeter ({#} times at {#} MeV), so the peak moves {#} cm deeper, to {#} cm; but the organs are now {#} cm deeper, so the peak falls only {#} cm past the muscle. To reach the same organ as in the slim patient the beam needs about {#} MeV (from the CSDA ranges; try it with the energy slider).":
   "La misma anatomía con {#} cm de grasa en lugar de {#} cm. La grasa frena los protones un poco menos que el agua por centímetro ({#} veces a {#} MeV), así que el pico se mueve {#} cm más adentro, a {#} cm; pero los órganos ahora están {#} cm más adentro, así que el pico cae solo {#} cm después del músculo. Para llegar al mismo órgano que en el paciente delgado, el haz necesita unos {#} MeV (de los alcances CSDA; pruébalo con el control de energía).",
 "Brain, {#} cm":
@@ -398,6 +408,10 @@ VDI18N.add('es', 'demo/charged-particles', {
   "Ion de carbono {#}, {#} MeV",
 "With straggling and nuclear reactions off, every proton loses exactly the mean energy and the curve is the stopping power at the residual range: it rises without limit at the end. Straggling is what gives the real peak its finite height and width.":
   "Con la fluctuación y las reacciones nucleares desactivadas, cada protón pierde exactamente la energía media y la curva es el poder de frenado en el alcance residual: crece sin límite al final. La fluctuación es lo que da al pico real su altura y su ancho finitos.",
+"Range straggling is off.":
+  "La dispersión del alcance está desactivada.",
+"Nuclear reactions are off.":
+  "Las reacciones nucleares están desactivadas.",
 "Mass stopping power against energy on log scales. Above about {#} MeV it falls nearly as {#}/β², then levels off and slowly rises as the particle becomes relativistic. Choose a material to compare; the energy slider moves the marker.":
   "Poder de frenado másico en función de la energía en escalas logarítmicas. Por encima de unos {#} MeV baja casi como {#}/β², luego se nivela y sube lentamente a medida que la partícula se vuelve relativista. Elige un material para comparar; el control de energía mueve el marcador.",
 "CSDA range against energy on log scales, with the NIST PSTAR ranges for protons in water and the Bragg–Kleeman power law R = αE^p fitted to the PSTAR values from {#} to {#} MeV.":
@@ -482,14 +496,8 @@ VDI18N.add('es', 'demo/charged-particles', {
   "A esa energía el poder de frenado másico es {#} MeV cm²/g.",
 "The beam first crosses a slab.":
   "El haz cruza primero una placa.",
-"Bone, {#} mm":
-  "Hueso, {#} mm",
 "A carbon {#} ion beam of {#} MeV enters the water tank from the left.":
   "Un haz de iones de carbono {#} de {#} MeV entra al tanque de agua por la izquierda.",
-"Range straggling is off.":
-  "La dispersión del alcance está desactivada.",
-"Nuclear reactions are off.":
-  "Las reacciones nucleares están desactivadas.",
 "Fat, {#} mm":
   "Grasa, {#} mm",
 "Muscle, {#} mm":
@@ -518,6 +526,8 @@ VDI18N.add('es', 'demo/charged-particles', {
   "boquilla: haz de partículas alfa",
 "nozzle: carbon {#} ion beam":
   "boquilla: haz de iones de carbono {#}",
+"Depth on the rule; tracks stretched sideways ×{#}; the {#} cm chamber drawn smaller.":
+  "Profundidad en la regla; trazas estiradas hacia los lados ×{#}; la cámara de {#} cm dibujada más pequeña.",
 "Depth on the rule; tracks stretched sideways ×{#}; the {#} cm chamber to the rule's scale.":
   "Profundidad en la regla; trazas estiradas hacia los lados ×{#}; la cámara de {#} cm a la escala de la regla.",
 "Describe the picture":

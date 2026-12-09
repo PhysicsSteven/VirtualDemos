@@ -300,7 +300,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     range: { p: 'proton', e: 100, sp: 0, slab: 'none', t: 2, z: 7, view: 'range', hint: 'CSDA range against energy on log scales, with the NIST PSTAR ranges for protons in water and the Bragg–Kleeman power law R = αE^p fitted to the PSTAR values from 70 to 230 MeV.' },
   };
   const S = { preset: 'p150', p: 'proton', e: 150, sp: 0, slab: 'none', t: 2, z: 15, view: 'beam', str: true, nuc: true, wide: false, elec: false, pstar: true, mat: 'water',
-    run: false, blind: false, tracks: [], ends: [], absorbed: 0, n: 0, bins: null, binDz: 0, zmax: 20, D: null, acc: 0,
+    run: false, blind: false, tracks: [], ends: [], absorbed: 0, n: 0, bins: null, binDz: 0, zmax: 20, zv: 20, zvT: 0, zoom: null, D: null, acc: 0,
     body: CHEST.map((l) => Object.assign({}, l)), edges: [0], layAcc: null, budget: [], ver: 0, gen: 0 };
   const can = $('can'), plot = $('plot'), pctx = plot.getContext('2d');
   let lastOut = 0, outN = 0, ctx = can.getContext('2d'), W = 0, H = 0, PW = 0, PH = 0, dpr = 1, T = null, seed = 12345;
@@ -339,6 +339,24 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     S.edges = layerEdges(o.layers); S.layAcc = new Float64Array(S.edges.length); S.budget = o.layers.length ? layerBudget(V, o, S.zmax) : [];
     S.sxz = []; for (let i = 0; i <= 60; i++) { const z = i / 60 * S.zmax; S.sxz.push(V.sigmaX(o, Math.max(0, z - wSlabShift(o)))); }
     $('sZ').max = String(S.zmax); $('sZ').step = String(S.zmax > 4 ? 0.01 : S.zmax > 0.4 ? 0.001 : 0.0001); if (S.z > S.zmax) S.z = S.zmax;
+    /* The picture's depth span S.zv (Steve 2026-12-09): the model is worked out to S.zmax, just past the end of the range, but the
+       tank, the rule and the graph show 1, 2 or 5 × 10ⁿ, so the peak moves deeper across the picture as the energy rises, and when
+       it would run off the end the view zooms out (or back in) in under a second, with a note saying so, instead of the scale
+       changing silently under a peak that stayed put. Reduce motion jumps straight to the new span. */
+    const tgt = viewSpan(S.zmax);
+    if (S.zvT && tgt !== S.zvT && !still()) S.zoom = { t0: performance.now(), out: tgt > S.zvT, to: tgt };
+    if (!S.zvT || still()) S.zv = tgt; S.zvT = tgt;
+  }
+  const viewSpan = (z) => { const m = Math.pow(10, Math.floor(Math.log10(z) + 1e-9)); return +([1, 2, 5, 10].map((k) => k * m).find((v) => v >= z * (1 - 1e-9))).toPrecision(6); };
+  const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* the zoom note, top right of the tank: fades out over its last second */
+  function zoomNote(c, x, y, mid) {
+    const z = S.zoom; if (!z || !window.VDI18N) return; const age = (performance.now() - z.t0) / 1000; if (age > 3.2) return;
+    const p = proj(), v = z.to, len = v >= 1 ? `${+v.toPrecision(3)} cm` : v >= 0.1 ? `${+(v * 10).toPrecision(3)} mm` : `${+(v * 1e4).toPrecision(3)} μm`;
+    const txt = z.out ? VDI18N.t('Zoomed out: the tank now reaches {len}', { len }) : VDI18N.t('Zoomed in: the tank now reaches {len}', { len });
+    VDI18N.raw(() => { c.save(); c.globalAlpha = Math.min(1, 3.2 - age); c.font = `600 ${11 * p}px ${T.ui}`; const w = c.measureText(txt).width; if (mid) x += w / 2 + 4 * p;
+      c.fillStyle = T.surface; c.beginPath(); c.roundRect(x - w - 10 * p, y - 10 * p, w + 12 * p, 20 * p, 5 * p); c.fill(); c.strokeStyle = T.det; c.lineWidth = 1.2 * p; c.stroke();
+      c.fillStyle = T.ink; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(txt, x - 4 * p, y + 0.5); c.restore(); });
   }
   /* the slab's thickness less its water equivalent: depth z in the tank lies this far short in water */
   function wSlabShift(o) { let t = 0, w = 0; for (const l of o.layers) { t += l.t; w += V.wet(l.t, l.m, o.T, o.p); } return t - w; }
@@ -372,9 +390,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
      to its own canvas once; all are redrawn only when the oldest 100 go or the scale changes), then the chamber, labels and meter. */
   const BG = { cv: document.createElement('canvas'), key: '' }, TRK = { cv: document.createElement('canvas'), key: '', done: 0 };
   function drawTank() {
-    const G = window.VDGear, d = dark(), b = tankBox(), p = b.p, sx = (b.x1 - b.x0) / S.zmax, cy = (b.y0 + b.y1) / 2, ky = sx * (S.wide ? 5 : 1), lay = layers();
+    const G = window.VDGear, d = dark(), b = tankBox(), p = b.p, sx = (b.x1 - b.x0) / S.zv, cy = (b.y0 + b.y1) / 2, ky = sx * (S.wide ? 5 : 1), lay = layers();
     const wall = 5 * p, lip = 12 * p, top = b.y0 - lip;
-    const size = [can.width, can.height, dpr, W, H, d, p, b.x0, b.x1, b.y0, b.y1, S.zmax, T.canvas, T.water, T.muted, T.ink].join();
+    const size = [can.width, can.height, dpr, W, H, d, p, b.x0, b.x1, b.y0, b.y1, S.zv, T.canvas, T.water, T.muted, T.ink].join();
     const bgKey = [size, S.ver, S.wide, JSON.stringify(lay), S.slab].join('|');
     if (bgKey !== BG.key) { BG.key = bgKey; BG.cv.width = can.width; BG.cv.height = can.height; const keep = ctx; ctx = BG.cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       try { tankBackground(G, d, b, p, sx, cy, ky, lay, wall, lip, top); } finally { ctx = keep; } }
@@ -415,13 +433,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     G.label(ctx, `z = ${lenTxt(S.z)}`, xd + (xd > b.x1 - 110 * p ? -6 : 6) * p, top + lip / 2 + 1, { a: xd > b.x1 - 110 * p ? 'right' : 'left', s: 11 * p, w: 600, m: true, c: T.ink, alpha: 1 });
     /* labels */
     G.label(ctx, S.wide ? 'sideways stretched ×5' : 'to scale', b.x1 + wall, Math.max(ey + eh / 2, railY - 18 * p), { a: 'right', s: 10 * p });
-    layerLabels(lay, (za, zb) => [b.x0 + za * sx, b.x0 + Math.min(zb, S.zmax) * sx], b.y0 + 12 * p, b.y0 + 14 * p, b.x1, p);
+    layerLabels(lay, (za, zb) => [b.x0 + za * sx, b.x0 + Math.min(zb, S.zv) * sx], b.y0 + 12 * p, b.y0 + 14 * p, b.x1, p);
     /* color key */
     const kx = b.x0 + 10 * p, ky0 = b.y1 - 16 * p, ktxt = 'track energy: 0 → full · glow: model dose';
     ctx.font = `400 ${10 * p}px ${T.ui}`; const kw = Math.max(90 * p, ctx.measureText(ktxt).width);
     ctx.globalAlpha = 0.8; ctx.fillStyle = T.surface; ctx.beginPath(); ctx.roundRect(kx - 5 * p, ky0 - 15 * p, kw + 10 * p, 26 * p, 4 * p); ctx.fill(); ctx.globalAlpha = 1;
     for (let i = 0; i < 60; i++) { ctx.fillStyle = heat(i / 59); ctx.fillRect(kx + i * 1.5 * p, ky0, 1.6 * p, 7 * p); }
     G.label(ctx, ktxt, kx, ky0 - 7 * p, { s: 10 * p, c: T.ink, alpha: 1 });
+    zoomNote(ctx, b.x1 - 6 * p, b.y0 + 34 * p);
   }
   /* each layer's name over it: across when it fits, up the layer when only the short name fits that way, otherwise none (the table and
      the graph name every layer); a single slab keeps its full name and thickness */
@@ -430,7 +449,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] > 0.25 ? '#2a2119' : '#fbf6ef'; }
   function layerLabels(lay, xs, y, yUp, xMax, p) {
     const G = window.VDGear; let za = 0;
-    for (const l of lay) { const zb = za + l.t; if (za >= S.zmax) break; const [xa, xb] = xs(za, zb), wS = xb - xa;
+    for (const l of lay) { const zb = za + l.t; if (za >= S.zv) break; const [xa, xb] = xs(za, zb), wS = xb - xa;
       const txt = layLabel(l);
       ctx.font = `600 ${10.5 * p}px ${T.ui}`;
       const ink = S.slab === 'body' ? inkOn((SLAB_LOOK[l.m] || [T.slab])[0]) : T.ink;
@@ -449,10 +468,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     rg.addColorStop(0, d ? '#5f594f' : '#ece9e5'); rg.addColorStop(1, d ? '#443f38' : '#c8c1b8');
     ctx.fillStyle = rg; ctx.beginPath(); ctx.roundRect(b.x0 - 34 * p, ry, b.x1 - b.x0 + 40 * p, rh, 2 * p); ctx.fill();
     const rink = d ? '#f1ece5' : '#322a21'; ctx.strokeStyle = rink; ctx.fillStyle = rink; ctx.lineWidth = 1; ctx.font = `600 ${10 * p}px ${T.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    const ticks = niceTicks(0, S.zmax, 8), st = ticks.length > 1 ? ticks[1] - ticks[0] : S.zmax;
-    for (let v = 0; v <= S.zmax + 1e-9; v += st / 5) { const x = b.x0 + v * sx; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + 3 * p); ctx.stroke(); }
+    const ticks = niceTicks(0, S.zv, 8), st = ticks.length > 1 ? ticks[1] - ticks[0] : S.zv;
+    for (let v = 0; v <= S.zv + 1e-9; v += st / 5) { const x = b.x0 + v * sx; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + 3 * p); ctx.stroke(); }
     for (const v of ticks) { const x = b.x0 + v * sx; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + 6 * p); ctx.stroke(); ctx.fillText(tickLabel(v), x, ry + rh - 0.5 * p); }
-    ctx.textAlign = 'right'; ctx.fillText(unitOf(S.zmax), b.x0 - 14 * p, ry + rh - 0.5 * p);
+    ctx.textAlign = 'right'; ctx.fillText(unitOf(S.zv), b.x0 - 14 * p, ry + rh - 0.5 * p);
     /* the tank: acrylic walls, the water and the air above it */
     G.shadow(ctx, (b.x0 + b.x1) / 2, b.y1 + wall + 2 * p, (b.x1 - b.x0) * 0.56, 6 * p, 0.8);
     ctx.fillStyle = d ? 'rgba(170,200,230,0.05)' : 'rgba(255,255,255,0.45)'; ctx.fillRect(b.x0, top, b.x1 - b.x0, lip);
@@ -465,8 +484,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.strokeStyle = d ? 'rgba(160,210,255,0.55)' : 'rgba(255,255,255,0.95)'; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(b.x0, b.y0 + 0.5); ctx.lineTo(b.x1, b.y0 + 0.5); ctx.stroke();
     /* the slab or the body layers, in order from the entrance window */
     let za = 0;
-    for (const l of lay) { if (za >= S.zmax) break;
-      const lk = SLAB_LOOK[l.m] || [T.slab, T.sedge], xa = b.x0 + za * sx, wS = Math.min(l.t, S.zmax - za) * sx, sg = ctx.createLinearGradient(xa, 0, xa + wS, 0);
+    for (const l of lay) { if (za >= S.zv) break;
+      const lk = SLAB_LOOK[l.m] || [T.slab, T.sedge], xa = b.x0 + za * sx, wS = Math.min(l.t, S.zv - za) * sx, sg = ctx.createLinearGradient(xa, 0, xa + wS, 0);
       sg.addColorStop(0, G.mix(lk[0], '#ffffff', 0.15)); sg.addColorStop(1, lk[1]); ctx.fillStyle = sg; ctx.globalAlpha = l.m === 'pmma' ? 0.7 : 0.95;
       ctx.fillRect(xa, b.y0 - lip * 0.6, wS, b.y1 - b.y0 + lip * 0.6); ctx.globalAlpha = 1;
       const dot = DOTTY[l.m]; if (dot) { let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; ctx.fillStyle = dot[2];
@@ -489,7 +508,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* the model dose as a glow along the beam, as wide as a pencil beam spreads by multiple scattering */
     ctx.save(); ctx.beginPath(); ctx.rect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); ctx.clip();
     const pk = peak(), cols = Math.max(40, Math.round((b.x1 - b.x0) / (3 * p))), glowC = d ? [255, 150, 70] : [236, 96, 24];
-    for (let i = 0; i < cols; i++) { const z0 = i / cols * S.zmax, z1 = (i + 1) / cols * S.zmax, u = doseAt(S.D, (z0 + z1) / 2) / pk.d; if (!(u >= 0.01)) continue;   /* !(u >= …) also skips NaN: no dose at all gives 0/0 (break-it test, 2026-11-14) */
+    for (let i = 0; i < cols; i++) { const z0 = i / cols * S.zv, z1 = (i + 1) / cols * S.zv, u = (z0 + z1) / 2 > S.zmax ? 0 : doseAt(S.D, (z0 + z1) / 2) / pk.d; if (!(u >= 0.01)) continue;   /* !(u >= …) also skips NaN: no dose at all gives 0/0 (break-it test, 2026-11-14) */
       const hw = Math.min((b.y1 - b.y0) / 2, Math.max(5 * p, 3 * spreadAt((z0 + z1) / 2) * ky)), g = ctx.createLinearGradient(0, cy - hw, 0, cy + hw), a = (d ? 0.6 : 0.5) * Math.min(1, u);
       g.addColorStop(0, `rgba(${glowC},0)`); g.addColorStop(0.5, `rgba(${glowC},${a})`); g.addColorStop(1, `rgba(${glowC},0)`);
       const xa = Math.round(b.x0 + z0 * sx), xb = Math.round(b.x0 + z1 * sx); ctx.fillStyle = g; ctx.fillRect(xa, cy - hw, xb - xa, 2 * hw); }
@@ -507,7 +526,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const TL = 0.5, TW = 0.26, TH = 0.28, TB = 0.03, X0 = -0.14;   /* tank length, width, height; its plinth; the entrance window at x = X0 */
   const WZ0 = TB + 0.004, WZ1 = TB + TH - 0.022, ZC = (WZ0 + WZ1) / 2, HZ = (WZ1 - WZ0) / 2, RZ = TB + TH + 0.04;   /* the water, the beam axis, the rail */
   const use3 = () => !!(g3 && view3 && view3.is3d() && S.view === 'beam');
-  const sc3 = () => TL / S.zmax;   /* meters of the picture per cm of depth */
+  const sc3 = () => TL / S.zv;   /* meters of the picture per cm of depth */
   const chamberR = () => Math.min(4.2 * sc3(), HZ * 0.9);
   function init3() {
     const st = VD3K.stage($('scene'), { before: can, shadow: 0.6, fov: 30, fogAt: [1.8, 3.8] }); if (!st) return false;
@@ -560,7 +579,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const dx = b[0] - a[0], dy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
       return Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy) < (e.pointerType === 'touch' ? 26 : 14); };
     const dragZ3 = (e) => { const [x, y] = at3(e), a = st.project([X0, 0, ZC]), b = st.project([X0 + TL, 0, ZC]), dx = b[0] - a[0], dy = b[1] - a[1];
-      const u = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), stp = +$('sZ').step; S.z = Math.max(0, Math.min(S.zmax, Math.round(u * S.zmax / stp) * stp)); sync(); readouts(); draw(); };
+      const u = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), stp = +$('sZ').step; S.z = Math.max(0, Math.min(S.zmax, Math.round(u * S.zv / stp) * stp)); sync(); readouts(); draw(); };
     can.addEventListener('wheel', (e) => { if (!use3()) e.stopImmediatePropagation(); }, { passive: true });
     can.addEventListener('dblclick', (e) => { if (!use3()) e.stopImmediatePropagation(); });
     can.addEventListener('pointermove', (e) => { if (drag3) dragZ3(e); else if (use3() && e.pointerType !== 'touch') can.style.cursor = hit3(e) ? 'ew-resize' : 'grab'; });
@@ -570,11 +589,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return true;
   }
   /* the rule's ticks: about 100 to 250 small divisions, a number every 10 */
-  function ruleSpec() { const u = unitOf(S.zmax), to = +(u === 'cm' ? S.zmax : u === 'mm' ? S.zmax * 10 : S.zmax * 1e4).toPrecision(8); let step = Math.pow(10, Math.floor(Math.log10(to)) - 2); if (to / step > 250) step *= 2; return { to, unit: u, step }; }
+  function ruleSpec() { const u = unitOf(S.zv), to = +(u === 'cm' ? S.zv : u === 'mm' ? S.zv * 10 : S.zv * 1e4).toPrecision(8); let step = Math.pow(10, Math.floor(Math.log10(to)) - 2); if (to / step > 250) step *= 2; return { to, unit: u, step }; }
   function glowTexture() {
     const cv = g3.glowCv, c = cv.getContext('2d'), w = cv.width, h = cv.height, pk = peak(), dk = dark(), col = dk ? [255, 150, 70] : [236, 96, 24], ky = sc3() * (S.wide ? 5 : 1), n = 256;
     c.clearRect(0, 0, w, h);
-    for (let i = 0; i < n; i++) { const z0 = i / n * S.zmax, z1 = (i + 1) / n * S.zmax, u = doseAt(S.D, (z0 + z1) / 2) / pk.d; if (!(u >= 0.01)) continue;   /* !(u >= …) also skips NaN: no dose at all gives 0/0 (break-it test, 2026-11-14) */
+    for (let i = 0; i < n; i++) { const z0 = i / n * S.zv, z1 = (i + 1) / n * S.zv, u = (z0 + z1) / 2 > S.zmax ? 0 : doseAt(S.D, (z0 + z1) / 2) / pk.d; if (!(u >= 0.01)) continue;   /* !(u >= …) also skips NaN: no dose at all gives 0/0 (break-it test, 2026-11-14) */
       const hw = Math.min(h / 2, Math.max(4, 3 * spreadAt((z0 + z1) / 2) * ky / HZ * h / 2)), g = c.createLinearGradient(0, h / 2 - hw, 0, h / 2 + hw), a = (dk ? 0.55 : 0.4) * Math.min(1, u);
       g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.5, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
       const xa = Math.floor(i / n * w), xb = Math.ceil((i + 1) / n * w); c.fillStyle = g; c.fillRect(xa, h / 2 - hw, xb - xa, 2 * hw); }
@@ -607,15 +626,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function draw3() {
     const g = g3, st = g.st, sc = sc3(), p = proj(), lay = layers(), dk = dark();
     /* what changes with the set up: the rule, the slab or layers, the glow, the chamber's size */
-    const keyA = [S.zmax, S.slab, JSON.stringify(lay), S.wide, dk, S.ver, S.D.d.length, peak().d].join();
+    const keyA = [S.zv, S.slab, JSON.stringify(lay), S.wide, dk, S.ver, S.D.d.length, peak().d].join();
     if (keyA !== g.keyA) { g.keyA = keyA;
       if (g.rule) st.dispose(g.rule); const rs = ruleSpec(); g.rule = VD3K.ruler(st, { len: TL, from: 0, to: rs.to, unit: rs.unit, step: rs.step, w: 0.04 }); g.rule.position.set(X0 + TL / 2, -TW / 2 - 0.06, 0); st.scene.add(g.rule);
       if (!g.mark) { g.mark = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.046, 0.002), VD3K.material(st, { roughness: 0.5 }, ['#6b4fc0', '#b49cff'])); st.scene.add(g.mark); }
       let za = 0;
       for (let i = 0; i < Math.max(lay.length, g.slabs.length); i++) {
         if (!g.slabs[i]) { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0 })); m.renderOrder = 2; m.castShadow = true; st.scene.add(m); g.slabs.push(m); }
-        const mesh = g.slabs[i], l = lay[i]; if (!l || za >= S.zmax) { mesh.visible = false; continue; }
-        const t = Math.min(l.t, S.zmax - za), lk = SLAB_LOOK[l.m] || [T.slab, T.sedge]; mesh.visible = true;
+        const mesh = g.slabs[i], l = lay[i]; if (!l || za >= S.zv) { mesh.visible = false; continue; }
+        const t = Math.min(l.t, S.zv - za), lk = SLAB_LOOK[l.m] || [T.slab, T.sedge]; mesh.visible = true;
         mesh.scale.set(Math.max(1e-4, t * sc - 0.0006), TW - 0.008, WZ1 - WZ0 + 0.012); mesh.position.set(X0 + (za + t / 2) * sc, 0, ZC + 0.006);
         /* body layers are drawn as a see through cutaway, so the tracks inside them show */
         const see = l.m === 'pmma' || S.slab === 'body'; mesh.material.color.set(lk[0]); mesh.material.transparent = see; mesh.material.opacity = l.m === 'pmma' ? 0.55 : see ? 0.5 : 1;
@@ -639,7 +658,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     { const [x, y] = Q(xd, 0, RZ + 0.03); tag(`z = ${lenTxt(S.z)}`, x, y - 8 * p); }
     { const [x, y] = Q(X0 - 0.21, -0.09, ZC + 0.1); tag(`nozzle: ${P().name.toLowerCase()} beam`, x, y - 10 * p, { w: 600, m: false }); }
     { let za = 0, room = -Infinity; ctx.font = `600 ${10.5 * p}px ${T.ui}`;
-      for (const l of lay) { if (za >= S.zmax) break; const zb = Math.min(S.zmax, za + l.t), [xa, y] = Q(X0 + za * sc, -TW / 2, WZ1 + 0.012), [xb] = Q(X0 + zb * sc, -TW / 2, WZ1 + 0.012);
+      for (const l of lay) { if (za >= S.zv) break; const zb = Math.min(S.zv, za + l.t), [xa, y] = Q(X0 + za * sc, -TW / 2, WZ1 + 0.012), [xb] = Q(X0 + zb * sc, -TW / 2, WZ1 + 0.012);
         const txt = layLabel(l), tw = ctx.measureText(txt).width;
         /* a single slab is always named; a body layer when its name fits beside the last one */
         if (S.slab !== 'body' || (xa >= room && tw + 8 * p <= Math.max(xb - xa, 0) + 40 * p)) { tag(txt, xa + 2 * p, y - 10 * p, { a: 'left', m: false }); room = xa + tw + 14 * p; }
@@ -653,6 +672,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     layerKey(ctx, 10 * p, (notes.length * 14 + 16) * p, Math.min(fw - 12 * p, 14 * p + nw));
     const kr = fw - 12 * p, kx = kr - 90 * p, ky0 = H - 16 * p; for (let i = 0; i < 60; i++) { ctx.fillStyle = heat(i / 59); ctx.fillRect(kx + i * 1.5 * p, ky0, 1.6 * p, 7 * p); }
     window.VDGear.label(ctx, fw < 520 ? 'track energy: 0 → full · glow: dose' : 'track energy: 0 → full · glow: model dose', kr, ky0 - 7 * p, { a: 'right', s: 10 * p, c: T.ink, alpha: 0.85 });
+    { const [qx, qy] = Q(X0 + TL / 2, 0, RZ + 0.03); zoomNote(ctx, qx, qy - 22 * p, true); }
   }
   /* a key to the body layers, a colored square, the tissue and its thickness for each, wrapped to fit between x and right: the
      thin skin, muscle and bone bands had no name in the 3D view or on the graph (student view calls, 2026-11-15) */
@@ -671,22 +691,22 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   function niceTicks(a, b, n) { const span = b - a, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 5, 10].map((k) => k * mag).find((k) => span / k <= n) || 10 * mag; const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(+v.toPrecision(10)); return out; }
   const unitOf = (zmax) => (zmax >= 1 ? 'cm' : zmax >= 0.1 ? 'mm' : 'μm');
-  const tickLabel = (v) => { const u = unitOf(S.zmax), x = u === 'cm' ? v : u === 'mm' ? v * 10 : v * 1e4; return String(+x.toPrecision(6)); };
+  const tickLabel = (v) => { const u = unitOf(S.zv), x = u === 'cm' ? v : u === 'mm' ? v * 10 : v * 1e4; return String(+x.toPrecision(6)); };
 
   /* ---------- drawing: the depth dose graph ---------- */
   function drawDose() {
     if (!PW) return; const p = proj(), G2 = window.VDGear; pctx.setTransform(dpr, 0, 0, dpr, 0, 0); pctx.fillStyle = T.canvas; pctx.fillRect(0, 0, PW, PH);
-    const b = tankBox(), L = b.x0, R = b.x1, top = 22 * p, bot = PH - 34 * p, sx = (R - L) / S.zmax, pk = peak();
+    const b = tankBox(), L = b.x0, R = b.x1, top = 22 * p, bot = PH - 34 * p, sx = (R - L) / S.zv, pk = peak();
     const dmax = pk.d * 1.08, Y = (v) => bot - (v / dmax) * (bot - top);
     pctx.strokeStyle = T.grid; pctx.lineWidth = 1; for (let k = 0; k <= 5; k++) { const y = Y(pk.d * k / 5); pctx.beginPath(); pctx.moveTo(L, y); pctx.lineTo(R, y); pctx.stroke(); }
     pctx.fillStyle = T.muted; pctx.font = `${10 * p}px ${T.mono}`; pctx.textAlign = 'right'; pctx.textBaseline = 'middle';
     for (let k = 0; k <= 5; k++) pctx.fillText(`${k * 20}`, L - 6 * p, Y(pk.d * k / 5));
     pctx.save(); pctx.translate(14 * p, (top + bot) / 2); pctx.rotate(-Math.PI / 2); pctx.textAlign = 'center'; pctx.font = `${11 * p}px ${T.ui}`; pctx.fillText('dose (% of the peak)', 0, 0); pctx.restore();
-    pctx.textAlign = 'center'; pctx.textBaseline = 'top'; for (const v of niceTicks(0, S.zmax, 8)) pctx.fillText(tickLabel(v), L + v * sx, bot + 5 * p);
-    pctx.fillText(`depth (${unitOf(S.zmax)})`, (L + R) / 2, bot + 18 * p);
+    pctx.textAlign = 'center'; pctx.textBaseline = 'top'; for (const v of niceTicks(0, S.zv, 8)) pctx.fillText(tickLabel(v), L + v * sx, bot + 5 * p);
+    pctx.fillText(`depth (${unitOf(S.zv)})`, (L + R) / 2, bot + 18 * p);
     /* the body layers as tinted bands, each named along the foot of the graph when the name fits */
     if (S.slab === 'body') { let za = 0; pctx.font = `${10 * p}px ${T.ui}`; pctx.textAlign = 'center'; pctx.textBaseline = 'bottom';
-      for (const l of layers()) { if (za >= S.zmax) break; const xa = L + za * sx, xb = L + Math.min(S.zmax, za + l.t) * sx, lk = SLAB_LOOK[l.m] || [T.slab, T.sedge];
+      for (const l of layers()) { if (za >= S.zv) break; const xa = L + za * sx, xb = L + Math.min(S.zv, za + l.t) * sx, lk = SLAB_LOOK[l.m] || [T.slab, T.sedge];
         pctx.globalAlpha = dark() ? 0.16 : 0.28; pctx.fillStyle = lk[0]; pctx.fillRect(xa, top, xb - xa, bot - top); pctx.globalAlpha = 1;
         pctx.strokeStyle = T.grid; pctx.beginPath(); pctx.moveTo(xb, top); pctx.lineTo(xb, bot); pctx.stroke();
         const nm = layName(l); if (pctx.measureText(nm).width + 6 * p <= xb - xa) { pctx.fillStyle = T.muted; pctx.fillText(nm, (xa + xb) / 2, bot - 3 * p); }
@@ -907,7 +927,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   VD.typeIn($('oZ'), { get: () => S.z, set: (v) => { S.z = v; sync(); readouts(); draw(); }, min: 0, max: () => S.zmax, step: () => (S.zmax > 4 ? 0.01 : S.zmax > 0.4 ? 0.001 : 0.0001), unit: 'cm', label: 'Detector depth' });
   VD.typeIn($('oT'), { get: () => S.t, set: (v) => { S.t = v; changed(); }, min: 0.1, max: 5, step: 0.1, unit: 'cm', label: 'Slab thickness' });
   /* drag the detector along the tank or the graph */
-  function dragZ(e, el) { const r = el.getBoundingClientRect(), b = tankBox(), z = ((e.clientX - r.left) - b.x0) / (b.x1 - b.x0) * S.zmax; S.z = Math.max(0, Math.min(S.zmax, Math.round(z / +$('sZ').step) * +$('sZ').step)); sync(); readouts(); draw(); }
+  function dragZ(e, el) { const r = el.getBoundingClientRect(), b = tankBox(), z = ((e.clientX - r.left) - b.x0) / (b.x1 - b.x0) * S.zv; S.z = Math.max(0, Math.min(S.zmax, Math.round(z / +$('sZ').step) * +$('sZ').step)); sync(); readouts(); draw(); }
   for (const el of [can, plot]) {
     let down = false;
     el.addEventListener('pointerdown', (e) => { if (S.view !== 'beam' || (el === can && use3())) return; down = true; el.setPointerCapture(e.pointerId); dragZ(e, el); });
@@ -944,6 +964,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (S.acc > 50) S.acc = 0;
       if (k) draw();
     }
+    /* the depth span eases to its new value in log steps (about three quarters of a second), then the note fades */
+    if (S.zv !== S.zvT) { const lt = Math.log(S.zvT), l = Math.log(S.zv) + (lt - Math.log(S.zv)) * (1 - Math.exp(-dt * 4)); S.zv = Math.abs(l - lt) < 0.003 ? S.zvT : Math.exp(l); draw(); }
+    else if (S.zoom) { if (now - S.zoom.t0 > 3300) S.zoom = null; draw(); }
     /* the readouts (text and a table) catch up with the tracks at most 8 times a second; the picture is drawn every frame */
     if (S.n !== outN && now - lastOut > 125) readouts();
     requestAnimationFrame(frame);
@@ -1007,7 +1030,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ];
     });
   }
-  VD.tools({ el: can, strip: '#strip', stage: '#scene', time: () => null, scale: () => (S.view === 'beam' && !S.wide && !use3() ? (() => { const b = tankBox(); return { el: can, m: S.zmax / 100 / (b.x1 - b.x0), area: [b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0] }; })() : null) });
+  VD.tools({ el: can, strip: '#strip', stage: '#scene', time: () => null, scale: () => (S.view === 'beam' && !S.wide && !use3() ? (() => { const b = tankBox(); return { el: can, m: S.zv / 100 / (b.x1 - b.x0), area: [b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0] }; })() : null) });
   /* opens in 3D; ?view=flat, a low power device or no WebGL keep the flat picture (the graph views are always flat) */
   view3 = VD3K.view({ seg: '#dimSeg', start: '3d', init: init3, status: (m) => { const st = document.querySelector('.vd-readings .status'); if (st) st.textContent = m; },
     change: (on) => { can.style.cursor = on ? 'grab' : ''; can.style.touchAction = on ? 'pan-y' : 'none'; draw(); } });
