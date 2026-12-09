@@ -36,6 +36,7 @@
 .shelf-card > .card-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 .shelf-card > .wide { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .shelf-card .lab { font-size: 0.8rem; color: var(--muted); }
+#timerSeg { flex-wrap: wrap; max-width: 100%; }   /* three timers: wraps in a narrow card */
 .shelf-card .slider-head output { white-space: nowrap; }
 .shelf-card .btnrow .btn { font-size: 0.78rem; padding: 3px 8px; }
 .simtag { font-size: 0.74rem; color: var(--sim); margin: 0; }
@@ -85,7 +86,7 @@
         </div>
         <div class="shelf-card" role="group" aria-label="The timer">
           <span class="card-title">The timer</span>
-          <div class="wide"><span class="lab">Timer</span><div class="seg" role="group" aria-label="Timer" id="timerSeg"><button type="button" data-timer="hand" aria-pressed="true">Hand stopwatch</button><button type="button" data-timer="gate" aria-pressed="false">Photogate</button></div></div>
+          <div class="wide"><span class="lab">Timer</span><div class="seg" role="group" aria-label="Timer" id="timerSeg"><button type="button" data-timer="hand" aria-pressed="true">Hand stopwatch</button><button type="button" data-timer="you" aria-pressed="false">Time it yourself</button><button type="button" data-timer="gate" aria-pressed="false">Photogate</button></div></div>
           <div class="wide"><span class="lab">Swings per timing N</span><div class="seg" role="group" aria-label="Swings per timing" id="nSeg"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="5" aria-pressed="false">5</button><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="20" aria-pressed="false">20</button></div></div>
           <p class="simtag" id="timerTag"></p>
         </div>
@@ -103,6 +104,7 @@
         <h2>Setups</h2>
         <div class="chips" id="presets">
           <button type="button" data-p="one" aria-pressed="true">Hand timing, one swing</button>
+          <button type="button" data-p="self" aria-pressed="false">Time it yourself</button>
           <button type="button" data-p="ten" aria-pressed="false">Hand timing, 10 swings</button>
           <button type="button" data-p="gate" aria-pressed="false">Photogate</button>
           <button type="button" data-p="range" aria-pressed="false">A range of lengths</button>
@@ -171,6 +173,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
      - Hand stopwatch: each press (start and stop) comes early or late by a random amount, normal with standard deviation
        PRESS_SIGMA (cut off at four standard deviations); a delay common to both presses cancels, so only the spread is modeled.
        The display rounds to 0.01 s.
+     - Time it yourself (Steve 2026-12-09): nothing is simulated. The student presses Record reading each time the bob is in
+       the dashed circle at the bottom; each press is timed when it happens, so the scatter is the student's own reaction.
+       The display rounds to 0.01 s.
      - Photogate: no reaction time; it rounds to 0.001 s.
      - Meter stick: lengths are set on a stick marked in millimeters. Read to the bottom of the bob, every reading is longer
        than the true length (pivot to bob center) by the bob's radius, BOB_D/2: a fixed offset, the same at every length.
@@ -179,7 +184,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const BOB_D = 0.06;            /* bob diameter, m */
   const PRESS_SIGMA = 0.05;      /* s, standard deviation of one stopwatch press */
   const L_RES = 0.001;           /* m, the meter stick's smallest division */
-  const TIMERS = { hand: { res: 0.01, dec: 2 }, gate: { res: 0.001, dec: 3 } };
+  const TIMERS = { hand: { res: 0.01, dec: 2 }, you: { res: 0.01, dec: 2 }, gate: { res: 0.001, dec: 3 } };
   function agm(a, b) { for (let i = 0; i < 60 && Math.abs(a - b) > 1e-15 * a; i++) { const an = (a + b) / 2; b = Math.sqrt(a * b); a = an; } return (a + b) / 2; }
   function periodSmall(L, g) { return 2 * Math.PI * Math.sqrt(L / g); }
   function periodExact(L, g, th0) { return periodSmall(L, g) / agm(1, Math.cos(th0 / 2)); }
@@ -265,11 +270,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       hint: 'Every length is read to the bottom of the bob instead of its center (simulated mistake). Each reading is too long by the same amount. Repeat as often as you like: the error does not shrink. Fit T² against L at several lengths and look at the intercept.' },
     big: { timer: 'gate', N: 1, L: 1, A: 40, mark: 'center', view: 'rep',
       hint: 'Released from 40°, the pendulum takes about 3 % longer per swing than 2π√(L/g), because sin θ is smaller than θ at large angles. Using the small angle formula then gives a g about 6 % too low, however precisely you time it.' },
+    self: { timer: 'you', N: 1, L: 1, A: 5, mark: 'center', view: 'rep',
+      hint: 'Time the swings yourself. Press Release, then press Record reading (or Enter on the picture) each time the bob is in the dashed circle at the bottom, moving the same way. The first press starts the stopwatch; each later press, one swing on, stops it, records the timing and starts the next. Nothing is simulated here: your timings scatter because no hand presses at exactly the right moment. Press a dozen times and watch the dots spread.' },
     many: { timer: 'hand', N: 1, L: 1, A: 5, mark: 'center', view: 'hist',
       hint: 'One swing of a 1.000 m pendulum timed by hand, again and again. Press Repeat 100 times: the histogram fills, and the curve over it is the normal distribution with the same mean and standard deviation s. Count how many timings fall within ±s and ±2s of the mean, and check the normal quantile plot below: if the timings are normal, its dots lie along the straight line. Switch the timer, or where the length is read, and repeat 100 more to compare two methods.' },
   };
   const S = { preset: 'one', L: 1, A: 5, timer: 'hand', N: 1, mark: 'center', view: 'rep', speed: 1, blind: false, reveal: false,
-    run: false, y: [5 * DEG, 0], t: 0, job: null, done: false, last: null, seed: 1, rng: mulberry32(1), pending: [], msg: '' };
+    run: false, y: [5 * DEG, 0], t: 0, job: null, done: false, last: null, lap: null, seed: 1, rng: mulberry32(1), pending: [], msg: '' };
   /* Repeat 100 times draws from a stream of its own (seeded from the draw set), so the draws of Release and Repeat 10 times,
      and every number from draw set 1 they give, are the same whether or not 100 timings were made first */
   const manySeed = (k) => 0x5EED0000 + k;
@@ -286,13 +293,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const Tnow = () => periodExact(Ltrue(), G_EARTH, S.A * DEG);
 
   /* ---------- the readings: one row per timing, with the values as the timer and meter stick show them ---------- */
+  const TNAME = { hand: 'stopwatch', you: 'your presses', gate: 'photogate' };
   function rowOf(j) {
     const dec = periodDecimals(S.timer, S.N), T = j.t / S.N;
-    return { L_m: S.L.toFixed(3), theta0_deg: String(S.A), timer: S.timer === 'hand' ? 'stopwatch' : 'photogate', swings: String(S.N),
+    return { L_m: S.L.toFixed(3), theta0_deg: String(S.A), timer: TNAME[S.timer], swings: String(S.N),
       t_s: j.t.toFixed(TIMERS[S.timer].dec), T_s: T.toFixed(dec), T2_s2: ((+T.toFixed(dec)) ** 2).toFixed(dec), read_to: S.mark };
   }
   const rows = () => (window.vdRows ? window.vdRows() : []);
-  const sameSetup = (r) => r.L_m === S.L.toFixed(3) && r.theta0_deg === String(S.A) && r.timer === (S.timer === 'hand' ? 'stopwatch' : 'photogate') && r.swings === String(S.N) && r.read_to === S.mark;
+  const sameSetup = (r) => r.L_m === S.L.toFixed(3) && r.theta0_deg === String(S.A) && r.timer === TNAME[S.timer] && r.swings === String(S.N) && r.read_to === S.mark;
   function record(js) {
     for (const j of js) S.pending.push(rowOf(j));
     const b = document.querySelector('.vd-readings .vd-rec'); if (b) b.click();
@@ -303,23 +311,49 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* the Histogram graph's readings go to the statistics worksheet (Is g Really 9.81?, 2026-11-19); ?ws= in the link wins (VD.ws) */
   window.vdWorksheet = () => { const own = S.view === 'hist' ? 'g-statistics' : 'measurement-uncertainty'; return window.VD && VD.ws ? VD.ws(own) : own; };
   window.vdReadingRow = () => {
+    if (!S.pending.length && S.timer === 'you') return yourPress();
     if (!S.pending.length) return T_('Each timing is recorded by itself when it ends. Press Release, or Repeat 10 times, to time the swings.');
     const out = S.pending.slice(); S.pending = []; return out;
   };
+
+  /* ---------- Time it yourself: each press of Record reading is a press of the stopwatch ----------
+     The bob, released from rest at θ₀, passes the bottom (the dashed circle) at T/4 + k·T/2, k = 0, 1, 2, ...; a press counts
+     when it comes within 0.3 of a half swing of one of those passes. The first press starts the stopwatch; a later press 2N
+     passes on (N whole swings, the bob moving the same way) stops it, records t and starts the next timing (a lap timer).
+     The press time is the simulation clock at the press, with the part of a frame since the last step added. */
+  function pressClock() { return S.t + (S.run ? Math.min(0.05, (performance.now() - last) / 1000) * S.speed : 0); }
+  function passesSince(lap) { const T = Tnow(); return lap ? Math.max(0, Math.floor((S.t - T / 4) / (T / 2)) - lap.k) : 0; }
+  function yourPress() {
+    if (!S.run) return T_('Press Release to swing the pendulum, then press Record reading each time the bob is in the dashed circle.');
+    const T = Tnow(), half = T / 2, tp = pressClock(), x = (tp - T / 4) / half, k = Math.round(x);
+    if (k < 0 || Math.abs(x - k) > 0.3) { S.lap = null; draw();
+      return T_('Not counted: the bob was not in the dashed circle at that press. Your next press, with the bob in the circle, starts the stopwatch again.'); }
+    const lap = S.lap; S.lap = { t: tp, k }; draw();
+    if (!lap) return S.N === 1 ? T_('Stopwatch started. Press again when the bob is back in the circle, moving the same way, one swing later.')
+      : T_('Stopwatch started. Press again when the bob is back in the circle, moving the same way, {0} swings later.', S.N);
+    const passes = k - lap.k;
+    if (passes === 0) return T_('Not counted: two presses in the same pass. The stopwatch started again from this press.');
+    if (passes % 2) return T_('Not counted: the bob passes the circle twice in each swing, once each way, and this press caught it moving the other way. The stopwatch started again from this press.');
+    if (passes / 2 !== S.N) return T_('Not counted: that was {0} swings, and Swings per timing is {1}. The stopwatch started again from this press.', passes / 2, S.N);
+    const tTrue = S.N * T, t = roundTo(tp - lap.t, TIMERS.you.res), j = { Ttrue: T, tTrue, t, err: t - tTrue, T: t / S.N };
+    S.last = j; S.done = true; return [rowOf(j)];
+  }
 
   /* ---------- running a timing ---------- */
   function startJob() {
     S.job = timeSwings(setup(), S.rng); S.t = 0; S.y = [S.A * DEG, 0]; S.done = false; S.last = null;
   }
-  function release() { if (S.run) { stop(); return; } startJob(); setRun(true); }
-  function stop() { setRun(false); S.y = [S.A * DEG, 0]; S.t = 0; if (S.job && !S.done) S.job = null; redraw(); }
+  function release() { if (S.run) { stop(); return; } if (S.timer === 'you') { S.job = null; S.t = 0; S.y = [S.A * DEG, 0]; S.lap = null; S.done = false; } else startJob(); setRun(true); }
+  function stop() { S.lap = null; setRun(false); S.y = [S.A * DEG, 0]; S.t = 0; if (S.job && !S.done) S.job = null; redraw(); }
   function setRun(on) { S.run = on; const b = $('go'); b.textContent = on ? 'Stop' : 'Release'; b.classList.toggle('attn', !on); }
   function repeat10() {
+    if (S.timer === 'you') return;
     if (S.run) stop();
     const js = []; for (let i = 0; i < 10; i++) js.push(timeSwings(setup(), S.rng));
     S.last = js[js.length - 1]; S.job = null; S.done = true; record(js); readouts();
   }
   function repeat100() {
+    if (S.timer === 'you') return;
     if (S.run) stop();
     const js = []; for (let i = 0; i < 100; i++) js.push(timeSwings(setup(), S.rngMany));
     S.last = js[js.length - 1]; S.job = null; S.done = true; record(js); readouts();
@@ -327,12 +361,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* times of the start and stop presses after release: the bob first passes the bottom a quarter period after release */
   function pressTimes(j) { const q = j.Ttrue / 4; return { start: q + j.e1, stop: q + S.N * j.Ttrue + j.e2 }; }
   function shownTime() {   /* what the timer's display shows now */
+    if (S.timer === 'you') return S.run && S.lap ? Math.max(0, Math.floor((S.t - S.lap.t) / 0.01 + 1e-9) * 0.01) : S.last ? S.last.t : 0;
     const j = S.job; if (!j) return S.last ? S.last.t : 0;
     const p = pressTimes(j), q = j.Ttrue / 4;
     if (S.timer === 'gate') { if (S.t < q) return 0; if (S.done) return j.t; return roundTo(S.t - q, TIMERS.gate.res); }
     if (S.t < p.start) return 0; if (S.done) return j.t; return Math.floor((S.t - p.start) / 0.01) * 0.01;
   }
-  function swingsDone() { const j = S.job; if (!j) return S.last ? S.N : 0; const q = j.Ttrue / 4; return Math.max(0, Math.min(S.N, Math.floor((S.t - q) / j.Ttrue + 1e-9))); }
+  function swingsDone() { if (S.timer === 'you') return Math.min(S.N, Math.floor(passesSince(S.lap) / 2)); const j = S.job; if (!j) return S.last ? S.N : 0; const q = j.Ttrue / 4; return Math.max(0, Math.min(S.N, Math.floor((S.t - q) / j.Ttrue + 1e-9))); }
   function advance(dt) {
     const j = S.job, w2 = G_EARTH / Ltrue(); let left = dt;
     while (left > 1e-12) { const h = Math.min(left, 0.002); S.y = rk4(S.y, h, w2); left -= h; }
@@ -383,7 +418,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     txt('cm', stickX + stickW / 2, py + stickLen * sc + 12 * p, { size: 9, align: 'center', color: TK.muted });
     /* the bob at rest (dashed), where the length was read, and the reading */
     const restY = py + Lt * sc, rpx = Math.max(r * sc, 6 * p), readY = py + S.L * sc;
-    ctx.setLineDash([3 * p, 3 * p]); ctx.strokeStyle = TK.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(px, restY, rpx, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    ctx.setLineDash([3 * p, 3 * p]); ctx.strokeStyle = S.timer === 'you' ? TK.accent : TK.muted; ctx.lineWidth = S.timer === 'you' ? 1.5 * p : 1; ctx.beginPath(); ctx.arc(px, restY, rpx, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
     const mc = S.mark === 'bottom' ? TK.sim : TK.accent;
     ctx.strokeStyle = mc; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(px + rpx + 6 * p, readY); ctx.lineTo(stickX - 6 * p, readY); ctx.stroke();
     ctx.fillStyle = mc; ctx.beginPath(); ctx.moveTo(stickX - 6 * p, readY); ctx.lineTo(stickX - 13 * p, readY - 4 * p); ctx.lineTo(stickX - 13 * p, readY + 4 * p); ctx.fill();
@@ -411,13 +446,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const tx = x0 + 12 * p, ty = y0 + 34 * p, tw = Math.min(timerW, px - x0 - 30 * p), th2 = 64 * p;
     if (tw > 90 * p) {
       ctx.fillStyle = TK.watch; roundRect(tx, ty, tw, th2, 10 * p); ctx.fill();
-      if (S.timer === 'hand') { ctx.fillRect(tx + tw / 2 - 7 * p, ty - 7 * p, 14 * p, 8 * p); }
+      if (S.timer !== 'gate') { ctx.fillRect(tx + tw / 2 - 7 * p, ty - 7 * p, 14 * p, 8 * p); }
       ctx.fillStyle = TK.lcd; roundRect(tx + 8 * p, ty + 8 * p, tw - 16 * p, 30 * p, 4 * p); ctx.fill();
       txt(shownTime().toFixed(TIMERS[S.timer].dec), tx + tw - 14 * p, ty + 30 * p, { size: 19, mono: true, bold: true, align: 'right', color: TK.lcdInk });
-      txt(S.timer === 'hand' ? T_('stopwatch, s') : T_('photogate, s'), tx + tw / 2, ty + 54 * p, { size: 10, align: 'center', color: '#f2efe9' });
+      txt(S.timer !== 'gate' ? T_('stopwatch, s') : T_('photogate, s'), tx + tw / 2, ty + 54 * p, { size: 10, align: 'center', color: '#f2efe9' });
       const n = swingsDone();
+      if (S.timer === 'you' && !S.lap) txt(S.run ? T_('Press Record reading: bob in the circle') : T_('Release, then press Record reading'), tx, ty + th2 + 16 * p, { size: 11, color: TK.muted }); else
       txt(S.run || S.last ? (S.N === 1 ? T_('{0} of 1 swing timed', n) : T_('{0} of {1} swings timed', n, S.N)) : S.N === 1 ? T_('1 swing per timing') : T_('{0} swings per timing', S.N), tx, ty + th2 + 16 * p, { size: 11, color: TK.muted });
       if (S.timer === 'hand') txt(T_('Simulated hand timing'), tx, ty + th2 + 31 * p, { size: 10, color: TK.sim });
+      if (S.timer === 'you') txt(T_('Your own presses'), tx, ty + th2 + 31 * p, { size: 10, color: TK.accent });
       if (S.reveal && S.last && !S.blind) {
         txt(T_('true {0} s, error {1} s', (S.N * S.last.Ttrue).toFixed(4), f(S.last.err, 3)), tx, ty + th2 + 46 * p, { size: 10, mono: true, color: TK.true });
       }
@@ -448,7 +485,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const p = proj() ? 1.25 : 1, grp = rows().filter(sameSetup), Ts = grp.map((r) => +r.T_s), st = stats(Ts), dec = periodDecimals(S.timer, S.N), bin = Math.pow(10, -dec);
     txt(T_('Repeated timings at this setup'), x0 + 14 * p, y0 + 20 * p, { size: 13, bold: true });
     if (!st.n) { txt(T_('No timings at this setup yet.'), x0 + w / 2, y0 + h / 2 - 8 * p, { size: 12, align: 'center', color: TK.muted }); txt(T_('Press Release, or Repeat 10 times.'), x0 + w / 2, y0 + h / 2 + 10 * p, { size: 12, align: 'center', color: TK.muted }); return; }
-    const sp = isFinite(st.s) ? st.s : 0, half = Math.max(4 * sp, 8 * bin, (S.timer === 'hand' ? 0.02 : 0.002) / S.N);
+    const sp = isFinite(st.s) ? st.s : 0, half = Math.max(4 * sp, 8 * bin, (S.timer !== 'gate' ? 0.02 : 0.002) / S.N);
     let lo = st.mean - half, hi = st.mean + half;
     const showTrue = S.reveal && !S.blind, Tt = Tnow(); if (showTrue) { lo = Math.min(lo, Tt - bin * 2); hi = Math.max(hi, Tt + bin * 2); }
     for (const v of Ts) { lo = Math.min(lo, v - bin); hi = Math.max(hi, v + bin); }
@@ -561,7 +598,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function readouts() {
     const dec = periodDecimals(S.timer, S.N), last = S.last;
     let h = dd(T_('Meter stick reading L'), `${S.L.toFixed(3)} m`) + dd(T_('Release angle θ₀'), `${S.A}°`)
-      + dd(T_('Timer'), S.timer === 'hand' ? T_('stopwatch, 0.01 s') : T_('photogate, 0.001 s')) + dd(T_('Swings per timing N'), String(S.N));
+      + dd(T_('Timer'), S.timer === 'hand' ? T_('stopwatch, 0.01 s') : S.timer === 'you' ? T_('your presses, 0.01 s') : T_('photogate, 0.001 s')) + dd(T_('Swings per timing N'), String(S.N));
     h += dd(T_('Last timing t'), last ? `${last.t.toFixed(TIMERS[S.timer].dec)} s` : '—') + dd(T_('Period T = t/N'), last ? `${(last.t / S.N).toFixed(dec)} s` : '—');
     if (!S.blind) h += dd(T_('Small angle prediction 2π√(L/g), with L as read'), `${periodSmall(S.L, G_EARTH).toFixed(4)} s`, true);
     if (S.reveal && !S.blind) h += dd(T_('True length, pivot to bob center'), `${Ltrue().toFixed(3)} m`) + dd(T_('True period at θ₀'), `${Tnow().toFixed(4)} s`)
@@ -600,7 +637,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         + dd(T_('Length where the line reaches T² = 0'), S.blind ? T_('hidden: work it out') : pm(fit.xint * 100, isFinite(fit.sb) ? Math.abs(fit.sb / fit.m) * 100 : NaN, 'cm'), true);
     }
     $('ana').innerHTML = h;
-    $('anaHint').textContent = S.timer === 'hand' ? T_('The period\'s uncertainty is the standard error of the mean, or half the stopwatch\'s last digit divided by N if that is larger; the length\'s is half a millimeter.') : T_('The period\'s uncertainty is the standard error of the mean, or half the photogate\'s last digit divided by N if that is larger; the length\'s is half a millimeter.');
+    $('anaHint').textContent = S.timer !== 'gate' ? T_('The period\'s uncertainty is the standard error of the mean, or half the stopwatch\'s last digit divided by N if that is larger; the length\'s is half a millimeter.') : T_('The period\'s uncertainty is the standard error of the mean, or half the photogate\'s last digit divided by N if that is larger; the length\'s is half a millimeter.');
   }
   function sync() {
     $('sL').value = S.L; $('oL').textContent = `${S.L.toFixed(3)} m`; $('sA').value = S.A; $('oA').textContent = `${S.A}°`;
@@ -611,16 +648,18 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-pressed', String(b.dataset.view === S.view));
     $('stage').classList.toggle('hist', S.view === 'hist');   /* phones: a taller stage for the histogram and its quantile plot */
     for (const b of document.querySelectorAll('#speed button')) b.setAttribute('aria-pressed', String(+b.dataset.sp === S.speed));
-    $('timerTag').textContent = S.timer === 'hand' ? T_('Simulated: each press of the stopwatch is early or late by a random amount (standard deviation 0.05 s). The display reads to 0.01 s.') : T_('Simulated: the photogate times each swing exactly and rounds to 0.001 s.');
+    for (const id of ['rep', 'rep100']) { $(id).disabled = S.timer === 'you'; }
+    $('timerTag').textContent = S.timer === 'hand' ? T_('Simulated: each press of the stopwatch is early or late by a random amount (standard deviation 0.05 s). The display reads to 0.01 s.')
+      : S.timer === 'you' ? T_('Not simulated: you press Record reading each time the bob is in the dashed circle, and each press is timed when it happens. The display reads to 0.01 s.') : T_('Simulated: the photogate times each swing exactly and rounds to 0.001 s.');
     $('markTag').textContent = S.mark === 'bottom' ? T_('Simulated mistake: the length is read to the bottom of the bob, 3.0 cm below its center, so every reading is 3.0 cm too long.') : T_('The length runs from the pivot to the center of the bob (diameter 6.0 cm), read to the nearest millimeter.');
     $('markTag').classList.toggle('plain', S.mark !== 'bottom');
     $('drawSet').textContent = T_('Random draw set {0}', S.seed);
   }
   function redraw() { draw(); readouts(); analysis(); $('note').textContent = S.msg || (S.run ? '' : T_('Drag the bob to set θ₀ and L')); if (descr) descr.changed(); }
-  function changed() { S.preset = 'custom'; if (S.run) stop(); S.y = [S.A * DEG, 0]; S.job = null; S.last = null; S.done = false; sync(); redraw(); }
+  function changed() { S.preset = 'custom'; if (S.run) stop(); S.lap = null; S.y = [S.A * DEG, 0]; S.job = null; S.last = null; S.done = false; sync(); redraw(); }
   function applyPreset(k) {
     const c = PRESETS[k]; if (S.run) setRun(false);
-    Object.assign(S, { preset: k, timer: c.timer, N: c.N, L: c.L, A: c.A, mark: c.mark, view: c.view, y: [c.A * DEG, 0], t: 0, job: null, last: null, done: false });
+    Object.assign(S, { preset: k, timer: c.timer, N: c.N, L: c.L, A: c.A, mark: c.mark, view: c.view, y: [c.A * DEG, 0], t: 0, job: null, last: null, done: false, lap: null });
     $('presetHint').textContent = T_(c.hint); sync(); redraw();
   }
 
@@ -642,11 +681,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('labReveal').addEventListener('change', (e) => { S.reveal = e.target.checked; redraw(); });
   $('newDraw').addEventListener('click', () => { S.seed += 1; S.rng = mulberry32(S.seed); S.rngMany = VDSTATS.rng(manySeed(S.seed)); sync(); });
   /* a delete or Clear in the Readings section changes the analysis */
-  document.querySelector('.vd-readings').addEventListener('click', () => setTimeout(() => { fitCache = null; analysis(); draw(); }, 0));
+  document.querySelector('.vd-readings').addEventListener('click', () => setTimeout(() => { fitCache = null; analysis(); readouts(); draw(); }, 0));
   VD.typeIn($('oL'), { get: () => S.L, set: (v) => { S.L = clampL(v); changed(); }, min: 0.2, max: 2, step: 0.01, unit: 'm', label: 'Length L', knobs: [$('sL')] });
   VD.typeIn($('oA'), { get: () => S.A, set: (v) => { S.A = clampA(v); changed(); }, min: 2, max: 60, step: 1, unit: '°', label: 'Release angle', knobs: [$('sA')] });
   can.addEventListener('keydown', (e) => {
     if (e.key === ' ') { $('go').click(); e.preventDefault(); return; }
+    if (e.key === 'Enter' && S.timer === 'you') { const b = document.querySelector('.vd-readings .vd-rec'); if (b) b.click(); e.preventDefault(); return; }
     if (S.run) return;
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { S.A = clampA(S.A + (e.key === 'ArrowRight' ? 1 : -1)); changed(); e.preventDefault(); }
@@ -684,7 +724,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   VD.projector({ onChange: resize });
 
   $('about1').textContent = T_('The pendulum: a point bob on a light string that does not stretch, a frictionless pivot, no air drag, g = 9.81 m/s². Its period at any release angle is exact, T = 2π√(L/g) divided by the arithmetic geometric mean of 1 and cos(θ₀/2) (the same as 2π√(L/g) · 2K(sin(θ₀/2))/π, with K the complete elliptic integral). The swing you watch is the full equation θ″ = −(g/L) sin θ, stepped with fourth order Runge–Kutta.');
-  $('about2').textContent = T_('The instruments, and every error in them, are simulated. Hand stopwatch: each of the two presses (start as the bob passes the bottom, stop N swings later) is early or late by a random amount drawn from a normal distribution with standard deviation 0.05 s, cut off at four standard deviations, so a timing is off by about 0.07 s whatever N is; a reaction delay common to both presses cancels and is left out. The display reads to 0.01 s. Real reaction scatter varies from person to person. Photogate: times each swing exactly and rounds to 0.001 s, so repeated photogate timings are identical.');
+  $('about2').textContent = T_('The instruments, and every error in them, are simulated. Hand stopwatch: each of the two presses (start as the bob passes the bottom, stop N swings later) is early or late by a random amount drawn from a normal distribution with standard deviation 0.05 s, cut off at four standard deviations, so a timing is off by about 0.07 s whatever N is; a reaction delay common to both presses cancels and is left out. The display reads to 0.01 s. Real reaction scatter varies from person to person. Time it yourself: nothing is simulated; each press of Record reading is timed when it happens, so the scatter is your own. A press counts when the bob is within 0.15 of a period of its pass through the bottom, and a timing is recorded when N whole swings separate two counted presses. Photogate: times each swing exactly and rounds to 0.001 s, so repeated photogate timings are identical.');
   $('about3').textContent = T_('The meter stick reads to the nearest millimeter; the slider sets the reading in whole centimeters. Read to the bottom of the bob (diameter 6.0 cm), every reading is 3.0 cm longer than the true length from the pivot to the bob\'s center. Random draws come from a seeded generator, so the same steps from the same draw set give the same timings; New random draws moves to the next set.');
   $('about4').textContent = T_('The Analysis section: the mean, the standard deviation s (with n − 1) and the standard error s/√n of the periods timed at the present setup; g = 4π²L/T̄² with δg/g = √((δL/L)² + (2δT/T)²). The fit is an unweighted least squares line through every reading with a free intercept, with the usual standard errors of the slope and intercept; g = 4π²/slope. The small angle formula is what the Analysis uses, so a big release angle shows up as a bias in g.');
 
@@ -700,7 +740,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const grp = rows().filter(sameSetup), st = stats(grp.map((r) => +r.T_s));
     return [
       T_('A pendulum {0} m long as read on the meter stick, read to the {1} of the bob, released from {2}°.', S.L.toFixed(3), S.mark === 'bottom' ? T_('bottom') : T_('center'), S.A),
-      S.timer === 'hand' ? T_('A hand stopwatch times {0} swings at a time.', S.N) : T_('A photogate times {0} swings at a time.', S.N),
+      S.timer === 'hand' ? T_('A hand stopwatch times {0} swings at a time.', S.N) : S.timer === 'you' ? T_('You time {0} swings at a time with your own presses of Record reading; Enter on the picture also presses it.', S.N) : T_('A photogate times {0} swings at a time.', S.N),
       S.run ? T_('Swinging: {0} of {1} swings timed.', swingsDone(), S.N) : T_('Held at the release angle.'),
       S.last ? T_('Last timing {0} s.', S.last.t.toFixed(TIMERS[S.timer].dec)) : T_('No timing yet.'),
       S.view === 'hist' ? (st.n > 1 ? (() => { const M = manyStats(); return M.s > 0 ? T_('A histogram of {0} timings at this setup with the normal curve of the same mean, {1} s, and s, {2} s: {3} lie within ±s and {4} within ±2s. Below it, a normal quantile plot with correlation {5}.', M.n, M.mean.toFixed(M.dec + 1), M.s.toFixed(M.dec + 1), M.in1, M.in2, M.r.toFixed(3)) : T_('A histogram of {0} timings at this setup, all the same.', M.n); })() : T_('The histogram is empty.'))

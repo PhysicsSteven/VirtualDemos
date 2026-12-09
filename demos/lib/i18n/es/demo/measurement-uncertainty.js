@@ -74,6 +74,8 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
   "Temporizador",
 "Hand stopwatch":
   "Cronómetro manual",
+"Time it yourself":
+  "Cronométralo tú",
 "Photogate":
   "Fotocompuerta",
 "<span>Swings per timing N</span>":
@@ -150,8 +152,8 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
   "s = √(Σ(Tᵢ − T̄)²/(n − {#})), error estándar s/√n, δg/g = √((δL/L)² + ({#}δT/T)²)",
 "The pendulum: a point bob on a light string that does not stretch, a frictionless pivot, no air drag, g = {#} m/s². Its period at any release angle is exact, T = {#}π√(L/g) divided by the arithmetic geometric mean of {#} and cos(θ₀/{#}) (the same as {#}π√(L/g) · 2K(sin(θ₀/{#}))/π, with K the complete elliptic integral). The swing you watch is the full equation θ″ = −(g/L) sin θ, stepped with fourth order Runge–Kutta.":
   "El péndulo: una lenteja puntual en un hilo ligero que no se estira, un pivote sin fricción, sin arrastre del aire, g = {#} m/s². Su periodo a cualquier ángulo de liberación es exacto, T = {#}π√(L/g) dividido entre la media aritmético–geométrica de {#} y cos(θ₀/{#}) (lo mismo que {#}π√(L/g) · 2K(sin(θ₀/{#}))/π, con K la integral elíptica completa). La oscilación que ves es la ecuación completa θ″ = −(g/L) sin θ, integrada con Runge–Kutta de cuarto orden.",
-"The instruments, and every error in them, are simulated. Hand stopwatch: each of the two presses (start as the bob passes the bottom, stop N swings later) is early or late by a random amount drawn from a normal distribution with standard deviation {#} s, cut off at four standard deviations, so a timing is off by about {#} s whatever N is; a reaction delay common to both presses cancels and is left out. The display reads to {#} s. Real reaction scatter varies from person to person. Photogate: times each swing exactly and rounds to {#} s, so repeated photogate timings are identical.":
-  "Los instrumentos, y cada error que tienen, son simulados. Cronómetro manual: cada una de las dos pulsaciones (inicio cuando la lenteja pasa por el punto más bajo, fin N oscilaciones después) se adelanta o se atrasa una cantidad aleatoria tomada de una distribución normal con desviación estándar {#} s, truncada a cuatro desviaciones estándar, de modo que un cronometraje se desvía unos {#} s sea cual sea N; un retraso de reacción común a ambas pulsaciones se cancela y se omite. La pantalla marca hasta {#} s. La dispersión de reacción real varía de una persona a otra. Fotocompuerta: mide cada oscilación con exactitud y redondea a {#} s, así que los cronometrajes repetidos con la fotocompuerta son idénticos.",
+"The instruments, and every error in them, are simulated. Hand stopwatch: each of the two presses (start as the bob passes the bottom, stop N swings later) is early or late by a random amount drawn from a normal distribution with standard deviation {#} s, cut off at four standard deviations, so a timing is off by about {#} s whatever N is; a reaction delay common to both presses cancels and is left out. The display reads to {#} s. Real reaction scatter varies from person to person. Time it yourself: nothing is simulated; each press of Record reading is timed when it happens, so the scatter is your own. A press counts when the bob is within {#} of a period of its pass through the bottom, and a timing is recorded when N whole swings separate two counted presses. Photogate: times each swing exactly and rounds to {#} s, so repeated photogate timings are identical.":
+  "Los instrumentos, y cada error que tienen, son simulados. Cronómetro manual: cada una de las dos pulsaciones (inicio cuando la lenteja pasa por el punto más bajo, fin N oscilaciones después) se adelanta o se atrasa una cantidad aleatoria tomada de una distribución normal con desviación estándar {#} s, truncada a cuatro desviaciones estándar, de modo que un cronometraje se desvía unos {#} s sea cual sea N; un retraso de reacción común a ambas pulsaciones se cancela y se omite. La pantalla marca hasta {#} s. La dispersión de reacción real varía de una persona a otra. Cronométralo tú: nada es simulado; cada pulsación de Registrar lectura se cronometra en el momento en que ocurre, así que la dispersión es la tuya. Una pulsación cuenta cuando la lenteja está a menos de {#} de periodo de su paso por el punto más bajo, y se registra un cronometraje cuando N oscilaciones completas separan dos pulsaciones que cuentan. Fotocompuerta: mide cada oscilación con exactitud y redondea a {#} s, así que los cronometrajes repetidos con la fotocompuerta son idénticos.",
 "The meter stick reads to the nearest millimeter; the slider sets the reading in whole centimeters. Read to the bottom of the bob (diameter {#} cm), every reading is {#} cm longer than the true length from the pivot to the bob's center. Random draws come from a seeded generator, so the same steps from the same draw set give the same timings; New random draws moves to the next set.":
   "La regla de un metro marca hasta el milímetro más cercano; el deslizador fija la lectura en centímetros enteros. Leída hasta la parte inferior de la lenteja (diámetro {#} cm), cada lectura es {#} cm mayor que la longitud verdadera del pivote al centro de la lenteja. Los valores aleatorios provienen de un generador con semilla, así que los mismos pasos de la misma serie dan los mismos cronometrajes; Nuevos valores aleatorios pasa a la serie siguiente.",
 "The Analysis section: the mean, the standard deviation s (with n − {#}) and the standard error s/√n of the periods timed at the present setup; g = {#}π²L/T̄² with δg/g = √((δL/L)² + ({#}δT/T)²). The fit is an unweighted least squares line through every reading with a free intercept, with the usual standard errors of the slope and intercept; g = {#}π²/slope. The small angle formula is what the Analysis uses, so a big release angle shows up as a bias in g.":
@@ -166,6 +168,18 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
   "Histograma de los cronometrajes en esta configuración",
 "Press Repeat {#} times.":
   "Presiona Repetir {#} veces.",
+"Release, then press Record reading":
+  "Suelta y luego pulsa Registrar lectura",
+"Your own presses":
+  "Tus propias pulsaciones",
+"Not simulated: you press Record reading each time the bob is in the dashed circle, and each press is timed when it happens. The display reads to {#} s.":
+  "No simulado: pulsas Registrar lectura cada vez que la lenteja está en el círculo punteado, y cada pulsación se cronometra en el momento en que ocurre. La pantalla marca hasta {#} s.",
+"your presses, {#} s":
+  "tus pulsaciones, {#} s",
+"You time {#} swings at a time with your own presses of Record reading; Enter on the picture also presses it.":
+  "Cronometras {#} oscilaciones a la vez con tus propias pulsaciones de Registrar lectura; Enter sobre la imagen también lo pulsa.",
+"The histogram is empty.":
+  "El histograma está vacío.",
 "photogate, s":
   "fotocompuerta, s",
 "Simulated: the photogate times each swing exactly and rounds to {#} s.":
@@ -174,16 +188,16 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
   "fotocompuerta, {#} s",
 "The period's uncertainty is the standard error of the mean, or half the photogate's last digit divided by N if that is larger; the length's is half a millimeter.":
   "La incertidumbre del periodo es el error estándar de la media, o la mitad del último dígito de la fotocompuerta dividida entre N si esa es mayor; la de la longitud es medio milímetro.",
-"A photogate times {#} swings at a time.":
-  "Una fotocompuerta mide {#} oscilaciones cada vez.",
-"The histogram is empty.":
-  "El histograma está vacío.",
 "{#} swings per timing":
   "{#} oscilaciones por cronometraje",
+"A photogate times {#} swings at a time.":
+  "Una fotocompuerta mide {#} oscilaciones cada vez.",
 "to the bob's bottom":
   "hasta la parte inferior de la lenteja",
 "Simulated mistake: the length is read to the bottom of the bob, {#} cm below its center, so every reading is {#} cm too long.":
   "Equivocación simulada: la longitud se lee hasta la parte inferior de la lenteja, {#} cm debajo de su centro, así que cada lectura resulta {#} cm demasiado larga.",
+"Time the swings yourself. Press Release, then press Record reading (or Enter on the picture) each time the bob is in the dashed circle at the bottom, moving the same way. The first press starts the stopwatch; each later press, one swing on, stops it, records the timing and starts the next. Nothing is simulated here: your timings scatter because no hand presses at exactly the right moment. Press a dozen times and watch the dots spread.":
+  "Cronometra tú las oscilaciones. Pulsa Soltar y luego Registrar lectura (o Enter sobre la imagen) cada vez que la lenteja esté en el círculo punteado de abajo, moviéndose en el mismo sentido. La primera pulsación pone en marcha el cronómetro; cada pulsación siguiente, una oscilación después, lo detiene, registra el cronometraje y empieza el siguiente. Aquí nada es simulado: tus cronometrajes se dispersan porque ninguna mano pulsa en el instante exacto. Pulsa una docena de veces y mira cómo se dispersan los puntos.",
 "The same stopwatch, but each timing covers {#} swings. The two press errors are the same size as before, but they are now shared by {#} periods, so the scatter of the period t/N is {#} times smaller. Ten swings timed once beats one swing timed ten times.":
   "El mismo cronómetro, pero cada cronometraje abarca {#} oscilaciones. Los dos errores de pulsación son del mismo tamaño que antes, pero ahora se reparten entre {#} periodos, así que la dispersión del periodo t/N es {#} veces menor. Diez oscilaciones cronometradas una vez superan a una oscilación cronometrada diez veces.",
 "A photogate has no reaction time. Every timing of the same pendulum reads the same to {#} s, so repeating it adds nothing: the uncertainty left is the resolution, half of the last digit.":
@@ -260,6 +274,8 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
   "L verdadera en función de T² verdadero",
 "true {#} s, error −{#} s":
   "verdadero {#} s, error −{#} s",
+"Press Record reading: bob in the circle":
+  "Pulsa Registrar lectura: lenteja en el círculo",
 "{#} of {#} swings timed":
   "{#} de {#} oscilaciones cronometradas",
 "n = {#}, mean {#} s, s = {#} s":
@@ -299,5 +315,21 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
 "A histogram of {#} timings at this setup, all the same.":
   "Un histograma de {#} cronometrajes en esta configuración, todos iguales.",
 "Readings cleared.":
-  "Lecturas borradas."
+  "Lecturas borradas.",
+"The instruments, and every error in them, are simulated. Hand stopwatch: each of the two presses (start as the bob passes the bottom, stop N swings later) is early or late by a random amount drawn from a normal distribution with standard deviation {#} s, cut off at four standard deviations, so a timing is off by about {#} s whatever N is; a reaction delay common to both presses cancels and is left out. The display reads to {#} s. Real reaction scatter varies from person to person. Photogate: times each swing exactly and rounds to {#} s, so repeated photogate timings are identical.":
+  "Los instrumentos, y cada error que tienen, son simulados. Cronómetro manual: cada una de las dos pulsaciones (inicio cuando la lenteja pasa por el punto más bajo, fin N oscilaciones después) se adelanta o se atrasa una cantidad aleatoria tomada de una distribución normal con desviación estándar {#} s, truncada a cuatro desviaciones estándar, de modo que un cronometraje se desvía unos {#} s sea cual sea N; un retraso de reacción común a ambas pulsaciones se cancela y se omite. La pantalla marca hasta {#} s. La dispersión de reacción real varía de una persona a otra. Fotocompuerta: mide cada oscilación con exactitud y redondea a {#} s, así que los cronometrajes repetidos con la fotocompuerta son idénticos.",
+"Press Release to swing the pendulum, then press Record reading each time the bob is in the dashed circle.":
+  "Pulsa Soltar para que oscile el péndulo y luego pulsa Registrar lectura cada vez que la lenteja esté en el círculo punteado.",
+"Not counted: the bob was not in the dashed circle at that press. Your next press, with the bob in the circle, starts the stopwatch again.":
+  "No cuenta: la lenteja no estaba en el círculo punteado en esa pulsación. Tu siguiente pulsación, con la lenteja en el círculo, vuelve a poner en marcha el cronómetro.",
+"Stopwatch started. Press again when the bob is back in the circle, moving the same way, one swing later.":
+  "Cronómetro en marcha. Pulsa otra vez cuando la lenteja vuelva al círculo, moviéndose en el mismo sentido, una oscilación después.",
+"Stopwatch started. Press again when the bob is back in the circle, moving the same way, {#} swings later.":
+  "Cronómetro en marcha. Pulsa otra vez cuando la lenteja vuelva al círculo, moviéndose en el mismo sentido, {#} oscilaciones después.",
+"Not counted: two presses in the same pass. The stopwatch started again from this press.":
+  "No cuenta: dos pulsaciones en el mismo paso. El cronómetro volvió a empezar desde esta pulsación.",
+"Not counted: the bob passes the circle twice in each swing, once each way, and this press caught it moving the other way. The stopwatch started again from this press.":
+  "No cuenta: la lenteja pasa por el círculo dos veces en cada oscilación, una en cada sentido, y esta pulsación la tomó moviéndose en el otro sentido. El cronómetro volvió a empezar desde esta pulsación.",
+"Not counted: that was {#} swings, and Swings per timing is {#}. The stopwatch started again from this press.":
+  "No cuenta: fueron {#} oscilaciones, y Oscilaciones por cronometraje es {#}. El cronómetro volvió a empezar desde esta pulsación."
 });
