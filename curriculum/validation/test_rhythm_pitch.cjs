@@ -6,7 +6,7 @@
 // peak that stays under full scale.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('rhythm-pitch', 'A4,COUNT_MAX,PITCH_MIN,TAU,R_HOLD,RATE_MAX,CLICK_FC,SONG,gcd,hitRate,hitsBetween,pulse,pulsePeak,pulseDip,pulseSpec,level,lineAmp,regime,noteOf,keyFreq,cents,interval,songAt,Synth');
+const c = core('rhythm-pitch', 'A4,COUNT_MAX,PITCH_MIN,TAU,R_HOLD,RATE_MAX,CLICK_FC,SONG,gcd,hitRate,hitsBetween,pulse,pulsePeak,pulseDip,pulseSpec,level,lineAmp,regime,noteOf,keyFreq,parseHz,cents,interval,songAt,Synth');
 const close = (a, b, tol, w) => assert(Math.abs(a - b) <= tol, `${w || ''}: expected ${b} ± ${tol}, got ${a}`);
 function group(name, f) { f(); console.log('PASS', name); }
 const SR = 48000;
@@ -125,4 +125,12 @@ group('Song: four bars of four half second beats, chords I, IV, V, I at 1, 4/3, 
   assert.strictEqual(c.songAt(8.1).bar, 0, 'loops after 8 s');
   /* at the top speed the song is in A: root 220 Hz, IV on D, V on E */
   for (const [bar, name] of [[0, 'A'], [1, 'D'], [2, 'E']]) assert.strictEqual(c.noteOf(4 * 55 * c.SONG.bars[bar].f).name, name);
+});
+
+group('Typed frequency: hertz as a number (comma or point), or a note name in letters or do re mi, at equal temperament', () => {
+  assert.strictEqual(c.parseHz('220'), 220); assert.strictEqual(c.parseHz(' 261.63 Hz'), 261.63); assert.strictEqual(c.parseHz('0,5'), 0.5);
+  close(c.parseHz('A4'), 440, 1e-9); close(c.parseHz('a3'), 220, 1e-9); close(c.parseHz('C4'), 261.6256, 1e-3); close(c.parseHz('C#4'), 277.1826, 1e-3);
+  close(c.parseHz('C♯4'), 277.1826, 1e-3); close(c.parseHz('Eb3'), 155.5635, 1e-3); close(c.parseHz('Bb2'), 116.5409, 1e-3); close(c.parseHz('C8'), 4186.009, 1e-3);
+  close(c.parseHz('La4'), 440, 1e-9); close(c.parseHz('Do4'), 261.6256, 1e-3); close(c.parseHz('Sol♯3'), 207.6523, 1e-3); close(c.parseHz('A0'), 27.5, 1e-9);
+  for (const bad of ['', 'abc', 'H4', '-5', 'A', '4 kHz']) assert(Number.isNaN(c.parseHz(bad)), `"${bad}" is not a frequency`);
 });

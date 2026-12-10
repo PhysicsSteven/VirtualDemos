@@ -100,6 +100,8 @@ VDI18N.add('es', 'demo/rhythm-pitch', {
   "Velocidad del eje: haz clic, o presiona Enter, para escribir un valor",
 "{#} turns/s":
   "{#} vueltas/s",
+"Frequency of the lowest wheel":
+  "Frecuencia de la rueda más grave",
 "Wheels on the axle":
   "Ruedas en el eje",
 "<span></span><span><span>Wheel {#}</span></span>":
@@ -278,6 +280,8 @@ VDI18N.add('es', 'demo/rhythm-pitch', {
   "Presión del sonido: esta forma se repite {#} veces por segundo",
 "note names: C C♯ D E♭ E F F♯ G A♭ A B♭ B":
   "nombres de notas: Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol La♭ La Si♭ Si",
+"nearest note {n}":
+  "nota más cercana {n}",
 "a note: {n}{c}":
   "una nota: {n}{c}",
 "a note: A3":
@@ -379,5 +383,9 @@ VDI18N.add('es', 'demo/rhythm-pitch', {
 "{k} octaves":
   "{k} octavas",
 "bar {b} of 4, chord {c}: axle speed × {f}":
-  "compás {b} de 4, acorde {c}: velocidad del eje × {f}"
+  "compás {b} de 4, acorde {c}: velocidad del eje × {f}",
+"Range {lo} to {hi} Hz":
+  "Rango de {lo} a {hi} Hz",
+"Type a frequency in Hz, or a note such as A4":
+  "Escribe una frecuencia en Hz, o una nota como La4"
 });

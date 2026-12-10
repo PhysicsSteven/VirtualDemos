@@ -38,6 +38,12 @@
 .setup-col .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 .setup-col .sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; border-top: 1px solid var(--line); padding-top: 6px; }
 .setup-col .chk { display: flex; gap: 6px; align-items: center; font-size: 0.82rem; color: var(--ink); }
+.hzrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.86rem; }
+.hzrow label { flex: 1 1 100%; }
+.hzin { display: inline-flex; align-items: center; gap: 4px; }
+.hzin input { width: 7.5em; font: inherit; font-size: 0.9rem; padding: 3px 6px; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; text-align: right; }
+.hzin input.bad { border-color: var(--bad, #c0392b); }
+.hzn { color: var(--muted); font-size: 0.8rem; }
 .wlist { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .wrow { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; }
 .wrow .sw { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
@@ -90,6 +96,7 @@
         <div class="setup-col" id="setupCard" role="group" aria-label="The axle and its wheels">
           <span class="card-title">Set up, then press Play</span>
           <div><div class="slider-head"><label for="sOm">Axle speed</label><output id="oOm" class="mono" for="sOm"></output></div><input type="range" id="sOm" min="-1.699" max="3.041" step="0.001" value="-0.301"></div>
+          <div class="hzrow"><label for="fHz">Frequency of the lowest wheel</label><span class="hzin"><input type="text" id="fHz" class="mono" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="hzNote"><span class="hzu">Hz</span></span><span class="hzn" id="hzNote" aria-live="polite"></span></div>
           <span class="sub" id="wTitle">Wheels on the axle</span>
           <ul class="wlist" id="wheels" aria-labelledby="wTitle"></ul>
           <button type="button" class="btn" id="addW">Add a wheel</button>
@@ -252,6 +259,15 @@
         if (two) { L[s] += Synth.soft(l); Rt[s] += Synth.soft(r); } else L[s] += Synth.soft((l + r) * Math.SQRT1_2);
       }
     }
+  }
+  /* a typed frequency: a number of hertz ("220", "261.63 Hz", "0,5"), or a note name at equal temperament from A4 = 440 Hz
+     (A4, C#5, Eb3; Do4, Sol♯3 on the Spanish page). NaN when it is neither. */
+  function parseHz(t) {
+    t = String(t).trim().replace(/−/g, '-');
+    const m = t.match(/^([A-Ga-g]|do|re|mi|fa|sol|la|si)\s*(#|♯|b|♭)?\s*(-?\d)$/i);   /* letter names, or the do re mi of the Spanish page */
+    if (m) { const L = m[1].toLowerCase(), k = (L.length > 1 ? { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 }[L] : 'c d ef g a b'.indexOf(L)) + (m[2] === '#' || m[2] === '♯' ? 1 : m[2] ? -1 : 0); return A4 * Math.pow(2, (k - 9) / 12 + (+m[3] - 4)); }
+    const n = t.replace(',', '.').match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?\s*(hz)?$/i);
+    return n ? parseFloat(n[1] + (n[2] || '')) : NaN;
   }
   // ==CORE END==
   if (typeof document === 'undefined') return;
@@ -549,7 +565,26 @@
     if (h !== lastOut) { $('out').innerHTML = h; lastOut = h; }
     $('count').textContent = VDI18N.t('t = {t} s', { t: S.t.toFixed(1) });
   }
-  function syncSlider() { $('sOm').max = Math.log10(omTop()).toFixed(3); $('sOm').value = Math.log10(S.om).toFixed(3); $('oOm').textContent = VDI18N.t('{v} turns/s', { v: fmtNum(S.om) }); }
+  function syncSlider() { $('sOm').max = Math.log10(omTop()).toFixed(3); $('sOm').value = Math.log10(S.om).toFixed(3); $('oOm').textContent = VDI18N.t('{v} turns/s', { v: fmtNum(S.om) }); syncHz(); }
+  /* the typed frequency: the hit rate of the wheel with the fewest teeth (the lowest note), Hz. The axle follows: Ω = f / n.
+     A note name is taken too (parseHz, in the core). */
+  const hzRange = () => [nmin() * OM_MIN, nmin() * omTop()];
+  const hzFmt = (f) => String(+f.toPrecision(5));
+  let hzMsg = 0;
+  function hzNote(f) { return f >= PITCH_MIN && !S.blind ? VDI18N.t('nearest note {n}', { n: noteTxt(f) }) : ''; }
+  function syncHz() {
+    const el = $('fHz'), f = nmin() * S.om;
+    if (document.activeElement !== el) { el.value = hzFmt(f); el.classList.remove('bad'); }
+    if (performance.now() > hzMsg) $('hzNote').textContent = hzNote(f);
+  }
+  function typeHz() {
+    const el = $('fHz'), f = parseHz(el.value), [lo, hi] = hzRange();
+    if (!(f > 0)) { el.classList.add('bad'); $('hzNote').textContent = tr('Type a frequency in Hz, or a note such as A4'); hzMsg = performance.now() + 2500; return; }
+    el.classList.remove('bad');
+    if (f < lo * 0.9999 || f > hi * 1.0001) { $('hzNote').textContent = VDI18N.t('Range {lo} to {hi} Hz', { lo: hzFmt(lo), hi: hzFmt(hi) }); hzMsg = performance.now() + 2500; } else hzMsg = 0;
+    setOm(Math.max(lo, Math.min(hi, f)) / nmin());
+    el.value = hzFmt(nmin() * S.om);
+  }
   function buildWheels() {
     const ul = $('wheels'); ul.innerHTML = ''; const sg = songNow();
     S.wheels.forEach((w, i) => {
@@ -663,12 +698,15 @@
   /* ---------- wiring ---------- */
   for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
   $('sOm').addEventListener('input', (e) => { const v = Math.pow(10, +e.target.value); setOm(VD.nice ? VD.nice(v) : v); });
+  $('fHz').addEventListener('change', typeHz);
+  $('fHz').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { typeHz(); $('fHz').select(); e.preventDefault(); } else if (e.key === 'Escape') { $('fHz').blur(); } });
+  $('fHz').addEventListener('blur', () => syncHz());
   $('play').addEventListener('click', () => setRun(!S.run));
   $('up').addEventListener('click', () => glide(1));
   $('down').addEventListener('click', () => glide(-1));
   $('addW').addEventListener('click', () => addWheel());
   $('chkH').addEventListener('change', (e) => { S.harm = e.target.checked; draw(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; lastOut = ''; readouts(); draw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; lastOut = ''; readouts(); syncHz(); draw(); });
   $('sound').addEventListener('click', () => setSound(!snd.on));
   $('vol').addEventListener('input', setVolume);
   document.addEventListener('visibilitychange', () => { if (document.hidden && snd.on) setSound(false); });
