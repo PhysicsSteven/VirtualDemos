@@ -114,6 +114,8 @@ VDI18N.add('es', 'demo/standing-waves', {
   "<span>Fino</span>",
 "Drive frequency f":
   "Frecuencia de excitación f",
+"<span>Show fewer</span>":
+  "<span>Ver menos</span>",
 "Two waves make a standing wave":
   "Dos ondas forman una onda estacionaria",
 "Two pulses pass through each other":
@@ -202,6 +204,10 @@ VDI18N.add('es', 'demo/standing-waves', {
   "desplazamiento dibujado {#}× más grande que la escala real · longitudes a lo largo de la soga a escala · arrastra para girar",
 "Amplitude (mm)":
   "Amplitud (mm)",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
+"<a><span>Linear Density of a String</span> <span>→</span></a>":
+  "<a><span>Densidad lineal de una cuerda</span> <span>→</span></a>",
 "Two waves of the same frequency moving in opposite directions make a standing wave. Change one amplitude or one frequency and see what survives.":
   "Dos ondas de la misma frecuencia que viajan en direcciones opuestas forman una onda estacionaria. Cambia una amplitud o una frecuencia y mira qué sobrevive.",
 "bridge, L = {#} m":
@@ -212,8 +218,8 @@ VDI18N.add('es', 'demo/standing-waves', {
   "movimiento lateral dibujado ×{#}, banda: donde se mueve la cuerda · longitudes a escala · arrastra para girar",
 "Mode amplitudes bₙ (mm): one mode only":
   "Amplitudes de los modos bₙ (mm): un solo modo",
-"Ideal flexible string: small amplitude, fixed ends, no stiffness. Harmonic and pluck motion have no damping, so the energy stays constant; the pluck is a sum of {#} modes. The driven string is a point force at x = L/{#} with the same damping rate γ = ω₁/Q for every mode, solved exactly with {#} modes, transients included. Up and down displacement is exaggerated. The 3D view shows the same motion on a sonometer, sideways in the plane of the box top and magnified by the factor printed under it; lengths along the string are to scale, and the hanging mass is m = T/g with g = {#} m/s². The string is drawn three times thicker than a {#} mm guitar string.":
-  "Cuerda flexible ideal: amplitud pequeña, extremos fijos, sin rigidez. Los movimientos de Armónico y Pulsar no tienen amortiguamiento, así que la energía se mantiene constante; el pulso es una suma de {#} modos. La cuerda forzada tiene una fuerza puntual en x = L/{#} con la misma tasa de amortiguamiento γ = ω₁/Q para cada modo, resuelta exactamente con {#} modos, transitorios incluidos. El desplazamiento hacia arriba y hacia abajo está exagerado. La vista 3D muestra el mismo movimiento en un sonómetro, de lado en el plano de la tapa de la caja y ampliado por el factor impreso debajo; las longitudes a lo largo de la cuerda están a escala, y la masa colgante es m = T/g con g = {#} m/s². La cuerda se dibuja tres veces más gruesa que una cuerda de guitarra de {#} mm.",
+"Ideal flexible string: small amplitude, fixed ends, no stiffness. Harmonic and pluck motion have no damping, so the energy stays constant; the pluck is a sum of {#} modes. The driven string is a point force at x = L/{#} with the same damping rate γ = ω₁/Q for every mode, solved exactly with {#} modes. A change of frequency, Q or string shows the string already in its steady state; Reset starts it from rest, and its build up is exact, transients included. Up and down displacement is exaggerated. The 3D view shows the same motion on a sonometer, sideways in the plane of the box top and magnified by the factor printed under it; lengths along the string are to scale, and the hanging mass is m = T/g with g = {#} m/s². The string is drawn five times thicker than a {#} mm guitar string.":
+  "Cuerda flexible ideal: amplitud pequeña, extremos fijos, sin rigidez. Los movimientos de Armónico y Pulsar no tienen amortiguamiento, así que la energía se mantiene constante; el pulso es una suma de {#} modos. La cuerda forzada tiene una fuerza puntual en x = L/{#} con la misma tasa de amortiguamiento γ = ω₁/Q para cada modo, resuelta exactamente con {#} modos. Un cambio de frecuencia, de Q o de la cuerda muestra la cuerda ya en su estado estacionario; Reiniciar la arranca desde el reposo, y su crecimiento es exacto, transitorios incluidos. El desplazamiento hacia arriba y hacia abajo está exagerado. La vista 3D muestra el mismo movimiento en un sonómetro, de lado en el plano de la tapa de la caja y ampliado por el factor impreso debajo; las longitudes a lo largo de la cuerda están a escala, y la masa colgante es m = T/g con g = {#} m/s². La cuerda se dibuja cinco veces más gruesa que una cuerda de guitarra de {#} mm.",
 "<span><i></i>String</span><span><i></i>Envelope of the harmonic</span><span><i></i>Nodes</span><span><i></i>Mode amplitudes</span>":
   "<span><i></i>Cuerda</span><span><i></i>Envolvente del armónico</span><span><i></i>Nodos</span><span><i></i>Amplitudes de los modos</span>",
 "Plays a pure tone at f₁ = {#} Hz. Sound stops when you leave the page.":
@@ -222,6 +228,12 @@ VDI18N.add('es', 'demo/standing-waves', {
   "Una cuerda fija en ambos extremos vibra solo en fₙ = n v/2L. La cuerda Mi grave de una guitarra suena como E2 a {#} Hz; su cuerda Mi aguda, de unos {#} g/m a una tensión similar, suena como E4 a {#} Hz.",
 "t = {#} ms <small>shown {#}× slower</small>":
   "t = {#} ms <small>mostrado {#}× más lento</small>",
+"A string {#} m long, fixed at both ends, at a tension of {#} N and a linear density of {#} g/m.":
+  "Una cuerda de {#} m de largo, fija en ambos extremos, con una tensión de {#} N y una densidad lineal de {#} g/m.",
+"The wave speed is {#} m/s and the fundamental frequency f₁ is {#} Hz.":
+  "La rapidez de la onda es {#} m/s y la frecuencia fundamental f₁ es {#} Hz.",
+"The string vibrates in harmonic {#}: frequency {#} Hz, wavelength {#} m, with {#} nodes counting the two ends.":
+  "La cuerda vibra en el armónico {#}: frecuencia {#} Hz, longitud de onda {#} m, con {#} nodos contando los dos extremos.",
 "T_beat = {#}/|f₁ − f₂| = {#} ms":
   "T_beat = {#}/|f₁ − f₂| = {#} ms",
 "Close up: f₁ = {#} Hz and f₂ = {#} Hz":
@@ -240,6 +252,8 @@ VDI18N.add('es', 'demo/standing-waves', {
   "Reproduce ambos tonos, el segundo con la amplitud relativa A₂/A₁. Escucha cómo la sonoridad crece y se desvanece. El sonido se detiene cuando sales de la página.",
 "Two tones a few hertz apart swell and fade in loudness at the difference frequency.":
   "Dos tonos separados unos pocos hertz crecen y se desvanecen en sonoridad a la frecuencia de la diferencia.",
+"t = {#} s <small>real time at {#}×</small>":
+  "t = {#} s <small>tiempo real a {#}×</small>",
 "Two pure tones and their sum, with the envelope that swells and fades at the beat frequency.":
   "Dos tonos puros y su suma, con la envolvente que crece y se desvanece a la frecuencia de pulsos.",
 "Tone {#} is {#} Hz.":
@@ -252,8 +266,6 @@ VDI18N.add('es', 'demo/standing-waves', {
   "La frecuencia de pulsos es de {#} Hz.",
 "The beat period is {#} ms.":
   "El periodo de los pulsos es de {#} ms.",
-"t = {#} s <small>real time at {#}×</small>":
-  "t = {#} s <small>tiempo real a {#}×</small>",
 "Energy (sum of {#} modes / triangle)":
   "Energía (suma de {#} modos / triángulo)",
 "{#} / {#} mJ":
@@ -268,8 +280,8 @@ VDI18N.add('es', 'demo/standing-waves', {
   "Pulso {#}, hacia la izquierda ← una joroba de la onda {#}, w₂ = v/2f₂ = {#} m",
 "each pulse comes out of the overlap unchanged":
   "cada pulso sale del traslape sin cambio",
-"Each driver sends a single pulse, one hump of its wave ({#} m wide here), and the two meet in the middle. Where they overlap the rope is at the sum of the two: {#} cm when the peaks coincide. Then each pulse goes on as if the other had never been there. Turn pulse {#} upside down and the overlap gives {#} − {#} = {#} cm; with equal amplitudes the rope is flat for an instant, yet still moving, so its energy is all kinetic then.":
-  "Cada excitador envía un solo pulso, una joroba de su onda ({#} m de ancho aquí), y los dos se encuentran en el centro. Donde se traslapan, la soga está en la suma de los dos: {#} cm cuando coinciden los picos. Luego cada pulso sigue como si el otro nunca hubiera estado ahí. Invierte el pulso {#} y el traslape da {#} − {#} = {#} cm; con amplitudes iguales la soga queda plana por un instante, pero sigue en movimiento, así que en ese momento toda su energía es cinética.",
+"Each driver sends a single pulse, one hump of its wave ({#} m wide here), and the two meet in the middle. Where they overlap the rope is at the sum of the two displacements: predict its height when the peaks coincide, then watch. Then each pulse goes on as if the other had never been there. Turn pulse {#} upside down and predict the overlap again; with equal amplitudes the rope is flat for an instant, yet still moving, so its energy is all kinetic then.":
+  "Cada excitador envía un solo pulso, una joroba de su onda ({#} m de ancho aquí), y los dos se encuentran en el centro. Donde se superponen, la cuerda está en la suma de los dos desplazamientos: predice su altura cuando los picos coinciden y luego observa. Después cada pulso sigue como si el otro nunca hubiera estado ahí. Voltea el pulso {#} de cabeza y predice de nuevo la superposición; con amplitudes iguales la cuerda queda plana por un instante, pero sigue moviéndose, así que entonces su energía es toda cinética.",
 "<span><i></i>Pulse {#}, moving right</span><span><i></i>Pulse {#}, moving left</span><span><i></i>Their sum</span>":
   "<span><i></i>Pulso {#}, hacia la derecha</span><span><i></i>Pulso {#}, hacia la izquierda</span><span><i></i>Su suma</span>",
 "Harmonic n = {#}: f₃ = {#} v/2L = {#} Hz, λ₃ = 2L/{#} = {#} m":
@@ -278,20 +290,14 @@ VDI18N.add('es', 'demo/standing-waves', {
   "La cuerda Mi grave de una guitarra, de {#} m de largo a unos {#} N, suena como E2 a {#} Hz. El armónico n acomoda n medias longitudes de onda entre los extremos fijos, así que fₙ = n v/2L = n f₁. Elige otros armónicos, o arrastra el puente para acortar la cuerda, como hace un traste.",
 "Plays a pure tone at f₃ = {#} Hz. Sound stops when you leave the page.":
   "Reproduce un tono puro en f₃ = {#} Hz. El sonido se detiene cuando sales de la página.",
-"A string {#} m long, fixed at both ends, at a tension of {#} N and a linear density of {#} g/m.":
-  "Una cuerda de {#} m de largo, fija en ambos extremos, con una tensión de {#} N y una densidad lineal de {#} g/m.",
-"The wave speed is {#} m/s and the fundamental frequency f₁ is {#} Hz.":
-  "La rapidez de la onda es {#} m/s y la frecuencia fundamental f₁ es {#} Hz.",
-"The string vibrates in harmonic {#}: frequency {#} Hz, wavelength {#} m, with {#} nodes counting the two ends.":
-  "La cuerda vibra en el armónico {#}: frecuencia {#} Hz, longitud de onda {#} m, con {#} nodos contando los dos extremos.",
 "Driven at f = {#} Hz (f/f₁ = {#})":
   "Forzada a f = {#} Hz (f/f₁ = {#})",
 "dashed: steady state envelope":
   "discontinua: envolvente del estado estacionario",
 "Steady amplitude against drive frequency (log scale)":
   "Amplitud estacionaria en función de la frecuencia de excitación (escala logarítmica)",
-"A driver near one end shakes the string at {#} Hz, and the string hardly moves. Sweep the frequency: the amplitude jumps each time f lands on one of the harmonics fₙ = n f₁ ({#}, {#}, {#} Hz, ...). The string needs a few damping times {#}/γ to build up; a higher Q gives taller, narrower peaks and a slower build up.":
-  "Un excitador cerca de un extremo sacude la cuerda a {#} Hz, y la cuerda apenas se mueve. Barre la frecuencia: la amplitud salta cada vez que f cae en uno de los armónicos fₙ = n f₁ ({#}, {#}, {#} Hz, ...). La cuerda necesita unos cuantos tiempos de amortiguamiento {#}/γ para crecer; una Q más alta da picos más altos y estrechos y un crecimiento más lento.",
+"A driver near one end shakes the string at {#} Hz, and the string hardly moves. Sweep the frequency: the amplitude jumps each time f lands on one of the harmonics fₙ = n f₁ ({#}, {#}, {#} Hz, ...). Each new frequency shows the string once it has settled; press Reset to start it from rest and watch it build up over a few damping times {#}/γ. A higher Q gives taller, narrower peaks and a slower build up.":
+  "Un excitador cerca de un extremo sacude la cuerda a {#} Hz, y la cuerda apenas se mueve. Barre la frecuencia: la amplitud salta cada vez que f cae en uno de los armónicos fₙ = n f₁ ({#}, {#}, {#} Hz, ...). Cada frecuencia nueva muestra la cuerda ya asentada; presiona Reiniciar para arrancarla desde el reposo y verla crecer durante unos cuantos tiempos de amortiguamiento {#}/γ. Una Q más alta da picos más altos y estrechos y un crecimiento más lento.",
 "<span><i></i>String</span><span><i></i>Steady state envelope</span><span><i></i>Resonance curve</span><span><i></i>Harmonics fₙ = n v/2L</span><span><i></i>Drive frequency and the driver</span>":
   "<span><i></i>Cuerda</span><span><i></i>Envolvente del estado estacionario</span><span><i></i>Curva de resonancia</span><span><i></i>Armónicos fₙ = n v/2L</span><span><i></i>Frecuencia de excitación y el excitador</span>",
 "Plays the drive frequency, as loud as the string's steady amplitude relative to the highest peak. Sound stops when you leave the page.":
@@ -344,6 +350,12 @@ VDI18N.add('es', 'demo/standing-waves', {
   "La amplitud estacionaria es {#} mm.",
 "The damping time is {#} ms.":
   "El tiempo de amortiguamiento es {#} ms.",
+"Ideal flexible string: small amplitude, fixed ends, no stiffness. Harmonic and pluck motion have no damping, so the energy stays constant; the pluck is a sum of {#} modes. The driven string is a point force at x = L/{#} with the same damping rate γ = ω₁/Q for every mode, solved exactly with {#} modes, transients included. Up and down displacement is exaggerated. The 3D view shows the same motion on a sonometer, sideways in the plane of the box top and magnified by the factor printed under it; lengths along the string are to scale, and the hanging mass is m = T/g with g = {#} m/s². The string is drawn three times thicker than a {#} mm guitar string.":
+  "Cuerda flexible ideal: amplitud pequeña, extremos fijos, sin rigidez. Los movimientos de Armónico y Pulsar no tienen amortiguamiento, así que la energía se mantiene constante; el pulso es una suma de {#} modos. La cuerda forzada tiene una fuerza puntual en x = L/{#} con la misma tasa de amortiguamiento γ = ω₁/Q para cada modo, resuelta exactamente con {#} modos, transitorios incluidos. El desplazamiento hacia arriba y hacia abajo está exagerado. La vista 3D muestra el mismo movimiento en un sonómetro, de lado en el plano de la tapa de la caja y ampliado por el factor impreso debajo; las longitudes a lo largo de la cuerda están a escala, y la masa colgante es m = T/g con g = {#} m/s². La cuerda se dibuja tres veces más gruesa que una cuerda de guitarra de {#} mm.",
+"Each driver sends a single pulse, one hump of its wave ({#} m wide here), and the two meet in the middle. Where they overlap the rope is at the sum of the two: {#} cm when the peaks coincide. Then each pulse goes on as if the other had never been there. Turn pulse {#} upside down and the overlap gives {#} − {#} = {#} cm; with equal amplitudes the rope is flat for an instant, yet still moving, so its energy is all kinetic then.":
+  "Cada excitador envía un solo pulso, una joroba de su onda ({#} m de ancho aquí), y los dos se encuentran en el centro. Donde se traslapan, la soga está en la suma de los dos: {#} cm cuando coinciden los picos. Luego cada pulso sigue como si el otro nunca hubiera estado ahí. Invierte el pulso {#} y el traslape da {#} − {#} = {#} cm; con amplitudes iguales la soga queda plana por un instante, pero sigue en movimiento, así que en ese momento toda su energía es cinética.",
+"A driver near one end shakes the string at {#} Hz, and the string hardly moves. Sweep the frequency: the amplitude jumps each time f lands on one of the harmonics fₙ = n f₁ ({#}, {#}, {#} Hz, ...). The string needs a few damping times {#}/γ to build up; a higher Q gives taller, narrower peaks and a slower build up.":
+  "Un excitador cerca de un extremo sacude la cuerda a {#} Hz, y la cuerda apenas se mueve. Barre la frecuencia: la amplitud salta cada vez que f cae en uno de los armónicos fₙ = n f₁ ({#}, {#}, {#} Hz, ...). La cuerda necesita unos cuantos tiempos de amortiguamiento {#}/γ para crecer; una Q más alta da picos más altos y estrechos y un crecimiento más lento.",
 "Time controls":
   "Controles de tiempo",
 "Run for a moment and pause again":
@@ -363,7 +375,5 @@ VDI18N.add('es', 'demo/standing-waves', {
 "Paused.":
   "En pausa.",
 "Close":
-  "Cerrar",
-"Each driver sends a single pulse, one hump of its wave ({#} m wide here), and the two meet in the middle. Where they overlap the rope is at the sum of the two displacements: predict its height when the peaks coincide, then watch. Then each pulse goes on as if the other had never been there. Turn pulse {#} upside down and predict the overlap again; with equal amplitudes the rope is flat for an instant, yet still moving, so its energy is all kinetic then.":
-  "Cada excitador envía un solo pulso, una joroba de su onda ({#} m de ancho aquí), y los dos se encuentran en el centro. Donde se superponen, la cuerda está en la suma de los dos desplazamientos: predice su altura cuando los picos coinciden y luego observa. Después cada pulso sigue como si el otro nunca hubiera estado ahí. Voltea el pulso {#} de cabeza y predice de nuevo la superposición; con amplitudes iguales la cuerda queda plana por un instante, pero sigue moviéndose, así que entonces su energía es toda cinética."
+  "Cerrar"
 });

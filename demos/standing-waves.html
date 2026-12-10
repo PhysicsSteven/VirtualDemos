@@ -460,6 +460,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     return Dnew;
   }
+  // the string in its steady state: the free damped part is zero, so every mode moves at the drive frequency with q_n = Re(G_n e^{iφ})
+  function settleDriven(D) { D.h.fill(0); D.hp.fill(0); }
   function restDriven(D) {   // string at rest at the current drive phase
     const c = Math.cos(D.phi), s = Math.sin(D.phi);
     for (let n = 1; n <= D.M; n++) { D.h[n] = -(D.Gr[n] * c - D.Gi[n] * s); D.hp[n] = -D.Om * (-D.Gr[n] * s - D.Gi[n] * c); }
@@ -520,7 +522,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   if (typeof document === 'undefined') {
     globalThis.SWV = { PI, TAU, WAVE_V, DRIVE_F0, DRIVE_XD, DRIVE_M, PLUCK_N, waveSpeed, stringFreq, soundSpeed, sineSeries, cosineSeries,
-      pluckCoeffs, triangle, modalEnergy, fieldEnergy, makeDriven, steadyG, setOmega, drivenQ, retarget, restDriven, stepDriven,
+      pluckCoeffs, triangle, modalEnergy, fieldEnergy, makeDriven, steadyG, setOmega, drivenQ, retarget, settleDriven, restDriven, stepDriven,
       steadyAmp, resonanceCurve, waveSum, waveEnvelope, beatEnvelope, pulseHump, twoPulses, pulsePass, G_N };
     return;
   }
@@ -548,7 +550,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     harmonics: { view: 'string', set: () => Object.assign(S.s, { L: 0.648, T: 70, mu: 6.14, mode: 'harm', n: 3 }),
       hint: 'A guitar\'s low E string, 0.648 m long at about 70 N, sounds E2 at 82.4 Hz. Harmonic n fits n half wavelengths between the fixed ends, so fₙ = n v/2L = n f₁. Pick other harmonics, or drag the bridge to shorten the string, as a fret does.' },
     resonance: { view: 'string', set: () => Object.assign(S.s, { L: 0.648, T: 70, mu: 6.14, mode: 'drive', f: 60, Q: 30 }),
-      hint: 'A driver near one end shakes the string at 60 Hz, and the string hardly moves. Sweep the frequency: the amplitude jumps each time f lands on one of the harmonics fₙ = n f₁ (82.4, 164.8, 247.2 Hz, ...). The string needs a few damping times 2/γ to build up; a higher Q gives taller, narrower peaks and a slower build up.' },
+      hint: 'A driver near one end shakes the string at 60 Hz, and the string hardly moves. Sweep the frequency: the amplitude jumps each time f lands on one of the harmonics fₙ = n f₁ (82.4, 164.8, 247.2 Hz, ...). Each new frequency shows the string once it has settled; press Reset to start it from rest and watch it build up over a few damping times 2/γ. A higher Q gives taller, narrower peaks and a slower build up.' },
     pluck: { view: 'string', set: () => Object.assign(S.s, { L: 0.648, T: 70, mu: 6.14, mode: 'pluck', d: 0.5, h: 6 }),
       hint: 'A string plucked at the middle is symmetric about the center, so every even harmonic, which has a node there, is missing. Drag the pluck point toward the bridge, as a guitarist does for a brighter tone, and the high harmonics come back.' },
     beats: { view: 'beats', set: () => { Object.assign(S.b, { f1: 440, df: 3, a2: 1 }); setMyst(false); },
@@ -558,7 +560,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   const MODEL = {
     waves: 'Ideal waves on a long string with no loss, both moving at v = 2 m/s. Amplitudes in cm, drawn larger than true scale. The 3D view shows the same waves on a rope: the rope is the sum, the red and blue ghosts are the two waves alone, and up and down displacement is drawn 10 times larger than true scale while lengths along the rope are to scale. Each driver moves its end of the rope just as the two waves move the rope there, so it sends its own wave in and takes the other one away with no reflection. Single pulses: each driver sends one hump of its wave, y = A sin(πu/w) over a width w = v/2f, from the rope’s ends at x = −0.75 m and 6.75 m; the rope is again the exact sum y₁ + y₂ (superposition on an ideal linear string), and each pulse leaves through the other driver. The pair is sent again 0.6 s after both have left.',
-    string: 'Ideal flexible string: small amplitude, fixed ends, no stiffness. Harmonic and pluck motion have no damping, so the energy stays constant; the pluck is a sum of 200 modes. The driven string is a point force at x = L/20 with the same damping rate γ = ω₁/Q for every mode, solved exactly with 40 modes, transients included. Up and down displacement is exaggerated. The 3D view shows the same motion on a sonometer, sideways in the plane of the box top and magnified by the factor printed under it; lengths along the string are to scale, and the hanging mass is m = T/g with g = 9.81 m/s². The string is drawn three times thicker than a 1.2 mm guitar string.',
+    string: 'Ideal flexible string: small amplitude, fixed ends, no stiffness. Harmonic and pluck motion have no damping, so the energy stays constant; the pluck is a sum of 200 modes. The driven string is a point force at x = L/20 with the same damping rate γ = ω₁/Q for every mode, solved exactly with 40 modes. A change of frequency, Q or string shows the string already in its steady state; Reset starts it from rest, and its build up is exact, transients included. Up and down displacement is exaggerated. The 3D view shows the same motion on a sonometer, sideways in the plane of the box top and magnified by the factor printed under it; lengths along the string are to scale, and the hanging mass is m = T/g with g = 9.81 m/s². The string is drawn five times thicker than a 1.2 mm guitar string.',
     beats: 'Two pure tones added; nothing else. The close up strips show about five cycles; the long strip is too dense to resolve single cycles, so it shows the band the signal fills.'
   };
 
@@ -574,10 +576,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   function rebuildPluck() { pluckB = pluckCoeffs(S.s.h * 1e-3, S.s.d * S.s.L, S.s.L, PLUCK_N); }
   function fRange() { const f1 = sF(1); return [Math.max(1, +(0.25 * f1).toFixed(1)), +(8.75 * f1).toFixed(1)]; }
-  function rebuildDriven(keep) {
+  // A change of f, Q or the string shows the string already settled into its new steady state (2026-12-10, Steve: the string kept
+  // flopping instead of filling the envelope). At 1.8 Hz on screen one damping time 2/γ = 2Q/ω₁ lasts (f/f₁)Q/π drive cycles, 11 s at
+  // f₂ with Q = 30 and over a minute at high Q, so a string carried over from the old setting took minutes to settle. Reset starts
+  // it from rest to watch the build up, transients included and exact.
+  function rebuildDriven() {
     const nd = makeDriven(S.s.L, S.s.T, muSI(), S.s.Q, DRIVE_M);
-    if (keep && D) retarget(D, nd, TAU * S.s.f);
-    else { setOmega(nd, TAU * S.s.f); restDriven(nd); }
+    if (D) nd.phi = D.phi;
+    setOmega(nd, TAU * S.s.f); settleDriven(nd);
     D = nd;
     curveDirty = true;
   }
@@ -1142,7 +1148,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   // Lengths along the string are to scale. Drag to turn, wheel or pinch to zoom, double click to reset. ?view=flat starts flat.
   const S3 = { want: true, ok: false, tried: false, loading: false, key: '', w: 0, h: 0, rect: null, K: 10, o: { th: -Math.PI / 2 - 0.14, ph: 0.98, zoom: 1 }, home: { th: -Math.PI / 2 - 0.14, ph: 0.98, zoom: 1 } };
   const NO3D = 'The 3D view needs WebGL, which this browser does not offer here: showing the flat view.';
-  const BOX = { x0: -0.14, x1: 1.12, w: 0.17, h: 0.085 }, BR = 0.032, Z0 = BOX.h + BR, PUL = 1.175, NSEG = 220, RS = 8, RSTR = 0.0018;
+  const BOX = { x0: -0.14, x1: 1.12, w: 0.17, h: 0.085 }, BR = 0.032, Z0 = BOX.h + BR, PUL = 1.175, NSEG = 220, RS = 8, RSTR = 0.003;
   let s3 = null;
   const on3 = () => S3.want && S3.ok && S.view === 'string';
   function init3() {
@@ -1176,7 +1182,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const post = mesh(box(0.012, 0.012, Z0 - BOX.h), darkMetal, true); post.position.set(PUL, -0.02, BOX.h + (Z0 - BOX.h) / 2 - 0.012); scene.add(post);
     const pul = mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.012, 32), metal, true); pul.position.set(PUL, 0, Z0 - 0.025); scene.add(pul);
     // the string: a tube rebuilt each frame, wound bronze; fixed runs to the hitch pin and down to the hanger
-    const strM = M({ roughness: 0.3, metalness: 0.35 });
+    const strM = M({ roughness: 0.35, metalness: 0.1 });
     const sg = new THREE.BufferGeometry(), nv = (NSEG + 1) * RS;
     sg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nv * 3), 3)); sg.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
     const idx = []; for (let i = 0; i < NSEG; i++) for (let j = 0; j < RS; j++) { const a = i * RS + j, b = i * RS + (j + 1) % RS, c = a + RS, d = b + RS; idx.push(a, c, b, b, c, d); }
@@ -1220,8 +1226,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c = g.boxCv.getContext('2d'); const mp = d ? '#8a6a44' : '#d4a86a'; c.fillStyle = mp; c.fillRect(0, 0, 1024, 128);
     for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(110,70,30,${0.06 + 0.05 * Math.abs(Math.sin(i * 3.1))})`; c.lineWidth = 2; c.beginPath(); const y = (i * 29) % 128; c.moveTo(0, y); for (let x = 0; x <= 1024; x += 40) c.lineTo(x, y + 2 * Math.sin(x * 0.013 + i * 0.7)); c.stroke(); }
     g.boxTex.needsUpdate = true; g.sideM.color = new THREE.Color(d ? '#6e5236' : '#b98a52'); g.brM.color = new THREE.Color(d ? '#4a3626' : '#5a3a26');
-    g.strM.color = new THREE.Color(d ? '#e8c590' : '#c9974c'); g.strM.emissive = new THREE.Color(d ? '#3a2a10' : '#2a1a05');
-    g.bandM.color = col(T.accent, '#c4811c'); g.ghostM.color = col(T.muted, '#73695c'); g.nodeM.color = col(T.equi, '#a7740b'); g.nodeM.emissive = col(T.equi, '#a7740b').multiplyScalar(0.35);
+    /* the string stands out from the maple box (2026-12-10, Steve: it was the color of the wood): nearly black on Day, pale steel on Night;
+       its band, where it moves, in the same color */
+    const sc = d ? '#fbf4e6' : '#1f1812';
+    g.strM.color = new THREE.Color(sc); g.strM.emissive = new THREE.Color(d ? '#6b5c44' : '#000000');
+    g.bandM.color = new THREE.Color(sc); g.bandM.opacity = d ? 0.3 : 0.26; g.ghostM.color = col(T.muted, '#73695c'); g.nodeM.color = col(T.equi, '#a7740b'); g.nodeM.emissive = col(T.equi, '#a7740b').multiplyScalar(0.35);
     c = g.rulCv.getContext('2d'); c.fillStyle = '#e9d9a4'; c.fillRect(0, 0, 2048, 96); c.fillStyle = '#2a2a2a'; c.font = '600 30px ' + T.mono; c.textAlign = 'center';
     for (let k = 0; k <= 100; k++) { const x = 4 + k * 2040 / 100, h = k % 10 === 0 ? 40 : k % 5 === 0 ? 28 : 18; c.fillRect(x - 1, 0, 2, h); if (k % 10 === 0 && k > 0 && k < 100) c.fillText(String(k / 100), x, 78); }
     c.fillText('0', 24, 78); c.fillText('1 m', 2000, 78);
@@ -1566,8 +1575,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     sMu: [() => S.s.mu, (v) => { S.s.mu = v; stringChanged(); }, (v) => v.toFixed(2) + ' g/m'],
     pD: [() => S.s.d, (v) => { S.s.d = v; rebuildPluck(); buildTables(); t = 0; }, (v) => `${(v * S.s.L).toFixed(3)} m = ${v.toFixed(2)} L`],
     pH: [() => S.s.h, (v) => { S.s.h = v; rebuildPluck(); t = 0; }, (v) => v.toFixed(1) + ' mm'],
-    dF: [() => S.s.f, (v) => { S.s.f = v; if (D) retarget(D, D, TAU * v); }, (v) => `${v.toFixed(1)} Hz`],
-    dQ: [() => S.s.Q, (v) => { S.s.Q = v; rebuildDriven(true); }, (v) => v.toFixed(0)],
+    dF: [() => S.s.f, (v) => { S.s.f = v; if (D) { setOmega(D, TAU * v); settleDriven(D); } }, (v) => `${v.toFixed(1)} Hz`],
+    dQ: [() => S.s.Q, (v) => { S.s.Q = v; rebuildDriven(); }, (v) => v.toFixed(0)],
     bF1: [() => S.b.f1, (v) => { S.b.f1 = v; if (S.b.myst !== null) S.b.df = S.b.myst - v; }, (v) => v.toFixed(0) + ' Hz'],
     bDf: [() => S.b.df, (v) => { S.b.df = v; }, (v) => (v > 0 ? '+' : '') + v.toFixed(1) + ' Hz'],
     bA2: [() => S.b.a2, (v) => { S.b.a2 = v; }, (v) => v.toFixed(2)]
@@ -1589,7 +1598,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.s.f < fa || S.s.f > fb) { S.s.f = Math.max(fa, Math.min(fb, S.s.f)); }
     el.value = S.s.f;
     rebuildPluck();
-    rebuildDriven(true);
+    rebuildDriven();
     buildTables();
   }
 
@@ -1601,7 +1610,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('modelHint').textContent = MODEL[v];
     buildKey(); updateReadouts(); soundRebuild();
     t = 0; holdSpan = null;
-    if (v === 'string' && S.s.mode === 'drive') restDriven(D);
+    if (v === 'string' && S.s.mode === 'drive') settleDriven(D);
     const sc = scene3(); if (sc && S3.want && !sc.ok && !sc.tried) setView3(true); else sync3();
     drawAll();
   }
@@ -1613,7 +1622,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('harmBlock').hidden = m !== 'harm'; $('pluckBlock').hidden = m !== 'pluck'; $('driveBlock').hidden = m !== 'drive'; $('dQBlock').hidden = m !== 'drive';
     $('genBox').hidden = $('secString').hidden || m !== 'drive';
     t = 0;
-    if (m === 'drive') { if (D) restDriven(D); }
+    if (m === 'drive') { if (D) settleDriven(D); }
     buildKey(); updateReadouts(); buildTables(); soundRebuild();
     if (!running) drawAll();
   }
@@ -1724,7 +1733,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     stringChanged(); syncSliders();
     buildHarmChips();
     setStrMode(S.s.mode);
-    rebuildDriven(false);
+    rebuildDriven();
     setView(P.view);
     setRunning(!reduce);
   }
@@ -1906,7 +1915,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   tokens();
   rebuildPluck();
-  rebuildDriven(false);
+  rebuildDriven();
   buildHarmChips();
   /* Function generator knobs (shared with string-density): one click every 12° of turn steps the demo's own range input by
      data-per; drag to turn, or arrows, Page Up/Down (10 clicks), Home/End, mouse wheel. The mark angle comes from the value. */
