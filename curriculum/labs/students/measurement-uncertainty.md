@@ -8,12 +8,12 @@ Textbook: OpenStax *University Physics*, Vol. 1, §1.6 (accuracy and precision) 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** "Hand timing, one swing"; "Hand timing, 10 swings"; "Photogate"; "A range of lengths"; "Length read to the bottom of the bob"; "Big swings, 40°". Each setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
+**Setups in the demo:** "Hand timing, one swing"; "Time it yourself"; "Hand timing, 10 swings"; "Photogate"; "A range of lengths"; "Length read to the bottom of the bob"; "Big swings, 40°". Each setup sets the timer, the swings per timing, the length, the release angle and where the length is read; it does not clear your readings.
 
 **Using the demo.**
 
-- The Set up cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type), the **Release angle θ₀**, the **Timer** (**Hand stopwatch** or **"Photogate"**), the **Swings per timing N** (1, 5, 10 or 20) and where the length is read (**Center of the bob** or **Bottom of the bob**). You can also drag the bob: sideways for θ₀, along the string for L.
-- **Release** swings the pendulum and times N swings, starting as the bob first passes the bottom; **16×** in the strip runs it faster. **Repeat 10 times** makes 10 more timings of the same setup at once. Every timing is recorded as a row in Readings by itself; × deletes a row.
+- The Set up cards under the picture hold the **Length L, as read on the meter stick** (slider, the L −1 cm, L +1 cm and L +20 cm buttons, or click its readout and type), the **Release angle θ₀**, the **Timer** (**Hand stopwatch**, **Time it yourself** or **"Photogate"**), the **Swings per timing N** (1, 5, 10 or 20) and where the length is read (**Center of the bob** or **Bottom of the bob**). You can also drag the bob: sideways for θ₀, along the string for L.
+- **Release** swings the pendulum and times N swings, starting as the bob first passes the bottom; **16×** in the strip runs it faster. **Repeat 10 times** makes 10 more timings of the same setup at once. Every timing is recorded as a row in Readings by itself; × deletes a row. With **Time it yourself** nothing is simulated: you are the stopwatch, and each press of **Record reading** (or Enter on the picture) is timed when you press.
 - The graph shows **Repeated timings** (a dot for each timing at the present setup, the mean, ± s and ± s/√n) or **T² against L** (every reading, the fitted line and the residuals below). The Analysis section gives the mean, s, s/√n and the fit's slope and intercept. Blind (under Lab) hides g and the predicted periods.
 
 **What the demo models.**
@@ -62,12 +62,13 @@ On a real bench, clamp the pivot firmly, keep the swing clear of people and equi
 
 Open **Lab** in the sidebar and check **Blind: hide g and the predicted periods, to work them out yourself**. Leave **Reveal what the simulation hid** unchecked until Part E. Every timing goes into Readings by itself. Press **Export to worksheet** at the end of each part, then **Clear**, so each part gets its own copy of the Data table. Record each copy's mean, s and s/√n from the Analysis section in the Summary table.
 
-**Part A: random scatter (about 15 minutes).**
+**Part A: random scatter (about 20 minutes).**
 
-1. Press the setup **"Hand timing, one swing"** (L = 1.000 m, θ₀ = 5°, N = 1, Hand stopwatch). Press **Release** once and watch a timing: the stopwatch starts as the bob first passes the bottom and stops one swing later. Then press **Repeat 10 times**, so you have 11 timings.
-2. Under **Repeated timings** the dots spread out. Record the mean $$\bar T$$, the standard deviation $$s$$ and the standard error $$s/\sqrt{n}$$ from Analysis. Export and Clear.
-3. Press **"Hand timing, 10 swings"** (N = 10). Press **Repeat 10 times**. Record $$\bar T$$, $$s$$ and $$s/\sqrt{n}$$ of the period T = t/N. Export and Clear.
-4. Press **"Photogate"** (N = 1) and press **Repeat 10 times**. Record what you see. Export and Clear.
+1. Press the setup **"Time it yourself"** (L = 1.000 m, θ₀ = 5°, N = 1). Here you are the stopwatch. Press **Release**, then press **Record reading** (in the bar above the picture, or Enter on the picture) each time the bob passes through the dashed circle at the bottom moving the same way, which is once per swing. Your first press starts the stopwatch; each later press records one swing's time and starts the next. Make 11 presses for 10 timings; if a press is not counted, the status line under Record reading says why, so just keep going. Record $$\bar T$$, $$s$$ and $$s/\sqrt{n}$$ from Analysis in the Summary table (row A0), then press **Clear**.
+2. Press the setup **"Hand timing, one swing"** (L = 1.000 m, θ₀ = 5°, N = 1, Hand stopwatch). Press **Release** once and watch a timing: the stopwatch starts as the bob first passes the bottom and stops one swing later. Then press **Repeat 10 times**, so you have 11 timings.
+3. Under **Repeated timings** the dots spread out. Record the mean $$\bar T$$, the standard deviation $$s$$ and the standard error $$s/\sqrt{n}$$ from Analysis. Export and Clear.
+4. Press **"Hand timing, 10 swings"** (N = 10). Press **Repeat 10 times**. Record $$\bar T$$, $$s$$ and $$s/\sqrt{n}$$ of the period T = t/N. Export and Clear.
+5. Press **"Photogate"** (N = 1) and press **Repeat 10 times**. Record what you see. Export and Clear.
 
 **Part B: g from one length (about 10 minutes).** Use your **"Hand timing, 10 swings"** data from Part A. Calculate $$g$$ from $$L = 1.000$$ m and $$\bar T$$. Take $$\delta L = 0.0005$$ m (half a millimeter) and $$\delta T$$ = the standard error, and propagate the uncertainty in g. Do the same for the photogate data, with $$\delta T$$ = half of the photogate's last digit (0.0005 s).
 
@@ -103,6 +104,7 @@ Keep one copy of the table for each export: three in Part A, one each in Parts C
 
 | Copy | Setup | $$n$$ | Mean $$\bar T$$ (s) | $$s$$ (s) | $$s/\sqrt{n}$$ (s) | $$g$$ (m/s²) | $$\delta g$$ (m/s²) |
 |---|---|---|---|---|---|---|---|
+| A0 | Your own presses | | | | | | |
 | A1 | Hand, 1 swing | | | | | | |
 | A2 | Hand, 10 swings | | | | | | |
 | A3 | Photogate | | | | | | |
@@ -111,7 +113,7 @@ Keep one copy of the table for each export: three in Part A, one each in Parts C
 ## Analysis
 
 1. Compare $$s$$ for one swing (A1) with $$s$$ of the period for 10 swings (A2). By what factor did it shrink? Explain the factor from how the stopwatch error arises.
-2. For A1, how many of your single timings fall within $$\pm s$$ of the mean? Compare the standard error with $$s$$ and explain why the mean is more certain than a single timing.
+2. For A1, how many of your single timings fall within $$\pm s$$ of the mean? Compare the standard error with $$s$$ and explain why the mean is more certain than a single timing. Then compare your own $$s$$ (A0) with A1's: A1's scatter is simulated (each press off by a random amount with standard deviation 0.05 s), yours came from your own presses.
 3. Why is $$s = 0$$ for the photogate (A3)? What uncertainty should you quote for its period, and why is it not zero?
 4. Report g from A2 and from A3 as value ± uncertainty with sensible rounding. Which term in $$\delta g/g$$ dominates in each case?
 5. From the Part C fit, report $$g = 4\pi^2/k$$ ($$k$$ the slope) with its uncertainty. Is the intercept consistent with zero within its uncertainty? Do the residuals look random?
