@@ -847,7 +847,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const yy = R * (2 * i / (n - 1) - 1) * 0.999;
       let r, z0;
       if (o.kind === 'near') { const d = e0.z - o.z; r = { x: 0, y: yTop, ux: 0, uy: (yy - yTop) / d }; z0 = o.z; }
-      else { const zs = view.z0 - 1; r = { x: 0, y: yy + yTop * (e0.z - zs), ux: 0, uy: -yTop }; z0 = zs; }
+      /* a far object's beam starts at the left edge of the view, but never past the first part: panned so the objective
+         was off screen, the beam began behind it, skipped it, and the highlighted rays changed with the pan (Steve 2026-12-11) */
+      else { const zs = Math.min(view.z0 - 1, e0.z - 1); r = { x: 0, y: yy + yTop * (e0.z - zs), ux: 0, uy: -yTop }; z0 = zs; }
       out.push(traceRay(all, z0, r, zEnd));
     }
     return { out, all };

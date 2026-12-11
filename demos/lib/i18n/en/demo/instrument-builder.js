@@ -145,13 +145,12 @@ VDI18N.add('en', 'demo/instrument-builder', [
 "The object itself, {#} cm in front of the eye.",
 "Focused {#} cm away (accommodating).",
 "No lenses: M = {#} cm/(distance to the eye)",
-"An object {#} mm tall at {#} cm on an optical rail marked in centimeters.",
-"There are no lenses or stops on the rail.",
-"There are no lenses, so this is the bare view.",
-"Angular magnification {#}.",
 "Blurred: the image is closer than {#} cm.",
 "The object itself, far away.",
 "No lenses: M = {#}",
+"There are no lenses or stops on the rail.",
+"There are no lenses, so this is the bare view.",
+"Angular magnification {#}.",
 "camera",
 "sensor",
 "The camera",
@@ -188,5 +187,6 @@ VDI18N.add('en', 'demo/instrument-builder', [
 "Part {#} is Eyepiece, a diverging lens with focal length −{#} cm and diameter {#} mm, at {#} cm.",
 "A distant sign {#}° across, so its light arrives as parallel beams.",
 "Part {#} is Erector, a converging lens with focal length {#} cm and diameter {#} mm, at {#} cm.",
+"An object {#} mm tall at {#} cm on an optical rail marked in centimeters.",
 "An instrument built by hand and shared by a link. Press a preset to start again from a ready made one."
 ]);
