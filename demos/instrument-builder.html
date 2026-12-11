@@ -62,6 +62,17 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
   .view.cam canvas { width: 225px; height: 150px; }
 }
 @media (max-width: 420px) { .view canvas { width: 138px; height: 138px; } .view.cam canvas { width: 300px; height: 200px; } }
+.app:not(.scope-on) .scope-only { display: none !important; }
+.app.scope-on .rail-only { display: none !important; }
+.sc-lab { display: block; margin: 10px 0 4px; font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+.stage-ctl .sc-lab { margin: 0; }
+.sc-eps { padding-top: 6px; padding-bottom: 6px; }
+.sc-eps .chips button { min-width: 4.2em; }
+.view.sc-ep canvas { width: 300px; height: 300px; touch-action: pan-y; }
+.view.sc-det canvas { width: 220px; height: 220px; }
+.view.sc-find canvas { width: 150px; height: 150px; }
+@media (min-width: 821px) { :root[data-projector="on"] .view.sc-ep canvas { width: 380px; height: 380px; } :root[data-projector="on"] .view.sc-det canvas { width: 280px; height: 280px; } :root[data-projector="on"] .view.sc-find canvas { width: 190px; height: 190px; } }
+@media (max-width: 420px) { .view.sc-ep canvas { width: 300px; height: 300px; } .view.sc-det canvas { width: 200px; height: 200px; } .view.sc-find canvas { width: 120px; height: 120px; } }
 </style>
 <link rel="stylesheet" id="vd-look" href="lib/look.css">
 <script id="vd-gear" src="lib/gear.js"></script>
@@ -87,22 +98,56 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
   <main class="bench">
     <div class="stage" id="stage">
       <div class="stage-ctl">
-        <div class="seg" role="group" aria-label="Perspective" id="dimSeg"><button type="button" data-dim="3d" aria-pressed="false">3D</button><button type="button" data-dim="flat" aria-pressed="true">Flat</button></div>
-        <div class="seg" role="group" aria-label="Rays drawn" id="raySeg">
+        <div class="seg rail-only" role="group" aria-label="Perspective" id="dimSeg"><button type="button" data-dim="3d" aria-pressed="false">3D</button><button type="button" data-dim="flat" aria-pressed="true">Flat</button></div>
+        <div class="seg rail-only" role="group" aria-label="Rays drawn" id="raySeg">
           <button type="button" data-r="both" aria-pressed="true">Both bundles</button>
           <button type="button" data-r="axis" aria-pressed="false">From the axis</button>
           <button type="button" data-r="edge" aria-pressed="false">From the top</button>
         </div>
+        <div class="seg scope-only" role="group" aria-label="Objective" id="scDesign"><button type="button" data-d="single" aria-pressed="false">Single lens</button><button type="button" data-d="achromat" aria-pressed="true">Achromatic lens</button><button type="button" data-d="mirror" aria-pressed="false">Mirror (Newtonian)</button><button type="button" data-d="cdk" aria-pressed="false">CDK20 (observatory)</button></div>
+        <label class="check scope-only" id="scDiagL"><input type="checkbox" id="scDiag"><span>Star diagonal</span></label>
         <span class="grow"></span>
-        <button type="button" class="btn" id="zoomOut" aria-label="Zoom out">−</button>
-        <button type="button" class="btn" id="zoomIn" aria-label="Zoom in">+</button>
-        <button type="button" class="btn" id="zoomFit">Fit</button>
+        <button type="button" class="btn rail-only" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" class="btn rail-only" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" class="btn rail-only" id="zoomFit">Fit</button>
+      </div>
+      <div class="stage-ctl scope-only sc-eps">
+        <span class="sc-lab" id="scEpL">Eyepiece</span>
+        <div class="chips" role="group" aria-labelledby="scEpL" id="scEp"></div>
       </div>
       <div class="pane" id="pane">
         <canvas id="can" tabindex="0" role="application" aria-label="The optical rail seen from the side, drawn to scale. Drag a lens, stop, the object or the eye along the rail; drag a selected lens's focal points to change its focal length and its rim to change its size. Drag empty space to pan, the wheel to zoom. Keys: Page Up and Page Down choose a part, arrows move it (Shift for 1 cm), [ and ] change a lens's focal length, Delete removes it."></canvas>
         <span class="blindtag" id="blindTag" hidden>Blind</span>
       </div>
-      <div class="views" id="views">
+      <div class="views scope-only" id="scViews">
+        <div class="view sc-ep">
+          <span class="vt" id="scEpTitle">Through the eyepiece</span>
+          <canvas id="vEp" width="300" height="300" tabindex="0" role="img" aria-label="The Moon through the eyepiece. Drag it, or use the arrow keys, to point the telescope."></canvas>
+          <span class="vs" id="scEpNote"></span>
+        </div>
+        <div class="view sc-det">
+          <span class="vt" id="scDetTitle">Middle of the view, enlarged</span>
+          <canvas id="vDet" width="220" height="220" role="img" aria-label="The middle of the eyepiece view, enlarged so the finest detail shows"></canvas>
+          <span class="vs" id="scDetNote"></span>
+        </div>
+        <div class="view sc-find">
+          <span class="vt" id="scFindTitle">The Moon by eye</span>
+          <canvas id="vFind" width="150" height="150" tabindex="0" role="img" aria-label="The Moon by eye, north up, with a circle where the telescope points. Click to point the telescope there."></canvas>
+          <span class="vs" id="scFindNote">Click to point the telescope</span>
+        </div>
+        <div class="vnum">
+          <dl class="readout">
+            <div class="big"><dt>Magnification M</dt><dd id="scM">—</dd></div>
+            <div class="big"><dt>Exit pupil</dt><dd id="scXP">—</dd></div>
+            <div class="wide"><dt>True field</dt><dd id="scTF" class="note">—</dd></div>
+            <div><dt>Brightness</dt><dd id="scBr">—</dd></div>
+            <div><dt>Smallest detail</dt><dd id="scSm">—</dd></div>
+            <div class="wide"><dt>Focus</dt><dd id="scFoc" class="note">—</dd></div>
+            <div class="wide"><dt>Which way up</dt><dd id="scUp" class="note">—</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="views rail-only" id="views">
         <div class="view" id="viewThru">
           <span class="vt" id="thruTitle">Through the instrument</span>
           <canvas id="vThru" width="190" height="190" role="img" aria-label="What the eye sees through the instrument"></canvas>
@@ -136,12 +181,61 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
           <button type="button" data-p="kepler" aria-pressed="false">Keplerian telescope</button>
           <button type="button" data-p="galileo" aria-pressed="false">Galilean telescope</button>
           <button type="button" data-p="terrestrial" aria-pressed="false">Terrestrial telescope</button>
+          <button type="button" data-p="scope" aria-pressed="false">Telescope on the Moon</button>
           <button type="button" data-p="scratch" aria-pressed="false">Start from scratch</button>
         </div>
         <details class="more"><summary>About this setup</summary><p class="hint" id="presetHint"></p></details>
       </section>
 
-      <section>
+      <section class="scope-only">
+        <h2>The telescope</h2>
+        <div class="slider-head"><label for="scD">Aperture D (objective diameter)</label><output id="oScD" for="scD"></output></div>
+        <input type="range" id="scD" min="2.5" max="30" step="0.1" value="10">
+        <div class="slider-head"><label for="scF">Focal length F</label><output id="oScF" for="scF"></output></div>
+        <input type="range" id="scF" min="30" max="350" step="0.1" value="100">
+        <div class="slider-head"><label for="scX">Focuser (out from best focus)</label><output id="oScX" for="scX"></output></div>
+        <input type="range" id="scX" min="-15" max="15" step="0.05" value="0">
+        <div class="slider-head"><label for="scP">Eye pupil diameter</label><output id="oScP" for="scP"></output></div>
+        <input type="range" id="scP" min="2" max="7" step="0.1" value="4">
+        <p class="hint" id="scCdkNote" hidden>The CDK20 f/6.8 is a real telescope (PlaneWave's published figures: 508 mm aperture, 3454 mm focal length, a 90 mm secondary mirror whose baffle blocks 39 % of the diameter), so its D and F stay fixed. Choose another objective to change them.</p>
+        <p class="hint">Drag the parts in the picture too: the top of the objective sets D, the <span id="scBackName">focuser body</span> sets F, and the focus knob racks the eyepiece in and out.</p>
+      </section>
+
+      <section class="scope-only">
+        <h2>Sky</h2>
+        <div class="slider-head"><label for="scAge">Moon's age (days after new Moon)</label><output id="oScAge" for="scAge"></output></div>
+        <input type="range" id="scAge" min="2" max="27.5" step="0.1" value="9.5">
+        <span class="sc-lab" id="scSeeL">Steadiness of the air (seeing)</span>
+        <div class="chips" role="group" aria-labelledby="scSeeL" id="scSee">
+          <button type="button" data-s="0.5" aria-pressed="false">Steady, 0.5″</button>
+          <button type="button" data-s="1" aria-pressed="false">Good, 1″</button>
+          <button type="button" data-s="2" aria-pressed="true">Typical, 2″</button>
+          <button type="button" data-s="4" aria-pressed="false">Poor, 4″</button>
+        </div>
+        <span class="sc-lab" id="scLookL">Point at</span>
+        <div class="chips" role="group" aria-labelledby="scLookL" id="scLook">
+          <button type="button" data-l="center" aria-pressed="false">Middle of the Moon</button>
+          <button type="button" data-l="copernicus" aria-pressed="false">Copernicus</button>
+          <button type="button" data-l="tycho" aria-pressed="false">Tycho</button>
+          <button type="button" data-l="plato" aria-pressed="false">Plato</button>
+          <button type="button" data-l="clavius" aria-pressed="false">Clavius</button>
+        </div>
+      </section>
+
+      <section class="scope-only">
+        <h2>What limits the detail</h2>
+        <dl class="readout">
+          <div class="wide"><dt>Aperture: 1.22λ/D at 550 nm</dt><dd id="scLimA" class="note">—</dd></div>
+          <div class="wide"><dt>The air (seeing)</dt><dd id="scLimS" class="note">—</dd></div>
+          <div class="wide"><dt>Your eye: 1′ ÷ M</dt><dd id="scLimE" class="note">—</dd></div>
+          <div class="wide"><dt>Color (the objective's glass)</dt><dd id="scCol" class="note">—</dd></div>
+          <div><dt>Focal ratio</dt><dd id="scFR">—</dd></div>
+          <div><dt>Light from a star</dt><dd id="scGa">—</dd></div>
+        </dl>
+        <details class="more"><summary>How the view is made</summary><p class="hint"><a href="telescope-aberrations.html">Telescope Aberrations</a> shows what real lens and mirror shapes and the moving air do to a star. The Moon is NASA's Lunar Reconnaissance Orbiter map of its brightness (LROC wide angle camera) with the heights measured by its laser altimeter (LOLA), seen from the middle of the near side. Sunlight falls on that ground from the Sun's direction for the Moon's age: each spot's brightness follows the Lommel–Seeliger law, and a spot is dark where a hill or a crater wall stands between it and the Sun, so shadows are as long as the real ones. The map shows nothing smaller than about 2 km, and libration and the Sun's small tilt are left out. Through the eyepiece every point of the sky becomes a small blur: diffraction by the round beam that enters the eye (with the secondary mirror's shadow for the reflectors), the focus error for each color of the screen (610, 550 and 465 nm, from the glass's index), the air's blur (a Gaussian as wide as the seeing), and the eye's own limit (a Gaussian 1′ wide). The picture is the Moon blurred by that pattern, as bright as it would look compared with the Moon by eye. Mirror reflectivity, lens coatings and the eyepiece's own flaws are left out.</p></details>
+      </section>
+
+      <section class="rail-only">
         <h2>Build</h2>
         <div class="row2">
           <button type="button" class="btn" id="addLens">Add a lens</button>
@@ -168,7 +262,7 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
         </div>
       </section>
 
-      <section>
+      <section class="rail-only">
         <h2>Object</h2>
         <div class="chips" id="objSeg" role="group" aria-label="Object">
           <button type="button" data-o="slide" aria-pressed="true">Slide, near</button>
@@ -178,7 +272,7 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
         <p class="hint" id="objHint"></p>
       </section>
 
-      <section>
+      <section class="rail-only">
         <h2>Viewer</h2>
         <div class="seg" role="group" aria-label="Viewer" id="viewerSeg"><button type="button" data-v="eye" aria-pressed="true">Eye</button><button type="button" data-v="camera" aria-pressed="false">Camera</button></div>
         <div id="edPupil">
@@ -196,7 +290,7 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
         <button type="button" class="btn" id="toPupil">Put it at the exit pupil</button>
       </section>
 
-      <section>
+      <section class="rail-only">
         <h2>Images, from the lens equation</h2>
         <table class="chain" id="chain"><thead><tr><th>Lens</th><th>d<sub>o</sub></th><th>d<sub>i</sub></th><th>m</th></tr></thead><tbody></tbody></table>
         <p class="hint">1/d<sub>o</sub> + 1/d<sub>i</sub> = 1/f, m = −d<sub>i</sub>/d<sub>o</sub>, in cm. Each image is the object of the next lens; d<sub>o</sub> &lt; 0 is a virtual object (the light converges toward a point past the lens). For a distant object d<sub>o</sub> = ∞ and the image height is −f × (the object's angle).</p>
@@ -205,7 +299,7 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
         </dl>
       </section>
 
-      <section>
+      <section class="rail-only">
         <h2>Magnification</h2>
         <dl class="readout">
           <div class="wide big"><dt>M from the traced rays, θ<sub>seen</sub>/θ<sub>without</sub></dt><dd id="rM">—</dd></div>
@@ -215,7 +309,7 @@ table.chain td { text-align: right; padding: 3px 4px; border-top: 1px solid var(
         <details class="more"><summary>How M is found</summary><p class="hint">θ<sub>seen</sub> is the angle at which the eye sees the top of the object: the direction of the ray from the top of the object that passes through the center of the eye's lens. θ<sub>without</sub> is the angle the object fills with no instrument: h/(25 cm) for a near object held at the near point, or its own angle for a distant one. M &lt; 0 means the view is upside down. The textbook formulas take the final image at infinity (the eye relaxed); they and the traced M agree when it is.</p></details>
       </section>
 
-      <section>
+      <section class="rail-only">
         <h2>Light and field</h2>
         <dl class="readout">
           <div class="wide"><dt>Aperture stop (limits the light from the axis)</dt><dd id="rStop" class="note">—</dd></div>
@@ -419,6 +513,118 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (passFraction(els, obj, m, zV, pupilD, n) >= 0.5 * f0) lo = m; else hi = m; }
     return { field: (lo + hi) / 2, f0 };
   }
+
+  /* ---------- A real telescope on the Moon (the setup "Telescope on the Moon") ----------
+     One objective (a single lens, a two glass achromat, or a mirror with a flat diagonal) of diameter D and focal length F, and an
+     eyepiece of focal length fe with an apparent field AFOV, all as ideal thin elements on one axis (lengths in cm, angles in
+     radians). The eye sits at the exit pupil and accommodates from infinity in to 25 cm, like the reduced eye above. Color
+     comes only from the objective's glass: its focal length at each wavelength from the Schott Sellmeier formulas. */
+  const ARCSEC = Math.PI / 648000;
+  const MOON_KM = { R: 1737.4, d: 384400 };            /* mean radius and mean distance (NASA GSFC Moon Fact Sheet; constants.js Rmoon, aMoon) */
+  const SYNODIC = 29.530589;                           /* mean synodic month, days (NASA GSFC Moon Fact Sheet) */
+  const EYE_ACUITY = 60 * ARCSEC;                      /* a normal eye resolves about 1′ (20/20 vision) */
+  const SCOPE_LAMBDA = 550e-7;                         /* green light, cm: the wavelength the objective's F is given at */
+  const RGB_NM = [610, 550, 465];                      /* one wavelength for each color of the screen */
+  const GLASS = {                                      /* Schott Sellmeier coefficients, λ in µm (the same as Telescope Aberrations) */
+    bk7: { B: [1.03961212, 0.231792344, 1.01046945], C: [0.00600069867, 0.0200179144, 103.560653] },
+    f2: { B: [1.34533359, 0.209073176, 0.937357162], C: [0.00997743871, 0.0470450767, 111.886764] }
+  };
+  function nGlass(g, nm) { const L = (nm / 1000) ** 2; let s = 1; g.B.forEach((b, i) => { s += b * L / (L - g.C[i]); }); return Math.sqrt(s); }
+  const LINE = { F: 486.1327, d: 587.5618, C: 656.2725 };
+  const abbe = (g) => (nGlass(g, LINE.d) - 1) / (nGlass(g, LINE.F) - nGlass(g, LINE.C));
+  /* the objective's power at wavelength nm over its power at 550 nm (its focal length there is F × the inverse).
+     single: one crown (N-BK7) lens. achromat: crown and flint (F2) thin lenses in contact whose powers make the F and C lines
+     focus together (φ₁/V₁ + φ₂/V₂ = 0). mirror: every color alike. */
+  function powerAt(design, nm) {
+    if (design === 'mirror' || design === 'cdk') return 1;
+    const g = GLASS.bk7, f = GLASS.f2;
+    const ph = (lam) => {
+      if (design === 'single') return nGlass(g, lam) - 1;
+      const V1 = abbe(g), V2 = abbe(f), p1 = V1 / (V1 - V2), p2 = -V2 / (V1 - V2);
+      return p1 * (nGlass(g, lam) - 1) / (nGlass(g, LINE.d) - 1) + p2 * (nGlass(f, lam) - 1) / (nGlass(f, LINE.d) - 1);
+    };
+    return ph(nm) / ph(550);
+  }
+  /* A Newtonian's diagonal mirror sits in the converging cone a distance s before the focus, s = the tube's radius (0.55 D) plus
+     7 cm to the eyepiece's focal plane; it must catch the cone from the middle of the field, s D/F wide, plus 0.5 cm for the
+     edges of the field. Its shadow is the central obstruction, as a fraction of D. */
+  /* The PlaneWave CDK20 f/6.8 (the 20 inch corrected Dall–Kirkham at Steve's local observatory), from PlaneWave's published
+     specifications (planewave.com, CDK20 f/6.8 Optical Tube Assembly): aperture 508 mm, focal length 3454 mm, f/6.8, central
+     obstruction 39 % of the primary's diameter, secondary 90 mm, tube 1194 mm long, focus 224 mm behind the mounting surface,
+     image circle 52 mm. Two mirrors fold the light; the lens group near the focus that corrects the field is left out (it
+     leaves the colors in focus together). */
+  const CDK20 = { D: 50.8, F: 345.4, eps: 0.39, sec: 9.0, len: 119.4, back: 22.4, circle: 5.2 };
+  const obstruction = (design, D, F) => (design === 'cdk' ? CDK20.eps : design === 'mirror' ? Math.min(0.5, ((0.55 * D + 7) * D / F + 0.5) / D) : 0);
+  /* Everything the eyepiece view needs. t = { design, D, F, fe, afov (degrees), x (focuser out from best focus, cm),
+     pupil (eye, cm), seeing (arcsec, FWHM) }. */
+  function scopeOptics(t) {
+    const { design, D, F, fe, x, pupil } = t;
+    const M = F / fe;                                          /* the eye relaxed, focus at x = 0: M = F/fe */
+    const zE = F + fe + x;                                     /* the eyepiece, from the objective */
+    const er = 1 / (1 / fe - 1 / zE);                          /* eye relief: the objective's image through the eyepiece */
+    const dEx = D * er / zE;                                   /* exit pupil diameter */
+    const eps = obstruction(design, D, F);
+    const beam = Math.min(dEx, pupil), obs = Math.min(eps * dEx, beam);
+    const bright = (beam * beam - obs * obs) / (pupil * pupil);       /* light per area of the picture, over the bare eye */
+    const gather = bright * M * M;                                     /* light from a star, over the bare eye */
+    const Deff = M * beam;                                             /* the part of the objective the eye uses */
+    /* vergence at the eye for each color (per cm; > 0 converging): the color's image is at F/power, the eyepiece at zE */
+    const Vc = RGB_NM.map((nm) => {
+      const Fc = F / powerAt(design, nm), dO = zE - Fc, Vo = 1 / fe - 1 / dO;
+      return Vo / (1 - er * Vo);
+    });
+    const acc = Math.min(0, Math.max(-EYE_AMP, Vc[1]));               /* the eye focuses for green, as far as it can */
+    const dV = Vc.map((v) => v - acc);                                 /* what the eye cannot take out */
+    /* The blur each color makes, as a full angle in the eyepiece (geometric: the beam's width times the vergence error), then
+       on the sky (÷ M). Diffraction, seeing and the eye's own limit are separate. */
+    const blurApp = dV.map((v) => Math.abs(v) * beam);
+    const afov = t.afov * Math.PI / 180, fstop = 2 * fe * Math.tan(afov / 2), trueField = 2 * Math.atan(fstop / (2 * F));
+    const rayleigh = 1.22 * SCOPE_LAMBDA / Deff, eyeLim = EYE_ACUITY / M, seeing = (t.seeing || 0) * ARCSEC;
+    const limits = [['aperture', rayleigh], ['air', seeing], ['eye', eyeLim]];
+    let worst = limits[0]; for (const L of limits) if (L[1] > worst[1]) worst = L;
+    return { M, zE, er, dEx, eps, beam, bright, gather, Deff, Vc, acc, dV, blurApp, afov, fstop, trueField, rayleigh, eyeLim, seeing,
+      limitBy: worst[0], smallest: worst[1], km: worst[1] * MOON_KM.d, ratio: F / D, sharp: Math.abs(dV[1]) * beam <= EYE_ACUITY };
+  }
+  /* Bessel J0 (rational approximations of Numerical Recipes, 2nd ed., §6.5; error below 1e−8) */
+  function besselJ0(x) {
+    const ax = Math.abs(x);
+    if (ax < 8) {
+      const y = x * x;
+      return (57568490574.0 + y * (-13362590354.0 + y * (651619640.7 + y * (-11214424.18 + y * (77392.33017 + y * -184.9052456))))) /
+        (57568490411.0 + y * (1029532985.0 + y * (9494680.718 + y * (59272.64853 + y * (267.8532712 + y)))));
+    }
+    const z = 8 / ax, y = z * z, xx = ax - 0.785398164;
+    const p = 1 + y * (-0.1098628627e-2 + y * (0.2734510407e-4 + y * (-0.2073370639e-5 + y * 0.2093887211e-6)));
+    const q = -0.1562499995e-1 + y * (0.1430488765e-3 + y * (-0.6911147651e-5 + y * (0.7621095161e-6 - y * 0.934935152e-7)));
+    return Math.sqrt(0.636619772 / ax) * (Math.cos(xx) * p - z * Math.sin(xx) * q);
+  }
+  /* The image of a point (a star) for a round beam of diameter d with a central obstruction eps (a fraction of d) and a
+     defocus of W waves at its edge (W = ΔV (d/2)²/(2λ)), at wavelength lam: the scalar Fraunhofer pattern
+     I(θ) ∝ |∫ exp(2πi W ρ²) J0(v ρ) ρ dρ|², ρ from eps to 1, v = π d θ/λ, by Simpson's rule. Returns I at the angles in th
+     (radians), not normalized. With W = 0 and eps = 0 it is the Airy pattern, first dark ring at θ = 1.22 λ/d. */
+  function psfRadial(d, eps, W, lam, th) {
+    const vMax = Math.PI * d * th[th.length - 1] / lam;
+    let n = Math.ceil(24 * Math.abs(W) + 4 * vMax / Math.PI + 64); n = Math.min(6000, n + (n % 2));
+    const out = new Float64Array(th.length), a = eps, h = (1 - a) / n;
+    const cw = new Float64Array(n + 1), sw = new Float64Array(n + 1), rho = new Float64Array(n + 1);
+    for (let k = 0; k <= n; k++) {
+      const r = a + k * h, w = (k === 0 || k === n ? 1 : k % 2 ? 4 : 2) * r, ph = 2 * Math.PI * W * r * r;
+      rho[k] = r; cw[k] = w * Math.cos(ph); sw[k] = w * Math.sin(ph);
+    }
+    th.forEach((t, i) => {
+      const v = Math.PI * d * t / lam; let re = 0, im = 0;
+      for (let k = 0; k <= n; k++) { const j = besselJ0(v * rho[k]); re += cw[k] * j; im += sw[k] * j; }
+      out[i] = (re * re + im * im) * h * h / 9;
+    });
+    return out;
+  }
+  /* The Moon as lit by the Sun, age days after new Moon: the longitude under the Sun (east positive, from the middle of the
+     near side), 180° at new Moon, 90° at first quarter, 0° at full. The Sun's latitude (within 1.6°) and libration are left out. */
+  const sunLongitude = (age) => 180 - 360 * age / SYNODIC;
+  /* Lommel–Seeliger reflection, the law that keeps the full Moon about as bright at its edge as in the middle: brightness
+     ∝ albedo × cos i/(cos i + cos e), i and e the angles of the sunlight and of the line of sight from the ground's normal.
+     Scaled by 2 so that ground lit and seen straight on (i = e = 0) shows its albedo. */
+  const lommel = (ci, ce) => (ci <= 0 || ce <= 0 ? 0 : 2 * ci / (ci + ce));
   // ==CORE END==
   if (typeof document === 'undefined') return;
 
@@ -911,6 +1117,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!T || !W || !model) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); tagBoxes = [];
     const G = window.VDGear; if (G && G.backdrop) G.backdrop(ctx, W, H); else { ctx.fillStyle = T.canvas; ctx.fillRect(0, 0, W, H); }
+    if (SCOPE.on) { if (SCOPE.o) drawScope(); return; }
     const ps = proj();
     /* the axis */
     ctx.strokeStyle = T.muted; ctx.globalAlpha = 0.5; ctx.lineWidth = 1; ctx.setLineDash([6 * ps, 5 * ps]); ctx.beginPath(); ctx.moveTo(0, view.cy + 0.5); ctx.lineTo(W, view.cy + 0.5); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -973,6 +1180,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   let pending = 0;
   function update(o = {}) {
+    if (SCOPE.on) return;
     syncStops(); clampAll(); compute(!!o.fast);
     if (!view.user && !o.keepView) fit();
     readouts(); if (!o.noEditor) editor(); draw(); draw3();
@@ -981,6 +1189,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   const changed = (o) => { S.preset = 'custom'; update(o); };
   function applyPreset(k) {
+    if (k === 'scope') {
+      if (!S.obj) applyPreset('microscope');
+      S.preset = 'scope'; S.sel = null; $('presetHint').textContent = window.VDI18N ? VDI18N.t(SCOPE_HINT) : SCOPE_HINT;
+      for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === 'scope'));
+      enterScope(); return;
+    }
+    leaveScope();
     const p = PRESETS[k]; S.preset = k; S.obj = Object.assign({}, p.obj); S.els = p.parts(); S.viewer = p.view; S.sel = null;
     compute(true);
     if (p.eye === 'pupil') { const pu = pupils(S.els, S.obj); S.zV = pu.ex.z; }
@@ -1015,6 +1230,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   let drag = null;
   can.addEventListener('pointerdown', (ev) => {
+    if (SCOPE.on) return;
     const r = can.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, h = hit(px, py);
     can.focus({ preventScroll: true });
     if (!h) { if (ev.pointerType === 'touch') return; drag = { kind: 'pan', x0: px, z00: view.z0, y0: py, cy0: view.cy }; can.setPointerCapture(ev.pointerId); return; }
@@ -1024,6 +1240,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     view.user = true; editor(); draw();
   });
   can.addEventListener('pointermove', (ev) => {
+    if (SCOPE.on) return;
     const r = can.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
     if (!drag) { const h = hit(px, py); can.style.cursor = h ? (h.kind === 'D' || (h.kind === 'obj' && h.top) ? 'ns-resize' : 'ew-resize') : 'grab'; return; }
     if (drag.kind === 'pan') { view.z0 = drag.z00 - (px - drag.x0) / view.s; view.cy = drag.cy0 + (py - drag.y0); view.user = true; draw(); return; }
@@ -1035,15 +1252,17 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     else if (drag.kind === 'obj') { if (drag.top) S.obj.h = Math.max(0.01, Math.min(2, Math.round(((view.cy - py) / view.s) * 1000) / 1000)); else S.obj.z = snap(Math.min(drag.z0 + dz, (usable(S.els, { kind: 'far' })[0] || { z: S.zV }).z - 0.05)); }
     changed({ fast: true, keepView: true });
   });
-  const endDrag = () => { if (drag && drag.kind !== 'pan') { dragging = false; changed({ keepView: true }); } drag = null; };
+  const endDrag = () => { if (SCOPE.on) { drag = null; return; } if (drag && drag.kind !== 'pan') { dragging = false; changed({ keepView: true }); } drag = null; };
   can.addEventListener('pointerup', endDrag); can.addEventListener('pointercancel', endDrag);
   can.addEventListener('wheel', (ev) => {
+    if (SCOPE.on) return;
     ev.preventDefault(); zoomBy(Math.exp(-ev.deltaY * 0.0015));   /* the wheel zooms about the view's center, like the buttons and keys (Steve 2026-11-12: centered everywhere) */
   }, { passive: false });
   function zoomBy(k) { const z = Zof(W / 2); view.s = Math.max(1, Math.min(4000, view.s * k)); view.z0 = z - W / 2 / view.s; view.user = true; draw(); }
   $('zoomIn').addEventListener('click', () => zoomBy(1.5)); $('zoomOut').addEventListener('click', () => zoomBy(1 / 1.5));
   $('zoomFit').addEventListener('click', () => { view.cy = H * 0.46; fit(); draw(); });
   can.addEventListener('keydown', (ev) => {
+    if (SCOPE.on) return;
     const ids = ['obj'].concat(parts().map((e) => e.id)).concat(['viewer']);
     if (ev.key === 'PageDown' || ev.key === 'PageUp') { const i = ids.indexOf(S.sel); S.sel = ids[(i + (ev.key === 'PageDown' ? 1 : ids.length - 1) + (i < 0 ? 1 : 0)) % ids.length]; editor(); draw(); ev.preventDefault(); return; }
     const e = selPart(), step = ev.shiftKey ? 1 : 0.1;
@@ -1309,28 +1528,580 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   view3 = VD3K.view({ seg: '#dimSeg', init: init3D, start: 'flat', change: (on) => { if (g3) g3.S3.el.hidden = !on; can.style.visibility = on ? 'hidden' : 'visible'; ['zoomIn', 'zoomOut', 'zoomFit'].forEach((id) => { $(id).hidden = on; }); if (on) draw3(); else draw(); },
     status: (msg) => { $('rCheck').textContent = msg; } });
 
+  /* ---------- The setup "Telescope on the Moon": a real telescope you can change, and the Moon through its eyepiece ----------
+     The pane draws the telescope from the side, to scale, with the parts you can drag; the views below show the eyepiece's
+     whole field, its middle enlarged to the eye's resolution, and the Moon by eye with where the telescope points. */
+  const EYEPIECES = [[40, 43], [32, 50], [25, 52], [15, 52], [10, 52], [6, 68], [4, 68]];   /* focal length mm, apparent field °: Plössls (a 40 mm is held to 43° by its 1.25 inch barrel) and two wide fields */
+  const FEATURES = { center: [0, 0], copernicus: [9.62, -20.08], tycho: [-43.31, -11.36], plato: [51.62, -9.38], clavius: [-58.62, -14.73] };   /* latitude, longitude east (IAU Gazetteer of Planetary Nomenclature) */
+  const SC0 = { design: 'achromat', D: 10, F: 100, ep: 2, diag: false, x: 0, pupil: 0.4, seeing: 2, age: 9.5, px: 0, py: 0 };
+  const SC = Object.assign({}, SC0);
+  const SCOPE = { on: false, o: null, drag: null, geo: null };
+  const RAIL_COLS = [['f_obj_cm', 'f₁ (cm)'], ['f_eye_cm', 'f₂ (cm)'], ['D_obj_cm', 'D (cm)'], ['M', 'M'], ['gather', 'star light']];
+  const SCOPE_COLS = [['D_cm', 'D (cm)'], ['F_cm', 'F (cm)'], ['eyepiece_mm', 'eyepiece (mm)'], ['M', 'M'], ['smallest_km', 'smallest (km)']];
+  const SCOPE_HINT = 'A telescope you can change, aimed at the Moon. Pick the objective (a single lens, a two glass achromatic lens, a Newtonian mirror, or the CDK20 f/6.8 of a real observatory), its diameter and focal length, and an eyepiece, and see the Moon through it: M = F/fe, the true field is about the eyepiece\'s apparent field ÷ M, the exit pupil is D/M, and the finest detail is set by the aperture, the air or your eye. Turn the focus knob to focus. Drag the eyepiece view to point the telescope.';
+  const MOON_TH = Math.asin(MOON_KM.R / MOON_KM.d);                 /* the Moon's angular radius, 0.259° */
+  const DET_HALF = Math.tan(2 * Math.PI / 180), EP_HALF = Math.tan(36 * Math.PI / 180);   /* half widths of the views, as tangents of the apparent angle */
+  const scopeT = () => ({ design: SC.design, D: SC.D, F: SC.F, fe: EYEPIECES[SC.ep][0] / 10, afov: EYEPIECES[SC.ep][1], x: SC.x / 10, pupil: SC.pupil, seeing: SC.seeing });
+  /* which way the picture is turned: straight through a lens or off a Newtonian's two mirrors, turned 180°; a star diagonal's
+     one mirror turns it back upright but reversed left to right */
+  const orient = () => (SC.design !== 'mirror' && SC.diag ? { sx: -1, sy: 1 } : { sx: -1, sy: -1 });
+
+  /* ---- the Moon map: loaded the first time this setup opens ---- */
+  const MD = { state: 'none', N: 0, alb: null, hgt: null, hmax: 0, shade: null, mips: null, age: null };
+  function loadMoon() {
+    if (MD.state !== 'none') return;
+    MD.state = 'loading';
+    const im = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const pixels = (img) => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+    Promise.all([im('instrument-builder-data/moon-albedo.jpg'), im('instrument-builder-data/moon-height.webp')]).then(([a, h]) => {
+      const N = a.naturalWidth, Nh = h.naturalWidth, pa = pixels(a), ph = pixels(h);
+      /* albedo: stored as sRGB gray, 250 = the brightest 0.1 % of the near side; made linear */
+      const lut = new Float32Array(256); for (let v = 0; v < 256; v++) { const c = v / 250; lut[v] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+      const alb = new Float32Array(N * N); for (let i = 0; i < N * N; i++) alb[i] = lut[pa[4 * i]];
+      /* heights: 4 m steps above −10 km, as two bytes; in units of the Moon's radius, upsampled to the albedo grid */
+      const hs = new Float32Array(Nh * Nh); for (let i = 0; i < Nh * Nh; i++) { const v = ph[4 * i] * 256 + ph[4 * i + 1]; hs[i] = v ? (v * 4 - 10000) / (MOON_KM.R * 1000) : 0; }
+      const hgt = new Float32Array(N * N); let hmax = 0;
+      for (let j = 0; j < N; j++) { const gy = Math.min(Nh - 1.001, Math.max(0, (j + 0.5) / N * Nh - 0.5)), y0 = Math.floor(gy), fy = gy - y0;
+        for (let i = 0; i < N; i++) { const gx = Math.min(Nh - 1.001, Math.max(0, (i + 0.5) / N * Nh - 0.5)), x0 = Math.floor(gx), fx = gx - x0, k = y0 * Nh + x0;
+          const v = (hs[k] * (1 - fx) + hs[k + 1] * fx) * (1 - fy) + (hs[k + Nh] * (1 - fx) + hs[k + Nh + 1] * fx) * fy; hgt[j * N + i] = v; if (v > hmax) hmax = v; } }
+      Object.assign(MD, { state: 'ready', N, alb, hgt, hmax });
+      scopeUpdate();
+    }).catch(() => { MD.state = 'error'; scopeUpdate(); });
+  }
+  /* Light the map for the Moon's age: Lommel–Seeliger on the ground's own slope (from the heights), and a shadow wherever the
+     ground between the spot and the Sun rises above the line to the Sun (marched one map pixel at a time). Then halved
+     copies (mipmaps) for views that show the map small. */
+  function shadeMoon(age) {
+    const N = MD.N, H = MD.hgt, A = MD.alb, out = MD.shade || new Float32Array(N * N), p = 2 / N, top = 1 + MD.hmax;
+    const L = sunLongitude(age) * Math.PI / 180, sx = Math.sin(L), sz = Math.cos(L);
+    const hAt = (X, Y) => { const gx = (X + 1) / p - 0.5, gy = (1 - Y) / p - 0.5, x0 = Math.floor(gx), y0 = Math.floor(gy);
+      if (x0 < 0 || y0 < 0 || x0 >= N - 1 || y0 >= N - 1) return 0; const fx = gx - x0, fy = gy - y0, k = y0 * N + x0;
+      return (H[k] * (1 - fx) + H[k + 1] * fx) * (1 - fy) + (H[k + N] * (1 - fx) + H[k + N + 1] * fx) * fy; };
+    for (let j = 0; j < N; j++) {
+      const Y = 1 - (j + 0.5) * p;
+      for (let i = 0; i < N; i++) {
+        const X = -1 + (i + 0.5) * p, k = j * N + i, r2 = X * X + Y * Y;
+        if (r2 >= 0.9999 || i < 1 || j < 1 || i >= N - 1 || j >= N - 1) { out[k] = 0; continue; }
+        /* the ground's normal from its neighbors' positions, each (1 + h) along its own direction */
+        const P = (x, y, h) => { const z = Math.sqrt(Math.max(0, 1 - x * x - y * y)), q = 1 + h; return [q * x, q * y, q * z]; };
+        const e = P(X + p, Y, H[k + 1]), w = P(X - p, Y, H[k - 1]), n = P(X, Y + p, H[k - N]), s = P(X, Y - p, H[k + N]);
+        const ax = e[0] - w[0], ay = e[1] - w[1], az = e[2] - w[2], bx = n[0] - s[0], by = n[1] - s[1], bz = n[2] - s[2];
+        let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+        const ci = nx * sx + nz * sz, ce = nz;
+        if (ci <= 0 || ce <= 0) { out[k] = 0; continue; }
+        /* the shadow test: march toward the Sun until the line is above the highest ground or leaves the near side */
+        const c = P(X, Y, H[k]); let qx = c[0], qy = c[1], qz = c[2], lit = true;
+        for (let m = 0; m < 900; m++) {
+          qx += sx * p; qz += sz * p;
+          const rq = Math.sqrt(qx * qx + qy * qy + qz * qz); if (rq > top) break;
+          if (qz / rq < 0.03) break;
+          if (rq < 1 + hAt(qx / rq, qy / rq)) { lit = false; break; }
+        }
+        out[k] = lit ? A[k] * lommel(ci, ce) : 0;
+      }
+    }
+    MD.shade = out; MD.age = age;
+    const mips = [{ n: N, a: out }];
+    while (mips[mips.length - 1].n > 64) {
+      const s = mips[mips.length - 1], n = s.n / 2, a = new Float32Array(n * n);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = 2 * j * s.n + 2 * i; a[j * n + i] = 0.25 * (s.a[k] + s.a[k + 1] + s.a[k + s.n] + s.a[k + s.n + 1]); }
+      mips.push({ n, a });
+    }
+    MD.mips = mips;
+  }
+  /* the lit Moon at (u, v) (units of its radius, east and north as seen by eye) for a pixel w wide */
+  function moonAt(u, v, w) {
+    if (u * u + v * v >= 1) return 0;
+    let L = 0; while (L + 1 < MD.mips.length && w > 2 * 2 / MD.mips[L].n) L++;
+    const { n, a } = MD.mips[L], gx = (u + 1) / 2 * n - 0.5, gy = (1 - v) / 2 * n - 0.5, x0 = Math.floor(gx), y0 = Math.floor(gy);
+    if (x0 < 0 || y0 < 0 || x0 >= n - 1 || y0 >= n - 1) return 0;
+    const fx = gx - x0, fy = gy - y0, k = y0 * n + x0;
+    return (a[k] * (1 - fx) + a[k + 1] * fx) * (1 - fy) + (a[k + n] * (1 - fx) + a[k + n + 1] * fx) * fy;
+  }
+
+  /* ---- FFT (radix 2, in place) and the blur of a view by the eye's picture of a point ---- */
+  const FFTP = {};
+  function fft1(re, im, off, st, n, inv) {
+    let P = FFTP[n]; if (!P) { const c = new Float64Array(n / 2), s = new Float64Array(n / 2), rv = new Int32Array(n);
+      for (let i = 0; i < n / 2; i++) { c[i] = Math.cos(2 * Math.PI * i / n); s[i] = -Math.sin(2 * Math.PI * i / n); }
+      for (let i = 0, j = 0; i < n; i++) { rv[i] = j; let b = n >> 1; while (j & b) { j ^= b; b >>= 1; } j |= b; }
+      P = FFTP[n] = { c, s, rv }; }
+    for (let i = 0; i < n; i++) { const j = P.rv[i]; if (j > i) { const a = off + i * st, b = off + j * st; let t = re[a]; re[a] = re[b]; re[b] = t; t = im[a]; im[a] = im[b]; im[b] = t; } }
+    for (let len = 2; len <= n; len <<= 1) { const h = len >> 1, step = n / len;
+      for (let i = 0; i < n; i += len) for (let k = 0; k < h; k++) {
+        const wr = P.c[k * step], wi = inv ? -P.s[k * step] : P.s[k * step], a = off + (i + k) * st, b = off + (i + k + h) * st;
+        const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr; re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi; } }
+  }
+  function fft2(re, im, n, inv) { for (let r = 0; r < n; r++) fft1(re, im, r * n, 1, n, inv); for (let c = 0; c < n; c++) fft1(re, im, c, n, n, inv); }
+  /* The kernel for one color, in pixels of size pix (tangent of the apparent angle): diffraction of the beam with its focus
+     error (psfRadial), or, past 20 waves of focus error, the geometric blur disk (an annulus with an obstruction), whose
+     diffraction is far smaller. Seeing and the eye's limit are Gaussians, applied in the transform. */
+  function kernelFor(o, c, pix) {
+    const lam = RGB_NM[c] * 1e-7, d = o.beam, eps = Math.min(0.99, o.eps * o.dEx / d), W = o.dV[c] * (d / 2) ** 2 / (2 * lam);
+    const geomR = Math.abs(o.dV[c]) * d / 2, diffR = 4 * lam / d, R = Math.max(geomR * 1.08, diffR) / pix, kr = Math.min(200, Math.ceil(R) + 1);
+    const n = 2 * kr + 1, k = new Float64Array(n * n);
+    if (Math.abs(W) > 20) {
+      const rg = geomR / pix, ri = eps * rg;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const r = Math.hypot(i - kr + (a - 1) / 3, j - kr + (b - 1) / 3); if (r <= rg && r >= ri) s++; } k[j * n + i] = s; }
+      if (rg < 0.5) k[kr * n + kr] += 9;
+    } else {
+      const M4 = Math.ceil(kr * Math.SQRT2 * 4) + 4, th = []; for (let q = 0; q <= M4; q++) th.push(q / 4 * pix);
+      const I = psfRadial(d, eps, W, lam, th);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let s = 0; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const r = Math.hypot(i - kr + (a - 0.5) / 2, j - kr + (b - 0.5) / 2) * 4, q = Math.floor(r), f = r - q; s += q + 1 <= M4 ? I[q] * (1 - f) + I[q + 1] * f : 0; } k[j * n + i] = s; }
+    }
+    let sum = 0; for (let i = 0; i < n * n; i++) sum += k[i]; for (let i = 0; i < n * n; i++) k[i] /= sum || 1;
+    return { k, kr, n };
+  }
+  const KCACHE = new Map();
+  /* the transform of a kernel on a P × P grid, times the Gaussians (FWHM in pixels) */
+  function kernelFFT(key, make, P, fwhm) {
+    const id = key + '|' + P + '|' + fwhm.toFixed(4); if (KCACHE.has(id)) return KCACHE.get(id);
+    const { k, kr, n } = make(), re = new Float64Array(P * P), im = new Float64Array(P * P);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const y = (j - kr + P) % P, x = (i - kr + P) % P; re[y * P + x] += k[j * n + i]; }
+    fft2(re, im, P, false);
+    const sg = fwhm / 2.3548;
+    if (sg > 0) for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) { const fx = (x < P / 2 ? x : x - P) / P, fy = (y < P / 2 ? y : y - P) / P, g = Math.exp(-2 * Math.PI * Math.PI * sg * sg * (fx * fx + fy * fy)); re[y * P + x] *= g; im[y * P + x] *= g; }
+    const out = { re, im }; if (KCACHE.size > 24) KCACHE.clear(); KCACHE.set(id, out); return out;
+  }
+
+  /* Render one eyepiece view: n × n pixels over ±half (tangent of the apparent angle), the middle at the telescope's pointing
+     plus (cx, cy). Returns three linear planes (red, green, blue), already blurred, before the brightness and the field stop. */
+  function renderScope(o, n, half, blur) {
+    const pix = 2 * half / n, ori = orient(), M = o.M;
+    /* each color's kernel radius sets the padding; a big blur is drawn on a coarser grid */
+    const ks = [0, 1, 2].map((c) => Math.max(Math.abs(o.dV[c]) * o.beam / 2 * 1.08, 4 * RGB_NM[c] * 1e-7 / o.beam));
+    const sgT = Math.hypot(M * o.seeing, EYE_ACUITY);           /* the Gaussians' combined FWHM, in the eyepiece */
+    let sc = 1; const need = (s) => Math.ceil(Math.max(...ks) / (pix * s)) + 2 + Math.ceil(2 * sgT / (pix * s));
+    while (sc < 16 && n / sc + 2 * need(sc) > 512) sc *= 2;
+    const nr = Math.max(8, Math.round(n / sc)), pr = pix * n / nr, kr = need(n / nr), m = nr + 2 * kr;
+    const g = new Float64Array(m * m), w = pr / M / MOON_TH;
+    for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) {
+      const tx = (i - kr + 0.5 - nr / 2) * pr, ty = (nr / 2 - (j - kr + 0.5)) * pr;
+      g[j * m + i] = moonAt(SC.px + ori.sx * tx / M / MOON_TH, SC.py + ori.sy * ty / M / MOON_TH, w);
+    }
+    const out = [new Float32Array(nr * nr), new Float32Array(nr * nr), new Float32Array(nr * nr)];
+    const tiny = ks.every((r) => r < 0.6 * pr) && sgT < 0.6 * pr;
+    if (!blur || tiny) { for (let c = 0; c < 3; c++) for (let j = 0; j < nr; j++) for (let i = 0; i < nr; i++) out[c][j * nr + i] = g[(j + kr) * m + i + kr]; return { out, nr }; }
+    let P = 64; while (P < m) P *= 2;
+    const re = new Float64Array(P * P), im = new Float64Array(P * P);
+    for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) re[j * P + i] = g[j * m + i];
+    fft2(re, im, P, false);
+    const keys = [0, 1, 2].map((c) => [o.beam, o.eps * o.dEx, o.dV[c], RGB_NM[c], pr].map((v) => (+v).toPrecision(6)).join());
+    for (let c = 0; c < 3; c++) {
+      const K = kernelFFT(keys[c], () => kernelFor(o, c, pr), P, sgT / pr);
+      const r2 = new Float64Array(P * P), i2 = new Float64Array(P * P);
+      for (let q = 0; q < P * P; q++) { r2[q] = re[q] * K.re[q] - im[q] * K.im[q]; i2[q] = re[q] * K.im[q] + im[q] * K.re[q]; }
+      fft2(r2, i2, P, true);
+      const s = 1 / (P * P), dst = out[c];
+      for (let j = 0; j < nr; j++) for (let i = 0; i < nr; i++) dst[j * nr + i] = Math.max(0, r2[(j + kr) * P + i + kr] * s);
+    }
+    return { out, nr };
+  }
+  const srgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+  /* put three planes on a canvas, times gain, inside a field stop of radius fr (fraction of the half width; 0: none) */
+  function paint(cv, planes, nr, gain, fr) {
+    const off = document.createElement('canvas'); off.width = off.height = nr; const og = off.getContext('2d'), img = og.createImageData(nr, nr), d = img.data;
+    for (let j = 0; j < nr; j++) for (let i = 0; i < nr; i++) {
+      const k = j * nr + i, o = 4 * k, x = (i + 0.5) / nr * 2 - 1, y = (j + 0.5) / nr * 2 - 1, inF = !fr || x * x + y * y <= fr * fr;
+      for (let c = 0; c < 3; c++) d[o + c] = inF ? Math.min(255, Math.round(255 * srgb(Math.min(1, planes[c][k] * gain)))) : 0;
+      d[o + 3] = 255;
+    }
+    og.putImageData(img, 0, 0);
+    const r = cv.getBoundingClientRect(), dp = window.devicePixelRatio || 1; cv.width = Math.max(1, Math.round(r.width * dp)); cv.height = Math.max(1, Math.round(r.height * dp));
+    const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(off, 0, 0, cv.width, cv.height);
+    return g;
+  }
+  function caption(g, text, cv) {
+    const dp = window.devicePixelRatio || 1; g.save(); g.font = `${10 * dp}px ${T.mono}`; const tw = g.measureText(text).width;
+    g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(4 * dp, cv.height - 18 * dp, tw + 8 * dp, 14 * dp); g.fillStyle = '#f2eee9'; g.textBaseline = 'middle'; g.fillText(text, 8 * dp, cv.height - 11 * dp); g.restore();
+  }
+  function centerNote(cv, text) {
+    const r = cv.getBoundingClientRect(), dp = window.devicePixelRatio || 1; cv.width = Math.max(1, Math.round(r.width * dp)); cv.height = Math.max(1, Math.round(r.height * dp));
+    const g = cv.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#c9c2b8'; g.font = `${11 * dp}px ${T.mono}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, cv.width / 2, cv.height / 2);
+  }
+  let scPend = 0, scFastT = 0;
+  function scopeViews(fast) {
+    const o = SCOPE.o, dp = window.devicePixelRatio || 1;
+    if (MD.state !== 'ready') { const t = MD.state === 'error' ? 'The Moon map did not load.' : 'Loading the Moon…'; ['vEp', 'vDet', 'vFind'].forEach((id) => centerNote($(id), t)); return; }
+    if (MD.age !== SC.age && (!fast || !MD.shade)) shadeMoon(SC.age);   /* while the age slider moves, the last lighting stays until it is let go */
+    const fr = Math.tan(o.afov / 2) / EP_HALF;
+    if (o.bright <= 1e-9) ['vEp', 'vDet'].forEach((id) => centerNote($(id), 'No light: your pupil is in the shadow.'));
+    else {
+      /* the whole field, in the eyepiece's round field stop. A view dimmer than a quarter of the Moon by eye is drawn
+         brighter, as the eye adapts; the brightness readout keeps the real value. */
+      const gain = Math.max(o.bright, 0.25), cv = $('vEp');
+      const ep = renderScope(o, fast ? 180 : 300, EP_HALF, !fast), g = paint(cv, ep.out, ep.nr, gain, fr);
+      const cx = cv.width / 2, R = fr * cv.width / 2, q = DET_HALF / EP_HALF * cv.width / 2;
+      g.save(); g.strokeStyle = 'rgba(120,112,100,0.55)'; g.lineWidth = 1.2 * dp; g.beginPath(); g.arc(cx, cx, R + 0.6 * dp, 0, 7); g.stroke();
+      g.strokeStyle = 'rgba(255,214,120,0.7)'; g.lineWidth = 1 * dp; g.strokeRect(cx - q, cx - q, 2 * q, 2 * q); g.restore();
+      caption(g, `${sig(o.M, 3)}× · ${EYEPIECES[SC.ep][1]}° field`, cv);
+      /* the middle, enlarged: 4° of the eyepiece's view across */
+      const de = renderScope(o, fast ? 128 : 220, DET_HALF, true), g2 = paint($('vDet'), de.out, de.nr, gain, 0);
+      caption(g2, `${sig(2 * DET_HALF / o.M * MOON_KM.d, 2)} km across on the Moon`, $('vDet'));
+    }
+    /* the Moon by eye, north up, with a circle for the true field where the telescope points */
+    const fc = $('vFind'), fn = 150, rf = new Float32Array(fn * fn);
+    for (let j = 0; j < fn; j++) for (let i = 0; i < fn; i++) rf[j * fn + i] = moonAt(((i + 0.5) / fn * 2 - 1) * 1.25, (1 - (j + 0.5) / fn * 2) * 1.25, 2.5 / fn);
+    const g3 = paint(fc, [rf, rf, rf], fn, 1, 0), s = fc.width / 2 / 1.25;
+    const cxp = fc.width / 2 + SC.px * s, cyp = fc.height / 2 - SC.py * s, rr = Math.tan(o.trueField / 2) / Math.tan(MOON_TH) * s;
+    g3.save(); g3.strokeStyle = '#ffd36e'; g3.lineWidth = 1.5 * dp; g3.beginPath(); g3.arc(cxp, cyp, Math.max(2 * dp, rr), 0, 7); g3.stroke(); g3.restore();
+  }
+  function scopeReadouts() {
+    const o = SCOPE.o, mm = (v, d = 1) => `${fx(v * 10, d)} mm`, km = (th) => `${sig(th * MOON_KM.d, 2)} km`, as = (th) => `${sig(th / ARCSEC, 2)}″`;
+    $('scM').textContent = `${sig(o.M, 3)}×`;
+    $('scXP').textContent = mm(o.dEx, 2);
+    const tf = o.trueField * 180 / Math.PI, moonDeg = 2 * MOON_TH * 180 / Math.PI;
+    $('scTF').textContent = tf >= moonDeg ? `${sig(tf, 3)}°: the whole Moon (${sig(moonDeg, 3)}°) fits` : `${sig(tf, 3)}°: ${Math.round(100 * tf / moonDeg)} % of the Moon's width (${sig(moonDeg, 3)}°)`;
+    $('scBr').textContent = `${o.bright >= 0.995 ? 100 : sig(100 * o.bright, 2)} % of the Moon by eye`;
+    const who = { aperture: 'the aperture', air: 'the air', eye: 'your eye: more magnification would show more' }[o.limitBy];
+    $('scSm').textContent = `${km(o.smallest)}, set by ${who}`;
+    const blurSky = o.blurApp[1] / o.M;
+    $('scFoc').textContent = o.sharp ? (o.acc < -1e-9 ? `Sharp: the eye focuses ${fx(-1 / o.acc, 0)} cm away.` : 'Sharp, with the eye relaxed.')
+      : `Blurred ${as(blurSky)} on the sky: turn the focuser ${o.Vc[1] > 0 ? 'in' : 'out'}${o.Vc[1] > 0 ? ' (the light reaches the eye converging)' : ' (the image is too close for the eye)'}.`;
+    $('scUp').textContent = SC.design !== 'mirror' && SC.diag ? 'Upright but reversed left to right: the diagonal\'s one mirror flips it.' : `Upside down (turned 180°): ${SC.design === 'mirror' ? 'the mirror and the eyepiece each turn it over' : SC.design === 'cdk' ? 'the mirrors make an upside down image and the eyepiece magnifies it as it is' : 'the objective makes an upside down image and the eyepiece magnifies it as it is'}.`;
+    $('scLimA').textContent = `${as(o.rayleigh)}, ${km(o.rayleigh)} on the Moon${o.Deff < SC.D - 1e-6 ? ` (the eye's pupil uses only ${fx(o.Deff, 1)} cm of the objective)` : ''}`;
+    $('scLimS').textContent = `${as(o.seeing)}, ${km(o.seeing)}`;
+    $('scLimE').textContent = `${as(o.eyeLim)}, ${km(o.eyeLim)}`;
+    if (SC.design === 'mirror' || SC.design === 'cdk') $('scCol').textContent = SC.design === 'cdk' ? 'Almost none: mirrors reflect every color alike, and the lens group near the focus is left out.' : 'None: a mirror reflects every color alike.';
+    else { const sp = (1 / powerAt(SC.design, RGB_NM[2]) - 1 / powerAt(SC.design, RGB_NM[0])) * SC.F;
+      $('scCol').textContent = `Blue (465 nm) focuses ${fx(Math.abs(sp) * 10, Math.abs(sp) < 0.1 ? 2 : 1)} mm ${sp < 0 ? 'closer to the lens' : 'farther from the lens'} than red (610 nm)${SC.design === 'single' ? ': a colored halo' : ': a faint fringe'}.`; }
+    $('scFR').textContent = `f/${sig(o.ratio, 2)}`;
+    $('scGa').textContent = `${sig(o.gather, 3)} × the bare eye`;
+    $('scEpNote').textContent = o.bright <= 1e-9 ? 'Your pupil sits inside the shadow of the secondary mirror, which the exit pupil carries in its middle, so no light gets in. Move to a shorter eyepiece (a smaller exit pupil) or open your pupil.' : [o.bright < 0.25 ? `Drawn ${sig(0.25 / o.bright, 2)} times brighter than it looks, as your eye adapts.` : '', o.dEx > SC.pupil + 1e-9 ? 'The exit pupil is wider than your pupil: some light is wasted.' : ''].filter(Boolean).join(' ');
+    $('scDetNote').textContent = o.Deff / 2 / (1.22 * SCOPE_LAMBDA) * ARCSEC > 0 && 1.22 * SCOPE_LAMBDA / o.Deff * MOON_KM.d < 2 ? 'The map shows nothing under about 2 km.' : '';
+  }
+  function scopeEditor() {
+    for (const b of $('scDesign').children) b.setAttribute('aria-pressed', String(b.dataset.d === SC.design));
+    $('scDiag').checked = SC.diag; $('scDiagL').hidden = SC.design === 'mirror';
+    $('scEp').innerHTML = EYEPIECES.map(([f, a], i) => `<button type="button" data-e="${i}" aria-pressed="${String(i === SC.ep)}" title="${a}° apparent field">${f} mm</button>`).join('');
+    const cdk = SC.design === 'cdk'; $('scD').disabled = $('scF').disabled = cdk; $('scCdkNote').hidden = !cdk;
+    $('scD').value = SC.D; $('oScD').textContent = `${fx(SC.D, 1)} cm`;
+    $('scF').value = SC.F; $('oScF').textContent = `${fx(SC.F, 0)} cm`;
+    $('scX').value = SC.x; $('oScX').textContent = `${SC.x > 0 ? '+' : ''}${fx(SC.x, 2)} mm`;
+    $('scP').value = SC.pupil * 10; $('oScP').textContent = `${fx(SC.pupil * 10, 1)} mm`;
+    $('scAge').value = SC.age; $('oScAge').textContent = `${fx(SC.age, 1)} d, ${phaseName(SC.age)}`;
+    for (const b of $('scSee').children) b.setAttribute('aria-pressed', String(+b.dataset.s === SC.seeing));
+    $('scBackName').textContent = SC.design === 'mirror' ? 'mirror cell' : 'focuser body';
+  }
+  function phaseName(a) {
+    const f = a / SYNODIC;
+    return f < 0.22 ? 'waxing crescent' : f < 0.28 ? 'first quarter' : f < 0.47 ? 'waxing gibbous' : f < 0.53 ? 'full' : f < 0.72 ? 'waning gibbous' : f < 0.78 ? 'last quarter' : 'waning crescent';
+  }
+  function scopeUpdate(o = {}) {
+    if (!SCOPE.on) return;
+    SCOPE.o = scopeOptics(scopeT());
+    scopeEditor(); scopeReadouts(); draw();
+    cancelAnimationFrame(scPend); scPend = requestAnimationFrame(() => scopeViews(!!o.fast));
+    clearTimeout(scFastT); if (o.fast) scFastT = setTimeout(() => scopeViews(false), 260);
+  }
+
+  /* ---- the telescope from the side, to scale ---- */
+  function scopeGeom() {
+    const D = SC.D, F = SC.F, x = SC.x / 10, ps = proj(), mirror = SC.design === 'mirror', fe = EYEPIECES[SC.ep][0] / 10;
+    const s0 = 0.55 * D + 7;                                     /* Newtonian: diagonal to focus */
+    const up = mirror ? s0 + 8 + 0.5 * fe : SC.diag ? 16 + 0.5 * fe : 0;       /* how far the eyepiece and eye stand above the axis */
+    const cdk = SC.design === 'cdk', zFoc = CDK20.len + CDK20.back;
+    const zMin = mirror || cdk ? 0 : -1.2 * D, zMax = cdk ? zFoc + (SC.diag ? 8 : 6 + 0.5 * fe + 6) : mirror ? 0.6 * D + 2 + (F - s0) + 7 : F + (SC.diag ? 6 : 6 + 0.5 * fe + 4);
+    const moonW = 76 * ps, avail = W - moonW - 30 * ps, cy = H * (up ? 0.64 : 0.56);
+    const sx = Math.max(0.3, Math.min(avail / (zMax - zMin), (cy - 30 * ps) / (D / 2 + 1 + up), (H - cy - 40 * ps) / (D / 2 + 1), 14 * ps));
+    const z0 = moonW + 10 * ps + (avail - (zMax - zMin) * sx) / 2;
+    return { D, F, x, s0, mirror, cdk, zFoc, sx, cy, ps, X: (z) => z0 + (z - zMin) * sx, Yp: (y) => cy - y * sx };
+  }
+  function drawScope() {
+    const G = scopeGeom(); SCOPE.geo = G; const { D, F, x, s0, mirror, sx, X, Yp, ps, cy } = G, o = SCOPE.o;
+    const tubeC = T.dark ? '#dcd6cc' : '#efebe4', tubeE = T.dark ? '#8f877c' : '#6d655a', blk = T.dark ? '#1a1815' : '#2b2620', steel = T.dark ? '#b9b2a7' : '#9b9488';
+    const rT = D / 2 + 0.5, tube = (z1, z2, r, fill, edge) => { ctx.fillStyle = fill; ctx.fillRect(X(z1), Yp(r), (z2 - z1) * sx, 2 * r * sx); ctx.strokeStyle = edge; ctx.lineWidth = 1 * ps; ctx.strokeRect(X(z1), Yp(r), (z2 - z1) * sx, 2 * r * sx); };
+    /* the Moon, far to the left (not to scale), lit for its age */
+    if (MD.state === 'ready' && MD.mips) {
+      const mr = 26 * ps, mxp = 40 * ps, myp = cy, n = 48, im = ctx.createImageData(n, n);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const v = srgb(Math.min(1, moonAt((i + 0.5) / n * 2 - 1, 1 - (j + 0.5) / n * 2, 2 / n))), k = 4 * (j * n + i); im.data[k] = im.data[k + 1] = im.data[k + 2] = 255 * v; im.data[k + 3] = (((i + 0.5) / n * 2 - 1) ** 2 + (1 - (j + 0.5) / n * 2) ** 2) < 1 ? 255 : 0; }
+      const off = document.createElement('canvas'); off.width = off.height = n; off.getContext('2d').putImageData(im, 0, 0);
+      ctx.save(); ctx.beginPath(); ctx.arc(mxp, myp, mr, 0, 7); ctx.fillStyle = '#0b0d12'; ctx.fill(); ctx.drawImage(off, mxp - mr, myp - mr, 2 * mr, 2 * mr); ctx.restore();
+      tag('the Moon', mxp, myp + mr + 12 * ps, T.muted, { size: 10 }); tag('384,400 km away', mxp, myp + mr + 26 * ps, T.muted, { size: 9 });
+    }
+    /* parallel light from the Moon */
+    ctx.save(); ctx.strokeStyle = T.a; ctx.globalAlpha = 0.35; ctx.lineWidth = 1 * ps;
+    const zStart = mirror ? 0 : -1.2 * D, zIn = mirror ? 0.6 * D + 2 + (F - s0) : 0;
+    for (const sg of [-1, -0.5, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(80 * ps, Yp(sg * D / 2)); ctx.lineTo(X(mirror && Math.abs(sg) < 0.4 ? zStart : zIn), Yp(sg * D / 2)); ctx.stroke(); }
+    ctx.restore();
+    /* the mount: tube rings on a saddle, a tripod head and legs */
+    const zm = G.cdk ? CDK20.len * 0.5 : mirror ? (0.6 * D + 2 + F - s0) * 0.55 : F * 0.45, xm = X(zm), yb = Yp(-rT);
+    ctx.fillStyle = blk; ctx.fillRect(xm - 30 * ps, yb, 60 * ps, 8 * ps); ctx.fillRect(xm - 9 * ps, yb + 8 * ps, 18 * ps, 18 * ps);
+    ctx.strokeStyle = T.dark ? '#6d665c' : '#5b544a'; ctx.lineWidth = 4 * ps; ctx.beginPath();
+    for (const dx of [-1, 0, 1]) { ctx.moveTo(xm, yb + 26 * ps); ctx.lineTo(xm + dx * 70 * ps, H - 4 * ps); } ctx.stroke();
+    let back;
+    if (G.cdk) {
+      /* the CDK20: a closed truss tube, the primary at the back with a hole and its baffle, the secondary on a spider at the
+         front, and the focus 22.4 cm behind the back plate (PlaneWave's figures) */
+      const L = CDK20.len, zP = L - 9, zS = 6, rs = CDK20.sec / 2, zf = G.zFoc + x, fe = EYEPIECES[SC.ep][0] / 10, eL = 3 + 0.5 * fe, eR = 1.6 + 0.08 * EYEPIECES[SC.ep][1] / 10;
+      tube(0, 3, rT + 1, blk, blk); tube(3, zP - 4, rT, tubeC, tubeE);
+      ctx.save(); ctx.strokeStyle = tubeE; ctx.lineWidth = 1 * ps; ctx.beginPath(); for (let k = 0; k < 6; k++) { const za = 3 + k * (zP - 7) / 6, zb = za + (zP - 7) / 6; ctx.moveTo(X(za), Yp(rT)); ctx.lineTo(X(zb), Yp(-rT)); ctx.moveTo(X(za), Yp(-rT)); ctx.lineTo(X(zb), Yp(rT)); } ctx.stroke(); ctx.restore();
+      tube(zP - 4, L, rT + 1.5, blk, blk);
+      for (const zr of [zm - 25, zm + 25]) { ctx.fillStyle = blk; ctx.fillRect(X(zr) - 3 * ps, Yp(rT + 2), 6 * ps, (2 * rT + 4) * sx); }
+      /* light: in past the secondary's shadow to the primary, back to the secondary, out through the hole to the focus */
+      ctx.save(); ctx.strokeStyle = T.a; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.1 * ps; ctx.beginPath();
+      for (const sg of [-1, 1]) { ctx.moveTo(X(0), Yp(sg * D / 2)); ctx.lineTo(X(zP), Yp(sg * D / 2)); ctx.lineTo(X(zS), Yp(sg * rs)); ctx.lineTo(X(zf), Yp(0)); }
+      ctx.stroke(); ctx.restore();
+      /* the primary (hole in the middle), its baffle tube, the secondary and its spider */
+      ctx.fillStyle = T.dark ? '#cfd8e0' : '#b9c6d2'; ctx.strokeStyle = steel; ctx.lineWidth = 1 * ps;
+      for (const sg of [-1, 1]) { ctx.fillRect(X(zP), Yp(sg > 0 ? D / 2 : -0.2 * D), 3.5 * sx, (0.3 * D) * sx); }
+      ctx.fillStyle = blk; for (const sg of [-1, 1]) ctx.fillRect(X(zP - 30), Yp(sg > 0 ? 0.2 * D + 0.4 : -0.2 * D), 30 * sx, 0.4 * sx);
+      ctx.fillStyle = blk; ctx.fillRect(X(zS - 1), Yp(CDK20.eps * D / 2), 4 * sx, CDK20.eps * D * sx);
+      ctx.fillStyle = T.dark ? '#dfe6ee' : '#6c7a88'; ctx.fillRect(X(zS - 1.5), Yp(rs), 1.5 * sx, 2 * rs * sx);
+      ctx.strokeStyle = steel; ctx.beginPath(); ctx.moveTo(X(zS), Yp(rT)); ctx.lineTo(X(zS), Yp(-rT)); ctx.stroke();
+      /* the focuser behind the back plate, and the eyepiece */
+      const zb = Math.max(L + 1, zf - (SC.diag ? 8 : 0) - 2);
+      tube(L, L + 8, 6, blk, blk); tube(L + 8, Math.max(L + 9, zb), 4, steel, tubeE);
+      if (!SC.diag) { tube(zf, zf + eL, eR, blk, blk); drawEye(X(zf + eL + o.er), cy, ps); }
+      else { tube(zb, zb + 6, 2.6, blk, blk); ctx.fillStyle = blk; ctx.fillRect(X(zb + 3) - eR * sx, Yp(4 + eL + 6), 2 * eR * sx, (eL + 6) * sx); drawEye(X(zb + 3), Yp(10 + eL + o.er), ps, true); }
+      SCOPE.knob = [X(L + 4), Yp(-6) + 8 * ps]; SCOPE.knobAxis = 'x';
+      tag('CDK20 f/6.8, D = 50.8 cm', X(L / 2), Yp(rT + 2) - 14 * ps, T.muted, { size: 10 });
+      tag('focuser', X(L + 4), Yp(-6) + 30 * ps, T.muted, { size: 10 });
+      tag(`eyepiece ${EYEPIECES[SC.ep][0]} mm`, SC.diag ? X(zb + 3) + eR * sx + 8 * ps : X(zf + eL / 2), SC.diag ? Yp(4 + eL) : Yp(eR) - 12 * ps, T.muted, { size: 10, align: SC.diag ? 'left' : 'center' });
+      dimLine(X(0), X(L), Yp(-rT - 2) + 16 * ps, `tube ${fx(L, 1)} cm · F = ${fx(F, 1)} cm, folded by two mirrors`);
+      back = null;
+    } else if (!mirror) {
+      /* refractor: dew shield, objective cell, tube, focuser with its drawtube, eyepiece (or a diagonal and an upward eyepiece) */
+      const zt = Math.max(0.5 * F, F - 15), zf = zt + 6, zDraw = F + x - (SC.diag ? 6 : 0);
+      tube(-1.2 * D, -0.3, rT + 0.3, tubeC, tubeE); tube(-0.3, 1.2, rT + 0.6, blk, blk); tube(1.2, zt, rT, tubeC, tubeE);
+      for (const zr of [zm - 0.18 * F, zm + 0.18 * F]) { ctx.fillStyle = blk; ctx.fillRect(X(zr) - 3 * ps, Yp(rT + 0.8), 6 * ps, (2 * rT + 1.6) * sx); }
+      tube(zt, zf, 3.6, blk, blk); tube(zf, Math.max(zf + 0.5, zDraw), 2.6, steel, tubeE);
+      /* the objective */
+      ctx.save(); const L = (zc, th, curv, fill) => { ctx.beginPath(); const r = D / 2 * sx, n = 16;
+        for (let i = 0; i <= n; i++) { const yy = -r + 2 * r * i / n, q = (yy / r) ** 2; ctx[i ? 'lineTo' : 'moveTo'](X(zc) + th * sx * (curv[1] ? 1 - q : 1) , cy + yy); }
+        for (let i = n; i >= 0; i--) { const yy = -r + 2 * r * i / n, q = (yy / r) ** 2; ctx.lineTo(X(zc) - th * sx * (curv[0] ? 1 - q : 1), cy + yy); }
+        ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = T.dark ? 'rgba(190,220,250,0.8)' : 'rgba(60,110,160,0.8)'; ctx.lineWidth = 1 * ps; ctx.stroke(); };
+      const t0 = Math.max(0.25, D / 14);
+      if (SC.design === 'single') L(0, t0, [1, 1], 'rgba(170,210,240,0.45)');
+      else { L(-t0 / 2, t0 * 0.8, [1, 1], 'rgba(170,210,240,0.45)'); L(t0 * 0.55, t0 * 0.35, [0, 0], 'rgba(120,160,210,0.55)'); }
+      ctx.restore();
+      /* the cone of light to the focus, in green; red and blue foci marked when they differ */
+      ctx.save(); ctx.strokeStyle = T.a; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.1 * ps; ctx.beginPath();
+      const zF = Math.min(F, zDraw); for (const sg of [-1, 1]) { ctx.moveTo(X(0), Yp(sg * D / 2)); ctx.lineTo(X(zF), Yp(sg * D / 2 * (1 - zF / F))); } ctx.stroke(); ctx.restore();
+      /* the eyepiece */
+      const fe = EYEPIECES[SC.ep][0] / 10, eL = 3 + 0.5 * fe, eR = 1.6 + 0.08 * EYEPIECES[SC.ep][1] / 10;
+      if (!SC.diag) { tube(zDraw, zDraw + eL, eR, blk, blk); tube(zDraw + eL - 0.8, zDraw + eL, eR + 0.2, '#3a352e', blk); drawEye(X(zDraw + eL + o.er), cy, ps); }
+      else {
+        tube(zDraw, zDraw + 5, 2.4, blk, blk);
+        ctx.fillStyle = blk; ctx.fillRect(X(zDraw + 2.5) - 2.2 * sx, Yp(2.4 + 6), 4.4 * sx, 6 * sx);
+        ctx.fillRect(X(zDraw + 2.5) - eR * sx, Yp(8.4 + eL), 2 * eR * sx, eL * sx);
+        drawEye(X(zDraw + 2.5), Yp(8.4 + eL + o.er), ps, true);
+      }
+      /* the focus knob, under the focuser */
+      SCOPE.knob = [X(zt + 3), Yp(-3.6) + 6 * ps]; SCOPE.knobAxis = 'x';
+      back = [X(zt + 3), Yp(3.6) - 4 * ps];
+      tag(`objective ${SC.design === 'single' ? 'lens' : 'doublet'}, D = ${fx(D, 1)} cm`, X(0), Yp(rT + 0.6) - 14 * ps, T.muted, { size: 10 });
+      tag(`focuser`, X(zt + 3), Yp(-3.6) + 30 * ps, T.muted, { size: 10 });
+      tag(`eyepiece ${EYEPIECES[SC.ep][0]} mm`, SC.diag ? X(zDraw + 2.5) + 40 * ps : X(zDraw + eL / 2), SC.diag ? Yp(8.4 + eL / 2) : Yp(eR) - 12 * ps, T.muted, { size: 10, align: SC.diag ? 'left' : 'center' });
+      /* the focal length, as a dimension line under the tube */
+      dimLine(X(0), X(F), Yp(-rT) + 16 * ps, `F = ${fx(F, 0)} cm`);
+    } else {
+      /* Newtonian: open tube, primary mirror at the back, diagonal on a spider near the front, focuser on top */
+      const zs = 0.6 * D + 2, zM = zs + F - s0, zEnd = zM + 4;
+      tube(0, zEnd, rT, tubeC, tubeE); ctx.fillStyle = T.dark ? 'rgba(10,10,12,0.75)' : 'rgba(30,28,26,0.85)'; ctx.fillRect(X(0) + 1, Yp(rT - 0.35), (zEnd) * sx - 2, (2 * rT - 0.7) * sx);
+      for (const zr of [zm - 0.2 * F, zm + 0.2 * F]) { ctx.fillStyle = blk; ctx.fillRect(X(zr) - 3 * ps, Yp(rT + 0.8), 6 * ps, (2 * rT + 1.6) * sx); }
+      /* the primary: a curved mirror (the sag drawn as it is, D²/16F), in its cell with collimation screws */
+      const sag = D * D / (16 * F);
+      ctx.save(); ctx.beginPath(); const r = D / 2;
+      for (let i = 0; i <= 20; i++) { const yy = -r + 2 * r * i / 20; ctx[i ? 'lineTo' : 'moveTo'](X(zM - sag * (yy / r) ** 2 + sag), Yp(yy)); }
+      ctx.lineTo(X(zM + 1.2), Yp(r)); ctx.lineTo(X(zM + 1.2), Yp(-r)); ctx.closePath(); ctx.fillStyle = T.dark ? '#cfd8e0' : '#b9c6d2'; ctx.fill(); ctx.strokeStyle = steel; ctx.stroke(); ctx.restore();
+      tube(zM + 1.2, zEnd, rT, blk, blk);
+      for (const sg of [-0.6, 0.6]) { ctx.fillStyle = steel; ctx.fillRect(X(zEnd), Yp(sg * D / 2) - 2 * ps, 2.5 * sx, 4 * ps); }
+      /* light: in to the mirror, back to the diagonal, up to the focus */
+      const sec = o.eps * D;
+      ctx.save(); ctx.strokeStyle = T.a; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.1 * ps; ctx.beginPath();
+      for (const sg of [-1, 1]) {
+        ctx.moveTo(X(0), Yp(sg * D / 2)); ctx.lineTo(X(zM), Yp(sg * D / 2));
+        const ys = sg * D / 2 * (s0 / F); ctx.moveTo(X(zM), Yp(sg * D / 2)); ctx.lineTo(X(zs + ys), Yp(ys));
+        ctx.lineTo(X(zs), Yp(s0 + x));
+      }
+      ctx.stroke(); ctx.restore();
+      /* the diagonal and its spider */
+      ctx.save(); ctx.strokeStyle = steel; ctx.lineWidth = 1 * ps; ctx.beginPath(); ctx.moveTo(X(zs), Yp(rT)); ctx.lineTo(X(zs), Yp(-rT)); ctx.stroke();
+      ctx.strokeStyle = T.dark ? '#dfe6ee' : '#6c7a88'; ctx.lineWidth = 3 * ps; ctx.beginPath(); ctx.moveTo(X(zs - sec / 2), Yp(-sec / 2)); ctx.lineTo(X(zs + sec / 2), Yp(sec / 2)); ctx.stroke(); ctx.restore();
+      /* the focuser, upward */
+      const top = s0 + x, fe = EYEPIECES[SC.ep][0] / 10, eL = 3 + 0.5 * fe, eR = 1.6 + 0.08 * EYEPIECES[SC.ep][1] / 10;
+      ctx.fillStyle = blk; ctx.fillRect(X(zs) - 3.6 * sx, Yp(rT + 5), 7.2 * sx, 5 * sx);
+      ctx.fillStyle = steel; ctx.fillRect(X(zs) - 2.6 * sx, Yp(top), 5.2 * sx, (top - rT - 5) * sx);
+      ctx.fillStyle = blk; ctx.fillRect(X(zs) - eR * sx, Yp(top + eL), 2 * eR * sx, eL * sx);
+      drawEye(X(zs), Yp(top + eL + o.er), ps, true);
+      SCOPE.knob = [X(zs) + 3.6 * sx + 8 * ps, Yp(rT + 2.5)]; SCOPE.knobAxis = 'y';
+      back = [X(zEnd) - 6 * ps, Yp(rT) - 4 * ps];
+      tag(`mirror, D = ${fx(D, 1)} cm`, X(zM), Yp(rT) - 14 * ps, T.muted, { size: 10 });
+      tag(`eyepiece ${EYEPIECES[SC.ep][0]} mm`, X(zs) + eR * sx + 8 * ps, Yp(top + eL / 2), T.muted, { size: 10, align: 'left' });
+      tag(`focuser`, SCOPE.knob[0] + 14 * ps, SCOPE.knob[1], T.muted, { size: 10, align: 'left' });
+      dimLine(X(zs), X(zM), Yp(-rT) + 16 * ps, `F = ${fx(F, 0)} cm (mirror to diagonal to focus)`);
+    }
+    /* drag handles: the objective's top (D), the back (F), the focus knob */
+    const objZ = mirror ? 0.6 * D + 2 + F - s0 : 0;
+    SCOPE.hD = G.cdk ? null : [X(objZ), Yp(D / 2)]; SCOPE.hF = back;
+    if (!G.cdk) { handle(SCOPE.hD, SCOPE.drag && SCOPE.drag.k === 'D'); handle(SCOPE.hF, SCOPE.drag && SCOPE.drag.k === 'F', 'sq'); }
+    ctx.save(); ctx.fillStyle = T.dark ? '#5e574d' : '#3b352d'; ctx.strokeStyle = SCOPE.drag && SCOPE.drag.k === 'x' ? T.sel : T.ink; ctx.lineWidth = 1.5 * ps;
+    ctx.beginPath(); ctx.arc(SCOPE.knob[0], SCOPE.knob[1], 7 * ps, 0, 7); ctx.fill(); ctx.stroke();
+    for (let a = 0; a < 8; a++) { ctx.beginPath(); ctx.moveTo(SCOPE.knob[0] + 4 * ps * Math.cos(a * 0.785), SCOPE.knob[1] + 4 * ps * Math.sin(a * 0.785)); ctx.lineTo(SCOPE.knob[0] + 7 * ps * Math.cos(a * 0.785), SCOPE.knob[1] + 7 * ps * Math.sin(a * 0.785)); ctx.stroke(); }
+    ctx.restore();
+    drawFocusInset(G);
+    tag(G.cdk ? 'drawn to scale · drag the knob to focus' : W < 560 ? 'drawn to scale · drag the handles and the knob' : 'drawn to scale · drag the round handle (D), the square one (F) and the knob (focus)', 10 * ps, 14 * ps, T.muted, { size: 10, align: 'left' });
+  }
+  function handle(p, on, shape) {
+    const ps = proj(); ctx.save(); ctx.fillStyle = on ? T.sel : T.canvas; ctx.strokeStyle = T.sel; ctx.lineWidth = 2 * ps; ctx.beginPath();
+    if (shape === 'sq') ctx.rect(p[0] - 5.5 * ps, p[1] - 5.5 * ps, 11 * ps, 11 * ps); else ctx.arc(p[0], p[1], 6 * ps, 0, 7);
+    ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  function drawEye(x, y, ps, up) {
+    ctx.save(); ctx.beginPath(); const R = 9 * ps; ctx.ellipse(x + (up ? 0 : R * 0.9), y - (up ? R * 0.9 : 0), R, R, 0, 0, 7);
+    ctx.fillStyle = T.dark ? 'rgba(244,241,236,0.22)' : 'rgba(255,255,255,0.9)'; ctx.fill(); ctx.strokeStyle = T.muted; ctx.lineWidth = 1 * ps; ctx.stroke();
+    ctx.fillStyle = '#3f7fb0'; if (up) ctx.fillRect(x - 3 * ps, y - 2 * ps, 6 * ps, 2 * ps); else ctx.fillRect(x, y - 3 * ps, 2 * ps, 6 * ps);
+    ctx.restore(); tag('eye', x + (up ? 16 * ps : R * 0.9), y - (up ? R : R + 10 * ps), T.muted, { size: 10, align: up ? 'left' : 'center' });
+  }
+  function dimLine(x1, x2, y, label) {
+    const ps = proj(); ctx.save(); ctx.strokeStyle = T.muted; ctx.lineWidth = 1 * ps; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y);
+    for (const xx of [x1, x2]) { ctx.moveTo(xx, y - 4 * ps); ctx.lineTo(xx, y + 4 * ps); } ctx.stroke(); ctx.restore();
+    tag(label, (x1 + x2) / 2, y + 10 * ps, T.muted, { size: 10 });
+  }
+  /* near the focus, enlarged: the cone for each color and the eyepiece's focal plane, so focusing and color show */
+  function drawFocusInset(G) {
+    const ps = proj(), o = SCOPE.o, w = Math.min(220 * ps, W * 0.34), h = 78 * ps, x0 = W - w - 8 * ps, y0 = 24 * ps;
+    const F = SC.F, foci = RGB_NM.map((nm) => F / powerAt(SC.design, nm)), xP = SC.x / 10;
+    const span = Math.max(0.6, 1.6 * Math.max(...foci.map((f) => Math.abs(f - F)), Math.abs(xP)) + 0.25), k = (w - 20 * ps) / (2 * span);
+    const cx = x0 + w / 2, cyI = y0 + h / 2 + 6 * ps, N = F / SC.D;
+    ctx.save(); ctx.fillStyle = T.dark ? 'rgba(14,16,20,0.88)' : 'rgba(250,248,244,0.93)'; ctx.strokeStyle = T.line; ctx.lineWidth = 1 * ps; ctx.fillRect(x0, y0, w, h); ctx.strokeRect(x0, y0, w, h);
+    ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+    const cols = ['#e0523f', T.dark ? '#7ee07a' : '#2f8a3a', '#4f7fe8'];
+    for (let c = 2; c >= 0; c--) {
+      const fz = cx + (foci[c] - F) * k; ctx.strokeStyle = cols[c]; ctx.globalAlpha = SC.design === 'mirror' && c !== 1 ? 0 : 0.9; ctx.lineWidth = 1.2 * ps; ctx.beginPath();
+      for (const sg of [-1, 1]) { const zL = x0, zR = x0 + w, yAt = (z) => cyI + sg * (Math.abs((z - fz) / k) / (2 * N)) * k; ctx.moveTo(zL, yAt(zL)); ctx.lineTo(fz, cyI); ctx.lineTo(zR, yAt(zR)); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1; const xp = cx + xP * k; ctx.strokeStyle = T.ink; ctx.setLineDash([4 * ps, 3 * ps]); ctx.lineWidth = 1.4 * ps; ctx.beginPath(); ctx.moveTo(xp, y0 + 16 * ps); ctx.lineTo(xp, y0 + h - 16 * ps); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    ctx.save(); ctx.font = `600 ${9.5 * ps}px ${T.mono}`; ctx.fillStyle = T.muted; ctx.textBaseline = 'top'; ctx.fillText(`near the focus, ×${sig(k / G.sx, 2)}`, x0 + 5 * ps, y0 + 4 * ps);
+    ctx.fillStyle = T.ink; ctx.textAlign = 'center'; const lw = ctx.measureText('eyepiece focuses here').width / 2 + 4 * ps; ctx.fillText('eyepiece focuses here', Math.max(x0 + lw, Math.min(x0 + w - lw, xp)), y0 + h - 13 * ps); ctx.restore();
+    void o;
+  }
+  /* ---- pointer and keys on the telescope ---- */
+  function scopeHit(px, py) {
+    const ps = proj(), d = (p) => Math.hypot(px - p[0], py - p[1]);
+    if (SCOPE.knob && d(SCOPE.knob) < 14 * ps) return 'x';
+    if (SC.design === 'cdk') return null;
+    if (SCOPE.hD && d(SCOPE.hD) < 12 * ps) return 'D';
+    if (SCOPE.hF && d(SCOPE.hF) < 12 * ps) return 'F';
+    return null;
+  }
+  can.addEventListener('pointerdown', (ev) => {
+    if (!SCOPE.on) return;
+    const r = can.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, k = scopeHit(px, py);
+    can.focus({ preventScroll: true }); if (!k) return;
+    ev.preventDefault(); can.setPointerCapture(ev.pointerId);
+    SCOPE.drag = { k, px, py, D: SC.D, F: SC.F, x: SC.x, sx: SCOPE.geo.sx, cy: SCOPE.geo.cy }; draw();
+  });
+  can.addEventListener('pointermove', (ev) => {
+    if (!SCOPE.on) return;
+    const r = can.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, dg = SCOPE.drag, G = SCOPE.geo;
+    if (!dg) { const k = scopeHit(px, py); can.style.cursor = k ? (k === 'D' ? 'ns-resize' : k === 'x' ? (SCOPE.knobAxis === 'y' ? 'ns-resize' : 'ew-resize') : 'ew-resize') : 'default'; return; }
+    if (dg.k === 'D') SC.D = Math.max(2.5, Math.min(30, Math.round(2 * (dg.cy - py) / dg.sx * 10) / 10));
+    else if (dg.k === 'F') SC.F = Math.max(30, Math.min(350, Math.round(dg.F + (px - dg.px) / dg.sx)));
+    else { const dpx = SCOPE.knobAxis === 'y' ? -(py - dg.py) : (px - dg.px); SC.x = Math.max(-15, Math.min(15, Math.round((dg.x + dpx / 6) * 20) / 20)); }
+    scopeUpdate({ fast: true });
+  });
+  const scEnd = () => { if (SCOPE.on && SCOPE.drag) { SCOPE.drag = null; scopeUpdate(); } };
+  can.addEventListener('pointerup', scEnd); can.addEventListener('pointercancel', scEnd);
+  can.addEventListener('keydown', (ev) => {
+    if (!SCOPE.on) return;
+    const big = ev.shiftKey; let done = true;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') SC.x = Math.max(-15, Math.min(15, Math.round((SC.x + (ev.key === 'ArrowRight' ? 1 : -1) * (big ? 1 : 0.1)) * 100) / 100));
+    else if (SC.design === 'cdk' && /^(ArrowUp|ArrowDown|\[|\])$/.test(ev.key)) done = true;
+    else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') SC.D = Math.max(2.5, Math.min(30, Math.round((SC.D + (ev.key === 'ArrowUp' ? 1 : -1) * (big ? 2 : 0.5)) * 10) / 10));
+    else if (ev.key === '[' || ev.key === ']') SC.F = Math.max(30, Math.min(350, SC.F + (ev.key === ']' ? 1 : -1) * (big ? 20 : 5)));
+    else done = false;
+    if (done) { ev.preventDefault(); ev.stopImmediatePropagation(); scopeUpdate(); }
+  });
+  /* point the telescope: drag the eyepiece view (the picture follows the pointer), click the Moon by eye, or the arrow keys */
+  function pointTo(px, py) { const r = Math.hypot(px, py), lim = 1.3; SC.px = r > lim ? px * lim / r : px; SC.py = r > lim ? py * lim / r : py; for (const b of $('scLook').children) b.setAttribute('aria-pressed', 'false'); }
+  const vEp = $('vEp'); let epDrag = null;
+  vEp.addEventListener('pointerdown', (ev) => { if (ev.pointerType === 'touch') return; epDrag = { x: ev.clientX, y: ev.clientY, px: SC.px, py: SC.py }; vEp.setPointerCapture(ev.pointerId); vEp.style.cursor = 'grabbing'; });
+  vEp.addEventListener('pointermove', (ev) => {
+    if (!epDrag) return; const r = vEp.getBoundingClientRect(), o = SCOPE.o, ori = orient(), per = 2 * EP_HALF / r.width / o.M / MOON_TH;
+    pointTo(epDrag.px - ori.sx * (ev.clientX - epDrag.x) * per, epDrag.py + ori.sy * (ev.clientY - epDrag.y) * per); scopeUpdate({ fast: true });
+  });
+  const epEnd = () => { if (epDrag) { epDrag = null; vEp.style.cursor = 'grab'; scopeUpdate(); } };
+  vEp.addEventListener('pointerup', epEnd); vEp.addEventListener('pointercancel', epEnd); vEp.style.cursor = 'grab';
+  const nudge = (ev) => {
+    const o = SCOPE.o, st = (ev.shiftKey ? 0.5 : 0.1) * Math.tan(o.trueField / 2) / Math.tan(MOON_TH);
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key]; if (!m) return;
+    ev.preventDefault(); pointTo(SC.px + m[0] * st, SC.py + m[1] * st); scopeUpdate();
+  };
+  vEp.addEventListener('keydown', nudge); $('vFind').addEventListener('keydown', nudge);
+  $('vFind').addEventListener('click', (ev) => { const r = $('vFind').getBoundingClientRect(); pointTo(((ev.clientX - r.left) / r.width * 2 - 1) * 1.25, (1 - (ev.clientY - r.top) / r.height * 2) * 1.25); scopeUpdate(); });
+  $('vFind').style.cursor = 'crosshair';
+  /* ---- the controls ---- */
+  $('scDesign').addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; setDesign(b.dataset.d); scopeUpdate(); });
+  /* the CDK20 is one real telescope: its D and F are fixed while it is chosen, and the earlier ones come back after */
+  function setDesign(d) {
+    if (d === SC.design) return;
+    if (d === 'cdk') { SCOPE.keep = [SC.D, SC.F]; SC.D = CDK20.D; SC.F = CDK20.F; }
+    else if (SC.design === 'cdk') { const k = SCOPE.keep || [SC0.D, SC0.F]; SC.D = k[0]; SC.F = k[1]; }
+    SC.design = d;
+  }
+  $('scDiag').addEventListener('change', () => { SC.diag = $('scDiag').checked; scopeUpdate(); });
+  $('scEp').addEventListener('click', (ev) => { const b = ev.target.closest('[data-e]'); if (!b) return; SC.ep = +b.dataset.e; scopeUpdate(); });
+  $('scSee').addEventListener('click', (ev) => { const b = ev.target.closest('[data-s]'); if (!b) return; SC.seeing = +b.dataset.s; scopeUpdate(); });
+  $('scLook').addEventListener('click', (ev) => { const b = ev.target.closest('[data-l]'); if (!b) return; const [la, lo] = FEATURES[b.dataset.l], r = Math.PI / 180;
+    pointTo(Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r)); b.setAttribute('aria-pressed', 'true'); scopeUpdate(); });
+  const scSl = (id, f) => { $(id).addEventListener('input', () => { f(+$(id).value); scopeUpdate({ fast: true }); }); $(id).addEventListener('change', () => scopeUpdate()); };
+  scSl('scD', (v) => { if (SC.design !== 'cdk') SC.D = v; }); scSl('scF', (v) => { if (SC.design !== 'cdk') SC.F = v; }); scSl('scX', (v) => { SC.x = v; }); scSl('scP', (v) => { SC.pupil = v / 10; }); scSl('scAge', (v) => { SC.age = v; });
+  const typedSc = (out, o) => VD.typeIn($(out), Object.assign({ can: () => SCOPE.on }, o));
+  typedSc('oScD', { label: 'Aperture D', unit: 'cm', min: 2.5, max: 30, step: 0.1, get: () => SC.D, set: (v) => { if (SC.design !== 'cdk') SC.D = v; scopeUpdate(); } });
+  typedSc('oScF', { label: 'Focal length F', unit: 'cm', min: 30, max: 350, step: 1, get: () => SC.F, set: (v) => { if (SC.design !== 'cdk') SC.F = v; scopeUpdate(); } });
+  typedSc('oScX', { label: 'Focuser', unit: 'mm', min: -15, max: 15, step: 0.05, get: () => SC.x, set: (v) => { SC.x = v; scopeUpdate(); } });
+  typedSc('oScP', { label: 'Eye pupil diameter', unit: 'mm', min: 2, max: 7, step: 0.1, get: () => SC.pupil * 10, set: (v) => { SC.pupil = v / 10; scopeUpdate(); } });
+  typedSc('oScAge', { label: 'Moon\'s age', unit: 'd', min: 2, max: 27.5, step: 0.1, get: () => SC.age, set: (v) => { SC.age = v; scopeUpdate(); } });
+  function enterScope() {
+    SCOPE.on = true; document.querySelector('.app').classList.add('scope-on');
+    if (view3 && view3.is3d()) { const b = document.querySelector('#dimSeg [data-dim="flat"]'); if (b) b.click(); }
+    can.setAttribute('aria-label', 'A telescope seen from the side, drawn to scale, with the Moon far to the left. Drag the round handle on the objective to change its diameter, the square handle to change the focal length, and the focus knob to move the eyepiece in or out. Keys: left and right arrows focus (Shift for 1 mm), up and down change the diameter, [ and ] the focal length.');
+    window.vdShowCols = SCOPE_COLS;
+    loadMoon(); scopeUpdate();
+  }
+  function leaveScope() {
+    if (!SCOPE.on) return; SCOPE.on = false; document.querySelector('.app').classList.remove('scope-on');
+    can.setAttribute('aria-label', can.dataset.railLabel); window.vdShowCols = RAIL_COLS; can.style.cursor = '';
+  }
+  can.dataset.railLabel = can.getAttribute('aria-label');
+  window.__sc = { SC, SCOPE, MD, scopeOptics, scopeT, renderScope, kernelFor, shadeMoon, scopeUpdate, setDesign, pointTo, EYEPIECES };   /* for the tests and break-it */
+
   /* ---------- size, theme, start ---------- */
   function resize() {
     dpr = window.devicePixelRatio || 1; const r = $('pane').getBoundingClientRect(); const first = !W;
     W = r.width; H = r.height; can.width = Math.round(W * dpr); can.height = Math.round(H * dpr);
     if (first || !view.user) { view.cy = H * 0.46; if (model) fit(); }
     draw(); draw3(); if (model) drawViews(false);
+    if (SCOPE.on) scopeUpdate();
   }
-  const retheme = () => { tokens(); draw(); if (g3) { g3.key = ''; draw3(); } if (model) drawViews(false); };
+  const retheme = () => { tokens(); draw(); if (g3) { g3.key = ''; draw3(); } if (model) drawViews(false); if (SCOPE.on) scopeUpdate(); };
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme); } catch (_) {}
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   VD.projector({ onChange: resize });
-  VD.tools({ el: can, scale: () => (view3 && view3.is3d() ? null : 0.01 / view.s) });
+  VD.tools({ el: can, scale: () => (SCOPE.on || (view3 && view3.is3d()) ? null : 0.01 / view.s) });
   /* How this works: a short video of one sample reading from the worksheet, made by tools/howto/ */
   /* Copy link carries an instrument you built or changed (VD.share.picture in demos/lib/vd.js): every lens and stop with its name,
      place, focal length and diameter, the object, and where the eye or camera stands. One still as its preset rides as the switch. */
   if (window.VD && VD.share && VD.share.picture) VD.share.picture('i', {
     get: () => {
+      if (SCOPE.on) { const d = {}; for (const k of Object.keys(SC0)) if (SC[k] !== SC0[k]) d[k] = SC[k]; return Object.keys(d).length ? VD.share.pack({ sc: d }) : ''; }
       if (S.preset !== 'custom') return '';
       return VD.share.pack({ e: S.els.map((e) => (e.kind === 'lens' ? [e.name, e.z, e.D, e.f] : [e.name, e.z, e.D])), o: S.obj, v: S.zV });
     },
     set: (str) => {
       const o = VD.share.unpack(str), ok = (v) => typeof v === 'number' && isFinite(v);
+      if (o && o.sc && typeof o.sc === 'object') {
+        const c = o.sc, lim = { D: [2.5, 30], F: [30, 350], ep: [0, EYEPIECES.length - 1], x: [-15, 15], pupil: [0.2, 0.7], seeing: [0.5, 4], age: [2, 27.5], px: [-1.3, 1.3], py: [-1.3, 1.3] };
+        for (const k of Object.keys(lim)) if (ok(c[k])) SC[k] = Math.max(lim[k][0], Math.min(lim[k][1], k === 'ep' ? Math.round(c[k]) : c[k]));
+        if (['single', 'achromat', 'mirror', 'cdk'].includes(c.design)) { SC.design = c.design; if (c.design === 'cdk') { SC.D = CDK20.D; SC.F = CDK20.F; } }
+        if (typeof c.diag === 'boolean') SC.diag = c.diag;
+        applyPreset('scope'); return;
+      }
       if (!o || !Array.isArray(o.e) || !o.o || typeof o.o !== 'object' || !ok(o.v)) return;
       const ob = o.o, tex = { slide: 1, sign: 1, moon: 1 };
       if (!(ob.kind === 'near' && ok(ob.z) && ok(ob.h) && ob.h > 0) && !(ob.kind === 'far' && ok(ob.a))) return;
@@ -1345,11 +2116,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.__ib = { S, addPart, applyPreset, changed };   /* for the tests */
   VD.howTo({ src: 'media/how-this-works/intro-telescope.mp4', poster: 'media/how-this-works/intro-telescope.jpg' });
   tokens(); new ResizeObserver(resize).observe($('pane'));
-  let first = 'microscope'; try { const q = new URLSearchParams(location.search).get('setup'); if (q && PRESETS[q]) first = q; } catch (_) {}
+  let first = 'microscope'; try { const q = new URLSearchParams(location.search).get('setup'); if (q && (PRESETS[q] || q === 'scope')) first = q; } catch (_) {}
   applyPreset(first); resize();
   /* what the pictures show now, for a screen reader (VD.describe): the parts on the rail in order, the object, the viewer, the readings unless Blind hides them */
   if (window.VD && VD.describe) {
     VD.describe(can, () => {
+      if (SCOPE.on) { const o = SCOPE.o; return o ? [`A ${{ single: 'refractor with a single lens', achromat: 'refractor with an achromatic lens', mirror: 'Newtonian reflector', cdk: 'corrected Dall–Kirkham reflector (a CDK20 f/6.8)' }[SC.design]}, aperture ${fx(SC.D, 1)} cm, focal length ${fx(SC.F, 0)} cm (f/${sig(o.ratio, 2)}), with a ${EYEPIECES[SC.ep][0]} mm eyepiece${SC.design !== 'mirror' && SC.diag ? ' in a star diagonal' : ''}.`,
+        `Magnification ${sig(o.M, 3)}, true field ${sig(o.trueField * 180 / Math.PI, 3)}°, exit pupil ${fx(o.dEx * 10, 2)} mm.`, o.sharp ? 'The view is in focus.' : 'The view is out of focus.'] : []; }
       const m = model; if (!m) return [];
       const o = [], cam = S.viewer === 'camera', who = cam ? 'camera' : 'eye', ob = S.obj, blind = S.blind;
       o.push(ob.kind === 'near' ? `An object ${fx(ob.h * 10, 1)} mm tall at ${fx(ob.z, 1)} cm on an optical rail marked in centimeters.` : ob.tex === 'moon' ? 'The Moon, far away, so its light arrives as parallel beams.' : `A distant sign ${sig(2 * deg(ob.a), 2)}° across, so its light arrives as parallel beams.`);
@@ -1385,9 +2158,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   /* ---------- readings for the worksheet (tools/readings_panel.py): the instrument as built, and what the readouts give ---------- */
   window.vdVersion = 'instrument-builder@2026-10-25';
-  window.vdShowCols = [['f_obj_cm', 'f₁ (cm)'], ['f_eye_cm', 'f₂ (cm)'], ['D_obj_cm', 'D (cm)'], ['M', 'M'], ['gather', 'star light']];
+  window.vdShowCols = SCOPE.on ? SCOPE_COLS : RAIL_COLS;
   const OBJ_NAME = { slide: 'slide, near', sign: 'far sign', moon: 'the Moon' };
   window.vdReadingRow = () => {
+    if (SCOPE.on) {
+      const o = SCOPE.o, r4 = (v) => +(+v).toPrecision(4);
+      return { setup: 'Telescope on the Moon', objective: { single: 'single lens', achromat: 'achromatic lens', mirror: 'Newtonian mirror', cdk: 'CDK20 f/6.8' }[SC.design], D_cm: SC.D, F_cm: SC.F,
+        eyepiece_mm: EYEPIECES[SC.ep][0], M: r4(o.M), true_field_deg: r4(o.trueField * 180 / Math.PI), exit_pupil_mm: r4(o.dEx * 10), pupil_mm: +(SC.pupil * 10).toFixed(1),
+        bright_pct: r4(100 * o.bright), gather: r4(o.gather), seeing_arcsec: SC.seeing, rayleigh_arcsec: r4(o.rayleigh / ARCSEC), smallest_km: r4(o.km), limit: o.limitBy, age_d: SC.age };
+    }
     const m = model, ps = usable(S.els, S.obj).filter((e) => e.kind === 'lens');
     if (!ps.length) return 'Add a lens first.';
     const r3 = (v) => (isFinite(v) ? +(+v).toPrecision(4) : '∞'), hf = m.hf, far = m.obj.kind === 'far';

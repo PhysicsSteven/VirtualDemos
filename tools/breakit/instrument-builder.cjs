@@ -42,6 +42,18 @@ module.exports = {
       if (m.pu && (m.pu.en.D < 0 || m.pu.ex.D < 0)) return 'negative pupil';
       if (m.gather != null && !(m.gather >= 0)) return 'gather ' + m.gather;
       return true; })()` },
+    { name: "Telescope on the Moon: M = F/fe, exit pupil = D/M × (eye relief/eyepiece distance), brightness 0..1, readouts show the model", fn: `(() => {
+      const X = window.__sc; if (!X || !X.SCOPE.on || !X.SCOPE.o) return true;
+      const o = X.SCOPE.o, t = X.scopeT(), rd = (id) => document.getElementById(id).textContent.replace(/\\u2212/g, '-');
+      const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-12);
+      if (!near(o.M, t.F / t.fe, 1e-12)) return 'M ' + o.M + ' vs F/fe ' + t.F / t.fe;
+      if (!near(o.dEx, t.D * o.er / o.zE, 1e-12)) return 'exit pupil ' + o.dEx;
+      if (!(o.bright >= 0 && o.bright <= 1 + 1e-9)) return 'brightness ' + o.bright;
+      if (!(o.smallest > 0 && isFinite(o.smallest))) return 'smallest ' + o.smallest;
+      const shown = parseFloat(rd('scM')); if (!near(shown, o.M, 6e-3)) return 'scM shows ' + rd('scM') + ' for M ' + o.M;
+      if (Math.abs(X.SC.px) > 1.3 + 1e-9 || Math.abs(X.SC.py) > 1.3 + 1e-9) return 'pointing off the sky region ' + X.SC.px + ', ' + X.SC.py;
+      if (X.SC.design === 'cdk' && (X.SC.D !== 50.8 || X.SC.F !== 345.4)) return 'CDK20 D/F changed: ' + X.SC.D + ', ' + X.SC.F;
+      return true; })()` },
   ],
   steps: [
     { name: 'every preset in turn, then shrink all lenses to the minimum and push the eye and object to the rail ends', fn: `(async () => {
@@ -75,6 +87,22 @@ module.exports = {
       for (const b of document.querySelectorAll('#objSeg button')) { b.click(); await pause(200); }
       for (const b of [...document.querySelectorAll('#objSeg button')].reverse()) { b.click(); await pause(200); }
       document.getElementById('toPupil').click(); await pause(200);
+      document.querySelector('#presets [data-p=microscope]').click(); await pause(300);
+    })()` },
+    { name: 'Telescope on the Moon: every objective and eyepiece, slider ends, racked focus both ways, dark pupils, every phase and pointing', fn: `(async () => {
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms)), set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
+      document.querySelector('#presets [data-p=scope]').click(); await pause(2500);
+      for (const d of ['single', 'achromat', 'mirror', 'cdk']) {
+        document.querySelector('#scDesign [data-d=' + d + ']').click(); await pause(150);
+        for (const b of document.querySelectorAll('#scEp button')) { b.click(); await pause(120); }
+        for (const [id, v] of [['scD', 2.5], ['scD', 30], ['scF', 30], ['scF', 350], ['scX', -15], ['scX', 15], ['scX', 0], ['scP', 2], ['scP', 7]]) { set(id, v); await pause(150); }
+        const dg = document.getElementById('scDiag'); if (dg.offsetParent) { dg.click(); await pause(150); dg.click(); }
+      }
+      for (const b of document.querySelectorAll('#scLook button, #scSee button')) { b.click(); await pause(150); }
+      for (const a of [2, 7.4, 14.8, 27.5]) { set('scAge', a); await pause(600); }
+      window.__sc.pointTo(5, -5); window.__sc.scopeUpdate(); await pause(300);
+      document.querySelector('#presets [data-p=kepler]').click(); await pause(300);
+      document.querySelector('#presets [data-p=scope]').click(); await pause(600);
       document.querySelector('#presets [data-p=microscope]').click(); await pause(300);
     })()` },
   ],

@@ -113,4 +113,57 @@ group('an eyepiece field stop (25° apparent field) makes the true field shrink 
   }
 });
 
+/* ---------- the Telescope on the Moon setup ---------- */
+const sc = core('instrument-builder', 'scopeOptics,psfRadial,powerAt,besselJ0,abbe,GLASS,nGlass,LINE,ARCSEC,obstruction,sunLongitude,lommel,CDK20,MOON_KM,SYNODIC,EYE_ACUITY,RGB_NM,SCOPE_LAMBDA');
+const T0 = { design: 'achromat', D: 10, F: 100, fe: 2.5, afov: 52, x: 0, pupil: 0.4, seeing: 2 };
+group('telescope: M = F/fe, exit pupil D/M at the eye relief, true field 2 atan(field stop/2F), brightness (exit pupil/eye pupil)²', () => {
+  const o = sc.scopeOptics(T0);
+  near(o.M, 40, 1e-12); near(o.dEx, 0.25, 1e-12, 'exit pupil'); near(o.er, 2.5 * 102.5 / 100, 1e-12, 'eye relief');
+  near(o.trueField, 2 * Math.atan(2 * 2.5 * Math.tan(26 * Math.PI / 180) / 200), 1e-12);
+  near(o.bright, (0.25 / 0.4) ** 2, 1e-12); near(o.gather, (10 / 0.4) ** 2, 1e-12, 'light from a star (D/d)²');
+  near(o.rayleigh, 1.22 * 550e-7 / 10, 1e-12); near(o.eyeLim, sc.EYE_ACUITY / 40, 1e-12);
+  /* exit pupil wider than the eye: the eye's pupil is the stop, the image no brighter than by eye */
+  const w = sc.scopeOptics(Object.assign({}, T0, { fe: 4 }));
+  near(w.bright, 1, 1e-12); near(w.Deff, 25 * 0.4, 1e-12, 'the eye uses M × pupil of the objective');
+});
+group('focus: at x = 0 green leaves parallel (relaxed eye); racked in, the eye accommodates down to 25 cm; out, the light converges', () => {
+  const o = sc.scopeOptics(T0); near(o.Vc[1], 0, 1e-12); assert(o.sharp);
+  const fin = sc.scopeOptics(Object.assign({}, T0, { x: -0.02 })); assert(fin.Vc[1] < 0 && fin.sharp && fin.acc === fin.Vc[1], 'accommodates');
+  const out = sc.scopeOptics(Object.assign({}, T0, { x: 0.05 })); assert(out.Vc[1] > 0 && !out.sharp, 'converging light cannot be focused');
+  near(out.blurApp[1], out.Vc[1] * out.beam, 1e-12, 'blur = vergence error × beam width');
+  /* Newton: an image δ inside the eyepiece's focal point leaves with vergence ≈ −δ/fe² */
+  near(sc.scopeOptics(Object.assign({}, T0, { x: -0.001 })).Vc[1], -0.001 / 6.25, 0.01);
+});
+group('glass: N-BK7 and F2 Abbe numbers 64.17 and 36.37; a single lens splits F and C by f/V; the achromat brings F and C together', () => {
+  near(sc.abbe(sc.GLASS.bk7), 64.17, 1e-3); near(sc.abbe(sc.GLASS.f2), 36.37, 1e-3);
+  const f = (d, nm) => 1 / sc.powerAt(d, nm);
+  near((f('single', sc.LINE.C) - f('single', sc.LINE.F)) * (sc.nGlass(sc.GLASS.bk7, 550) - 1) / (sc.nGlass(sc.GLASS.bk7, sc.LINE.d) - 1), 1 / sc.abbe(sc.GLASS.bk7), 0.002, 'single: ΔF = F/V');
+  near(f('achromat', sc.LINE.C), f('achromat', sc.LINE.F), 1e-12, 'achromat F = C');
+  const sec = Math.abs(f('achromat', 550) - f('achromat', sc.LINE.C)); assert(sec > 1 / 3000 && sec < 1 / 1000, 'secondary spectrum about F/2000: ' + sec);
+  for (const nm of [465, 610]) { near(sc.powerAt('mirror', nm), 1, 0); near(sc.powerAt('cdk', nm), 1, 0); }
+});
+group('CDK20 f/6.8 from PlaneWave\'s figures: 508 mm, 3454 mm, 39 % obstruction; the shadow costs 1 − 0.39² of the light', () => {
+  near(sc.CDK20.F / sc.CDK20.D, 6.8, 0.001, 'f/6.8');
+  const o = sc.scopeOptics({ design: 'cdk', D: 50.8, F: 345.4, fe: 1, afov: 52, x: 0, pupil: 0.6, seeing: 1 });
+  near(o.M, 345.4, 1e-12); near(o.bright, (o.dEx / 0.6) ** 2 * (1 - 0.39 ** 2), 1e-12);
+  near(o.gather, (50.8 / 0.6) ** 2 * (1 - 0.39 ** 2), 1e-12);
+  /* a big exit pupil and a small eye pupil: the secondary's shadow covers the eye */
+  near(sc.scopeOptics({ design: 'cdk', D: 50.8, F: 345.4, fe: 4, afov: 43, x: 0, pupil: 0.2, seeing: 1 }).bright, 0, 0);
+});
+group('diffraction: J0 zero at 2.4048; the Airy pattern\'s first dark ring at 1.220 λ/d; an obstruction moves it in; energy is conserved with focus error', () => {
+  near(1 + sc.besselJ0(2.404825557695773), 1, 1e-7); near(sc.besselJ0(0), 1, 1e-8); near(sc.besselJ0(10), -0.245935764451348, 1e-6);
+  const lam = 550e-7, d = 0.5, th = []; for (let i = 0; i <= 2000; i++) th.push(i / 2000 * 4 * lam / d);
+  const zero = (I) => { for (let i = 1; i < I.length - 1; i++) if (I[i] < I[i - 1] && I[i] <= I[i + 1]) return th[i] / (lam / d); };
+  near(zero(sc.psfRadial(d, 0, 0, lam, th)), 1.2197, 0.002); assert(zero(sc.psfRadial(d, 0.39, 0, lam, th)) < 1.15, 'obstructed ring moves in');
+  /* ∫ I 2πθ dθ is the light through the pupil, whatever the focus (Parseval): the same for W = 0 and W = 3 waves */
+  const big = []; for (let i = 0; i <= 6000; i++) big.push(i / 6000 * 60 * lam / d);
+  const tot = (I) => { let s = 0; for (let i = 1; i < big.length; i++) s += 0.5 * (I[i] * big[i] + I[i - 1] * big[i - 1]) * (big[i] - big[i - 1]); return s; };
+  near(tot(sc.psfRadial(d, 0, 3, lam, big)), tot(sc.psfRadial(d, 0, 0, lam, big)), 0.03);
+});
+group('the Moon: Sun over longitude 90° at first quarter and 0° at full; Lommel–Seeliger shows albedo seen and lit straight on', () => {
+  near(sc.sunLongitude(sc.SYNODIC / 4), 90, 1e-12); near(sc.sunLongitude(sc.SYNODIC / 2), 0, 1e-12);
+  near(sc.lommel(1, 1), 1, 0); near(sc.lommel(0.5, 0.5), 1, 0, 'no limb darkening at full Moon'); near(sc.lommel(0, 1), 0, 0);
+  near(sc.MOON_KM.R, 1737.4, 0); near(sc.MOON_KM.d, 384400, 0);
+});
+
 console.log(`${n} groups passed`);
