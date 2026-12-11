@@ -2,7 +2,7 @@
 // Huygens's Principle: v = c/n (OpenStax Vol 3 §1.1) and wavelet constructions of reflection, refraction and diffraction (§1.6).
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('huygens', 'C_LIGHT,MEDIA,speedIn,transitTime,lagBehindVacuum,refractAngle,criticalAngle,fronts,waveletRadius,openingField,farIntensity,firstDark');
+const c = core('huygens', 'C_LIGHT,MEDIA,speedIn,transitTime,lagBehindVacuum,refractAngle,criticalAngle,fronts,soldierAt,waveletRadius,openingField,farIntensity,firstDark');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
@@ -26,6 +26,20 @@ group('the transmitted and reflected fronts are tangent to every wavelet', () =>
       const r2 = c.waveletRadius(n1, n2, th, D, x, 2), r1 = c.waveletRadius(n1, n2, th, D, x, 1);
       near(Math.abs(f.Dt - (f.k2[0] * x)), r2, 1e-12, 'distance from the wavelet centre to the transmitted front');
       near(Math.abs(f.Dr - (f.kr[0] * x)), r1, 1e-12, 'distance to the reflected front');
+    }
+  }
+});
+group('marching soldiers stay on the fronts the wavelets build, walk at v = c/n and turn by Snell', () => {
+  for (const [n1, n2, th, mir] of [[1.000293, 1.52, 0.7, false], [1.52, 1.000293, 0.5, false], [1.52, 1.000293, 0.9, false], [1, 1, 0.6, true]]) {
+    const D = 5.1, f = c.fronts(n1, n2, th, D), tir = mir || f.th2 === null;
+    for (const x0 of [-4, -1.2, 0, 2.2, 6, 9]) {
+      const q = c.soldierAt(n1, n2, th, D, x0, mir), d = D - x0 * Math.sin(th);
+      if (d < 0) { assert.equal(q.medium, 1); near(q.x * f.k1[0] + q.y * f.k1[1], D, 1e-12, 'on the incident front'); }
+      else if (tir) { assert(q.reflected); near(q.x * f.kr[0] + q.y * f.kr[1], f.Dr, 1e-12, 'on the reflected front'); }
+      else { assert.equal(q.medium, 2); near(q.x * f.k2[0] + q.y * f.k2[1], f.Dt, 1e-12, 'on the refracted front'); }
+      /* one step (half a wavelength of the incident wave's time) later it has moved v/v1 times as far */
+      const q2 = c.soldierAt(n1, n2, th, D + 0.5, x0, mir);
+      if (d >= 0 && !tir) near(Math.hypot(q2.x - q.x, q2.y - q.y), 0.5 * n1 / n2, 1e-12, 'shorter steps in the slower medium');
     }
   }
 });

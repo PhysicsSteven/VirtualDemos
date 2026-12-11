@@ -87,6 +87,7 @@ select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(-
           <button type="button" data-p="reflect" aria-pressed="false">Reflection</button>
           <button type="button" data-p="refract" aria-pressed="false">Refraction into glass</button>
           <button type="button" data-p="out" aria-pressed="false">From glass into air</button>
+          <button type="button" data-p="soldiers" aria-pressed="false">Marching soldiers</button>
           <button type="button" data-p="door" aria-pressed="false">Sound through a doorway</button>
         </div>
         <details class="more"><summary>About this setup</summary><p class="hint" id="presetHint"></p></details>
@@ -123,7 +124,9 @@ select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(-
         <div class="inline"><label class="lab" for="m2">Lower medium</label><select id="m2"></select></div>
         <div><div class="slider-head"><label for="sTh">Angle of incidence θ₁</label><output id="oTh" for="sTh"></output></div><input type="range" id="sTh" min="0" max="80" step="1"></div>
         <label class="check"><input type="checkbox" id="showRefl"><span>Show the reflected wave</span></label>
+        <label class="check"><input type="checkbox" id="showWav" checked><span>Show the wavelets</span></label>
         <label class="check"><input type="checkbox" id="allWavelets"><span>Wavelets on every front</span></label>
+        <label class="check"><input type="checkbox" id="soldiers"><span>Marching soldiers</span></label>
       </section>
 
       <section id="secOpening" hidden>
@@ -163,7 +166,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         <label class="check"><input type="checkbox" id="labBlind"><span>Blind: hide the answers</span></label>
         <label class="check"><input type="checkbox" id="rmToggle"><span>Reduce motion</span></label>
         <details class="more"><summary>More about this</summary><p class="hint">Blind hides the race times, the refracted and reflected fronts (the wavelets stay, so you can find the new front yourself), θ₂ and the critical angle. Predict first: which lane finishes last? Which way does the front turn as it enters glass?</p></details>
-        <details class="more"><summary>More about this</summary><p class="hint">Model: v = c/n with the indices of OpenStax Table 1.1 (589 nm; gases at 0 °C and 1 atm, liquids and solids at 20 °C). In the race, light takes t = nL/c to cross a lane of length L; the pulses are drawn slowed down by the factor printed on the picture. At a boundary, each point of the surface starts a wavelet when the incident front reaches it, and the wavelets grow at the speed of light in their medium; the new front is the line tangent to them. Fronts are one wavelength apart and the wavelength is drawn hugely enlarged. For the opening, the waves are drawn in two dimensions: every point of the opening is a source of circular wavelets of amplitude falling as 1/√r, and the picture is their sum at each instant (Huygens and Fresnel). That simple sum is not exact within a wavelength or so of the edges, and the brightness is scaled to fit.</p></details>
+        <details class="more"><summary>More about this</summary><p class="hint">Model: v = c/n with the indices of OpenStax Table 1.1 (589 nm; gases at 0 °C and 1 atm, liquids and solids at 20 °C). In the race, light takes t = nL/c to cross a lane of length L; the pulses are drawn slowed down by the factor printed on the picture. At a boundary, each point of the surface starts a wavelet when the incident front reaches it, and the wavelets grow at the speed of light in their medium; the new front is the line tangent to them. Marching soldiers: a row of soldiers, arm in arm, rides on the leading front. Each one marches along its ray at the speed of light in its medium and every soldier keeps the same step rate (the wave’s frequency), so a step is shorter in the slower medium (the wavelength). The footprints are half a wavelength apart. Fronts are one wavelength apart and the wavelength is drawn hugely enlarged. For the opening, the waves are drawn in two dimensions: every point of the opening is a source of circular wavelets of amplitude falling as 1/√r, and the picture is their sum at each instant (Huygens and Fresnel). That simple sum is not exact within a wavelength or so of the edges, and the brightness is scaled to fit.</p></details>
         </div></details>
       </section>
     </aside>
@@ -191,6 +194,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const th2 = refractAngle(n1, n2, th1), r = n1 / n2;
     return { k1: [Math.sin(th1), -Math.cos(th1)], kr: [Math.sin(th1), Math.cos(th1)], k2: th2 === null ? null : [Math.sin(th2), -Math.cos(th2)], Dt: r * D, Dr: D, th2 };
   }
+  /* a marching soldier: the point of the leading front that crosses the surface at (x0, 0). Before it gets there it is on the
+     incident front, x0 + k1·d with d = D − x0 sin θ1 < 0; after it it walks along k2 at v2/v1 times its old pace (or along kr, at the
+     same pace, at a mirror or past the critical angle). Either way it stays on the front the wavelets build. */
+  function soldierAt(n1, n2, th1, D, x0, mirror) {
+    const d = D - x0 * Math.sin(th1), th2 = mirror ? null : refractAngle(n1, n2, th1);
+    if (d < 0) return { x: x0 + Math.sin(th1) * d, y: -Math.cos(th1) * d, medium: 1 };
+    if (th2 === null) return { x: x0 + Math.sin(th1) * d, y: Math.cos(th1) * d, medium: 1, reflected: true };
+    const s = n1 / n2 * d; return { x: x0 + Math.sin(th2) * s, y: -Math.cos(th2) * s, medium: 2 };
+  }
   const waveletRadius = (n1, n2, th1, D, x, medium) => { const d = D - x * Math.sin(th1); return d <= 0 ? 0 : medium === 2 ? n1 / n2 * d : d; };
   /* 2D Huygens and Fresnel sum behind an opening of width a (in wavelengths) centered on y = 0 in a wall at x = 0:
      M point sources, circular wavelets of amplitude 1/√(kr); t in periods */
@@ -208,13 +220,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const $ = (id) => document.getElementById(id);
   let reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
   const LANES = ['vacuum', 'air', 'water', 'ethanol', 'crown', 'zircon', 'diamond'];
-  const S = { view: 'race', preset: 'race', playing: true, t: 0, blind: false, L: 1, shape: 'plane', nW: 9, m1: 'air', m2: 'crown', th: 40 * Math.PI / 180, showRefl: false, all: false, a: 3, showSrc: true, mirror: false };
+  const S = { view: 'race', preset: 'race', playing: true, t: 0, blind: false, L: 1, shape: 'plane', nW: 9, m1: 'air', m2: 'crown', th: 40 * Math.PI / 180, showRefl: false, all: false, wav: true, soldiers: false, a: 3, showSrc: true, mirror: false };
   const PRESETS = {
     race: { view: 'race', set() { S.L = 1; }, hint: 'Seven lanes, each 1.0 m long, all starting together. Light crosses the vacuum lane in 3.34 ns; in diamond, n = 2.419, it takes 2.419 times as long. Air is so close to vacuum that its pulse is less than a picosecond behind.' },
     construct: { view: 'construct', set() { S.shape = 'plane'; S.nW = 9; }, hint: 'Every point on a wavefront is a source of wavelets that spread at the wave’s speed. After a time t the wavelets have radius vt, and the new front is the line tangent to all of them (OpenStax Figure 1.26).' },
-    reflect: { view: 'boundary', set() { S.m1 = 'air'; S.mirror = true; S.th = 40 * Math.PI / 180; S.showRefl = true; }, hint: 'The front reaches the left of the mirror first, so wavelets there have been growing longest. Their tangent is the reflected front, leaving at the same angle the incident front arrived at.' },
-    refract: { view: 'boundary', set() { S.m1 = 'air'; S.m2 = 'crown'; S.mirror = false; S.th = 40 * Math.PI / 180; S.showRefl = false; }, hint: 'In glass the wavelets grow only 1/1.52 as fast, so the part of the front already in the glass falls behind and the front turns: the ray bends toward the normal. This is how Huygens derived Snell’s law (OpenStax Example 1.6).' },
-    out: { view: 'boundary', set() { S.m1 = 'crown'; S.m2 = 'air'; S.mirror = false; S.th = 30 * Math.PI / 180; S.showRefl = true; }, hint: 'Now light speeds up as it leaves the glass and bends away from the normal. Raise θ₁ past 41.2°: the wavelets in air outrun the front so fast that no line is tangent to them all. There is no refracted wave; all the light reflects.' },
+    reflect: { view: 'boundary', set() { S.m1 = 'air'; S.mirror = true; S.wav = true; S.soldiers = false; S.th = 40 * Math.PI / 180; S.showRefl = true; }, hint: 'The front reaches the left of the mirror first, so wavelets there have been growing longest. Their tangent is the reflected front, leaving at the same angle the incident front arrived at.' },
+    refract: { view: 'boundary', set() { S.m1 = 'air'; S.m2 = 'crown'; S.mirror = false; S.wav = true; S.soldiers = false; S.th = 40 * Math.PI / 180; S.showRefl = false; }, hint: 'In glass the wavelets grow only 1/1.52 as fast, so the part of the front already in the glass falls behind and the front turns: the ray bends toward the normal. This is how Huygens derived Snell’s law (OpenStax Example 1.6).' },
+    out: { view: 'boundary', set() { S.m1 = 'crown'; S.m2 = 'air'; S.mirror = false; S.wav = true; S.soldiers = false; S.th = 30 * Math.PI / 180; S.showRefl = true; }, hint: 'Now light speeds up as it leaves the glass and bends away from the normal. Raise θ₁ past 41.2°: the wavelets in air outrun the front so fast that no line is tangent to them all. There is no refracted wave; all the light reflects.' },
+    soldiers: { view: 'boundary', set() { S.m1 = 'air'; S.m2 = 'crown'; S.mirror = false; S.th = 40 * Math.PI / 180; S.showRefl = false; S.wav = false; S.soldiers = true; }, hint: 'A row of soldiers marches arm in arm from a parade ground (air) into mud (glass), where they can only march 1/1.52 as fast. Everyone keeps the same step rate, so in the mud each step is shorter. The left end of the row reaches the mud first and slows first, while the right end is still marching at full speed: the row pivots and heads off closer to the normal. That is refraction: the wave’s frequency stays the same, its wavelength and speed drop by 1/n, and the front turns. Try From glass into air with Marching soldiers on to see the row turn the other way.' },
     door: { view: 'opening', set() { S.a = 3.0; }, hint: 'Sound at 1000 Hz has λ = 0.343 m (343.2 m/s), so a 1.0 m doorway is only about 3 wavelengths wide and the sound spreads well beyond the door. Light through the same door is about 1.7 million wavelengths wide: it casts a sharp shadow. Make the opening narrower than a wavelength and the wave leaves it as an almost circular wave.' }
   };
   function applyPreset(name) { const c = PRESETS[name]; S.preset = name; S.view = c.view; c.set(); S.t = 0; S.playing = !reduce; upd(); }
@@ -235,7 +248,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const b of document.querySelectorAll('#shapeSeg button')) b.setAttribute('aria-pressed', String(b.dataset.s === S.shape));
     $('secRace').hidden = S.view !== 'race'; $('secConstruct').hidden = S.view !== 'construct'; $('secBoundary').hidden = S.view !== 'boundary'; $('secOpening').hidden = S.view !== 'opening';
     $('sL').value = S.L; $('oL').textContent = `${S.L.toFixed(1)} m`; $('sNw').value = S.nW; $('oNw').textContent = String(S.nW);
-    $('m1').value = S.m1; $('m2').value = S.mirror ? 'mirror' : S.m2; $('sTh').value = Math.round(deg(S.th)); $('oTh').textContent = `${Math.round(deg(S.th))}°`; $('showRefl').checked = S.showRefl || S.mirror; $('showRefl').disabled = S.mirror; $('allWavelets').checked = S.all;
+    $('m1').value = S.m1; $('m2').value = S.mirror ? 'mirror' : S.m2; $('sTh').value = Math.round(deg(S.th)); $('oTh').textContent = `${Math.round(deg(S.th))}°`; $('showRefl').checked = S.showRefl || S.mirror; $('showRefl').disabled = S.mirror; $('allWavelets').checked = S.all; $('allWavelets').disabled = !S.wav; $('showWav').checked = S.wav; $('soldiers').checked = S.soldiers;
     $('sA').value = S.a; $('oA').textContent = `${S.a.toFixed(1)} λ`; $('showSrc').checked = S.showSrc;
     $('playBtn').textContent = S.playing ? 'Pause' : 'Play'; $('dimSeg').hidden = S.view !== 'race';
     $('presetHint').textContent = S.preset ? PRESETS[S.preset].hint : '';
@@ -252,6 +265,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sTh').addEventListener('input', (e) => { S.th = +e.target.value * Math.PI / 180; changed(); });
   $('showRefl').addEventListener('change', (e) => { S.showRefl = e.target.checked; changed(); });
   $('allWavelets').addEventListener('change', (e) => { S.all = e.target.checked; changed(); });
+  $('showWav').addEventListener('change', (e) => { S.wav = e.target.checked; changed(); });
+  $('soldiers').addEventListener('change', (e) => { S.soldiers = e.target.checked; changed(); });
   $('sA').addEventListener('input', (e) => { S.a = +e.target.value; changed(); });
   $('showSrc').addEventListener('change', (e) => { S.showSrc = e.target.checked; upd(); });
   $('playBtn').addEventListener('click', () => { S.playing = !S.playing; upd(); });
@@ -365,12 +380,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const th2 = S.mirror ? null : f.th2;
     for (let m = 0; m < fronts_; m++) {
       const D = Dlead - m;
+      if (S.soldiers && m > 0) ctx.globalAlpha = 0.4;   /* the soldiers' row is the one to watch */
       frontLine(f.k1, D, +1, T.front, m === 0 ? 3 : 1.8, null, X, Y, ext);
       if (!S.blind) {
         if (!S.mirror && th2 !== null) frontLine(f.k2, (n1 / n2) * D, -1, T.trans, m === 0 ? 3 : 1.8, null, X, Y, ext);
         if (S.showRefl || S.mirror) frontLine(f.kr, D, +1, T.refl, m === 0 ? 2.6 : 1.5, [6 * p, 4 * p], X, Y, ext);
       }
-      if (m === 0 || S.all) {
+      ctx.globalAlpha = 1;
+      if (S.wav && (m === 0 || S.all)) {
         /* wavelets from surface points the front has already passed */
         const sp = 1.0, xmin = (-ox / u), xmax = (W - ox) / u;
         for (let x = Math.ceil(xmin / sp) * sp; x <= xmax; x += sp) {
@@ -384,6 +401,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         }
       }
     }
+    if (S.soldiers) drawSoldiers(Dlead, n1, n2, X, Y, u);
     /* ray directions and angles at the origin */
     const L = 3.2 * u, s1 = Math.sin(S.th), c1 = Math.cos(S.th);
     const arrow = (x0, y0, x1, y1, col) => { const a = Math.atan2(y1 - y0, x1 - x0), h = 8 * p; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - h * Math.cos(a - 0.4), y1 - h * Math.sin(a - 0.4)); ctx.lineTo(x1 - h * Math.cos(a + 0.4), y1 - h * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); };
@@ -394,10 +412,46 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!S.blind && th2 !== null && !S.mirror) { arrow(ox, oy, ox + Math.sin(th2) * L, oy + Math.cos(th2) * L, T.trans); txt('θ₂', ox + 8 * p, oy + L * 0.55, { s: 11, b: 1, c: T.trans }); }
     if (!S.blind && (S.mirror || S.showRefl)) arrow(ox, oy, ox + s1 * L * 0.8, oy - c1 * L * 0.8, T.refl);
     if (!S.mirror && th2 === null && !S.blind) txt('no front can touch all the wavelets: total internal reflection', W / 2, Hh - 16 * p, { a: 'center', s: 11, b: 1, c: T.trans });
-    txt('fronts one wavelength apart, wavelength drawn hugely enlarged', W - 10 * p, Hh - 34 * p, { a: 'right', s: 9, c: T.muted });
+    txt(W < 620 ? 'fronts one wavelength apart, λ enlarged' : 'fronts one wavelength apart, wavelength drawn hugely enlarged', W - 10 * p, Hh - 34 * p, { a: 'right', s: 9, c: T.muted });
+    /* what the thin arcs are, so a student need not guess (Steve 2026-12-11), and the soldiers' rule */
+    const note = (t, y, c) => { ctx.font = `700 ${9.5 * p}px ${T.ui}`; const w = ctx.measureText(t).width; ctx.fillStyle = S.mirror ? T.relief : T.m2; ctx.globalAlpha = 0.85; ctx.fillRect(W - 14 * p - w, y - 8 * p, w + 8 * p, 16 * p); ctx.globalAlpha = 1; txt(t, W - 10 * p, y, { a: 'right', s: 9.5, b: 1, c }); };
+    let ly = Hh - 52 * p;
+    if (S.wav) { note(W < 620 ? 'thin arcs: Huygens wavelets' : 'thin arcs: Huygens wavelets, each started where the front touched the surface', ly, T.ink); ly -= 18 * p; }
+    if (S.soldiers) note(W < 620 ? 'same step rate, shorter steps where light is slower' : 'every soldier keeps the same step rate: shorter steps where light is slower', ly, T.ink);
     /* the two media's names last, on their own colour, so no front runs through them (student view, 2026-11-15) */
-    for (const [t, y, bg] of [[`${MEDIA[S.m1].name}, n = ${n1}`, ctlB() + 14 * p, T.m1], [S.mirror ? 'Mirror' : `${MEDIA[S.m2].name}, n = ${n2}`, oy + 18 * p, S.mirror ? T.relief : T.m2]]) {
-      ctx.font = `700 ${11 * p}px ${T.ui}`; ctx.fillStyle = bg; ctx.globalAlpha = 0.85; ctx.fillRect(8 * p, y - 9 * p, ctx.measureText(t).width + 8 * p, 18 * p); ctx.globalAlpha = 1; txt(t, 12 * p, y, { s: 11, b: 1 }); }
+    for (const [t, y, bg, n] of [[`${MEDIA[S.m1].name}, n = ${n1}`, ctlB() + 14 * p, T.m1, n1], [S.mirror ? 'Mirror' : `${MEDIA[S.m2].name}, n = ${n2}`, oy + 18 * p, S.mirror ? T.relief : T.m2, S.mirror ? 0 : n2]]) {
+      ctx.font = `700 ${11 * p}px ${T.ui}`; ctx.fillStyle = bg; ctx.globalAlpha = 0.85; const tw = ctx.measureText(t).width; ctx.fillRect(8 * p, y - 9 * p, tw + 8 * p, 18 * p); ctx.globalAlpha = 1; txt(t, 12 * p, y, { s: 11, b: 1 });
+      /* the soldiers' speed beside each medium's name: v = c/n */
+      if (S.soldiers && n) { const v = `v = ${(1 / n).toPrecision(4)} c`; ctx.font = `700 ${11 * p}px ${T.mono}`; ctx.fillStyle = bg; ctx.globalAlpha = 0.85; ctx.fillRect(tw + 18 * p, y - 9 * p, ctx.measureText(v).width + 8 * p, 18 * p); ctx.globalAlpha = 1; txt(v, tw + 22 * p, y, { s: 11, b: 1, m: 1, c: n === n1 ? T.front : T.trans }); } }
+  }
+  /* the marching soldiers on the leading front: arms linked along the row, footprints every half wavelength of the walk behind
+     each one (the same time apart for all of them), legs swinging at one rate everywhere */
+  function drawSoldiers(D, n1, n2, X, Y, u) {
+    const p = ps(), sp = Math.max(1.6, 74 * p / u), xmin = -X(0) / u - 30, xmax = (W - X(0)) / u + 30, oy = Y(0), out = [];
+    for (let x0 = Math.ceil(xmin / sp) * sp; x0 <= xmax; x0 += sp) out.push(x0);
+    const at = (x0, d) => soldierAt(n1, n2, S.th, d, x0, S.mirror), col = (q) => (q.reflected ? T.refl : q.medium === 2 ? T.trans : T.front);
+    const hidden = (q) => S.blind && (q.medium === 2 || q.reflected);
+    const onScreen = (q) => X(q.x) > -40 * p && X(q.x) < W + 40 * p && Y(q.y) > -40 * p && Y(q.y) < Hh + 40 * p;
+    /* footprints */
+    for (const x0 of out) for (let j = 1; j <= 24; j++) {
+      const q = at(x0, D - 0.5 * j); if (!onScreen(q) || hidden(q)) continue;
+      ctx.fillStyle = col(q); ctx.globalAlpha = 0.75 * (1 - j / 26); ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), 2.2 * p, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const now = out.map((x0) => at(x0, D)).filter((q) => !hidden(q));
+    /* linked arms: the row itself, bent where it crosses the surface */
+    ctx.strokeStyle = T.ink; ctx.lineWidth = 2.4 * p; ctx.lineJoin = 'round'; ctx.beginPath();
+    now.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Y(q.y)) : ctx.moveTo(X(q.x), Y(q.y)))); ctx.stroke();
+    /* the soldiers, seen from above: a helmet and two boots that swing once per step */
+    const ph = Math.sin(2 * Math.PI * D / 0.5 / 2);
+    for (const q of now) {
+      if (!onScreen(q)) continue;
+      const dir = q.reflected ? [Math.sin(S.th), Math.cos(S.th)] : q.medium === 2 ? (() => { const t2 = refractAngle(n1, n2, S.th); return [Math.sin(t2), -Math.cos(t2)]; })() : [Math.sin(S.th), -Math.cos(S.th)];
+      const sx = X(q.x), sy = Y(q.y), fx = dir[0], fy = -dir[1], nx = -fy, ny = fx, r = 7.5 * p, sw = ph * 4.5 * p;
+      ctx.fillStyle = T.ink; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(sx + nx * s * 4.2 * p + fx * s * sw, sy + ny * s * 4.2 * p + fy * s * sw, 2.8 * p, 0, 7); ctx.fill(); }
+      ctx.fillStyle = col(q); ctx.strokeStyle = T.canvas; ctx.lineWidth = 1.4 * p; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = T.canvas; ctx.beginPath(); ctx.arc(sx + fx * r * 0.45, sy + fy * r * 0.45, 1.6 * p, 0, 7); ctx.fill();   /* the side they face */
+    }
   }
   let img = null, imgW = 0, imgH = 0;
   const rgb = (hex) => { const h = hex.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
@@ -593,7 +647,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         out.push(hide ? 'The angle of refraction is hidden.' : th2 === null ? 'Total internal reflection: no refracted wave.' : `Angle of refraction ${deg(th2).toFixed(1)}°.`,
           crit === null ? 'There is no critical angle, because light slows down.' : `Critical angle ${deg(crit).toFixed(1)}°.`);
       }
-      out.push(S.showRefl || S.mirror ? 'The reflected wave is shown.' : 'The reflected wave is not shown.', run);
+      out.push(S.showRefl || S.mirror ? 'The reflected wave is shown.' : 'The reflected wave is not shown.', S.wav ? 'The wavelets are shown.' : 'The wavelets are hidden.');
+      if (S.soldiers) out.push('A row of marching soldiers rides on the leading front. Each keeps the same step rate, so where light is slower its steps are shorter; the end of the row that crosses first slows first, and the row turns.');
+      out.push(run);
     } else {
       const fd = firstDark(S.a);
       out.push(`A wave passes through an opening ${S.a.toFixed(1)} wavelengths wide in a wall.`, 'Each point of the opening is a source of wavelets.',
