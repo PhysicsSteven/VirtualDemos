@@ -1561,9 +1561,18 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       }
       samples.push(list);
     }
+    const ends = E ? outline(E) : null;
+    /* The table is traced in the drawing plane on one side of the lens axis only and turned about it, so a screen raised or
+       lowered from that axis must not cut it short: each screen's table is traced with that screen made endless along its
+       line (the other optics as they are), and the light that lands past the card's edges is cut off when the card is painted. */
+    for (const sc of out.keys()) {
+      const prims = fr.prims.map((pr) => (pr.role === 'screen' && pr.el === sc ? { type: 'seg', a: [sc.x, sc.y - 400], b: [sc.x, sc.y + 400], el: sc, role: 'screen' } : pr));
+      cardOf(obj, sc, prims, E, ya, ends, samples, N, J, out.get(sc));
+    }
+  }
+  function cardOf(obj, sc, prims, E, ya, ends, samples, N, J, into) {
     let rhoMax = 1e-6;
     for (const list of samples) for (const q of list) rhoMax = Math.max(rhoMax, Math.hypot(q.dy, q.z));
-    const ends = E ? outline(E) : null;
     const table = [];
     for (let j = 0; j <= J; j++) {
       const P = [obj.x, ya + rhoMax * j / J];
@@ -1576,44 +1585,38 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         angs = []; for (let k = 0; k < N; k++) angs.push(a1 + da * (k + 0.5) / N);
       } else angs = fanAngles(N, obj.rot, obj.spread).map(rad);
       const starts = angs.map((a) => ({ p: P, d: [Math.cos(a), Math.sin(a)], lam: null, white: false, central: false, src: obj, tag: 'scr' }));
-      const per = new Map();
-      for (const p of traceAll(starts, fr.prims, { faint: false })) {
-        if (p.end !== 'screen' || !p.scr) continue;
-        if (!per.has(p.scr)) per.set(p.scr, []);
-        per.get(p.scr).push(p.pts[p.pts.length - 1][1]);
-      }
-      table.push(per);
+      const ys = [];
+      for (const p of traceAll(starts, prims, { faint: false })) if (p.end === 'screen' && p.scr === sc) ys.push(p.pts[p.pts.length - 1][1]);
+      table.push(ys);
     }
-    for (const sc of out.keys()) {
-      const row = table.map((per) => {
-        const ys = per.get(sc);
-        if (!ys || !ys.length) return null;
-        const lo = Math.min(...ys), hi = Math.max(...ys), mean = ys.reduce((a, v) => a + v, 0) / ys.length;
-        return { c: mean - ya, b: (hi - lo) / 2, f: ys.length / N };
-      });
-      if (!row.some(Boolean)) continue;
-      const col = obj.white ? '#ffffff' : null;
-      for (const list of samples) {
-        const disks = [];
-        for (const q of list) {
-          const rho = Math.hypot(q.dy, q.z), t = rho / rhoMax * J, j0 = Math.min(J - 1, Math.floor(t)), fr0 = t - j0;
-          const A = row[j0], B = row[j0 + 1];
-          if (!A && !B) continue;
-          const a = A || B, b = B || A, f = (A ? A.f : 0) * (1 - fr0) + (B ? B.f : 0) * fr0;
-          const c = a.c + (b.c - a.c) * fr0, r = a.b + (b.b - a.b) * fr0, phi = Math.atan2(q.z, q.dy);
-          if (f <= 0) continue;
-          disks.push({ y: ya + c * Math.cos(phi), z: c * Math.sin(phi), r, w: q.w * f, col });
-        }
-        // a wide blur needs fewer, heavier disks (keeps faint light above the 8 bit floor)
-        for (let i = 0; i < disks.length;) {
-          const d = disks[i], nx = disks[Math.min(i + 1, disks.length - 1)];
-          const sp = Math.max(1e-4, Math.hypot(nx.y - d.y, nx.z - d.z));
-          const k = Math.max(1, Math.min(disks.length - i, Math.floor(d.r / (2 * sp))));
-          let y = 0, z = 0, r = 0, w = 0;
-          for (let m = i; m < i + k; m++) { y += disks[m].y / k; z += disks[m].z / k; r += disks[m].r / k; w += disks[m].w; }
-          out.get(sc).push({ y, z, r, w, col });
-          i += k;
-        }
+    const row = table.map((ys) => {
+      if (!ys.length) return null;
+      const lo = Math.min(...ys), hi = Math.max(...ys), mean = ys.reduce((a, v) => a + v, 0) / ys.length;
+      return { c: mean - ya, b: (hi - lo) / 2, f: ys.length / N };
+    });
+    if (!row.some(Boolean)) return;
+    const col = obj.white ? '#ffffff' : null;
+    for (const list of samples) {
+      const disks = [];
+      for (const q of list) {
+        const rho = Math.hypot(q.dy, q.z), t = rho / rhoMax * J, j0 = Math.min(J - 1, Math.floor(t)), fr0 = t - j0;
+        const A = row[j0], B = row[j0 + 1];
+        if (!A && !B) continue;
+        const a = A || B, b = B || A, f = (A ? A.f : 0) * (1 - fr0) + (B ? B.f : 0) * fr0;
+        const c = a.c + (b.c - a.c) * fr0, r = a.b + (b.b - a.b) * fr0, phi = Math.atan2(q.z, q.dy);
+        if (f <= 0) continue;
+        disks.push({ y: ya + c * Math.cos(phi), z: c * Math.sin(phi), r, w: q.w * f, col });
+      }
+      /* a wide blur needs fewer, heavier disks (keeps faint light above the 8 bit floor): the next disks within half this one's
+         blur radius are merged into it (measured from it, so two disks at one spot can't merge the whole stroke) */
+      for (let i = 0; i < disks.length;) {
+        const d = disks[i];
+        let k = 1;
+        while (i + k < disks.length && Math.hypot(disks[i + k].y - d.y, disks[i + k].z - d.z) <= d.r / 2) k++;
+        let y = 0, z = 0, r = 0, w = 0;
+        for (let m = i; m < i + k; m++) { y += disks[m].y / k; z += disks[m].z / k; r += disks[m].r / k; w += disks[m].w; }
+        into.push({ y, z, r, w, col });
+        i += k;
       }
     }
   }
