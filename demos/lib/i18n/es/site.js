@@ -1090,6 +1090,8 @@ VDI18N.add('es', 'site', {
   "© {#} Steven Anderson. Todos los derechos reservados. De uso libre para la enseñanza y el aprendizaje; consulta los <a>términos de uso</a>.",
 "<a>What’s new</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>":
   "<a>Novedades</a> · <a>OpenStax por sección</a> · <a>Cursos</a> · <a>Notas para la enseñanza</a> · <a>Código fuente en GitHub</a>",
+"My research: <a>White dwarf crystallization, visuals from my MS thesis</a>":
+  "Mi investigación: <a>Cristalización de enanas blancas, visuales de mi tesis de maestría</a>",
 "{#} matches":
   "{#} resultados",
 "<a>Pendulums</a><span>Lab</span>":

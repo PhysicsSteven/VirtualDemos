@@ -545,6 +545,7 @@ VDI18N.add('en', 'site', [
 "<a>See the courses</a><a>Astro {#}</a>",
 "© {#} Steven Anderson. All rights reserved. Free to use for teaching and learning; see the <a>terms of use</a>.",
 "<a>What’s new</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>",
+"My research: <a>White dwarf crystallization, visuals from my MS thesis</a>",
 "{#} matches",
 "<a>Pendulums</a><span>Lab</span>",
 "<a>Physics I</a><a>Oscillations and waves</a><a>Worksheet {#}: Measuring g</a><a>Worksheet {#}: Normal Modes and Chaos</a><a>Worksheet {#}: Spherical Pendulum</a><span><span>{#}:{#}</span> <span>{#}:{#}</span> <span>{#}:{#}</span></span>",

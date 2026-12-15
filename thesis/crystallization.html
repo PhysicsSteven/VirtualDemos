@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>Crystallization Defense Visuals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -14,6 +13,7 @@
 body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;margin:0}
 .bar{max-width:1320px;margin:0 auto;padding-block:14px 4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
 .bar h1{font-size:18px;margin:0 8px 0 0}
+.home{font-size:14px;color:var(--accent);text-underline-offset:3px;flex-basis:100%}
 .bar .lab{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:inherit;font-size:15px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -24,7 +24,7 @@ iframe{display:block;width:100%;border:0;min-height:600px}
 </style>
 </head>
 <body>
-<div class="bar"><h1>Crystallization defense visuals</h1><span class="lab">Setups</span><div class="chips" role="group" aria-label="Setups"><button type="button" class="chip" data-k="front" aria-pressed="false">1. Freezing front</button><button type="button" class="chip" data-k="cliff" aria-pressed="false">2. Melting cliff</button><button type="button" class="chip" data-k="gap" aria-pressed="false">3. Tiny difference</button><button type="button" class="chip" data-k="runs" aria-pressed="false">4. Three runs</button><button type="button" class="chip" data-k="gamma" aria-pressed="false">5. Γ along the star</button><button type="button" class="chip" data-k="opener" aria-pressed="false">6. Title opener</button></div></div>
+<div class="bar"><a class="home" href="../index.html">← Virtual Physics Demos</a><h1>Crystallization defense visuals</h1><span class="lab">Setups</span><div class="chips" role="group" aria-label="Setups"><button type="button" class="chip" data-k="front" aria-pressed="false">1. Freezing front</button><button type="button" class="chip" data-k="cliff" aria-pressed="false">2. Melting cliff</button><button type="button" class="chip" data-k="gap" aria-pressed="false">3. Tiny difference</button><button type="button" class="chip" data-k="runs" aria-pressed="false">4. Three runs</button><button type="button" class="chip" data-k="gamma" aria-pressed="false">5. Γ along the star</button><button type="button" class="chip" data-k="opener" aria-pressed="false">6. Title opener</button></div></div>
 <div id="host"></div>
 <script>
 (() => {
