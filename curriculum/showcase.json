@@ -1,0 +1,147 @@
+{
+  "_about": "The showcase page (showcase.html, Steve 2026-12-15): a short tour of the site's strongest demos for colleagues. tools/courses.py writes the page from this file; tools/showcase.cjs takes each picture (thumbs/showcase/<demo>-dark.webp and -light.webp) by opening the link and doing what shot says. query is the demo's own Copy link (VD.share) for the setup named in setup.",
+  "groups": [
+    {
+      "id": "sky",
+      "title": "The sky and the stars",
+      "items": [
+        {
+          "demo": "star-slice",
+          "setup": "",
+          "query": "",
+          "pitch": "A real star cut in half. Play it through its life and see the convection, the burning shells and the composition change at every radius, down to a white dwarf freezing from the center out.",
+          "real": "Played back from MESA stellar evolution profiles, 1 to 25 solar masses.",
+          "shot": {
+            "wait": 3000
+          }
+        },
+        {
+          "demo": "celestial-sphere",
+          "setup": "The Sun's spiral through a year",
+          "query": "set=place~ruston!find~sun!sLat~32.5!sLon~-92.6!sYear~2027!sDay~79!sTime~720!tAltAz~0!tEq~0!tEcl~0!tFig~0!tBound~0!tNames~0!tPath~0!tSpiral~1!tCaps~0!tMoonOrb~0!tPrec~0!tDay~1!labBlind~0!g%3AspeedSeg~w1!g%3AdimSeg~3d!g%3AskySeg~dome!g%3Apresets~spiral",
+          "pitch": "The sky as a sphere from outside, beside the same sky from the ground in Ruston. A week a second, the Sun winds a spiral between the solstices.",
+          "real": "Real star positions and the Sun and Moon computed for any place and date.",
+          "shot": {
+            "press": "Play",
+            "wait": 6000
+          }
+        },
+        {
+          "demo": "black-holes",
+          "setup": "Einstein ring",
+          "query": "set=logM~12!logDL~6!logDS~6.3!rho~0.35!sx~0!sy~0!stars~1!g%3Apresets~ring!g%3AsecSrc.Source%20shape~%23shGal",
+          "pitch": "Slide a background galaxy behind a lens until it closes into an Einstein ring, with the light curve and image positions drawn beside it. Then ray trace a black hole's shadow.",
+          "real": "Thin lens equations for a point mass; the shadow is traced along exact Schwarzschild light paths.",
+          "shot": {
+            "wait": 1500
+          }
+        },
+        {
+          "demo": "instrument-builder",
+          "setup": "Keplerian telescope",
+          "query": "set=scD~10!scF~100!scX~0!scP~4!scAge~9.5!sP~4!sE~5.5!labBlind~0!g%3Apresets~kepler!g%3AobjSeg~moon",
+          "pitch": "Put lenses and stops on a rail and look through them at the Moon. See the view through the eyepiece beside the bare eye's view, with the magnification, exit pupil and brightness.",
+          "real": "Every ray traced through ideal thin lenses, with the eye's own pupil and near point.",
+          "shot": {
+            "wait": 1500
+          }
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "Apparatus on the bench",
+      "items": [
+        {
+          "demo": "resistivity",
+          "setup": "",
+          "query": "",
+          "pitch": "A wire on a meter rule with clips, a supply and a voltmeter. Slide a clip, read the meter, and watch the drifting electrons in a magnified piece of the wire.",
+          "real": "A four wire measurement; each metal starts at its handbook resistivity at 20 °C and changes with temperature.",
+          "shot": {
+            "wait": 2500
+          }
+        },
+        {
+          "demo": "gyroscope",
+          "setup": "Nutation: loops",
+          "query": "set=sW~1000!sD~0.1!sB~20!sP~-0.5!sF~0!mystery~0!push~0!vecs~1!labBlind~0!g%3Apresets~loops",
+          "pitch": "A spinning wheel held at one end swings round the post instead of falling. Ride along with it, strobe it, or time a turn with the gate timer.",
+          "real": "The exact equations of a heavy symmetric top, so the wobble and the dip at release come out of the model and are not added.",
+          "shot": {
+            "press": "Release",
+            "wait": 2500
+          }
+        },
+        {
+          "demo": "chladni",
+          "setup": "Square: classic star",
+          "query": "set=vol~0.5!freq~703!fine~2.5!thick~1!x0~71!qual~35!tNodal~0!tHeat~0!tFollow~1!g%3Apresets~star",
+          "pitch": "Drive a plate at a resonance and hear it while sand gathers on the nodal lines. Sweep the frequency through every mode, or put a dish of liquid on the driver for Faraday waves.",
+          "real": "Mode shapes and frequencies computed from thin plate theory for a square or a circular plate, not drawn by hand.",
+          "shot": {
+            "wait": 4500
+          }
+        },
+        {
+          "demo": "charged-particles",
+          "setup": "Chest wall and lung",
+          "query": "set=selRate~40!selPart~proton!sE~150!sSp~0!selSlab~body!sZ~19.5!chkStr~1!chkNuc~1!chkWide~1!layT0~0.2!layT1~1!layT2~1.5!layT3~0.8!layT4~6!labBlind~0!g%3Apresets~chest",
+          "pitch": "Fire protons through skin, muscle, bone and lung into water. Watch each track slow, scatter and stop, and see the Bragg peak build up from the tracks.",
+          "real": "Bethe stopping power with straggling and nuclear losses, checked against NIST PSTAR ranges.",
+          "shot": {
+            "press": "Fire",
+            "wait": 3500
+          }
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "title": "Waves, atoms, chemistry and calculus",
+      "items": [
+        {
+          "demo": "ripple-tank",
+          "setup": "Double slit",
+          "query": "",
+          "pitch": "A tank of water with dippers and a wave bar. Draw your own walls and shallow plates, and watch waves diffract, interfere, refract and focus.",
+          "real": "Shallow water waves with the real dispersion of water, so depth changes the speed.",
+          "shot": {
+            "wait": 4500
+          }
+        },
+        {
+          "demo": "hydrogen-orbitals",
+          "setup": "",
+          "query": "",
+          "pitch": "Every hydrogen state up to n = 6 as a 3D cloud of points, each one a place the electron could be found, with its radial probability against the Bohr orbit.",
+          "real": "Points drawn at random from |ψ|² of the exact hydrogen wave functions.",
+          "shot": {
+            "wait": 3000
+          }
+        },
+        {
+          "demo": "bz-reaction",
+          "setup": "Make a spiral",
+          "query": "set=sRate~2!tPace~0!sEps~0.02!sFd~1.4!sQ~-2.7!sPhi~0.05!sD~1!sGrain~16!g%3Apresets~spiral!g%3AmodeSeg~dish",
+          "pitch": "A chemical clock. Cut a wave in a dish of the reaction and it curls into a spiral, with the probe trace and the phase plane beside it.",
+          "real": "The Oregonator model of the Belousov–Zhabotinsky reaction, in dimensionless units.",
+          "shot": {
+            "wait": 6000
+          }
+        },
+        {
+          "demo": "solids-of-revolution",
+          "setup": "The volume of a vase",
+          "query": "",
+          "pitch": "Spin a curve about an axis and cut the solid into disks, washers or shells. Raise the number of slices and watch the sum close in on the integral.",
+          "real": "Any curve you type; the integral is computed beside the sum of the slices.",
+          "shot": {
+            "wait": 1500,
+            "anchor": "bottom"
+          }
+        }
+      ]
+    }
+  ]
+}

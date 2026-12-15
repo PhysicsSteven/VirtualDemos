@@ -1089,7 +1089,7 @@ TOPIC_CSS = '''
 '''
 
 
-def page_shell(title, sub, lede, facts, jump, body, how, base=False, back=('index.html', 'Back to the home page'), tab=None, hero_extra=''):
+def page_shell(title, sub, lede, facts, jump, body, how, base=False, back=('index.html', 'Back to the home page'), tab=None, hero_extra='', css=''):
     """base: the page sits one folder down (topics/<id>.html), so a <base> makes every link resolve from the site root; such a
     page has no #anchor links of its own, since they would resolve against the root too."""
     return f'''<!doctype html>
@@ -1109,7 +1109,7 @@ def page_shell(title, sub, lede, facts, jump, body, how, base=False, back=('inde
 {TOPIC_CSS}
 {TILE_CSS}
 {SEARCH_CSS}
-{ACT.FILTER_CSS}
+{ACT.FILTER_CSS}{css}
 </style>
 {PAPER_LINK}
 </head>
@@ -1143,7 +1143,7 @@ def page_shell(title, sub, lede, facts, jump, body, how, base=False, back=('inde
 FOOTER = '''<footer>
   <div class="wrap">
     <p>© 2026 Steven Anderson. All rights reserved. Free to use for teaching and learning; see the <a href="LICENSE.html">terms of use</a>.</p>
-    <p><a href="index.html#topics">All demos</a> · <a href="openstax.html">OpenStax by section</a> · <a href="courses.html">Courses</a> · <a href="notes/index.html">Teaching notes</a> · <a href="https://github.com/PhysicsSteven/VirtualDemos">Source on GitHub</a></p>
+    <p><a href="index.html#topics">All demos</a> · <a href="showcase.html">Showcase</a> · <a href="openstax.html">OpenStax by section</a> · <a href="courses.html">Courses</a> · <a href="notes/index.html">Teaching notes</a> · <a href="https://github.com/PhysicsSteven/VirtualDemos">Source on GitHub</a></p>
   </div>
 </footer>'''
 
@@ -1454,6 +1454,78 @@ def courses_page(m, cards, t):
     how = 'The library comes first: every demo and worksheet is free to open from the home page. A course is a second layer that arranges them for one class.'
     return page_shell('Courses', 'For a class', 'A week by week path through the demos, built for one class at a time.', facts,
                       '<li><a href="#listed">Courses</a></li><li><a href="#adds">What a course adds</a></li>', body, how, back=('index.html', 'Back to the library'), tab='courses')
+
+
+SHOWCASE = ROOT / 'curriculum' / 'showcase.json'
+SHOWCASE_CSS = """
+/* the showcase (tools/courses.py from curriculum/showcase.json; pictures by tools/showcase.cjs) */
+.shows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.show { display: flex; flex-direction: column; overflow: hidden; }
+.show .spic { display: block; border-bottom: 1px solid var(--line); background: var(--paper3); }
+.show .spic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.show .sbody { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 18px; flex: 1; }
+.show h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+.show h3 a { color: inherit; text-decoration: none; }
+.show h3 a:hover, .show h3 a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.show p { margin: 0; color: var(--ink2); }
+.show .opens { font: 600 0.74rem/1.5 var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+.show .opens b { font-weight: 600; color: var(--ink); }
+.show .model { font-size: 0.9rem; border-left: 3px solid var(--line2); padding-left: 10px; }
+.show .model b { color: var(--ink); }
+.show .go { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.show .go a:not(.pbtn) { color: var(--link); font-size: 0.92rem; }
+@media (max-width: 760px) { .shows { grid-template-columns: 1fr; gap: 16px; } .show .sbody { padding: 12px 14px 16px; } }
+"""
+SHOWCASE_EVERY = [
+    ('1', 'On the projector', 'Projector mode makes the picture and its labels large, and a QR code lets students open the same demo on their phones.'),
+    ('2', 'Worksheets', 'Most demos have a worksheet. Students record readings, graph and fit them, and export their own data.'),
+    ('3', 'Teaching notes', 'Each demo has short notes on the physics, the model it runs and what it leaves out.'),
+    ('4', 'English and Spanish', 'Every demo and worksheet switches to Spanish; the Spanish is a machine draft awaiting review.'),
+    ('5', 'Offline', 'Every demo downloads as a zip that runs from a laptop with no network.'),
+    ('6', 'Filed by textbook', 'Every demo is filed by OpenStax section and by topic, and a course can arrange them week by week.')]
+
+
+def showcase_card(it, cards, notes):
+    name = it['demo']
+    title = esc(html.unescape(re.sub(r'<[^>]+>', '', cards[name]['title'])))
+    href = esc(f"demos/{name}.html" + (f"?{it['query']}" if it['query'] else ''))
+    pic = (f'<picture><source srcset="thumbs/showcase/{name}-dark.webp" media="(prefers-color-scheme: dark)">'
+           f'<img src="thumbs/showcase/{name}-light.webp" alt="{title}" width="960" height="600" loading="lazy" decoding="async"></picture>')
+    opens = f'<p class="opens">Opens on <b>{esc(it["setup"])}</b></p>' if it['setup'] else ''
+    note = f' <a href="notes/{name}.html">Teaching notes</a>' if name in notes else ''
+    button = 'Open this setup' if it['setup'] else 'Open the demo'
+    return (f'      <li class="show sheet">\n'
+            f'        <a class="spic" href="{href}" tabindex="-1" aria-hidden="true">{pic}</a>\n'
+            f'        <div class="sbody">\n'
+            f'          <h3><a href="{href}">{title}</a></h3>\n'
+            f'          {opens}<p>{esc(it["pitch"])}</p>\n'
+            f'          <p class="model"><b>Model:</b> {esc(it["real"])}</p>\n'
+            f'          <p class="go"><a class="pbtn primary" href="{href}">{button}</a>{note}</p>\n'
+            f'        </div>\n'
+            f'      </li>')
+
+
+def showcase_page(cards, notes):
+    """showcase.html (Steve 2026-12-15): the site's strongest demos for colleagues, each opening on a setup that shows it off."""
+    d = json.loads(SHOWCASE.read_text())
+    n = sum(len(g['items']) for g in d['groups'])
+    secs = []
+    for g in d['groups']:
+        items = '\n'.join(showcase_card(it, cards, notes) for it in g['items'])
+        secs.append(f'  <section class="unit" id="{g["id"]}" aria-labelledby="{g["id"]}-h">\n'
+                    f'    <h2 id="{g["id"]}-h">{esc(g["title"])}</h2>\n'
+                    f'    <ul class="shows">\n{items}\n    </ul>\n  </section>')
+    every = ''.join(f'<li><b>{k}</b><span><strong>{esc(h)}</strong> {esc(x)}</span></li>' for k, h, x in SHOWCASE_EVERY)
+    body = '\n'.join(secs) + ('\n  <section class="unit" id="every" aria-labelledby="every-h">\n'
+                              '    <h2 id="every-h">On every demo</h2>\n'
+                              f'    <ul class="adds">{every}</ul>\n  </section>')
+    facts = (f'<li><span><strong>{n}</strong> demos to try first</span></li><li><span>Each opens on a setup</span></li>'
+             '<li><span>Free, nothing to install</span></li>')
+    jump = ''.join(f'<li><a href="#{g["id"]}">{esc(g["title"])}</a></li>' for g in d['groups']) + '<li><a href="#every">On every demo</a></li>'
+    how = ('A short tour for colleagues seeing the site for the first time. Each demo below opens straight into a setup that shows '
+           'what it does; from there every control, setup and worksheet of the demo is one click away.')
+    return page_shell('Showcase', 'Best of the site', f'{n} demos to try first, each opening on a setup that shows what it can do.', facts,
+                      jump, body, how, back=('index.html', 'Back to the library'), css=SHOWCASE_CSS)
 
 
 def tiles_courses(m, cards):
@@ -1972,6 +2044,7 @@ def build():
         out[ROOT / b['page']] = openstax_book_page(b, load_book(b['map'], cards), cards)
     out[ROOT / 'openstax-calculus.html'] = openstax_calc_page(load_calc(cards), cards)
     out[ROOT / 'courses.html'] = courses_page(m, cards, t)
+    out[ROOT / 'showcase.html'] = showcase_page(cards, notes)
     # Misc became the Chemistry and biology topic (2026-10-28); old links land there
     out[ROOT / 'misc.html'] = MISC_REDIRECT
     for old, (dst, title) in OLD_TOPICS.items():

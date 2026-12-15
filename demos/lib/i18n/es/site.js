@@ -1,7 +1,7 @@
 /* site in es: English key, translation (tools/i18n.cjs todo and merge; see demos/lib/i18n.md) */
 VDI18N.add('es', 'site', {
-"Quantum Coin Toss":
-  "Volado cuántico",
+"Gravitational Waves":
+  "Ondas gravitacionales",
 "See the recent changes to the site":
   "Ve los cambios recientes del sitio",
 "What’s new":
@@ -26,8 +26,10 @@ VDI18N.add('es', 'site', {
   "<span>Celular, laptop o proyector</span>",
 "<a><span>Teaching notes</span></a>":
   "<a><span>Notas para la enseñanza</span></a>",
-"<span>Quantum Coin Toss →</span>":
-  "<span>Volado cuántico →</span>",
+"<a>Showcase: the demos to try first</a>":
+  "<a>Muestra: las demos para probar primero</a>",
+"<span>Gravitational Waves →</span>":
+  "<span>Ondas gravitacionales →</span>",
 "Teaching with the site":
   "Enseñar con el sitio",
 "Projector mode and a QR code on every demo, so students follow on their phones":
@@ -594,8 +596,6 @@ VDI18N.add('es', 'site', {
   "Velocidad, momento y energía cerca de c",
 "Time a probe fired from a fast rocket, push a particle with a steady force, and time electrons over {#} m as Bertozzi did: velocities don't simply add, momentum is γmv and kinetic energy is (γ − {#})mc².":
   "Cronometra una sonda disparada desde un cohete rápido, empuja una partícula con una fuerza constante y cronometra electrones a lo largo de {#} m como lo hizo Bertozzi: las velocidades no simplemente se suman, el momento es γmv y la energía cinética es (γ − {#})mc².",
-"Gravitational Waves":
-  "Ondas gravitacionales",
 "Two black holes spiral together and shake space. Watch the orbit shrink and the wave chirp up in pitch to the merger and ringdown, see LIGO's four kilometer arms stretch by a thousandth of a proton, weigh the black holes from the real GW150914 signal, and race gravity against light from GW170817.":
   "Dos agujeros negros giran en espiral uno hacia el otro y sacuden el espacio. Mira cómo se encoge la órbita y cómo la onda sube de tono hasta la fusión y la vibración final, ve cómo los brazos de cuatro kilómetros de LIGO se estiran una milésima de protón, pesa los agujeros negros con la señal real de GW150914 y pon a competir la gravedad contra la luz con GW170817.",
 "Photoelectric Effect":
@@ -618,6 +618,8 @@ VDI18N.add('es', 'site', {
   "Experimento de Franck–Hertz",
 "Sweep the accelerating voltage across a mercury tube and watch the collector current drop every {#} V, then mark the peaks and fit their spacing like in the lab. Switch to neon to see glowing layers march toward the cathode.":
   "Barre el voltaje de aceleración en un tubo de mercurio y observa cómo la corriente del colector cae cada {#} V; luego marca los picos y ajusta su espaciamiento como en el laboratorio. Cambia a neón para ver capas luminosas que avanzan hacia el cátodo.",
+"Quantum Coin Toss":
+  "Volado cuántico",
 "An ordinary coin beside a quantum coin in a superposition, then the spin of an atom on a Bloch sphere and Stern–Gerlach magnets in a row. Measure many and compare the counts with |amplitude|².":
   "Una moneda ordinaria junto a una moneda cuántica en superposición, luego el espín de un átomo en una esfera de Bloch e imanes de Stern–Gerlach en fila. Mide muchas y compara los conteos con |amplitud|².",
 "Condensates: Interference and Vortices":
@@ -1088,8 +1090,8 @@ VDI18N.add('es', 'site', {
   "<a>Ver los cursos</a><a>Astro {#}</a>",
 "© {#} Steven Anderson. All rights reserved. Free to use for teaching and learning; see the <a>terms of use</a>.":
   "© {#} Steven Anderson. Todos los derechos reservados. De uso libre para la enseñanza y el aprendizaje; consulta los <a>términos de uso</a>.",
-"<a>What’s new</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>":
-  "<a>Novedades</a> · <a>OpenStax por sección</a> · <a>Cursos</a> · <a>Notas para la enseñanza</a> · <a>Código fuente en GitHub</a>",
+"<a>What’s new</a> · <a>Showcase</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>":
+  "<a>Novedades</a> · <a>Muestra</a> · <a>OpenStax por sección</a> · <a>Cursos</a> · <a>Notas para la enseñanza</a> · <a>Código fuente en GitHub</a>",
 "My research: <a>White dwarf crystallization, visuals from my MS thesis</a>":
   "Mi investigación: <a>Cristalización de enanas blancas, visuales de mi tesis de maestría</a>",
 "{#} matches":
@@ -1524,8 +1526,8 @@ VDI18N.add('es', 'site', {
   "También se usa en esta unidad: <a>Péndulos</a> <span>(tarjeta en <a>Rotación y momento angular</a>; {#}:{#})</span> · <a>Incertidumbre de medición</a> <span>(tarjeta en <a>Mediciones y vectores</a>; {#}:{#})</span>",
 "<a>Back to the home page</a>":
   "<a>Regresar a la página de inicio</a>",
-"<a>All demos</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>":
-  "<a>Todas las demos</a> · <a>OpenStax por sección</a> · <a>Cursos</a> · <a>Notas para la enseñanza</a> · <a>Código fuente en GitHub</a>",
+"<a>All demos</a> · <a>Showcase</a> · <a>OpenStax by section</a> · <a>Courses</a> · <a>Teaching notes</a> · <a>Source on GitHub</a>":
+  "<a>Todas las demos</a> · <a>Muestra</a> · <a>OpenStax por sección</a> · <a>Cursos</a> · <a>Notas para la enseñanza</a> · <a>Código fuente en GitHub</a>",
 "Physics II · Virtual Physics Demos":
   "Física II · Demos virtuales de física",
 "<b>Electricity and magnetism</b>":
@@ -6460,6 +6462,124 @@ VDI18N.add('es', 'site', {
   "<b>{#}</b><span><strong>Las mismas demos</strong> Una demo abierta desde un curso muestra las hojas de trabajo de ese curso y avanza a la siguiente demo del curso. Abierta desde la biblioteca, es la demo sola.</span>",
 "<a>Back to the library</a>":
   "<a>Regresar a la biblioteca</a>",
+"Showcase · Virtual Physics Demos":
+  "Muestra · Demos virtuales de física",
+"<b>Best of the site</b>":
+  "<b>Lo mejor del sitio</b>",
+"Showcase":
+  "Muestra",
+"{#} demos to try first, each opening on a setup that shows what it can do.":
+  "{#} demos para probar primero, cada una abierta en un montaje que muestra lo que puede hacer.",
+"<span><strong>{#}</strong> demos to try first</span>":
+  "<span><strong>{#}</strong> demos para probar primero</span>",
+"<span>Each opens on a setup</span>":
+  "<span>Cada una abre en un montaje</span>",
+"<span>Free, nothing to install</span>":
+  "<span>Gratis, no hay nada que instalar</span>",
+"<a>The sky and the stars</a>":
+  "<a>El cielo y las estrellas</a>",
+"<a>Apparatus on the bench</a>":
+  "<a>Aparatos en la mesa</a>",
+"<a>Waves, atoms, chemistry and calculus</a>":
+  "<a>Ondas, átomos, química y cálculo</a>",
+"<a>On every demo</a>":
+  "<a>En cada demo</a>",
+"A short tour for colleagues seeing the site for the first time. Each demo below opens straight into a setup that shows what it does; from there every control, setup and worksheet of the demo is one click away.":
+  "Un recorrido breve para colegas que ven el sitio por primera vez. Cada demo de abajo abre directo en un montaje que muestra lo que hace; desde ahí, cada control, montaje y hoja de trabajo de la demo está a un clic.",
+"The sky and the stars":
+  "El cielo y las estrellas",
+"A real star cut in half. Play it through its life and see the convection, the burning shells and the composition change at every radius, down to a white dwarf freezing from the center out.":
+  "Una estrella real cortada a la mitad. Reprodúcela a lo largo de su vida y ve cómo cambian la convección, las capas que queman y la composición en cada radio, hasta una enana blanca que se congela del centro hacia afuera.",
+"<b>Model:</b> Played back from MESA stellar evolution profiles, {#} to {#} solar masses.":
+  "<b>Modelo:</b> reproducida a partir de perfiles de evolución estelar de MESA, de {#} a {#} masas solares.",
+"<a>Open the demo</a> <a>Teaching notes</a>":
+  "<a>Abrir la demo</a> <a>Notas para la enseñanza</a>",
+"Opens on <b>The Sun's spiral through a year</b>":
+  "Abre en <b>La espiral del Sol a lo largo de un año</b>",
+"The sky as a sphere from outside, beside the same sky from the ground in Ruston. A week a second, the Sun winds a spiral between the solstices.":
+  "El cielo como una esfera vista desde afuera, junto al mismo cielo visto desde el suelo en Ruston. A una semana por segundo, el Sol traza una espiral entre los solsticios.",
+"<b>Model:</b> Real star positions and the Sun and Moon computed for any place and date.":
+  "<b>Modelo:</b> posiciones reales de las estrellas, y el Sol y la Luna calculados para cualquier lugar y fecha.",
+"<a>Open this setup</a> <a>Teaching notes</a>":
+  "<a>Abrir este montaje</a> <a>Notas para la enseñanza</a>",
+"Opens on <b>Einstein ring</b>":
+  "Abre en <b>Anillo de Einstein</b>",
+"Slide a background galaxy behind a lens until it closes into an Einstein ring, with the light curve and image positions drawn beside it. Then ray trace a black hole's shadow.":
+  "Desliza una galaxia de fondo detrás de una lente hasta que se cierre en un anillo de Einstein, con la curva de luz y las posiciones de las imágenes dibujadas al lado. Luego traza los rayos de la sombra de un agujero negro.",
+"<b>Model:</b> Thin lens equations for a point mass; the shadow is traced along exact Schwarzschild light paths.":
+  "<b>Modelo:</b> ecuaciones de lente delgada para una masa puntual; la sombra se traza a lo largo de trayectorias exactas de la luz en Schwarzschild.",
+"Opens on <b>Keplerian telescope</b>":
+  "Abre en <b>Telescopio kepleriano</b>",
+"Put lenses and stops on a rail and look through them at the Moon. See the view through the eyepiece beside the bare eye's view, with the magnification, exit pupil and brightness.":
+  "Pon lentes y diafragmas en un riel y mira la Luna a través de ellos. Ve la vista por el ocular junto a la del ojo desnudo, con el aumento, la pupila de salida y el brillo.",
+"<b>Model:</b> Every ray traced through ideal thin lenses, with the eye's own pupil and near point.":
+  "<b>Modelo:</b> cada rayo trazado a través de lentes delgadas ideales, con la pupila y el punto cercano del propio ojo.",
+"Apparatus on the bench":
+  "Aparatos en la mesa",
+"A wire on a meter rule with clips, a supply and a voltmeter. Slide a clip, read the meter, and watch the drifting electrons in a magnified piece of the wire.":
+  "Un alambre sobre una regla de un metro con pinzas, una fuente y un voltímetro. Desliza una pinza, lee el medidor y observa los electrones que derivan en un trozo ampliado del alambre.",
+"<b>Model:</b> A four wire measurement; each metal starts at its handbook resistivity at {#} °C and changes with temperature.":
+  "<b>Modelo:</b> una medición a cuatro hilos; cada metal parte de su resistividad de manual a {#} °C y cambia con la temperatura.",
+"Opens on <b>Nutation: loops</b>":
+  "Abre en <b>Nutación: rizos</b>",
+"A spinning wheel held at one end swings round the post instead of falling. Ride along with it, strobe it, or time a turn with the gate timer.":
+  "Una rueda que gira, sostenida de un extremo, da vueltas alrededor del poste en lugar de caer. Viaja con ella, ilumínala con estroboscopio o mide una vuelta con el cronómetro de compuerta.",
+"<b>Model:</b> The exact equations of a heavy symmetric top, so the wobble and the dip at release come out of the model and are not added.":
+  "<b>Modelo:</b> las ecuaciones exactas de un trompo simétrico pesado, así que el bamboleo y la caída al soltarlo salen del modelo y no se agregan.",
+"Opens on <b>Square: classic star</b>":
+  "Abre en <b>Cuadrado: estrella clásica</b>",
+"Drive a plate at a resonance and hear it while sand gathers on the nodal lines. Sweep the frequency through every mode, or put a dish of liquid on the driver for Faraday waves.":
+  "Excita una placa en una resonancia y escúchala mientras la arena se junta en las líneas nodales. Barre la frecuencia por cada modo, o pon un plato con líquido sobre el excitador para ver ondas de Faraday.",
+"<b>Model:</b> Mode shapes and frequencies computed from thin plate theory for a square or a circular plate, not drawn by hand.":
+  "<b>Modelo:</b> formas y frecuencias de los modos calculadas con la teoría de placas delgadas para una placa cuadrada o circular, no dibujadas a mano.",
+"Opens on <b>Chest wall and lung</b>":
+  "Abre en <b>Pared torácica y pulmón</b>",
+"Fire protons through skin, muscle, bone and lung into water. Watch each track slow, scatter and stop, and see the Bragg peak build up from the tracks.":
+  "Dispara protones a través de piel, músculo, hueso y pulmón hacia el agua. Observa cómo cada trayectoria se frena, se dispersa y se detiene, y cómo el pico de Bragg se forma a partir de las trayectorias.",
+"<b>Model:</b> Bethe stopping power with straggling and nuclear losses, checked against NIST PSTAR ranges.":
+  "<b>Modelo:</b> poder de frenado de Bethe con dispersión del alcance y pérdidas nucleares, comparado con los alcances de NIST PSTAR.",
+"Waves, atoms, chemistry and calculus":
+  "Ondas, átomos, química y cálculo",
+"Opens on <b>Double slit</b>":
+  "Abre en <b>Doble rendija</b>",
+"A tank of water with dippers and a wave bar. Draw your own walls and shallow plates, and watch waves diffract, interfere, refract and focus.":
+  "Un tanque de agua con puntas vibradoras y una barra de ondas. Dibuja tus propias paredes y placas poco profundas, y observa cómo las ondas se difractan, interfieren, refractan y enfocan.",
+"<b>Model:</b> Shallow water waves with the real dispersion of water, so depth changes the speed.":
+  "<b>Modelo:</b> ondas en agua poco profunda con la dispersión real del agua, así que la profundidad cambia la rapidez.",
+"Every hydrogen state up to n = {#} as a 3D cloud of points, each one a place the electron could be found, with its radial probability against the Bohr orbit.":
+  "Cada estado del hidrógeno hasta n = {#} como una nube de puntos en 3D, cada uno un lugar donde podría encontrarse el electrón, con su probabilidad radial junto a la órbita de Bohr.",
+"<b>Model:</b> Points drawn at random from |ψ|² of the exact hydrogen wave functions.":
+  "<b>Modelo:</b> puntos tomados al azar de |ψ|² de las funciones de onda exactas del hidrógeno.",
+"<a>Belousov–Zhabotinsky Reaction</a>":
+  "<a>Reacción de Belousov–Zhabotinsky</a>",
+"Opens on <b>Make a spiral</b>":
+  "Abre en <b>Hacer una espiral</b>",
+"A chemical clock. Cut a wave in a dish of the reaction and it curls into a spiral, with the probe trace and the phase plane beside it.":
+  "Un reloj químico. Corta una onda en un plato con la reacción y se enrolla en una espiral, con el trazo de la sonda y el plano de fase al lado.",
+"<b>Model:</b> The Oregonator model of the Belousov–Zhabotinsky reaction, in dimensionless units.":
+  "<b>Modelo:</b> el modelo Oregonador de la reacción de Belousov–Zhabotinsky, en unidades adimensionales.",
+"<a>Solids of Revolution</a>":
+  "<a>Sólidos de revolución</a>",
+"Opens on <b>The volume of a vase</b>":
+  "Abre en <b>El volumen de un florero</b>",
+"Spin a curve about an axis and cut the solid into disks, washers or shells. Raise the number of slices and watch the sum close in on the integral.":
+  "Gira una curva alrededor de un eje y corta el sólido en discos, arandelas o cascarones. Aumenta el número de rebanadas y observa cómo la suma se acerca a la integral.",
+"<b>Model:</b> Any curve you type; the integral is computed beside the sum of the slices.":
+  "<b>Modelo:</b> cualquier curva que escribas; la integral se calcula junto a la suma de las rebanadas.",
+"On every demo":
+  "En cada demo",
+"<b>{#}</b><span><strong>On the projector</strong> Projector mode makes the picture and its labels large, and a QR code lets students open the same demo on their phones.</span>":
+  "<b>{#}</b><span><strong>En el proyector</strong> El modo proyector agranda la imagen y sus etiquetas, y un código QR permite que los estudiantes abran la misma demo en sus teléfonos.</span>",
+"<b>{#}</b><span><strong>Worksheets</strong> Most demos have a worksheet. Students record readings, graph and fit them, and export their own data.</span>":
+  "<b>{#}</b><span><strong>Hojas de trabajo</strong> La mayoría de las demos tiene una hoja de trabajo. Los estudiantes registran lecturas, las grafican y ajustan, y exportan sus propios datos.</span>",
+"<b>{#}</b><span><strong>Teaching notes</strong> Each demo has short notes on the physics, the model it runs and what it leaves out.</span>":
+  "<b>{#}</b><span><strong>Notas para la enseñanza</strong> Cada demo tiene notas breves sobre la física, el modelo que usa y lo que deja fuera.</span>",
+"<b>{#}</b><span><strong>English and Spanish</strong> Every demo and worksheet switches to Spanish; the Spanish is a machine draft awaiting review.</span>":
+  "<b>{#}</b><span><strong>Inglés y español</strong> Cada demo y hoja de trabajo se cambia al español; el español es un borrador hecho a máquina que espera revisión.</span>",
+"<b>{#}</b><span><strong>Offline</strong> Every demo downloads as a zip that runs from a laptop with no network.</span>":
+  "<b>{#}</b><span><strong>Sin conexión</strong> Cada demo se descarga como un zip que funciona en una laptop sin red.</span>",
+"<b>{#}</b><span><strong>Filed by textbook</strong> Every demo is filed by OpenStax section and by topic, and a course can arrange them week by week.</span>":
+  "<b>{#}</b><span><strong>Ordenadas por libro de texto</strong> Cada demo está ordenada por sección de OpenStax y por tema, y un curso puede acomodarlas semana a semana.</span>",
 "Page not found · Virtual Physics Demos":
   "Página no encontrada · Demos virtuales de física",
 "<b>Page not found</b>":
@@ -6490,8 +6610,6 @@ VDI18N.add('es', 'site', {
   "Mecánica",
 "<a>Surface Tension and Capillarity</a>":
   "<a>Tensión superficial y capilaridad</a>",
-"<a>Belousov–Zhabotinsky Reaction</a>":
-  "<a>Reacción de Belousov–Zhabotinsky</a>",
 "Waves and sound":
   "Ondas y sonido",
 "Optics":
@@ -6508,8 +6626,6 @@ VDI18N.add('es', 'site', {
   "<a>Razones de cambio relacionadas y optimización</a>",
 "<a>Riemann Sums and Integrals</a>":
   "<a>Sumas de Riemann e integrales</a>",
-"<a>Solids of Revolution</a>":
-  "<a>Sólidos de revolución</a>",
 "<a>Sequences and Series</a>":
   "<a>Sucesiones y series</a>",
 "<a>Taylor Polynomials and Series</a>":
@@ -6546,6 +6662,8 @@ VDI18N.add('es', 'site', {
   "<a>Regresión lineal y correlación</a>",
 "<a>One Way ANOVA</a>":
   "<a>ANOVA de un factor</a>",
+"Drawing an Ellipse (notes to come)":
+  "Cómo dibujar una elipse (notas pendientes)",
 "Atoms, molecules and solids · Virtual Physics Demos":
   "Átomos, moléculas y sólidos · Demos virtuales de física",
 "<b>Modern physics</b>":
@@ -7626,6 +7744,12 @@ VDI18N.add('es', 'site', {
   "{n} demos tienen una actividad así.",
 "No demo has that combination. A Start here needs no math; try Any.":
   "Ninguna demo tiene esa combinación. Un Empieza aquí no necesita matemáticas; prueba Cualquiera.",
+"<span>Taylor Polynomials and Series →</span>":
+  "<span>Polinomios y series de Taylor →</span>",
+"<span>Rotation and Torque →</span>":
+  "<span>Rotación y torca →</span>",
+"<span>Quantum Coin Toss →</span>":
+  "<span>Volado cuántico →</span>",
 "<a>Open demo</a> <a>Worksheet: The Sky and the Celestial Sphere<span>{#} min · algebra</span></a>":
   "<a>Abrir demo</a> <a>Hoja de trabajo: El cielo y la esfera celeste<span>{#} min · álgebra</span></a>",
 "More with The Sky and the Celestial Sphere: <a>Start here</a> <span>({#} min)</span> · <a>Worksheet {#}: Constellations in 3D</a> · <a>Notes</a>":
