@@ -74,7 +74,7 @@
         <div class="nchips" id="kChips" role="group" aria-label="Jump to a number of circles"></div>
         <label class="check"><input type="checkbox" id="cCirc" checked><span>Show the circles</span></label>
         <label class="check"><input type="checkbox" id="cSrc" checked><span>Show the original</span></label>
-        <label class="check" id="bySizeRow"><input type="checkbox" id="cSize" checked><span>Biggest circles first</span></label>
+        <label class="check" id="bySizeRow"><input type="checkbox" id="cSize" checked><span>Use the biggest circles, not the slowest</span></label>
       </div>
     </div>
 
@@ -124,7 +124,7 @@
         <details class="more" open><summary>The model and its formulas</summary>
         <p class="formula">z(t) = x(t) + i y(t) = Σₙ cₙ e^(2πint/T)   cₙ = (1/T) ∫₀ᵀ z(t) e^(−2πint/T) dt</p>
         <p class="hint">Read the page as the complex plane, so a closed outline traced once in a time T is a periodic complex function z(t). Each term of its Fourier series is one circle: radius |cₙ|, starting angle arg cₙ, turning n times per trip (negative n turns clockwise). The n = 0 term is the fixed point the chain hangs from. Adding the terms is adding vectors tip to tail, which is why the circles ride on each other.</p>
-        <p class="hint">The demo samples the outline at 512 points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = (1/N) Σⱼ zⱼ e^(−2πinj/N), for n = −256 to 255. Using all 512 circles passes exactly through every sample. Biggest circles first keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from 1 up, which is the textbook partial sum.</p>
+        <p class="hint">The demo samples the outline at 512 points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = (1/N) Σⱼ zⱼ e^(−2πinj/N), for n = −256 to 255. Using all 512 circles passes exactly through every sample. The number of circles, K, is how many terms the chain uses; the rest are left out. Use the biggest circles keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from 1 up, which is the textbook partial sum. The two choices keep different terms, so the drawing changes when you switch, until K is large enough that both follow the outline closely.</p>
         <p class="hint">Average miss is the root mean square distance between the pencil and the outline at the 512 sample times, and worst miss the largest of those distances, both as a percentage of the larger of the outline's width and height. Sharp corners need the small, fast circles, so a square keeps rounded corners until the chain is long.</p>
         </details>
         <details class="more"><summary>The waves</summary>

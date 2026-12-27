@@ -22,6 +22,8 @@ VDI18N.add('es', 'demo/fourier-circles', {
   "El lápiz da una vuelta completa en {s} s",
 "Fourier Circles":
   "Círculos de Fourier",
+"<a><span>←</span> <span>Timbre and Harmonics</span></a><a><span>Doppler Effect and Shock Waves</span> <span>→</span></a>":
+  "<a><span>←</span> <span>Timbre y armónicos</span></a><a><span>Efecto Doppler y ondas de choque</span> <span>→</span></a>",
 "A chain of circles, each riding on the rim of the one before and each turning a whole number of times per trip, guides a pencil around any closed outline. The chain is a Fourier series you can watch: pick a shape, draw your own, or import a picture, then change how many circles it uses.":
   "Una cadena de círculos, cada uno montado sobre el borde del anterior y cada uno girando un número entero de veces por vuelta, guía un lápiz alrededor de cualquier contorno cerrado. La cadena es una serie de Fourier que puedes ver: elige una figura, dibuja la tuya o importa una imagen, y luego cambia cuántos círculos usa.",
 "The pencil goes once around in {#} s":
@@ -42,8 +44,8 @@ VDI18N.add('es', 'demo/fourier-circles', {
   "<span>Mostrar los círculos</span>",
 "<span>Show the original</span>":
   "<span>Mostrar el original</span>",
-"<span>Biggest circles first</span>":
-  "<span>Primero los círculos más grandes</span>",
+"<span>Use the biggest circles, not the slowest</span>":
+  "<span>Usar los círculos más grandes, no los más lentos</span>",
 "<span>Show fewer</span>":
   "<span>Mostrar menos</span>",
 "Square":
@@ -88,8 +90,8 @@ VDI18N.add('es', 'demo/fourier-circles', {
   "z(t) = x(t) + i y(t) = Σₙ cₙ e^({#}πint/T) cₙ = ({#}/T) ∫₀ᵀ z(t) e^(−{#}πint/T) dt",
 "Read the page as the complex plane, so a closed outline traced once in a time T is a periodic complex function z(t). Each term of its Fourier series is one circle: radius |cₙ|, starting angle arg cₙ, turning n times per trip (negative n turns clockwise). The n = {#} term is the fixed point the chain hangs from. Adding the terms is adding vectors tip to tail, which is why the circles ride on each other.":
   "Lee la página como el plano complejo, de modo que un contorno cerrado recorrido una vez en un tiempo T es una función compleja periódica z(t). Cada término de su serie de Fourier es un círculo: radio |cₙ|, ángulo inicial arg cₙ, y gira n veces por vuelta (n negativo gira en sentido horario). El término n = {#} es el punto fijo del que cuelga la cadena. Sumar los términos es sumar vectores punta con cola, y por eso los círculos van montados unos sobre otros.",
-"The demo samples the outline at {#} points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), for n = −{#} to {#}. Using all {#} circles passes exactly through every sample. Biggest circles first keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from {#} up, which is the textbook partial sum.":
-  "La demostración toma {#} puntos igualmente espaciados a lo largo del contorno y calcula cₙ con la transformada discreta de Fourier, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), para n = −{#} a {#}. Con los {#} círculos el lápiz pasa exactamente por cada muestra. Primero los círculos más grandes conserva los K mayores |cₙ|; si lo desactivas, la cadena conserva los K más lentos, |n| desde {#} hacia arriba, que es la suma parcial del libro de texto.",
+"The demo samples the outline at {#} points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), for n = −{#} to {#}. Using all {#} circles passes exactly through every sample. The number of circles, K, is how many terms the chain uses; the rest are left out. Use the biggest circles keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from {#} up, which is the textbook partial sum. The two choices keep different terms, so the drawing changes when you switch, until K is large enough that both follow the outline closely.":
+  "La demostración muestrea el contorno en {#} puntos igualmente espaciados a lo largo de su longitud y calcula cₙ con la transformada discreta de Fourier, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), para n = −{#} a {#}. Con los {#} círculos pasa exactamente por cada muestra. El número de círculos, K, es cuántos términos usa la cadena; el resto se deja fuera. Usar los círculos más grandes conserva los K mayores |cₙ|; sin esa opción la cadena conserva los K más lentos, |n| desde {#} en adelante, que es la suma parcial de los libros de texto. Las dos opciones conservan términos distintos, así que el dibujo cambia al cambiar de opción, hasta que K es lo bastante grande para que ambas sigan el contorno de cerca.",
 "Average miss is the root mean square distance between the pencil and the outline at the {#} sample times, and worst miss the largest of those distances, both as a percentage of the larger of the outline's width and height. Sharp corners need the small, fast circles, so a square keeps rounded corners until the chain is long.":
   "El error medio es la distancia cuadrática media entre el lápiz y el contorno en los {#} instantes de muestra, y el peor error es la mayor de esas distancias, ambos como porcentaje del mayor entre el ancho y el alto del contorno. Las esquinas agudas necesitan los círculos pequeños y rápidos, así que un cuadrado conserva las esquinas redondeadas hasta que la cadena es larga.",
 "The waves":
@@ -102,6 +104,8 @@ VDI18N.add('es', 'demo/fourier-circles', {
   "Imágenes importadas",
 "The picture is scaled to at most {#} pixels on a side and turned into black and white at the cutoff, which starts at Otsu's threshold (the cutoff that best separates the two brightness groups). The demo keeps the largest connected shape and walks once around its outer edge. Holes and inner lines are skipped, because one pencil draws one loop. Simple, high contrast pictures work best: silhouettes, letters, logos. The picture stays on this computer.":
   "La imagen se reduce a lo sumo a {#} píxeles por lado y se pasa a blanco y negro en el corte, que empieza en el umbral de Otsu (el corte que mejor separa los dos grupos de brillo). La demostración conserva la figura conectada más grande y recorre una vez su borde exterior. Los huecos y las líneas interiores se omiten, porque un lápiz dibuja un solo lazo. Funcionan mejor las imágenes sencillas y de alto contraste: siluetas, letras, logotipos. La imagen se queda en esta computadora.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
 "{n} circles redraw the outline.":
   "{n} círculos vuelven a dibujar el contorno.",
 "Average miss {a} %, worst miss {b} %.":
@@ -143,5 +147,9 @@ VDI18N.add('es', 'demo/fourier-circles', {
 "{n} circles build a triangle wave from sine terms.":
   "{n} círculos forman una onda triangular con términos seno.",
 "{#} circles build a triangle wave from sine terms.":
-  "{#} círculos forman una onda triangular con términos seno."
+  "{#} círculos forman una onda triangular con términos seno.",
+"<span>Biggest circles first</span>":
+  "<span>Primero los círculos más grandes</span>",
+"The demo samples the outline at {#} points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), for n = −{#} to {#}. Using all {#} circles passes exactly through every sample. Biggest circles first keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from {#} up, which is the textbook partial sum.":
+  "La demostración toma {#} puntos igualmente espaciados a lo largo del contorno y calcula cₙ con la transformada discreta de Fourier, cₙ = ({#}/N) Σⱼ zⱼ e^(−{#}πinj/N), para n = −{#} a {#}. Con los {#} círculos el lápiz pasa exactamente por cada muestra. Primero los círculos más grandes conserva los K mayores |cₙ|; si lo desactivas, la cadena conserva los K más lentos, |n| desde {#} hacia arriba, que es la suma parcial del libro de texto."
 });
