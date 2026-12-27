@@ -5717,7 +5717,8 @@
       "demos": [
         "timbre",
         "resonators",
-        "kundts-tube"
+        "kundts-tube",
+        "fourier-circles"
       ],
       "unit": "sound"
     },
@@ -5734,7 +5735,8 @@
       "status": "usable",
       "demos": [
         "timbre",
-        "rhythm-pitch"
+        "rhythm-pitch",
+        "fourier-circles"
       ],
       "unit": "sound"
     },
@@ -11553,6 +11555,31 @@
         "timbre",
         "sampling-aliasing"
       ]
+    },
+    {
+      "demo": "fourier-circles",
+      "course": [
+        "acoustics"
+      ],
+      "sections": [
+        {
+          "vol": 1,
+          "sec": "17.4",
+          "title": "Normal Modes of a Standing Sound Wave"
+        },
+        {
+          "vol": 1,
+          "sec": "17.5",
+          "title": "Sources of Musical Sound"
+        }
+      ],
+      "role": "demo",
+      "beyond_book": true,
+      "status": "usable",
+      "note": "New 2026-12-26 (Claude, Steve asked for it): Fourier series as a chain of epicycles redrawing a preset outline, a drawing or an imported picture (512 point DFT), with spectrum and coefficients, plus square, sawtooth and triangle waves from sine terms. Sits with Timbre in the book.",
+      "title": "Fourier Circles",
+      "url": "demos/fourier-circles.html",
+      "handouts": []
     },
     {
       "demo": "rhythm-pitch",

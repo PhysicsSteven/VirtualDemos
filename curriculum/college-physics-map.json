@@ -1357,7 +1357,8 @@
      "demos": [
       "resonators",
       "standing-waves",
-      "timbre"
+      "timbre",
+      "fourier-circles"
      ],
      "worksheets": [
       "resonators",
