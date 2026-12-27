@@ -2169,6 +2169,19 @@
      ]
     },
     {
+     "demo": "fourier-circles",
+     "title": "Fourier Circles",
+     "desc": "A chain of turning circles, each riding on the rim of the one before, guides a pencil around a square, a star, a heart, your own drawing or the outline of an imported picture: a Fourier series you can watch. Change the number of circles, see the spectrum and every coefficient, and build square, sawtooth and triangle waves from sine terms.",
+     "tags": [
+      "Fourier series",
+      "epicycles",
+      "discrete Fourier transform",
+      "spectrum",
+      "Gibbs phenomenon",
+      "complex numbers"
+     ]
+    },
+    {
      "demo": "slope-fields",
      "title": "Slope Fields and Euler's Method",
      "desc": "Type a differential equation dy/dt = f(t, y) and see its slope field; click to start solution curves, step along them with Euler's method against the accurate solution, and read the equilibria and their stability from the phase line. Newton's cooling, decay, RC circuits, falling with drag, logistic growth and two mysteries to solve.",

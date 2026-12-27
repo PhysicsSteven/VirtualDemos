@@ -1,0 +1,548 @@
+<!doctype html>
+<!-- © 2026 Steven Anderson. All rights reserved. Not licensed for copying or reuse; terms at https://physicssteven.github.io/VirtualDemos/LICENSE.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lib/theme.js"></script>
+<link rel="stylesheet" href="lib/vd.css">
+<script src="lib/vd.js"></script>
+<script src="lib/vdpanel.js"></script>
+<title>Fourier Circles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* only what this demo needs beyond demos/lib/vd.css: the paper, the circles, the pencil line, the Set up card's place and the image panel */
+:root { --paper: #fbf6ea; --grid: #e6dccb; --circ: #8a6a3c; --circ2: rgba(138, 106, 60, 0.45); --trace: #c23f2c; --src: #c9bfb0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.45); --trace: #ff7660; --src: #5a534a; } }
+:root[data-theme="dark"] { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.45); --trace: #ff7660; --src: #5a534a; }
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(440px, 1fr); min-height: 580px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
+.stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.scene { position: relative; min-height: 0; }
+.scene canvas { display: block; width: 100%; height: 100%; outline: none; }
+.scene canvas.drawing { touch-action: none; cursor: crosshair; }
+.drawhint { position: absolute; inset: 0; display: none; place-items: center; padding: 20px; text-align: center; color: var(--muted); pointer-events: none; }
+.setup-card { position: absolute; z-index: 3; right: 12px; top: 62px; width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; }
+.setup-card .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.status { font-size: 0.86rem; color: var(--muted); margin: 0; min-height: 1.3em; }
+.nchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.nchips button { min-width: 2.6em; padding: 3px 6px; }
+#imgSec canvas { width: 100%; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+#spec { display: block; width: 100%; height: 110px; }
+.terms { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.terms th, .terms td { padding: 3px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+.terms th:first-child, .terms td:first-child { text-align: left; }
+.terms th { color: var(--muted); font-weight: 700; }
+#csv { width: 100%; height: 120px; font: 0.78rem/1.35 var(--font-mono, monospace); background: var(--canvas); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+@media (max-width: 820px) { .stage { grid-template-rows: auto auto; min-height: 0; } .scene { height: 460px; } .setup-card { position: static; width: auto; margin: 8px; } }
+</style>
+<link rel="stylesheet" id="vd-paper" href="lib/paper.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div>
+      <h1>Fourier Circles</h1>
+      <p>A chain of circles, each riding on the rim of the one before and each turning a whole number of times per trip, guides a pencil around any closed outline. The chain is a Fourier series you can watch: pick a shape, draw your own, or import a picture, then change how many circles it uses.</p>
+    </div>
+    <div class="bar-right">
+      <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
+      <button type="button" class="proj" id="proj" aria-pressed="false">Projector</button>
+      <!-- vd-qr --><button type="button" class="vd-qr" data-url="https://physicssteven.github.io/VirtualDemos/demos/fourier-circles.html" title="Show a large QR code to open this demo on a phone" aria-label="Show QR code for phones"><svg viewBox="0 0 41 41" role="img" aria-label="QR code for https://physicssteven.github.io/VirtualDemos/demos/fourier-circles.html" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M2 2h7v1h-7zM11 2h1v1h-1zM16 2h2v1h-2zM19 2h2v1h-2zM22 2h2v1h-2zM25 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM20 3h2v1h-2zM23 3h2v1h-2zM26 3h2v1h-2zM29 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h7v1h-7zM21 4h3v1h-3zM25 4h1v1h-1zM28 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h4v1h-4zM16 5h4v1h-4zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h4v1h-4zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM13 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM21 6h2v1h-2zM25 6h1v1h-1zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM20 7h1v1h-1zM23 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h4v1h-4zM15 9h2v1h-2zM18 9h1v1h-1zM21 9h3v1h-3zM26 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM14 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h7v1h-7zM32 10h5v1h-5zM3 11h2v1h-2zM6 11h2v1h-2zM16 11h3v1h-3zM24 11h3v1h-3zM30 11h1v1h-1zM33 11h1v1h-1zM36 11h2v1h-2zM2 12h5v1h-5zM8 12h2v1h-2zM11 12h2v1h-2zM14 12h1v1h-1zM19 12h2v1h-2zM22 12h2v1h-2zM28 12h3v1h-3zM32 12h3v1h-3zM36 12h3v1h-3zM3 13h1v1h-1zM5 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h2v1h-2zM29 13h2v1h-2zM32 13h3v1h-3zM38 13h1v1h-1zM2 14h1v1h-1zM6 14h4v1h-4zM12 14h2v1h-2zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h13v1h-13zM4 15h4v1h-4zM9 15h3v1h-3zM14 15h3v1h-3zM18 15h2v1h-2zM22 15h4v1h-4zM30 15h1v1h-1zM33 15h1v1h-1zM3 16h2v1h-2zM6 16h1v1h-1zM8 16h5v1h-5zM14 16h1v1h-1zM16 16h4v1h-4zM22 16h3v1h-3zM27 16h1v1h-1zM29 16h7v1h-7zM38 16h1v1h-1zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM17 17h7v1h-7zM25 17h1v1h-1zM28 17h1v1h-1zM33 17h2v1h-2zM37 17h1v1h-1zM3 18h2v1h-2zM8 18h5v1h-5zM16 18h3v1h-3zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h3v1h-3zM31 18h2v1h-2zM34 18h1v1h-1zM36 18h1v1h-1zM38 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM22 19h2v1h-2zM25 19h1v1h-1zM30 19h1v1h-1zM37 19h1v1h-1zM3 20h2v1h-2zM8 20h1v1h-1zM10 20h4v1h-4zM16 20h3v1h-3zM21 20h1v1h-1zM23 20h2v1h-2zM28 20h3v1h-3zM33 20h3v1h-3zM37 20h2v1h-2zM2 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM20 21h5v1h-5zM28 21h2v1h-2zM32 21h1v1h-1zM38 21h1v1h-1zM3 22h1v1h-1zM6 22h4v1h-4zM11 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h3v1h-3zM31 22h2v1h-2zM34 22h3v1h-3zM3 23h4v1h-4zM9 23h5v1h-5zM16 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM25 23h1v1h-1zM27 23h2v1h-2zM30 23h2v1h-2zM35 23h1v1h-1zM37 23h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h3v1h-3zM26 24h1v1h-1zM29 24h3v1h-3zM33 24h3v1h-3zM37 24h2v1h-2zM3 25h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM16 25h3v1h-3zM21 25h5v1h-5zM28 25h2v1h-2zM31 25h1v1h-1zM33 25h2v1h-2zM37 25h1v1h-1zM2 26h1v1h-1zM5 26h2v1h-2zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h2v1h-2zM17 26h1v1h-1zM20 26h3v1h-3zM24 26h5v1h-5zM31 26h4v1h-4zM36 26h2v1h-2zM2 27h2v1h-2zM9 27h1v1h-1zM11 27h1v1h-1zM15 27h4v1h-4zM23 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM30 27h2v1h-2zM33 27h1v1h-1zM2 28h1v1h-1zM5 28h1v1h-1zM7 28h3v1h-3zM11 28h1v1h-1zM13 28h2v1h-2zM16 28h1v1h-1zM22 28h1v1h-1zM26 28h4v1h-4zM33 28h2v1h-2zM37 28h2v1h-2zM2 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h5v1h-5zM18 29h1v1h-1zM23 29h1v1h-1zM31 29h4v1h-4zM37 29h1v1h-1zM2 30h1v1h-1zM5 30h4v1h-4zM12 30h2v1h-2zM15 30h1v1h-1zM19 30h1v1h-1zM25 30h14v1h-14zM10 31h1v1h-1zM14 31h1v1h-1zM17 31h6v1h-6zM25 31h2v1h-2zM29 31h2v1h-2zM34 31h2v1h-2zM2 32h7v1h-7zM11 32h7v1h-7zM19 32h1v1h-1zM22 32h3v1h-3zM26 32h2v1h-2zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h2v1h-2zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h4v1h-4zM23 33h1v1h-1zM25 33h1v1h-1zM30 33h1v1h-1zM34 33h2v1h-2zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h1v1h-1zM14 34h2v1h-2zM18 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h10v1h-10zM36 34h2v1h-2zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h3v1h-3zM20 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM30 35h3v1h-3zM34 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM15 36h1v1h-1zM17 36h2v1h-2zM20 36h2v1h-2zM24 36h1v1h-1zM28 36h2v1h-2zM31 36h1v1h-1zM37 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM13 37h1v1h-1zM15 37h3v1h-3zM21 37h3v1h-3zM25 37h2v1h-2zM28 37h1v1h-1zM30 37h3v1h-3zM34 37h1v1h-1zM38 37h1v1h-1zM2 38h7v1h-7zM10 38h1v1h-1zM12 38h2v1h-2zM16 38h2v1h-2zM19 38h1v1h-1zM21 38h1v1h-1zM24 38h1v1h-1zM26 38h3v1h-3zM31 38h2v1h-2zM34 38h5v1h-5z"/></svg></button><!-- /vd-qr -->
+    </div>
+  </header>
+
+  <main class="bench">
+    <div class="stage" id="stage">
+      <div class="stage-ctl">
+        <button type="button" class="btn attn" id="go">Play</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <select id="speed" aria-label="Speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        <span class="status" id="clockNote"></span>
+      </div>
+      <div class="scene" id="scene">
+        <canvas id="can" tabindex="0" data-vd-onefinger role="img" aria-label="A chain of circles, each centered on the rim of the one before, turning at whole number speeds. A pencil at the end of the chain draws a closed outline over the faint original."></canvas>
+        <div class="drawhint" id="drawHint">Draw one closed loop here with your mouse, pen or finger.</div>
+      </div>
+      <div class="setup-card" id="setupCard" role="group" aria-label="Set up the circles">
+        <span class="card-title">Circles</span>
+        <div><div class="slider-head"><label for="sK">Number of circles</label><output id="oK" for="sK"></output></div><input type="range" id="sK" min="1" max="256" step="1" value="16"></div>
+        <div class="nchips" id="kChips" role="group" aria-label="Jump to a number of circles"></div>
+        <label class="check"><input type="checkbox" id="cCirc" checked><span>Show the circles</span></label>
+        <label class="check"><input type="checkbox" id="cSrc" checked><span>Show the original</span></label>
+        <label class="check" id="bySizeRow"><input type="checkbox" id="cSize" checked><span>Biggest circles first</span></label>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <section>
+        <h2>Setups</h2>
+        <div class="chips" id="presets">
+          <button type="button" data-p="square" aria-pressed="true">Square</button>
+          <button type="button" data-p="star" aria-pressed="false">Star</button>
+          <button type="button" data-p="heart" aria-pressed="false">Heart</button>
+          <button type="button" data-p="pi" aria-pressed="false">Letter π</button>
+          <button type="button" data-p="draw" aria-pressed="false">Draw your own</button>
+          <button type="button" data-p="image" aria-pressed="false" class="filebtn">Import a picture<input type="file" id="file" accept="image/*" aria-label="Import a picture" data-vd-noshare></button>
+          <button type="button" data-p="wsquare" aria-pressed="false">Square wave</button>
+          <button type="button" data-p="wsaw" aria-pressed="false">Sawtooth wave</button>
+          <button type="button" data-p="wtri" aria-pressed="false">Triangle wave</button>
+        </div>
+        <details class="more" open><summary>About this setup</summary><p class="hint" id="presetHint"></p></details>
+      </section>
+      <section id="imgSec" hidden>
+        <h2>The picture</h2>
+        <canvas id="imgcv" role="img" aria-label="The imported picture with the outline the circles draw marked in red"></canvas>
+        <p class="hint" id="imgMsg"></p>
+        <div><div class="slider-head"><label for="sThr">Dark and light cutoff</label><output id="oThr" for="sThr"></output></div><input type="range" id="sThr" min="10" max="245" step="1" value="128" data-vd-noshare></div>
+        <label class="check"><input type="checkbox" id="cInv" data-vd-noshare><span>Trace the light part instead</span></label>
+      </section>
+      <section>
+        <h2>Readouts</h2>
+        <dl class="readout" id="out"></dl>
+        <p class="hint" id="missNote"></p>
+      </section>
+      <section>
+        <h2>Spectrum</h2>
+        <canvas id="spec" role="img" aria-label="Bar chart of circle size against speed n"></canvas>
+        <p class="hint" id="specNote"></p>
+      </section>
+      <section>
+        <h2 id="termsTitle">Biggest circles in use</h2>
+        <table class="terms"><thead><tr><th id="th1">n</th><th>Radius</th><th>Start angle</th></tr></thead><tbody id="terms"></tbody></table>
+        <details class="more"><summary>Every coefficient in use</summary>
+          <p><button type="button" class="btn" id="copy">Copy as CSV</button> <span class="status" id="copyMsg"></span></p>
+          <textarea id="csv" readonly aria-label="Coefficients as comma separated values" data-vd-noshare></textarea>
+        </details>
+      </section>
+      <section>
+        <details class="fold"><summary>Lab</summary><div class="foldbody">
+        <details class="more" open><summary>The model and its formulas</summary>
+        <p class="formula">z(t) = x(t) + i y(t) = Σₙ cₙ e^(2πint/T)   cₙ = (1/T) ∫₀ᵀ z(t) e^(−2πint/T) dt</p>
+        <p class="hint">Read the page as the complex plane, so a closed outline traced once in a time T is a periodic complex function z(t). Each term of its Fourier series is one circle: radius |cₙ|, starting angle arg cₙ, turning n times per trip (negative n turns clockwise). The n = 0 term is the fixed point the chain hangs from. Adding the terms is adding vectors tip to tail, which is why the circles ride on each other.</p>
+        <p class="hint">The demo samples the outline at 512 points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = (1/N) Σⱼ zⱼ e^(−2πinj/N), for n = −256 to 255. Using all 512 circles passes exactly through every sample. Biggest circles first keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from 1 up, which is the textbook partial sum.</p>
+        <p class="hint">Average miss is the root mean square distance between the pencil and the outline at the 512 sample times, and worst miss the largest of those distances, both as a percentage of the larger of the outline's width and height. Sharp corners need the small, fast circles, so a square keeps rounded corners until the chain is long.</p>
+        </details>
+        <details class="more"><summary>The waves</summary>
+        <p class="formula">f(t) = Σₖ bₖ sin(kωt)   square: bₖ = 4/(πk), k odd   sawtooth: bₖ = 2(−1)^(k+1)/(πk)   triangle: bₖ = 8(−1)^((k−1)/2)/(π²k²), k odd</p>
+        <p class="hint">For a real signal only the height of the pencil matters, and the circles become the sine series. Each wave has height 1 (from −1 to 1). The square wave overshoots each jump by about 9% of the jump however many terms you add (the Gibbs phenomenon, peak 1.179), and the miss readouts are a percentage of the full height, 2.</p>
+        </details>
+        <details class="more"><summary>Imported pictures</summary>
+        <p class="hint">The picture is scaled to at most 320 pixels on a side and turned into black and white at the cutoff, which starts at Otsu's threshold (the cutoff that best separates the two brightness groups). The demo keeps the largest connected shape and walks once around its outer edge. Holes and inner lines are skipped, because one pencil draws one loop. Simple, high contrast pictures work best: silhouettes, letters, logos. The picture stays on this computer.</p>
+        </details>
+        </div></details>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  // ==CORE START==
+  /* Fourier series of a closed outline (epicycles) and of three waves. Runs in Node: curriculum/validation/test_fourier_circles.cjs */
+  var FC_N = 512;
+  /* the preset outlines as polygons, about −1 to 1 */
+  function fcShape(name) {
+    var a = [], i, t, r;
+    if (name === 'square') return [[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]];
+    if (name === 'star') { for (i = 0; i < 10; i++) { r = i % 2 ? 0.4 : 0.95; t = Math.PI / 2 + i * Math.PI / 5; a.push([r * Math.cos(t), r * Math.sin(t) - 0.05]); } return a; }
+    if (name === 'heart') { for (i = 0; i < 400; i++) { t = 2 * Math.PI * i / 400; a.push([16 * Math.pow(Math.sin(t), 3) / 17, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17 + 0.15]); } return a; }
+    if (name === 'pi') return [[-0.9, 0.5], [-0.9, 0.75], [0.9, 0.75], [0.9, 0.5], [0.45, 0.5], [0.45, -0.8], [0.22, -0.8], [0.22, 0.5], [-0.32, 0.5], [-0.32, -0.8], [-0.55, -0.8], [-0.55, 0.5]];
+    return null;
+  }
+  /* N points equally spaced along the closed polygon's length, starting at its first vertex */
+  function fcResample(poly, N) {
+    var n = poly.length, seg = [], L = 0, i, j, out = [], acc = 0, s, a, b, f;
+    for (i = 0; i < n; i++) { a = poly[i]; b = poly[(i + 1) % n]; seg.push(Math.hypot(b[0] - a[0], b[1] - a[1])); L += seg[i]; }
+    i = 0;
+    for (j = 0; j < N; j++) {
+      s = L * j / N;
+      while (acc + seg[i] < s && i < n - 1) { acc += seg[i]; i++; }
+      a = poly[i]; b = poly[(i + 1) % n]; f = seg[i] ? (s - acc) / seg[i] : 0;
+      out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+    }
+    return out;
+  }
+  /* discrete Fourier transform c_n = (1/N) Σ z_j e^(−2πinj/N), n = −N/2 … N/2 − 1 */
+  function fcDft(p) {
+    var N = p.length, cs = new Float64Array(N), sn = new Float64Array(N), out = [], n, j, q, re, im;
+    for (j = 0; j < N; j++) { cs[j] = Math.cos(2 * Math.PI * j / N); sn[j] = Math.sin(2 * Math.PI * j / N); }
+    for (n = -Math.floor(N / 2); n < Math.ceil(N / 2); n++) {
+      re = 0; im = 0;
+      for (j = 0; j < N; j++) { q = (((n * j) % N) + N) % N; re += p[j][0] * cs[q] + p[j][1] * sn[q]; im += p[j][1] * cs[q] - p[j][0] * sn[q]; }
+      re /= N; im /= N;
+      out.push({ n: n, re: re, im: im, r: Math.hypot(re, im), ph: Math.atan2(im, re) });
+    }
+    return out;
+  }
+  /* the K circles to use (n = 0 left out: it is the fixed center): the K biggest, or the K slowest (|n| = 1, 1, 2, 2, …, +n first) */
+  function fcPick(terms, K, bySize) {
+    var o = terms.filter(function (c) { return c.n !== 0; });
+    if (bySize) o.sort(function (a, b) { return b.r - a.r || Math.abs(a.n) - Math.abs(b.n); });
+    else o.sort(function (a, b) { return Math.abs(a.n) - Math.abs(b.n) || b.n - a.n; });
+    return o.slice(0, Math.max(0, Math.min(K, o.length)));
+  }
+  /* the pencil at time t (fraction of a trip) for center c0 and circles list */
+  function fcEval(c0, list, t) {
+    var x = c0[0], y = c0[1], i, c, a;
+    for (i = 0; i < list.length; i++) { c = list[i]; a = 2 * Math.PI * c.n * t; x += c.re * Math.cos(a) - c.im * Math.sin(a); y += c.re * Math.sin(a) + c.im * Math.cos(a); }
+    return [x, y];
+  }
+  /* average (RMS) and worst miss at the N sample times, and the outline's size (larger of width and height) */
+  function fcMiss(c0, list, pts) {
+    var N = pts.length, e = 0, w = 0, j, q, d2, mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
+    for (j = 0; j < N; j++) {
+      q = fcEval(c0, list, j / N); d2 = Math.pow(q[0] - pts[j][0], 2) + Math.pow(q[1] - pts[j][1], 2); e += d2; if (d2 > w) w = d2;
+      mnx = Math.min(mnx, pts[j][0]); mxx = Math.max(mxx, pts[j][0]); mny = Math.min(mny, pts[j][1]); mxy = Math.max(mxy, pts[j][1]);
+    }
+    return { rms: Math.sqrt(e / N), worst: Math.sqrt(w), size: Math.max(mxx - mnx, mxy - mny) || 1 };
+  }
+  /* sine coefficients b_k of the three waves (height 1, period 2π) and the waves themselves */
+  function fcWaveB(kind, k) {
+    if (kind === 'square') return k % 2 ? 4 / (Math.PI * k) : 0;
+    if (kind === 'saw') return 2 * (k % 2 ? 1 : -1) / (Math.PI * k);
+    return k % 2 ? 8 / (Math.PI * Math.PI * k * k) * ((((k - 1) / 2) % 2) ? -1 : 1) : 0;
+  }
+  function fcWaveF(kind, t) {
+    var s = ((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    if (kind === 'square') return s === 0 || s === Math.PI ? 0 : s < Math.PI ? 1 : -1;
+    if (kind === 'saw') return (s > Math.PI ? s - 2 * Math.PI : s) / Math.PI;
+    return 2 / Math.PI * Math.asin(Math.sin(s));
+  }
+  /* the first K nonzero terms [{k, b}] and their sum */
+  function fcWaveTerms(kind, K) { var o = [], k, b; for (k = 1; o.length < K && k < 4000; k++) { b = fcWaveB(kind, k); if (b) o.push({ k: k, b: b }); } return o; }
+  function fcWaveSum(terms, t) { var y = 0, i; for (i = 0; i < terms.length; i++) y += terms[i].b * Math.sin(terms[i].k * t); return y; }
+  /* Otsu's threshold for 0–255 brightness values: the cutoff that maximizes the between group variance */
+  function fcOtsu(lum) {
+    var h = new Array(256).fill(0), n = lum.length, sum = 0, sB = 0, wB = 0, best = -1, t = 128, i, wF, v, mB, mF;
+    for (i = 0; i < n; i++) h[lum[i]]++;
+    for (i = 0; i < 256; i++) sum += i * h[i];
+    for (i = 0; i < 256; i++) {
+      wB += h[i]; if (!wB) continue; wF = n - wB; if (!wF) break;
+      sB += i * h[i]; mB = sB / wB; mF = (sum - sB) / wF; v = wB * wF * (mB - mF) * (mB - mF);
+      if (v > best) { best = v; t = i; }
+    }
+    return t;
+  }
+  /* the outer edge of the largest 4 connected shape in a 0/1 mask (w × h), as pixel centers in order (Moore neighbor tracing,
+     stopped when it reenters the start pixel heading the same way: Jacob's criterion), or [] when the mask is empty */
+  function fcTrace(m, w, h) {
+    var lab = new Int32Array(w * h), q = new Int32Array(w * h), id = 0, best = 0, bestId = 0, s, qh, qt, cnt, p, x, y;
+    for (s = 0; s < w * h; s++) {
+      if (!m[s] || lab[s]) continue;
+      id++; qh = 0; qt = 0; cnt = 0; q[qt++] = s; lab[s] = id;
+      while (qh < qt) {
+        p = q[qh++]; cnt++; x = p % w; y = (p / w) | 0;
+        if (x > 0 && m[p - 1] && !lab[p - 1]) { lab[p - 1] = id; q[qt++] = p - 1; }
+        if (x < w - 1 && m[p + 1] && !lab[p + 1]) { lab[p + 1] = id; q[qt++] = p + 1; }
+        if (y > 0 && m[p - w] && !lab[p - w]) { lab[p - w] = id; q[qt++] = p - w; }
+        if (y < h - 1 && m[p + w] && !lab[p + w]) { lab[p + w] = id; q[qt++] = p + w; }
+      }
+      if (cnt > best) { best = cnt; bestId = id; }
+    }
+    if (!best) return [];
+    var fg = function (px, py) { return px >= 0 && py >= 0 && px < w && py < h && lab[py * w + px] === bestId; };
+    var D = [[-1, 0], [-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1]];
+    var s0 = 0; while (lab[s0] !== bestId) s0++;
+    var sx = s0 % w, sy = (s0 / w) | 0, cx = sx, cy = sy, bd = 0, out = [[sx, sy]], it, k, nd, nx, ny, pd, bx, by, found, d0 = -1;
+    for (it = 0; it < 8 * w * h + 8; it++) {
+      found = false;
+      for (k = 1; k <= 8; k++) {
+        nd = (bd + k) % 8; nx = cx + D[nd][0]; ny = cy + D[nd][1];
+        if (fg(nx, ny)) { found = true; break; }
+      }
+      if (!found) break;
+      if (cx === sx && cy === sy) { if (d0 < 0) d0 = nd; else if (nd === d0) { out.pop(); break; } }
+      pd = (nd + 7) % 8; bx = cx + D[pd][0]; by = cy + D[pd][1];
+      cx = nx; cy = ny;
+      for (bd = 0; bd < 8; bd++) if (D[bd][0] === bx - cx && D[bd][1] === by - cy) break;
+      if (bd === 8) bd = 0;
+      out.push([cx, cy]);
+    }
+    if (out.length > 1 && out[out.length - 1][0] === sx && out[out.length - 1][1] === sy) out.pop();
+    return out;
+  }
+  // ==CORE END==
+  if (typeof document === 'undefined') return;
+
+  const $ = (id) => document.getElementById(id);
+  const tr = (s, o) => (window.VDI18N && VDI18N.t ? VDI18N.t(s, o) : s.replace(/\{(\w+)\}/g, (m, k) => (o && k in o ? o[k] : m)));
+  const PRESETS = {
+    square: { hint: 'A square: four straight sides and four sharp corners. Corners need the small, fast circles, so watch them stay rounded until the chain is long.' },
+    star: { hint: 'A five pointed star: ten corners. Its spectrum has big terms only at n = 1, −4, 6, −9, 11, …, steps of five, because the star looks the same after a fifth of a turn.' },
+    heart: { hint: 'A heart drawn by a smooth formula: a few circles already get close, because a smooth curve needs only slow circles.' },
+    pi: { hint: 'The letter π: thin legs and square ends. Narrow parts need many circles before the pencil stops cutting across them.' },
+    draw: { hint: 'Draw one closed loop on the paper. The demo joins the end back to the start, samples 512 points along it and finds the circles. Press Draw your own again to clear it.' },
+    image: { hint: 'Import a picture: the demo traces the outer edge of its largest dark shape and finds the circles that redraw it. Move the cutoff or trace the light part if the red outline is not the shape you want.' },
+    wsquare: { wave: 'square', hint: 'A square wave from odd harmonics only: bₖ = 4/(πk). Each circle is one sine term; the pencil height is their sum, plotted to the right. Watch the overshoot at each jump stay at about 9%.' },
+    wsaw: { wave: 'saw', hint: 'A sawtooth from every harmonic, alternating in sign: bₖ = 2(−1)^(k+1)/(πk).' },
+    wtri: { wave: 'tri', hint: 'A triangle wave: odd harmonics falling as 1/k², so it converges much faster than the square wave and has no overshoot.' },
+  };
+  const S = { preset: 'square', K: 16, bySize: true, circ: true, src: true, speed: 1, run: false, tau: 0, full: false, theta: 0, drawn: null };
+  let pts = [], terms = [], c0 = [0, 0], chosen = [], curve = [], wterms = [], img = null, miss = null, drawing = false, stroke = [];
+  const M = 900;
+  const can = $('can'), ctx = can.getContext('2d');
+  let W = 0, H = 0, dpr = 1, T = null;
+  const f = (v, d = 3) => (!isFinite(v) ? '—' : v.toFixed(d).replace('-', '−'));
+  const isWave = () => !!PRESETS[S.preset].wave;
+  const pj = () => (document.documentElement.getAttribute('data-projector') === 'on' ? 1.3 : 1);
+  function tokens() {
+    const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
+    T = { canvas: g('--paper') || g('--canvas'), ink: g('--ink'), muted: g('--muted'), line: g('--line'), grid: g('--grid'), circ: g('--circ'), circ2: g('--circ2'), trace: g('--trace'), src: g('--src'), mono: g('--font-mono') || 'monospace' };
+  }
+
+  /* ---------- computing the circles ---------- */
+  function outline() { if (S.preset === 'draw') return S.drawn; if (S.preset === 'image') return img && img.poly; return fcShape(S.preset); }
+  function compute() {
+    const poly = outline();
+    if (isWave()) { pickTerms(); return; }
+    if (!poly || poly.length < 3) { pts = []; terms = []; chosen = []; curve = []; miss = null; info(); return; }
+    pts = fcResample(poly, FC_N); terms = fcDft(pts);
+    const z = terms.find((c) => c.n === 0); c0 = [z.re, z.im];
+    pickTerms();
+  }
+  function pickTerms() {
+    if (isWave()) {
+      wterms = fcWaveTerms(PRESETS[S.preset].wave, S.K);
+      let e = 0, w = 0; const n = 2000, kind = PRESETS[S.preset].wave;
+      for (let i = 0; i < n; i++) { const t = 2 * Math.PI * (i + 0.5) / n, d = Math.abs(fcWaveSum(wterms, t) - fcWaveF(kind, t)); e += d * d; if (d > w) w = d; }
+      miss = { rms: Math.sqrt(e / n), worst: w, size: 2 };
+    } else if (terms.length) {
+      chosen = fcPick(terms, S.K, S.bySize);
+      curve = []; for (let m = 0; m <= M; m++) curve.push(fcEval(c0, chosen, m / M));
+      miss = fcMiss(c0, chosen, pts);
+    }
+    S.full = false; info(); draw();
+  }
+
+  /* ---------- drawing ---------- */
+  function view() {
+    const wide = W > 0 && window.innerWidth > 820 && $('setupCard').offsetParent && getComputedStyle($('setupCard')).position === 'absolute';
+    const aw = wide ? W - 270 : W, s = Math.min(aw, H) * 0.36;
+    return { cx: aw / 2, cy: H / 2, s };
+  }
+  const toPx = (p, v) => [v.cx + p[0] * v.s, v.cy - p[1] * v.s];
+  const toWorld = (x, y, v) => [(x - v.cx) / v.s, -(y - v.cy) / v.s];
+  function grid() {
+    ctx.strokeStyle = T.grid; ctx.lineWidth = 1; ctx.beginPath();
+    const st = 40; for (let x = (W / 2) % st; x < W; x += st) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = (H / 2) % st; y < H; y += st) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+  }
+  function path(list, v, close) { ctx.beginPath(); list.forEach((p, i) => { const q = toPx(p, v); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); if (close) ctx.closePath(); ctx.stroke(); }
+  function chain(start, steps, p) {
+    let a = start; ctx.lineWidth = 1 * p;
+    for (const [dx, dy, r] of steps) {
+      const b = [a[0] + dx, a[1] + dy];
+      if (S.circ) {
+        if (r > 0.8) { ctx.strokeStyle = T.circ2; ctx.beginPath(); ctx.arc(a[0], a[1], r, 0, 2 * Math.PI); ctx.stroke(); }
+        ctx.strokeStyle = T.circ; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      a = b;
+    }
+    return a;
+  }
+  function draw() {
+    if (!T || !W) return;
+    const p = pj();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = T.canvas; ctx.fillRect(0, 0, W, H); grid();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    $('drawHint').style.display = S.preset === 'draw' && !S.drawn && !drawing ? 'grid' : 'none';
+    if (drawing) { ctx.strokeStyle = T.trace; ctx.lineWidth = 2.5 * p; ctx.beginPath(); stroke.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke(); return; }
+    if (isWave()) { drawWave(p); return; }
+    if (!pts.length) return;
+    const v = view();
+    if (S.src) { ctx.strokeStyle = T.src; ctx.lineWidth = 4 * p; path(pts, v, true); }
+    ctx.strokeStyle = T.trace; ctx.lineWidth = 2.5 * p; path(curve.slice(0, (S.full ? M : Math.floor(S.tau * M)) + 1), v);
+    const steps = chosen.map((c) => { const a = 2 * Math.PI * c.n * S.tau, x = c.re * Math.cos(a) - c.im * Math.sin(a), y = c.re * Math.sin(a) + c.im * Math.cos(a); return [x * v.s, -y * v.s, c.r * v.s]; });
+    const tip = chain(toPx(c0, v), steps, p);
+    ctx.fillStyle = T.trace; ctx.beginPath(); ctx.arc(tip[0], tip[1], 5 * p, 0, 2 * Math.PI); ctx.fill();
+  }
+  function drawWave(p) {
+    const kind = PRESETS[S.preset].wave, A = Math.min(H * 0.2, W * 0.13), cx = A * 1.35 + 14, cy = H / 2, x1 = cx + A * 1.4 + 16;
+    const wide = window.innerWidth > 820 && getComputedStyle($('setupCard')).position === 'absolute', x2 = W - (wide ? 280 : 14), ww = x2 - x1, per = ww / 2;
+    ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke();
+    const curveAt = (fn) => { ctx.beginPath(); for (let x = 0; x <= ww; x++) { const y = cy - A * fn(S.theta - 2 * Math.PI * x / per); if (x) ctx.lineTo(x1 + x, y); else ctx.moveTo(x1, y); } ctx.stroke(); };
+    if (S.src) { ctx.strokeStyle = T.src; ctx.lineWidth = 4 * p; curveAt((t) => fcWaveF(kind, t)); }
+    ctx.strokeStyle = T.trace; ctx.lineWidth = 2.5 * p; curveAt((t) => fcWaveSum(wterms, t));
+    const steps = wterms.map((w) => { const a = w.k * S.theta; return [w.b * A * Math.cos(a), -w.b * A * Math.sin(a), Math.abs(w.b) * A]; });
+    const tip = chain([cx, cy], steps, p);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = T.trace; ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(x1, tip[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = T.trace; ctx.beginPath(); ctx.arc(tip[0], tip[1], 5 * p, 0, 2 * Math.PI); ctx.fill(); ctx.beginPath(); ctx.arc(x1, tip[1], 4 * p, 0, 2 * Math.PI); ctx.fill();
+  }
+  function drawSpec() {
+    const cv = $('spec'), w = cv.clientWidth, h = cv.clientHeight, r = window.devicePixelRatio || 1;
+    if (!w || !T) return;
+    cv.width = Math.round(w * r); cv.height = Math.round(h * r); const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+    const bars = [], wave = isWave();
+    if (wave) { const used = new Set(wterms.map((x) => x.k)); for (let k = 1; k <= 40; k++) bars.push({ x: k, v: Math.abs(fcWaveB(PRESETS[S.preset].wave, k)), on: used.has(k) }); }
+    else { const used = new Set(chosen.map((c) => c.n)), byN = new Map(terms.map((c) => [c.n, c.r])); for (let n = -30; n <= 30; n++) bars.push({ x: n, v: n === 0 ? 0 : (byN.get(n) || 0), on: used.has(n) }); }
+    const mx = Math.max(...bars.map((b) => b.v)) || 1, bw = (w - 8) / bars.length, base = h - 18;
+    bars.forEach((b, i) => { const bh = (base - 4) * b.v / mx; g.fillStyle = b.on ? T.circ : T.src; g.fillRect(4 + i * bw + bw * 0.15, base - bh, Math.max(1, bw * 0.7), bh); });
+    g.fillStyle = T.muted; g.font = `11px ${T.mono}`; g.textBaseline = 'alphabetic';
+    const labs = wave ? [1, 20, 40] : [-30, 0, 30];
+    bars.forEach((b, i) => { if (!labs.includes(b.x)) return; g.textAlign = i === 0 ? 'left' : i === bars.length - 1 ? 'right' : 'center'; g.fillText((wave ? 'k ' : 'n ') + String(b.x).replace('-', '−'), i === 0 ? 4 : i === bars.length - 1 ? w - 4 : 4 + (i + 0.5) * bw, h - 4); });
+    $('specNote').textContent = wave ? tr('Bar height: size of each sine term, k = 1 to 40. Colored bars are the terms in use.') : tr('Bar height: circle radius |cₙ| for n = −30 to 30. Colored bars are the circles in use.');
+  }
+
+  /* ---------- readouts, table, CSV ---------- */
+  const deg = (r) => Math.round(r * 180 / Math.PI);
+  function info() {
+    const dd = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+    const pc = (x) => (miss ? f(100 * x / miss.size, 1) + ' %' : '—');
+    const wave = isWave();
+    let o = dd(tr('Circles'), String(wave ? wterms.length : chosen.length));
+    o += dd(tr('Average miss (RMS)'), miss ? pc(miss.rms) : '—') + dd(tr('Worst miss'), miss ? pc(miss.worst) : '—');
+    $('out').innerHTML = o;
+    $('missNote').textContent = wave ? tr('Misses are a percentage of the full height of the wave, 2. A jump in the wave always leaves a big worst miss, since the sum passes through the middle there.') : tr("Misses are a percentage of the larger of the outline's width and height.");
+    let rows = '', csv = '';
+    if (wave) {
+      $('termsTitle').textContent = tr('Sine terms in use'); $('th1').textContent = 'k';
+      rows = wterms.slice(0, 10).map((w) => `<tr><td>${w.k}</td><td>${f(Math.abs(w.b), 4)}</td><td>${w.b < 0 ? '180°' : '0°'}</td></tr>`).join('');
+      csv = 'k,b_k\n' + wterms.map((w) => `${w.k},${w.b.toPrecision(8)}`).join('\n');
+    } else if (chosen.length) {
+      $('termsTitle').textContent = tr('Biggest circles in use'); $('th1').textContent = 'n';
+      const r0 = Math.hypot(c0[0], c0[1]);
+      rows = `<tr><td>0 ${tr('(center)')}</td><td>${f(r0, 4)}</td><td>${r0 < 1e-4 ? '—' : deg(Math.atan2(c0[1], c0[0])) + '°'}</td></tr>`
+        + chosen.slice().sort((a, b) => b.r - a.r).slice(0, 10).map((c) => `<tr><td>${c.n > 0 ? '+' : ''}${String(c.n).replace('-', '−')}</td><td>${f(c.r, 4)}</td><td>${String(deg(c.ph)).replace('-', '−')}°</td></tr>`).join('');
+      csv = 'n,Re c_n,Im c_n,radius,phase_deg\n' + [{ n: 0, re: c0[0], im: c0[1], r: r0, ph: Math.atan2(c0[1], c0[0]) }].concat(chosen.slice().sort((a, b) => a.n - b.n))
+        .map((c) => `${c.n},${c.re.toPrecision(8)},${c.im.toPrecision(8)},${c.r.toPrecision(8)},${(c.ph * 180 / Math.PI).toFixed(2)}`).join('\n');
+    }
+    $('terms').innerHTML = rows || `<tr><td colspan="3">${tr('Nothing drawn yet')}</td></tr>`;
+    $('csv').value = csv;
+    drawSpec();
+  }
+  function sync() {
+    $('sK').value = S.K; $('oK').textContent = String(S.K);
+    for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
+    for (const b of document.querySelectorAll('#kChips button')) b.setAttribute('aria-pressed', String(+b.dataset.k === S.K));
+    $('bySizeRow').hidden = isWave();
+    $('imgSec').hidden = !(S.preset === 'image' && img);
+    can.classList.toggle('drawing', S.preset === 'draw');
+    $('go').textContent = S.run ? tr('Pause') : tr('Play'); $('go').classList.toggle('attn', !S.run);
+    $('clockNote').textContent = isWave() ? tr('One period of the lowest circle every {s} s', { s: f(4 / S.speed, 0) }) : tr('The pencil goes once around in {s} s', { s: f(12 / S.speed, 0) });
+  }
+
+  /* ---------- controls ---------- */
+  function applyPreset(k) {
+    S.preset = k; S.tau = 0; S.theta = 0; S.full = false;
+    if (k === 'draw' && S.drawn === null) { /* waits for a drawing */ }
+    $('presetHint').textContent = tr(PRESETS[k].hint);
+    compute(); sync(); draw();
+  }
+  $('kChips').innerHTML = [1, 2, 4, 8, 16, 32, 64, 128, 256].map((k) => `<button type="button" class="btn" data-k="${k}" aria-pressed="false">${k}</button>`).join('');
+  $('kChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.K = +b.dataset.k; pickTerms(); sync(); });
+  $('sK').addEventListener('input', (e) => { S.K = +e.target.value; pickTerms(); sync(); });
+  $('cCirc').addEventListener('change', (e) => { S.circ = e.target.checked; draw(); });
+  $('cSrc').addEventListener('change', (e) => { S.src = e.target.checked; draw(); });
+  $('cSize').addEventListener('change', (e) => { S.bySize = e.target.checked; pickTerms(); sync(); });
+  $('speed').addEventListener('change', (e) => { S.speed = +e.target.value; sync(); });
+  $('go').addEventListener('click', () => { S.run = !S.run; sync(); });
+  $('reset').addEventListener('click', () => { S.tau = 0; S.theta = 0; S.full = false; draw(); });
+  for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', (e) => {
+    const k = b.dataset.p;
+    if (k === 'image') { if (e.target.id !== 'file' && img) applyPreset('image'); return; }  /* the file box inside opens the picker */
+    if (k === 'draw' && S.preset === 'draw') S.drawn = null;  /* pressed again: clear the drawing */
+    applyPreset(k);
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('csv').value); $('copyMsg').textContent = tr('Copied.'); }
+    catch (_) { $('csv').select(); $('copyMsg').textContent = tr('Select the text and copy it.'); }
+  });
+
+  /* drawing your own: one finger draws (data-vd-onefinger), the loop closes on release */
+  const ptr = (e) => { const r = can.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  can.addEventListener('pointerdown', (e) => { if (S.preset !== 'draw') return; drawing = true; stroke = [ptr(e)]; can.setPointerCapture(e.pointerId); e.preventDefault(); draw(); });
+  can.addEventListener('pointermove', (e) => { if (!drawing) return; const q = ptr(e), l = stroke[stroke.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 2) { stroke.push(q); draw(); } });
+  const up = () => {
+    if (!drawing) return; drawing = false;
+    if (stroke.length > 15) { const v = view(); S.drawn = stroke.map((q) => toWorld(q[0], q[1], v)); S.tau = 0; compute(); }
+    else $('presetHint').textContent = tr('That loop was too short. Draw a bigger one.');
+    draw();
+  };
+  can.addEventListener('pointerup', up); can.addEventListener('pointercancel', up);
+
+  /* importing a picture */
+  function mask() {
+    const t = +$('sThr').value, inv = $('cInv').checked, m = new Uint8Array(img.w * img.h);
+    for (let i = 0; i < m.length; i++) m[i] = inv ? img.lum[i] > t : img.lum[i] <= t;
+    return m;
+  }
+  function traceImage() {
+    if (!img) return;
+    $('oThr').textContent = $('sThr').value;
+    const out = fcTrace(mask(), img.w, img.h), x = $('imgcv').getContext('2d');
+    x.putImageData(img.base, 0, 0);
+    if (out.length < 8) { img.poly = null; $('imgMsg').textContent = tr('No shape found at this cutoff. Move the slider or trace the light part.'); compute(); sync(); return; }
+    x.strokeStyle = '#c23f2c'; x.lineWidth = Math.max(1.5, img.w / 160); x.beginPath(); out.forEach((q, i) => (i ? x.lineTo(q[0] + 0.5, q[1] + 0.5) : x.moveTo(q[0] + 0.5, q[1] + 0.5))); x.closePath(); x.stroke();
+    let mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
+    for (const q of out) { mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); }
+    const sc = 1.8 / Math.max(mxx - mnx, mxy - mny, 1), ox = (mnx + mxx) / 2, oy = (mny + mxy) / 2;
+    img.poly = out.map((q) => [(q[0] - ox) * sc, -(q[1] - oy) * sc]);
+    $('imgMsg').textContent = tr('Traced {n} edge pixels around the largest shape. The red line is what the circles draw.', { n: out.length });
+    S.tau = 0; compute(); sync();
+  }
+  function loadImage(file) {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 320 / Math.max(im.width, im.height)), w = Math.max(8, Math.round(im.width * k)), h = Math.max(8, Math.round(im.height * k));
+      const c = $('imgcv'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data, lum = new Uint8Array(w * h);
+      for (let i = 0; i < w * h; i++) lum[i] = Math.round(0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+      img = { w, h, lum, base: x.getImageData(0, 0, w, h), poly: null };
+      URL.revokeObjectURL(url);
+      $('sThr').value = Math.min(245, Math.max(10, fcOtsu(lum))); $('cInv').checked = false;
+      /* a border that is mostly "shape" means the background is the dark part: trace the light part */
+      const m = mask(); let b = 0, n = 0;
+      for (let i = 0; i < w; i++) { b += m[i] + m[(h - 1) * w + i]; n += 2; } for (let j = 0; j < h; j++) { b += m[j * w] + m[j * w + w - 1]; n += 2; }
+      if (b / n > 0.5) $('cInv').checked = true;
+      S.preset = 'image'; $('presetHint').textContent = tr(PRESETS.image.hint); sync(); traceImage();
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); $('presetHint').textContent = tr('That file could not be read as a picture.'); };
+    im.src = url;
+  }
+  $('file').addEventListener('change', (e) => { const fl = e.target.files[0]; if (fl) loadImage(fl); e.target.value = ''; });
+  $('sThr').addEventListener('input', traceImage);
+  $('cInv').addEventListener('change', traceImage);
+
+  /* Play: the pencil goes once around in 12 s at 1× (a wave: the lowest circle turns once in 4 s) */
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (S.run && !drawing) {
+      if (isWave()) S.theta += dt * S.speed * 2 * Math.PI / 4;
+      else { S.tau += dt * S.speed / 12; if (S.tau >= 1) { S.tau -= 1; S.full = true; } }
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  function resize() { dpr = window.devicePixelRatio || 1; const r = $('scene').getBoundingClientRect(); W = r.width; H = r.height; can.width = Math.round(W * dpr); can.height = Math.round(H * dpr); draw(); drawSpec(); }
+  const retheme = () => { tokens(); draw(); drawSpec(); };
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme); } catch (_) {}
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  VD.projector({ onChange: resize });
+  VD.fitStage();
+  if (window.VD && VD.describe) VD.describe(can, () => {
+    const o = [];
+    const wn = { square: '{n} circles build a square wave from sine terms.', saw: '{n} circles build a sawtooth wave from sine terms.', tri: '{n} circles build a triangle wave from sine terms.' };
+    if (isWave()) o.push(tr(wn[PRESETS[S.preset].wave], { n: wterms.length }));
+    else if (chosen.length) o.push(tr('{n} circles redraw the outline.', { n: chosen.length }));
+    else o.push(tr('Nothing to draw yet.'));
+    if (miss) o.push(tr('Average miss {a} %, worst miss {b} %.', { a: f(100 * miss.rms / miss.size, 1), b: f(100 * miss.worst / miss.size, 1) }));
+    return o;
+  });
+  tokens(); new ResizeObserver(resize).observe($('scene')); new ResizeObserver(drawSpec).observe($('spec'));
+  applyPreset('square'); resize();
+  window.__fc = { S, applyPreset, pickTerms, loadImage, chosen: () => chosen, miss: () => miss };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(retheme);
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>/* the shared control panel (demos/lib/vdpanel.js): the time controls in one group at the left of the strip */
+if (window.VD && VD.panel) VD.panel({ play: '#go', reset: '#reset', speed: '#speed', clock: '#clockNote' });</script>
+</body>
+</html>
