@@ -74,7 +74,6 @@
         <div class="nchips" id="kChips" role="group" aria-label="Jump to a number of circles"></div>
         <label class="check"><input type="checkbox" id="cCirc" checked><span>Show the circles</span></label>
         <label class="check"><input type="checkbox" id="cSrc" checked><span>Show the original</span></label>
-        <label class="check" id="bySizeRow"><input type="checkbox" id="cSize" checked><span>Use the biggest circles, not the slowest</span></label>
       </div>
     </div>
 
@@ -124,7 +123,7 @@
         <details class="more" open><summary>The model and its formulas</summary>
         <p class="formula">z(t) = x(t) + i y(t) = Σₙ cₙ e^(2πint/T)   cₙ = (1/T) ∫₀ᵀ z(t) e^(−2πint/T) dt</p>
         <p class="hint">Read the page as the complex plane, so a closed outline traced once in a time T is a periodic complex function z(t). Each term of its Fourier series is one circle: radius |cₙ|, starting angle arg cₙ, turning n times per trip (negative n turns clockwise). The n = 0 term is the fixed point the chain hangs from. Adding the terms is adding vectors tip to tail, which is why the circles ride on each other.</p>
-        <p class="hint">The demo samples the outline at 512 points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = (1/N) Σⱼ zⱼ e^(−2πinj/N), for n = −256 to 255. Using all 512 circles passes exactly through every sample. The number of circles, K, is how many terms the chain uses; the rest are left out. Use the biggest circles keeps the K largest |cₙ|; with it off the chain keeps the K slowest, |n| from 1 up, which is the textbook partial sum. The two choices keep different terms, so the drawing changes when you switch, until K is large enough that both follow the outline closely.</p>
+        <p class="hint">The demo samples the outline at 512 points equally spaced along its length and computes cₙ with the discrete Fourier transform, cₙ = (1/N) Σⱼ zⱼ e^(−2πinj/N), for n = −256 to 255. Using all 512 circles passes exactly through every sample. The number of circles, K, is how many terms the chain uses: the K largest |cₙ|, which draw the outline best for that many circles. The rest are left out.</p>
         <p class="hint">Average miss is the root mean square distance between the pencil and the outline at the 512 sample times, and worst miss the largest of those distances, both as a percentage of the larger of the outline's width and height. Sharp corners need the small, fast circles, so a square keeps rounded corners until the chain is long.</p>
         </details>
         <details class="more"><summary>The waves</summary>
@@ -282,7 +281,7 @@
     wsaw: { wave: 'saw', hint: 'A sawtooth from every harmonic, alternating in sign: bₖ = 2(−1)^(k+1)/(πk).' },
     wtri: { wave: 'tri', hint: 'A triangle wave: odd harmonics falling as 1/k², so it converges much faster than the square wave and has no overshoot.' },
   };
-  const S = { preset: 'square', K: 16, bySize: true, circ: true, src: true, speed: 1, run: false, tau: 0, full: false, theta: 0, drawn: null };
+  const S = { preset: 'square', K: 16, circ: true, src: true, speed: 1, run: false, tau: 0, full: false, theta: 0, drawn: null };
   let pts = [], terms = [], c0 = [0, 0], chosen = [], curve = [], wterms = [], img = null, miss = null, drawing = false, stroke = [];
   const M = 900;
   const can = $('can'), ctx = can.getContext('2d');
@@ -312,7 +311,7 @@
       for (let i = 0; i < n; i++) { const t = 2 * Math.PI * (i + 0.5) / n, d = Math.abs(fcWaveSum(wterms, t) - fcWaveF(kind, t)); e += d * d; if (d > w) w = d; }
       miss = { rms: Math.sqrt(e / n), worst: w, size: 2 };
     } else if (terms.length) {
-      chosen = fcPick(terms, S.K, S.bySize);
+      chosen = fcPick(terms, S.K, true);
       curve = []; for (let m = 0; m <= M; m++) curve.push(fcEval(c0, chosen, m / M));
       miss = fcMiss(c0, chosen, pts);
     }
@@ -419,7 +418,6 @@
     $('sK').value = S.K; $('oK').textContent = String(S.K);
     for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
     for (const b of document.querySelectorAll('#kChips button')) b.setAttribute('aria-pressed', String(+b.dataset.k === S.K));
-    $('bySizeRow').hidden = isWave();
     $('imgSec').hidden = !(S.preset === 'image' && img);
     can.classList.toggle('drawing', S.preset === 'draw');
     $('go').textContent = S.run ? tr('Pause') : tr('Play'); $('go').classList.toggle('attn', !S.run);
@@ -438,7 +436,6 @@
   $('sK').addEventListener('input', (e) => { S.K = +e.target.value; pickTerms(); sync(); });
   $('cCirc').addEventListener('change', (e) => { S.circ = e.target.checked; draw(); });
   $('cSrc').addEventListener('change', (e) => { S.src = e.target.checked; draw(); });
-  $('cSize').addEventListener('change', (e) => { S.bySize = e.target.checked; pickTerms(); sync(); });
   $('speed').addEventListener('change', (e) => { S.speed = +e.target.value; sync(); });
   $('go').addEventListener('click', () => { S.run = !S.run; sync(); });
   $('reset').addEventListener('click', () => { S.tau = 0; S.theta = 0; S.full = false; draw(); });
