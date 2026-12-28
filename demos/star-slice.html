@@ -363,7 +363,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           <div style="overflow-x:auto"><table class="gastab mono" id="gasTab"></table></div>
           <p class="hint" id="gasWhat" style="margin-top:6px"></p>
         </div>
-        <p class="hint">Final states by initial mass from OpenStax Astronomy 2e, Table 23.1 (single stars; the boundaries are approximate and depend on composition, rotation and mass loss). Dots mark the masses with a MESA run here; press one to switch. Each stage above is the inferred stage of the saved moments, with how long the run spends in it; press a stage to jump to its start.</p>
+        <p class="hint">Final states by initial mass from OpenStax Astronomy 2e, Table 23.1 (single stars; the boundaries are approximate and depend on composition, rotation and mass loss). The 40 M☉ line between neutron stars and black holes is the least sharp: detailed models find some stars well below it collapsing to black holes and some above it exploding (Sukhbold et al. 2016, ApJ 821, 38). Dots mark the masses with a MESA run here; press one to switch. Each stage above is the inferred stage of the saved moments, with how long the run spends in it; press a stage to jump to its start.</p>
       </section>
 
       <section class="card" aria-label="Timeline">
@@ -3662,15 +3662,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   let nebC2 = null;
   function nebOpen(on, want) {
-    const D = S.D, kind = want === 'ns' && D && D.explode ? 'ns' : D ? nebKind(D) : null;
+    const D = S.D, kind = want === 'ns' && D && (D.explode || D.collapse) ? 'ns' : want === 'bh' && D && D.collapse ? 'bh' : D ? nebKind(D) : null;
     NEB.open = !!(on && kind); NEB.kind = kind;
     $('nebWrap').hidden = !NEB.open;
     if (NEB.open) {
       setPlaying(false);
-      const isNS = kind === 'ns';
-      $('nebT').hidden = $('nebPlay').hidden = $('nebAge').hidden = isNS; $('nebPulsar').hidden = !isNS;
-      $('nebTitle').textContent = isNS ? 'Neutron star' : kind === 'snr' ? 'Supernova remnant' : 'Planetary nebula';
-      if (isNS) { drawNS(); }
+      const isNS = kind === 'ns' || kind === 'bh', lk = $('nebPulsar');
+      $('nebT').hidden = $('nebPlay').hidden = $('nebAge').hidden = isNS; lk.hidden = !isNS; $('nebLogLbl').hidden = true;
+      if (kind === 'bh') { lk.href = 'black-holes.html'; lk.textContent = 'Black holes and lensing'; lk.title = 'Black Holes and Lensing demo'; }
+      else { lk.href = 'neutron-stars.html'; lk.textContent = 'Pulsars'; lk.title = 'Neutron Stars and Pulsars demo'; }
+      $('nebTitle').textContent = kind === 'bh' ? 'Black hole' : kind === 'ns' ? 'Neutron star' : kind === 'snr' ? 'Supernova remnant' : 'Planetary nebula';
+      if (kind === 'ns') drawNS(); else if (kind === 'bh') drawBH();
       else {
         const [a, b, t0] = NEB_RANGE[kind]; NEB.tau = t0; nebView = null;
         const sl = $('nebT'); sl.value = Math.round(1000 * Math.log10(t0 / a) / Math.log10(b / a));
@@ -3683,7 +3685,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function nebLoop() {
     if (nebRaf) return;
     nebRaf = requestAnimationFrame((now) => {
-      nebRaf = 0; if (!NEB.open || NEB.kind === 'ns') return;
+      nebRaf = 0; if (!NEB.open || NEB.kind === 'ns' || NEB.kind === 'bh') return;
       const dt = NEB.lastT ? Math.min(0.1, (now - NEB.lastT) / 1000) : 0; NEB.lastT = now;
       const [a, b] = NEB_RANGE[NEB.kind];
       if (NEB.playing) {
@@ -3714,7 +3716,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   // the age the wide view shows: the nebula clock while it drives, else the moment on screen
   const sysAge = () => (SYS.drive ? nebT0(S.D) + SYS.tau : disp().age);
   function sysOn() {
-    if (!sysChecked() || (NEB.open && NEB.kind === 'ns')) return false;
+    if (!sysChecked() || (NEB.open && (NEB.kind === 'ns' || NEB.kind === 'bh'))) return false;
     const D = S.D, a = sysAge();
     return isNum(a) && a >= sysStart(D) && a <= nebT0(D) + SYS_END && S.idx >= D.ageMonoFrom;
   }
@@ -3966,6 +3968,58 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     { const x0 = 14 * p, y0 = h - 8 * p, lp = 5 * km; c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke(); c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('5 km', x0 + 4 * p, y0 - 6 * p); c.textBaseline = 'top'; }
   }
 
+  // ---------- the black hole a failed explosion would leave ----------
+  // Drawn, not computed by MESA: a nonrotating black hole's event horizon, radius r_s = 2GM/c² (2.95325 km per M☉ from the
+  // IAU nominal GM☉ and c). Two cases bracket it (Sukhbold et al. 2016, ApJ 821, 38): only the helium core falls in (the weak
+  // shock still throws off the hydrogen envelope), or the whole star at collapse falls in.
+  function drawBH() {
+    const D = S.D, cvs = $('nebC'), r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
+    if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
+    const c = cvs.getContext('2d'), T = sliceTokens(), p = ps();
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#1a1d24'; c.fillRect(0, 0, w, h);
+    const VDI18N = window.VDI18N || { t: (x) => x, raw: (f) => f() }, raw = (f) => (VDI18N.raw ? VDI18N.raw(f) : f());
+    const mo = D.moments[D.N - 1], KM_PER_MSUN = 2 * 1.3271244e20 / (299792458 ** 2) / 1000;
+    let mHe = mo.M; if (mo.h1) { for (let j = mo.n - 1; j >= 0; j--) if (mo.h1[j] < 0.01) { mHe = mo.mass[j]; break; } }
+    const cases = [[VDI18N.t('Helium core falls in'), mHe], [VDI18N.t('Whole star falls in'), mo.M]];
+    // text first
+    const lines = [[VDI18N.t('If the explosion fails: a black hole'), T.ink, 700],
+      [VDI18N.t('MESA follows this star to the start of core collapse. If the collapse does not drive an explosion, matter keeps falling in until a black hole forms. Drawn here: the event horizon of a nonrotating black hole, radius 2GM/c², for two cases that bracket the mass.'), T.muted],
+      [VDI18N.t('Nothing that crosses the horizon, not even light, comes back out. The black hole has no surface or layers to slice: what is inside the horizon cannot be seen.'), T.muted]];
+    let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
+    const wrap = (txt, maxW) => { const rows = []; let row = ''; for (const wd of txt.split(' ')) { const t2 = row ? row + ' ' + wd : wd; if (row && c.measureText(t2).width > maxW) { rows.push(row); row = wd; } else row = t2; } rows.push(row); return rows; };
+    for (const [txt, col, wt] of lines) {
+      const fs = (wt ? 13 : 11.5) * p; c.font = `${wt || 400} ${fs}px ${uiFont()}`;
+      const rows = wrap(txt, Math.min(w - 30 * p, 820 * p));
+      raw(() => { for (const rw of rows) { c.fillStyle = col; c.fillText(rw, 12 * p, y); y += fs + 4 * p; } });
+      y += 3 * p;
+    }
+    // the two horizons and the neutron star, side by side to one scale
+    const rs = cases.map(([, m]) => m * KM_PER_MSUN), items = [...cases.map(([nm, m], k) => ({ nm, m, r: rs[k], bh: true })), { nm: VDI18N.t('A typical neutron star (if it explodes)'), m: NS.mass, r: NS.radius_km, bh: false }];
+    const top = y + 20 * p, avail = h - top - 70 * p, colW = w / items.length, km = Math.max(1e-3, Math.min(avail / 2 / rs[1], (colW * 0.42) / rs[1]));
+    const cy = top + avail / 2;
+    items.forEach((it, k) => {
+      const cx = colW * (k + 0.5), R = Math.max(1.5, it.r * km);
+      if (it.bh) {
+        c.fillStyle = '#000'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+        c.strokeStyle = 'rgba(244,237,228,0.5)'; c.setLineDash([3, 3]); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke(); c.setLineDash([]);
+      } else {
+        c.fillStyle = 'rgb(110,140,190)'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+      }
+      c.textAlign = 'center'; c.textBaseline = 'top'; c.font = `600 ${12 * p}px ${uiFont()}`; c.fillStyle = T.ink;
+      const yl = cy + Math.max(R, 10 * p) + 8 * p;
+      raw(() => {
+        const mw = colW - 8 * p, yy = yl + (w < 560 * p && k === 1 ? 34 * p : 0);   /* narrow: the middle label drops a row */
+        c.fillText(it.nm, cx, yy, mw);
+        c.font = `${11 * p}px ${monoFont()}`; c.fillStyle = T.muted;
+        c.fillText(`${sci(it.m, 3)} M☉ · ${(2 * it.r).toFixed(it.r < 10 ? 1 : 0)} km ${VDI18N.t('across')}`, cx, yy + 16 * p, mw);
+      });
+    });
+    // scale bar
+    { let len = niceStep(rs[1] * 0.5); while (len * km > 160 * p) len /= 2; const x0 = 14 * p, y0 = h - 10 * p, lp = len * km;
+      c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke();
+      c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`${len} km`, x0 + 4 * p, y0 - 6 * p); }
+  }
+
   // ---------- life of this star: the run's stages in order, what comes after, and the fate by initial mass ----------
   // OpenStax Astronomy 2e, Table 23.1, "The Ultimate Fate of Stars and Substellar Objects with Different Masses" (initial masses, M☉)
   const FATES = [
@@ -3999,7 +4053,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const last = D.moments[D.N - 1], m0 = D.moments[0].M;
     const wd = dsByFile(/^wd_cool/), sn = dsByFile(/^explode_/);
     if (D.explode) return { text: D.remnantText || '', chips: [] };
-    if (D.collapse) return { text: 'The iron core collapses in under a second.', chips: sn && sn.D !== D ? [{ label: 'Next: the explosion (' + sn.label + ')', d: sn }] : [], end: sn ? '' : 'Supernova (not modeled here)' };
+    if (D.collapse) return { text: 'The iron core collapses in under a second. MESA stops here. What is left depends on whether the collapse drives an explosion, which this run cannot tell: detailed models find stars that explode and stars that collapse to black holes mixed together across this mass range, with no single dividing mass (Sukhbold et al. 2016, ApJ 821, 38).', chips: sn && sn.D !== D ? [{ label: 'Next: the explosion (' + sn.label + ')', d: sn }] : [], end: '' };
     const isWD = !(last.cH > 1e-3) && last.R < 0.1;
     if (isWD && D.moments[0].cH == null) return { text: '', chips: [], end: 'Keeps cooling and fading forever' };
     if (isWD && last.M > 0.45) return { text: '', chips: wd && wd.D !== D ? [{ label: 'Next: a white dwarf cools and freezes (' + wd.label + ')', d: wd }] : [], end: wd ? '' : 'Cools and fades' };
@@ -4028,6 +4082,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
       li.appendChild(b); box.appendChild(li);
+    }
+    if (D.collapse) {
+      for (const [k, t] of [['ns', 'If it explodes: a neutron star<small>open it, to true size</small>'], ['bh', 'If the explosion fails: a black hole<small>its size, to scale</small>']]) {
+        const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
+        b.innerHTML = t; b.addEventListener('click', () => { nebOpen(true, k); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+        li.appendChild(b); box.appendChild(li);
+      }
     }
     if (D.explode) {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
@@ -4375,7 +4436,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     NEB.playing = !NEB.playing; $('nebPlay').textContent = NEB.playing ? 'Pause' : 'Play'; NEB.lastT = 0; nebLoop();
   });
   $('nebT').addEventListener('input', (e) => { const [a, b] = NEB_RANGE[NEB.kind]; NEB.tau = a * (b / a) ** (+e.target.value / 1000); nebLoop(); });
-  new ResizeObserver(() => { if (NEB.open) { if (NEB.kind === 'ns') drawNS(); else if (NEB.kind === 'sys') schedule(); else nebLoop(); } }).observe($('nebWrap'));
+  new ResizeObserver(() => { if (NEB.open) { if (NEB.kind === 'ns') drawNS(); else if (NEB.kind === 'bh') drawBH(); else if (NEB.kind === 'sys') schedule(); else nebLoop(); } }).observe($('nebWrap'));
 
   $('loadBtn').addEventListener('click', () => $('fileIn').click());
   $('fileIn').addEventListener('change', (e) => {
