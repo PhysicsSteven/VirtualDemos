@@ -3838,6 +3838,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       li.appendChild(b); box.appendChild(li);
     }
     if (nx.end) { const li = document.createElement('li'), sp = document.createElement('span'); sp.className = 'end'; sp.textContent = nx.end; li.appendChild(sp); box.appendChild(li); }
+    /* age of the universe 13.787 Gyr (Planck 2018; VDC.tUniv in demos/lib/constants.js) */
+    const T_UNIV = 13.787e9, lastAge = D.moments[D.N - 1].age;
+    if (!D.explode && isNum(lastAge) && lastAge > T_UNIV) nx.text = (nx.text ? nx.text + ' ' : '') + `This run ends at ${fmtDur(lastAge)}, about ${Math.round(lastAge / T_UNIV)} times the age of the universe (13.8 billion years), so no star this small has lived this long yet. Every one ever born is still burning hydrogen.`;
     $('lifeNote').textContent = nx.text || ''; $('lifeNote').hidden = !nx.text;
     const ent = S.datasets.find((d) => d.D === D), m0 = ent && isNum(ent.mass) ? ent.mass : D.moments[0].M;
     $('lifeMass').textContent = D.explode || D.moments[0].cH == null ? D.label : 'Initial mass ' + fmtMass(m0);

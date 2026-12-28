@@ -80,6 +80,7 @@
     Lsun:   [3.828e26, 'W', 'solar luminosity (nominal)', 'IAU 2015 B3'],
     Tsun:   [5772, 'K', 'solar effective temperature (nominal)', 'IAU 2015 B3'],
     Ssun:   [1361, 'W/m²', 'total solar irradiance at 1 au (nominal)', 'IAU 2015 B3'],
+    tUniv:  [13.787e9, 'yr', 'age of the universe (flat ΛCDM fit)', 'Planck 2018 VI (A&A 641, A6), TT,TE,EE+lowE+lensing'],    // early-universe.html shows 13.79 Gyr
     MbolSun:[4.74, 'mag', 'solar absolute bolometric magnitude', 'IAU 2015 B2'],
     MVsun:  [4.81, 'mag', 'solar absolute V magnitude', 'Willmer 2018'],
     GMmoon: [4.9028001e12, 'm³/s²', 'Moon mass parameter', 'JPL DE430 (Folkner et al. 2014)'],
