@@ -72,8 +72,6 @@
   --el-mg: #62d688; --el-si: #a47a55; --el-sca: #ff8fb8; --el-fe: #dcd8d3; --el-np: #dff07a;
   --liquid: #2c5580; --solid: #f1ebe4; --space: #04060a; color-scheme: dark;
 }
-:root[data-projector="on"] { font-size: 125%; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.45; }
 :root[data-projector="on"] body { font-size: 1.2rem; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
@@ -88,9 +86,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); fo
 .bar p { margin: 2px 0 0; color: var(--muted); max-width: 72ch; }
 .bar > div:first-child { flex: 1 1 380px; min-width: 0; }
 @media (min-width: 821px) { .bar .bar-right { max-width: 56%; flex-wrap: nowrap; justify-content: flex-end; } .bar-right .units { text-align: right; } :root[data-projector="on"] .bar .bar-right { max-width: 44%; } }
-.units .nw { white-space: nowrap; }
 .bar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.units { color: var(--muted); font-size: 0.8rem; }
 .units sub { font-size: 0.72em; line-height: 0; }
 .proj { font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .proj[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
@@ -142,7 +138,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); fo
   font: inherit; font-size: 0.86rem; font-weight: 700; color: var(--muted); background: none; border: 0;
   border-radius: 6px; padding: 5px 11px; cursor: pointer;
 }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--canvas); }
 .seg.small button { font-size: 0.8rem; padding: 3px 8px; }
 
 .rail { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
@@ -175,8 +170,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 .readout dd small { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
 
 .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-.toggles label { display: flex; align-items: center; gap: 7px; font-size: 0.9rem; cursor: pointer; }
-.toggles input { accent-color: var(--accent); margin: 0; }
 .inline-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; cursor: pointer; }
 .inline-toggle input { accent-color: var(--accent); margin: 0; }
 
@@ -394,7 +387,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         <div id="sizeBox" class="sizebox">
           <div class="slider-head"><span>Size</span></div>
           <div class="seg small" role="group" aria-label="Size of the star in the view" id="sizes">
-            <button type="button" data-s="fit" aria-pressed="true">Fit to view</button>
+            <button type="button" data-s="grow" aria-pressed="true">Grow and shrink</button>
+            <button type="button" data-s="fit" aria-pressed="false">Fit to view</button>
             <button type="button" data-s="true" aria-pressed="false">True size</button>
           </div>
           <button type="button" class="btn" id="toGas" hidden>Zoom out to the lost gas</button>
@@ -967,7 +961,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     xmode: 'm', playing: false, speed: 1, acc: 0, lastT: 0,
     probe: null,            // { m (Msun), ang (0..1 along the half disk) }
     layers: { cells: true, tex: true, glow: true, lat: true, move: !reduced },
-    fade: null, preset: -1, size: 'fit', smooth: true, blendMo: null
+    fade: null, preset: -1, size: 'grow', smooth: true, blendMo: null
   };
   const cur = () => S.D && S.D.moments[S.idx];
 
@@ -1120,7 +1114,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const R = Math.max(40, Math.min(W - ml - mr - 4, H / 2 - 30 * p));
     return { up, cx: ml, cy: H / 2, R, a0: -Math.PI / 2 };
   }
-  function viewR(mo) { return texT ? mo.r[mo.n - 1] : S.hold ? S.viewAbs : mo.R * 10 ** -S.zoomDec; }
+  function viewR(mo) { return texT ? mo.r[mo.n - 1] : S.hold ? S.viewAbs : (growOn() ? growR(mo.R) : mo.R) * 10 ** -S.zoomDec; }
   // a supergiant's iron core is about 10⁻⁶ of its radius, so massive runs may zoom further
   const zoomCap = (D) => (D && D.has.massive ? 7 : 4.5);
   function zoomMax(mo) { return clamp(Math.log10(mo.R / (5 * mo.r[0])), 1, zoomCap(S.D)); }
@@ -1731,6 +1725,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       c.fillStyle = T.muted; c.textBaseline = 'middle'; c.textAlign = right ? 'right' : 'left';
       c.fillText('Earth, to scale', right ? ex - ePx - 6 * p : ex + ePx + 6 * p, ey);
     }
+    if (growOn() && growV && growV.dir) {
+      c.font = `700 ${11.5 * p}px ${uiFont()}`; c.fillStyle = T.pos; c.textAlign = right ? 'right' : 'left'; c.textBaseline = 'top';
+      c.fillText(growWord(growV.dir), right ? xb : xa, yb + (ePx >= 2 && ePx <= 46 * p ? 50 * p + 2 * ePx : 38 * p));
+    }
     c.restore();
   }
 
@@ -1853,6 +1851,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function needAnim() { return S.playing || S.fade || (S.layers.move && (animActive() || (!reduced && skyTw.length > 0))); }
   function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
   function markAll() { statDirty = true; chartsDirty = true; tokC = null; TX.dirty = TXI.dirty = true; schedule(); }
+  let wasGrowing = false;
   function frame(now) {
     raf = 0;
     if (!W || !H || !S.D) return;
@@ -1863,6 +1862,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     updateBlend();
     if (view === '3d' && V3.ok) { frame3D(now, dt); return; }
+    let growing = false;
+    if (growOn()) { const mo = disp(); if (mo) { growing = growStep(mo.R, dt); if (growing || wasGrowing) statDirty = true; } }
+    wasGrowing = growing;
     if (statDirty) { drawStatic(); statDirty = false; }
     if (chartsDirty) { drawCharts(); drawHR(); updatePanel(); chartsDirty = false; }
     const T = sliceTokens();
@@ -1881,7 +1883,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawProbe(ctx, T);
-    if (needAnim()) schedule(); else S.lastT = 0;
+    if (needAnim() || growing) schedule(); else S.lastT = 0;
   }
 
   // ---------- blackbody color for the 3D surface and the background stars ----------
@@ -2156,6 +2158,29 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return w < 0.01 ? 0 : w;
   }
   const zMin = () => (S.size === 'true' && !S.hold && view === '3d' ? 1e-10 : 1);
+  // Grow and shrink (the default size, Steve 2026-12-28): the view holds still while the star stays between GROW_LO and
+  // GROW_HI of the view radius, so a star of steady size looks steady; when the star swells or shrinks out of that band,
+  // it is first seen to grow toward the edge (or shrink inside the frame), then the view eases in log scale (time constant
+  // GROW_TAU) until the star is GROW_AT of the view radius again. Radius stays linear and to scale; the scale bar
+  // (flat) and the view radius note (3D) always give the true size.
+  const GROW_LO = 0.4, GROW_HI = 0.92, GROW_AT = 0.65, GROW_TAU = 0.7;
+  let growV = null;   // { lv: log10 of the view radius now, tgt: where it is easing to, D: dataset }
+  const growOn = () => S.size === 'grow' && !S.hold;
+  function growStep(R, dt) {
+    const lR = Math.log10(R), home = lR - Math.log10(GROW_AT);
+    if (!growV || growV.D !== S.D || reduced || !(dt >= 0)) growV = { lv: home, tgt: home, D: S.D, dir: 0 };
+    const q = R / 10 ** growV.tgt;
+    if (q > GROW_HI || q < GROW_LO) growV.tgt = home;
+    const d = growV.tgt - growV.lv;
+    if (Math.abs(d) <= 0.002) { growV.lv = growV.tgt; growV.dir = 0; return false; }
+    growV.lv += d * (1 - Math.exp(-dt / GROW_TAU)); growV.dir = Math.sign(d);
+    return true;
+  }
+  // the note while the view eases, translated here (literal VDI18N.t calls, so the harvest finds them in the source)
+  const growWord = (d) => (typeof VDI18N !== 'object'
+    ? (d > 0 ? 'View zooming out to follow the star' : d < 0 ? 'View zooming in to follow the star' : 'Star to scale in a steady view')
+    : d > 0 ? VDI18N.t('View zooming out to follow the star') : d < 0 ? VDI18N.t('View zooming in to follow the star') : VDI18N.t('Star to scale in a steady view'));
+  const growR = (R) => (growV && growV.D === S.D ? 10 ** growV.lv : R / GROW_AT);
   let trueV = null, viewV = 1, easing = false, gasNote = null, gasLost = 0, gasLostSetup = 0, gasTarget = 0, ringInfo = [];
   const PTS_VS = `
     attribute float aSize; attribute vec3 aCol; attribute float aTw; attribute float aPh;
@@ -2482,6 +2507,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     easing = false;
     let Vv;
     if (S.hold) Vv = S.viewAbs;
+    else if (S.size === 'grow') { easing = growStep(mo.R, dt); Vv = growR(mo.R); }
     else if (S.size === 'true') {
       // a zoom out past the star is anchored to the star's radius when it began, so the view stays put while moments change
       if (orbit.zoom < 1) { if (orbit.outR == null) orbit.outR = mo.R; } else orbit.outR = null;
@@ -2645,6 +2671,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const lines = [[`R = ${sci(mo.R, 3)} R`, 'sun', ` = ${fmtKm(mo.R)}`, T.ink]];
     const lw = logBlend();
     lines.push([lw >= 1 ? 'Cut faces: log radius, not to scale' : lw > 0 ? `Cut faces: radius blending to log (${Math.round(lw * 100)}%), not to scale` : 'Cut faces: linear radius, to scale', '', '', lw > 0 ? T.pos : T.muted]);
+    if (growOn()) {
+      const u = viewV >= 0.2 * AU_RSUN ? [sci(viewV / AU_RSUN, 2) + ' AU', ''] : [sci(viewV, 2) + ' R', 'sun'];
+      lines.push([growWord(growV ? growV.dir : 0), '', '', growV && growV.dir ? T.pos : T.muted]);
+      lines.push(['View radius ' + u[0], u[1], '', T.muted]);
+    }
     if (S.size === 'true' && !S.hold) {
       const V = viewV, u = V >= 0.5 * PC_RSUN ? [sci(V / PC_RSUN, 2) + ' pc', ''] : V >= 0.2 * AU_RSUN ? [sci(V / AU_RSUN, 2) + ' AU', ''] : [sci(V, 2) + ' R', 'sun'];
       lines.push(['True size: view radius ' + u[0], u[1], '', T.ink]);
@@ -2818,6 +2849,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const HINT2D = 'Hover or tap any layer to name it and probe it · Scroll or pinch to zoom · Double click to reset · Arrow keys step moments and zoom.';
   const COARSE = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } })();
   const HINT3D = (COARSE ? 'Two fingers rotate and pinch to zoom' : 'Drag to rotate · Scroll or pinch to zoom') + ' · Hover or tap any part of the star to name it and probe it · Double click to reset · Arrow keys rotate, Page Up and Page Down step moments.';
+  const GROW_HINT = 'Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than 92% or less than 40% of the view radius, the view eases out or in until the star fills 65% again. Fit to view always fills the view with the star.';
   function setView(v) {
     if (v === '3d' && !init3D()) {
       v = '2d';
@@ -2828,11 +2860,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', String((b.dataset.dim === '3d') === (v === '3d')));
     const is3 = v === '3d';
     cv.hidden = is3; ov3.hidden = !is3; if (glc) glc.hidden = !is3;
-    $('cutBox').hidden = !is3; $('sizeBox').hidden = !is3;
+    $('cutBox').hidden = !is3;
+    { const tb = document.querySelector('#sizes button[data-s="true"]'); tb.hidden = !is3; if (!is3 && S.size === 'true') tb.parentNode.querySelector('[data-s="grow"]').click(); }
     $('stageHint').textContent = is3 ? HINT3D : HINT2D;
     $('viewHint').textContent = is3
-      ? 'In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star\'s true outline, so the faces are then not to scale. Hold scale keeps the sphere\'s size fixed while you step through moments. Cut angle sets the wedge that is removed.'
-      : 'Zoom sets the outer edge of the view; inside it radius is linear and to scale. Log radius stretches the inner layers so every layer shows at once; that view is not to scale. Hold scale keeps the same view size while you step through moments.';
+      ? 'In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star\'s true outline, so the faces are then not to scale. Hold scale keeps the sphere\'s size fixed while you step through moments. Cut angle sets the wedge that is removed. ' + GROW_HINT
+      : 'Zoom sets the outer edge of the view; inside it radius is linear and to scale. Log radius stretches the inner layers so every layer shows at once; that view is not to scale. Hold scale keeps the same view size while you step through moments. ' + GROW_HINT;
     S.fade = null; TX.dirty = TXI.dirty = true;
     if (typeof hoverHide === 'function') try { hoverHide(); } catch (_) {}
     markAll();
@@ -2841,7 +2874,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     S.size = b.dataset.s;
     for (const x of document.querySelectorAll('#sizes button')) x.setAttribute('aria-pressed', String(x === b));
     if (S.size === 'fit') orbit.zoom = Math.max(1, orbit.zoom);
-    trueV = null; chartsDirty = true; schedule();
+    trueV = null; growV = null; statDirty = true; chartsDirty = true; schedule();
   });
   $('toGas').addEventListener('click', () => {
     const mo = cur(); if (!mo || !gasTarget) return;
@@ -3122,13 +3155,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       z.min = Math.log10(zMin()).toFixed(2); z.max = Math.log10(ZMAX).toFixed(2); z.value = Math.log10(orbit.zoom);
       $('zoomOut').textContent = orbit.zoom < 1 ? `3D view out ${sci(1 / orbit.zoom, 2)}×` : `3D camera ${orbit.zoom >= 10 ? Math.round(orbit.zoom) : orbit.zoom.toFixed(1)}×`;
       const lw = logBlend();
-      $('viewline').textContent = `Star radius ${fmtRfull(mo.R)} · cut faces: ` + (lw >= 1 ? 'log radius, not to scale' : lw > 0 ? `radius blending to log (${Math.round(lw * 100)}%), not to scale` : 'linear radius, to scale') + (S.hold ? ' · scale held' : S.size === 'true' ? ' · true size' : '');
+      $('viewline').textContent = `Star radius ${fmtRfull(mo.R)} · cut faces: ` + (lw >= 1 ? 'log radius, not to scale' : lw > 0 ? `radius blending to log (${Math.round(lw * 100)}%), not to scale` : 'linear radius, to scale') + (S.hold ? ' · scale held' : S.size === 'true' ? ' · true size' : S.size === 'grow' ? ' · view follows the star in steps' : '');
     } else {
       const zm = zoomMax(mo); z.min = '0'; z.max = zm.toFixed(2);
       z.value = clamp(Math.log10(mo.R / viewR(mo)), 0, zm);
       const vr = viewR(mo);
       $('zoomOut').textContent = `edge ${fmtRsun(vr)} · ${sci(vr / mo.R, 2)} R`;
-      $('viewline').textContent = `View edge ${fmtRfull(vr)} · ` + (S.log ? 'log radius, not to scale' : 'linear radius, to scale') + (S.hold ? ' · scale held' : '');
+      $('viewline').textContent = `View edge ${fmtRfull(vr)} · ` + (S.log ? 'log radius, not to scale' : 'linear radius, to scale') + (S.hold ? ' · scale held' : S.size === 'grow' ? ' · view follows the star in steps' : '');
     }
     updateProbe();
     if (hov.on) hoverApply();

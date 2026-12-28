@@ -96,6 +96,8 @@ VDI18N.add('es', 'demo/star-slice', {
   "<span>Tamaño</span>",
 "Size of the star in the view":
   "Tamaño de la estrella en la vista",
+"Grow and shrink":
+  "Crecer y encoger",
 "Fit to view":
   "Ajustar a la vista",
 "True size":
@@ -222,8 +224,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "{#} masas solares",
 "r in R☉":
   "r en R☉",
-"Earth, to scale":
-  "La Tierra, a escala",
 "Mg":
   "Mg",
 "Ne":
@@ -246,22 +246,26 @@ VDI18N.add('es', 'demo/star-slice', {
   "No hay región de combustión (ninguna familia de reacciones llega a {#} erg g⁻¹ s⁻¹); pico de ε_nuc {#}×{#}⁻⁴ erg g⁻¹ s⁻¹",
 "edge {#} R☉ · {#} R":
   "borde {#} R☉ · {#} R",
-"View edge {#} R☉ · {#}×{#}⁶ km · linear radius, to scale":
-  "Borde de la vista {#} R☉ · {#}×{#}⁶ km · radio lineal, a escala",
+"View edge {#} R☉ · {#}×{#}⁶ km · linear radius, to scale · view follows the star in steps":
+  "Borde de la vista {#} R☉ · {#}×{#}⁶ km · radio lineal, a escala · la vista sigue a la estrella por pasos",
 "The star in 3D with a wedge cut away. The cut faces show the chosen quantity. Drag to rotate, scroll or pinch to zoom, hover or tap a cut face to probe it, double click to reset. Arrow keys rotate, plus and minus zoom, Page Up and Page Down step through the moments.":
   "La estrella en 3D con una cuña recortada. Las caras del corte muestran la cantidad elegida. Arrastra para girar, desplaza o pellizca para acercar, pasa el cursor o toca una cara del corte para sondearla, doble clic para restablecer. Las flechas giran, más y menos acercan o alejan, Re Pág y Av Pág recorren los momentos.",
 "Drag to rotate · Scroll or pinch to zoom · Hover or tap any part of the star to name it and probe it · Double click to reset · Arrow keys rotate, Page Up and Page Down step moments.":
   "Arrastra para girar · Desplaza o pellizca para acercar · Pasa el cursor o toca cualquier parte de la estrella para nombrarla y sondearla · Doble clic para restablecer · Las flechas giran, Re Pág y Av Pág recorren los momentos.",
-"In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed.":
-  "En 3D, el acercamiento mueve la cámara hacia las caras del corte (las caras se mantienen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno verdadero de la estrella, así que entonces las caras no están a escala. Mantener escala fija el tamaño de la esfera mientras recorres los momentos. Ángulo del corte fija la cuña que se quita.",
+"In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
+  "En 3D, el zoom acerca la cámara a las caras del corte (las caras siguen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno real de la estrella, así que entonces las caras no están a escala. Mantener escala mantiene fijo el tamaño de la esfera mientras avanzas por los momentos. Ángulo del corte fija la cuña que se quita. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
+"Star to scale in a steady view":
+  "Estrella a escala en una vista fija",
 "Cut faces: linear radius, to scale":
   "Caras del corte: radio lineal, a escala",
+"View radius {#} R":
+  "Radio de la vista {#} R",
 "Glow: blackbody color at the local T":
   "Brillo: color de cuerpo negro a la T local",
 "3D camera {#}×":
   "Cámara 3D {#}×",
-"Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale":
-  "Radio de la estrella {#} R☉ · {#}×{#}⁶ km · caras del corte: radio lineal, a escala",
+"Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale · view follows the star in steps":
+  "Radio de la estrella {#} R☉ · {#}×{#}⁶ km · caras del corte: radio lineal, a escala · la vista sigue a la estrella por pasos",
 "A cross section of the star from the run {#} Msun.":
   "Un corte transversal de la estrella de la corrida de {#} Msol.",
 "The star is shown in 3D, with a wedge of {#}° cut away to show the inside.":
@@ -290,6 +294,8 @@ VDI18N.add('es', 'demo/star-slice', {
   "No hay región de combustión.",
 "· {#} moment/s":
   "· {#} momento/s",
+"Zoom sets the outer edge of the view; inside it radius is linear and to scale. Log radius stretches the inner layers so every layer shows at once; that view is not to scale. Hold scale keeps the same view size while you step through moments. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
+  "El zoom fija el borde exterior de la vista; dentro de él el radio es lineal y a escala. Radio logarítmico estira las capas internas para que todas se vean a la vez; esa vista no está a escala. Mantener escala mantiene el mismo tamaño de vista mientras avanzas por los momentos. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
 "He (⁴He)":
   "He (⁴He)",
 "Ne (²⁰Ne + ²²Ne)":
@@ -318,6 +324,24 @@ VDI18N.add('es', 'demo/star-slice', {
   "log r (R☉)",
 "unpacking…":
   "desempacando…",
+"Model {#}: R = {#} R☉ ({#}×{#}⁸ km). Nearly all of that volume holds a tiny fraction of the mass.":
+  "Modelo {#}: R = {#} R☉ ({#}×{#}⁸ km). Casi todo ese volumen contiene una fracción diminuta de la masa.",
+"H burning shell":
+  "Capa de combustión de H",
+"View zooming out to follow the star":
+  "La vista se aleja para seguir a la estrella",
+"Hydrogen shell burning <small>inferred</small> <small>· MESA stage: to start he core flash</small>":
+  "Combustión de hidrógeno en capa <small>inferida</small> <small>· etapa de MESA: to start he core flash</small>",
+"{#} Gyr <small>age</small>":
+  "{#} mil millones de años <small>edad</small>",
+"H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³":
+  "H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³",
+"Helium burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak triple alpha rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio desde m = {#} hasta {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; ritmo máximo de triple alfa {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
+"Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa pp + CNO máxima {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Burning regions are found per reaction family (pp + CNO, triple alpha, carbon, oxygen, other): a zone counts when that family's rate is at least {#}% of the family's own peak at this moment, at least {#} erg g⁻¹ s⁻¹, the largest of the families there, and its fuel (¹H, ⁴He, ¹²C, ¹⁶O) is at least {#}% by mass; inside an iron core (nuclear statistical equilibrium) all burning counts as other reactions.":
+  "Las regiones de combustión se buscan por familia de reacciones (pp + CNO, triple alfa, carbono, oxígeno, otras): una zona cuenta cuando el ritmo de esa familia es al menos el {#}% del pico propio de la familia en este momento, al menos {#} erg g⁻¹ s⁻¹, el mayor de las familias ahí, y su combustible (¹H, ⁴He, ¹²C, ¹⁶O) es al menos el {#}% en masa; dentro de un núcleo de hierro (equilibrio estadístico nuclear) toda combustión cuenta como otras reacciones.",
 "Crystallization starts":
   "Empieza la cristalización",
 "Front halfway":
@@ -328,8 +352,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "<b>Fuente</b> LOGS_wd_cool · wd_cool_0.6M.json.gz",
 "<b>Columns</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, phase (eos_phase), eps_phase_sep (eps_phase_separation), gamma (gam), eta, zbar_div_abar, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)":
   "<b>Columnas</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, phase (eos_phase), eps_phase_sep (eps_phase_separation), gamma (gam), eta, zbar_div_abar, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)",
-"<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>":
-  "<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>",
 "{#} phase separation":
   "{#} separación de fases",
 "mixing code -{#}":
@@ -340,8 +362,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "Brillo marca las zonas con ε<sub>nuc</sub> por encima de {#} erg g⁻¹ s⁻¹ y por encima de {#}⁻⁴ del pico del momento. Las partes de cada canal usan las columnas pp, cno y tri_alpha de MESA, c12_c12 + c12_o16 (combustión de carbono) y o16_o16 (combustión de oxígeno); cualquier resto son otras reacciones (en una estrella masiva esto incluye la combustión de neón y de silicio, que MESA clasifica en categorías que este archivo no conserva).<br><span><i></i>Combustión de H</span><span><i></i>Combustión de He</span><span><i></i>Combustión de C</span><span><i></i>Combustión de O</span><span><i></i>otras reacciones</span>",
 "Other run":
   "Otra corrida",
-"H burning shell":
-  "Capa de combustión de H",
 "phase":
   "fase",
 "Si":
@@ -352,10 +372,10 @@ VDI18N.add('es', 'demo/star-slice', {
   "H {#} · He {#}×{#}⁻¹⁷ · C {#} · O {#} · Ne {#}",
 "Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉":
   "Capa de combustión de hidrógeno desde m = {#} hasta {#} M☉, r = {#} R☉ a {#} R☉; ritmo máximo de pp + CNO {#} erg g⁻¹ s⁻¹ en m = {#} M☉",
-"Burning regions are found per reaction family (pp + CNO, triple alpha, carbon, oxygen, other): a zone counts when that family's rate is at least {#}% of the family's own peak at this moment, at least {#} erg g⁻¹ s⁻¹, the largest of the families there, and its fuel (¹H, ⁴He, ¹²C, ¹⁶O) is at least {#}% by mass; inside an iron core (nuclear statistical equilibrium) all burning counts as other reactions.":
-  "Las regiones de combustión se buscan por familia de reacciones (pp + CNO, triple alfa, carbono, oxígeno, otras): una zona cuenta cuando el ritmo de esa familia es al menos el {#}% del pico propio de la familia en este momento, al menos {#} erg g⁻¹ s⁻¹, el mayor de las familias ahí, y su combustible (¹H, ⁴He, ¹²C, ¹⁶O) es al menos el {#}% en masa; dentro de un núcleo de hierro (equilibrio estadístico nuclear) toda combustión cuenta como otras reacciones.",
 "No solid zone yet (eos_phase below {#} everywhere)":
   "Aún no hay zona sólida (eos_phase por debajo de {#} en todas partes)",
+"View edge {#} R☉ · {#} km · {#} Earth radii · linear radius, to scale · view follows the star in steps":
+  "Borde de la vista {#} R☉ · {#} km · {#} radios terrestres · radio lineal, a escala · la vista sigue a la estrella por pasos",
 "View edge {#} R☉ · {#} km · {#} Earth radii · linear radius, to scale":
   "Borde de la vista {#} R☉ · {#} km · {#} radios terrestres · radio lineal, a escala",
 "A cross section of the star from the run {#} Msun white dwarf cooling.":
@@ -376,8 +396,8 @@ VDI18N.add('es', 'demo/star-slice', {
   "Entre los modelos guardados {#} y {#} (mezcla de visualización)",
 "True size: view radius {#} R":
   "Tamaño real: radio de la vista {#} R",
-"Plasma coupling Γ":
-  "Acoplamiento del plasma Γ",
+"Earth, to scale":
+  "La Tierra, a escala",
 "(size, not distance)":
   "(tamaño, no distancia)",
 "Star radius {#} R☉ · {#} km · {#} Earth radii · cut faces: linear radius, to scale · true size":
@@ -400,20 +420,22 @@ VDI18N.add('es', 'demo/star-slice', {
   "<span>{#} líquido</span><span>eos_phase</span><span>{#} sólido</span>",
 "The color shows phase.":
   "El color muestra la fase.",
+"<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>":
+  "<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>",
 "{#} Myr <small>age</small>":
   "{#} Ma <small>edad</small>",
+"View zooming in to follow the star":
+  "La vista se acerca para seguir a la estrella",
 "In 3D the camera cannot zoom in this far, so Log radius is on and the cut faces are not to scale; Flat with Log radius off zooms in to scale.":
   "En 3D la cámara no puede acercarse tanto, así que Radio logarítmico está activado y las caras del corte no están a escala; Plano con Radio logarítmico desactivado se acerca a escala.",
-"Model {#}: R = {#} R☉ ({#}×{#}⁸ km). Nearly all of that volume holds a tiny fraction of the mass.":
-  "Modelo {#}: R = {#} R☉ ({#}×{#}⁸ km). Casi todo ese volumen contiene una fracción diminuta de la masa.",
-"Hydrogen shell burning <small>inferred</small> <small>· MESA stage: to start he core flash</small>":
-  "Combustión de hidrógeno en capa <small>inferida</small> <small>· etapa de MESA: to start he core flash</small>",
-"{#} Gyr <small>age</small>":
-  "{#} mil millones de años <small>edad</small>",
-"H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³":
-  "H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³",
-"Helium burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak triple alpha rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
-  "Capa de combustión de helio desde m = {#} hasta {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; ritmo máximo de triple alfa {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
+"View edge {#} R☉ · {#}×{#}⁶ km · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁶ km · radio lineal, a escala",
+"In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed.":
+  "En 3D, el acercamiento mueve la cámara hacia las caras del corte (las caras se mantienen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno verdadero de la estrella, así que entonces las caras no están a escala. Mantener escala fija el tamaño de la esfera mientras recorres los momentos. Ángulo del corte fija la cuña que se quita.",
+"Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale":
+  "Radio de la estrella {#} R☉ · {#}×{#}⁶ km · caras del corte: radio lineal, a escala",
+"Plasma coupling Γ":
+  "Acoplamiento del plasma Γ",
 "Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
   "Capa de combustión de hidrógeno desde m = {#} hasta {#} M☉, r = {#} R☉ a {#} R☉; ritmo máximo de pp + CNO {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
 "View edge {#} R☉ · {#}×{#}⁸ km · linear radius, to scale":
