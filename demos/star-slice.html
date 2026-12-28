@@ -3705,7 +3705,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   // Planet orbits: semimajor axes (AU) from Standish, JPL Keplerian elements for 1800 to 2050 (as in The Solar System to Scale).
   const SYS_PLANETS = [['Mercury', 0.38709927], ['Venus', 0.72333566], ['Earth', 1.00000261], ['Mars', 1.52371034],
     ['Jupiter', 5.20288700], ['Saturn', 9.53667594], ['Uranus', 19.18916464], ['Neptune', 30.06992276]];
-  const AU_CM = 1.495978707e13, SYS_END = 1e5;   /* years after the giant stage when the wide view hands back to the star */
+  const AU_CM = 1.495978707e13, SYS_END = 1e6;   /* years after the giant stage when the nebula clock stops (the view stays) */
   const sysChecked = () => $('tNeb').checked && S.D && nebKind(S.D) === 'pn';
   function sysStart(D) {
     if (D.sysStart != null) return D.sysStart;
@@ -3714,13 +3714,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return (D.sysStart = a);
   }
   // the age the wide view shows: the nebula clock while it drives, else the moment on screen
-  const sysAge = () => (SYS.drive ? nebT0(S.D) + SYS.tau : disp().age);
+  const sysAge = () => (SYS.drive || SYS.held ? nebT0(S.D) + SYS.tau : Math.min(disp().age, nebT0(S.D) + SYS_END));
   function sysOn() {
     if (!sysChecked() || (NEB.open && (NEB.kind === 'ns' || NEB.kind === 'bh'))) return false;
     const D = S.D, a = sysAge();
-    return isNum(a) && a >= sysStart(D) && a <= nebT0(D) + SYS_END && S.idx >= D.ageMonoFrom;
+    /* with the box checked the run ends on the nebula and stays there (Steve 2026-12-28) */
+    return isNum(a) && a >= sysStart(D) && S.idx >= D.ageMonoFrom;
   }
-  const SYS = { drive: false, tau: 0, view: null, parts: null };
+  const SYS = { drive: false, held: false, tau: 0, view: null, parts: null };
   // where each planet ends up: its orbit widens as a ∝ 1/M (slow mass loss keeps a·M fixed), and it is swallowed at the
   // first saved moment when the star's radius reaches the orbit
   function sysPlanets(D) {
@@ -3845,12 +3846,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const lost = D.moments[D.ageMonoFrom].M - st.M, inst = gasOf(D).some((g) => g.inst);
     const lines = [[tau < 0 ? 'The star loses its outer layers' : `Planetary nebula ${fmtDur(tau)} after the giant stage`, T.ink, 700],
       [`Star: R ${fmtRsun(st.R)} · T_eff ${grp(st.Teff)} K · ${sci(st.M, 3)} M☉ left · gas lost so far ${sci(lost, 3)} M☉`, T.muted],
-      [SYS.drive ? `Clock after the giant stage: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos],
+      [SYS.held ? 'Clock stopped' : SYS.drive ? `Clock after the giant stage: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos],
       [ns.Mion >= 0.98 * totM && totM > 0 ? 'All the gas glows (red: hydrogen; green blue: oxygen), lit by the hot star\'s ultraviolet light'
         : ns.Mion > 1e-3 * totM ? `Glowing gas (red), lit by the star's ultraviolet light: ${sci(100 * ns.Mion / totM, 2)}% of the gas so far; the rest is cool gas and dust (brown, brightened so you can see it)`
         : 'Cool gas and dust: dark in visible light, brightened here so you can see it', T.muted]];
     { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
       if (el.dataset.t !== txt) { el.dataset.t = txt; el.textContent = txt; } el.hidden = false; }
+    if (tau >= SYS_END * 0.999) lines.push([`The clock stops here, a million years on: the gas has spread about ${fmtLy(NEB_V * SYS_END * YR_S)} from the star and is mixing into the gas between the stars. Play starts the star's life again; uncheck Nebula forms to follow the white dwarf.`, T.pos]);
     if (easing) lines.push([SYS.view.tgt > SYS.view.lv ? 'View zooming out to follow the gas' : 'View zooming in', T.pos, 700]);
     let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
     for (const [txt0, col, wt] of lines) {
@@ -3882,13 +3884,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     const D = S.D, T0 = nebT0(D);
     // past the end of the giant stage while playing: the nebula clock drives the moments
-    if (S.playing && !SYS.drive && disp().age >= T0) { SYS.drive = true; SYS.tau = Math.max(1, disp().age - T0); }
+    if (S.playing && !SYS.drive && disp().age >= T0 && disp().age < T0 + SYS_END) { SYS.drive = true; SYS.held = false; SYS.tau = Math.max(1, disp().age - T0); }
     if (SYS.drive && S.playing) {
       SYS.tau *= 10 ** (dt * 0.25 * S.speed); S.acc = 0;
       const t = T0 + SYS.tau, ms = D.moments; let j = S.idx;
       while (j < D.N - 1 && ms[j + 1].age <= t) j++;
       if (j !== S.idx) setMoment(j, true);
-      if (SYS.tau >= SYS_END) { SYS.drive = false; setMoment(Math.min(D.N - 1, j + 1), true); }
+      if (SYS.tau >= SYS_END) { SYS.tau = SYS_END; SYS.drive = false; SYS.held = true; setPlaying(false); }
     }
     return { easing: drawSystem(dt) };
   }
@@ -4251,7 +4253,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     S.idx = i;
     const mo = cur();
     if (!S.hold) S.zoomDec = clamp(S.zoomDec, 0, zoomMax(mo));
-    if (!fromPlay) { S.preset = -1; SYS.drive = false; }
+    if (!fromPlay) { S.preset = -1; SYS.drive = false; SYS.held = false; }
     markAll();
   }
   function setMode(m, quiet) {
@@ -4265,6 +4267,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   function setPlaying(on) {
     S.playing = on;
+    if (on && SYS.held) { SYS.held = false; setMoment(0, true); }
     if (on && S.idx >= S.D.N - 1) setMoment(0, true);
     S.acc = 0;
     $('play').textContent = on ? 'Pause' : 'Play';
