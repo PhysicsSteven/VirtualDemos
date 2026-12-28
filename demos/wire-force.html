@@ -370,7 +370,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       note: 'Simulated data from the Force on a Current demo' + (meta.magnet ? ', ' + meta.magnet : '') + '.', csv: txt, csvName: opt.csvName || 'current-balance-readings.csv' };
     if (opt.shape) opt.shape(hand, heads);
     const say = (t) => { st.hidden = false; st.textContent = t; };
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     say(`${n} reading${n === 1 ? '' : 's'} sent to ${opt.wsName ? 'the ' + opt.wsName + ' worksheet' : 'the worksheet'}. `);

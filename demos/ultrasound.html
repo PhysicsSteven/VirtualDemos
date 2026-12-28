@@ -500,7 +500,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const lines = txt.trim().split('\n').filter((l) => l[0] !== '#'), split = (l) => { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const h = l[i]; if (q) { if (h === '"' && l[i + 1] === '"') { c += h; i++; } else if (h === '"') q = false; else c += h; } else if (h === '"') q = true; else if (h === ',') { o.push(c); c = ''; } else c += h; } o.push(c); return o; };   /* CSV cells, quotes and all */
     if (!S.series) S.series = Date.now();
     const hand = { v: 1, demo: 'ultrasound', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split), meta, note, csv: txt, csvName: 'ultrasound-readings.csv' };
-    localStorage.setItem('vd-handoff:ultrasound', JSON.stringify(hand));
+    VD.handoff('vd-handoff:ultrasound', JSON.stringify(hand));
   }
   $('exportWs').addEventListener('click', () => {
     if (!S.rows.length) { capStatus('No readings to export.'); return; }
@@ -517,7 +517,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const rows = S.rows.map((r, i) => [String(i + 1), r.setup, r.f0, r.known, r.t, r.level, r.tgc]);
     const txt = ['# Ultrasound virtual apparatus: recorded readings with absorption (simulated data)', `# demo version,${US_VERSION}`, '# attenuation,"Culjat et al. 2010 Table 1, dB/(cm MHz) at 1 MHz, proportional to f in tissue"', cols.join(','), ...rows.map((r) => r.map(csvCell).join(','))].join('\n') + '\n';
     if (!S.series) S.series = Date.now();
-    try { localStorage.setItem('vd-handoff:' + slug, JSON.stringify({ v: 1, demo: 'ultrasound', series: S.series, sent: new Date().toISOString(), columns: cols, rows, note: 'Simulated data from the Ultrasound: Echoes and Blood Flow demo.', csv: txt, csvName: slug + '-readings.csv' })); }
+    try { VD.handoff('vd-handoff:' + slug, JSON.stringify({ v: 1, demo: 'ultrasound', series: S.series, sent: new Date().toISOString(), columns: cols, rows, note: 'Simulated data from the Ultrasound: Echoes and Blood Flow demo.', csv: txt, csvName: slug + '-readings.csv' })); }
     catch (_) { downloadCsv(txt); capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     capStatus(`${S.rows.length} reading${S.rows.length === 1 ? '' : 's'} sent to the worksheet. `);
     const a = document.createElement('a'); a.href = `../curriculum/labs/students/${slug}.html`; a.target = slug + '-worksheet'; a.textContent = 'Open the worksheet'; a.style.color = 'var(--accent)'; $('capStatus').appendChild(a);

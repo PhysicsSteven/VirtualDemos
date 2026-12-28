@@ -548,7 +548,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     if (!S.series) S.series = Date.now(); /* a new series after each Clear, so the worksheet starts a new copy of its table */
     const hand = { v: 1, demo: 'impulse', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split),
       note: `Simulated data from the Impulse and Momentum demo${S.blind ? ' (Blind on: area and peak force left out)' : ''}.`, csv: txt, csvName: 'impulse-readings.csv' };
-    try { localStorage.setItem('vd-handoff:impulse', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:impulse', JSON.stringify(hand)); }
     catch (_) {
       download(txt, 'impulse-readings.csv');
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

@@ -1082,7 +1082,7 @@ table.rows tr.sim td.n { color: var(--equi); }
     lines.filter((l) => l[0] === '#').forEach((l) => { const c = l.replace(/^#\s*/, '').split(','); if (c.length > 1) meta[c[0]] = c[1]; });
     const hand = { v: 1, demo: 'e-over-m', series: WS.series, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta,
       note: `Simulated data from the e/m of the Electron demo, instrument seed ${S.seed}${S.blind ? ', Blind on' : ''}. Meter readings as shown; radii read with the pointers on the mirrored scale.`, csv: txt, csvName: `e-over-m-readings-seed${S.seed}.csv` };
-    try { localStorage.setItem('vd-handoff:e-over-m', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:e-over-m', JSON.stringify(hand)); }
     catch (_) { download(hand.csvName, txt); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length, url = '../curriculum/labs/students/e-over-m.html';
     say(`${n} reading${n === 1 ? '' : 's'} sent to the worksheet. `);

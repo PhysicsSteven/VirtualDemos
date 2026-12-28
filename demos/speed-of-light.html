@@ -1289,7 +1289,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const rows = S.rows.map((r, i) => { const f = rowSigned(r); return [String(i + 1), r.dir, r.meter, isFinite(f) ? String(f) : '', r.mic, r.D.toFixed(2), r.B.toFixed(3), String(inst.seed), r.sim ? 'yes' : 'no']; });
     const name = `speed-of-light-readings-seed${inst.seed}.csv`, txt = csvTable();
     const hand = { v: 1, demo: 'speed-of-light', series: wsSeries, sent: new Date().toISOString(), columns, rows, note: `Simulated data from the Speed of Light demo, bench seed ${inst.seed}.`, csv: txt, csvName: name };
-    try { localStorage.setItem('vd-handoff:speed-of-light', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:speed-of-light', JSON.stringify(hand)); }
     catch (_) { download(name, txt); msg.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; return; }
     msg.textContent = `${rows.length} reading${rows.length === 1 ? '' : 's'} sent to the worksheet. `;
     const a = document.createElement('a'); a.href = '../curriculum/labs/students/speed-of-light.html'; a.target = 'speed-of-light-worksheet'; a.textContent = 'Open the worksheet';

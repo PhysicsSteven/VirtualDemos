@@ -1434,7 +1434,7 @@ table.rows td.b { font-size: 0.76rem; }
     const rows = handoffRows(), cols = Object.keys(rows[0]), txt = csvTable(), name = `spin-resonance-readings-seed${inst.seed}.csv`;
     const hand = { v: 1, demo: 'spin-resonance', series: wsSeries, sent: new Date().toISOString(), columns: ['row'].concat(cols),
       rows: rows.map((r, i) => [String(i + 1)].concat(cols.map((k) => (r[k] == null ? '' : String(r[k]))))), note: 'Simulated data from the Spin Resonance demo.', csv: txt, csvName: name };
-    try { localStorage.setItem('vd-handoff:' + slug, JSON.stringify(hand)); } catch (_) { download(name, txt); note.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; note.hidden = false; return; }
+    try { VD.handoff('vd-handoff:' + slug, JSON.stringify(hand)); } catch (_) { download(name, txt); note.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; note.hidden = false; return; }
     note.textContent = rows.length + ' reading' + (rows.length === 1 ? '' : 's') + ' sent to the worksheet. ';
     const a = document.createElement('a'); a.href = '../curriculum/labs/students/' + slug + '.html'; a.target = slug + '-worksheet'; a.textContent = 'Open the worksheet'; a.style.color = 'var(--accent)';
     note.appendChild(a); note.hidden = false;

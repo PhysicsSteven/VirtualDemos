@@ -2123,7 +2123,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
       note: 'Simulated data from the Capacitors and Dielectrics demo.', csv: txt, csvName: opt.csvName || 'capacitors-readings.csv' };
     if (opt.shape) opt.shape(hand, heads);
     const say = (t) => { st.hidden = false; st.textContent = t; };
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     say(`${n} reading${n === 1 ? '' : 's'} sent to ${opt.wsName ? 'the ' + opt.wsName + ' worksheet' : 'the worksheet'}. `);

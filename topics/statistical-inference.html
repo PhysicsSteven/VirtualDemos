@@ -465,54 +465,54 @@ footer a { color: var(--accent); text-underline-offset: 3px; }
   <section class="unit" aria-label="Statistical inference demos">
     <div class="actfilter" role="group" aria-label="Filter by activity"><span class="afl">Activity</span><button type="button" data-af="len:" aria-pressed="true">Any</button><button type="button" data-af="len:start" aria-pressed="false">Start here, 5 min</button><button type="button" data-af="len:explore" aria-pressed="false">Explore, 15 min</button><button type="button" data-af="len:sheet" aria-pressed="false">Worksheet, up to 75 min</button><span class="afl">Math</span><button type="button" data-af="math:" aria-pressed="true">Any</button><button type="button" data-af="math:algebra" aria-pressed="false">Algebra</button><button type="button" data-af="math:calculus" aria-pressed="false">Calculus</button><p class="afn" aria-live="polite"></p></div>
     <ul class="list">
-      <li class="item" data-act="start explore">
+      <li class="item" data-act="start explore sheet-algebra">
         <a class="pic" href="demos/confidence-intervals.html?topic=statistical-inference" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/confidence-intervals-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/confidence-intervals-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-demo">Demo</span></p>
           <h3><a href="demos/confidence-intervals.html?topic=statistical-inference">Confidence Intervals</a></h3>
           <p>Draw sample after sample and stack their intervals against the true value: z with σ known, z with s, t, a proportion and plus four. Count how many of 100 catch the truth at 90, 95 and 99 %, see z with s fail at small n, and watch the width shrink as 1/√n. A pendulum timed by hand, heights, decay times and photons through a polarizer, all simulated.</p>
-          
-          <p class="links"><a class="go" href="demos/confidence-intervals.html?topic=statistical-inference">Open demo</a> <a href="demos/confidence-intervals.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/ci-coverage.html">Worksheet: What 95 % Confident Means</a> <a href="notes/confidence-intervals.html">Notes</a></p>
+          <p class="used needs"><b>Before the worksheet:</b> Normal distribution; standard error of the mean; binomial counts</p>
+          <p class="links"><a class="go" href="demos/confidence-intervals.html?topic=statistical-inference">Open demo</a> <a href="demos/confidence-intervals.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/ci-coverage.html">Worksheet: What 95 % Confident Means<span class="wsm">70 min · algebra</span></a> <a href="notes/confidence-intervals.html">Notes</a></p>
         </div>
       </li>
-      <li class="item" data-act="start explore">
+      <li class="item" data-act="start explore sheet-algebra">
         <a class="pic" href="demos/hypothesis-tests.html?topic=statistical-inference" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/hypothesis-tests-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/hypothesis-tests-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-demo">Demo</span></p>
           <h3><a href="demos/hypothesis-tests.html?topic=statistical-inference">Hypothesis Tests</a></h3>
           <p>Test a claim in the book's four steps: hypotheses, the null distribution with your statistic and the shaded p value, and a decision with a conclusion in words. One mean (z or t), one proportion, two means (σ known, or Welch's unpooled t), two proportions and matched pairs, set in the lab: is this g 9.81, did the new photogate change the period? Run a thousand studies to count Type I and Type II errors and draw the power curve.</p>
-          
-          <p class="links"><a class="go" href="demos/hypothesis-tests.html?topic=statistical-inference">Open demo</a> <a href="demos/hypothesis-tests.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/errors-and-power.html">Worksheet: Type I Errors, Type II Errors and Power</a> <a href="notes/hypothesis-tests.html">Notes</a></p>
+          <p class="used needs"><b>Before the worksheet:</b> Hypothesis tests and p values; normal distribution; standard error</p>
+          <p class="links"><a class="go" href="demos/hypothesis-tests.html?topic=statistical-inference">Open demo</a> <a href="demos/hypothesis-tests.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/errors-and-power.html">Worksheet: Type I Errors, Type II Errors and Power<span class="wsm">80 min · algebra</span></a> <a href="notes/hypothesis-tests.html">Notes</a></p>
         </div>
       </li>
-      <li class="item" data-act="start explore">
+      <li class="item" data-act="start explore sheet-algebra">
         <a class="pic" href="demos/chi-square-tests.html?topic=statistical-inference" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/chi-square-tests-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/chi-square-tests-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-demo">Demo</span></p>
           <h3><a href="demos/chi-square-tests.html?topic=statistical-inference">Chi-Square Tests</a></h3>
           <p>Observed against expected counts with each cell's (O − E)²/E drawn: a loaded die, Mendel's peas, Geiger counts against a Poisson distribution, tables of two variables, and the spread of stopwatch timings. Simulate data sets where the hypothesis is true and watch their chi square values fill a histogram under the curve.</p>
-          
-          <p class="links"><a class="go" href="demos/chi-square-tests.html?topic=statistical-inference">Open demo</a> <a href="demos/chi-square-tests.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/ws-chi-square.html">Worksheet: Chi-Square Tests: A Loaded Die, Decay Counts and a Table</a> <a href="notes/chi-square-tests.html">Notes</a></p>
+          <p class="used needs"><b>Before the worksheet:</b> Probability and expected counts; hypothesis tests and p values</p>
+          <p class="links"><a class="go" href="demos/chi-square-tests.html?topic=statistical-inference">Open demo</a> <a href="demos/chi-square-tests.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/ws-chi-square.html">Worksheet: Chi-Square Tests: A Loaded Die, Decay Counts and a Table<span class="wsm">80 min · algebra</span></a> <a href="notes/chi-square-tests.html">Notes</a></p>
         </div>
       </li>
-      <li class="item" data-act="start explore">
+      <li class="item" data-act="start explore sheet-algebra">
         <a class="pic" href="demos/regression.html?topic=statistical-inference" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/regression-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/regression-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-demo">Demo</span></p>
           <h3><a href="demos/regression.html?topic=statistical-inference">Linear Regression and Correlation</a></h3>
           <p>Drag the points of a scatter plot and watch the least squares line and its residual squares follow; try to beat it with your own line. r, r², s, the slope and intercept with their uncertainties read in context, the t test and critical value for r beside a shuffle test, prediction against extrapolation, and outliers that pull the line. Book data and simulated spring, pendulum and Ohm's law labs.</p>
-          
-          <p class="links"><a class="go" href="demos/regression.html?topic=statistical-inference">Open demo</a> <a href="demos/regression.html?set=px~1990!nShuf~1000!seed~1!labBlind~0!g%3Apresets~cpi&start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/regression-fit.html">Worksheet: Fitting a Line and Judging the Fit</a> <a href="notes/regression.html">Notes</a></p>
+          <p class="used needs"><b>Before the worksheet:</b> Equation of a line; scatter plots; hypothesis tests and p values</p>
+          <p class="links"><a class="go" href="demos/regression.html?topic=statistical-inference">Open demo</a> <a href="demos/regression.html?set=px~1990!nShuf~1000!seed~1!labBlind~0!g%3Apresets~cpi&start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/regression-fit.html">Worksheet: Fitting a Line and Judging the Fit<span class="wsm">85 min · algebra</span></a> <a href="notes/regression.html">Notes</a></p>
         </div>
       </li>
-      <li class="item" data-act="start explore">
+      <li class="item" data-act="start explore sheet-algebra">
         <a class="pic" href="demos/anova.html?topic=statistical-inference" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/anova-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/anova-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-demo">Demo</span></p>
           <h3><a href="demos/anova.html?topic=statistical-inference">One Way ANOVA</a></h3>
           <p>Three to five groups as dot plots: drag each group's mean and spread and see the mean squares between and within groups as two squares, the F ratio and its p value. Run many studies with every mean equal and watch the F distribution fill in, false alarms and all, and test whether two variances are equal.</p>
-          
-          <p class="links"><a class="go" href="demos/anova.html?topic=statistical-inference">Open demo</a> <a href="demos/anova.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/one-way-anova.html">Worksheet: One Way ANOVA: Gaps, Spreads and False Alarms</a> <a href="notes/anova.html">Notes</a></p>
+          <p class="used needs"><b>Before the worksheet:</b> Mean and variance; hypothesis tests and p values</p>
+          <p class="links"><a class="go" href="demos/anova.html?topic=statistical-inference">Open demo</a> <a href="demos/anova.html?start=1&topic=statistical-inference">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/one-way-anova.html">Worksheet: One Way ANOVA: Gaps, Spreads and False Alarms<span class="wsm">75 min · algebra</span></a> <a href="notes/anova.html">Notes</a></p>
         </div>
       </li>
     </ul>

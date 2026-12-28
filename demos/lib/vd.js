@@ -734,6 +734,25 @@
       });
     });
   }
+  /* Export to worksheet hands readings over in one slot per worksheet, vd-handoff:<worksheet>. A new series sent before the
+     worksheet took the last one used to overwrite it, and those readings were lost (GPT review VD0-D02, 2026-12-28). VD.handoff
+     writes the slot like localStorage.setItem (and throws as it does, so a demo's CSV fallback still runs), but first keeps an
+     untaken series in vd-handoff-waiting:<worksheet> (the last 5), which the worksheet offers too. Not kept: a series the
+     worksheet already took (its save's received) and an earlier send of the same series, since a later send holds all of it. */
+  VD.handoff = function (key, value) {
+    try {
+      var slug = key.replace(/^vd-handoff:/, ''), prev = JSON.parse(localStorage.getItem(key) || 'null'), next = JSON.parse(value) || {};
+      var took = (JSON.parse(localStorage.getItem('vd-worksheet:' + slug) || 'null') || {}).received;
+      var same = function (a, b) { return a.demo === b.demo && String(a.series) === String(b.series); };
+      if (prev && prev.sent && prev.sent !== took && !same(prev, next)) {
+        var wk = 'vd-handoff-waiting:' + slug, w = JSON.parse(localStorage.getItem(wk) || '[]');
+        w = (Array.isArray(w) ? w : []).filter(function (x) { return x && !same(x, prev); });
+        w.push(prev);
+        localStorage.setItem(wk, JSON.stringify(w.slice(-5)));
+      }
+    } catch (_) {}
+    localStorage.setItem(key, value);
+  };
   VD.share = function (btn) {
     btn.addEventListener('click', function () {
       var url = shareLink(), done = function (ok) {

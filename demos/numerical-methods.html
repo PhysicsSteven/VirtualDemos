@@ -42,6 +42,9 @@ table.mt td.dead { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .setup-card { transition: none; } }
 @media (max-width: 820px) { .stage { grid-template-rows: auto auto; min-height: 0; } .scene { height: 600px; } .setup-card { position: static; width: auto; margin: 8px; } }
 @media (max-width: 480px) { .scene { height: 640px; } }
+/* narrow rail or phone: the four columns fit without a side scroll (GPT review VD0-D10, 2026-12-28) */
+table.mt { font-size: 0.74rem; } table.mt th, table.mt td { padding: 3px 1px 3px 2px; } table.mt th { font-size: 0.92em; }
+table.mt td:first-child { white-space: normal; position: relative; padding-left: 15px; } table.mt td:first-child .sw { position: absolute; left: 1px; top: 0.75em; width: 10px; }
 </style>
 <link rel="stylesheet" id="vd-paper" href="lib/paper.css">
 </head>
@@ -137,7 +140,7 @@ q('.vd-clear').addEventListener('click',function(){rows=[];series=Date.now();ren
 q('table').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);render();}});
 q('.vd-export').addEventListener('click',function(){if(!rows.length){say('No readings to export.');return;}var slug=typeof window.vdWorksheet==='function'?window.vdWorksheet():ws,txt=csv(),name=slug+'-readings.csv',c=cols();
 var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['row'].concat(c),rows:rows.map(function(r,i){return[String(i+1)].concat(c.map(function(k){return r[k]==null?'':String(r[k]);}));}),note:(typeof window.vdDataNote==='function'&&window.vdDataNote())||'Simulated data from '+(/^The /.test(title)?'':'the ')+title+' demo.',csv:txt,csvName:name};
-try{localStorage.setItem('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
+try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
 say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
@@ -359,8 +362,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const xEq = x0 + xw * 0.5, sc = (xw * 0.3) / SYS.A, bw = Math.min(34 * p, lh * 0.55), tnow = stepTime(), ex = SYS.exact(tnow);
     list.forEach((m, i) => {
       const r = R[m], cy = b.y + lh * (i + 0.5), col = T[m];
-      txt(NAME[m], b.x + 4 * p, cy - 2 * p, col, 'left', 'alphabetic', 12, T.ui);
-      if (r.failed) txt(`failed at ${sig(r.failT, 3)} s`, b.x + 4 * p, cy + 12 * p, T.muted, 'left', 'alphabetic', 10);
+      /* on a narrow screen a long name goes on two lines so it stays clear of the wall and the spring (GPT review VD0-D10, 2026-12-28) */
+      const nm = window.VDI18N ? VDI18N.t(NAME[m]) : NAME[m];   /* translated first, so a split name stays in the page's language */
+      ctx.font = `${12 * p}px ${T.ui}`; const two = ctx.measureText(nm).width > labW - 8 * p && nm.includes(' ');
+      if (two) nm.split(' ').forEach((wd, k) => txt(wd, b.x + 4 * p, cy - 8 * p + k * 13 * p, col, 'left', 'alphabetic', 12, T.ui));
+      else txt(NAME[m], b.x + 4 * p, cy - 2 * p, col, 'left', 'alphabetic', 12, T.ui);
+      if (r.failed) txt(`failed at ${sig(r.failT, 3)} s`, b.x + 4 * p, cy + (two ? 18 : 12) * p, T.muted, 'left', 'alphabetic', 10);
       /* the wall, the track, the equilibrium mark */
       ctx.fillStyle = T.wall; ctx.fillRect(x0, cy - bw * 0.8, 5 * p, bw * 1.6);
       ctx.strokeStyle = T.line; ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(x0, cy + bw / 2 + 1); ctx.lineTo(b.x + b.w, cy + bw / 2 + 1); ctx.stroke();
@@ -377,8 +384,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (S.exact) draw1(ex.p[0], true);
     });
     /* scale bar */
-    const y = b.y + b.h - 2 * p; ctx.strokeStyle = T.muted; ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(xEq, y); ctx.lineTo(xEq + 0.05 * sc, y); ctx.stroke();
-    txt('5 cm', xEq + 0.05 * sc + 4 * p, y, T.muted, 'left', 'middle', 10);
+    const y = b.y + b.h - 2 * p, xs = b.w < 480 * p ? x0 + 8 * p : xEq; ctx.strokeStyle = T.muted; ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(xs, y); ctx.lineTo(xs + 0.05 * sc, y); ctx.stroke();
+    txt('5 cm', xs + 0.05 * sc + 4 * p, y, T.muted, 'left', 'middle', 10);
   }
   function drawPendulums(b) {
     const p = ps(), list = shown(), n = Math.max(1, list.length), cw = b.w / n, L = Math.min(cw * 0.42, b.h * 0.4), tnow = stepTime(), ex = SYS.exact(tnow);
@@ -429,7 +436,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.font = `${10 * p}px ${T.mono}`;
     for (const v of ticks(xr, o.xlog)) { const x = o.xlog ? x0 + (v - xr[0]) / (xr[1] - xr[0]) * w : X(v); ctx.strokeStyle = T.grid; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + hh); ctx.stroke();
       txt(o.xlog ? fmtExp('1×10^' + v).slice(2) : (o.xfmt ? o.xfmt(v) : String(+v.toPrecision(6)).replace('-', '−')), x, y0 + hh + 4 * p, T.muted, 'center', 'top', 10, T.mono); }
+    /* a log axis on a short plot labels every 2nd, 3rd... decade so the labels never pile up (GPT review VD0-D10, 2026-12-28) */
+    const every = o.ylog ? Math.max(1, Math.ceil(13 * p / (hh / Math.max(1, yr[1] - yr[0])))) : 1;
     for (const v of ticks(yr, o.ylog)) { const y = o.ylog ? y0 + hh - (v - yr[0]) / (yr[1] - yr[0]) * hh : Y(v); ctx.strokeStyle = T.grid; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + w, y); ctx.stroke();
+      if (every > 1 && ((v % every) + every) % every) continue;
       txt(o.ylog ? fmtExp('1×10^' + v).slice(2) : String(+v.toPrecision(6)).replace('-', '−'), x0 - 4 * p, y, T.muted, 'right', 'middle', 10, T.mono); }
     txt(o.title || '', x0, b.y + 12 * p, T.ink, 'left', 'alphabetic', 11);
     txt(o.xlab || '', x0 + w, y0 + hh + 18 * p, T.muted, 'right', 'top', 10);
@@ -474,7 +484,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.stroke();
     }
     ctx.restore();
-    if (log && key === 'dE' && SYS.name !== 'orbit') txt('symplectic Euler and Verlet: |ΔE| dips to zero twice a period', A.x0 + A.w - 4 * p, A.y0 + A.h - 6 * p, T.muted, 'right', 'alphabetic', 9.5);
+    if (log && key === 'dE' && SYS.name !== 'orbit') {
+      const note = window.VDI18N ? VDI18N.t('symplectic Euler and Verlet: |ΔE| dips to zero twice a period') : 'symplectic Euler and Verlet: |ΔE| dips to zero twice a period';
+      ctx.font = `${9.5 * p}px ${T.ui}`; const cut = note.indexOf(': ');
+      const lines = ctx.measureText(note).width > A.w - 8 * p && cut > 0 ? [note.slice(0, cut + 1), note.slice(cut + 2)] : [note];   /* two lines on a narrow plot */
+      lines.forEach((l, k) => txt(l, A.x0 + A.w - 4 * p, A.y0 + A.h - 6 * p - (lines.length - 1 - k) * 12 * p, T.muted, 'right', 'alphabetic', 9.5));
+    }
   }
   function drawConv(b) {
     const p = ps();

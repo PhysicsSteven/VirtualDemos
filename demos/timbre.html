@@ -2194,7 +2194,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const txt = smpCSV(), data = txt.trim().split('\n').filter((l) => l[0] !== '#');
     const hand = { v: 1, demo: 'timbre', series: smpSeries, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta: {},
       note: 'Computed values from the Timbre and Harmonics demo; the converter noise is simulated.', csv: txt, csvName: 'sampling-readings.csv' };
-    try { localStorage.setItem('vd-handoff:sampling-aliasing', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:sampling-aliasing', JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       smpStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;
@@ -2249,7 +2249,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const txt = recCSV(), data = txt.trim().split('\n').filter((l) => l[0] !== '#');
     const hand = { v: 1, demo: 'timbre', series: wsSeries, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta: {},
       note: 'Computed values from the Timbre and Harmonics demo; levels are relative to the strongest partial (0 dB).', csv: txt, csvName: 'timbre-readings.csv' };
-    try { localStorage.setItem('vd-handoff:timbre', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:timbre', JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

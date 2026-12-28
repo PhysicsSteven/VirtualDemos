@@ -2977,7 +2977,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
        a worksheet that opened the demo with ?ws=<slug> gets the readings whatever they are (VD.ws in demos/lib/vd.js) */
     const wi = hand.columns.indexOf('omega_drive_rad_per_s');
     const ws = VD.ws(wi >= 0 && hand.rows.length && hand.rows.every((r) => r[wi] !== '' && r[wi] != null) ? 'springs-driven' : 'springs');
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     capStatus(`${n} reading${n === 1 ? '' : 's'} sent to the worksheet. `);
@@ -4516,7 +4516,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
     const txt = nmCSV(), hand = { v: 1, demo: 'springs', series: nmSeries, sent: new Date().toISOString(), columns: ['row', ...NM_COLS],
       rows: nmRows.map((r, i) => [String(i + 1), ...NM_COLS.map((c) => String(r[c] == null ? '' : r[c]))]), meta: { 'demo version': NM_VERSION },
       note: 'Simulated data from the Springs and Oscillations Sandbox.', csv: txt, csvName: 'springs-normal-modes.csv' };
-    try { localStorage.setItem('vd-handoff:normal-modes', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:normal-modes', JSON.stringify(hand)); }
     catch (_) { download('springs-normal-modes.csv', txt); nmStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     nmStatus(`${nmRows.length} reading${nmRows.length === 1 ? '' : 's'} sent to the worksheet. `);
     const a = document.createElement('a'); a.href = '../curriculum/labs/students/normal-modes.html'; a.target = 'normal-modes-worksheet'; a.textContent = 'Open the worksheet';

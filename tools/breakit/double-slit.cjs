@@ -29,8 +29,11 @@ module.exports = {
       if (S.blind || S.meas) return true;
       const lam = lamOf(), dy = lam * S.L / S.d;
       if (!near(D.pred.dy, dy, 1e-12)) return 'pred.dy = ' + D.pred.dy + ', λL/d = ' + dy;
-      if (!near(len(rd('rDy')), dy, 6e-3)) return 'Fringe spacing shows ' + rd('rDy') + ', λL/d = ' + dy;
+      /* one slit, or a detector that records every slit: no two slit fringes, so their readouts say none (2026-12-28) */
+      const none = !(S.open[0] && S.open[1]) || (S.det && S.eta >= 1);
       if (lam / S.a < 1) { const env = S.L * Math.tan(Math.asin(lam / S.a)); if (!near(len(rd('rEnv')), env, 6e-3)) return 'Envelope zero shows ' + rd('rEnv') + ', physics gives ' + env; }
+      if (none) { for (const id of ['rDy', 'rMax', 'rMin', 'rNb']) if (!/^none/.test(rd(id))) return id + ' shows ' + rd(id) + ' with no two slit fringes'; return true; }
+      if (!near(len(rd('rDy')), dy, 6e-3)) return 'Fringe spacing shows ' + rd('rDy') + ', λL/d = ' + dy;
       const nb = 2 * Math.ceil(S.d / S.a - 1e-9) - 1; if (rd('rNb') !== String(nb)) return 'bright fringes show ' + rd('rNb') + ', 2d/a − 1 gives ' + nb;
       return true; })()` },
     { name: "both slits open: the center is exactly four times one slit alone", fn: `(() => { ${pre}

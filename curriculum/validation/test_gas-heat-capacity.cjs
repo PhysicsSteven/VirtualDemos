@@ -9,7 +9,7 @@ function group(name, f) { f(); n++; console.log('PASS', name); }
 
 group('Table 2.3 values: monatomic C_V = 1.5 R (γ = 5/3), N₂ 2.5 R (γ = 1.4), CO₂ 3.48 R', () => {
   near(c.cvOf('Ar'), 1.5 * c.R, 1e-12); near(c.gammaOf('He'), 5 / 3, 1e-12); near(c.gammaOf('N2'), 1.4, 1e-12); near(c.cvOf('CO2') / c.R, 3.48, 1e-12);
-  near(c.AIR_GAMMA, 1015 / 721, 1e-12); near(c.cpOf('O2') - c.cvOf('O2'), c.R, 1e-12);
+  near(c.AIR_GAMMA, 1005 / 718, 1e-12); near(c.AIR_GAMMA, 1.400, 5e-4); near(c.cpOf('O2') - c.cvOf('O2'), c.R, 1e-12);
 });
 group('locked piston: volume fixed, Q = nC_V ΔT, W = 0, ΔU = Q, P rises as T', () => {
   const s0 = c.heatState('Ar', 0.1, 'V', 0), s = c.heatState('Ar', 0.1, 'V', 100);
@@ -27,7 +27,7 @@ group('equipartition split adds up to the heat delivered, in both modes and for 
 });
 group('Rüchardt: ω² = γPA²/(mV), P = P_atm + mg/A; 10 L of dry air swings in about 1.06 s; T² ∝ V', () => {
   const r = c.ruchardt('air', 0.010); near(r.P, c.P_ATM + c.BALL_M * c.G_STD / c.TUBE_A, 1e-12, 'P');
-  near(r.omega * r.omega, r.gamma * r.P * c.TUBE_A * c.TUBE_A / (c.BALL_M * 0.010), 1e-12, 'ω²'); near(r.T0, 1.0623, 2e-3, 'period');
+  near(r.omega * r.omega, r.gamma * r.P * c.TUBE_A * c.TUBE_A / (c.BALL_M * 0.010), 1e-12, 'ω²'); near(r.T0, 1.0649, 2e-3, 'period');   /* 1.0623 with γ = 1.408 before 2026-12-28 */
   const r2 = c.ruchardt('air', 0.020); near(r2.T0 * r2.T0 / (r.T0 * r.T0), 2, 1e-12, 'T² ∝ V'); assert((r.Td - r.T0) / r.T0 < 5e-4, 'damping shift under 0.05% at 10 L'); const r20 = c.ruchardt('air', 0.020); assert((r20.Td - r20.T0) / r20.T0 < 1e-3, 'under 0.1% at 20 L');
   near(c.ballX(r, 0.01, 0), 0.01, 1e-12, 'start');
 });

@@ -391,7 +391,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const lines = txt.trim().split('\n').filter((l) => l[0] !== '#'), split = (l) => { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const h = l[i]; if (q) { if (h === '"' && l[i + 1] === '"') { c += h; i++; } else if (h === '"') q = false; else c += h; } else if (h === '"') q = true; else if (h === ',') { o.push(c); c = ''; } else c += h; } o.push(c); return o; };   /* CSV cells, quotes and all */
     if (!S.series) S.series = Date.now();
     const hand = { v: 1, demo: 'two-speaker', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split), meta, note, csv: txt, csvName: 'two-speaker-readings.csv' };
-    localStorage.setItem('vd-handoff:two-speaker', JSON.stringify(hand));
+    VD.handoff('vd-handoff:two-speaker', JSON.stringify(hand));
   }
   $('exportWs').addEventListener('click', () => {
     if (!S.rows.length) { capStatus('No readings to export.'); return; }

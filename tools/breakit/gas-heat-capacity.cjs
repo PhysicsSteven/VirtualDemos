@@ -42,7 +42,7 @@ module.exports = {
       const T = 2 * Math.PI * Math.sqrt(m * V / (g * P * A * A)), got = num('Predicted period 2π√(mV/γPA²)');
       if (Math.abs(got - T) > 0.00006 + 5e-5 / g * T) return 'predicted period shows ' + got + ' s, from the shown values ' + T;
       if (Math.abs(num('Gas pressure at rest') - P / 1000) > 0.0006) return 'rest pressure shows ' + dd('Gas pressure at rest') + ', ' + P / 1000;
-      if (S.ru.gas === 'air' && Math.abs(g - 1015 / 721) > 6e-5) return 'air gamma ' + g;
+      if (S.ru.gas === 'air' && Math.abs(g - 1005 / 718) > 6e-5) return 'air gamma ' + g;   /* 1005/718 = 1.400 since 2026-12-28 */
       return true; })()` },
     { name: "Molecules: total energy fixed between heat additions; molecules inside the box; shared temperature", fn: `(() => { ${pre}
       if (S.view !== 'mol' || !S.mol.G) return true;

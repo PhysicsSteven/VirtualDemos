@@ -2168,6 +2168,206 @@
    "needs": "Mean and standard deviation; the Poisson and exponential distributions; the chi square goodness of fit test; fitting a line",
    "needs_es": "Media y desviación estándar; las distribuciones de Poisson y exponencial; la prueba de bondad de ajuste ji cuadrada; ajuste de una recta",
    "why_math": "student evaluates given formulas, sums a chi square and fits a line; no calculus steps"
+  },
+  "central-limit-theorem": {
+   "min": 75,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Mean and standard deviation; normal distribution; z scores",
+   "needs_es": "Media y desviación estándar; distribución normal; puntajes z",
+   "why_math": "Plugging into given formulas, fitting lines"
+  },
+  "ci-coverage": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Normal distribution; standard error of the mean; binomial counts",
+   "needs_es": "Distribución normal; error estándar de la media; conteos binomiales",
+   "why_math": "Given error bound formulas, one line fit"
+  },
+  "derivatives-reading-graphs": {
+   "min": 80,
+   "math": "calculus",
+   "level": "intro",
+   "needs": "Derivative rules for polynomials; slope of a tangent; velocity and acceleration",
+   "needs_es": "Reglas de derivación de polinomios; pendiente de la tangente; velocidad y aceleración",
+   "why_math": "Differentiates by hand and sketches derivatives"
+  },
+  "describing-data": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Mean and median; reading histograms; square roots and ordering data",
+   "needs_es": "Media y mediana; leer histogramas; raíces cuadradas y ordenar datos",
+   "why_math": "Arithmetic summaries and one line slope"
+  },
+  "errors-and-power": {
+   "min": 80,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Hypothesis tests and p values; normal distribution; standard error",
+   "needs_es": "Pruebas de hipótesis y valores p; distribución normal; error estándar",
+   "why_math": "Plugging into z and t formulas"
+  },
+  "hearing": {
+   "min": 100,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Sound intensity and decibels; frequency; base 10 logarithms",
+   "needs_es": "Intensidad del sonido y decibeles; frecuencia; logaritmos base 10",
+   "why_math": "Logs and straight line fits"
+  },
+  "hs-energy-skate": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Kinetic and potential energy; friction; circular motion",
+   "needs_es": "Energía cinética y potencial; fricción; movimiento circular",
+   "why_math": "Algebraic energy relations, one line fit"
+  },
+  "hs-half-life": {
+   "min": 65,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Atoms and nuclei; fractions and powers of two; reading graphs",
+   "needs_es": "Átomos y núcleos; fracciones y potencias de dos; leer gráficas",
+   "why_math": "Powers of two and graph reading"
+  },
+  "hs-heat-engines": {
+   "min": 75,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Heat, work and internal energy; ideal gas law; PV diagrams",
+   "needs_es": "Calor, trabajo y energía interna; ley del gas ideal; diagramas PV",
+   "why_math": "Constant pressure areas and ratios"
+  },
+  "hs-projectiles": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Velocity and acceleration; free fall; sine and cosine",
+   "needs_es": "Velocidad y aceleración; caída libre; seno y coseno",
+   "why_math": "Given kinematic formulas, line fits"
+  },
+  "hs-series-parallel": {
+   "min": 65,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Current and voltage; Ohm's law; adding fractions",
+   "needs_es": "Corriente y voltaje; ley de Ohm; sumar fracciones",
+   "why_math": "Ohm's law and ratios"
+  },
+  "hs-simple-machines": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Force and work; friction on a ramp; sine and cosine",
+   "needs_es": "Fuerza y trabajo; fricción en un plano inclinado; seno y coseno",
+   "why_math": "Ratios of forces and distances"
+  },
+  "integrals-error-order": {
+   "min": 90,
+   "math": "calculus",
+   "level": "intro",
+   "needs": "Definite integrals; antiderivative of an exponential; natural logs; impulse",
+   "needs_es": "Integrales definidas; antiderivada de una exponencial; logaritmos naturales; impulso",
+   "why_math": "Integrates by hand, uses derivative error terms"
+  },
+  "millikan": {
+   "min": 95,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Force balance and terminal speed; electric field and charge",
+   "needs_es": "Equilibrio de fuerzas y velocidad terminal; campo eléctrico y carga",
+   "why_math": "Plugging into given formulas, line fit"
+  },
+  "nerve-signals": {
+   "min": 115,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Electric potential and capacitance; speed from distance and time; vector components",
+   "needs_es": "Potencial eléctrico y capacitancia; rapidez con distancia y tiempo; componentes vectoriales",
+   "why_math": "Logs, arctangent and line fits"
+  },
+  "one-way-anova": {
+   "min": 75,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Mean and variance; hypothesis tests and p values",
+   "needs_es": "Media y varianza; pruebas de hipótesis y valores p",
+   "why_math": "Sums of squares and line fits"
+  },
+  "osmosis": {
+   "min": 105,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Molecular motion; concentration in moles; pressure in fluids",
+   "needs_es": "Movimiento molecular; concentración en moles; presión en fluidos",
+   "why_math": "Given formulas and straight line fits"
+  },
+  "regression-fit": {
+   "min": 85,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Equation of a line; scatter plots; hypothesis tests and p values",
+   "needs_es": "Ecuación de la recta; diagramas de dispersión; pruebas de hipótesis y valores p",
+   "why_math": "Given least squares and t formulas"
+  },
+  "sampling-methods": {
+   "min": 65,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Mean and standard deviation; populations and samples",
+   "needs_es": "Media y desviación estándar; poblaciones y muestras",
+   "why_math": "Simple arithmetic and one given formula"
+  },
+  "slope-fields-cooling": {
+   "min": 85,
+   "math": "calculus",
+   "level": "intro",
+   "needs": "Derivative as a rate of change; differential equations; exponentials",
+   "needs_es": "La derivada como razón de cambio; ecuaciones diferenciales; exponenciales",
+   "why_math": "Reads and sets up differential equations"
+  },
+  "spherical-pendulum": {
+   "min": 70,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Pendulum period; circular motion; angular momentum; radians",
+   "needs_es": "Periodo del péndulo; movimiento circular; momento angular; radianes",
+   "why_math": "Given formulas and line fits"
+  },
+  "surface-tension": {
+   "min": 85,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Force balance; density and weight; cosine; reading a slope",
+   "needs_es": "Equilibrio de fuerzas; densidad y peso; coseno; leer una pendiente",
+   "why_math": "Given formula, line fits"
+  },
+  "taylor-small-angle": {
+   "min": 70,
+   "math": "calculus",
+   "level": "intro",
+   "needs": "Taylor series; radians; simple pendulum period",
+   "needs_es": "Series de Taylor; radianes; periodo del péndulo simple",
+   "why_math": "Writes series and applies remainder bound"
+  },
+  "ws-chi-square": {
+   "min": 80,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Probability and expected counts; hypothesis tests and p values",
+   "needs_es": "Probabilidad y frecuencias esperadas; pruebas de hipótesis y valores p",
+   "why_math": "Plugging into given formulas"
+  },
+  "ws-probability": {
+   "min": 85,
+   "math": "algebra",
+   "level": "intro",
+   "needs": "Counting and combinations; conditional probability; mean and standard deviation",
+   "needs_es": "Conteo y combinaciones; probabilidad condicional; media y desviación estándar",
+   "why_math": "Sums and binomial coefficients"
   }
  }
 }

@@ -24,7 +24,7 @@ VDI18N.add('en', 'notes/gas-heat-capacity', [
 "<strong>\"Every vibration and rotation counts at room temperature.\"</strong> Vibrations of N₂ and O₂ need more energy than kT supplies at {#} K, so they contribute almost nothing; that is quantum mechanics showing up in a classical looking number.",
 "Heating at constant volume: Q = nC_VΔT, W = {#}. Free piston: P stays at {#} atm, W = PΔV = nRΔT and Q = nC_PΔT with C_P = C_V + R. Every gas is ideal, and C_V is taken as constant over the range ({#} °C up to the {#} °C heater cutout).",
 "The split of each joule follows equipartition: {#}/{#} R for motion through space, R of rotation for a linear molecule ({#}/{#} R for a bent one), anything left of the measured C_V is vibration. H₂'s {#} R is a little under full rotation, so its rotation share is taken as {#} R.",
-"Rüchardt: at rest the gas is at P = P_atm + mg/A. A swing compresses the gas adiabatically, dP = −γPAx/V, so ω² = γPA²/(mV). Dry air uses γ = c_P/c_V = {#}/{#} = {#} from Table {#}. Damping has a chosen {#} s amplitude time constant; it lengthens the period by under {#}% for flasks up to {#} L.",
+"Rüchardt: at rest the gas is at P = P_atm + mg/A. A swing compresses the gas adiabatically, dP = −γPAx/V, so ω² = γPA²/(mV). Dry air uses γ = c_P/c_V = {#}/{#} = {#}, its value near room temperature. Damping has a chosen {#} s amplitude time constant; it lengthens the period by under {#}% for flasks up to {#} L.",
 "Homework: why is C_V of CO₂ ({#} R) above {#}/{#} R at room temperature? Which of its vibrations can kT = {#} × {#}⁻²¹ J excite?",
 "Pair with <strong>Gas in a Box</strong> (equipartition in two dimensions, ⟨½mv²⟩ = kT) and <strong>Heat Engine Cycles</strong> (γ in the Otto efficiency)."
 ]);

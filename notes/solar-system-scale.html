@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../demos/lib/theme.js"></script>
+<title>The Solar System to Scale: teaching notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f6f8fb; --ink: #17202b; --muted: #5a6575; --line: #d3d9e2;
+  --accent: #2b60b5; --pos: #c23f2c; --equi: #a7740b; --tag: #e9eef6;
+  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141b; --surface: #161d27; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3442;
+  --accent: #7aa7f0; --pos: #f08a77; --equi: #e0b452; --tag: #1d2633; color-scheme: dark; } }
+@media screen { :root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #161d27; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3442;
+  --accent: #7aa7f0; --pos: #f08a77; --equi: #e0b452; --tag: #1d2633; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; overflow-wrap: break-word; }   /* a long file name breaks instead of pushing a phone sideways */
+a { color: var(--accent); }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 18px; }
+.kicker { font: 600 0.78rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.meta li { background: var(--tag); border-radius: 999px; padding: 2px 10px; }
+.meta a { font-weight: 700; }
+h2 { font-size: 1.15rem; margin: 26px 0 8px; padding-top: 4px; border-top: 1px solid var(--line); }
+h2:first-of-type { border-top: 0; }
+h3 { font-size: 1rem; margin: 16px 0 4px; }
+p, ul, ol { margin: 6px 0 10px; }
+li { margin: 3px 0; }
+code { font: 0.9em var(--mono); background: var(--surface); padding: 0 4px; border-radius: 4px; }
+em.preset, .preset { font-style: normal; font-weight: 700; }
+.q { margin: 10px 0 14px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 6px 6px 0; break-inside: avoid; }
+.q > p:first-child { margin-top: 0; } .q > :last-child { margin-bottom: 0; }
+.q strong:first-child { color: var(--accent); }
+.a { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--equi); background: var(--bg); border-radius: 0 6px 6px 0; }
+.a > :first-child { margin-top: 0; } .a > :last-child { margin-bottom: 0; }
+.a .lbl { font: 700 0.75rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--equi); display: block; margin-bottom: 4px; }
+.keynote { border: 2px solid var(--pos); color: var(--pos); border-radius: 8px; padding: 6px 10px; font-weight: 700; margin: 0 0 14px; }
+footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.toc { columns: 2 260px; padding-left: 0; list-style: none; }
+.toc li { break-inside: avoid; margin: 2px 0; }
+.toc h3 { break-after: avoid; }
+.missing { color: var(--muted); }
+.print { float: right; font: inherit; font-size: 0.85rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+@media print {
+  :root { --bg: #fff; --surface: #f3f5f8; --ink: #000; --muted: #444; --line: #bbb; --tag: #eef1f5; color-scheme: light; }
+  body { font-size: 11pt; } main { max-width: none; padding: 0; }
+  .print { display: none; } a { color: inherit; text-decoration: none; }
+  h2 { break-after: avoid; } .q { break-inside: avoid; }
+  @page { margin: 16mm 16mm 18mm; }
+}
+@media (max-width: 480px) { main { padding: 18px 16px 40px; } h1 { font-size: 1.5rem; } }
+</style>
+<link rel="stylesheet" id="vd-paper" href="../demos/lib/paper.css">
+</head>
+<body class="notes">
+<header class="top" aria-label="Site"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-30 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(30 16 16)"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>Virtual Physics Demos</a><nav class="tabs" aria-label="Library"><a class="tab" href="../index.html#topics">Demos</a><a class="tab" href="../openstax.html">OpenStax</a><a class="tab" href="index.html" aria-current="page">Notes</a></nav><span class="hfind"></span><span data-vd-theme></span><a class="courses" href="../courses.html"><b>For a class</b> Courses</a></header>
+<main>
+<header><button class="print" type="button" onclick="print()">Print</button><p class="kicker">Teaching notes · Virtual Physics Demos</p><h1>The Solar System to Scale</h1><ul class="meta"><li><a href="../demos/solar-system-scale.html">Open the demo</a></li><li>Intro astronomy (majors and non majors); intro mechanics (Kepler&#x27;s third law)</li><li>20 to 30 minutes, lecture demonstration</li></ul></header><h2>What students should come away with</h2>
+<ul>
+<li>The planets are very far apart compared with their sizes. At true size even the Sun is a tiny speck on a picture of the inner solar system.</li>
+<li>Distances grow quickly going out: Earth is at 1 AU, Jupiter at 5.2 AU, Neptune at 30 AU. Sunlight takes about 8 minutes to reach Earth and about 4 hours to reach Neptune.</li>
+<li>The planets' orbits lie close to one plane, left over from the disk they formed in. Pluto and many Kuiper belt objects are tilted much more.</li>
+<li>Farther planets move more slowly and have longer periods, roughly P² = a³ with P in years and a in AU.</li>
+<li>Small bodies are sorted by resonances with the giant planets: the Kirkwood gaps, the Trojans, the Hildas and the plutinos.</li>
+</ul>
+<h2>Before class</h2>
+<p>Nothing to install. This is a lecture demo with no worksheet. <strong>Projector</strong> enlarges the labels, and <strong>Fullscreen</strong> (or the F key) fills the screen. The page opens on <strong>The whole solar system</strong> with today's date and is paused. Drag to turn the view, scroll or pinch to zoom, and double click to return to a standard viewing angle. With the picture in focus, the comma and period keys turn it and the minus and equals keys zoom. <strong>Reset</strong> returns the date to today and pauses. The belts are simulated samples, so say so to the class.</p>
+<h2>Running it in class</h2>
+<ol>
+<li><strong>First look.</strong> On <strong>The whole solar system</strong>, press <strong>Play</strong> (1 year a second). Earth goes round once a second while Neptune hardly moves. Ask why.</li>
+<li><strong>How flat?</strong> Press <strong>Edge on: nearly flat</strong>. The planets' orbits collapse almost to a line, while the belts show some thickness and Pluto's orbit stands out. Ask Q4.</li>
+<li><strong>Inner planets.</strong> Press <strong>Inner planets and the asteroid belt</strong> and <strong>Play</strong> (1 month a second). Point out the gaps in the belt (Q5). Check or clear <strong>Asteroid belt</strong> to separate it from the planets.</li>
+<li><strong>Outer planets.</strong> Press <strong>Outer planets</strong> (10 years a second) and ask students to rank the periods before opening <strong>The planets</strong> in the <strong>Lab</strong> fold (Q3).</li>
+<li><strong>Turn with a planet.</strong> Press <strong>Trojans and Hildas, turning with Jupiter</strong>. Jupiter stands almost still, the Trojans stay about 60° ahead and behind, and the Hildas make a triangle. Then <strong>Plutinos, turning with Neptune</strong> (Q6). The <strong>Turn with</strong> menu does the same from any view: choose <strong>Nothing: the stars stay fixed</strong> to go back.</li>
+<li><strong>Past Neptune.</strong> Press <strong>Kuiper belt and Pluto</strong>. Turn the view to show how Pluto's tilted orbit passes inside Neptune's distance.</li>
+<li><strong>True sizes.</strong> Press <strong>True sizes: mostly empty space</strong>, then switch between <strong>Enlarged sizes</strong> and <strong>True sizes</strong>. The orbits do not change; only the drawn bodies do. Ask Q1 first.</li>
+<li><strong>Earth.</strong> Press <strong>Earth at true size</strong>, then zoom out slowly. Earth shrinks to a dot long before the Sun comes into view. Use <strong>Center on</strong> to follow any planet; the readouts then give its distance from the Sun and <strong>Sunlight takes</strong> (Q2).</li>
+</ol>
+<p>Note that the speed menu reaches 100 years a second. The planet positions are fitted for 1800 to 2050, so dates far outside that range are only a rough picture.</p>
+<h2>Questions</h2>
+<div class="q"><p><strong>Q1.</strong> Make a model in which the Sun is a ball 1.39 m across (a scale of 1 to 1,000,000,000). How big is Earth and how far away is it? How far is Neptune?</p></div>
+
+<div class="q"><p><strong>Q2.</strong> How long does sunlight take to reach Earth? Neptune? What does this mean for sending a radio command to a spacecraft at Neptune?</p></div>
+
+<div class="q"><p><strong>Q3.</strong> Neptune is 30.07 AU from the Sun. Use Kepler's third law to find its period in years. How many times does Earth go round in that time?</p></div>
+
+<div class="q"><p><strong>Q4.</strong> Pluto's orbit is tilted 17° and has a semimajor axis of 39.48 AU. Roughly how far above or below the plane of Earth's orbit can it get? Why are the planets' orbits so nearly in one plane?</p></div>
+
+<div class="q"><p><strong>Q5.</strong> An asteroid that goes round the Sun exactly 3 times for every one orbit of Jupiter feels the same tugs again and again. Jupiter is at 5.20 AU. At what distance from the Sun is this 3:1 gap?</p></div>
+
+<div class="q"><p><strong>Q6.</strong> Pluto's orbit comes closer to the Sun than Neptune's does. Why do the two not collide?</p></div>
+<h2>Common misconceptions</h2>
+<ul>
+<li><strong>"The asteroid belt is a crowded field that a spacecraft must dodge."</strong> The dots are drawn far larger than any asteroid, while the real bodies are separated by vast stretches of empty space. Spacecraft cross the belt without steering around asteroids.</li>
+<li><strong>"The pictures of the solar system in books are to scale."</strong> Books cannot show true sizes and true distances together. Even this demo enlarges the bodies unless <strong>True sizes</strong> is chosen, and the enlarged sizes are not in proportion to one another: Jupiter is really 11 times Earth's diameter but is drawn only about twice as wide.</li>
+<li><strong>"The Kuiper belt is just a second asteroid belt."</strong> It lies far beyond Neptune and its bodies are mostly icy.</li>
+<li><strong>"Pluto's orbit crosses Neptune's, so they must meet someday."</strong> Pluto goes round twice while Neptune goes round three times, and this resonance keeps them apart. The orbits are also tilted, so they do not actually intersect.</li>
+<li><strong>"The planets are in a line, or evenly spaced."</strong> The spacing widens going outward, and they are rarely near one line.</li>
+</ul>
+<h2>How the demo works</h2>
+<ul>
+<li>Each planet and Pluto moves on a Kepler ellipse using JPL's approximate Keplerian elements (E. M. Standish, Table 1, valid 1800 to 2050), including their slow changes, in the ecliptic of J2000. Earth is the Earth and Moon barycenter. Positions are good to a fraction of a degree within that range.</li>
+<li>Radii are equatorial radii from the NASA planetary fact sheets, and the Sun's is the IAU 2015 nominal value. Saturn's ring is drawn from 1.24 to 2.27 Saturn radii, tilted to the IAU direction of Saturn's pole. No moons are shown.</li>
+<li>The small bodies are 6,450 simulated points, drawn at random to match the spread of real distances, eccentricities and tilts: 3,000 main belt asteroids with the Kirkwood gaps, 700 Trojans, 350 Hildas, and 2,400 Kuiper belt and scattered disk objects. The numbers show each group and are not in proportion to the real populations.</li>
+<li>Each small body follows a fixed Kepler orbit. The planets' pulls are left out, apart from where the resonant groups were placed. The Trojans' slow swing about their points (about 150 years) is left out.</li>
+<li>The background stars are random dots, not a star chart.</li>
+<li>Scale: the bar at the lower left is correct at the center of the view. The picture is a perspective view, so nearer things look larger.</li>
+</ul><footer>Part of <a href="index.html">the teaching notes</a> for <a href="../index.html">Virtual Physics Demos</a>. © 2026 Steven Anderson. All rights reserved; see the <a href="../LICENSE.html">terms of use</a>.</footer>
+</main>
+</body>
+</html>

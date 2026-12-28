@@ -2911,7 +2911,7 @@ table.rows button:hover { color: var(--pos); }
     lines.filter((l) => l[0] === '#').forEach((l) => { const c = cells(l.replace(/^#\s*/, '')); if (c.length > 1) meta[c[0]] = c[1]; });
     const hand = { v: 1, demo: 'fluids', series: wsSeries, sent: new Date().toISOString(), columns: cells(data[0]), rows: data.slice(1).map(cells), meta,
       note: 'Simulated data from the Fluids demo.', csv: txt, csvName: 'fluids-readings.csv' };
-    try { localStorage.setItem('vd-handoff:fluids', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:fluids', JSON.stringify(hand)); }
     catch (_) { fallback(); capStat('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     capStat(`${n} reading${n === 1 ? '' : 's'} sent to the worksheet. `);

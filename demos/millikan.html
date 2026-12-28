@@ -638,7 +638,7 @@
     lines.filter((l) => l[0] === '#').forEach((l) => { const c = l.replace(/^#\s*/, '').split(','); if (c.length > 1) meta[c[0]] = c[1]; });
     const hand = { v: 1, demo: 'millikan', sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta,
       note: `Simulated drops from the Millikan Oil Drop demo, air at ${f(S.T, 1)} °C and ${f(S.p, 1)} kPa${S.blind ? ', Blind on' : ''}. Mean times; r and |q| as the readings table works them out.`, csv: txt, csvName: `${slug}-readings.csv` };
-    try { localStorage.setItem('vd-handoff:' + slug, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + slug, JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       recSay('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

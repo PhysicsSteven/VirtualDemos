@@ -844,6 +844,12 @@ VDI18N.add('es', 'common', {
   "Descargarlas como CSV",
 "Not now":
   "Ahora no",
+"Earlier readings, not yet in your table: ":
+  "Lecturas anteriores que aún no están en tu tabla: ",
+"Discard":
+  "Descartar",
+"Discard these readings? They cannot be brought back.":
+  "¿Descartar estas lecturas? No se podrán recuperar.",
 "Your work from Nov {#}, {#}, {#}:{#} AM is back.":
   "Tu trabajo del Nov {#}, {#}, {#}:{#} AM se recuperó.",
 "<strong>New readings from the Circuits demo: </strong>{#} rows, sent Nov {#}, {#}, {#}:{#} AM.":

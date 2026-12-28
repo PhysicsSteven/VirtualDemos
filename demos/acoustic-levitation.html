@@ -1462,7 +1462,7 @@ table.traps tr.held td { color: var(--accent); font-weight: 600; }
     const data = txt.trim().split('\n').filter((l) => l[0] !== '#');
     const hand = { v: 1, demo: 'acoustic-levitation', series: wsSeries, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta: {},
       note: 'Computed values from the Acoustic Levitation demo (40 kHz, 20 °C).', csv: txt, csvName: 'levitation-readings.csv' };
-    try { localStorage.setItem('vd-handoff:acoustic-levitation', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:acoustic-levitation', JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

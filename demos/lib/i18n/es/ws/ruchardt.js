@@ -22,8 +22,8 @@ VDI18N.add('es', 'ws/ruchardt', {
   "Una oscilación es demasiado rápida para que fluya el calor, así que el gas se comprime y se expande adiabáticamente. La fricción y las fugas de calor hacen que la oscilación se apague con una constante de tiempo de {#} s (un valor elegido); esto alarga el periodo menos de {#}% para matraces de hasta {#} L.",
 "A photogate at the ball’s rest position times each full swing, as the time between two downward passes. The ball’s swing is drawn {#} times larger than life.":
   "Una fotocompuerta en la posición de reposo de la esfera mide el tiempo de cada oscilación completa, como el tiempo entre dos pasos hacia abajo. La oscilación de la esfera se dibuja {#} veces más grande que en la realidad.",
-"Dry air uses \\(\\gamma = c_P/c_V = 1015/721\\) from the textbook’s Table {#}; the other gases use \\(C_V\\) from Table {#}.":
-  "El aire seco usa \\(\\gamma = c_P/c_V = 1015/721\\) de la Tabla {#} del libro; los otros gases usan \\(C_V\\) de la Tabla {#}.",
+"Dry air uses \\(\\gamma = c_P/c_V = 1005/718 = 1.400\\), its value near room temperature; the other gases use \\(C_V\\) from the textbook’s Table {#}.":
+  "El aire seco usa \\(\\gamma = c_P/c_V = 1005/718 = 1.400\\), su valor cerca de la temperatura ambiente; los otros gases usan \\(C_V\\) de la Tabla {#} del libro.",
 "Record reading stores the gas, the flask volume, the ball’s mass, the tube’s diameter, the gas pressure and the period of the last swing. It needs at least one full swing timed. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.":
   "Registrar lectura guarda el gas, el volumen del matraz, la masa de la esfera, el diámetro del tubo, la presión del gas y el periodo de la última oscilación. Necesita al menos una oscilación completa cronometrada. Exportar a la hoja envía las lecturas a la tabla de Datos de abajo; Borrar empieza una nueva serie, que va a una nueva copia de la tabla.",
 "Blind hides \\(\\gamma\\) and the predicted period.":

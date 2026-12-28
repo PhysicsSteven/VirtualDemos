@@ -1452,7 +1452,7 @@ table.rows button { font: inherit; font-size: 0.8rem; background: none; border: 
     const hand = { v: 1, demo: 'resonators', series: wsSeries, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta,
       note: `Simulated readings from the Resonators demo (reading seed ${S.seed}${same ? `, ${r0.tc.toFixed(1)} °C, tube inner diameter ${(r0.dia * 100).toFixed(1)} cm` : ''}).`,
       csv: txt, csvName: `resonance-tube-seed${S.seed}.csv` };
-    try { localStorage.setItem('vd-handoff:resonators', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:resonators', JSON.stringify(hand)); }
     catch (_) { download(hand.csvName, txt); capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     capStatus(`${hand.rows.length} reading${hand.rows.length === 1 ? '' : 's'} sent to the worksheet. `);
     const a = document.createElement('a'); a.href = '../curriculum/labs/students/resonators.html'; a.target = 'resonators-worksheet'; a.textContent = 'Open the worksheet';

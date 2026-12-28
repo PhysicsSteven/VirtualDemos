@@ -1959,8 +1959,8 @@
      "setup": "set=selGasR~air!sV~10!labBlind~0!g%3AviewSeg~ru!g%3Apresets~ruchardt",
      "do": "<b>Rüchardt's ball</b>: a 16.60 g steel ball in a tube on a 10 L flask of air. Press <b>Drop the ball</b> and read <b>Period of the last swing</b>. Predict the period for twice the gas, then set <b>Flask volume V</b> to 20 L and drop it again.",
      "do_es": "<b>Esfera de Rüchardt</b>: una esfera de acero de 16.60 g en un tubo sobre un matraz de 10 L de aire. Presiona <b>Soltar la esfera</b> y lee el <b>Periodo de la última oscilación</b>. Predice el periodo con el doble de gas, luego pon el <b>Volumen del matraz V</b> en 20 L y suéltala otra vez.",
-     "see": "1.062 s, then 1.503 s: √2 times as long. The trapped air is a spring, and twice the gas is half as stiff, since the same push of the ball squeezes it by half the fraction: T = 2π√(mV/γPA²). The squeeze is too fast for heat to flow, so the spring is stiffer by γ = 1.41 for air.",
-     "see_es": "1.062 s y luego 1.503 s: √2 veces más. El aire atrapado es un resorte, y el doble de gas es la mitad de rígido, porque el mismo empujón de la esfera lo comprime la mitad en proporción: T = 2π√(mV/γPA²). La compresión es demasiado rápida para que fluya calor, así que el resorte es más rígido por γ = 1.41 para el aire."
+     "see": "1.065 s, then 1.507 s: √2 times as long. The trapped air is a spring, and twice the gas is half as stiff, since the same push of the ball squeezes it by half the fraction: T = 2π√(mV/γPA²). The squeeze is too fast for heat to flow, so the spring is stiffer by γ = 1.40 for air.",
+     "see_es": "1.065 s y luego 1.507 s: √2 veces más. El aire atrapado es un resorte, y el doble de gas es la mitad de rígido, porque el mismo empujón de la esfera lo comprime la mitad en proporción: T = 2π√(mV/γPA²). La compresión es demasiado rápida para que fluya calor, así que el resorte es más rígido por γ = 1.40 para el aire."
     },
     {
      "setup": "set=sBond~0.11!labBlind~0!g%3AviewSeg~mol!g%3Apresets~molNoSpin",

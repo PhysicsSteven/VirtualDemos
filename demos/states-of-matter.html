@@ -1480,7 +1480,7 @@ table.rows td input { width: 7ch; font: inherit; font-family: var(--font-mono); 
     const lines = txt.trim().split('\n').filter((l) => l[0] !== '#'), split = (l) => l.split(',');
     if (!S.series[v]) S.series[v] = Date.now();
     const sheet = SHEET[v], hand = { v: 1, demo: 'states-of-matter', series: S.series[v], sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split), note, csv: txt, csvName: `${sheet}-readings.csv` };
-    try { localStorage.setItem(`vd-handoff:${sheet}`, JSON.stringify(hand)); }
+    try { VD.handoff(`vd-handoff:${sheet}`, JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

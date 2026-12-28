@@ -5736,7 +5736,7 @@ select.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
       note: 'Simulated data from the Circuits demo' + (meta.setup ? ', ' + meta.setup : '') + (meta['circuit at export'] ? ': ' + meta['circuit at export'] : '') + '.', csv: txt, csvName: opt.csvName || 'circuits-ac-readings.csv' };
     if (opt.shape) opt.shape(hand, heads);
     const say = (t) => { st.hidden = false; st.textContent = t; };
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     say(`${n} reading${n === 1 ? '' : 's'} sent to ${opt.wsName ? 'the ' + opt.wsName + ' worksheet' : 'the worksheet'}. `);

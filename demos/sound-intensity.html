@@ -368,7 +368,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (!S.series) S.series = Date.now();
     const hand = { v: 1, demo: 'sound-intensity', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split),
       note: 'Simulated data from the Sound Intensity and Decibels demo.', csv: txt, csvName: 'sound-intensity-readings.csv' };
-    try { localStorage.setItem('vd-handoff:sound-intensity', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:sound-intensity', JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = 'sound-intensity-readings.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

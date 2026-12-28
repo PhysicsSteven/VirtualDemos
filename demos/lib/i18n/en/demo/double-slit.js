@@ -151,5 +151,8 @@ VDI18N.add('en', 'demo/double-slit', [
 "Top view (slits enlarged)",
 "The apparatus is seen from above.",
 "Stream",
-"The stream is paused."
+"The stream is paused.",
+"none: both slits are closed",
+"none: only slit {#} is open",
+"none: the detector records the slit"
 ]);

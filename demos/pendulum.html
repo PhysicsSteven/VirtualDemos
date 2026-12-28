@@ -493,7 +493,7 @@ q('.vd-clear').addEventListener('click',function(){rows=[];series=Date.now();ren
 q('table').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);render();}});
 q('.vd-export').addEventListener('click',function(){if(!rows.length){say('No readings to export.');return;}var slug=typeof window.vdWorksheet==='function'?window.vdWorksheet():ws,txt=csv(),name=slug+'-readings.csv',c=cols();
 var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['row'].concat(c),rows:rows.map(function(r,i){return[String(i+1)].concat(c.map(function(k){return r[k]==null?'':String(r[k]);}));}),note:'Simulated data from the '+title+' demo.',csv:txt,csvName:name};
-try{localStorage.setItem('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
+try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
 say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
@@ -1207,7 +1207,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (!S.series) S.series = Date.now(); /* a new series after each Clear, so the worksheet starts a new copy of its table */
       const hand = { v: 1, demo: 'pendulum', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split),
         note: `Simulated data from the Pendulums demo (gravity ${g}).`, csv: txt, csvName: 'pendulum-readings.csv' };
-      try { localStorage.setItem('vd-handoff:pendulum', JSON.stringify(hand)); }
+      try { VD.handoff('vd-handoff:pendulum', JSON.stringify(hand)); }
       catch (_) {
         try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = 'pendulum-readings.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
         capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;
@@ -2971,7 +2971,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (!S.rows.length) { say('No readings to export.'); return; }
       const slug = VD.ws('spherical-pendulum'), txt = csv(), lines = txt.trim().split('\n').filter((l) => l[0] !== '#'), cells = (l) => l.split(',');
       const hand = { v: 1, demo: 'pendulum', series: S.series || Date.now(), sent: new Date().toISOString(), columns: cells(lines[0]), rows: lines.slice(1).map(cells), note: 'Simulated data from the Pendulums demo (Spherical pendulum).', csv: txt, csvName: 'spherical-pendulum-readings.csv' };
-      try { localStorage.setItem('vd-handoff:' + slug, JSON.stringify(hand)); }
+      try { VD.handoff('vd-handoff:' + slug, JSON.stringify(hand)); }
       catch (_) { try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (__) {} say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
       say(`${S.rows.length} reading${S.rows.length === 1 ? '' : 's'} sent to the worksheet. `);
       const a = document.createElement('a'); a.href = '../curriculum/labs/students/' + slug + '.html'; a.target = slug + '-worksheet'; a.textContent = 'Open the worksheet'; a.style.color = 'var(--accent)'; $('spStatus').appendChild(a);

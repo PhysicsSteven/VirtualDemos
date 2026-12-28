@@ -1,6 +1,6 @@
 // How this works: Rüchardt's Ball (Worksheet 2 of gas-heat-capacity). The first reading of the data table: dry air, a 2 L flask.
-// Expected: P = P_atm + mg/A = 101325 + 0.01660 × 9.81 / (π × 0.01600²/4) = 102 134.9 Pa; γ = 1015/721 = 1.40777;
-// T = 2π√(mV/(γPA²)) = 0.47486 s, and the 6 s damping time makes the timed swing 2π/√(ω² − 1/τ²) = 0.47490 s, shown as 0.4749 s.
+// Expected: P = P_atm + mg/A = 101325 + 0.01660 × 9.81 / (π × 0.01600²/4) = 102 134.9 Pa; γ = 1005/718 = 1.39972 (1015/721 before 2026-12-28);
+// T = 2π√(mV/(γPA²)) = 0.47622 s, and the 6 s damping time makes the timed swing 2π/√(ω² − 1/τ²) = 0.47626 s, shown as 0.4763 s.
 // Records gas-heat-capacity.html.
 require('./lib.cjs')({ demo: 'gas-heat-capacity', title: "Rüchardt's Ball" }, async (r) => {
   const { state, p, W } = r;

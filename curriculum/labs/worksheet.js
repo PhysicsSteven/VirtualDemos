@@ -2766,22 +2766,42 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   const handBox = el('div', { class: 'ws ws-hand ws-noprint tex2jax_ignore', role: 'status', hidden: true, 'data-i18n-skip': SKIP });
   if (dT) dT.first.parentNode.insertBefore(handBox, dT.first);
   let handHidden = null;
-  function readHand() { try { const h = JSON.parse(localStorage.getItem(HKEY) || 'null'); return h && h.sent && Array.isArray(h.rows) && Array.isArray(h.columns) ? h : null; } catch (_) { return null; } }
+  const okHand = (h) => !!(h && h.sent && Array.isArray(h.rows) && Array.isArray(h.columns));
+  function readHand() { try { const h = JSON.parse(localStorage.getItem(HKEY) || 'null'); return okHand(h) ? h : null; } catch (_) { return null; } }
+  /* Series a demo sent before this page took the one before them (VD.handoff in demos/lib/vd.js keeps the last 5): offered below
+     the newest, each to put in the table or discard, so no export is lost (GPT review VD0-D02, 2026-12-28). */
+  const WKEY = 'vd-handoff-waiting:' + SLUG;
+  function readWaiting() { try { const w = JSON.parse(localStorage.getItem(WKEY) || '[]'); return Array.isArray(w) ? w.filter(okHand) : []; } catch (_) { return []; } }
+  function dropWaiting(h) { try { const w = readWaiting().filter((x) => x.sent !== h.sent); if (w.length) localStorage.setItem(WKEY, JSON.stringify(w)); else localStorage.removeItem(WKEY); } catch (_) {} }
+  const sentWhen = (h) => { const t = new Date(h.sent).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), n = h.rows.length;
+    return n === 1 ? VDI18N.t('1 row, sent {when}.', { when: t }) : VDI18N.t('{n} rows, sent {when}.', { n, when: t }); };
+  const handTarget = (h) => route(h).T.runs.find((R) => R.source === h.demo + ':' + (h.series || ''));
   function checkHand() {
     if (!dT) return;
-    const h = readHand();
-    if (!h || h.sent === received || h.sent === handHidden) { handBox.hidden = true; return; }
-    const t = new Date(h.sent).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), n = h.rows.length;
-    const src = h.demo + ':' + (h.series || ''), target = route(h).T.runs.find((R) => R.source === src);
     handBox.innerHTML = '';
+    const h = readHand(), fresh = h && h.sent !== received && h.sent !== handHidden;
+    const waiting = readWaiting().filter((x) => x.sent !== received && (!h || x.sent !== h.sent)).reverse();
+    if (!fresh && !waiting.length) { handBox.hidden = true; return; }
+    if (fresh) showFresh(h);
+    waiting.forEach((w) => {
+      const target = handTarget(w);
+      handBox.appendChild(el('p', { class: 'ws-hand-old' }, [el('strong', { text: VDI18N.t('Earlier readings, not yet in your table: ') }), sentWhen(w)]));
+      handBox.appendChild(el('div', { class: 'ws-btns' }, [
+        el('button', { type: 'button', class: 'ws-btn', text: target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(w, true) } }),
+        el('button', { type: 'button', class: 'ws-btn', text: VDI18N.t('Download them as CSV'), on: { click: () => download(w.csvName || SLUG + '-readings.csv', w.csv || '', 'text/csv') } }),
+        el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Discard'), on: { click: () => { if (confirm(VDI18N.t('Discard these readings? They cannot be brought back.'))) { dropWaiting(w); checkHand(); } } } })]));
+    });
+    handBox.hidden = false;
+  }
+  function showFresh(h) {
+    const src = h.demo + ':' + (h.series || ''), target = route(h).T.runs.find((R) => R.source === src);
     handBox.appendChild(el('p', {}, [el('strong', { text: /^The /.test(MAP.demo) ? VDI18N.t('New readings from {demo} demo: ', { demo: VDI18N.t(MAP.demo) }) : VDI18N.t('New readings from the {demo} demo: ', { demo: VDI18N.t(MAP.demo) }) }),
-      n === 1 ? VDI18N.t('1 row, sent {when}.', { when: t }) : VDI18N.t('{n} rows, sent {when}.', { n, when: t })]));
+      sentWhen(h)]));
     handBox.appendChild(el('div', { class: 'ws-btns' }, [
       el('button', { type: 'button', class: 'ws-btn ws-main', text: target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(h) } }),
       el('button', { type: 'button', class: 'ws-btn', text: VDI18N.t('Download them as CSV'), on: { click: () => download(h.csvName || SLUG + '-readings.csv', h.csv || '', 'text/csv') } }),
-      el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Not now'), on: { click: () => { handHidden = h.sent; handBox.hidden = true; } } })]));
+      el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Not now'), on: { click: () => { handHidden = h.sent; checkHand(); } } })]));
     if (target) handBox.appendChild(el('p', { class: 'ws-note', text: target.label ? VDI18N.t("Updating replaces the demo's columns in copy {n} with these readings; your other columns and notes stay.", { n: route(h).T.runs.indexOf(target) + 1 }) : VDI18N.t("Updating replaces the demo's columns in the table with these readings; your other columns and notes stay.") }));
-    handBox.hidden = false;
   }
   /* The demo sends every reading of its current series (it starts a new series at Clear), so a later export of the same series
      replaces the earlier one in the same table instead of adding duplicates, and a new series goes into a new copy of the table. */
@@ -2792,7 +2812,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     const a = (MAP.alt || []).find((x) => tables[x.table] && x.when(recs, h.meta || {}));
     return a ? { T: tables[a.table], cols: a.cols } : { T: dT, cols: MAP.cols };
   }
-  function takeHand(h) {
+  function takeHand(h, old) {
     const src = h.demo + ':' + (h.series || '');
     const meta = h.meta || {}, { T: dT, cols } = route(h);
     const get = cols.map((m) => (m == null ? null : typeof m === 'function' ? m : m[0] === '#' ? () => meta[m.slice(1)] : (r) => r[m]));
@@ -2811,11 +2831,12 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     });
     for (let i = h.rows.length; i < R.rows.length; i++) get.forEach((g, c) => { if (g && R.rows[i].cells[c]) R.rows[i].cells[c].wsSet(''); });
     if (h.note && R.notes.value.indexOf(h.note) < 0) R.notes.wsSet(R.notes.value ? R.notes.value + '\n' + h.note : h.note);
-    received = h.sent; handBox.hidden = true; save(); replot(); progress(); checks();
+    if (old) dropWaiting(h); else received = h.sent;
+    checkHand(); save(); replot(); progress(); checks();
     setStatus(/^The /.test(MAP.demo) ? VDI18N.t('{n} readings from {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }) : VDI18N.t('{n} readings from the {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }));
     (R.wrap || R.table).scrollIntoView({ block: 'nearest' });
   }
-  window.addEventListener('storage', (e) => { if (e.key === HKEY) checkHand(); });
+  window.addEventListener('storage', (e) => { if (e.key === HKEY || e.key === WKEY) checkHand(); });
 
   /* ---------- start ---------- */
   let stored = null;

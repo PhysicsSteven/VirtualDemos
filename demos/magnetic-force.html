@@ -3203,7 +3203,7 @@ details.hall[open] > summary { margin-bottom: 8px; }
       note: 'Simulated data from the Charges in Magnetic Fields demo.', csv: txt, csvName: opt.csvName || 'magnetic-force-readings.csv' };
     if (opt.shape) opt.shape(hand, heads);
     const say = (t) => { st.hidden = false; st.textContent = t; };
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     say(`${n} reading${n === 1 ? '' : 's'} sent to ${opt.wsName ? 'the ' + opt.wsName + ' worksheet' : 'the worksheet'}. `);

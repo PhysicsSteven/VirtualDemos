@@ -1470,7 +1470,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       note: 'Simulated data from the Faraday\'s Law demo. Values to 6 significant figures; EMF and current are averages over the interval ending at t' + (meta.setup ? '. Setup at export: ' + meta.setup.replace(/ at export$/, '') : '') + '.', csv: txt, csvName: opt.csvName || 'faraday-notebook.csv' };
     if (opt.shape) opt.shape(hand, heads);
     const say = (t) => { st.hidden = false; st.textContent = t; };
-    try { localStorage.setItem('vd-handoff:' + ws, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + ws, JSON.stringify(hand)); }
     catch (_) { fallback(); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length;
     say(`${n} reading${n === 1 ? '' : 's'} sent to ${opt.wsName ? 'the ' + opt.wsName + ' worksheet' : 'the worksheet'}. `);

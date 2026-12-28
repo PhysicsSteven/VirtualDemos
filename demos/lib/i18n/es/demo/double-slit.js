@@ -307,5 +307,11 @@ VDI18N.add('es', 'demo/double-slit', {
 "Close":
   "Cerrar",
 "Source: click, or press Enter, to type a value":
-  "Fuente: haz clic, o pulsa Enter, para escribir un valor"
+  "Fuente: haz clic, o pulsa Enter, para escribir un valor",
+"none: both slits are closed":
+  "ninguna: las dos rendijas están cerradas",
+"none: only slit {#} is open":
+  "ninguna: solo la rendija {#} está abierta",
+"none: the detector records the slit":
+  "ninguna: el detector registra la rendija"
 });

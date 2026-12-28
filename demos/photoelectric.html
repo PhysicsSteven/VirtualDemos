@@ -1035,7 +1035,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const data = points.map((p, i) => [String(i + 1), String(p.lam), (p.f * 1e14).toExponential(6), p.k.toFixed(2), p.metal, String(p.pow), p.I.toFixed(2)]);
     const txt = ['# Photoelectric Effect virtual apparatus: recorded stopping voltages (simulated data)', columns.join(',')].concat(data.map((r) => r.join(','))).join('\n') + '\n';
     const hand = { v: 1, demo: 'photoelectric', series: wsSeries, sent: new Date().toISOString(), columns, rows: data, note: 'Simulated data from the Photoelectric Effect demo.', csv: txt, csvName: 'photoelectric-stopping-voltages.csv' };
-    try { localStorage.setItem('vd-handoff:photoelectric', JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:photoelectric', JSON.stringify(hand)); }
     catch (_) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove();
       $('recMsg').textContent = 'This browser blocks storage, so the points were saved as a CSV file instead.'; return; }
     $('recMsg').textContent = `${points.length} point${points.length === 1 ? '' : 's'} sent to the worksheet. `;

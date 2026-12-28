@@ -913,7 +913,7 @@ table.mat td.num { font-family: var(--font-mono); text-align: right; }
     if (kind === 'decay' && !S.seriesD) S.seriesD = Date.now(); if (kind === 'level' && !S.seriesL) S.seriesL = Date.now();
     const hand = { v: 1, demo: 'room-acoustics', series: kind === 'decay' ? S.seriesD : S.seriesL, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split),
       note: `Simulated data from the Room Acoustics demo (${kind === 'decay' ? 'reverberation times' : 'level against distance'}).`, csv: txt, csvName: name };
-    try { localStorage.setItem('vd-handoff:' + slug, JSON.stringify(hand)); }
+    try { VD.handoff('vd-handoff:' + slug, JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
       capStatus('This browser blocks storage, so the readings were saved as a CSV file instead.'); return;

@@ -11,7 +11,7 @@ VDI18N.add('en', 'ws/ruchardt', [
 "At rest the gas is at the atmosphere’s pressure ({#} kPa) plus the ball’s weight on the tube’s cross section.",
 "A swing is too quick for heat to flow, so the gas is squeezed and stretched adiabatically. Friction and heat leaks make the swing die away with a time constant of {#} s (a chosen value); this lengthens the period by less than {#}% for flasks up to {#} L.",
 "A photogate at the ball’s rest position times each full swing, as the time between two downward passes. The ball’s swing is drawn {#} times larger than life.",
-"Dry air uses \\(\\gamma = c_P/c_V = 1015/721\\) from the textbook’s Table {#}; the other gases use \\(C_V\\) from Table {#}.",
+"Dry air uses \\(\\gamma = c_P/c_V = 1005/718 = 1.400\\), its value near room temperature; the other gases use \\(C_V\\) from the textbook’s Table {#}.",
 "Record reading stores the gas, the flask volume, the ball’s mass, the tube’s diameter, the gas pressure and the period of the last swing. It needs at least one full swing timed. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.",
 "Blind hides \\(\\gamma\\) and the predicted period.",
 "Find the ratio of heat capacities \\(\\gamma = C_P/C_V\\) for air and other gases from the period of a ball bouncing on a cushion of gas.",

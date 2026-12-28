@@ -302,7 +302,7 @@ q('.vd-clear').addEventListener('click',function(){rows=[];series=Date.now();ren
 q('table').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);render();}});
 q('.vd-export').addEventListener('click',function(){if(!rows.length){say('No readings to export.');return;}var slug=typeof window.vdWorksheet==='function'?window.vdWorksheet():ws,txt=csv(),name=slug+'-readings.csv',c=cols();
 var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['row'].concat(c),rows:rows.map(function(r,i){return[String(i+1)].concat(c.map(function(k){return r[k]==null?'':String(r[k]);}));}),note:'Simulated data from the '+title+' demo.',csv:txt,csvName:name};
-try{localStorage.setItem('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
+try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
 say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
@@ -1407,7 +1407,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       fh = `<div><dt>Distance d</dt><dd>${fmtCm(d)}</dd></div><div><dt>I₁ I₂</dt><dd>${sgn(a.I * b.I)}${Math.abs(a.I * b.I).toFixed(2)} A²</dd></div>
         <div class="wide big"><dt>F/L = μ₀I₁I₂/(2πd), on each wire</dt><dd>${f ? fmtF(Math.abs(f)) : '0 N/m'} <span class="ok">${f > 0 ? 'attract' : f < 0 ? 'repel' : 'no force'}</span></dd></div>`;
     } else if (ws.length > 2) {
-      fh = ws.map((w, j) => { const f = wireForce(ws, j), m = Math.hypot(f[0], f[1]); return `<div><dt>Net on wire ${j + 1}</dt><dd>${fmtF(m)} <span class="ok">${m ? Math.round(angDeg(f[0], f[1])) + '°' : ''}</span></dd></div>`; }).join('');
+      /* a net force a billion times smaller than the pair forces on the wire is rounding left over from a cancellation: show it as 0
+         with no direction (GPT review VD0-D06, 2026-12-28) */
+      const pairSum = (j) => ws.reduce((t, w, k) => (k === j ? t : t + Math.abs(pairForce(ws[j].I, w.I, Math.hypot(w.x - ws[j].x, w.y - ws[j].y) || Infinity))), 0);
+      fh = ws.map((w, j) => { const f = wireForce(ws, j), m0 = Math.hypot(f[0], f[1]), m = m0 < 1e-9 * pairSum(j) ? 0 : m0; return `<div><dt>Net on wire ${j + 1}</dt><dd>${fmtF(m)} <span class="ok">${m ? Math.round(angDeg(f[0], f[1])) + '°' : ''}</span></dd></div>`; }).join('');
     } else fh = '<div class="wide"><dt>One wire</dt><dd class="note">Add a second wire to see a force.</dd></div>';
     $('fRead').innerHTML = fh;
     // Ampère
