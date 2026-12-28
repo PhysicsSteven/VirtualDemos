@@ -82,7 +82,7 @@
         <span class="card-title" id="cardTitle">The whole story</span>
         <div id="boxStory">
           <div><label class="lbl" for="selChapter">Chapter</label> <select id="selChapter"><option value="0">1 The cloud falls in</option><option value="1">2 A spinning disk and its frost line</option><option value="2">3 Planetesimals grow into protoplanets</option><option value="3">4 Giant impacts build the rocky planets</option><option value="4">5 A giant impact makes the Moon</option></select></div>
-          <div><label class="lbl" for="selFollow">Follow</label> <select id="selFollow"><option value="system">the whole system</option><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option></select></div>
+          <div><label class="lbl" for="selFollow">Follow</label> <select id="selFollow"><option value="system">the whole system</option><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option><option value="sun">the Sun</option></select></div>
           <p class="note">Follow shows the material that ends up near that planet's orbit in teal, from the falling cloud to the protoplanets.</p>
         </div>
         <div id="boxCollapse" hidden>
@@ -121,6 +121,10 @@
           <button type="button" data-p="followEarth" aria-pressed="false">Follow Earth</button>
           <button type="button" data-p="followMars" aria-pressed="false">Follow Mars</button>
           <button type="button" data-p="followJupiter" aria-pressed="false">Follow Jupiter</button>
+          <button type="button" data-p="followSaturn" aria-pressed="false">Follow Saturn</button>
+          <button type="button" data-p="followUranus" aria-pressed="false">Follow Uranus</button>
+          <button type="button" data-p="followNeptune" aria-pressed="false">Follow Neptune</button>
+          <button type="button" data-p="followSun" aria-pressed="false">Follow the Sun</button>
           <button type="button" data-p="nebula" aria-pressed="false">Our solar nebula</button>
           <button type="button" data-p="slow" aria-pressed="false">Slow spin</button>
           <button type="button" data-p="fast" aria-pressed="false">Fast spin</button>
@@ -523,6 +527,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     followMercury: { st: 'story', follow: 'mercury', hint: 'The same story, following the material that ends up in the planet nearest Mercury\'s orbit. The story ends on that planet, with how it compares with the real Mercury: making a planet as small as Mercury is still an open question.' },
     followVenus: { st: 'story', follow: 'venus', hint: 'The same story, following the material that ends up in the planet nearest Venus\'s orbit, from the falling cloud through the protoplanets and the giant impacts that join them. The story ends on that planet.' },
     followMars: { st: 'story', follow: 'mars', hint: 'The same story, following Mars\'s material. The giant impact run leaves no planet near Mars\'s orbit: models like it struggle to make a planet as small as Mars, and the real Mars may be a protoplanet that never took a giant impact.' },
+    followSun: { st: 'story', follow: 'sun', hint: 'The same story, following the Sun: in the cloud, the gas with too little spin to miss the center falls straight onto it; then the young Sun shrinks and heats up until hydrogen fusion starts.' },
+    followSaturn: { st: 'story', follow: 'saturn', hint: 'The same story, following the material near Saturn\'s orbit. In this model its core grows too slowly to become a giant while the gas lasts, a real open problem; the giant impact chapter then starts Saturn full grown on today\'s orbit.' },
+    followUranus: { st: 'story', follow: 'uranus', hint: 'The same story, following the material near Uranus\'s orbit. Growth this far out is too slow in this model, and Uranus is not in the giant impact run, so its story ends with the protoplanet when the gas clears.' },
+    followNeptune: { st: 'story', follow: 'neptune', hint: 'The same story, following the material near Neptune\'s orbit. Growth this far out is too slow in this model, and Neptune is not in the giant impact run, so its story ends with the protoplanet when the gas clears.' },
     followJupiter: { st: 'story', follow: 'jupiter', hint: 'The same story, following the giant planet: the first core beyond the frost line to reach 10 Earth masses while the gas lasts. In this model it forms at about 3 AU; Jupiter orbits at 5.2 AU today, and where it really formed is still debated (it may have moved through the gas disk). The giant impact chapter starts Jupiter and Saturn on today\'s orbits.' },
     nebula: { st: 'collapse', r0: 5000, P0: 4, spin: true, hint: 'A cloud core 5000 AU in radius (about 0.02 parsec) turning once every 4 million years, a spin like those measured in dense cloud cores (Goodman et al. 1993, about 1.6 × 10⁻¹⁴ per second). Its equator ends up in a disk 39 AU across in radius, about the size of the planets\' realm.' },
     slow: { st: 'collapse', r0: 5000, P0: 16, spin: true, hint: 'The same cloud turning four times more slowly: the disk comes out 4² = 16 times smaller, about 2.4 AU in radius.' },
@@ -921,7 +929,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* the chapter titles in the page's language (literals, so the harvest finds them) */
   const chTitle = (i) => [VDI18N.t('The cloud falls in'), VDI18N.t('A spinning disk and its frost line'), VDI18N.t('Planetesimals grow into protoplanets'), VDI18N.t('Giant impacts build the rocky planets'), VDI18N.t('A giant impact makes the Moon')][i];
   /* what Follow can pick: today's planet and where it orbits (AU) */
-  const FOLLOW = { system: null, mercury: ['Mercury', 0.387], venus: ['Venus', 0.723], earth: ['Earth', 1.0], mars: ['Mars', 1.524], jupiter: ['Jupiter', 5.203] };
+  const FOLLOW = { system: null, mercury: ['Mercury', 0.387], venus: ['Venus', 0.723], earth: ['Earth', 1.0], mars: ['Mars', 1.524], jupiter: ['Jupiter', 5.203], saturn: ['Saturn', 9.537], uranus: ['Uranus', 19.19], neptune: ['Neptune', 30.07], sun: ['Sun', 0] };
   const SY = { ch: 0, C: null, G: null, B: [], t: 0, gt: 1e3, view: 5750, u: 0, hold: 0, done: false, started: false, follow: 'system', tauD: 0, rate: 0, target: null, fol: null, tCollapse: 0, it: 0, clock: 0, flash: [], seen: 0 };
   /* the giant impact run, loaded the first time the story starts (window.VD_SSF_IMPACTS) */
   const IMP = () => window.VD_SSF_IMPACTS || null, MOON = () => window.VD_SSF_MOON || null;
@@ -940,6 +948,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const C = makeCloud(STORY.n, STORY.r0, STORY.P0, STORY.seed); C.eps = STORY.eps;
     C.end = new Float64Array(C.n);   /* where each parcel will settle (AU), from its spin: the Follow highlight uses it */
     for (let i = 0; i < C.n; i++) { const k = 3 * i; C.end[i] = settleRadius(Math.hypot(C.p[k], C.p[k + 1]), STORY.P0); }
+    /* the parcels that will fall onto the young Sun: from rest at r₀ with h = Ω₀ s r₀ the orbit's nearest point is
+       q = p/(2 − p/r₀), p = h²/GM; it joins the Sun if q < R_STAR (stepCloud's rule), or later from the disk if the circle its spin
+       settles on is inside R_STAR (checked against the run: the story's cloud agrees to a few parcels in 2,000) */
+    C.toSun = new Uint8Array(C.n); const w = omegaOf(STORY.P0);
+    for (let i = 0; i < C.n; i++) { const k = 3 * i, r0 = Math.hypot(C.p[k], C.p[k + 1], C.p[k + 2]), h = w * Math.hypot(C.p[k], C.p[k + 1]) * r0, pp = h * h / GM; C.toSun[i] = pp / (2 - pp / r0) < R_STAR || C.end[i] < R_STAR ? 1 : 0; }
     return C;
   }
   function resetStory() {
@@ -954,26 +967,29 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
      settle in those rings of the disk. */
   function pickFollow() {
     SY.fol = null; const f = FOLLOW[SY.follow]; if (!f) return;
+    /* the Sun: the gas that falls straight onto it in the collapse (each parcel's fate is set by its spin, see sunBound) */
+    if (SY.follow === 'sun') { SY.fol = { name: 'the Sun', aToday: 0, sun: true, pieces: [], ranges: [], r1: 0, r2: 0, fid: null, none: false, end: null, outer: false }; SY.finOf = IMP() ? finalOf(IMP()) : {}; return; }
     const G = storyGrowth(); growTo(G.inner, STORY.tGas); growTo(G.outer, STORY.tGas);
     const B = storyBodies(G), fl = frostLine(STORY.L), D = IMP(), near = (b, c) => !c || Math.abs(Math.log(b.a / f[1])) < Math.abs(Math.log(c.a / f[1]));
     let pieces = [], fid = null, end = null;
-    if (SY.follow !== 'jupiter' && D) {
+    const giantF = ['jupiter', 'saturn', 'uranus', 'neptune'].includes(SY.follow);
+    if (!giantF && D) {
       /* each planet left at the end belongs to the rocky planet of today whose orbit is nearest (on a log scale); the planet's
          analog is the biggest one that belongs to it, and there may be none */
       const rockyToday = PLANETS.slice(0, 4), owner = (a) => rockyToday.reduce((o, q) => (Math.abs(Math.log(a / q[1])) < Math.abs(Math.log(a / o[1])) ? q : o))[0];
       for (const b of impactState(D, D.tEnd)) if (!b.giant && owner(b.a) === f[0] && (!end || b.m > end.m)) end = b;
       if (end) { fid = end.id; pieces = (D.of[end.id] || [end.id]).map((id) => B[id - 1]).filter((b) => b && b.a < fl); }
       else { let best = null; for (const b of B) if (b.a < fl && near(b, best)) best = b; if (best) pieces = [best]; }
-    } else { let best = null; for (const b of B) { if (SY.follow === 'jupiter' ? !b.giant : b.a >= fl) continue; if (near(b, best)) best = b; } if (best) pieces = [best]; }
+    } else { let best = null; for (const b of B) { if (SY.follow === 'jupiter' ? !b.giant : giantF ? b.a < fl || b.giant : b.a >= fl) continue; if (near(b, best)) best = b; } if (best) pieces = [best]; }
     if (!pieces.length) return;
     const R = pieces.map((b) => ringRange(b.lo, b.hi)).sort((a, b) => a[0] - b[0]), ranges = [];
     for (const r of R) { const l = ranges[ranges.length - 1]; if (l && r[0] <= l[1] * 1.0001) l[1] = Math.max(l[1], r[1]); else ranges.push(r.slice()); }
-    SY.fol = { name: f[0], aToday: f[1], pieces: pieces.map((b) => [b.lo, b.hi]), ranges, r1: ranges[0][0], r2: ranges[ranges.length - 1][1], fid: SY.follow === 'jupiter' ? 101 : fid, none: !!(D && SY.follow !== 'jupiter' && !fid), end, outer: pieces[0].a >= fl };
+    SY.fol = { name: f[0], aToday: f[1], pieces: pieces.map((b) => [b.lo, b.hi]), ranges, r1: ranges[0][0], r2: ranges[ranges.length - 1][1], fid: SY.follow === 'jupiter' ? 101 : SY.follow === 'saturn' ? 102 : fid, none: !!(D && !giantF && !fid), end, outer: pieces[0].a >= fl };
     SY.finOf = D ? finalOf(D) : {};
   }
   const followed = (b) => !!(SY.fol && (b.a >= frostLine(STORY.L)) === SY.fol.outer && SY.fol.pieces.some(([lo, hi]) => b.lo <= hi && b.hi >= lo));
   /* in chapter 4: a body is followed when it ends up in the followed planet */
-  const followedImp = (b) => !!(SY.fol && SY.fol.fid && (SY.fol.fid === 101 ? b.id === 101 : SY.finOf[b.id] === SY.fol.fid));
+  const followedImp = (b) => !!(SY.fol && SY.fol.fid && (SY.fol.fid > 100 ? b.id === SY.fol.fid : SY.finOf[b.id] === SY.fol.fid));
   const inRanges = (r) => SY.fol.ranges.some((q) => r >= q[0] && r <= q[1]);
   /* chapter changes crossfade (Steve 2026-12-28: smooth transitions, nothing janky): the picture as it was, words and all, is kept
      and fades out over the new chapter's first moments. Skipped with Reduce motion. */
@@ -1021,17 +1037,26 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const DIVE = [1.2, 4.4], DIVE_R = 46000e3 / AU;   /* AU: the half width the Moon's chapter opens with (46,000 km) */
   /* a rocky body's true radius (AU) at Earth's mean density, 5513 kg/m³ (the density moon.cjs uses for the planet): the young
      Earth is drawn at this size once the dive brings it close enough, so it meets the Moon's chapter at its true size */
-  const trueRadius = (m) => Math.cbrt(3 * m * M_EARTH / (4 * Math.PI * 5513)) / AU;
+  const trueRadius = (m, rho) => Math.cbrt(3 * m * M_EARTH / (4 * Math.PI * (rho || 5513))) / AU;
+  /* a body's radius (AU) for the dive: Jupiter and Saturn at their equatorial radii (GIANTS in nbody.cjs, NASA fact sheets), a rocky
+     planet at Earth's mean density, a protoplanet still growing in chapter 3 at 3000 kg/m³ (nbody.cjs RHO_EMB, Kokubo, Genda and
+     Ida 2006) */
+  const bodyR = (b) => (b.id === 101 ? 71492e3 / AU : b.id === 102 ? 60268e3 / AU : trueRadius(b.m));
   /* where the young Earth's center sits (AU) in the Moon's chapter as it opens, from the center of mass */
   function moonEarthAt() { const D = MOON(); if (!D) return [0, 0, 0]; if (!moonEarthAt.c) { const M = moonState(D.frames[0][0]); moonEarthAt.c = bodyCenter(M, 0, D.nt).map((x) => x * 1000 / AU); MF.key = null; } return moonEarthAt.c; }
   /* the dive goes onto the young Earth when the Moon's chapter comes next (the whole system, or Follow Earth), or onto the
      followed rocky planet, whose story ends there */
-  const rockyFollow = () => !!(SY.fol && SY.fol.fid && SY.fol.fid !== 101 && SY.follow !== 'earth');
-  const diveU = () => { const D = IMP(); if (CHAPTERS[SY.ch].k !== 'impacts' || !D || SY.it < D.tEnd || !(rockyFollow() || (MOON() && SY.follow !== 'jupiter' && !(SY.fol && SY.fol.none)))) return 0; const u = Math.max(0, Math.min(1, (SY.hold - DIVE[0]) / (DIVE[1] - DIVE[0]))); return u * u * (3 - 2 * u); };
+  const endsOnPlanet = () => !!(SY.fol && SY.fol.fid && SY.follow !== 'earth');
+  /* Uranus and Neptune are not in the giant impact run: their stories end in chapter 3, on the protoplanet near their orbit */
+  const growEnds = () => !!(SY.fol && (SY.follow === 'uranus' || SY.follow === 'neptune'));
+  const diveU = () => { const k = CHAPTERS[SY.ch].k, D = IMP(); let ok = false;
+    if (k === 'impacts') ok = !!D && SY.it >= D.tEnd && (endsOnPlanet() || !!(MOON() && !(SY.fol && (SY.fol.none || SY.fol.sun || growEnds()))));
+    else if (k === 'grow') ok = growEnds() && SY.gt >= STORY.tGas && !!followBody();
+    if (!ok) return 0; const u = Math.max(0, Math.min(1, (SY.hold - DIVE[0]) / (DIVE[1] - DIVE[0]))); return u * u * (3 - 2 * u); };
   /* the young Earth at the end of the run: the biggest rocky body nearest Earth's orbit (log scale), as Follow picks it */
   function youngEarth() {
     const D = IMP(); if (!D) return null;
-    if (rockyFollow()) return impactState(D, Math.min(SY.it, D.tEnd)).find((b) => b.id === SY.fol.fid) || null; const B = impactState(D, Math.min(SY.it, D.tEnd)).filter((b) => !b.giant), rocky = PLANETS.slice(0, 4);
+    if (endsOnPlanet()) return impactState(D, Math.min(SY.it, D.tEnd)).find((b) => b.id === SY.fol.fid) || null; const B = impactState(D, Math.min(SY.it, D.tEnd)).filter((b) => !b.giant), rocky = PLANETS.slice(0, 4);
     const owner = (a) => rocky.reduce((o, q) => (Math.abs(Math.log(a / q[1])) < Math.abs(Math.log(a / o[1])) ? q : o))[0];
     let e = null; for (const b of B) if (owner(b.a) === 'Earth' && (!e || b.m > e.m)) e = b;
     if (!e) for (const b of B) if (!e || Math.abs(Math.log(b.a)) < Math.abs(Math.log(e.a))) e = b;
@@ -1054,13 +1079,16 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       /* the dive: pan onto the young Earth first, then zoom in on it */
       /* it ends with the Earth where the Moon's chapter has it (that chapter centers on the impact's center of mass) */
       if (ye) { const q = impPos(ye), sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, z = sm((dv - 0.25) / 0.75), off = moonEarthAt();
-        const Rd = rockyFollow() ? 7.5 * trueRadius(ye.m) : DIVE_R, o = rockyFollow() ? [0, 0, 0] : off;
+        const Rd = endsOnPlanet() ? (storyPhone() ? 11 : 7.5) * bodyR(ye) : DIVE_R, o = endsOnPlanet() ? [0, 0, 0] : off;
         return { R: R0 * Math.pow(Rd / R0, z), at: q.map((x, k) => x * sm(dv / 0.35) - o[k] * z) }; }
       return { R: R0, at: [0, 0, 0] };
     }
     /* growing: from the whole disk in to the planets' region as the time passes (log of time), or onto the followed body */
     const u = Math.max(0, Math.min(1, Math.log10(SY.gt / 1e3) / Math.log10(STORY.tGas / 1e3)));
-    if (SY.fol) { const b = followBody(); if (b) { const p = bodyPos(b), Rf = SY.fol.outer ? 4 : Math.max(0.9, 1.4 * b.a); return { R: 42 * Math.pow(Rf / 42, Math.min(1, u * 1.6)), at: p.map((x) => x * Math.min(1, u * 1.6)) }; } }
+    if (SY.fol) { const b = followBody(); if (b) { const p = bodyPos(b), Rf = SY.fol.outer ? 4 : Math.max(0.9, 1.4 * b.a), R0 = 42 * Math.pow(Rf / 42, Math.min(1, u * 1.6)), at0 = p.map((x) => x * Math.min(1, u * 1.6)), dv = diveU();
+      /* Uranus's and Neptune's stories end here: the camera comes down onto the protoplanet near their orbit */
+      if (dv > 0) { const z = dv * dv * (3 - 2 * dv); return { R: R0 * Math.pow((storyPhone() ? 11 : 7.5) * trueRadius(b.m, 3000) / R0, z), at: p }; }
+      return { R: R0, at: at0 }; } }
     return { R: 42 * Math.pow(5 / 42, Math.min(1, u * 1.3)), at: [0, 0, 0] };
   }
   /* the followed body now: the biggest body made of the followed planetesimals */
@@ -1093,12 +1121,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (SY.u >= 1) storyChapter(2);
     } else if (c === 'grow') {
       if (SY.gt < STORY.tGas) { const f = Math.pow(10, 0.0028 * fr * sp); SY.gt = Math.min(STORY.tGas, SY.gt * f); growTo(SY.G.inner, SY.gt); growTo(SY.G.outer, SY.gt); SY.B = storyBodies(SY.G); SY.rate = SY.gt * (f - 1) / (fr / 60); }
-      else { SY.rate = 0; SY.hold += fr / 60; if (SY.hold > 4) { if (IMP()) storyChapter(3); else SY.done = true; } }
+      else { SY.rate = 0; SY.hold += fr / 60; if (SY.hold > (growEnds() ? DIVE[1] + 0.4 : 4)) { if (IMP() && !growEnds()) storyChapter(3); else SY.done = true; } }
     } else if (c === 'impacts') {
       const D = IMP(); if (!D) { SY.rate = 0; return; }
       if (SY.it < D.tEnd) { const t2 = Math.min(D.tEnd, SY.it * Math.pow(D.tEnd / D.t0, fr * sp / (60 * IMPACT_SECONDS))); SY.rate = (t2 - SY.it) / (fr / 60); noteImpacts(D, SY.it, t2); SY.it = t2; }
-      else { SY.rate = 0; SY.hold += fr / 60; const toMoon = MOON() && !rockyFollow() && !(SY.fol && SY.fol.none);
-        if (SY.hold > (diveU() > 0 || rockyFollow() ? DIVE[1] + 0.4 : 4)) { if (toMoon) storyChapter(4); else SY.done = true; } }
+      else { SY.rate = 0; SY.hold += fr / 60; const toMoon = MOON() && !endsOnPlanet() && !(SY.fol && (SY.fol.none || SY.fol.sun));
+        if (SY.hold > (diveU() > 0 || endsOnPlanet() ? DIVE[1] + 0.4 : 4)) { if (toMoon) storyChapter(4); else SY.done = true; } }
     } else if (c === 'moon') {
       const D = MOON(); if (!D) { SY.rate = 0; return; } const tEnd = D.frames[D.frames.length - 1][0];
       if (SY.mt < tEnd) { const t2 = Math.min(tEnd, SY.mt + fr / 60 * sp * MOON_RATE[SY.mt < MOON_SLOW_UNTIL ? 0 : 1]); SY.rate = (t2 - SY.mt) / (fr / 60); SY.mt = t2; }
@@ -1120,6 +1148,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* what the caption says: the chapter's opening line, then what is happening now */
   function storyCaption() {
     const c = CHAPTERS[SY.ch].k, fl = frostLine(STORY.L), rd = diskRadius(STORY.r0, STORY.P0);
+    if (SY.fol && SY.fol.sun && SY.started && c !== 'moon') return sunCaption(c);
+    if (c === 'grow' && SY.fol && SY.fol.outer && SY.follow !== 'jupiter' && SY.gt >= STORY.tGas) return outerStory();
     if (c === 'cloud') {
       const C = SY.C, n = cloudCounts(C);
       if (!SY.started) return VDI18N.t('A cold cloud core of gas and dust, {d} AU across, turning once every {p} million years. Its own gravity is about to win: press Play.', { d: grp(2 * STORY.r0), p: STORY.P0 });
@@ -1136,6 +1166,35 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       : VDI18N.t('Neighbors pull each other in and merge. Growth is fastest near the Sun, where orbits are short and solids are packed close; each protoplanet stops once it has swept up its own ring.');
     return VDI18N.t('The young Sun\'s light and wind clear away the gas. Left near the Sun: {n} rocky protoplanets, from {m1} to {m2} Earth masses (the Moon is 0.012, Mars 0.107). Their orbits will cross and they will collide: the giant impacts that build Venus and Earth.', { n: s.n, m1: sig(Math.min(...SY.B.filter((b) => b.a < fl).map((b) => b.m)), 2), m2: sig(s.rock ? s.rock.m : 0, 2) });
   }
+  /* the Sun's story: the Kelvin–Helmholtz time G M² / (R L) with today's radius and luminosity (IAU 2015 B3 nominal values, as
+     Rsun and Lsun in constants.js), about 31 million years */
+  const R_SUN_M = 6.957e8, L_SUN_W = 3.828e26, KH_YR = GM_SI * M_SUN / (R_SUN_M * L_SUN_W) / YR;
+  const SUN_MS_YR = 5e7;   /* years after the collapse when a star of the Sun's mass reaches the main sequence: about 50 million (Iben 1965) */
+  function sunCaption(c) {
+    if (c === 'cloud') { const n = cloudCounts(SY.C);
+      if (n.fall > 0) return VDI18N.t('Teal: the gas that falls straight onto the young Sun, the parcels near the spin axis with too little spin to swing past the center. Gas with more spin misses the center and builds the disk.');
+      return VDI18N.t('The collapse is over: {pc} % of the parcels fell straight onto the young Sun. In this model the rest stays in the disk; in a real disk most of that gas later spirals inward onto the Sun, which ends with 99.86 % of the solar system\'s mass.', { pc: Math.round(100 * n.sun / SY.C.n) }); }
+    if (c === 'disk') return VDI18N.t('The young Sun is a protostar, still shrinking. It shines by the heat that gravity releases as it shrinks, not yet by fusion: at today\'s size and brightness that heat would last G M² / (R L) = {kh} million years (the Kelvin–Helmholtz time). Its light warms the disk and sets the frost line at {fl} AU.', { kh: Math.round(KH_YR / 1e6), fl: sig(frostLine(STORY.L), 3) });
+    if (c === 'grow') return SY.gt < STORY.tGas * 0.8 ? VDI18N.t('While the planets start to grow, the young Sun is still shrinking, spinning fast, with strong flares and a wind of charged gas.')
+      : VDI18N.t('By about {t} million years (the model\'s gas lifetime) the young Sun\'s light and wind have cleared the gas from the disk: no planet can gather gas after this.', { t: sig(STORY.tGas / 1e6, 2) });
+    const done = IMP() && SY.it >= IMP().tEnd;
+    if (storyTime() < SUN_MS_YR) return VDI18N.t('The Sun is still shrinking, and its core is heating up. For a star of the Sun\'s mass, hydrogen fusion takes over about 50 million years after the collapse (Iben 1965), and the shrinking stops.');
+    return VDI18N.t('The Sun is now on the main sequence: hydrogen fusion in its core supplies its light, as it has ever since, for 4.6 billion years.') + (done ? ' ' + VDI18N.t('The Sun\'s story ends here; chapter 5 is the Earth\'s.') : '');
+  }
+  /* the end of an outer planet's chapter 3 in this model: its protoplanet never reaches the core mass that pulls in gas */
+  function outerStory() {
+    const b = followBody(), real = PLANETS.find((q) => q[0] === SY.fol.name), name = VDI18N.t(SY.fol.name);
+    let t = VDI18N.t('{name}\'s story in this model: the planetesimals from {r1} to {r2} AU grow into a protoplanet of {m} Earth masses by the time the gas clears. A core needs about {core} Earth masses to pull in gas while the gas lasts, so here {name} never becomes a giant; the real {name} has {m0} Earth masses. Far from the Sun orbits are slow and solids sparse, so growth from planetesimals takes too long. Leading ideas: faster growth from pebbles (Lambrechts and Johansen 2012), and giants that formed closer in and were scattered outward (the Nice model, Tsiganis et al. 2005).',
+      { name, r1: sig(SY.fol.r1, 3), r2: sig(SY.fol.r2, 3), m: sig(b ? b.m : 0, 2), core: CORE_GAS, m0: real[2] });
+    return t + ' ' + (SY.follow === 'saturn' ? VDI18N.t('The next chapter starts Saturn full grown on today\'s orbit.') : VDI18N.t('{name} is not in the giant impact run, so its story ends here.', { name }));
+  }
+  /* the end of Jupiter's or Saturn's story, on the planet: the giant impact run starts both full grown */
+  function giantStory(D, fb) {
+    const real = PLANETS.find((q) => q[0] === SY.fol.name), name = VDI18N.t(SY.fol.name);
+    let t = VDI18N.t('{name} in the giant impact run: the model starts it full grown, {m0} Earth masses on today\'s orbit ({a0} AU), and after {t} million years it is at {a} AU. Its pull stretches the rocky protoplanets\' orbits until they cross: it shapes the giant impacts without taking part.', { name, m0: real[2], a0: real[1], t: sig((D.tEnd - D.t0) / 1e6, 3), a: sig(fb.a, 3) });
+    if (SY.follow === 'jupiter') t += ' ' + VDI18N.t('In chapter 3 this model grew the giant core near 3 AU. Where Jupiter really formed, and how far it moved, is still debated (one idea is the Grand Tack, Walsh et al. 2011).');
+    return t + ' ' + VDI18N.t('Chapter 5 is the Earth\'s: the giant impact that made the Moon.');
+  }
   /* the end of a rocky planet's story, once the camera has come down onto it: where it came from, what hit it, how it compares
      with the real planet, and what is still not understood about that planet */
   function lifeStory(D, fb) {
@@ -1151,7 +1210,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function impactCaption() {
     const D = IMP(); if (!D) return VDI18N.t('Loading the giant impact run…');
     const B = impBodies(), rocky = B.filter((b) => !b.giant), my = (t) => sig((t - D.t0) / 1e6, 2), fb = SY.fol ? followImp() : null;
-    if (SY.it >= D.tEnd && rockyFollow() && fb && SY.hold > DIVE[1]) return lifeStory(D, fb);
+    if (SY.it >= D.tEnd && endsOnPlanet() && fb && SY.hold > DIVE[1]) return fb.giant ? giantStory(D, fb) : lifeStory(D, fb);
     if (SY.it >= D.tEnd) {
       const big = rocky.reduce((m, b) => (b.m > m.m ? b : m), rocky[0]);
       let t = VDI18N.t('{t} million years after the gas cleared, {n} rocky planets are left. The largest has {m} Earth masses at {a} AU (Earth: 1 at 1 AU, Venus: 0.815 at 0.723 AU). This is run {k} of {runs}, the one most like our planets: every run ends differently, because collisions hang on tiny differences in the orbits.', { t: my(D.tEnd), n: rocky.length, m: sig(big.m, 2), a: sig(big.a, 2), k: D.seed, runs: D.runs });
@@ -1225,7 +1284,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!st.painted) paintStoryDisk(st);
     /* the camera: eases to the chapter's angle once as a chapter starts, unless the student has turned the view */
     if (SY.camGoal && !SY.userTurned && SY.camU < 1) { G3.o.ph += (SY.camGoal.ph - G3.o.ph) * 0.06; }
-    if (diveU() > 0 && !SY.userTurned && !rockyFollow()) G3.o.ph += (CHAPTER_CAM.moon.ph - G3.o.ph) * 0.05;   /* the dive tilts toward the Moon chapter's view */
+    if (diveU() > 0 && !SY.userTurned && !endsOnPlanet() && !growEnds()) G3.o.ph += (CHAPTER_CAM.moon.ph - G3.o.ph) * 0.05;   /* the dive tilts toward the Moon chapter's view */
     const fl = frostLine(STORY.L), fade = c === 'disk' ? SY.u : c === 'grow' ? 1 : 0, imp = c === 'impacts';
     /* the cloud */
     const C = SY.C, pos = st.geo.attributes.position.array, col = st.geo.attributes.color.array; let k = 0, rmax = 0;
@@ -1234,8 +1293,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (st.pts.visible) {
       for (let i = 0; i < C.n; i++) { if (C.st[i] === 2) continue; const j = 3 * i, x = C.p[j], y = C.p[j + 1], z = C.p[j + 2];
         pos[3 * k] = x * s; pos[3 * k + 1] = y * s; pos[3 * k + 2] = z * s; if (C.st[i] === 0) rmax = Math.max(rmax, Math.hypot(x, y, z));
-        const fol = SY.fol && inRanges(C.end[i]);
-        const cc = fol ? [0.37, 0.92, 0.83] : C.st[i] === 0 ? [0.62, 0.36, 0.22] : [0.95, 0.72, 0.42];
+        const fol = SY.fol && (SY.fol.sun ? C.toSun[i] === 1 : inRanges(C.end[i]));
+        /* following the Sun, the rest of the gas is dimmed: the parcels that fall onto it are few (about 5 %) */
+        const dimSun = SY.fol && SY.fol.sun && !fol ? 0.35 : 1, cc = fol ? [0.37, 0.92, 0.83] : C.st[i] === 0 ? [0.62 * dimSun, 0.36 * dimSun, 0.22 * dimSun] : [0.95 * dimSun, 0.72 * dimSun, 0.42 * dimSun];
         col[3 * k] = cc[0] * cloudA; col[3 * k + 1] = cc[1] * cloudA; col[3 * k + 2] = cc[2] * cloudA; k++; }
       st.geo.setDrawRange(0, k); st.geo.attributes.position.needsUpdate = true; st.geo.attributes.color.needsUpdate = true;
       st.pts.material.size = (storyPhone() ? 5 : 7) * Math.min(2, dpr) * p * 0.6;
@@ -1252,21 +1312,24 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (show) {
       const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), cl = new THREE.Color();
       const cR = new THREE.Color('#d39a6a'), cI = new THREE.Color('#bfe0ff'), cG = new THREE.Color('#e9b874'), cF = new THREE.Color(FOL_COL); let n = 0;
-      for (const b of SY.B) { const q = bodyPos(b), sz = b.giant ? 0.024 : Math.min(0.03, 0.0016 + 0.0065 * Math.cbrt(b.m));
-        V.set(q[0] * s, q[1] * s, 0); Sc.setScalar(sz); M4.compose(V, Q, Sc); st.bodies.setMatrixAt(n, M4);
+      const dvB = diveU() > 0 ? followBody() : null;
+      for (const b of SY.B) { const q = bodyPos(b), dot = b.giant ? 0.024 : Math.min(0.03, 0.0016 + 0.0065 * Math.cbrt(b.m)), sz = b === dvB ? Math.max(dot, trueRadius(b.m, 3000) * s) : dot;
+        V.set(q[0] * s, q[1] * s, 0); Sc.setScalar(sz);
+        if (sz > 2 * dot) { st.diveBody.visible = true; st.diveBody.position.copy(V); st.diveBody.scale.setScalar(sz); st.diveBody.material.color.copy(b.ice ? cI : cR); Sc.setScalar(1e-6); }
+        M4.compose(V, Q, Sc); st.bodies.setMatrixAt(n, M4);
         cl.copy(followed(b) ? cF : b.giant ? cG : b.ice ? cI : cR); st.bodies.setColorAt(n, cl); n++;
         if (b.giant && h < st.halos.length) { const hm = st.halos[h++]; hm.visible = true; hm.position.copy(V); hm.scale.setScalar(0.06 * (0.4 + 0.6 * Math.min(1, gasLeftStory() + 0.4))); } }
       st.bodies.count = n; st.bodies.instanceMatrix.needsUpdate = true; if (st.bodies.instanceColor) st.bodies.instanceColor.needsUpdate = true;
     }
     for (; h < st.halos.length; h++) st.halos[h].visible = false;
     const fb = show && SY.fol ? followBody() : null, fi = imp && SY.fol ? followImp() : null; st.mark.visible = !!(fb || fi);
-    if (fb) { const q = bodyPos(fb); st.mark.at(q[0] * s, q[1] * s, 0); st.mark.scale.setScalar(1.2); }
-    if (fi) { const q = impPos(fi); st.mark.at(q[0] * s, q[1] * s, q[2] * s); st.mark.scale.setScalar(1.2); if (trueRadius(fi.m) * s > 0.02) st.mark.visible = false; }
+    if (fb) { const q = bodyPos(fb); st.mark.at(q[0] * s, q[1] * s, 0); st.mark.scale.setScalar(1.2); if (diveU() > 0 && trueRadius(fb.m, 3000) * s > 0.02) st.mark.visible = false; }
+    if (fi) { const q = impPos(fi); st.mark.at(q[0] * s, q[1] * s, q[2] * s); st.mark.scale.setScalar(1.2); if (bodyR(fi) * s > 0.02) st.mark.visible = false; }
     g.sun.scale.setScalar(c === 'cloud' ? 0.8 : Math.max(0.2, Math.min(1, Rv / 40)));   /* the Sun and its glow drawn smaller as the view closes in */
     const at = SY.at || (SY.at = VD3K.follow({ x: 0, y: 0, z: 0 }, 0.1)), tgt = at.to(w.at[0] * s, w.at[1] * s, w.at[2] * s, diveU() > 0);
     /* on phones the long closing caption covers the middle of the picture: the planet the story ends on sits lower */
     const tg = tgt.clone();
-    if (storyPhone() && rockyFollow() && diveU() > 0) { const up = new THREE.Vector3(0, 1, 0).applyQuaternion(S3.cam.quaternion).multiplyScalar(0.55 * diveU()); tg.add(up); }
+    if (storyPhone() && (endsOnPlanet() || growEnds()) && diveU() > 0) { const up = new THREE.Vector3(0, 1, 0).applyQuaternion(S3.cam.quaternion).multiplyScalar(0.55 * diveU()); tg.add(up); }
     S3.place(G3.o, [tg.x, tg.y, tg.z], S3.fit(3.0, 1.3)); S3.render();
     storyOverlay(S3); drawSnap();
   }
@@ -1275,9 +1338,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const B = impBodies(), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3();
     const cR = new THREE.Color('#d39a6a'), cG = new THREE.Color('#e9b874'), cF = new THREE.Color(FOL_COL); let n = 0;
     const ye = diveU() > 0 ? youngEarth() : null; st.diveBody.visible = false;
-    B.forEach((b, k) => { const q = impPos(b), dot = b.giant ? 0.024 : Math.min(0.03, 0.0016 + 0.0065 * Math.cbrt(b.m)), sz = ye && b.id === ye.id ? Math.max(dot, trueRadius(b.m) * s) : dot, f = followedImp(b) && sz < 2 * dot;
+    B.forEach((b, k) => { const q = impPos(b), dot = b.giant ? 0.024 : Math.min(0.03, 0.0016 + 0.0065 * Math.cbrt(b.m)), sz = ye && b.id === ye.id ? Math.max(dot, bodyR(b) * s) : dot, f = followedImp(b) && sz < 2 * dot;
       V.set(q[0] * s, q[1] * s, q[2] * s); Sc.setScalar(sz);
-      if (sz > 2 * dot) { st.diveBody.visible = true; st.diveBody.position.copy(V); st.diveBody.scale.setScalar(sz); Sc.setScalar(1e-6); }
+      if (sz > 2 * dot) { st.diveBody.visible = true; st.diveBody.position.copy(V); st.diveBody.scale.setScalar(sz); st.diveBody.material.color.copy(b.giant ? cG : cR); Sc.setScalar(1e-6); }
       M4.compose(V, Q, Sc); st.bodies.setMatrixAt(n, M4); st.bodies.setColorAt(n, f ? cF : b.giant ? cG : cR); n++;
       const o = st.orbits[k]; if (!o) return; const pa = o.geometry.attributes.position.array;
       for (let j = 0; j < 128; j++) { const p = orbitPoint(b, 2 * Math.PI * j / 128); pa[3 * j] = p[0] * s; pa[3 * j + 1] = p[1] * s; pa[3 * j + 2] = p[2] * s; }
@@ -1378,14 +1441,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     if (c !== 'moon') { const q = pr([0, 0, 0]); tag(c === 'cloud' ? 'young Sun (protostar)' : 'young Sun', q[0] + 10 * p, q[1] - 12 * p, { col: '#ffd27a', haloCol: halo, s: 10.5, w: 600 }); }
     if (c === 'grow') {
-      const fb = SY.fol ? followBody() : null; if (fb) { const q = pr(bodyPos(fb).map((x) => x * s)), tot = SY.B.filter(followed).reduce((m, b) => m + b.m, 0); tag(VDI18N.t('{name}\'s material: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(tot, 2) }), q[0], q[1] + 22 * p, { a: 'center', col: FOL_COL, haloCol: halo, w: 700 }); }
+      const fb = SY.fol ? followBody() : null; if (fb) { const w0 = bodyPos(fb).map((x) => x * s), q = pr(w0), rr = diveU() > 0 ? trueRadius(fb.m, 3000) * s : 0, qb = pr([w0[0], w0[1] - rr, w0[2]]); q[1] = Math.max(q[1], qb[1] + (rr > 0.02 ? 6 * p : 0)); const tot = SY.B.filter(followed).reduce((m, b) => m + b.m, 0); tag(VDI18N.t('{name}\'s material: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(tot, 2) }), q[0], q[1] + 22 * p, { a: 'center', col: FOL_COL, haloCol: halo, w: 700 }); }
       for (const b of SY.B) if (b.giant) { const q = pr(bodyPos(b).map((x) => x * s)); tag('giant planet', q[0], q[1] - 18 * p, { a: 'center', col: '#f0c27a', haloCol: halo, w: 700 }); }
     }
     if (c === 'impacts') {
       const B = impBodies(), fi = SY.fol ? followImp() : null;
-      if (fi) { const w0 = impPos(fi).map((x) => x * s), q = pr(w0), rr = diveU() > 0 ? trueRadius(fi.m) * s : 0, qb = pr([w0[0], w0[1] - rr, w0[2]]); q[1] = Math.max(q[1], qb[1] + (rr > 0.02 ? 6 * p : 0)); tag(fi.giant ? VDI18N.t(SY.fol.name) : SY.it >= IMP().tEnd ? VDI18N.t('{name}: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(fi.m, 2) }) : VDI18N.t('{name} as it grows: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(fi.m, 2) }), q[0], q[1] + 22 * p, { a: 'center', col: FOL_COL, haloCol: halo, w: 700 }); }
+      if (fi) { const w0 = impPos(fi).map((x) => x * s), q = pr(w0), rr = diveU() > 0 ? bodyR(fi) * s : 0, qb = pr([w0[0], w0[1] - rr, w0[2]]); q[1] = Math.max(q[1], qb[1] + (rr > 0.02 ? 6 * p : 0)); tag(fi.giant ? VDI18N.t(SY.fol.name) : SY.it >= IMP().tEnd ? VDI18N.t('{name}: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(fi.m, 2) }) : VDI18N.t('{name} as it grows: {m} Earth masses', { name: VDI18N.t(SY.fol.name), m: sig(fi.m, 2) }), q[0], q[1] + 22 * p, { a: 'center', col: FOL_COL, haloCol: halo, w: 700 }); }
       for (const f of SY.flash) { const b = B.find((q) => q.id === f.id); if (b && SY.clock - f.at < 1.6) { const q = pr(impPos(b).map((x) => x * s)); tag(VDI18N.t('impact'), q[0], q[1] - 18 * p, { a: 'center', col: '#ffb36b', haloCol: halo, w: 700 }); } }
-      for (const b of B) if (b.giant) { const q = pr(impPos(b).map((x) => x * s)); tag(VDI18N.t(b.id === 101 ? 'Jupiter' : 'Saturn'), q[0], q[1] - 16 * p, { a: 'center', col: '#f0c27a', haloCol: halo, w: 700 }); }
+      for (const b of B) if (b.giant && !(fi && fi.id === b.id)) { const q = pr(impPos(b).map((x) => x * s)); tag(VDI18N.t(b.id === 101 ? 'Jupiter' : 'Saturn'), q[0], q[1] - 16 * p, { a: 'center', col: '#f0c27a', haloCol: halo, w: 700 }); }
       const ye = diveU() > 0.3 ? youngEarth() : null; if (ye && !(SY.fol && SY.fol.fid === ye.id)) { const q = pr(impPos(ye).map((x) => x * s)), rr = Math.max(0.0016, trueRadius(ye.m) * s); const q2 = pr(impPos(ye).map((x) => x * s).map((x, i) => i === 1 ? x - rr : x)); tag(VDI18N.t('young Earth'), q[0], Math.max(q[1], q2[1]) + 18 * p, { a: 'center', col: '#e8b48a', haloCol: halo, w: 700 }); }
     }
     if (c !== 'cloud' && c !== 'impacts') { const fl = frostLine(STORY.L), q = pr([0, -fl * s, 0]); if (fl * s > 0.04) tag(`frost line ${sig(fl, 3)} AU`, q[0], q[1] + 13 * p, { a: 'center', col: '#8cc8ff', haloCol: halo, w: 700, s: 11 }); }
@@ -1393,7 +1456,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const az = G3.o.th - Math.PI / 2;
       for (const [n, a] of PLANETS) { if (a * s < 0.04 || a * s > 1.4) continue; const q = pr([a * s * Math.cos(az), a * s * Math.sin(az), 0]); tag(VDI18N.t('{name} today', { name: VDI18N.t(n) }), q[0], q[1] - 8 * p, { a: 'center', col: 'rgba(237,230,221,0.75)', haloCol: halo, s: 9.5, w: 400 }); }
     }
-    if (c === 'cloud' && SY.fol) label(ctx, SY.fol.ranges.length > 1 ? VDI18N.t('teal: the gas that will settle where {name}\'s building blocks form ({k} rings between {a} and {b} AU)', { name: VDI18N.t(SY.fol.name), k: SY.fol.ranges.length, a: sig(SY.fol.r1, 2), b: sig(SY.fol.r2, 2) })
+    if (c === 'cloud' && SY.fol && SY.fol.sun) label(ctx, VDI18N.t('teal: the gas that falls straight onto the young Sun'), 14 * p, H - 74 * p, { col: FOL_COL, haloCol: halo, s: 10.5, w: 600 });
+    else if (c === 'cloud' && SY.fol) label(ctx, SY.fol.ranges.length > 1 ? VDI18N.t('teal: the gas that will settle where {name}\'s building blocks form ({k} rings between {a} and {b} AU)', { name: VDI18N.t(SY.fol.name), k: SY.fol.ranges.length, a: sig(SY.fol.r1, 2), b: sig(SY.fol.r2, 2) })
       : VDI18N.t('teal: the gas that will settle where {name} forms ({a} to {b} AU)', { name: VDI18N.t(SY.fol.name), a: sig(SY.fol.r1, 2), b: sig(SY.fol.r2, 2) }), 14 * p, H - 74 * p, { col: FOL_COL, haloCol: halo, s: 10.5, w: 600 });
     /* the chapter card */
     const cw = Math.min(W - 24 * p, (phone ? 360 : 440) * p), x0 = 12 * p, y0 = 10 * p;
@@ -1436,7 +1500,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const keep = { C: CL.C, view: CL.view, D: GR.D, t: GR.t, f: S.f, L: S.L, gas: S.gas };
     try {
       if (c === 'cloud') { CL.C = SY.C; CL.view = SY.view; drawCollapseFlat(); }
-      else if (c === 'disk') { S.L = STORY.L; const r0 = S.r; S.r = SY.fol ? SY.fol.aToday : 1; drawDiskFlat(); S.r = r0; }
+      else if (c === 'disk') { S.L = STORY.L; const r0 = S.r; S.r = SY.fol && SY.fol.aToday ? SY.fol.aToday : 1; drawDiskFlat(); S.r = r0; }
       else if (c === 'moon') drawMoonFlat();
       else if (c === 'impacts') { GR.D = { B: impBodies() }; GR.t = SY.it; S.f = STORY.f; S.L = STORY.L; S.gas = STORY.gas; drawPlanetsFlat(); }
       else { GR.D = { B: SY.B }; GR.t = SY.gt; S.f = STORY.f; S.L = STORY.L; S.gas = STORY.gas; drawPlanetsFlat(); }
@@ -1462,7 +1526,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       return h; }
     else { const inner = SY.B.filter((b) => b.a < fl), big = inner.reduce((m, b) => (b.m > m.m ? b : m), inner[0]);
       h += dd('Bodies inside the frost line', String(inner.length)) + dd('Largest rocky body', big ? `${sig(big.m, 3)} Earth masses at ${sig(big.a, 3)} AU` : '—', 'wide') + dd('Giant planets', String(SY.B.filter((b) => b.giant).length)) + dd('Gas left', SY.gt < STORY.tGas ? 'yes' : 'gone'); }
-    if (SY.fol) { const fb = c === 'grow' ? followBody() : null; h += dd(`Following ${SY.fol.name}`, fb ? `${sig(fb.m, 3)} Earth masses at ${sig(fb.a, 3)} AU` : `material from ${sig(SY.fol.r1, 2)} to ${sig(SY.fol.r2, 2)} AU in the disk`, 'wide'); }
+    if (SY.fol && SY.fol.sun) h += dd('Following', 'the Sun', 'wide');
+    else if (SY.fol) { const fb = c === 'grow' ? followBody() : null; h += dd(`Following ${SY.fol.name}`, fb ? `${sig(fb.m, 3)} Earth masses at ${sig(fb.a, 3)} AU` : `material from ${sig(SY.fol.r1, 2)} to ${sig(SY.fol.r2, 2)} AU in the disk`, 'wide'); }
     return h;
   }
 
