@@ -2231,6 +2231,18 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const GROW_LO = 0.4, GROW_HI = 0.92, GROW_AT = 0.65, GROW_TAU = 0.7;
   let growV = null;   // { lv: log10 of the view radius now, tgt: where it is easing to, D: dataset }
   const growOn = () => S.size === 'grow' && !S.hold;
+  // the scale Earth's distance from the star's center, in the view's units: held still in the frame while the star's radius
+  // changes, eased back to its resting place beside the star once the radius settles
+  let earthV = null;
+  function earthDist(R, sc, home, rE, dt) {
+    if (!earthV || earthV.D !== S.D || reduced || !(dt > 0) || S.size !== 'grow' || S.hold) { earthV = { D: S.D, lR: Math.log10(R), rate: 0, d: home }; return home; }
+    const lR = Math.log10(R), rate = Math.abs(lR - earthV.lR) / Math.max(dt, 1e-3);
+    earthV.lR = lR; earthV.rate += (rate - earthV.rate) * (1 - Math.exp(-dt / 0.3));
+    /* changing: more than about 2 % in radius per second of playback, smoothed over a third of a second */
+    if (!(earthV.rate > 0.009)) earthV.d += (home - earthV.d) * (1 - Math.exp(-dt / 0.8));
+    earthV.d = Math.max(earthV.d, sc * 1.03 + 2 * rE);   /* a growing star pushes it, never covers it */
+    return earthV.d;
+  }
   function growStep(R, dt) {
     const lR = Math.log10(R), home = lR - Math.log10(GROW_AT);
     if (!growV || growV.D !== S.D || reduced || !(dt >= 0)) growV = { lv: home, tgt: home, D: S.D, dir: 0 };
@@ -2521,7 +2533,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     V3.surf = { T, gran, cell };
   }
 
-  function placeCamera(now) {
+  function placeCamera(now, dt) {
     const { cam } = V3;
     if (!orbit.user && !reduced) {
       if (!orbit.t0) orbit.t0 = now;
@@ -2539,10 +2551,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const rE = mo ? (EARTH_RSUN / mo.R) * starScale : 0;
     earthInfo = null;
     if (mo && rE > 0) {
-      // just outside the limb, lower right: a gap of a tenth of the star's radius or 1.5 Earth radii, whichever is larger
+      // its resting place: just outside the limb, lower right, a gap of a tenth of the star's radius or 1.5 Earth radii,
+      // whichever is larger
       const d = starScale + Math.max(0.1 * starScale, 1.5 * rE) + rE, ang = rE > 0.08 * starScale ? -0.12 : -0.5;
       extra = d * Math.cos(ang) + rE * 1.1;
-      earthInfo = { rE, d, ang, eh: Math.max(starScale, -d * Math.sin(ang) + rE * 1.1) };
+      // while the star's size is changing, the Earth holds still in the frame, so a shrinking star pulls away
+      // from it and a growing one comes up to it (and pushes it outward rather than covering it); once the size settles,
+      // the Earth eases back to its resting place (Steve 2026-12-28)
+      earthInfo = { rE, d: earthDist(mo.R, starScale, d, rE, dt), ang, eh: Math.max(starScale, -d * Math.sin(ang) + rE * 1.1) };
     }
     cam.fov = (fovFor(rE > 0.08 * starScale ? extra : 0, Math.max(1, orbit.zoom), earthInfo ? earthInfo.eh : 0) * 180) / Math.PI;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -2587,7 +2603,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     viewV = mo.R / starScale;
     V3.star.scale.setScalar(starScale);
     V3.star.visible = starScale > 2e-5;
-    const B = placeCamera(now);
+    const B = placeCamera(now, dt);
     updateRings(B); updateGas(mo, B);
     { const oc = zoneColor(mo, mo.n - 1, sliceTokens()); V3.shellMat.uniforms.uInner.value.set(oc[0] / 255 * 0.45, oc[1] / 255 * 0.45, oc[2] / 255 * 0.45); }
     { const lw = logBlend(); if (Math.abs(lw - (TX.lw ?? -1)) > 0.004) { TX.lw = lw; TX.dirty = TXI.dirty = true; chartsDirty = true; } }
