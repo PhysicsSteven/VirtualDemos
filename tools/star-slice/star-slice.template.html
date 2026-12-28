@@ -196,6 +196,37 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 .features li::marker { color: var(--muted); }
 
 /* profiles */
+.life-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.lifepath { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+.lifepath li { display: flex; align-items: center; gap: 4px; }
+.lifepath li + li::before { content: '→'; color: var(--muted); }
+.lifepath button { font: inherit; font-size: 0.82rem; line-height: 1.2; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--canvas); color: var(--ink); cursor: pointer; text-align: left; }
+.lifepath button small { display: block; color: var(--muted); font-size: 0.72rem; }
+.lifepath button[aria-current="step"] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.lifepath button[aria-current="step"] small { color: inherit; opacity: 0.8; }
+.lifepath button.next { border-style: dashed; }
+.lifepath .end { font-size: 0.82rem; padding: 4px 8px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); }
+.fate { display: flex; margin-top: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.fate > div { position: relative; min-width: 0; padding: 4px 3px 4px; font-size: 0.7rem; line-height: 1.15; color: #f4ede4; text-align: center; overflow: hidden; }
+.fate > div.on { outline: 2px solid var(--ink); outline-offset: -2px; }
+.fate .dots { display: flex; justify-content: center; gap: 3px; margin-top: 2px; min-height: 9px; }
+.fate .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1px solid #f4ede4; background: transparent; cursor: pointer; }
+.fate .dots button[aria-pressed="true"] { background: #f4ede4; }
+.fate-axis { position: relative; height: 14px; font-size: 0.68rem; color: var(--muted); }
+.fate-axis span { position: absolute; transform: translateX(-50%); }
+.gasbox { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.gasbox h3 { margin: 0 0 6px; font-size: 0.85rem; }
+.gastab { border-collapse: collapse; font-size: 0.8rem; width: 100%; max-width: 560px; }
+.gastab th, .gastab td { padding: 2px 8px 2px 0; text-align: right; white-space: nowrap; }
+.gastab th:first-child, .gastab td:first-child { text-align: left; }
+.gastab thead th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.gastab td.up { color: var(--pos); font-weight: 700; }
+.neb { position: absolute; inset: 0; background: #06070a; z-index: 5; }
+.neb canvas { position: absolute; inset: 0 0 46px 0; width: 100%; height: calc(100% - 46px); }
+.nebbar { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--surface); border-top: 1px solid var(--line); }
+.nebbar b { font-size: 0.85rem; white-space: nowrap; }
+.nebbar input[type=range] { flex: 1; min-width: 60px; }
+.nebbar .mono { font-size: 0.8rem; white-space: nowrap; min-width: 64px; }
 .prof-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .chart { position: relative; height: 210px; }
@@ -281,6 +312,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           <button type="button" data-dim="3d" aria-pressed="true">3D</button>
           <button type="button" data-dim="flat" aria-pressed="false">Flat</button>
         </div>
+        <button type="button" class="btn" id="nebBtn" aria-pressed="false" hidden title="The gas this star gives back at the end of its life">Nebula</button>
         <span class="count mono" id="count" aria-live="off"></span>
         <!-- the playback rate beside the age: saved moments per second at the chosen speed (student view calls, 2026-11-15) -->
         <span class="count prate" id="prate" title="Play steps through the saved MESA moments at this rate; steps where nothing visible changes go ten times faster"></span>
@@ -304,10 +336,32 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         <div class="hoverbox" id="hoverBox" aria-hidden="true" hidden><b id="hbName"></b><span id="hbVal"></span><small id="hbPos"></small></div>
         <p class="sr-only" id="hoverLive" aria-live="polite"></p>
         <div class="msg" id="msg">Unpacking the MESA profiles…</div>
+        <div class="neb" id="nebWrap" hidden>
+          <canvas id="nebC" aria-label="The nebula of gas the star gave back, seen face on"></canvas>
+          <div class="nebbar"><b id="nebTitle">Nebula</b><button type="button" class="btn" id="nebPlay">Play</button>
+            <input type="range" id="nebT" min="0" max="1000" step="1" value="500" aria-label="Nebula age"><span class="mono" id="nebAge"></span>
+            <a class="btn" id="nebPulsar" href="neutron-stars.html" title="Neutron Stars and Pulsars demo" hidden>Pulsars</a>
+            <button type="button" class="btn" id="nebClose">Back to the star</button></div>
+        </div>
       </div>
       </div>
       <p class="viewline mono" id="viewline"></p>
       <p class="hint" id="stageHint" style="margin-top:-6px">Hover or tap any layer to name it and probe it · Scroll or pinch to zoom · Double click to reset · Arrow keys step moments and zoom.</p>
+
+      <section class="card" aria-label="Life of this star" id="lifeCard">
+        <div class="life-head"><h2>Life of this star</h2><span class="hint" id="lifeMass"></span></div>
+        <ol class="lifepath" id="lifePath"></ol>
+        <p class="hint" id="lifeNote" style="margin-top:8px"></p>
+        <div class="fate" id="fateBar" role="group" aria-label="Final state by initial mass"></div>
+        <div class="fate-axis mono" id="fateAxis" aria-hidden="true"></div>
+        <p class="hint" id="fateLine" style="margin-top:4px"></p>
+        <div class="gasbox" id="gasBox" hidden>
+          <h3 id="gasHead">Gas given back to space</h3>
+          <div style="overflow-x:auto"><table class="gastab mono" id="gasTab"></table></div>
+          <p class="hint" id="gasWhat" style="margin-top:6px"></p>
+        </div>
+        <p class="hint">Final states by initial mass from OpenStax Astronomy 2e, Table 23.1 (single stars; the boundaries are approximate and depend on composition, rotation and mass loss). Dots mark the masses with a MESA run here; press one to switch. Each stage above is the inferred stage of the saved moments, with how long the run spends in it; press a stage to jump to its start.</p>
+      </section>
 
       <section class="card" aria-label="Timeline">
         <div class="tl-row">
@@ -592,7 +646,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       const mo = {
         run: m.run, h, n, mass: c.mass.slice(0, n), logR: logR.slice(0, n), r,
         logT: col('logT'), logRho: col('logRho'),
-        h1: col('h1'), he4: col('he4'), c12: col('c12'), o16: col('o16'), ne20: col('ne20'), ne22: col('ne22'),
+        h1: col('h1'), he4: col('he4'), c12: col('c12'), n14: col('n14'), o16: col('o16'), ne20: col('ne20'), ne22: col('ne22'),
         mix: col('mixing_type'), cv: col('conv_vel'), eps: col('eps_nuc'), pp: col('pp'), cno: col('cno'), ta: col('tri_alpha'),
         eta: col('eta'), phase: col('phase'), gam: col('gamma'), psep: col('eps_phase_sep'),
         mg24: col('mg24'), si28: col('si28'), s_ca: col('s_ca'), fe_grp: col('fe_grp'), np: col('np'),
@@ -688,6 +742,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       let ip = 0; for (let i = 1; i < mo.n; i++) if ((mo.ta[i] || 0) > (mo.ta[ip] || 0)) ip = i;
       const peak = mo.ta[ip] || 0, offCenter = mo.mass[ip] > 0.01 * mo.M && (mo.ta[0] || 0) < 0.1 * peak;
       if (peak > 1e4 && offCenter) mo.stage = peak > 1e8 ? 'Helium flash' : 'Helium burning moving inward';
+    }
+    // a brown dwarf never burns hydrogen in a steady way: its center hydrogen never falls. It contracts until electron
+    // degeneracy at the center holds it up (center η above 3, where degeneracy pressure takes over), then only cools.
+    if (cH0 != null && D.moments[0].M < 0.08 && !ms.some((mo) => mo.cH != null && mo.cH < cH0 - 0.005)) {
+      D.brownDwarf = true;
+      for (const mo of ms) mo.stage = mo.eta && mo.eta[0] > 3 ? 'Brown dwarf cooling' : 'Brown dwarf contracting';
+    }
+    // a low mass star that ran out of hydrogen without ever lighting helium ends as a helium white dwarf
+    for (const mo of ms) {
+      if (D.has.massive || !(mo.cH != null && mo.cH < 1e-3) || !(mo.cHe > 0.5) || !(mo.R < 0.06)) continue;
+      if (/hydrogen shell|helium burning$/i.test(mo.stage) && !mo.shells.some((s) => /^He burning/.test(s.name))) mo.stage = 'Helium white dwarf';
     }
     // a single saved moment whose label differs from equal neighbors on both sides is
     // the core burning detection flickering near its threshold, so it takes the neighbors' label
@@ -3088,6 +3153,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const D = S.D, mo = cur(); if (!mo) return;
     $('scrub').max = D.N - 1; $('scrub').value = S.idx;
     $('tlPos').textContent = `${S.idx + 1} / ${D.N}`;
+    lifeMark(); renderGas();
     const runName = (mo.run || '').replace(/^LOGS_?/, '').replace(/_/g, ' ');
     const multiRun = new Set(D.moments.map((x) => x.run)).size > 1;
     $('stageLabel').innerHTML = mo.stage + ' <small>inferred</small>' + (multiRun && runName ? ' <small>· MESA stage: ' + runName + '</small>' : '');
@@ -3313,6 +3379,550 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (Math.abs(last.M - mo0.M) <= 1e-3 * mo0.M) parts.push(`no mass loss (M stays ${sci(mo0.M, 4)} M☉)`);
     return parts.join(', ');
   }
+  // ---------- the nebula: what the gas a star gives back looks like (Steve 2026-12-28) ----------
+  // Planetary nebula (a run that lost gas and ends as a hot white dwarf). The gas lost between two saved moments left the
+  // star at an ASSUMED V_WIND (15 km/s) and coasts, so at nebula time t it is a shell between V(t − a1) and V(t − a0), with
+  // its mass from MESA (star_mass) and its mix from the layer the star lost (layerMix). The hot star's ultraviolet light
+  // ionizes the gas out to where the recombinations in the shells inside use up all its ionizing photons (a Strömgren
+  // front): Q from a blackbody at the star's T_eff and L, recombination coefficient α_B = 2.59×10⁻¹³ cm³/s at 10⁴ K
+  // (Osterbrock & Ferland 2006, Table 2.1), every hydrogen ionized and helium once ionized inside the front. Ionized gas
+  // glows by recombination, so the brightness per volume goes as n_e n_p; the picture adds that along each line of sight.
+  // Assumed and not modeled: the speed, a spherical shape (most real planetary nebulae are not round), the fast wind
+  // of the hot star sweeping the inner edge into a thin rim, and the colors (typical emission lines).
+  // Supernova remnant (an explosion run): every zone outside the neutron star coasts at its speed in the last saved moment
+  // (free expansion, r = r₀ + v t), keeping its mass and mix; gas swept up from space is not modeled, which is fair until
+  // the swept mass is comparable to the ejected mass (the page computes when, for 1 atom per cm³).
+  const NEB = { open: false, kind: null, tau: 0, playing: false, lastT: 0 };
+  const YR_S = 31557600, RSUN_CM = 6.957e10, PC_CM = 3.0856775814913673e18, LY_CM = 299792458 * 31557600 * 100;
+  const MSUN_G = 1.98841e33, MH_G = 1.0078250 * 1.66053906892e-24, ALPHA_B = 2.59e-13, IH_EV = 13.598;   /* H ionization energy, NIST ASD */
+  const LSUN_ERG = 3.828e33, KB_EV = 1.380649e-23 / 1.602176634e-19;
+  const NEB_V = V_WIND * 1e5;   // cm/s
+  const NEB_VRIM = 25e5;        // cm/s: ASSUMED speed of the swept up rim (observed planetary nebula shells expand at about 20 to 40 km/s)
+  // ionizing photons per second from a blackbody of luminosity L (L☉) and temperature T (K): L × ∫ x²/(eˣ−1) dx over x > x₀ / (kT ∫ x³/(eˣ−1) dx)
+  function qIon(L, T) {
+    if (!(L > 0 && T > 0)) return 0;
+    const x0 = IH_EV / (KB_EV * T); let s = 0; const dx = 0.01;
+    for (let x = x0 + dx / 2; x < x0 + 60; x += dx) s += (x * x) / Math.expm1(x) * dx;
+    const kT = KB_EV * T * 1.602176634e-12;   // erg
+    return (L * LSUN_ERG * s) / (kT * (Math.PI ** 4 / 15));
+  }
+  const nebKind = (D) => (D.explode ? 'snr' : gasLostMix(D, D.N - 1).tot > 0.02 && D.moments[D.N - 1].R < 0.1 ? 'pn' : null);
+  // nebula time zero: planetary nebula, the last saved moment with R above 10 R☉ (the end of the giant stage); remnant, the explosion
+  function nebT0(D) {
+    if (D.nebT0 != null) return D.nebT0;
+    let k = -1; for (let i = 0; i < D.N; i++) if (D.moments[i].R > 10) k = i;
+    return (D.nebT0 = k >= 0 ? D.moments[k].age : D.moments[0].age);
+  }
+  // the star at an absolute age: linear in age between the saved moments around it
+  function starAt(D, age) {
+    const ms = D.moments; let j = ms.length - 1;
+    for (let i = D.ageMonoFrom; i < ms.length; i++) if (ms[i].age >= age) { j = i; break; }
+    const b = ms[j], a = ms[Math.max(D.ageMonoFrom, j - 1)];
+    if (a === b || !(b.age > a.age)) return { L: b.L, Teff: b.Teff, R: b.R, M: b.M, i: j };
+    const f = clamp((age - a.age) / (b.age - a.age), 0, 1), lg = (x, y) => 10 ** ((1 - f) * Math.log10(x) + f * Math.log10(y));
+    return { L: lg(a.L, b.L), Teff: lg(a.Teff, b.Teff), R: lg(a.R, b.R), M: (1 - f) * a.M + f * b.M, i: f < 0.5 ? j - 1 : j };
+  }
+  // shells (cm, g, mass fractions) at nebula time tau (years after nebT0)
+  function nebShells(D, tau) {
+    const out = [];
+    if (D.explode) {
+      const mo = D.moments[D.N - 1], t = tau * YR_S;
+      for (let j = 1; j < mo.n; j++) {
+        const v = Math.max(0, mo.vel ? mo.vel[j] || 0 : 0), r1 = mo.r[j] * RSUN_CM + v * t, r0p = mo.r[j - 1] * RSUN_CM + Math.max(0, mo.vel ? mo.vel[j - 1] || 0 : 0) * t;
+        const dm = (mo.mass[j] - mo.mass[j - 1]) * MSUN_G; if (!(dm > 0)) continue;
+        const x = {}; for (const [, k] of GAS_EL) if (mo[k]) x[k] = mo[k][j] || 0;
+        out.push({ r0: Math.min(r0p, r1), r1: Math.max(r0p, r1) * 1.0001 + 1, m: dm, x, v });
+      }
+      return out;
+    }
+    const t = nebT0(D) + tau, ms = D.moments;
+    for (let i = Math.max(1, D.ageMonoFrom + 1); i < D.N; i++) {
+      const a = ms[i - 1], b = ms[i], dm = a.M - b.M;
+      if (!(dm > 1e-7) || !(a.age < t)) continue;
+      const a1 = Math.min(b.age, t);
+      const share = b.age > a.age ? (a1 - a.age) / (b.age - a.age) : 1;
+      const L = layerMix(a, b.M, a.M); const x = {}; for (const k in L.sum) x[k] = L.sum[k] / (L.tot || 1);
+      const r0 = NEB_V * (t - a1) * YR_S, r1 = NEB_V * (t - a.age) * YR_S;
+      out.push({ r0, r1: Math.max(r1, r0 * 1.0001 + 1e10), m: dm * share * MSUN_G, x });
+    }
+    out.sort((p, q) => p.r0 - q.r0);
+    // the rim: the hot star's fast wind sweeps the slow gas inside R_rim = V_RIM τ into a thin shell (mass and mix kept)
+    const Rr = NEB_VRIM * tau * YR_S, rim = { r0: 0.88 * Rr, r1: Rr, m: 0, x: {}, rim: true }, keep = [];
+    for (const s of out) {
+      if (s.r0 >= Rr) { keep.push(s); continue; }
+      const f = s.r1 <= Rr ? 1 : (Rr ** 3 - s.r0 ** 3) / (s.r1 ** 3 - s.r0 ** 3), dm = s.m * f;
+      for (const k in s.x) rim.x[k] = (rim.x[k] || 0) + s.x[k] * dm;
+      rim.m += dm;
+      if (f < 1) keep.push({ r0: Rr, r1: s.r1, m: s.m - dm, x: s.x });
+    }
+    if (rim.m > 0 && Rr > 0) { for (const k in rim.x) rim.x[k] /= rim.m; keep.unshift(rim); }
+    return keep;
+  }
+  // ionization front and per shell emission measure density (n_e n_p) for a planetary nebula
+  function nebState(D, tau) {
+    const sh = nebShells(D, tau);
+    for (const s of sh) {
+      const V = (4 / 3) * Math.PI * (s.r1 ** 3 - s.r0 ** 3), rho = s.m / V, X = s.x.h1 ?? 0.7, Y = s.x.he4 ?? 0.28;
+      s.np = (X * rho) / MH_G; s.ne = s.np + (Y * rho) / (4 * MH_G); s.rho = rho; s.V = V;
+    }
+    const st = D.explode ? null : starAt(D, nebT0(D) + tau);
+    let Q = st ? qIon(st.L, st.Teff) : 0, Rion = 0, Mion = 0;
+    if (st) {
+      let left = Q;
+      for (const s of sh) {
+        const rate = s.ne * s.np * ALPHA_B * s.V;   // recombinations per second if the whole shell were ionized
+        if (rate <= left) { s.ion = 1; left -= rate; Rion = s.r1; Mion += s.m; continue; }
+        const f = left / rate; s.ion = f; left = 0;
+        Rion = Math.cbrt(s.r0 ** 3 + f * (s.r1 ** 3 - s.r0 ** 3)); Mion += f * s.m; break;
+      }
+      if (left > 0) Rion = Infinity;   // the photons run out of gas first: the whole nebula is ionized
+    }
+    return { sh, st, Q, Rion, Mion };
+  }
+  // projected brightness through a shell structure, at impact parameter b (cm): Σ w·(chord length inside each shell)
+  function chord(s, b) {
+    if (b >= s.r1) return 0;
+    const lo = Math.max(s.r0, b);
+    return 2 * (Math.sqrt(s.r1 * s.r1 - b * b) - Math.sqrt(Math.max(0, lo * lo - b * b)));
+  }
+  const NEB_RANGE = { pn: [100, 100000, 8000], snr: [1, 3000, 300] };   // nebula age slider: years, log scale, and where it opens
+  const SNR_COL = [['h1', [255, 85, 70]], ['he4', [235, 200, 120]], ['c12', [200, 120, 255]], ['n14', [255, 140, 200]], ['o16', [90, 225, 130]], ['ne', [150, 230, 90]],
+    ['mg24', [120, 210, 200]], ['si28', [255, 185, 70]], ['s_ca', [255, 150, 60]], ['fe_grp', [90, 150, 255]]];
+  let nebView = null;   // { lv, tgt } log10 of the view radius (cm), stepping like Grow and shrink
+  function nebProfile(D, tau, Rv) {
+    const N = 300, bmax = Rv * 1.5, prof = new Array(N);
+    const ns = D.explode ? { sh: nebShells(D, tau), st: null } : nebState(D, tau);
+    const sh = ns.sh;
+    // split a partly ionized shell at the front
+    const parts = [];
+    for (const s of sh) {
+      if (D.explode) { parts.push({ r0: s.r0, r1: s.r1, w: s.m / ((4 / 3) * Math.PI * (s.r1 ** 3 - s.r0 ** 3)), x: s.x }); continue; }
+      const e = s.ne * s.np, rho = s.rho;
+      if (!(s.ion > 0)) { parts.push({ r0: s.r0, r1: s.r1, n: rho }); continue; }
+      if (s.ion >= 1) { parts.push({ r0: s.r0, r1: s.r1, e, rho, rim: s.rim }); continue; }
+      const rf = Math.cbrt(s.r0 ** 3 + s.ion * (s.r1 ** 3 - s.r0 ** 3));
+      parts.push({ r0: s.r0, r1: rf, e, rho, rim: s.rim }, { r0: rf, r1: s.r1, n: rho });
+    }
+    const Rion = ns.Rion;
+    for (let k = 0; k < N; k++) {
+      const b = (k / (N - 1)) * bmax, p = { ion: 0, oiii: 0, neu: 0, col: [0, 0, 0], mass: 0 };
+      for (const q of parts) {
+        const L = chord(q, b); if (!(L > 0)) continue;
+        if (D.explode) {
+          const cm = q.w * L; p.mass += cm;
+          let tot = 0; for (const [k2] of SNR_COL) tot += q.x[k2] || 0;
+          for (const [k2, c] of SNR_COL) { const f = (q.x[k2] || 0) / (tot || 1); p.col[0] += cm * f * c[0]; p.col[1] += cm * f * c[1]; p.col[2] += cm * f * c[2]; }
+        } else if (q.e != null) {
+          const em = q.e * L; p.ion += em;
+          // the doubly ionized oxygen zone sits close to a very hot star (illustrative split: the inner 60% of the ionized radius)
+          if (ns.st && ns.st.Teff > 40000 && q.rim) p.oiii += em;
+        } else p.neu += q.n * L;
+      }
+      prof[k] = p;
+    }
+    return { prof, bmax, ns };
+  }
+  // the radius holding most of what is drawn, for the view
+  function nebFitR(D, tau) {
+    const sh = D.explode ? nebShells(D, tau) : nebState(D, tau).sh;
+    if (!sh.length) return RSUN_CM;
+    if (D.explode) { const tot = sh.reduce((s, q) => s + q.m, 0); let c = 0; for (const q of sh.slice().sort((a, b) => a.r1 - b.r1)) { c += q.m; if (c >= 0.995 * tot) return q.r1 * 1.15; } return sh[sh.length - 1].r1; }
+    const ns = nebState(D, tau), Rr = NEB_VRIM * tau * YR_S;
+    if (isFinite(ns.Rion) && ns.Rion > 0) return Math.max(ns.Rion, Rr) * 1.3;
+    if (Rr > 0) return Rr * 2;
+    // all ionized: where the emission measure (n_e n_p V) reaches 97% of the total
+    const em = ns.sh.map((s) => s.ne * s.np * s.V), tot = em.reduce((a, b) => a + b, 0); let c = 0;
+    for (let i = 0; i < ns.sh.length; i++) { c += em[i]; if (c >= 0.97 * tot) return ns.sh[i].r1 * 1.15; }
+    return ns.sh[ns.sh.length - 1].r1;
+  }
+  function nebRef(D) {
+    if (D.nebRef) return D.nebRef;
+    let ref = 1e-300; const [a, b] = NEB_RANGE[D.explode ? 'snr' : 'pn'];
+    for (let k = 0; k <= 8; k++) {
+      const tau = a * (b / a) ** (k / 8), Rv = nebFitR(D, tau), { prof } = nebProfile(D, tau, Rv);
+      for (const p of prof) ref = Math.max(ref, D.explode ? p.mass : p.ion);
+    }
+    return (D.nebRef = ref);
+  }
+  const fmtLy = (cm) => { const ly = cm / LY_CM; return ly >= 0.1 ? +ly.toPrecision(2) + ' ly' : ly * 63241.077 >= 1 ? grp(ly * 63241.077) + ' AU' : sci(cm / RSUN_CM, 2) + ' R☉'; };
+  function drawNebula(dt) {
+    const D = S.D, cvs = $('nebC'); if (!D || !NEB.open || !cvs) return false;
+    const r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
+    if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
+    const c = cvs.getContext('2d'), tau = NEB.tau;
+    // the view radius steps like Grow and shrink, so the nebula is seen to grow before the view eases out
+    const fit = nebFitR(D, tau), home = Math.log10(fit);
+    if (!nebView || nebView.D !== D || reduced) nebView = { lv: home, tgt: home, D };
+    const q = fit / 10 ** nebView.tgt;
+    if (q > 1.05 || q < 0.45) nebView.tgt = home;
+    let easing = false;
+    { const dd = nebView.tgt - nebView.lv; if (Math.abs(dd) > 0.002) { nebView.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else nebView.lv = nebView.tgt; }
+    const Rv = 10 ** nebView.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46, s = Rpx / Rv;
+    const { prof, bmax, ns } = nebProfile(D, tau, Rv), ref = nebRef(D), N = prof.length;
+    // image at half resolution, then scaled up smooth
+    const sc = 2, iw = Math.ceil((w * d) / sc), ih = Math.ceil((h * d) / sc), img = c.createImageData(iw, ih), px = img.data;
+    const stretch = (x) => Math.asinh(x * 10) / Math.asinh(10);
+    for (let y = 0; y < ih; y++) for (let x = 0; x < iw; x++) {
+      const bx = ((x * sc) / d - cx) / s, by = ((y * sc) / d - cy) / s, b = Math.hypot(bx, by);
+      const f = (b / bmax) * (N - 1); let R = 0, G = 0, B = 0;
+      if (f < N - 1) {
+        const k = Math.floor(f), u = f - k, P = prof[k], Q = prof[k + 1];
+        if (D.explode) {
+          const m = (1 - u) * P.mass + u * Q.mass;
+          if (m > 0) { const br = stretch(m / ref); const cr = ((1 - u) * P.col[0] + u * Q.col[0]) / m, cg = ((1 - u) * P.col[1] + u * Q.col[1]) / m, cb = ((1 - u) * P.col[2] + u * Q.col[2]) / m; R = cr * br; G = cg * br; B = cb * br; }
+        } else {
+          const I = (1 - u) * P.ion + u * Q.ion, O = (1 - u) * P.oiii + u * Q.oiii, Nn = (1 - u) * P.neu + u * Q.neu;
+          if (I > 0) { const br = stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
+          if (Nn > 0) { const n2 = Math.min(1, Math.sqrt(Nn / (ns.sh.reduce((a, s2) => Math.max(a, s2.rho), 0) * Rv * 0.2 || 1))) * 0.22; R += 120 * n2; G += 80 * n2; B += 55 * n2; }
+        }
+      }
+      const o = (y * iw + x) * 4; px[o] = Math.min(255, R + 6); px[o + 1] = Math.min(255, G + 7); px[o + 2] = Math.min(255, B + 12); px[o + 3] = 255;
+    }
+    const tmp = nebC2 || (nebC2 = document.createElement('canvas')); tmp.width = iw; tmp.height = ih; tmp.getContext('2d').putImageData(img, 0, 0);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(tmp, 0, 0, cvs.width, cvs.height);
+    c.setTransform(d, 0, 0, d, 0, 0);
+    const T = sliceTokens(), p = ps();
+    // the central remnant
+    {
+      const st = ns.st, col = st ? bbColor(st.Teff).map((v) => Math.round(255 * v)) : [190, 215, 255];
+      const g = c.createRadialGradient(cx, cy, 0, cx, cy, 9 * p); g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},1)`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 9 * p, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, 1.8 * p, 0, 7); c.fill();
+    }
+    // Neptune's orbit for scale, when it shows
+    { const rN = 30.07 * 1.495978707e13 * s; if (rN > 6 && rN < Rpx * 1.4) { c.strokeStyle = 'rgba(226,214,199,0.55)'; c.setLineDash([3, 4]); c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, rN, 0, 7); c.stroke(); c.setLineDash([]); c.font = `600 ${10.5 * p}px ${uiFont()}`; c.fillStyle = '#e2d6c7'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText("Neptune's orbit, to scale", cx + rN + 4 * p, cy); } }
+    // scale bar
+    {
+      let len = niceStep(Rv * 0.4 / LY_CM) * LY_CM; while (len * s > 150 * p) len /= 2;
+      const x0 = 14 * p, y0 = h - 22 * p, lp = len * s;
+      c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke();
+      c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(fmtLy(len), x0, y0 - 6 * p);
+    }
+    // notes
+    const lines = [];
+    if (D.explode) {
+      const sh = ns.sh, tot = sh.reduce((a, s2) => a + s2.m, 0), vmax = Math.max(...sh.map((s2) => s2.v));
+      const nism = 1.4 * MH_G, Rsw = Math.cbrt((3 * tot) / (4 * Math.PI * nism)), tsw = Rsw / (vmax || 1) / YR_S;   /* swept up mass = thrown off mass, n = 1 atom per cm³ with helium (mean mass 1.4 m_H) */
+      lines.push([`Supernova remnant ${fmtDur(tau)} after the explosion`, T.ink, 700]);
+      lines.push([`Gas thrown off: ${sci(tot / MSUN_G, 3)} M☉ · fastest ${grp(vmax / 1e5)} km/s · view radius ${fmtLy(Rv)}`, T.muted]);
+      lines.push([`Free expansion: each layer keeps the speed MESA gives it. Gas swept up from space (1 atom per cm³) would equal the thrown off mass at about ${fmtDur(tsw)}${tau > tsw ? '; past that the real remnant slows and this picture no longer holds' : ''}.`, tau > tsw ? T.pos : T.muted]);
+      lines.push([`Center: the neutron star, ${sci(D.moments[D.N - 1].mass[0], 3)} M☉ (the mass MESA cut out at the start of the explosion), far smaller than a pixel`, T.muted]);
+      lines.push(['Colors: which element the gas is made of (key below), not what a telescope sees; brightness: the amount of gas along each line of sight', T.muted]);
+    } else {
+      const st = ns.st;
+      lines.push([`Planetary nebula ${fmtDur(tau)} after the giant stage`, T.ink, 700]);
+      lines.push([isFinite(ns.Rion) ? `Glowing (ionized) gas out to ${fmtLy(ns.Rion)}: ${sci(ns.Mion / MSUN_G, 2)} M☉ of the ${sci(gasLostMix(D, D.N - 1).tot, 3)} M☉ lost` : `All the lost gas in view is ionized (the star's ultraviolet light outruns the gas)`, T.muted]);
+      lines.push([`Central star: T_eff ${grp(st.Teff)} K, L ${sci(st.L, 3)} L☉, R ${sci(st.R, 2)} R☉ · ionizing photons ${sci(ns.Q, 2)} per second`, T.muted]);
+      lines.push([`Assumed: the gas leaves at ${V_WIND} km/s, the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s, a round shape; colors are typical emission lines (oxygen green blue in the rim around a very hot star, hydrogen and nitrogen red)`, T.muted]);
+    }
+    if (easing) lines.push([nebView.tgt > nebView.lv ? 'View zooming out to follow the gas' : 'View zooming in', T.pos, 700]);
+    let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
+    for (const [txt0, col, wt] of lines) {
+      c.font = `${wt || 600} ${(wt ? 13 : 11.5) * p}px ${uiFont()}`;
+      const fs = (wt ? 13 : 11.5) * p, maxW = Math.min(w - 30 * p, 760 * p);
+      // translate first, then wrap the translated words (see demos/lib/i18n.md)
+      const txt = typeof VDI18N === 'object' ? VDI18N.t(txt0) : txt0;
+      const rows = []; let row = '';
+      for (const wd of txt.split(' ')) { const tryRow = row ? row + ' ' + wd : wd; if (row && c.measureText(tryRow).width > maxW) { rows.push(row); row = wd; } else row = tryRow; }
+      rows.push(row);
+      const draw = () => { for (const rw of rows) { const tw = c.measureText(rw).width; c.fillStyle = 'rgba(12,9,6,0.82)'; c.fillRect(8 * p, y - 3 * p, tw + 10 * p, fs + 6 * p); c.fillStyle = col; c.fillText(rw, 13 * p, y); y += fs + 5 * p; } };
+      if (typeof VDI18N === 'object' && VDI18N.raw) VDI18N.raw(draw); else draw();
+      y += 4 * p;
+    }
+    if (D.explode) {   // key
+      let x = 13 * p; const yk = h - 50 * p; c.font = `600 ${10.5 * p}px ${uiFont()}`; c.textBaseline = 'middle';
+      for (const [k, col] of SNR_COL) {
+        const nm = (GAS_EL.find((e) => e[1] === k) || [k])[0], tw = c.measureText(nm).width;
+        if (x + tw + 22 * p > w) break;
+        c.fillStyle = `rgb(${col.join(',')})`; c.fillRect(x, yk - 5 * p, 10 * p, 10 * p); c.fillStyle = T.ink; c.fillText(nm, x + 14 * p, yk); x += tw + 26 * p;
+      }
+    }
+    $('nebAge').textContent = fmtDur(tau);
+    return easing;
+  }
+  let nebC2 = null;
+  function nebOpen(on, want) {
+    const D = S.D, kind = want === 'ns' && D && D.explode ? 'ns' : D ? nebKind(D) : null;
+    NEB.open = !!(on && kind); NEB.kind = kind;
+    $('nebWrap').hidden = !NEB.open;
+    if (NEB.open) {
+      setPlaying(false);
+      const isNS = kind === 'ns';
+      $('nebT').hidden = $('nebPlay').hidden = $('nebAge').hidden = isNS; $('nebPulsar').hidden = !isNS;
+      $('nebTitle').textContent = isNS ? 'Neutron star' : kind === 'snr' ? 'Supernova remnant' : 'Planetary nebula';
+      if (isNS) { drawNS(); }
+      else {
+        const [a, b, t0] = NEB_RANGE[kind]; NEB.tau = t0; nebView = null;
+        const sl = $('nebT'); sl.value = Math.round(1000 * Math.log10(t0 / a) / Math.log10(b / a));
+        nebLoop();
+      }
+    } else { NEB.playing = false; $('nebPlay').textContent = 'Play'; }
+    $('nebBtn').setAttribute('aria-pressed', String(NEB.open));
+  }
+  let nebRaf = 0;
+  function nebLoop() {
+    if (nebRaf) return;
+    nebRaf = requestAnimationFrame((now) => {
+      nebRaf = 0; if (!NEB.open || NEB.kind === 'ns') return;
+      const dt = NEB.lastT ? Math.min(0.1, (now - NEB.lastT) / 1000) : 0; NEB.lastT = now;
+      const [a, b] = NEB_RANGE[NEB.kind];
+      if (NEB.playing) {
+        NEB.tau = Math.min(b, NEB.tau * 10 ** (dt * 0.25 * S.speed));   // a quarter of a decade per second at 1×
+        $('nebT').value = Math.round(1000 * Math.log10(NEB.tau / a) / Math.log10(b / a));
+        if (NEB.tau >= b) { NEB.playing = false; $('nebPlay').textContent = 'Play'; }
+      }
+      const easing = drawNebula(dt);
+      if (NEB.playing || easing) nebLoop(); else NEB.lastT = 0;
+    });
+  }
+
+  // ---------- the neutron star the explosion leaves ----------
+  // Solved from the Tolman-Oppenheimer-Volkoff equations by tools/star-slice/neutron_star.py --mb 1.5156 (the baryon mass
+  // the explosion run cut out at the center): SLy equation of state in the piecewise polytrope form of Read et al. 2009
+  // (Phys. Rev. D 79, 124032). Layer edges by density: neutron drip 4.3×10¹¹ g/cm³ (Haensel, Potekhin and Yakovlev 2007),
+  // crust to core 1.28×10¹⁴ g/cm³ (Douchin and Haensel 2001), inner core from twice nuclear density (2 × 2.8×10¹⁴ g/cm³),
+  // where what the matter is made of is not known. Not from MESA. rho: [r (km), density (g/cm³)] from the center out.
+  const NS = {"baryon_mass":1.5156,"mass":1.3753,"radius_km":11.721,"rho_c":880000000000000.0,"r_inner_core_km":7.789,"r_core_km":10.775,"r_drip_km":11.301,"rho":[[0.0,880000000000000.0],[0.25451,879700000000000.0],[0.51051,878700000000000.0],[0.76651,877100000000000.0],[1.02251,874800000000000.0],[1.27851,871900000000000.0],[1.53451,868300000000000.0],[1.79051,864100000000000.0],[2.04651,859200000000000.0],[2.30251,853700000000000.0],[2.55851,847500000000000.0],[2.81451,840600000000000.0],[3.07051,833100000000000.0],[3.32651,824800000000000.0],[3.58251,815900000000000.0],[3.83851,806300000000000.0],[4.09451,796000000000000.0],[4.35051,785000000000000.0],[4.60651,773200000000000.0],[4.86251,760800000000000.0],[5.11851,747600000000000.0],[5.37451,733600000000000.0],[5.63051,718800000000000.0],[5.88651,703300000000000.0],[6.14251,686900000000000.0],[6.39851,669700000000000.0],[6.65451,651600000000000.0],[6.91051,632600000000000.0],[7.16651,612600000000000.0],[7.42251,591700000000000.0],[7.67851,569700000000000.0],[7.93451,546600000000000.0],[8.19051,522300000000000.0],[8.44651,496700000000000.0],[8.70251,469800000000000.0],[8.95851,441300000000000.0],[9.21451,410900000000000.0],[9.47051,378300000000000.0],[9.72651,343000000000000.0],[9.98251,304300000000000.0],[10.23851,260800000000000.0],[10.49451,209900000000000.0],[10.75051,142200000000000.0],[11.00624,31700000000000.0],[11.19068,4918000000000.0],[11.34514,268600000000.0],[11.50733,37800000000.0],[11.60261,5300000000.0],[11.65784,745900000.0],[11.68959,104800000.0],[11.70761,16160000.0],[11.71566,3257000.0],[11.71882,656600.0],[11.72006,132300.0],[11.72055,26680.0],[11.72074,5377.0],[11.72081,1084.0],[11.72084,218.4],[11.72085,44.03],[11.72086,8.875],[11.72086,1.735],[11.72086,0.0007569]]};
+  const NS_LAYERS = [
+    { name: 'Inner core', what: 'What matter is like here is not known: neutrons squeezed beyond nuclear density, perhaps with other particles or free quarks', col: [92, 70, 140] },
+    { name: 'Outer core', what: 'A fluid of neutrons with a few percent protons, electrons and muons, likely superfluid', col: [70, 110, 170] },
+    { name: 'Inner crust', what: 'A lattice of very neutron rich nuclei in a sea of free neutrons that have dripped out of them', col: [150, 120, 80] },
+    { name: 'Outer crust', what: 'A solid lattice of nuclei (iron at the top, more neutron rich deeper) in a sea of electrons', col: [190, 160, 110] }
+  ];
+  function drawNS() {
+    const cvs = $('nebC'), r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
+    if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
+    const c = cvs.getContext('2d'), T = sliceTokens(), p = ps();
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#06070a'; c.fillRect(0, 0, w, h);
+    const VDI18N = window.VDI18N || { t: (s) => s, raw: (f) => f() }, raw = (f) => (VDI18N.raw ? VDI18N.raw(f) : f());
+    const wrap = (txt, maxW) => { const rows = []; let row = ''; for (const wd of txt.split(' ')) { const t2 = row ? row + ' ' + wd : wd; if (row && c.measureText(t2).width > maxW) { rows.push(row); row = wd; } else row = t2; } rows.push(row); return rows; };
+    // numbers from the model
+    const Mg = NS.mass * 1.98841e30, Rm = NS.radius_km * 1e3, Gc = 6.67430e-11, cc = 299792458;
+    const comp = 2 * Gc * Mg / (Rm * cc * cc), gS = Gc * Mg / (Rm * Rm * Math.sqrt(1 - comp));
+    const tsp = 5 * NS.rho_c / 1e6;   /* tonnes in a teaspoon (5 cm³) at the center */
+    const lines = [[VDI18N.t('Neutron star left by the explosion') + `: ${NS.mass.toFixed(2)} M☉ ` + VDI18N.t('in a sphere') + ` ${(2 * NS.radius_km).toFixed(1)} km ` + VDI18N.t('across'), T.ink, 700],
+      [VDI18N.t('Earth is') + ` ${grp(Math.round(2 * 6371.0 / (2 * NS.radius_km)))} ` + VDI18N.t('times wider. Center density') + ` ${sci(NS.rho_c, 2)} g/cm³: ` + VDI18N.t('a teaspoon of it would weigh about') + ` ${sci(tsp / 1e9, 2)} ` + VDI18N.t('billion tonnes'), T.muted],
+      [VDI18N.t('Surface gravity') + ` ${sci(gS / 9.81, 2)} ` + VDI18N.t("times Earth's; escape speed") + ` ${Math.round(100 * Math.sqrt(comp))}% ` + VDI18N.t('of the speed of light'), T.muted],
+      [VDI18N.t('Structure from the SLy equation of state (Read et al. 2009) through the equations of stellar structure in general relativity, not from MESA.') + ` ${NS.baryon_mass.toFixed(3)} M☉ ` + VDI18N.t('of matter fell in; the star weighs less than that because its binding energy left as neutrinos. The inner core is the least certain part.'), T.muted]];
+    let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
+    for (const [txt, col, wt] of lines) {
+      const fs = (wt ? 13 : 11.5) * p; c.font = `${wt || 400} ${fs}px ${uiFont()}`;
+      const rows = wrap(txt, Math.min(w - 30 * p, 820 * p));
+      raw(() => { for (const rw of rows) { c.fillStyle = col; c.fillText(rw, 12 * p, y); y += fs + 4 * p; } });
+      y += 3 * p;
+    }
+    // the slice: a half disk standing on its cut face, labels in a column to its right (below it on narrow screens)
+    const top = y + 14 * p, side = w >= 560 * p, colW = side ? Math.min(330 * p, w * 0.4) : 0;
+    const Rpx = Math.max(20, side ? Math.min(w - colW - 60 * p, h - top - 34 * p) : Math.min((w - 30 * p) / 2, h - top - 4 * 23 * p - 30 * p));
+    const cx = side ? 20 * p + Rpx : w / 2, cy = side ? h - 24 * p : top + Rpx, km = Rpx / NS.radius_km;
+    const edges = [0, NS.r_inner_core_km, NS.r_core_km, NS.r_drip_km, NS.radius_km];
+    const lr0 = Math.log10(NS.rho_c), lr1 = 6;   /* shade by log density: darker is denser */
+    for (let k = NS.rho.length - 1; k >= 0; k--) {
+      const [rk, rho] = NS.rho[k], L = NS_LAYERS[rk < edges[1] ? 0 : rk < edges[2] ? 1 : rk < edges[3] ? 2 : 3];
+      const sh = 0.55 + 0.45 * clamp((lr0 - Math.log10(Math.max(rho, 1))) / (lr0 - lr1), 0, 1);
+      const rOut = k + 1 < NS.rho.length ? NS.rho[k + 1][0] : NS.radius_km;
+      c.fillStyle = `rgb(${L.col.map((v) => Math.round(v * sh)).join(',')})`;
+      c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, rOut * km, Math.PI, 2 * Math.PI); c.closePath(); c.fill();
+    }
+    c.strokeStyle = 'rgba(244,237,228,0.7)'; c.lineWidth = 1;
+    for (const e of edges.slice(1)) { c.beginPath(); c.arc(cx, cy, e * km, Math.PI, 2 * Math.PI); c.stroke(); }
+    // labels: each layer named, with its radii, from the surface down
+    const lx = side ? cx + Rpx + 26 * p : 12 * p, lw = side ? w - lx - 10 * p : w - 24 * p;
+    let ly = side ? top : cy + 8 * p;
+    for (let k = 3; k >= 0; k--) {
+      const t1 = VDI18N.t(NS_LAYERS[k].name) + ': ' + (k === 0 ? VDI18N.t('center') : edges[k].toFixed(2) + ' km') + ' ' + VDI18N.t('to') + ' ' + edges[k + 1].toFixed(2) + ' km';
+      c.font = `600 ${12 * p}px ${uiFont()}`; const r1 = wrap(t1, lw);
+      c.font = `${11 * p}px ${uiFont()}`; const r2 = side ? wrap(VDI18N.t(NS_LAYERS[k].what), lw) : [];
+      const yy = ly;
+      raw(() => {
+        c.font = `600 ${12 * p}px ${uiFont()}`; c.fillStyle = `rgb(${NS_LAYERS[k].col.map((v) => Math.min(255, Math.round(v * 1.6))).join(',')})`;
+        for (const rw of r1) { c.fillText(rw, lx, ly); ly += 15 * p; }
+        c.font = `${11 * p}px ${uiFont()}`; c.fillStyle = T.muted;
+        for (const rw of r2) { c.fillText(rw, lx, ly); ly += 14 * p; }
+      });
+      if (side) {   /* leader from the label to the middle of its layer, on the upper right of the slice */
+        const rr = (edges[k] + edges[k + 1]) / 2, ang = -Math.PI * (0.42 - 0.1 * (3 - k)), px = cx + Math.cos(ang) * rr * km, py = cy + Math.sin(ang) * rr * km;
+        c.strokeStyle = 'rgba(244,237,228,0.45)'; c.beginPath(); c.moveTo(lx - 6 * p, yy + 7 * p); c.lineTo(px, py); c.stroke();
+        c.fillStyle = '#f4ede4'; c.beginPath(); c.arc(px, py, 2 * p, 0, 2 * Math.PI); c.fill();
+      }
+      ly += 8 * p;
+    }
+    // scale bar in km
+    { const x0 = 14 * p, y0 = h - 8 * p, lp = 5 * km; c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke(); c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('5 km', x0 + 4 * p, y0 - 6 * p); c.textBaseline = 'top'; }
+  }
+
+  // ---------- life of this star: the run's stages in order, what comes after, and the fate by initial mass ----------
+  // OpenStax Astronomy 2e, Table 23.1, "The Ultimate Fate of Stars and Substellar Objects with Different Masses" (initial masses, M☉)
+  const FATES = [
+    { lo: 0.004, hi: 0.01, name: 'Planet', fate: 'a planet', col: '#5d6b7a' },
+    { lo: 0.01, hi: 0.08, name: 'Brown dwarf', fate: 'a brown dwarf', col: '#7a4a3a' },
+    { lo: 0.08, hi: 0.25, name: 'He white dwarf', fate: 'a white dwarf made mostly of helium', col: '#a0493c' },
+    { lo: 0.25, hi: 8, name: 'C/O white dwarf', fate: 'a white dwarf made mostly of carbon and oxygen', col: '#9b6a2f' },
+    { lo: 8, hi: 10, name: 'O/Ne/Mg white dwarf', fate: 'a white dwarf made of oxygen, neon and magnesium', col: '#6f7a3a' },
+    { lo: 10, hi: 40, name: 'Neutron star', fate: 'a supernova explosion that leaves a neutron star', col: '#3c6f8f' },
+    { lo: 40, hi: 120, name: 'Black hole', fate: 'a supernova explosion that leaves a black hole', col: '#4b3f7a' }
+  ];
+  const fateOf = (m) => FATES.find((f) => m >= f.lo && m < f.hi) || (m < 0.01 ? FATES[0] : FATES[FATES.length - 1]);
+  const dsByFile = (re) => S.datasets.find((d) => !d.local && re.test(d.file || ''));
+  // the run's stages in order, merging repeats; each with its first moment and the time spent in it
+  function lifeStages(D) {
+    if (D.life) return D.life;
+    const out = [], ms = D.moments;
+    ms.forEach((mo, i) => {
+      const st = mo.stage.replace(/^Supergiant/, 'Giant');
+      const last = out[out.length - 1];
+      if (last && last.st === st) { last.end = i; return; }
+      // a stage seen before, two steps back (flashes that alternate): fold the short one in between back into it
+      if (out.length >= 2 && out[out.length - 2].st === st && out[out.length - 1].end - out[out.length - 1].i < 3) { const sh = out.pop(); out[out.length - 1].end = i; out[out.length - 1].fold = (out[out.length - 1].fold || 0) + (sh.end - sh.i + 1); return; }
+      out.push({ st, i, end: i });
+    });
+    for (const s of out) { const a = ms[s.i].age, b = ms[Math.min(ms.length - 1, s.end + 1)].age; s.dur = isNum(a) && isNum(b) ? Math.max(0, b - a) : null; }
+    return (D.life = out);
+  }
+  // what follows the end of this run
+  function lifeNext(D) {
+    const last = D.moments[D.N - 1], m0 = D.moments[0].M;
+    const wd = dsByFile(/^wd_cool/), sn = dsByFile(/^explode_/);
+    if (D.explode) return { text: D.remnantText || '', chips: [] };
+    if (D.collapse) return { text: 'The iron core collapses in under a second.', chips: sn && sn.D !== D ? [{ label: 'Next: the explosion (' + sn.label + ')', d: sn }] : [], end: sn ? '' : 'Supernova (not modeled here)' };
+    const isWD = !(last.cH > 1e-3) && last.R < 0.1;
+    if (isWD && D.moments[0].cH == null) return { text: '', chips: [], end: 'Keeps cooling and fading forever' };
+    if (isWD && last.M > 0.45) return { text: '', chips: wd && wd.D !== D ? [{ label: 'Next: a white dwarf cools and freezes (' + wd.label + ')', d: wd }] : [], end: wd ? '' : 'Cools and fades' };
+    if (isWD) return { text: '', chips: [], end: 'Cools and fades' };
+    if (m0 < 0.08) return { text: '', chips: [], end: 'Keeps cooling and fading forever' };
+    return { text: '', chips: [], end: '' };
+  }
+  function renderLife() {
+    const D = S.D, box = $('lifePath'); if (!D || !box) return;
+    const st = lifeStages(D), nx = lifeNext(D);
+    box.innerHTML = '';
+    st.forEach((s) => {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = escapeHtml(s.st) + (s.dur != null && s.dur > 0 ? '<small>' + escapeHtml(fmtDur(s.dur)) + '</small>' : '');
+      b.dataset.i = s.i; b.dataset.end = s.end;
+      b.addEventListener('click', () => { setPlaying(false); setMoment(s.i); });
+      li.appendChild(b); box.appendChild(li);
+    });
+    const nk = nebKind(D);
+    if (nk) {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
+      b.innerHTML = (nk === 'snr' ? 'Supernova remnant' : 'Planetary nebula') + '<small>see the gas it gives back</small>';
+      b.addEventListener('click', () => { nebOpen(true); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      li.appendChild(b); box.appendChild(li);
+    }
+    if (D.explode) {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
+      b.innerHTML = 'Neutron star<small>open the star it leaves</small>';
+      b.addEventListener('click', () => { nebOpen(true, 'ns'); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      li.appendChild(b); box.appendChild(li);
+    }
+    for (const c of nx.chips) {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
+      b.textContent = c.label; b.addEventListener('click', () => selectDataset(S.datasets.indexOf(c.d), false));
+      li.appendChild(b); box.appendChild(li);
+    }
+    if (nx.end) { const li = document.createElement('li'), sp = document.createElement('span'); sp.className = 'end'; sp.textContent = nx.end; li.appendChild(sp); box.appendChild(li); }
+    $('lifeNote').textContent = nx.text || ''; $('lifeNote').hidden = !nx.text;
+    const ent = S.datasets.find((d) => d.D === D), m0 = ent && isNum(ent.mass) ? ent.mass : D.moments[0].M;
+    $('lifeMass').textContent = D.explode || D.moments[0].cH == null ? D.label : 'Initial mass ' + fmtMass(m0);
+    // fate bar: one band per range of Table 23.1, widths in log mass
+    const list = embedded(), L = (m) => Math.log10(m), a = L(FATES[0].lo), z = L(FATES[FATES.length - 1].hi);
+    const bar = $('fateBar'); bar.innerHTML = '';
+    const here = D.moments[0].cH == null ? null : fateOf(m0);
+    for (const f of FATES) {
+      const el = document.createElement('div'); el.style.flex = (L(f.hi) - L(f.lo)) / (z - a) + ' 1 0'; el.style.background = f.col;
+      el.title = `${+f.lo.toPrecision(2)} to ${+f.hi.toPrecision(2)} M☉: ${f.fate}`;
+      if (f === here) el.classList.add('on');
+      const wide = (L(f.hi) - L(f.lo)) / (z - a) > 0.08;
+      el.innerHTML = `<span>${wide ? escapeHtml(f.name) : '&nbsp;'}</span>`;
+      const dots = document.createElement('div'); dots.className = 'dots';
+      for (const d of list.filter((d) => d.mass >= f.lo && d.mass < f.hi)) {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(!!(d.D && d.D === D)));
+        b.title = fmtMass(d.mass) + ' run'; b.setAttribute('aria-label', fmtMass(d.mass) + ' run');
+        b.addEventListener('click', () => selectDataset(S.datasets.indexOf(d), true));
+        dots.appendChild(b);
+      }
+      el.appendChild(dots); bar.appendChild(el);
+    }
+    $('fateAxis').innerHTML = [0.01, 0.08, 0.25, 1, 8, 40].map((m) => `<span style="left:${((L(m) - a) / (z - a) * 100).toFixed(2)}%">${m}</span>`).join('');
+    $('fateLine').textContent = here ? `Initial mass ${fmtMass(m0)} is in the ${+here.lo.toPrecision(2)} to ${+here.hi.toPrecision(2)} M☉ range: the end is ${here.fate}.` : '';
+    lifeMark();
+  }
+  // ---------- the gas a star gives back: mass fractions of what it lost or threw off, next to the gas it started with ----------
+  const GAS_EL = [['Hydrogen', 'h1'], ['Helium', 'he4'], ['Carbon', 'c12'], ['Nitrogen', 'n14'], ['Oxygen', 'o16'], ['Neon', 'ne'],
+    ['Magnesium', 'mg24'], ['Silicon', 'si28'], ['Sulfur to calcium', 's_ca'], ['Iron group', 'fe_grp']];
+  // mass weighted mix of moment mo between enclosed masses a and b (M☉); zone j holds mass[j-1] to mass[j]
+  function layerMix(mo, a, b) {
+    const sum = {}; let tot = 0;
+    for (let j = 0; j < mo.n; j++) {
+      const lo = Math.max(a, j ? mo.mass[j - 1] : 0), hi = Math.min(b, mo.mass[j]);
+      if (!(hi > lo)) continue;
+      const w = hi - lo; tot += w;
+      for (const [, k] of GAS_EL) if (mo[k]) sum[k] = (sum[k] || 0) + w * (mo[k][j] || 0);
+    }
+    return { sum, tot };
+  }
+  // gas lost up to moment upto: between saved moments, the layer of the earlier moment between the two total masses
+  function gasLostMix(D, upto) {
+    const key = upto; D.gasCache = D.gasCache || new Map();
+    if (D.gasCache.has(key)) return D.gasCache.get(key);
+    const sum = {}; let tot = 0;
+    for (let i = 1; i <= upto; i++) {
+      const a = D.moments[i - 1], dm = a.M - D.moments[i].M;
+      if (!(dm > 1e-9)) continue;
+      const L = layerMix(a, D.moments[i].M, a.M);
+      if (!(L.tot > 0)) continue;
+      const f = dm / L.tot; tot += dm;
+      for (const k in L.sum) sum[k] = (sum[k] || 0) + L.sum[k] * f;
+    }
+    const out = { sum, tot }; D.gasCache.set(key, out); return out;
+  }
+  const pct = (x) => (!(x > 0) ? '0' : x >= 0.1 ? (100 * x).toFixed(1) + '%' : x >= 0.001 ? +(100 * x).toPrecision(2) + '%' : sci(100 * x, 2) + '%');
+  function renderGas() {
+    const D = S.D, box = $('gasBox'); if (!D || !box) return;
+    const mo = cur(), first = D.moments[0];
+    let mix = null, head = '', what = '';
+    if (D.explode) {
+      mix = layerMix(mo, mo.mass[0] - 1e-9, mo.M);
+      head = `Gas thrown off by the explosion: ${sci(mix.tot, 3)} M☉`;
+      what = 'Everything outside the neutron star the explosion left (the mass MESA cut out at the center), as it is at this moment, mixed by mass. The iron group is mostly radioactive nickel 56, which decays to cobalt and then iron within about a year. The starting column is the surface gas at the start of this run. Not counted: gas the star lost in winds before it exploded, and gas swept up later from space.';
+    } else if (D.collapse && S.idx === D.N - 1 && mo.fe) {
+      mix = layerMix(mo, mo.fe.m, mo.M);
+      head = `Layers outside the iron core at collapse: ${sci(mix.tot, 3)} M☉`;
+      what = 'What an explosion would throw off if everything outside the iron core left, as these layers are just before collapse. The explosion\'s own burning, which turns the inner part into silicon and iron group elements, is not in this run (see the explosion run). Starting column: the surface gas at the first saved moment.';
+    } else {
+      mix = gasLostMix(D, S.idx);
+      head = mix.tot >= 1e-4 ? `Gas lost so far: ${sci(mix.tot, 3)} M☉ of ${sci(first.M, 3)} M☉` : '';
+      what = 'Lost gas, mixed by mass: for each step between saved moments, the layer of the star between the two total masses (MESA mass loss in winds, and any envelope the run setup removed in one step). This is the material of the nebula around a dying star; gas it sweeps up from space later is not counted. Starting column: the surface gas at the first saved moment.';
+      /* published AGB models for comparison: Karakas and Lugaro 2016 (ApJ 825, 26), solar metallicity Z = 0.014 */
+      const m0 = first.M;
+      if (m0 >= 2 && m0 < 4.25) what += ' For comparison, detailed models of stars of about 2 to 4 M☉ find that dredge ups during the late helium shell flashes bring carbon to the surface, so their gas ends with more carbon than oxygen (Karakas and Lugaro 2016). The lost gas in this run does not show that carbon gain, so read its carbon as a lower limit.';
+      else if (m0 >= 4.25 && m0 <= 8) what += ' For comparison, detailed models of stars of about 4.25 to 8 M☉ find hydrogen burning at the bottom of the envelope, which turns carbon into nitrogen in the gas they lose (Karakas and Lugaro 2016).';
+    }
+    box.hidden = !(mix && mix.tot >= 1e-4);
+    if (box.hidden) return;
+    const start = layerMix(first, first.M * 0.999, first.M);
+    const rows = []; let used = 0, used0 = 0;
+    for (const [nm, k] of GAS_EL) {
+      if (!(k in mix.sum) && !(k in start.sum)) continue;
+      const x = (mix.sum[k] || 0) / mix.tot, x0 = start.tot > 0 ? (start.sum[k] || 0) / start.tot : 0;
+      if (x < 1e-6 && x0 < 1e-6) continue;
+      used += x; used0 += x0;
+      const r = x0 > 1e-6 ? x / x0 : null;
+      rows.push(`<tr><td>${nm}</td><td>${pct(x0)}</td><td>${pct(x)}</td><td class="${r != null && r > 1.5 ? 'up' : ''}">${r == null ? (x > 1e-6 ? 'new' : '') : r >= 0.995 && r <= 1.005 ? 'same' : '×' + (r >= 10 ? Math.round(r) : r.toPrecision(2))}</td></tr>`);
+    }
+    rows.push(`<tr><td>Everything else</td><td>${pct(Math.max(0, 1 - used0))}</td><td>${pct(Math.max(0, 1 - used))}</td><td></td></tr>`);
+    $('gasHead').textContent = head;
+    $('gasTab').innerHTML = `<thead><tr><th>Element</th><th>Starting gas</th><th>${D.explode || D.collapse ? 'Thrown off' : 'Lost gas'}</th><th>Change</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+    $('gasWhat').textContent = what + ' Percentages are by mass. "Everything else" is what the run does not track separately' + (D.moments[0].n14 ? '' : ' (this run did not save nitrogen, so nitrogen is in it)') + '.';
+  }
+  // highlight the stage of the current moment
+  function lifeMark() {
+    for (const b of document.querySelectorAll('#lifePath button[data-i]')) {
+      const on = S.idx >= +b.dataset.i && S.idx <= +b.dataset.end;
+      if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    }
+  }
   const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
   function buildPresets() {
@@ -3530,8 +4140,18 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     $('tGlow').parentElement.hidden = !D.has.eps;
     buildPresets(); buildNotes(); setMode(S.mode, true);
     $('scrub').max = D.N - 1; $('presetHint').textContent = D.presets.length ? 'Found in the data: each jumps to a moment and a view that shows it well.' : 'No notable moments found in this file.';
+    renderLife();
+    nebOpen(false); $('nebBtn').hidden = !nebKind(D);
     statDirty = true; markAll();
   }
+  $('nebBtn').addEventListener('click', () => nebOpen(!NEB.open));
+  $('nebClose').addEventListener('click', () => nebOpen(false));
+  $('nebPlay').addEventListener('click', () => {
+    const [a, b] = NEB_RANGE[NEB.kind]; if (!NEB.playing && NEB.tau >= b * 0.999) NEB.tau = a;
+    NEB.playing = !NEB.playing; $('nebPlay').textContent = NEB.playing ? 'Pause' : 'Play'; NEB.lastT = 0; nebLoop();
+  });
+  $('nebT').addEventListener('input', (e) => { const [a, b] = NEB_RANGE[NEB.kind]; NEB.tau = a * (b / a) ** (+e.target.value / 1000); nebLoop(); });
+  new ResizeObserver(() => { if (NEB.open) { if (NEB.kind === 'ns') drawNS(); else nebLoop(); } }).observe($('nebWrap'));
 
   $('loadBtn').addEventListener('click', () => $('fileIn').click());
   $('fileIn').addEventListener('change', (e) => {
@@ -3835,7 +4455,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   else $('msg').textContent = 'No datasets are embedded in this page. Use Load MESA file to open a .json.gz from extract_profiles.py.';
   /* for the break-it test (tools/breakit/star-slice.cjs) */
-  window.__ss = { S, cur, disp, RSUN_KM, sci, grp, fmtRsun, get view() { return view; } };
+  window.__ss = { S, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, nebFitR, get view() { return view; } };
   /* what the picture shows now, for a screen reader (VD.describe): the star at the saved moment on show, from the run's own numbers; the 3D view is described when it is created */
   function srPic() {
     const D = S.D, mo = cur();

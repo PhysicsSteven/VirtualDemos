@@ -30,6 +30,7 @@ WANT = {
     'h1':          ['h1', 'x_mass_fraction_H'],
     'he4':         ['he4', 'y_mass_fraction_He'],
     'c12':         ['c12'],
+    'n14':         ['n14'],                        # CNO processed gas (nitrogen in a nebula)
     'o16':         ['o16'],
     'ne20':        ['ne20'],
     'ne22':        ['ne22'],

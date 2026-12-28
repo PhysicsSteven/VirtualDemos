@@ -12,6 +12,10 @@ VDI18N.add('es', 'demo/star-slice', {
   "<span>R☉ = {#}×{#}⁵ km</span> · <span>R<sub>E</sub> = R☉/{#}</span> · <span>M☉</span> · <span>L☉</span> · <span>ε en erg g⁻¹ s⁻¹</span>",
 "Back to the first saved moment":
   "Volver al primer momento guardado",
+"The gas this star gives back at the end of its life":
+  "El gas que esta estrella devuelve al final de su vida",
+"Nebula":
+  "Nebulosa",
 "Play steps through the saved MESA moments at this rate; steps where nothing visible changes go ten times faster":
   "Reproducir avanza por los momentos guardados de MESA a esta tasa; los pasos donde nada visible cambia van diez veces más rápido",
 "· {#} moments/s":
@@ -34,8 +38,26 @@ VDI18N.add('es', 'demo/star-slice', {
   "La estrella todavía se está cargando.",
 "Unpacking the MESA profiles…":
   "Desempacando los perfiles de MESA…",
+"The nebula of gas the star gave back, seen face on":
+  "La nebulosa de gas que la estrella devolvió, vista de frente",
+"Nebula age":
+  "Edad de la nebulosa",
+"Neutron Stars and Pulsars demo":
+  "Demo de estrellas de neutrones y púlsares",
+"Pulsars":
+  "Púlsares",
+"Back to the star":
+  "Volver a la estrella",
 "Hover or tap any layer to name it and probe it · Scroll or pinch to zoom · Double click to reset · Arrow keys step moments and zoom.":
   "Pasa el cursor o toca cualquier capa para nombrarla y sondearla · Desplaza o pellizca para acercar · Doble clic para restablecer · Las flechas recorren los momentos y acercan.",
+"Life of this star":
+  "La vida de esta estrella",
+"Final state by initial mass":
+  "Estado final según la masa inicial",
+"Gas given back to space":
+  "Gas devuelto al espacio",
+"Final states by initial mass from OpenStax Astronomy 2e, Table {#} (single stars; the boundaries are approximate and depend on composition, rotation and mass loss). Dots mark the masses with a MESA run here; press one to switch. Each stage above is the inferred stage of the saved moments, with how long the run spends in it; press a stage to jump to its start.":
+  "Estados finales según la masa inicial, de OpenStax Astronomy 2e, Table {#} (estrellas individuales; los límites son aproximados y dependen de la composición, la rotación y la pérdida de masa). Los puntos marcan las masas que tienen aquí una corrida de MESA; presiona uno para cambiar. Cada etapa de arriba es la etapa inferida de los momentos guardados, con el tiempo que la corrida pasa en ella; presiona una etapa para saltar a su inicio.",
 "Timeline":
   "Línea de tiempo",
 "Moment":
@@ -220,6 +242,62 @@ VDI18N.add('es', 'demo/star-slice', {
   "{#} anónima (no presente en esta corrida)",
 "Glow marks zones with ε<sub>nuc</sub> above {#} erg g⁻¹ s⁻¹ and above {#}⁻⁴ of the moment's peak. Channel shares use MESA's pp, cno and tri_alpha columns; any remainder is other reactions.<br><span><i></i>H burning</span><span><i></i>He burning</span><span><i></i>other reactions</span>":
   "Brillo marca las zonas con ε<sub>nuc</sub> por encima de {#} erg g⁻¹ s⁻¹ y por encima de {#}⁻⁴ del pico del momento. Las partes de cada canal usan las columnas pp, cno y tri_alpha de MESA; cualquier resto son otras reacciones.<br><span><i></i>Combustión de H</span><span><i></i>Combustión de He</span><span><i></i>otras reacciones</span>",
+"Pre main sequence<small>{#} Myr</small>":
+  "Presecuencia principal<small>{#} Myr</small>",
+"Core hydrogen burning<small>{#} Gyr</small>":
+  "Combustión de hidrógeno en el núcleo<small>{#} Gyr</small>",
+"Hydrogen shell burning<small>{#} Gyr</small>":
+  "Combustión de hidrógeno en capa<small>{#} Gyr</small>",
+"Helium burning moving inward<small>{#} yr</small>":
+  "Combustión de helio avanzando hacia adentro<small>{#} yr</small>",
+"Helium flash<small>{#} yr</small>":
+  "Flash de helio<small>{#} yr</small>",
+"Helium burning moving inward<small>{#} Myr</small>":
+  "Combustión de helio avanzando hacia adentro<small>{#} Myr</small>",
+"Hydrogen shell burning<small>{#} kyr</small>":
+  "Combustión de hidrógeno en capa<small>{#} kyr</small>",
+"Core helium burning<small>{#} Myr</small>":
+  "Combustión de helio en el núcleo<small>{#} Myr</small>",
+"Giant with C/O core<small>{#} Myr</small>":
+  "Gigante con núcleo de C/O<small>{#} Myr</small>",
+"White dwarf / post AGB<small>{#} Myr</small>":
+  "Enana blanca / post AGB<small>{#} Myr</small>",
+"Planetary nebula<small>see the gas it gives back</small>":
+  "Nebulosa planetaria<small>mira el gas que devuelve</small>",
+"Next: a white dwarf cools and freezes ({#} Msun white dwarf cooling)":
+  "Siguiente: una enana blanca se enfría y se congela (enfriamiento de una enana blanca de {#} Msun)",
+"Initial mass {#} M☉":
+  "Masa inicial {#} M☉",
+"{#} to {#} M☉: a planet":
+  "{#} a {#} M☉: un planeta",
+"<span>Planet</span>":
+  "<span>Planeta</span>",
+"{#} to {#} M☉: a brown dwarf":
+  "{#} a {#} M☉: una enana café",
+"<span>Brown dwarf</span>":
+  "<span>Enana café</span>",
+"{#} M☉ run":
+  "Corrida de {#} M☉",
+"{#} to {#} M☉: a white dwarf made mostly of helium":
+  "{#} a {#} M☉: una enana blanca formada principalmente de helio",
+"<span>He white dwarf</span>":
+  "<span>Enana blanca de He</span>",
+"{#} to {#} M☉: a white dwarf made mostly of carbon and oxygen":
+  "{#} a {#} M☉: una enana blanca formada principalmente de carbono y oxígeno",
+"<span>C/O white dwarf</span>":
+  "<span>Enana blanca de C/O</span>",
+"{#} to {#} M☉: a white dwarf made of oxygen, neon and magnesium":
+  "{#} a {#} M☉: una enana blanca formada de oxígeno, neón y magnesio",
+"{#} to {#} M☉: a supernova explosion that leaves a neutron star":
+  "{#} a {#} M☉: una explosión de supernova que deja una estrella de neutrones",
+"<span>Neutron star</span>":
+  "<span>Estrella de neutrones</span>",
+"{#} to {#} M☉: a supernova explosion that leaves a black hole":
+  "{#} a {#} M☉: una explosión de supernova que deja un agujero negro",
+"<span>Black hole</span>":
+  "<span>Agujero negro</span>",
+"Initial mass {#} M☉ is in the {#} to {#} M☉ range: the end is a white dwarf made mostly of carbon and oxygen.":
+  "La masa inicial {#} M☉ está en el intervalo de {#} a {#} M☉: el final es una enana blanca formada principalmente de carbono y oxígeno.",
 "{#} solar masses":
   "{#} masas solares",
 "r in R☉":
@@ -248,28 +326,18 @@ VDI18N.add('es', 'demo/star-slice', {
   "borde {#} R☉ · {#} R",
 "View edge {#} R☉ · {#}×{#}⁶ km · linear radius, to scale · view follows the star in steps":
   "Borde de la vista {#} R☉ · {#}×{#}⁶ km · radio lineal, a escala · la vista sigue a la estrella por pasos",
-"The star in 3D with a wedge cut away. The cut faces show the chosen quantity. Drag to rotate, scroll or pinch to zoom, hover or tap a cut face to probe it, double click to reset. Arrow keys rotate, plus and minus zoom, Page Up and Page Down step through the moments.":
-  "La estrella en 3D con una cuña recortada. Las caras del corte muestran la cantidad elegida. Arrastra para girar, desplaza o pellizca para acercar, pasa el cursor o toca una cara del corte para sondearla, doble clic para restablecer. Las flechas giran, más y menos acercan o alejan, Re Pág y Av Pág recorren los momentos.",
-"Drag to rotate · Scroll or pinch to zoom · Hover or tap any part of the star to name it and probe it · Double click to reset · Arrow keys rotate, Page Up and Page Down step moments.":
-  "Arrastra para girar · Desplaza o pellizca para acercar · Pasa el cursor o toca cualquier parte de la estrella para nombrarla y sondearla · Doble clic para restablecer · Las flechas giran, Re Pág y Av Pág recorren los momentos.",
-"In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
-  "En 3D, el zoom acerca la cámara a las caras del corte (las caras siguen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno real de la estrella, así que entonces las caras no están a escala. Mantener escala mantiene fijo el tamaño de la esfera mientras avanzas por los momentos. Ángulo del corte fija la cuña que se quita. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
-"Star to scale in a steady view":
-  "Estrella a escala en una vista fija",
-"Cut faces: linear radius, to scale":
-  "Caras del corte: radio lineal, a escala",
-"View radius {#} R":
-  "Radio de la vista {#} R",
-"Glow: blackbody color at the local T":
-  "Brillo: color de cuerpo negro a la T local",
-"3D camera {#}×":
-  "Cámara 3D {#}×",
-"Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale · view follows the star in steps":
-  "Radio de la estrella {#} R☉ · {#}×{#}⁶ km · caras del corte: radio lineal, a escala · la vista sigue a la estrella por pasos",
+"<span>Show fewer</span>":
+  "<span>Mostrar menos</span>",
+"The 3D view needs WebGL and three.js, which are not available here, so the flat slice is shown.":
+  "La vista 3D necesita WebGL y three.js, que no están disponibles aquí, así que se muestra el corte plano.",
+"Zoom sets the outer edge of the view; inside it radius is linear and to scale. Log radius stretches the inner layers so every layer shows at once; that view is not to scale. Hold scale keeps the same view size while you step through moments. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
+  "El zoom fija el borde exterior de la vista; dentro de él el radio es lineal y a escala. Radio logarítmico estira las capas internas para que todas se vean a la vez; esa vista no está a escala. Mantener escala mantiene el mismo tamaño de vista mientras avanzas por los momentos. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
 "A cross section of the star from the run {#} Msun.":
   "Un corte transversal de la estrella de la corrida de {#} Msol.",
-"The star is shown in 3D, with a wedge of {#}° cut away to show the inside.":
-  "La estrella se muestra en 3D, con una cuña de {#}° recortada para ver el interior.",
+"The star is shown as a flat slice through its center.":
+  "La estrella se muestra como un corte plano por su centro.",
 "The color shows glow.":
   "El color muestra el brillo.",
 "The radius is on a linear scale.":
@@ -294,8 +362,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "No hay región de combustión.",
 "· {#} moment/s":
   "· {#} momento/s",
-"Zoom sets the outer edge of the view; inside it radius is linear and to scale. Log radius stretches the inner layers so every layer shows at once; that view is not to scale. Hold scale keeps the same view size while you step through moments. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
-  "El zoom fija el borde exterior de la vista; dentro de él el radio es lineal y a escala. Radio logarítmico estira las capas internas para que todas se vean a la vez; esa vista no está a escala. Mantener escala mantiene el mismo tamaño de vista mientras avanzas por los momentos. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
 "He (⁴He)":
   "He (⁴He)",
 "Ne (²⁰Ne + ²²Ne)":
@@ -304,8 +370,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "Mg (²⁴Mg)",
 "Each zone takes the color of its most abundant element, lightly tinted by the second. Every element also has its own texture, laid over with opacity rising with its MESA mass fraction, so a mixed layer shows both patterns. Thin outlines mark where the most abundant element changes. The texture shapes are illustrative.":
   "Cada zona toma el color de su elemento más abundante, ligeramente teñido por el segundo. Cada elemento también tiene su propia textura, superpuesta con una opacidad que crece con su fracción de masa de MESA, así que una capa mezclada muestra ambos patrones. Contornos delgados marcan dónde cambia el elemento más abundante. Las formas de las texturas son ilustrativas.",
-"The star is shown as a flat slice through its center.":
-  "La estrella se muestra como un corte plano por su centro.",
 "The color shows element.":
   "El color muestra el elemento.",
 "<span>{#}</span><span>T in K, log scale</span><span>{#}×{#}⁸</span>":
@@ -324,24 +388,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "log r (R☉)",
 "unpacking…":
   "desempacando…",
-"Model {#}: R = {#} R☉ ({#}×{#}⁸ km). Nearly all of that volume holds a tiny fraction of the mass.":
-  "Modelo {#}: R = {#} R☉ ({#}×{#}⁸ km). Casi todo ese volumen contiene una fracción diminuta de la masa.",
-"H burning shell":
-  "Capa de combustión de H",
-"View zooming out to follow the star":
-  "La vista se aleja para seguir a la estrella",
-"Hydrogen shell burning <small>inferred</small> <small>· MESA stage: to start he core flash</small>":
-  "Combustión de hidrógeno en capa <small>inferida</small> <small>· etapa de MESA: to start he core flash</small>",
-"{#} Gyr <small>age</small>":
-  "{#} mil millones de años <small>edad</small>",
-"H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³":
-  "H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³",
-"Helium burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak triple alpha rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
-  "Capa de combustión de helio desde m = {#} hasta {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; ritmo máximo de triple alfa {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
-"Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉":
-  "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa pp + CNO máxima {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉",
-"Burning regions are found per reaction family (pp + CNO, triple alpha, carbon, oxygen, other): a zone counts when that family's rate is at least {#}% of the family's own peak at this moment, at least {#} erg g⁻¹ s⁻¹, the largest of the families there, and its fuel (¹H, ⁴He, ¹²C, ¹⁶O) is at least {#}% by mass; inside an iron core (nuclear statistical equilibrium) all burning counts as other reactions.":
-  "Las regiones de combustión se buscan por familia de reacciones (pp + CNO, triple alfa, carbono, oxígeno, otras): una zona cuenta cuando el ritmo de esa familia es al menos el {#}% del pico propio de la familia en este momento, al menos {#} erg g⁻¹ s⁻¹, el mayor de las familias ahí, y su combustible (¹H, ⁴He, ¹²C, ¹⁶O) es al menos el {#}% en masa; dentro de un núcleo de hierro (equilibrio estadístico nuclear) toda combustión cuenta como otras reacciones.",
 "Crystallization starts":
   "Empieza la cristalización",
 "Front halfway":
@@ -352,6 +398,8 @@ VDI18N.add('es', 'demo/star-slice', {
   "<b>Fuente</b> LOGS_wd_cool · wd_cool_0.6M.json.gz",
 "<b>Columns</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, phase (eos_phase), eps_phase_sep (eps_phase_separation), gamma (gam), eta, zbar_div_abar, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)":
   "<b>Columnas</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, phase (eos_phase), eps_phase_sep (eps_phase_separation), gamma (gam), eta, zbar_div_abar, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)",
+"<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>":
+  "<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>",
 "{#} phase separation":
   "{#} separación de fases",
 "mixing code -{#}":
@@ -360,8 +408,14 @@ VDI18N.add('es', 'demo/star-slice', {
   "{#} sobreimpulso (no presente en esta corrida)",
 "Glow marks zones with ε<sub>nuc</sub> above {#} erg g⁻¹ s⁻¹ and above {#}⁻⁴ of the moment's peak. Channel shares use MESA's pp, cno and tri_alpha columns, c12_c12 + c12_o16 (carbon burning) and o16_o16 (oxygen burning); any remainder is other reactions (in a massive star this includes neon and silicon burning, which MESA files under categories this file does not keep).<br><span><i></i>H burning</span><span><i></i>He burning</span><span><i></i>C burning</span><span><i></i>O burning</span><span><i></i>other reactions</span>":
   "Brillo marca las zonas con ε<sub>nuc</sub> por encima de {#} erg g⁻¹ s⁻¹ y por encima de {#}⁻⁴ del pico del momento. Las partes de cada canal usan las columnas pp, cno y tri_alpha de MESA, c12_c12 + c12_o16 (combustión de carbono) y o16_o16 (combustión de oxígeno); cualquier resto son otras reacciones (en una estrella masiva esto incluye la combustión de neón y de silicio, que MESA clasifica en categorías que este archivo no conserva).<br><span><i></i>Combustión de H</span><span><i></i>Combustión de He</span><span><i></i>Combustión de C</span><span><i></i>Combustión de O</span><span><i></i>otras reacciones</span>",
+"White dwarf / post AGB<small>{#} Gyr</small>":
+  "Enana blanca / post AGB<small>{#} Gyr</small>",
+"Crystallizing white dwarf<small>{#} Gyr</small>":
+  "Enana blanca cristalizando<small>{#} Gyr</small>",
 "Other run":
   "Otra corrida",
+"H burning shell":
+  "Capa de combustión de H",
 "phase":
   "fase",
 "Si":
@@ -372,6 +426,8 @@ VDI18N.add('es', 'demo/star-slice', {
   "H {#} · He {#}×{#}⁻¹⁷ · C {#} · O {#} · Ne {#}",
 "Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉":
   "Capa de combustión de hidrógeno desde m = {#} hasta {#} M☉, r = {#} R☉ a {#} R☉; ritmo máximo de pp + CNO {#} erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Burning regions are found per reaction family (pp + CNO, triple alpha, carbon, oxygen, other): a zone counts when that family's rate is at least {#}% of the family's own peak at this moment, at least {#} erg g⁻¹ s⁻¹, the largest of the families there, and its fuel (¹H, ⁴He, ¹²C, ¹⁶O) is at least {#}% by mass; inside an iron core (nuclear statistical equilibrium) all burning counts as other reactions.":
+  "Las regiones de combustión se buscan por familia de reacciones (pp + CNO, triple alfa, carbono, oxígeno, otras): una zona cuenta cuando el ritmo de esa familia es al menos el {#}% del pico propio de la familia en este momento, al menos {#} erg g⁻¹ s⁻¹, el mayor de las familias ahí, y su combustible (¹H, ⁴He, ¹²C, ¹⁶O) es al menos el {#}% en masa; dentro de un núcleo de hierro (equilibrio estadístico nuclear) toda combustión cuenta como otras reacciones.",
 "No solid zone yet (eos_phase below {#} everywhere)":
   "Aún no hay zona sólida (eos_phase por debajo de {#} en todas partes)",
 "View edge {#} R☉ · {#} km · {#} Earth radii · linear radius, to scale · view follows the star in steps":
@@ -394,14 +450,6 @@ VDI18N.add('es', 'demo/star-slice', {
   "Edad de {#} miles de años.",
 "Between saved models {#} and {#} (display blend)":
   "Entre los modelos guardados {#} y {#} (mezcla de visualización)",
-"True size: view radius {#} R":
-  "Tamaño real: radio de la vista {#} R",
-"Earth, to scale":
-  "La Tierra, a escala",
-"(size, not distance)":
-  "(tamaño, no distancia)",
-"Star radius {#} R☉ · {#} km · {#} Earth radii · cut faces: linear radius, to scale · true size":
-  "Radio de la estrella {#} R☉ · {#} km · {#} radios terrestres · caras del corte: radio lineal, a escala · tamaño real",
 "Si (²⁸Si)":
   "Si (²⁸Si)",
 "<span>{#}</span><span>T in K, log scale</span><span>{#}×{#}⁷</span>":
@@ -420,16 +468,490 @@ VDI18N.add('es', 'demo/star-slice', {
   "<span>{#} líquido</span><span>eos_phase</span><span>{#} sólido</span>",
 "The color shows phase.":
   "El color muestra la fase.",
-"<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>":
-  "<span>{#}</span><span>Γ (gam), log</span><span>{#}</span>",
 "{#} Myr <small>age</small>":
   "{#} Ma <small>edad</small>",
-"View zooming in to follow the star":
-  "La vista se acerca para seguir a la estrella",
-"In 3D the camera cannot zoom in this far, so Log radius is on and the cut faces are not to scale; Flat with Log radius off zooms in to scale.":
-  "En 3D la cámara no puede acercarse tanto, así que Radio logarítmico está activado y las caras del corte no están a escala; Plano con Radio logarítmico desactivado se acerca a escala.",
+"<b>Run</b> {#} Msun brown dwarf":
+  "<b>Corrida</b> enana café de {#} Msun",
+"<b>Source</b> LOGS_bd · life_0.05M.json.gz":
+  "<b>Fuente</b> LOGS_bd · life_0.05M.json.gz",
+"<b>MESA version</b> r24.03.1":
+  "<b>Versión de MESA</b> r24.03.1",
+"<b>Columns</b> mass, logR, radius, logT, logRho, h1, he4, c12, n14, o16, ne20, mg24, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, gamma (gam), eta, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)":
+  "<b>Columnas</b> mass, logR, radius, logT, logRho, h1, he4, c12, n14, o16, ne20, mg24, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, gamma (gam), eta, burn_c (c12_c12 + c12_o16), burn_o (o16_o16)",
+"Brown dwarf contracting<small>{#} Myr</small>":
+  "Enana café contrayéndose<small>{#} Myr</small>",
+"Brown dwarf cooling<small>{#} Gyr</small>":
+  "Enana café enfriándose<small>{#} Gyr</small>",
+"<span>Keeps cooling and fading forever</span>":
+  "<span>Sigue enfriándose y apagándose para siempre</span>",
+"Initial mass {#} M☉ is in the {#} to {#} M☉ range: the end is a brown dwarf.":
+  "La masa inicial {#} M☉ está en el intervalo de {#} a {#} M☉: el final es una enana café.",
+"Earth, to scale":
+  "La Tierra, a escala",
+"Brown dwarf contracting <small>inferred</small>":
+  "Enana café contrayéndose <small>inferido</small>",
+"Convective zone from m = {#}×{#}⁻⁸ to {#}×{#}⁻⁶ M☉":
+  "Zona convectiva de m = {#}×{#}⁻⁸ a {#}×{#}⁻⁶ M☉",
+"Convective zone from m = {#}×{#}⁻⁵ to {#}×{#}⁻⁴ M☉":
+  "Zona convectiva de m = {#}×{#}⁻⁵ a {#}×{#}⁻⁴ M☉",
+"Convective zone from m = {#}×{#}⁻³ to {#}×{#}⁻³ M☉":
+  "Zona convectiva de m = {#}×{#}⁻³ a {#}×{#}⁻³ M☉",
+"Convective zone from m = {#}×{#}⁻³ to {#} M☉":
+  "Zona convectiva de m = {#}×{#}⁻³ a {#} M☉",
+"Convective zone from m = {#} to {#} M☉":
+  "Zona convectiva de m = {#} a {#} M☉",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻¹³ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻¹³ erg g⁻¹ s⁻¹",
+"View edge {#} R☉ · {#}×{#}⁵ km · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁵ km · radio lineal, a escala",
+"A cross section of the star from the run {#} Msun brown dwarf.":
+  "Un corte transversal de la estrella de la corrida enana café de {#} Msun.",
+"Stage, inferred from the abundances: Brown dwarf contracting.":
+  "Etapa, inferida de las abundancias: Enana café contrayéndose.",
+"Brown dwarf cooling <small>inferred</small>":
+  "Enana café enfriándose <small>inferido</small>",
+"{#} Gyr <small>age</small>":
+  "{#} mil millones de años <small>edad</small>",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻⁷ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻⁷ erg g⁻¹ s⁻¹",
+"Stage, inferred from the abundances: Brown dwarf cooling.":
+  "Etapa, inferida de las abundancias: Enana café enfriándose.",
+"Age {#} Gyr.":
+  "Edad {#} Gyr.",
+"Luminosity {#}×{#}⁻⁶ L☉.":
+  "Luminosidad {#}×{#}⁻⁶ L☉.",
+"Onion shells":
+  "Capas de cebolla",
+"Core collapse":
+  "Colapso del núcleo",
+"<b>Source</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_12M.json.gz":
+  "<b>Fuente</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_12M.json.gz",
+"<b>Columns</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, gamma (gam), eta, zbar_div_abar, s_ca (s32 + ar36 + ca40), fe_grp (ti44 + cr48 + cr60 + fe52 + fe54 + fe56 + co56 + ni56), np (neut + prot), burn_c (c12_c12 + c12_o16), burn_o (o16_o16)":
+  "<b>Columnas</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, mg24, si28, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, velocity, gamma (gam), eta, zbar_div_abar, s_ca (s32 + ar36 + ca40), fe_grp (ti44 + cr48 + cr60 + fe52 + fe54 + fe56 + co56 + ni56), np (neut + prot), burn_c (c12_c12 + c12_o16), burn_o (o16_o16)",
+"<b>Model</b> MESA test suite model, about solar metallicity (surface Z = {#} at the start), no mass loss (M stays {#} M☉)":
+  "<b>Modelo</b> modelo del conjunto de pruebas de MESA, metalicidad aproximadamente solar (Z superficial = {#} al inicio), sin pérdida de masa (M se mantiene en {#} M☉)",
+"<b>Ending</b> iron core collapse: MESA stops the run once the iron core falls inward faster than the inlist's fe_core_infall_limit. Fastest infall in the last moment: {#} km/s.":
+  "<b>Final</b> colapso del núcleo de hierro: MESA detiene la corrida cuando el núcleo de hierro cae hacia adentro más rápido que el fe_core_infall_limit del inlist. Caída más rápida en el último momento: {#} km/s.",
+"{#} semiconvective":
+  "{#} semiconvectiva",
+"{#} minimum":
+  "{#} mínimo",
+"Pre main sequence<small>{#} kyr</small>":
+  "Presecuencia principal<small>{#} kyr</small>",
+"Core hydrogen burning<small>{#} Myr</small>":
+  "Combustión de hidrógeno en el núcleo<small>{#} Myr</small>",
+"Giant with C/O core<small>{#} kyr</small>":
+  "Gigante con núcleo de C/O<small>{#} kyr</small>",
+"Core carbon burning<small>{#} kyr</small>":
+  "Combustión de carbono en el núcleo<small>{#} kyr</small>",
+"Core neon burning<small>{#} yr</small>":
+  "Combustión de neón en el núcleo<small>{#} yr</small>",
+"Giant with O/Ne/Mg core<small>{#} days</small>":
+  "Gigante con núcleo de O/Ne/Mg<small>{#} días</small>",
+"Core oxygen burning<small>{#} days</small>":
+  "Combustión de oxígeno en el núcleo<small>{#} días</small>",
+"Silicon burning<small>{#} days</small>":
+  "Combustión de silicio<small>{#} días</small>",
+"Iron core<small>{#} days</small>":
+  "Núcleo de hierro<small>{#} días</small>",
+"Iron core collapse begins":
+  "Comienza el colapso del núcleo de hierro",
+"<span>Supernova (not modeled here)</span>":
+  "<span>Supernova (no modelada aquí)</span>",
+"The iron core collapses in under a second.":
+  "El núcleo de hierro colapsa en menos de un segundo.",
+"Initial mass {#} M☉ is in the {#} to {#} M☉ range: the end is a supernova explosion that leaves a neutron star.":
+  "La masa inicial {#} M☉ está en el intervalo de {#} a {#} M☉: el final es una explosión de supernova que deja una estrella de neutrones.",
+"MESA test suite model, about solar metallicity (surface Z = {#} at the start), no mass loss (M stays {#} M☉).":
+  "Modelo del conjunto de pruebas de MESA, metalicidad aproximadamente solar (Z superficial = {#} al inicio), sin pérdida de masa (M se mantiene en {#} M☉).",
+"Pre main sequence <small>inferred</small> <small>· MESA stage: make late pre zams</small>":
+  "Presecuencia principal <small>inferido</small> <small>· etapa de MESA: make late pre zams</small>",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻¹⁶ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻¹⁶ erg g⁻¹ s⁻¹",
+"View edge {#} R☉ · {#}×{#}⁷ km · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁷ km · radio lineal, a escala",
+"S–Ca":
+  "S–Ca",
+"Fe group":
+  "Grupo del Fe",
+"Core carbon burning <small>inferred</small> <small>· MESA stage: to end core c burn</small>":
+  "Combustión de carbono en el núcleo <small>inferido</small> <small>· etapa de MESA: to end core c burn</small>",
+"H {#} · He {#}×{#}⁻¹² · C {#} · O {#} · Ne {#}":
+  "H {#} · He {#}×{#}⁻¹² · C {#} · O {#} · Ne {#}",
+"Convective core out to m = {#} M☉ (r = {#} R☉) (too small at this zoom: zoom in or use Log radius)":
+  "Núcleo convectivo hasta m = {#} M☉ (r = {#} R☉) (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Convective zone from m = {#} to {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Zona convectiva de m = {#} a {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Oxygen core, burning (other reactions) from the center out to m = {#} M☉, r = {#}×{#}⁻³ R☉; peak other reactions rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at the center (too small at this zoom: zoom in or use Log radius)":
+  "Núcleo de oxígeno, en combustión (otras reacciones) desde el centro hasta m = {#} M☉, r = {#}×{#}⁻³ R☉; tasa máxima de otras reacciones {#}×{#}⁷ erg g⁻¹ s⁻¹ en el centro (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#}×{#}⁵ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Time left before core collapse: {#} kyr":
+  "Tiempo que falta para el colapso del núcleo: {#} kyr",
+"View edge {#} R☉ · {#}×{#}⁸ km · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁸ km · radio lineal, a escala",
+"Stage, inferred from the abundances: Core carbon burning.":
+  "Etapa, inferida de las abundancias: Combustión de carbono en el núcleo.",
+"Age {#} Myr.":
+  "Edad de {#} millones de años.",
+"Center mass fractions: H {#}, He {#}×{#}⁻¹², C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}, He {#}×{#}⁻¹², C {#}, O {#}.",
+"There is a convective core.":
+  "Hay un núcleo convectivo.",
+"Burning regions: Helium burning shell, Oxygen core, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de helio, Núcleo de oxígeno, en combustión (otras reacciones).",
+"Core collapse: the supernova that follows is not modeled":
+  "Colapso del núcleo: la supernova que sigue no está modelada",
+"Layers outside the iron core at collapse: {#} M☉":
+  "Capas fuera del núcleo de hierro en el colapso: {#} M☉",
+"Starting gas":
+  "Gas inicial",
+"Thrown off":
+  "Expulsado",
+"Change":
+  "Cambio",
+"Hydrogen":
+  "Hidrógeno",
+"Carbon":
+  "Carbono",
+"Oxygen":
+  "Oxígeno",
+"Neon":
+  "Neón",
+"Magnesium":
+  "Magnesio",
+"Silicon":
+  "Silicio",
+"new":
+  "nuevo",
+"Sulfur to calcium":
+  "Azufre a calcio",
+"Iron group":
+  "Grupo del hierro",
+"Everything else":
+  "Todo lo demás",
+"What an explosion would throw off if everything outside the iron core left, as these layers are just before collapse. The explosion's own burning, which turns the inner part into silicon and iron group elements, is not in this run (see the explosion run). Starting column: the surface gas at the first saved moment. Percentages are by mass. \"Everything else\" is what the run does not track separately (this run did not save nitrogen, so nitrogen is in it).":
+  "Lo que expulsaría una explosión si saliera todo lo que está fuera del núcleo de hierro, con estas capas tal como están justo antes del colapso. La combustión propia de la explosión, que convierte la parte interna en silicio y elementos del grupo del hierro, no está en esta corrida (ve la corrida de la explosión). Columna inicial: el gas superficial en el primer momento guardado. Los porcentajes son en masa. \"Todo lo demás\" es lo que la corrida no sigue por separado (esta corrida no guardó el nitrógeno, así que el nitrógeno está incluido ahí).",
+"Iron core collapse begins <small>inferred</small> <small>· MESA stage: to cc</small>":
+  "Comienza el colapso del núcleo de hierro <small>inferido</small> <small>· etapa de MESA: to cc</small>",
+"H {#}×{#}⁻³² · He {#}×{#}⁻³ · C {#}×{#}⁻⁸ · O {#}×{#}⁻⁹ · Fe group {#}":
+  "H {#}×{#}⁻³² · He {#}×{#}⁻³ · C {#}×{#}⁻⁸ · O {#}×{#}⁻⁹ · grupo del Fe {#}",
+"Silicon shell, burning (other reactions) from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak other reactions rate {#}×{#}¹⁵ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de silicio, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de otras reacciones {#}×{#}¹⁵ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Oxygen shell, burning (other reactions) from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak other reactions rate {#}×{#}¹⁴ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de oxígeno, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de otras reacciones {#}×{#}¹⁴ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#}×{#}⁶ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#}×{#}⁶ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Iron group core (fe_grp ≥ {#}) out to m = {#} M☉, r = {#} km (too small at this zoom: zoom in or use Log radius)":
+  "Núcleo del grupo del hierro (fe_grp ≥ {#}) hasta m = {#} M☉, r = {#} km (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Fastest infall {#} km/s at m = {#} M☉ (MESA velocity)":
+  "Caída más rápida {#} km/s en m = {#} M☉ (velocidad de MESA)",
+"This is the last saved moment: the iron core has begun to collapse. Next comes a core collapse supernova, which this MESA run does not model, so nothing past this moment is shown.":
+  "Este es el último momento guardado: el núcleo de hierro ha empezado a colapsar. Lo que sigue es una supernova de colapso del núcleo, que esta corrida de MESA no modela, así que no se muestra nada después de este momento.",
+"Readouts always show the saved moment. The stage label is inferred from the center abundances and the radius. Neighboring moments can show the same age when MESA takes many short steps.":
+  "Las lecturas siempre muestran el momento guardado. La etiqueta de etapa se infiere de las abundancias en el centro y del radio. Momentos vecinos pueden mostrar la misma edad cuando MESA da muchos pasos cortos.",
+"Stage, inferred from the abundances: Iron core collapse begins.":
+  "Etapa, inferida de las abundancias: Comienza el colapso del núcleo de hierro.",
+"Luminosity {#}×{#}⁵ L☉.":
+  "Luminosidad {#}×{#}⁵ L☉.",
+"Center mass fractions: H {#}×{#}⁻³², He {#}×{#}⁻³, C {#}×{#}⁻⁸, O {#}×{#}⁻⁹.":
+  "Fracciones de masa en el centro: H {#}×{#}⁻³², He {#}×{#}⁻³, C {#}×{#}⁻⁸, O {#}×{#}⁻⁹.",
+"Burning regions: Helium burning shell, Silicon shell, burning (other reactions), Oxygen shell, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de helio, Capa de silicio, en combustión (otras reacciones), Capa de oxígeno, en combustión (otras reacciones).",
+"<b>Source</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_15M.json.gz":
+  "<b>Fuente</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_15M.json.gz",
+"Core helium burning<small>{#} kyr</small>":
+  "Combustión de helio en el núcleo<small>{#} kyr</small>",
+"Giant with O/Ne/Mg core<small>{#} yr</small>":
+  "Gigante con núcleo de O/Ne/Mg<small>{#} yr</small>",
+"Core carbon burning<small>{#} yr</small>":
+  "Combustión de carbono en el núcleo<small>{#} yr</small>",
+"Core neon burning<small>{#} days</small>":
+  "Combustión de neón en el núcleo<small>{#} días</small>",
+"Core carbon burning<small>{#} days</small>":
+  "Combustión de carbono en el núcleo<small>{#} días</small>",
+"Iron core":
+  "Núcleo de hierro",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻¹⁷ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻¹⁷ erg g⁻¹ s⁻¹",
+"Supergiant with C/O core <small>inferred</small> <small>· MESA stage: to end core c burn</small>":
+  "Supergigante con núcleo de C/O <small>inferido</small> <small>· etapa de MESA: to end core c burn</small>",
+"H {#} · He {#}×{#}⁻¹⁵ · C {#} · O {#} · Ne {#}":
+  "H {#} · He {#}×{#}⁻¹⁵ · C {#} · O {#} · Ne {#}",
+"Helium shell, burning (other reactions) from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak other reactions rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de helio, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima de otras reacciones {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima pp + CNO {#}×{#}⁵ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Stage, inferred from the abundances: Supergiant with C/O core.":
+  "Etapa, inferida de las abundancias: Supergigante con núcleo de C/O.",
+"Center mass fractions: H {#}, He {#}×{#}⁻¹⁵, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}, He {#}×{#}⁻¹⁵, C {#}, O {#}.",
+"Burning regions: Hydrogen burning shell, Helium burning shell, Helium shell, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de hidrógeno, Capa de combustión de helio, Capa de helio, en combustión (otras reacciones).",
+"H {#}×{#}⁻³² · He {#} · C {#}×{#}⁻⁸ · O {#}×{#}⁻⁸ · Fe group {#}":
+  "H {#}×{#}⁻³² · He {#} · C {#}×{#}⁻⁸ · O {#}×{#}⁻⁸ · grupo del Fe {#}",
+"Sulfur to calcium shell, burning (other reactions) from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak other reactions rate {#}×{#}¹⁵ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de azufre a calcio, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de otras reacciones {#}×{#}¹⁵ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Oxygen burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak oxygen burning rate {#}×{#}¹³ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de oxígeno de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de combustión de oxígeno {#}×{#}¹³ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#}×{#}⁸ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#}×{#}⁸ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Center mass fractions: H {#}×{#}⁻³², He {#}, C {#}×{#}⁻⁸, O {#}×{#}⁻⁸.":
+  "Fracciones de masa en el centro: H {#}×{#}⁻³², He {#}, C {#}×{#}⁻⁸, O {#}×{#}⁻⁸.",
+"Burning regions: Helium burning shell, Oxygen burning shell, Sulfur to calcium shell, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de helio, Capa de combustión de oxígeno, Capa de azufre a calcio, en combustión (otras reacciones).",
 "View edge {#} R☉ · {#}×{#}⁶ km · linear radius, to scale":
   "Borde de la vista {#} R☉ · {#}×{#}⁶ km · radio lineal, a escala",
+"Gas lost so far: {#} M☉ of {#} M☉":
+  "Gas perdido hasta ahora: {#} M☉ de {#} M☉",
+"Lost gas":
+  "Gas perdido",
+"same":
+  "igual",
+"Lost gas, mixed by mass: for each step between saved moments, the layer of the star between the two total masses (MESA mass loss in winds, and any envelope the run setup removed in one step). This is the material of the nebula around a dying star; gas it sweeps up from space later is not counted. Starting column: the surface gas at the first saved moment. Percentages are by mass. \"Everything else\" is what the run does not track separately (this run did not save nitrogen, so nitrogen is in it).":
+  "Gas perdido, mezclado según la masa: para cada paso entre momentos guardados, la capa de la estrella entre las dos masas totales (pérdida de masa de MESA en vientos, y cualquier envoltura que la configuración de la corrida haya quitado en un solo paso). Este es el material de la nebulosa alrededor de una estrella moribunda; el gas que arrastra después desde el espacio no se cuenta. Columna inicial: el gas superficial en el primer momento guardado. Los porcentajes son en masa. \"Todo lo demás\" es lo que la corrida no sigue por separado (esta corrida no guardó el nitrógeno, así que el nitrógeno está incluido ahí).",
+"Helium burning moving inward <small>inferred</small> <small>· MESA stage: to end core he burn</small>":
+  "Combustión de helio avanzando hacia adentro <small>inferido</small> <small>· etapa de MESA: to end core he burn</small>",
+"H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³":
+  "H {#} · He {#} · C {#}×{#}⁻⁵ · O {#}×{#}⁻³",
+"Stage, inferred from the abundances: Helium burning moving inward.":
+  "Etapa, inferida de las abundancias: Combustión de helio avanzando hacia adentro.",
+"Center mass fractions: H {#}, He {#}, C {#}×{#}⁻⁵, O {#}×{#}⁻³.":
+  "Fracciones de masa en el centro: H {#}, He {#}, C {#}×{#}⁻⁵, O {#}×{#}⁻³.",
+"Burning regions: Hydrogen burning shell, Helium burning shell.":
+  "Regiones de combustión: Capa de combustión de hidrógeno, Capa de combustión de helio.",
+"White dwarf / post AGB <small>inferred</small> <small>· MESA stage: to wd</small>":
+  "Enana blanca / post AGB <small>inferido</small> <small>· etapa de MESA: to wd</small>",
+"H {#}×{#}⁻⁹⁹ · He {#}×{#}⁻²⁵ · C {#} · O {#} · Ne {#}":
+  "H {#}×{#}⁻⁹⁹ · He {#}×{#}⁻²⁵ · C {#} · O {#} · Ne {#}",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#} erg g⁻¹ s⁻¹":
+  "No hay región de combustión (ninguna familia de reacciones llega a {#} erg g⁻¹ s⁻¹); ε_nuc pico de {#} erg g⁻¹ s⁻¹",
+"Center mass fractions: H {#}×{#}⁻⁹⁹, He {#}×{#}⁻²⁵, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}×{#}⁻⁹⁹, He {#}×{#}⁻²⁵, C {#}, O {#}.",
+"Planetary nebula":
+  "Nebulosa planetaria",
+"Planetary nebula {#} yr after the giant stage":
+  "Nebulosa planetaria {#} yr después de la etapa de gigante",
+"Glowing (ionized) gas out to {#} ly: {#}×{#}⁻⁵ M☉ of the {#} M☉ lost":
+  "Gas brillante (ionizado) hasta {#} ly: {#}×{#}⁻⁵ M☉ de las {#} M☉ perdidas",
+"Central star: T_eff {#} K, L {#} L☉, R {#} R☉ · ionizing photons {#}×{#}⁴⁰ per second":
+  "Estrella central: T_eff {#} K, L {#} L☉, R {#} R☉ · fotones ionizantes {#}×{#}⁴⁰ por segundo",
+"Assumed: the gas leaves at {#} km/s, the hot star's fast wind sweeps the inner gas into a rim moving at {#} km/s, a round shape; colors are typical emission lines (oxygen green blue in the rim around a very hot star, hydrogen and nitrogen red)":
+  "Supuesto: el gas sale a {#} km/s, el viento rápido de la estrella caliente barre el gas interno formando un borde que se mueve a {#} km/s, forma redonda; los colores son líneas de emisión típicas (oxígeno verde azulado en el borde alrededor de una estrella muy caliente, hidrógeno y nitrógeno en rojo)",
+"Planetary nebula {#} kyr after the giant stage":
+  "Nebulosa planetaria {#} kyr después de la etapa de gigante",
+"All the lost gas in view is ionized (the star's ultraviolet light outruns the gas)":
+  "Todo el gas perdido a la vista está ionizado (la luz ultravioleta de la estrella avanza más rápido que el gas)",
+"Central star: T_eff {#} K, L {#} L☉, R {#} R☉ · ionizing photons {#}×{#}⁴⁶ per second":
+  "Estrella central: T_eff {#} K, L {#} L☉, R {#} R☉ · fotones ionizantes {#}×{#}⁴⁶ por segundo",
+"View zooming out to follow the gas":
+  "La vista se aleja para seguir el gas",
+"Central star: T_eff {#} K, L {#} L☉, R {#} R☉ · ionizing photons {#}×{#}⁴⁵ per second":
+  "Estrella central: T_eff {#} K, L {#} L☉, R {#} R☉ · fotones ionizantes {#}×{#}⁴⁵ por segundo",
+"View zooming in":
+  "La vista se está acercando",
+"<b>Source</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_20M.json.gz":
+  "<b>Fuente</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_20M.json.gz",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻¹⁸ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻¹⁸ erg g⁻¹ s⁻¹",
+"Core helium burning <small>inferred</small> <small>· MESA stage: to end core he burn</small>":
+  "Combustión de helio en el núcleo <small>inferido</small> <small>· etapa de MESA: to end core he burn</small>",
+"H {#} · He {#}×{#}⁻³ · C {#} · O {#} · Ne {#}":
+  "H {#} · He {#}×{#}⁻³ · C {#} · O {#} · Ne {#}",
+"Oxygen core, burning (other reactions) from the center out to m = {#} M☉, r = {#} R☉; peak other reactions rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at the center (too small at this zoom: zoom in or use Log radius)":
+  "Núcleo de oxígeno, en combustión (otras reacciones) desde el centro hasta m = {#} M☉, r = {#} R☉; tasa máxima de otras reacciones {#}×{#}⁵ erg g⁻¹ s⁻¹ en el centro (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima pp + CNO {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Stage, inferred from the abundances: Core helium burning.":
+  "Etapa, inferida de las abundancias: Combustión de helio en el núcleo.",
+"Center mass fractions: H {#}, He {#}×{#}⁻³, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}, He {#}×{#}⁻³, C {#}, O {#}.",
+"Burning regions: Hydrogen burning shell, Oxygen core, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de hidrógeno, Núcleo de oxígeno, en combustión (otras reacciones).",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"View edge {#} R☉ · {#}×{#}⁹ km · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁹ km · radio lineal, a escala",
+"Burning regions: Hydrogen burning shell, Helium burning shell, Oxygen burning shell, Silicon shell, burning (other reactions), Oxygen shell, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de hidrógeno, Capa de combustión de helio, Capa de combustión de oxígeno, Capa de silicio, en combustión (otras reacciones), Capa de oxígeno, en combustión (otras reacciones).",
+"<b>Source</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_25M.json.gz":
+  "<b>Fuente</b> LOGS_make_late_pre_zams + LOGS_to_zams + LOGS_to_end_core_he_burn + LOGS_to_end_core_c_burn + LOGS_to_lgTmax + LOGS_to_cc · life_25M.json.gz",
+"Giant with oxygen core<small>{#} days</small>":
+  "Gigante con núcleo de oxígeno<small>{#} días</small>",
+"Iron core<small>{#} hours</small>":
+  "Núcleo de hierro<small>{#} horas</small>",
+"H {#} · He {#} · C {#} · O {#} · Ne {#}":
+  "H {#} · He {#} · C {#} · O {#} · Ne {#}",
+"Oxygen core, burning (other reactions) from the center out to m = {#} M☉, r = {#} R☉; peak other reactions rate {#}×{#}⁶ erg g⁻¹ s⁻¹ at m = {#}×{#}⁻⁶ M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Núcleo de oxígeno, en combustión (otras reacciones) desde el centro hasta m = {#} M☉, r = {#} R☉; tasa máxima de otras reacciones {#}×{#}⁶ erg g⁻¹ s⁻¹ en m = {#}×{#}⁻⁶ M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Center mass fractions: H {#}, He {#}, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}, He {#}, C {#}, O {#}.",
+"Silicon shell, burning (other reactions) from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak other reactions rate {#}×{#}¹⁴ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de silicio, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de otras reacciones {#}×{#}¹⁴ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Oxygen burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak oxygen burning rate {#}×{#}¹⁴ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de oxígeno de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa máxima de combustión de oxígeno {#}×{#}¹⁴ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeño con este zoom: acércate o usa Radio logarítmico)",
+"Envelope removed":
+  "Envoltura retirada",
+"<b>Run</b> {#} Msun, pre main sequence to white dwarf":
+  "<b>Corrida</b> {#} Msun, de la presecuencia principal a enana blanca",
+"<b>Source</b> LOGS_zams + LOGS_to_end_he_core_burn + LOGS_co_core + LOGS_remove_env + LOGS_settle · life_3.7.json.gz":
+  "<b>Fuente</b> LOGS_zams + LOGS_to_end_he_core_burn + LOGS_co_core + LOGS_remove_env + LOGS_settle · life_3.7.json.gz",
+"<b>Columns</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, gamma (gam), eta":
+  "<b>Columnas</b> mass, logR, radius, logT, logRho, h1, he4, c12, o16, ne20, ne22, mixing_type, conv_vel (log_conv_vel), eps_nuc, pp, cno, tri_alpha, gamma (gam), eta",
+"{#} thermohaline":
+  "{#} termohalina",
+"Hydrogen shell burning<small>{#} Myr</small>":
+  "Combustión de hidrógeno en capa<small>{#} Myr</small>",
+"Pre main sequence <small>inferred</small> <small>· MESA stage: zams</small>":
+  "Presecuencia principal <small>inferido</small> <small>· etapa de MESA: zams</small>",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻⁹ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻⁹ erg g⁻¹ s⁻¹",
+"Readouts always show the saved moment. The stage label is inferred from the center abundances and the radius. This run was made in stages, and the age restarts where a stage resets it (for example at the zero age main sequence), so ages before that point are pre main sequence time.":
+  "Las lecturas siempre muestran el momento guardado. La etiqueta de etapa se infiere de las abundancias en el centro y del radio. Esta corrida se hizo por etapas, y la edad vuelve a empezar donde una etapa la reinicia (por ejemplo, en la secuencia principal de edad cero), así que las edades antes de ese punto son tiempo de presecuencia principal.",
+"A cross section of the star from the run {#} Msun, pre main sequence to white dwarf.":
+  "Un corte transversal de la estrella de la corrida {#} Msun, de la presecuencia principal a enana blanca.",
+"He burning shell":
+  "Capa de combustión de He",
+"Lost gas, mixed by mass: for each step between saved moments, the layer of the star between the two total masses (MESA mass loss in winds, and any envelope the run setup removed in one step). This is the material of the nebula around a dying star; gas it sweeps up from space later is not counted. Starting column: the surface gas at the first saved moment. For comparison, detailed models of stars of about {#} to {#} M☉ find that dredge ups during the late helium shell flashes bring carbon to the surface, so their gas ends with more carbon than oxygen (Karakas and Lugaro {#}). The lost gas in this run does not show that carbon gain, so read its carbon as a lower limit. Percentages are by mass. \"Everything else\" is what the run does not track separately (this run did not save nitrogen, so nitrogen is in it).":
+  "Gas perdido, mezclado según la masa: para cada paso entre momentos guardados, la capa de la estrella entre las dos masas totales (pérdida de masa de MESA en vientos, y cualquier envoltura que la configuración de la corrida haya quitado en un solo paso). Este es el material de la nebulosa alrededor de una estrella moribunda; el gas que arrastra después desde el espacio no se cuenta. Columna inicial: el gas superficial en el primer momento guardado. Como comparación, los modelos detallados de estrellas de aproximadamente {#} a {#} M☉ encuentran que los dragados durante los flashes tardíos de la capa de helio llevan carbono a la superficie, así que su gas termina con más carbono que oxígeno (Karakas y Lugaro {#}). El gas perdido en esta corrida no muestra esa ganancia de carbono, así que toma su carbono como un límite inferior. Los porcentajes son en masa. \"Todo lo demás\" es lo que la corrida no sigue por separado (esta corrida no guardó el nitrógeno, así que el nitrógeno está incluido ahí).",
+"White dwarf / post AGB <small>inferred</small> <small>· MESA stage: remove env</small>":
+  "Enana blanca / post AGB <small>inferido</small> <small>· etapa de MESA: remove env</small>",
+"H {#} · He {#}×{#}⁻²⁴ · C {#} · O {#} · Ne {#}":
+  "H {#} · He {#}×{#}⁻²⁴ · C {#} · O {#} · Ne {#}",
+"Carbon shell, burning (other reactions) from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak other reactions rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de carbono, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima de otras reacciones {#}×{#}⁵ erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#}×{#}⁵ erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Helium shell, burning (other reactions) from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak other reactions rate {#}×{#}⁵ erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de helio, en combustión (otras reacciones) de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima de otras reacciones {#}×{#}⁵ erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Helium burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak triple alpha rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de combustión de helio de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa máxima triple alfa {#} erg g⁻¹ s⁻¹ en m = {#} M☉",
+"Readouts always show the saved moment. The stage label is inferred from the center abundances and the radius. Neighboring moments can show the same age when MESA takes many short steps. This run was made in stages, and the age restarts where a stage resets it (for example at the zero age main sequence), so ages before that point are pre main sequence time.":
+  "Las lecturas siempre muestran el momento guardado. La etiqueta de etapa se infiere de las abundancias en el centro y del radio. Momentos vecinos pueden mostrar la misma edad cuando MESA da muchos pasos cortos. Esta corrida se hizo por etapas, y la edad vuelve a empezar donde una etapa la reinicia (por ejemplo, en la secuencia principal de edad cero), así que las edades antes de ese punto son tiempo de presecuencia principal.",
+"View edge {#} R☉ · {#}×{#}⁵ km · {#} Earth radii · linear radius, to scale":
+  "Borde de la vista {#} R☉ · {#}×{#}⁵ km · {#} radios terrestres · radio lineal, a escala",
+"Center mass fractions: H {#}, He {#}×{#}⁻²⁴, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}, He {#}×{#}⁻²⁴, C {#}, O {#}.",
+"Burning regions: Hydrogen burning shell, Helium burning shell, Carbon shell, burning (other reactions), Helium shell, burning (other reactions).":
+  "Regiones de combustión: Capa de combustión de hidrógeno, Capa de combustión de helio, Capa de carbono, en combustión (otras reacciones), Capa de helio, en combustión (otras reacciones).",
+"White dwarf / post AGB <small>inferred</small> <small>· MESA stage: settle</small>":
+  "Enana blanca / post AGB <small>inferido</small> <small>· etapa de MESA: settle</small>",
+"Neptune's orbit, to scale":
+  "Órbita de Neptuno, a escala",
+"Glowing (ionized) gas out to {#} AU: {#}×{#}⁻⁷ M☉ of the {#} M☉ lost":
+  "Gas brillante (ionizado) hasta {#} AU: {#}×{#}⁻⁷ M☉ de las {#} M☉ perdidas",
+"Central star: T_eff {#} K, L {#} L☉, R {#} R☉ · ionizing photons {#}×{#}⁴⁷ per second":
+  "Estrella central: T_eff {#} K, L {#} L☉, R {#} R☉ · fotones ionizantes {#}×{#}⁴⁷ por segundo",
+"Glowing (ionized) gas out to {#} ly: {#} M☉ of the {#} M☉ lost":
+  "Gas brillante (ionizado) hasta {#} ly: {#} M☉ de las {#} M☉ perdidas",
+"Luminosity {#}×{#}⁻³ L☉.":
+  "Luminosidad {#}×{#}⁻³ L☉.",
+"Freezing front · {#}% of the mass solid":
+  "Frente de solidificación · {#}% de la masa sólida",
+"front":
+  "frente",
+"Crystallizing white dwarf <small>inferred</small>":
+  "Enana blanca cristalizando <small>inferido</small>",
+"H {#}×{#}⁻²⁵ · He {#}×{#}⁻¹⁷ · C {#} · O {#} · Ne {#}":
+  "H {#}×{#}⁻²⁵ · He {#}×{#}⁻¹⁷ · C {#} · O {#} · Ne {#}",
+"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#}×{#}⁻²¹ erg g⁻¹ s⁻¹":
+  "Sin región de combustión (ninguna familia de reacciones alcanza {#} erg g⁻¹ s⁻¹); ε_nuc máximo {#}×{#}⁻²¹ erg g⁻¹ s⁻¹",
+"Crystallization front (eos_phase ≥ {#} inside) at m = {#} M☉ ({#} M), r = {#} km, Γ = {#} in the outermost solid zone":
+  "Frente de cristalización (eos_phase ≥ {#} adentro) en m = {#} M☉ ({#} M), r = {#} km, Γ = {#} en la zona sólida más externa",
+"Stage, inferred from the abundances: Crystallizing white dwarf.":
+  "Etapa, inferida de las abundancias: Enana blanca cristalizando.",
+"Luminosity {#}×{#}⁻⁵ L☉.":
+  "Luminosidad {#}×{#}⁻⁵ L☉.",
+"Center mass fractions: H {#}×{#}⁻²⁵, He {#}×{#}⁻¹⁷, C {#}, O {#}.":
+  "Fracciones de masa en el centro: H {#}×{#}⁻²⁵, He {#}×{#}⁻¹⁷, C {#}, O {#}.",
+"Neutron star left by the explosion":
+  "Estrella de neutrones que deja la explosión",
+"in a sphere":
+  "en una esfera",
+"across":
+  "de diámetro",
+"Earth is":
+  "La Tierra es",
+"times wider. Center density":
+  "veces más ancha. Densidad central",
+"a teaspoon of it would weigh about":
+  "una cucharadita pesaría aproximadamente",
+"billion tonnes":
+  "mil millones de toneladas",
+"Surface gravity":
+  "Gravedad superficial",
+"times Earth's; escape speed":
+  "veces la de la Tierra; velocidad de escape",
+"of the speed of light":
+  "de la velocidad de la luz",
+"Structure from the SLy equation of state (Read et al. {#}) through the equations of stellar structure in general relativity, not from MESA.":
+  "Estructura a partir de la ecuación de estado SLy (Read et al. {#}) mediante las ecuaciones de estructura estelar en relatividad general, no de MESA.",
+"of matter fell in; the star weighs less than that because its binding energy left as neutrinos. The inner core is the least certain part.":
+  "de materia cayó; la estrella pesa menos que eso porque su energía de enlace salió como neutrinos. El núcleo interno es la parte menos segura.",
+"Outer crust":
+  "Corteza externa",
+"to":
+  "a",
+"A solid lattice of nuclei (iron at the top, more neutron rich deeper) in a sea of electrons":
+  "Una red sólida de núcleos (hierro arriba, más ricos en neutrones a mayor profundidad) en un mar de electrones",
+"Inner crust":
+  "Corteza interna",
+"A lattice of very neutron rich nuclei in a sea of free neutrons that have dripped out of them":
+  "Una red de núcleos muy ricos en neutrones en un mar de neutrones libres que han escapado de ellos por goteo",
+"Outer core":
+  "Núcleo externo",
+"A fluid of neutrons with a few percent protons, electrons and muons, likely superfluid":
+  "Un fluido de neutrones con un pequeño porcentaje de protones, electrones y muones, probablemente superfluido",
+"Inner core":
+  "Núcleo interno",
+"center":
+  "centro",
+"What matter is like here is not known: neutrons squeezed beyond nuclear density, perhaps with other particles or free quarks":
+  "No se sabe cómo es la materia aquí: neutrones comprimidos más allá de la densidad nuclear, quizá con otras partículas o quarks libres",
+"Neutron star":
+  "Estrella de neutrones",
+"View zooming out to follow the star":
+  "La vista se aleja para seguir a la estrella",
+"View zooming in to follow the star":
+  "La vista se acerca para seguir a la estrella",
+"Star to scale in a steady view":
+  "Estrella a escala en una vista fija",
+"Structure from the SLy equation of state (Read et al. 2009) through the equations of stellar structure in general relativity, not from MESA.":
+  "Estructura a partir de la ecuación de estado SLy (Read et al. 2009) mediante las ecuaciones de estructura estelar en relatividad general, no de MESA.",
+"In 3D the camera cannot zoom in this far, so Log radius is on and the cut faces are not to scale; Flat with Log radius off zooms in to scale.":
+  "En 3D la cámara no puede acercarse tanto, así que Radio logarítmico está activado y las caras del corte no están a escala; Plano con Radio logarítmico desactivado se acerca a escala.",
+"The star in 3D with a wedge cut away. The cut faces show the chosen quantity. Drag to rotate, scroll or pinch to zoom, hover or tap a cut face to probe it, double click to reset. Arrow keys rotate, plus and minus zoom, Page Up and Page Down step through the moments.":
+  "La estrella en 3D con una cuña recortada. Las caras del corte muestran la cantidad elegida. Arrastra para girar, desplaza o pellizca para acercar, pasa el cursor o toca una cara del corte para sondearla, doble clic para restablecer. Las flechas giran, más y menos acercan o alejan, Re Pág y Av Pág recorren los momentos.",
+"Drag to rotate · Scroll or pinch to zoom · Hover or tap any part of the star to name it and probe it · Double click to reset · Arrow keys rotate, Page Up and Page Down step moments.":
+  "Arrastra para girar · Desplaza o pellizca para acercar · Pasa el cursor o toca cualquier parte de la estrella para nombrarla y sondearla · Doble clic para restablecer · Las flechas giran, Re Pág y Av Pág recorren los momentos.",
+"In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed. Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than {#}% or less than {#}% of the view radius, the view eases out or in until the star fills {#}% again. Fit to view always fills the view with the star.":
+  "En 3D, el zoom acerca la cámara a las caras del corte (las caras siguen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno real de la estrella, así que entonces las caras no están a escala. Mantener escala mantiene fijo el tamaño de la esfera mientras avanzas por los momentos. Ángulo del corte fija la cuña que se quita. Tamaño, Crecer y encoger: la vista se queda quieta mientras la estrella mantiene un tamaño estable, así que cuando la estrella se hincha hasta ser una gigante o se encoge hasta ser una enana blanca la ves crecer hacia el borde de la vista o encogerse dentro de ella; cuando llena más del {#}% o menos del {#}% del radio de la vista, la vista se aleja o se acerca suavemente hasta que la estrella llena de nuevo el {#}%. Ajustar a la vista siempre llena la vista con la estrella.",
+"Cut faces: linear radius, to scale":
+  "Caras del corte: radio lineal, a escala",
+"View radius {#} R":
+  "Radio de la vista {#} R",
+"Glow: blackbody color at the local T":
+  "Brillo: color de cuerpo negro a la T local",
+"3D camera {#}×":
+  "Cámara 3D {#}×",
+"Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale · view follows the star in steps":
+  "Radio de la estrella {#} R☉ · {#}×{#}⁶ km · caras del corte: radio lineal, a escala · la vista sigue a la estrella por pasos",
+"The star is shown in 3D, with a wedge of {#}° cut away to show the inside.":
+  "La estrella se muestra en 3D, con una cuña de {#}° recortada para ver el interior.",
+"Model {#}: R = {#} R☉ ({#}×{#}⁸ km). Nearly all of that volume holds a tiny fraction of the mass.":
+  "Modelo {#}: R = {#} R☉ ({#}×{#}⁸ km). Casi todo ese volumen contiene una fracción diminuta de la masa.",
+"Hydrogen shell burning <small>inferred</small> <small>· MESA stage: to start he core flash</small>":
+  "Combustión de hidrógeno en capa <small>inferida</small> <small>· etapa de MESA: to start he core flash</small>",
+"Helium burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak triple alpha rate {#} erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
+  "Capa de combustión de helio desde m = {#} hasta {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; ritmo máximo de triple alfa {#} erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
+"Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉":
+  "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa pp + CNO máxima {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉",
+"True size: view radius {#} R":
+  "Tamaño real: radio de la vista {#} R",
+"(size, not distance)":
+  "(tamaño, no distancia)",
+"Star radius {#} R☉ · {#} km · {#} Earth radii · cut faces: linear radius, to scale · true size":
+  "Radio de la estrella {#} R☉ · {#} km · {#} radios terrestres · caras del corte: radio lineal, a escala · tamaño real",
 "In 3D, zoom moves the camera in on the cut faces (the faces stay to scale with linear radius). Log radius stretches the inner layers on the cut faces only; the sphere keeps the star's true outline, so the faces are then not to scale. Hold scale keeps the sphere's size fixed while you step through moments. Cut angle sets the wedge that is removed.":
   "En 3D, el acercamiento mueve la cámara hacia las caras del corte (las caras se mantienen a escala con radio lineal). Radio logarítmico estira las capas internas solo en las caras del corte; la esfera conserva el contorno verdadero de la estrella, así que entonces las caras no están a escala. Mantener escala fija el tamaño de la esfera mientras recorres los momentos. Ángulo del corte fija la cuña que se quita.",
 "Star radius {#} R☉ · {#}×{#}⁶ km · cut faces: linear radius, to scale":
@@ -438,36 +960,20 @@ VDI18N.add('es', 'demo/star-slice', {
   "Acoplamiento del plasma Γ",
 "Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁷ erg g⁻¹ s⁻¹ at m = {#} M☉ (too small at this zoom: zoom in or use Log radius)":
   "Capa de combustión de hidrógeno desde m = {#} hasta {#} M☉, r = {#} R☉ a {#} R☉; ritmo máximo de pp + CNO {#}×{#}⁷ erg g⁻¹ s⁻¹ en m = {#} M☉ (demasiado pequeña con este acercamiento: acerca la vista o usa Radio logarítmico)",
-"View edge {#} R☉ · {#}×{#}⁸ km · linear radius, to scale":
-  "Borde de la vista {#} R☉ · {#}×{#}⁸ km · radio lineal, a escala",
 "Convection reaches down to m = {#} M☉ and r = {#} R☉: {#}% of the mass is in the convective envelope. Turn on Log radius to see its base.":
   "La convección llega hasta m = {#} M☉ y r = {#} R☉: el {#}% de la masa está en la envolvente convectiva. Activa Radio logarítmico para ver su base.",
 "Peak ε_nuc = {#}×{#}¹¹ erg g⁻¹ s⁻¹ at m = {#} M☉, he burning shell (pp+CNO {#}%, {#}α {#}%).":
   "Pico de ε_nuc = {#}×{#}¹¹ erg g⁻¹ s⁻¹ en m = {#} M☉, capa de combustión de helio (pp+CNO {#}%, {#}α {#}%).",
-"He burning shell":
-  "Capa de combustión de He",
 "Helium flash <small>inferred</small> <small>· MESA stage: to end core he burn</small>":
   "Destello de helio <small>inferido</small> <small>· etapa de MESA: to end core he burn</small>",
-"Convective zone from m = {#} to {#} M☉":
-  "Zona convectiva de m = {#} a {#} M☉",
 "Helium burning shell from m = {#} to {#} M☉, r = {#}×{#}⁻³ R☉ to {#}×{#}⁻³ R☉; peak triple alpha rate {#}×{#}¹¹ erg g⁻¹ s⁻¹ at m = {#} M☉":
   "Capa de combustión de helio de m = {#} a {#} M☉, r = {#}×{#}⁻³ R☉ a {#}×{#}⁻³ R☉; tasa pico del triple alfa de {#}×{#}¹¹ erg g⁻¹ s⁻¹ en m = {#} M☉",
 "Hydrogen burning shell from m = {#} to {#} M☉, r = {#} R☉ to {#} R☉; peak pp + CNO rate {#}×{#}⁶ erg g⁻¹ s⁻¹ at m = {#} M☉":
   "Capa de combustión de hidrógeno de m = {#} a {#} M☉, r = {#} R☉ a {#} R☉; tasa pico de pp + CNO de {#}×{#}⁶ erg g⁻¹ s⁻¹ en m = {#} M☉",
-"Readouts always show the saved moment. The stage label is inferred from the center abundances and the radius. Neighboring moments can show the same age when MESA takes many short steps.":
-  "Las lecturas siempre muestran el momento guardado. La etiqueta de etapa se infiere de las abundancias en el centro y del radio. Momentos vecinos pueden mostrar la misma edad cuando MESA da muchos pasos cortos.",
 "edge {#} R☉ · {#}×{#}⁻⁴ R":
   "borde {#} R☉ · {#}×{#}⁻⁴ R",
 "The hottest saved moment with R below {#} R☉: Teff = {#} K, R = {#} R☉, about {#} Earth radii.":
   "El momento guardado más caliente con R menor que {#} R☉: Teff = {#} K, R = {#} R☉, unos {#} radios terrestres.",
-"White dwarf / post AGB <small>inferred</small> <small>· MESA stage: to wd</small>":
-  "Enana blanca / post AGB <small>inferido</small> <small>· etapa de MESA: to wd</small>",
-"H {#}×{#}⁻⁹⁹ · He {#}×{#}⁻²⁵ · C {#} · O {#} · Ne {#}":
-  "H {#}×{#}⁻⁹⁹ · He {#}×{#}⁻²⁵ · C {#} · O {#} · Ne {#}",
-"No burning region (no reaction family reaches {#} erg g⁻¹ s⁻¹); peak ε_nuc {#} erg g⁻¹ s⁻¹":
-  "No hay región de combustión (ninguna familia de reacciones llega a {#} erg g⁻¹ s⁻¹); ε_nuc pico de {#} erg g⁻¹ s⁻¹",
-"Age {#} Myr.":
-  "Edad de {#} millones de años.",
 "Describe the picture":
   "Describir la imagen",
 "Time controls":
