@@ -155,4 +155,12 @@ group('powerHint flags e^2x and 2^3t (read as (e^2)x), not x^2y, e^(2x) or x^2 s
   for (const s of ['x^2y', 'e^(2x)', 'x^2 sin(x)', 'e^2', 'e^2 x', 'e^2sin(x)', '']) assert.strictEqual(c.powerHint(s), null, s);
   assert(Math.abs(c.compile(c.parse('e^2x').node)(2) - 2 * Math.exp(2)) < 1e-12, 'e^2x really is (e^2)x');
 });
+group('no aliasing: cos Nπx on [0, 1] where every halving point sees the same value', () => {
+  for (const N of [63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1024]) {
+    const f = (x) => Math.cos(N * Math.PI * x + 0), g = (x) => Math.cos(N * Math.PI * x + 0.7);
+    assert(Math.abs(c.integral(f, 0, 1) - Math.sin(N * Math.PI) / (N * Math.PI)) < 1e-8, `cos ${N}πx: ${c.integral(f, 0, 1)}`);
+    assert(Math.abs(c.integral(g, 0, 1) - (Math.sin(N * Math.PI + 0.7) - Math.sin(0.7)) / (N * Math.PI)) < 1e-8, `shifted ${N}`);
+  }
+});
+
 console.log(`vdmath: ${n} groups passed`);

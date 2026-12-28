@@ -450,7 +450,7 @@ details.hall[open] > summary { margin-bottom: 8px; }
           <div class="wide"><dt>Hall voltage now, V<sub>top</sub> − V<sub>bottom</sub></dt><dd id="hNow">—</dd></div>
           <div class="wide" id="hTauRow"><dt>Build up time τ = ε/σ</dt><dd id="hTau">—</dd></div>
           <div class="wide" id="hAngRow"><dt>Path angle before the edges charge, arctan μB</dt><dd id="hAng">—</dd></div>
-          <div class="wide"><dt>Time since the current started</dt><dd id="hT">—</dd></div>
+          <div class="wide"><dt>Time since the current started</dt><dd id="hTime">—</dd></div>
         </dl>
         <dl class="readout" id="readCyc" hidden>
           <div id="cFcRow"><dt>f<sub>c</sub> = qB/2πm</dt><dd id="cFc">—</dd></div>
@@ -2283,7 +2283,7 @@ details.hall[open] > summary { margin-bottom: 8px; }
     $('hTau').textContent = HS.mat === 'cu' ? `${sci(tau, 2)} s; in a metal the real settling takes about a collision time, 2.5 × 10⁻¹⁴ s` : si(tau, 's', 3);
     $('hAng').textContent = `${(hallAngle(M.mu, HS.B) * 180 / Math.PI).toPrecision(3)}°`;
     $('hTauRow').hidden = $('hAngRow').hidden = LAB.blind;
-    $('hT').textContent = `${trim(Math.min(HS.tt, 999).toFixed(2))} τ${HS.tt > 12 ? ', steady' : ''}`;
+    $('hTime').textContent = `${trim(Math.min(HS.tt, 999).toFixed(2))} τ${HS.tt > 12 ? ', steady' : ''}`;
   }
   // the right hand rule as a flat hand: fingers along B, thumb along the part of v across B, palm toward qv × B for q > 0
   function drawHand(P, st, zc, B, p, sc, when) {

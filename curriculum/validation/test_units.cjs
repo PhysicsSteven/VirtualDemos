@@ -17,6 +17,10 @@ group('dimensional analysis recovers the known exponents and drops the irrelevan
 group('significant figures and decimal places from written numbers', () => {
   const t = (s, sig, dec, amb) => { const q = c.sigInfo(s); assert.equal(q.sig, sig, s); assert.equal(q.decimals, dec, s); assert.equal(q.ambiguous, !!amb, s); };
   t('12.07', 4, 2); t('0.0350', 3, 4); t('1500', 2, 0, true); t('1500.', 4, 0); t('3.50e-2', 3, 4); t('100.0', 4, 1); t('2', 1, 0); assert.equal(c.sigInfo('abc'), null);
+  for (const [a, b, op, want] of [['1.015', '1.00', '*', '1.02'], ['1.015', '0.00', '+', '1.02'], ['1.014', '1.00', '*', '1.01'], ['1.016', '0.00', '+', '1.02'],
+    ['1.014', '0.00', '+', '1.01'], ['-1.015', '0.00', '+', '-1.02'], ['100.015', '99.00', '-', '1.02'], ['2.675', '0.00', '+', '2.68']]) {
+    const q = c.combine(a, b, op); assert.equal(c.formatKeep(q.rounded, q), want, `${a} ${op} ${b}`); }
+  { const q = c.combine('-1.015', '1.00', '*'); assert.equal(c.formatKeep(q.rounded, q), '-1.02'); }
   let r = c.combine('12.07', '0.0350', '*'); assert.equal(c.formatKeep(r.rounded, r), '0.422');
   r = c.combine('100.0', '2.351', '-'); assert.equal(c.formatKeep(r.rounded, r), '97.6');
   r = c.combine('1500', '3.2', '/'); assert.equal(c.formatKeep(r.rounded, r), '4.7 × 10^2');

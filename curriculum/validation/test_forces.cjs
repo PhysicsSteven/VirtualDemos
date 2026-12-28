@@ -2,7 +2,7 @@
 // Forces and Friction: Newton's second law on a ramp with Coulomb friction, a hanging mass, the timer and the μk fit.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('forces', 'G,LEN,GATE_D,FF_VERSION,forces,step,workStep,gateTime,slipAngle,fitLine,readingsCSV,C_WOOD,frictionPower,warmBound,heatPic,tackle,tackleSheaves,machine,machineCSV,frictionCircle,PIN_R,SHEAVE_R,MACH_RISE,LEVER_SWING');
+const c = core('forces', 'G,LEN,GATE_D,FF_VERSION,forces,step,workStep,gateTime,slipAngle,fitLine,readingsCSV,C_WOOD,frictionPower,warmBound,heatPic,tackle,tackleSheaves,machine,machineCSV,frictionCircle,PIN_R,SHEAVE_R,MACH_RISE,LEVER_SWING,hangFall');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol, `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
@@ -31,6 +31,13 @@ group('hanging mass: a = (m2 g − μk m g)/(m + m2), T = m2(g − a); on the ra
   near(4 * r.a, r.T - 0.2 * 4 * 9.81, 1e-12, 'Newton on the block alone');
   const q = c.forces(P({ m: 5, th: 30, m2: 2, ms: 0.2, mk: 0.15 }), 0); assert.equal(q.kind, 'static'); assert(q.f > 0, 'static friction up the ramp'); near(q.T, 2 * 9.81, 1e-12);
   const u = c.forces(P({ m: 5, th: 30, m2: 4, ms: 0.2, mk: 0.15 }), 0); assert(u.a > 0 && u.f < 0, 'moves up, friction down the ramp');
+});
+group('a light string cannot push: past a = g it goes slack, T = 0, the block accelerates alone', () => {
+  const t = (F) => c.forces(P({ m: 4, m2: 2, ms: 0.3, mk: 0.2, F }), 0), edge = 4 * 9.81 * 1.2;   // F = m g (1 + μk) = 47.09 N
+  const b = t(30); assert(!b.slack); near(b.T, 2 * (9.81 - b.a), 1e-12); near(4 * b.a, 30 + b.T - 0.2 * 4 * 9.81, 1e-12);
+  const e = t(edge); near(e.a, 9.81, 1e-12); near(e.T, 0, 1e-12);
+  const h = t(100); assert(h.slack); assert.equal(h.T, 0); near(h.a, (100 - 0.2 * 4 * 9.81) / 4, 1e-12);
+  let q = { s: 0.4, v: 0 }; for (let i = 0; i < 100; i++) q = c.hangFall(q, 3, 0.001); near(q.s, 0.4 + 0.5 * 9.81 * 0.01, 1e-9, 'hanger falls at g');
 });
 group('stepping: a block slowing by friction stops exactly and stays (static); the timer formula', () => {
   const p = P({ ms: 0.5, mk: 0.3 }); let s = 0, v = 1.5; const a = -0.3 * 9.81;

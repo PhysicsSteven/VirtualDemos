@@ -199,9 +199,12 @@ DEMO_NOTE['beta'] = 'Beta'
 
 
 def flag_html(demo):
+    # "optional": true on a demo's map entry: a supplementary card in its courses, not part of the core sequence (Steve 2026-12-28,
+    # Numerical Methods in Physics I's oscillations unit)
+    opt = '<span class="flag">Supplementary</span>' if demo.get('optional') else ''
     flag = DEMO_NOTE.get(demo['status'])
-    if not flag: return ''
-    return f'<span class="flag flag-beta" title="{esc(BETA_TIP)}">{flag}</span>' if demo['status'] == 'beta' else f'<span class="flag">{flag}</span>'
+    if not flag: return opt
+    return opt + f'<span class="flag flag-beta" title="{esc(BETA_TIP)}">{flag}</span>' if demo['status'] == 'beta' else f'<span class="flag">{flag}</span>' + opt
 
 
 def finish_later_md(m):

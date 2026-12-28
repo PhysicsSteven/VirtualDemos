@@ -113,4 +113,12 @@ group("Newton's method: digits double near a simple root, and the textbook failu
   assert.strictEqual(c.correctDigits(1e-5, 0), 5);
 });
 
+group('no aliasing: cos Nπx on [0, 1] where every halving point sees the same value', () => {
+  for (const N of [63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1024]) {
+    const f = (x) => Math.cos(N * Math.PI * x + 0), g = (x) => Math.cos(N * Math.PI * x + 0.7);
+    assert(Math.abs(c.integral(f, 0, 1) - Math.sin(N * Math.PI) / (N * Math.PI)) < 1e-8, `cos ${N}πx: ${c.integral(f, 0, 1)}`);
+    assert(Math.abs(c.integral(g, 0, 1) - (Math.sin(N * Math.PI + 0.7) - Math.sin(0.7)) / (N * Math.PI)) < 1e-8, `shifted ${N}`);
+  }
+});
+
 console.log(`derivatives: ${n} groups passed`);

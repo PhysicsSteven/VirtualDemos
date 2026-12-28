@@ -82,7 +82,7 @@ Open the Instrument fold, type the bench seed your instructor gives you into Ben
 
 ## Questions
 
-1. Foucault used this method in 1862 to show that light is slower in water than in air. What would the shift do if the 2D path were filled with water ($$n = 1.33$$)?
+1. Foucault used this method in 1850 to show that light is slower in water than in air. What would the shift do if the 2D path were filled with water ($$n = 1.33$$)?
 2. Why is $$c$$ now an exact number with no uncertainty? What does a measurement like this one determine instead?
 3. Your two slopes answer Before the lab 5: by what factor did the shift grow from 12 m to 20 m (Analysis 4)? If it had grown like $$D^2$$, what factor would you have found? Use the magnification of L2, $$A/(D + B)$$, to explain the factor you did measure.
 

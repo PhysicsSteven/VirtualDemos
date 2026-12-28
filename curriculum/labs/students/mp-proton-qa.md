@@ -51,7 +51,7 @@ $$\sigma^2 = \sigma_{air}^2 + \sigma_{MCS}^2.$$
 
 The demo uses the spot sizes in air measured by Langner et al. (J. Appl. Clin. Med. Phys. 18(3), 96, 2017) on a Varian ProBeam, since Pidikiti gives the Proteus ONE values only in a figure: in x and y, 5.75 and 6.15 mm at 70 MeV, 4.37 and 4.27 mm at 160 MeV, 3.61 and 3.86 mm at 245 MeV. Every check compares with the baseline, not with the absolute size.
 
-Each plan is also checked before the first treatment. The plan is delivered to a phantom, the dose in a plane is measured with a 2D array (here 32 × 32 parallel plate chambers 4.5 mm across, 7.62 mm apart, as in the MatriXX; Arjomandy et al., Med. Phys. 35, 3889, 2008), and each measured point is compared with the plan by the gamma index (Low et al., Med. Phys. 25, 656, 1998):
+Each plan is also checked before the first treatment. The plan is delivered to a phantom, the dose in a plane is measured with a 2D array (here 1020 parallel plate chambers 4.5 mm across, 7.62 mm apart on a 32 × 32 grid without its four corners, as in the MatriXX; Arjomandy et al., Med. Phys. 35, 3889, 2008), and each measured point is compared with the plan by the gamma index (Low et al., Med. Phys. 25, 656, 1998):
 
 $$\Gamma = \min \sqrt{\frac{r^2}{(\Delta d)^2} + \frac{\delta^2}{(\Delta D)^2}},$$
 

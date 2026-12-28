@@ -60,7 +60,7 @@ group('patient QA: a flat spread out peak, spots that grow with depth, and gamma
   const P = c.sobp(V, 8, 14); let mn = Infinity, mx = 0; for (let i = 0; i < P.z.length; i++) if (P.z[i] >= 8 && P.z[i] <= 14) { mn = Math.min(mn, P.d[i]); mx = Math.max(mx, P.d[i]); }
   assert(mn > 0.975 && mx < 1.025, `flat: ${mn} to ${mx}`);
   const s2 = c.sigmaAt(V, P, 2, 1), s11 = c.sigmaAt(V, P, 11, 1); assert(s11.x > s2.x && s2.x > c.sigmaAir(141).x, 'spots grow with depth');
-  assert.equal(c.CH.length, 1024); within(c.CH[1][0] - c.CH[0][0], 7.62, 1e-9, 'pitch');
+  assert.equal(c.CH.length, 1020);   /* the MatriXX's 32 × 32 grid without its corners */ within(c.CH[1][0] - c.CH[0][0], 7.62, 1e-9, 'pitch');
   const pass = (e, z, dd, dta) => c.gamma(c.patientQA(V, P, 'square', z, e, 77), dd, dta, 10).pass;
   assert(pass({}, 11, 2, 2) >= 99, 'clean delivery passes at 2 %/2 mm');
   assert(pass({ px: 2 }, 11, 3, 3) >= 95 && pass({ px: 2 }, 11, 3, 2) < 95, '2 mm shift: passes 3/3, fails 3/2');

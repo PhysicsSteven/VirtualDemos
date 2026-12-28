@@ -97,4 +97,13 @@ group('the Fundamental Theorem: the slope of F(x) = ∫ from 0 to x of cos equal
   near(F(Math.PI / 2), 1, 1e-14, 'F(π/2) = 1');
 });
 
+group('no aliasing: cos Nπx on [0, 1] where every halving point sees the same value', () => {
+  for (const N of [63, 64, 65, 127, 128, 129, 255, 256, 257, 511, 512, 513, 1024]) {
+    const f = (x) => Math.cos(N * Math.PI * x + 0), g = (x) => Math.cos(N * Math.PI * x + 0.7);
+    assert(Math.abs(c.refIntegral(f, 0, 1) - Math.sin(N * Math.PI) / (N * Math.PI)) < 1e-8, `cos ${N}πx: ${c.refIntegral(f, 0, 1)}`);
+    assert(Math.abs(c.refIntegral(g, 0, 1) - (Math.sin(N * Math.PI + 0.7) - Math.sin(0.7)) / (N * Math.PI)) < 1e-8, `shifted ${N}`);
+  }
+  const ex = c.exactIntegral(M.parse('cos(512 pi x)').node, 'x', 0, 1); assert.equal(ex.how, 'exact'); assert(Math.abs(ex.value) < 1e-9);
+});
+
 console.log(`integrals: ${n} groups passed`);

@@ -179,6 +179,7 @@
   const STD = typeof VDSTATS !== 'undefined' ? VDSTATS : globalThis.VDSTATS;
   /* each family: its parameters (name, label, default, slider min, max, step, whole number?), whether discrete, and its vdstats
      distribution */
+  const symmetric = (D, center) => Object.assign(D, { center });   /* the curve's mirror line, for its right tail */
   const FAM = {
     binomial: { discrete: true, params: [['n', 'n', 20, 1, 100, 1, true], ['p', 'p', 0.41, 0.01, 0.99, 0.01]], make: (q) => STD.dist.binomial(q.n, q.p) },
     geometric: { discrete: true, params: [['p', 'p', 0.173, 0.02, 0.99, 0.001]], make: (q) => STD.dist.geometric(q.p) },
@@ -186,8 +187,8 @@
     poisson: { discrete: true, params: [['mu', 'μ', 147, 0.1, 200, 0.1]], make: (q) => STD.dist.poisson(q.mu) },
     uniform: { discrete: false, params: [['A', 'a', 0, -100, 100, 0.5], ['B', 'b', 23, -99, 200, 0.5]], make: (q) => STD.dist.uniform(q.A, q.B) },
     exponential: { discrete: false, params: [['m', 'm', 0.25, 0.01, 5, 0.01]], make: (q) => STD.dist.exponential(q.m) },
-    normal: { discrete: false, params: [['mu', 'μ', 63, -100, 200, 0.1], ['sigma', 'σ', 5, 0.1, 50, 0.1]], make: (q) => STD.dist.normal(q.mu, q.sigma) },
-    t: { discrete: false, params: [['df', 'df', 14, 1, 100, 1, true]], make: (q) => STD.dist.t(q.df) },
+    normal: { discrete: false, params: [['mu', 'μ', 63, -100, 200, 0.1], ['sigma', 'σ', 5, 0.1, 50, 0.1]], make: (q) => symmetric(STD.dist.normal(q.mu, q.sigma), q.mu) },
+    t: { discrete: false, params: [['df', 'df', 14, 1, 100, 1, true]], make: (q) => symmetric(STD.dist.t(q.df), 0) },
     chisq: { discrete: false, params: [['df', 'df', 10, 1, 100, 1, true]], make: (q) => STD.dist.chisq(q.df) },
     f: { discrete: false, params: [['d1', 'df₁', 2, 1, 100, 1, true], ['d2', 'df₂', 12, 1, 100, 1, true]], make: (q) => STD.dist.f(q.d1, q.d2) },
   };
@@ -215,8 +216,10 @@
       return b < a ? 0 : Math.max(0, D.cdf(b) - D.cdf(a - 1));
     }
     if (tail === 'left') return D.cdf(b);
-    if (tail === 'right') return 1 - D.cdf(a);
-    return b < a ? 0 : Math.max(0, D.cdf(b) - D.cdf(a));
+    /* the area to the right: for a symmetric curve it is the left area at the mirrored point, so 1 − cdf never cancels a far tail to 0 */
+    const above = (x) => (D.center === undefined ? 1 - D.cdf(x) : D.cdf(2 * D.center - x));
+    if (tail === 'right') return above(a);
+    return b < a ? 0 : Math.max(0, D.center !== undefined && a > D.center ? above(a) - above(b) : D.cdf(b) - D.cdf(a));
   }
   /* numbers as the book types them into a calculator: up to 4 significant figures past the point, no trailing zeros */
   function cnum(v) {
@@ -272,12 +275,12 @@
   /* the comparison curves each family offers */
   function compares(fam, q, D) {
     const out = [];
-    if (fam === 'binomial') { out.push({ label: 'Normal approximation, N(np, √(npq))', D: STD.dist.normal(D.mean, D.sd), cc: true }); out.push({ label: 'Poisson with μ = np', D: STD.dist.poisson(q.n * q.p), discrete: true }); }
-    else if (fam === 'hypergeometric') { if (q.K > 0 && q.K < q.N) out.push({ label: 'Binomial B(n, K/N): drawing with replacement', D: STD.dist.binomial(q.n, q.K / q.N), discrete: true }); out.push({ label: 'Normal with the same mean and SD', D: STD.dist.normal(D.mean, Math.max(1e-9, D.sd)), cc: true }); }
-    else if (fam === 'poisson') out.push({ label: 'Normal approximation, N(μ, √μ)', D: STD.dist.normal(q.mu, Math.sqrt(q.mu)), cc: true });
-    else if (fam === 't') out.push({ label: 'Standard normal N(0, 1)', D: STD.dist.normal(0, 1) });
+    if (fam === 'binomial') { out.push({ label: 'Normal approximation, N(np, √(npq))', D: symmetric(STD.dist.normal(D.mean, D.sd), D.mean), cc: true }); out.push({ label: 'Poisson with μ = np', D: STD.dist.poisson(q.n * q.p), discrete: true }); }
+    else if (fam === 'hypergeometric') { if (q.K > 0 && q.K < q.N) out.push({ label: 'Binomial B(n, K/N): drawing with replacement', D: STD.dist.binomial(q.n, q.K / q.N), discrete: true }); out.push({ label: 'Normal with the same mean and SD', D: symmetric(STD.dist.normal(D.mean, Math.max(1e-9, D.sd)), D.mean), cc: true }); }
+    else if (fam === 'poisson') out.push({ label: 'Normal approximation, N(μ, √μ)', D: symmetric(STD.dist.normal(q.mu, Math.sqrt(q.mu)), q.mu), cc: true });
+    else if (fam === 't') out.push({ label: 'Standard normal N(0, 1)', D: symmetric(STD.dist.normal(0, 1), 0) });
     else if (fam === 'chisq') out.push({ label: 'Normal with mean df and SD √(2df)', D: STD.dist.normal(q.df, Math.sqrt(2 * q.df)) });
-    else if (fam === 'normal') out.push({ label: 'Standard normal N(0, 1)', D: STD.dist.normal(0, 1) });
+    else if (fam === 'normal') out.push({ label: 'Standard normal N(0, 1)', D: symmetric(STD.dist.normal(0, 1), 0) });
     else if (isFinite(D.mean) && isFinite(D.sd) && D.sd > 0) out.push({ label: 'Normal with the same mean and SD', D: STD.dist.normal(D.mean, D.sd), cc: FAM[fam].discrete });
     return out;
   }

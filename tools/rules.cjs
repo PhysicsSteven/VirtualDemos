@@ -352,6 +352,22 @@ rule('scripts', 'Every inline script of every page, and every .js file, parses (
   return bad;
 });
 
+/* GPT audit VD9-01 (2026-12-28): Magnetic Force had a time readout and the Hall thickness slider both id="hT", so $('hT') found
+   the readout and the slider did nothing. Ids written in a page's markup (not in its scripts) are unique. */
+rule('unique-ids', 'No two elements in a page\'s markup share an id (getElementById finds only the first, so a control can go dead).',
+  'every tracked .html (markup outside scripts and styles)', () => {
+  const bad = [];
+  for (const f of tracked.filter((f) => /\.html$/.test(f))) {
+    const src = read(f).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, (m) => m.replace(/[^\n]/g, ' ')).replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+    const seen = new Map();
+    for (const m of src.matchAll(/<[a-zA-Z][^>]*?\sid\s*=\s*["']([^"'${}]+)["']/g)) {
+      const line = src.slice(0, m.index).split('\n').length;
+      if (seen.has(m[1])) bad.push([f, line, m[1], 'id also on line ' + seen.get(m[1])]); else seen.set(m[1], line);
+    }
+  }
+  return bad;
+});
+
 /* Seven handouts once linked their demo one folder too high (2026-10-24), and deleting or renaming a page leaves links to it.
    GitHub Pages serves a.md as a.html, a folder as its index, and honors <base href>. Links built in code are not read. */
 rule('links', 'Every relative link and image in the site pages and worksheets points at a file in the repo.',

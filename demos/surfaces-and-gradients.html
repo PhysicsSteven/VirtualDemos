@@ -1142,6 +1142,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
     st.onTheme(() => { g3dirty = true; g3point = true; if (TK) { g3.lines.material.color.set(TK.ink); g3.floor.material.color.set(TK.muted); g3.frame.material.color.set(TK.muted); } });
     st.orbit(st.el, S.o, () => { need = true; }, { zMin: 0.4, zMax: 4, phMin: 0.08, phMax: 1.62, grab: grab3 });
     st.el.tabIndex = 0;
+    st.el.removeAttribute('aria-hidden'); st.el.setAttribute('role', 'img'); st.el.setAttribute('aria-label', 'The graph of f in three dimensions, with the point and the arrows of the chosen tool. Drag to turn; comma and period turn; plus and minus zoom.');
     return true;
   }
   const ray = () => (g3.ray || (g3.ray = new THREE.Raycaster()));

@@ -36,8 +36,6 @@
 .terms th:first-child, .terms td:first-child { text-align: left; }
 .terms th { color: var(--muted); font-weight: 700; }
 #csv { width: 100%; height: 120px; font: 0.78rem/1.35 var(--font-mono, monospace); background: var(--canvas); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
-.filebtn { position: relative; overflow: hidden; }
-.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 @media (max-width: 820px) { .stage { grid-template-rows: auto auto; min-height: 0; } .scene { height: 460px; } .setup-card { position: static; width: auto; margin: 8px; } }
 </style>
 <link rel="stylesheet" id="vd-paper" href="lib/paper.css">
@@ -86,7 +84,7 @@
           <button type="button" data-p="heart" aria-pressed="false">Heart</button>
           <button type="button" data-p="pi" aria-pressed="false">Letter π</button>
           <button type="button" data-p="draw" aria-pressed="false">Draw your own</button>
-          <button type="button" data-p="image" aria-pressed="false" class="filebtn">Import a picture<input type="file" id="file" accept="image/*" aria-label="Import a picture" data-vd-noshare></button>
+          <button type="button" data-p="image" aria-pressed="false">Import a picture</button><input type="file" id="file" accept="image/*" data-vd-noshare hidden>
           <button type="button" data-p="wsquare" aria-pressed="false">Square wave</button>
           <button type="button" data-p="wsaw" aria-pressed="false">Sawtooth wave</button>
           <button type="button" data-p="wtri" aria-pressed="false">Triangle wave</button>
@@ -441,7 +439,7 @@
   $('reset').addEventListener('click', () => { S.tau = 0; S.theta = 0; S.full = false; draw(); });
   for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', (e) => {
     const k = b.dataset.p;
-    if (k === 'image') { if (e.target.id !== 'file' && img) applyPreset('image'); return; }  /* the file box inside opens the picker */
+    if (k === 'image') { if (img && S.preset !== 'image') applyPreset('image'); else $('file').click(); return; }  /* brings back the imported picture, or opens the picker */
     if (k === 'draw' && S.preset === 'draw') S.drawn = null;  /* pressed again: clear the drawing */
     applyPreset(k);
   });

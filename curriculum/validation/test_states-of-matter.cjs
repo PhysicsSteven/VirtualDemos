@@ -103,4 +103,9 @@ group('vapor: the jar saturates at p_sat, humidity and dew point, boiling at the
   for (let i = 0; i < 6000; i++) c.vaporStep(op, 0.01, envO); assert(op.boil); near(op.T, c.boilingPoint(envO.Pout), 1e-12); near(op.p, envO.Pout, 1e-6, 'vapor pressure = outside pressure while boiling');
   op.Tset = 333.15; c.vaporStep(op, 0.01, envO); assert(!op.boil, 'stops boiling when cooled');
 });
+group('at exactly the triple point pressure, boiling and dew point stay at the triple point, not the critical point', () => {
+  near(c.transitions('water', c.PHASE.water.pt).boil, 273.16, 0.01); near(c.transitions('co2', c.PHASE.co2.pt).boil, c.PHASE.co2.Tt, 0.01);
+  near(c.dewPoint(611.657), 273.16, 0.01);
+});
+
 console.log(`${n} states of matter test groups passed`);

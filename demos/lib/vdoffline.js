@@ -119,7 +119,7 @@
     o = o || {};
     var F = fetcher(o.onProgress), files = Object.create(null), pages = Object.create(null), order = [];
     var langs = Object.keys((window.VDI18N && VDI18N.langs) || {}).filter(function (l) { return l !== 'en' && l !== 'qps'; });
-    var vids = null, embeds = Object.create(null);
+    var vids = null, embeds = Object.create(null), missed = [];
     function add(path, data) { if (!(path in files)) order.push(path); files[path] = data; }
     function want(path) { return !(path in files) && !(path in pending); }
     var pending = Object.create(null), jobs = [];
@@ -133,7 +133,7 @@
       var url = p ? abs.split('#')[0].split('?')[0] : vendorFetch(abs.split('#')[0]);
       var text = /\.(js|css)$/i.test(key);
       job(F.get(url, text ? 'text' : 'bin').then(function (d) {
-        delete pending[key]; if (d == null) return;
+        delete pending[key]; if (d == null) { missed.push(key); return; }   /* told to the teacher at the end (GPT audit VD9-02) */
         add(key, d);
         if (/\.css$/i.test(key)) cssUrls(d).forEach(function (u) { resource(new URL(u, url).href); });
         if (/\.js$/i.test(key) && p && !/vdoffline\.js$/.test(key)) scanScript(d, url);   /* (not this file: its comments name files as examples) */
@@ -158,7 +158,7 @@
       var dir = url.replace(/[^/]*$/, ''); if (docBases.indexOf(dir) < 0) docBases.push(dir);
       job(F.get(url, 'text').then(function (html) {
         delete pending[path];
-        if (html == null) { delete pages[path]; return; }
+        if (html == null) { delete pages[path]; missed.push(path); return; }
         add(path, html);
         var doc = new DOMParser().parseFromString(html, 'text/html');
         ATTRS.forEach(function (ta) {
@@ -215,17 +215,23 @@
       }));
     }
     entries.forEach(function (p) { page(p, null); });
+    /* the licenses of the libraries copied under vendor/, and the site's list of material by others (GPT audit VD8-01) */
+    job(F.get(SITE + 'demos/lib/third-party-licenses.txt', 'text').then(function (d) { if (d != null) add('Third-party licenses.txt', d); else missed.push('Third-party licenses.txt'); }));
+    resource(SITE + 'THIRD_PARTY_NOTICES.md');
     /* wait until no new file turns up */
     function drain() { var n = jobs.length; return Promise.all(jobs.slice()).then(function () { return jobs.length > n ? drain() : null; }); }
     return drain().then(function () {
       var pageList = order.filter(function (p) { return p in pages; });
-      var out = order.map(function (p) {
+      /* starthere.js names every demo's Start here file; only the packed demos' own are needed (GPT audit VD8-03) */
+      var slugs = pageList.map(function (p) { return p.replace(/^.*\//, '').replace(/\.html$/, ''); });
+      var keep = order.filter(function (p) { var m = p.match(/^demos\/lib\/starthere\/([\w-]+)\.js$/); return !m || slugs.indexOf(m[1]) >= 0; });
+      var out = keep.map(function (p) {
         var d = files[p];
         if (p in pages) d = rewrite(d, p, files, pageList, embeds[p]);
         else if (/\.js$/.test(p)) d = rewriteScript(d);
         return { path: p, data: d };
       });
-      return { files: out, pages: pageList };
+      return { files: out, pages: pageList, missed: missed.filter(function (p, i) { return !(p in files) && missed.indexOf(p) === i; }) };
     });
   }
 
@@ -375,7 +381,7 @@
       return [p, name];
     });
     var files = [{ path: 'Start here.html', data: startHere({ title: title, open: open, openLabel: openLabel, list: list }) }].concat(r.files);
-    return { name: folder, files: files.map(function (f) { return { path: folder + '/' + f.path, data: f.data }; }) };
+    return { name: folder, missed: r.missed || [], files: files.map(function (f) { return { path: folder + '/' + f.path, data: f.data }; }) };
   }
   function slugOf(p) { return p.replace(/^.*\//, '').replace(/\.html$/, ''); }
   function demo(onProgress) {
@@ -393,7 +399,7 @@
     } }).then(function (r) {
       var title = ((document.querySelector('main h1, h1') || {}).textContent || document.title).trim();
       var first = r.pages.filter(function (x) { return x !== p; });
-      return finish({ files: r.files, pages: [p].concat(first) }, 'VirtualDemos-' + slugOf(p), title, p, t('Open the course page'));
+      return finish({ files: r.files, pages: [p].concat(first), missed: r.missed }, 'VirtualDemos-' + slugOf(p), title, p, t('Open the course page'));
     });
   }
   function save(pk) {
@@ -436,7 +442,10 @@
       go.disabled = true; st.textContent = 'Collecting the files…';
       (kind === 'course' ? course : demo)(function (d, n) { st.textContent = t('Collecting the files: {done} of {total}', { done: d, total: n }); }).then(function (pk) {
         var mb = save(pk) / 1048576;
-        st.textContent = t('Done ({size} MB). Look in your Downloads folder.', { size: window.VDI18N ? VDI18N.num(mb, 1) : mb.toFixed(1) });
+        var size = window.VDI18N ? VDI18N.num(mb, 1) : mb.toFixed(1), miss = pk.missed || [];
+        /* a file that could not be fetched leaves a copy that may not work offline: say which, so the teacher tries again */
+        st.textContent = miss.length ? t('Saved ({size} MB), but {n} files could not be fetched, so parts of this copy may not work without the internet: {files}. Check the connection and press Download again.', { size: size, n: miss.length, files: miss.slice(0, 4).map(function (p) { return p.replace(/^.*\//, ''); }).join(', ') + (miss.length > 4 ? ', …' : '') })
+          : t('Done ({size} MB). Look in your Downloads folder.', { size: size });
         go.disabled = false;
       }).catch(function (e) {
         if (window.console) console.error(e);

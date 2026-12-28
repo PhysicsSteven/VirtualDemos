@@ -144,16 +144,22 @@
     }
     function mark() { card.classList.toggle('vd-movable', floating()); if (!floating() && (dx || dy)) { dx = dy = 0; card.style.translate = ''; } }
     if (grip) {
-      grip.classList.add('vd-grip'); grip.setAttribute('tabindex', '0'); grip.setAttribute('role', 'button');
-      grip.setAttribute('aria-label', (grip.textContent.trim() ? grip.textContent.trim() + '. ' : '') + 'Drag, or use the arrow keys, to move this card; double click to put it back');
+      grip.classList.add('vd-grip');
+      /* a grip that holds controls of its own (Hearing, Nerve Signals) is not made a button: a button may not hold sliders and
+         checkboxes, and its arrow keys belong to them (GPT audit VD6-04, 2026-12-28). It still drags with the pointer. */
+      var holds = !!grip.querySelector('input, select, textarea, button, a[href], [tabindex]');
+      if (!holds) {
+        grip.setAttribute('tabindex', '0'); grip.setAttribute('role', 'button');
+        grip.setAttribute('aria-label', (grip.textContent.trim() ? grip.textContent.trim() + '. ' : '') + 'Drag, or use the arrow keys, to move this card; double click to put it back');
+      }
       var sx = 0, sy = 0, ox = 0, oy = 0, on = false;
-      grip.addEventListener('pointerdown', function (e) { if (!floating() || e.button) return; on = true; sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; grip.setPointerCapture(e.pointerId); card.classList.add('vd-dragging'); e.preventDefault(); });
+      grip.addEventListener('pointerdown', function (e) { if (!floating() || e.button || e.target !== grip && e.target.closest('input, select, textarea, button, a[href], label')) return; on = true; sx = e.clientX; sy = e.clientY; ox = dx; oy = dy; grip.setPointerCapture(e.pointerId); card.classList.add('vd-dragging'); e.preventDefault(); });
       grip.addEventListener('pointermove', function (e) { if (on) place(ox + e.clientX - sx, oy + e.clientY - sy); });
       var end = function () { on = false; card.classList.remove('vd-dragging'); };
       grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
       grip.addEventListener('dblclick', function () { place(0, 0); });
       grip.addEventListener('keydown', function (e) {
-        var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k || !floating()) return;
+        var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k || !floating() || e.target !== grip) return;
         var s = e.shiftKey ? 40 : 10; place(dx + k[0] * s, dy + k[1] * s); e.preventDefault(); e.stopPropagation(); });
       mark(); window.addEventListener('resize', function () { mark(); if (dx || dy) place(dx, dy); });
     }
@@ -1483,7 +1489,10 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var to = p[0] === stage ? (document.querySelector('.bench > .stage:not([hidden])') || stage) : p[0];
-        var f = to.querySelector('canvas[tabindex], [role="application"], button:not([disabled]), input, select, [tabindex="0"]');
+        /* the first one on show: a hidden Play button (Seasons) would take no focus (GPT audit VD6-06) */
+        var f = [].filter.call(to.querySelectorAll('canvas[tabindex], [role="application"], button:not([disabled]), input, select, [tabindex="0"]'), function (e) {
+          return e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert], [aria-hidden="true"]');
+        })[0];
         if (!f) { if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1'); f = to; }
         f.focus(); if (f.scrollIntoView) f.scrollIntoView({ block: 'nearest' });
       });
@@ -1666,8 +1675,21 @@
       var spots = [];   /* the top middle, left and right, then a row lower (under a strip of tabs over the picture), then the bottom corners */
       [y0, y0 + h + 6].forEach(function (y) { spots.push([(H.width - w) / 2, y], [m, y], [H.width - w - m, y]); });
       spots.push([H.width - w - m, y1], [m, y1]);
-      var free = spots.filter(function (p) { return !obs.some(function (r) { return p[0] < r[2] && p[0] + w > r[0] && p[1] < r[3] && p[1] + h > r[1]; }); })[0] || spots[0];
-      dock.style.left = Math.round(free[0]) + 'px'; dock.style.top = Math.round(free[1]) + 'px';
+      var free = spots.filter(function (p) { return !obs.some(function (r) { return p[0] < r[2] && p[0] + w > r[0] && p[1] < r[3] && p[1] + h > r[1]; }); });
+      var at = function (p) { dock.style.left = Math.round(p[0]) + 'px'; dock.style.top = Math.round(p[1]) + 'px'; };
+      /* a card outside the picture's box (beside it on the bench, as in Ball Launched from a Moving Cart) is not in obs: take
+         the first spot where a tap on each button really reaches it (GPT audit UI-01, 2026-12-28) */
+      for (var i = 0; i < free.length; i++) { at(free[i]); if (!covered()) return; }
+      for (i = 0; i < spots.length; i++) { at(spots[i]); if (!covered()) return; }
+      at(free[0] || spots[0]);
+    };
+    /* a tap at the middle of Record or Export would land on something else (a setup card laid out later, or moved by Projector) */
+    var covered = function () {
+      return [rec, ex].some(function (b) {
+        var r = b.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
+        var e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!e && !dock.contains(e) && !e.closest('dialog, [role="dialog"], .vd-rd-msg');   /* an open dialog covers everything for a moment */
+      });
     };
     var toOver = function () {
       dock.classList.remove('vd-rd-float'); dock.classList.add('vd-rd-over'); host.appendChild(dock); place();
@@ -1703,6 +1725,24 @@
         } else dock.dataset.where = 'strip-short';
       }
     }
+    /* look again once the demo has laid out its cards, and after Projector or a resize: a dock in the strip that a card now
+       covers tries its short labels, then floats over the picture; a floating one finds a free spot again (GPT audit UI-01) */
+    var t1 = rec.firstChild.nodeValue, rq2 = 0;
+    var recheck = function () {
+      if (dock.hidden || inRail && !host) return;
+      if (dock.classList.contains('vd-rd-over')) { place(); return; }
+      if (dock.classList.contains('vd-rd-rail') || !covered()) return;
+      if (!dock.classList.contains('vd-rd-short')) {
+        rec.firstChild.nodeValue = 'Record'; ex.textContent = 'Export'; dock.classList.add('vd-rd-short');
+        if (!covered()) { dock.dataset.where = 'strip-short'; return; }
+        rec.firstChild.nodeValue = t1; ex.textContent = 'Export to worksheet'; dock.classList.remove('vd-rd-short');
+      }
+      if (host) { toOver(); dock.dataset.where = 'over-card'; } else if (rail) { toRail(); dock.dataset.where = 'rail-card'; }
+    };
+    var later = function () { cancelAnimationFrame(rq2); rq2 = requestAnimationFrame(recheck); };
+    setTimeout(recheck, 800); setTimeout(recheck, 2000); if (document.fonts) document.fonts.ready.then(later);
+    window.addEventListener('resize', later);
+    new MutationObserver(function () { setTimeout(recheck, 350); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-projector'] });
     var status, timer = 0, last = -1, tb;
     /* a demo's own table counts its rows (not the "No readings yet" row); one with no table shows no count */
     var rows = function () { return [].filter.call(tb.rows, function (r) { return !r.querySelector('.empty, td[colspan]'); }).length; };

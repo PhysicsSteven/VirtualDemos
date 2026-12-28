@@ -130,7 +130,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     </div>
 
     <aside class="rail">
-      <!-- vd-handout --><details class="handout-menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Handouts and worksheets</summary><ul><li><a href="../curriculum/labs/students/forces.html" target="forces-worksheet">Worksheet 1: Friction and Work</a></li><li><a href="../curriculum/labs/students/atwood.html" target="atwood-worksheet">Worksheet 2: Atwood's Machine</a></li></ul></details><!-- /vd-handout -->
+      <!-- vd-handout --><details class="handout-menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Handouts and worksheets</summary><ul><li><a href="../curriculum/labs/students/forces.html" target="forces-worksheet">Worksheet 1: Friction and Work</a></li><li><a href="../curriculum/labs/students/atwood.html" target="atwood-worksheet">Worksheet 2: Atwood's Machine</a></li><li><a href="../curriculum/labs/students/hs-simple-machines.html" target="hs-simple-machines-worksheet">Worksheet 3: Simple Machines: Mechanical Advantage and Efficiency</a></li></ul></details><!-- /vd-handout -->
       <section>
         <h2>Setups</h2>
         <div class="chips" id="presets">
@@ -159,7 +159,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       <section>
         <h2>Pulls on the block</h2>
         <details class="more"><summary>More about this</summary>
-          <p class="hint">F points up the ramp, tilted above the surface by its angle (below for a negative angle, pressing into the ramp). The string over the pulley runs parallel to the ramp. The string and pulley are massless and frictionless. The block is treated as a particle: it slides without tipping or lifting off while the normal force stays positive, and air drag is left out.</p>
+          <p class="hint">F points up the ramp, tilted above the surface by its angle (below for a negative angle, pressing into the ramp). The string over the pulley runs parallel to the ramp. The string and pulley are massless and frictionless. A string can pull but not push: if a hard push would make the block accelerate faster than g, the string goes slack (T = 0) and the hanging mass falls freely. The jerk when it tightens again is not modeled. The block is treated as a particle: it slides without tipping or lifting off while the normal force stays positive, and air drag is left out.</p>
         </details>
       </section>
 
@@ -232,8 +232,12 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       if (Math.abs(D) <= p.ms * N + 1e-12) { f = -D; a = 0; kind = 'static'; }
       else { f = -Math.sign(D) * p.mk * N; a = (D + f) / M; kind = 'kinetic'; }
     } else { f = -Math.sign(v) * p.mk * N; a = (D + f) / M; kind = 'kinetic'; }
-    const T = p.m2 > 0 ? p.m2 * (G - a) : 0;                 // tension; the string pulls the block up the ramp
-    return { W, Wpar, Wperp, Fpar, Fperp, N, f, a, kind, T, D, M, lift, net: p.m * a };
+    // A light string cannot push. If the pair would accelerate faster than g, the string goes slack: T = 0, the block moves alone and
+    // the hanging mass falls freely at g.
+    const slack = p.m2 > 0 && a > G;
+    if (slack) a = (Fpar + Wpar + f) / p.m;
+    const T = p.m2 > 0 && !slack ? p.m2 * (G - a) : 0;       // tension; the string pulls the block up the ramp
+    return { W, Wpar, Wperp, Fpar, Fperp, N, f, a, kind, T, D, M, lift, slack, net: p.m * a };
   }
   // One step of length dt with the acceleration constant between events; a sliding block that comes to rest is caught.
   function step(p, s, v, dt) {
@@ -343,6 +347,12 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
   // The close up's picture of how hot the contact layer looks: H gains the friction power and drains with time constant tau,
   // dH/dt = P − H/tau, stepped exactly for constant P over dt. A picture only (tau is chosen, not measured).
   const heatPic = (H, P, dt, tau) => { const e = Math.exp(-dt / tau); return H * e + P * tau * (1 - e); };
+  // The hanging mass while the string is slack, for the drawing: h.s is where the block would be for the string to be taut with the
+  // hanger where it is, h.v the hanger's speed. It falls at g until it has taken up the slack behind the block at s.
+  function hangFall(h, s, dt) {
+    const hs = h.s + h.v * dt + 0.5 * G * dt * dt;
+    return { s: Math.min(hs, s), v: h.v + G * dt, taut: hs >= s };
+  }
   // ==CORE END==
   if (typeof document === 'undefined') return;
 
@@ -403,7 +413,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
   function applyPreset(k) {
     const c = PRESETS[k]; S.preset = k; mark(); $('presetHint').textContent = c.hint;
     const keep = S.mystery ? { ms: S.p.ms, mk: S.p.mk } : {};
-    S.p = { n: 4, ...MACH_DEF, ...c.p, ...keep }; S.mc = { u: 0 }; S.s = c.s; S.sRel = c.s; S.v = 0; S.lastGate = null; S.work = { g: 0, F: 0, f: 0, T: 0 }; setRun(false); S.timing = null;
+    S.p = { n: 4, ...MACH_DEF, ...c.p, ...keep }; S.mc = { u: 0 }; S.s = c.s; S.sRel = c.s; S.v = 0; S.hang = null; S.lastGate = null; S.work = { g: 0, F: 0, f: 0, T: 0 }; setRun(false); S.timing = null;
     S.atwood = !!c.atwood; S.tackle = !!c.tackle; S.mach = !!c.mach; setPane(c.close ? 'close' : S.close && !S.atwood && !S.tackle && !S.mach ? 'close' : 'fbd'); S.heat = 0; atwoodControls(); if ((S.atwood || S.tackle || S.mach) && G3.on) setView('flat'); sync(); draw(); readouts();
   }
   /* Atwood's machine: the ramp turned upright (θ = 90°), so the forces are the same code: N = 0, no friction, the string straight up.
@@ -437,7 +447,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
   function setMystery(on) {
     if (on) { const ms = 0.25 + Math.round(Math.random() * 45) / 100, mk = Math.round(ms * (0.55 + Math.random() * 0.3) * 100) / 100; S.mystery = { ms, mk }; S.p.ms = ms; S.p.mk = mk; if (!S.blind) setBlind(true); capStatus('Mystery surface: μs and μk are hidden. Blind is on.'); }
     else { if (S.mystery) capStatus(`Mystery surface off: it was μs = ${f(S.mystery.ms, 2)}, μk = ${f(S.mystery.mk, 2)}.`); S.mystery = null; }
-    S.v = 0; S.timing = null; S.lastGate = null; setRun(false); sync(); draw(); readouts();
+    S.v = 0; S.hang = null; S.timing = null; S.lastGate = null; setRun(false); sync(); draw(); readouts();
   }
   $('mystery').addEventListener('change', (e) => setMystery(e.target.checked));
   $('newMystery').addEventListener('click', () => { setMystery(true); capStatus('A new mystery surface. Earlier rows used a different one.'); });
@@ -454,11 +464,11 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
   function setRun(on) { S.run = on; $('go').textContent = S.mach ? (on ? 'Pause' : 'Play') : on ? 'Hold' : 'Release'; $('go').classList.toggle('attn', !on); }
   $('go').addEventListener('click', () => { if (S.mach) { if (!S.run && S.mc.u >= 1) S.mc.u = 0; setRun(!S.run); draw(); readouts(); return; } S.timing = null; if (!S.run && S.v === 0) clearWork(); setRun(!S.run); });
   function clearWork() { S.work = { g: 0, F: 0, f: 0, T: 0 }; S.v0 = S.v; S.sRel = S.s; }
-  $('back').addEventListener('click', () => { if (S.mach) { S.mc.u = 0; setRun(false); draw(); readouts(); return; } S.s = PRESETS[S.preset] ? PRESETS[S.preset].s : 1.2; S.v = 0; S.timing = null; clearWork(); setRun(false); draw(); readouts(); });
+  $('back').addEventListener('click', () => { if (S.mach) { S.mc.u = 0; setRun(false); draw(); readouts(); return; } S.s = PRESETS[S.preset] ? PRESETS[S.preset].s : 1.2; S.v = 0; S.hang = null; S.timing = null; clearWork(); setRun(false); draw(); readouts(); });
   $('timed').addEventListener('click', () => {
     if (S.tackle) return;
     const fz = forces(S.p, 0), top = LEN - 0.45, bottom = 0.45;
-    S.v = 0; S.s = fz.D < 0 || fz.a <= 0 ? top : bottom;   // start at the end it will move away from
+    S.v = 0; S.hang = null; S.s = fz.D < 0 || fz.a <= 0 ? top : bottom;   // start at the end it will move away from
     S.timing = { s0: S.s, t: 0, done: false }; S.lastGate = null; S.work = { g: 0, F: 0, f: 0, T: 0 }; S.sRel = S.s; setRun(true); draw(); readouts();
   });
   /* Block and tackle: S.s is the load's height above the floor. Steps of constant acceleration; the work each force does is added
@@ -488,6 +498,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       const n = 10; let s = S.s, v = S.v;
       for (let i = 0; i < n; i++) {
         const lo = 0.25, hi = LEN - 0.25, W0 = { ...S.work };
+        const slack = forces(S.p, v).slack, s1 = s, v1 = v;
         let r = workStep(S.p, s, v, dt / n, S.work), hit = false;
         if (r.s < lo || r.s > hi) {   // split the step at the end stop, so the work matches the path actually traveled
           const b = r.s < lo ? lo : hi, out = (x) => (b === lo ? x < lo : x > hi); let t0 = 0, t1 = dt / n;
@@ -495,12 +506,13 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
           S.work = W0; r = workStep(S.p, s, v, t1, S.work); r = { s: b, v: r.v }; hit = true;
         }
         s = r.s; v = r.v;
+        S.hang = slack ? hangFall(S.hang || { s: s1, v: v1 }, s, dt / n) : null;
         if (S.timing && !S.timing.done) { S.timing.t += dt / n; if (Math.abs(s - S.timing.s0) >= GATE_D) { const a = forces(S.p, v).a; S.timing.done = true; S.lastGate = Math.round(gateTime(a, GATE_D) * 1000) / 1000; S.timing.t = S.lastGate; } }
         if (hit) { S.work.stop = (S.work.stop || 0) - 0.5 * S.p.m * v * v; v = 0; setRun(false); break; }
       }
       S.s = s; S.v = v; draw(); readouts();
       }
-    }
+    } else if (S.hang && !S.hang.taut && S.work.stop) { S.hang = hangFall(S.hang, S.s, dt); draw(); }   /* the block is at the stop; the slack hanger still falls */
     S.heat = heatPic(S.heat, S.run ? frictionPower(S.p, S.v) : 0, dt, 1.5);
     if (S.close && !S.run && !reduce) draw();       /* the atoms keep jiggling while the block is still */
     requestAnimationFrame(frame);
@@ -554,7 +566,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     const spokes = mesh(new THREE.BoxGeometry(PR * 1.7, 0.034, 0.012), metalDarkM), spokes2 = spokes.clone(); spokes2.rotation.y = Math.PI / 2; pulley.add(wheel, groove, spokes, spokes2);
     const clampRod = mesh(new THREE.CylinderGeometry(0.01, 0.01, 1, 12), metalM), clampBox = mesh(new THREE.BoxGeometry(0.05, RW * 0.5, 0.05), metalDarkM);
     const lineG = (n) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); return g; };
-    const stringM = new THREE.LineBasicMaterial({ color: 0x222222 }), stringA = new THREE.Line(lineG(2), stringM), stringB = new THREE.Line(lineG(2), stringM);
+    const stringM = new THREE.LineBasicMaterial({ color: 0x222222 }), stringA = new THREE.Line(lineG(SAG_N + 1), stringM), stringB = new THREE.Line(lineG(2), stringM);
     /* the hanger and its slotted masses (one 1 kg slot per kilogram, up to 8, as in the flat view) */
     const hanger = new THREE.Group(), hookM = M({ roughness: 0.35, metalness: 0.7 }), slotM = M({ roughness: 0.45, metalness: 0.5 });
     const slots = Array.from({ length: 8 }, () => mesh(new THREE.CylinderGeometry(1, 1, 1, 32).rotateX(Math.PI / 2), slotM)), hookRod = mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8).rotateX(Math.PI / 2), hookM), hBase = mesh(new THREE.CylinderGeometry(1, 1, 0.006, 32).rotateX(Math.PI / 2), hookM);
@@ -592,6 +604,10 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     g.stringM.color = col3(T.ink, '#2e271e'); g.label = '';
   }
   /* draws the 3D picture into the rectangle (x0, y0, w, h) of the scene and returns R(s, u, y): a ramp point to this canvas */
+  /* how far the string is slack (m): the block has run this much farther than the hanging mass has dropped */
+  const slackLen = () => (S.hang ? Math.max(0, S.s - S.hang.s) : 0);
+  /* a slack string sags between the block and the pulley: a parabola with about that much extra length, no deeper than the block is tall */
+  const SAG_N = 8, sagDepth = (span) => Math.min(0.14, Math.sqrt(3 * Math.max(0, span) * slackLen() / 8));
   function draw3(x0, y0, w, h, drop, hangZ) {
     /* the picture fills the scene from its top edge (behind the knob panel); the camera's view is shifted so the apparatus is centered in (y0, h) */
     const g = g3, P = S.p, th = P.th * Math.PI / 180, dk = VD3.dark(), W0 = Math.max(1, Math.round(w)), H0 = Math.max(1, Math.round(h)), HF = Math.max(1, Math.round(y0 + h));
@@ -621,7 +637,9 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       g.clampRod.scale.y = L; g.clampRod.position.set((LEN + 0.08 + cl[0]) / 2, -0.03, (0.16 + cl[1]) / 2); g.clampRod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / L, 0, dz / L));
       g.clampBox.position.set(cl[0], 0, cl[1]);
       const tie = Wd(S.s + BS, BS / 2), pTop = Wd(LEN + 0.08 - PR * sn, 0.16 + PR * cs), pc = Wd(LEN + 0.08, 0.16), hx = pc[0] + PR;
-      const a = g.stringA.geometry.attributes.position; a.setXYZ(0, tie[0], 0, tie[1]); a.setXYZ(1, pTop[0], 0, pTop[1]); a.needsUpdate = true;
+      const a = g.stringA.geometry.attributes.position, sag = sagDepth(LEN + 0.08 - S.s - BS);
+      for (let i = 0; i <= SAG_N; i++) { const t = i / SAG_N; a.setXYZ(i, tie[0] + (pTop[0] - tie[0]) * t, 0, tie[1] + (pTop[1] - tie[1]) * t - 4 * sag * t * (1 - t)); }
+      a.needsUpdate = true;
       const b = g.stringB.geometry.attributes.position; b.setXYZ(0, hx, 0, pc[1]); b.setXYZ(1, hx, 0, hangZ); b.needsUpdate = true;
       const hs = Math.min(0.32, 0.12 + 0.025 * P.m2), nd = Math.max(1, Math.min(8, Math.round(P.m2))), hk = hs * 0.25, dz2 = (hs - hk) / nd, rad = hs / 2;
       g.hanger.position.set(hx, 0, hangZ); g.hookRod.scale.z = hs; g.hookRod.position.z = -hs / 2; g.hBase.scale.set(rad * 0.9, rad * 0.9, 1); g.hBase.position.z = -hs;
@@ -1010,7 +1028,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     const bs = 0.32;
     const u3 = use3(); if (g3 && !u3) g3.el.hidden = true;
     if (u3) {   /* the 3D picture draws the room and the apparatus; this canvas keeps the arrows and the words */
-      const pcz = (LEN + 0.08) * Math.sin(th) + 0.16 * Math.cos(th), hangZ = Math.max(0.3 - drop, pcz - (0.3 + S.s - 0.25));
+      const pcz = (LEN + 0.08) * Math.sin(th) + 0.16 * Math.cos(th), hangZ = Math.max(0.3 - drop, pcz - (0.3 + S.s - slackLen() - 0.25));
       ctx.clearRect(x0, 0, w, y0 + h); R = draw3(x0, y0, w, h, drop, hangZ);
       if (P.th > 0) { const q = R(0.62, 0.08, -RW / 2); ctx.fillStyle = T.ink; ctx.font = `600 ${11 * p}px ${T.mono}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`θ = ${f(P.th, 1)}°`, q[0] + 6 * p, q[1]); }
     } else {
@@ -1049,9 +1067,11 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     const c = R(S.s, bs / 2);
     if (P.m2 > 0) {
       const pc = R(LEN + 0.08, 0.16), pr = 0.09 * sc, tie = R(S.s + bs / 2, bs / 2);
-      ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(tie[0], tie[1]); ctx.lineTo(pc[0] - pr * Math.sin(th), pc[1] - pr * Math.cos(th)); ctx.stroke();
+      ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(tie[0], tie[1]);
+      const top2 = [pc[0] - pr * Math.sin(th), pc[1] - pr * Math.cos(th)], sag = sagDepth(LEN + 0.08 - S.s - bs) * sc;
+      ctx.quadraticCurveTo((tie[0] + top2[0]) / 2, (tie[1] + top2[1]) / 2 + 2 * sag, top2[0], top2[1]); ctx.stroke();
       // the string's length is fixed: when the block moves up the ramp by Δs, m₂ drops by Δs
-      const hangX = pc[0] + pr, hy = Math.min(by + (drop - 0.3) * sc, pc[1] + (0.3 + S.s - 0.25) * sc);
+      const hangX = pc[0] + pr, hy = Math.min(by + (drop - 0.3) * sc, pc[1] + (0.3 + S.s - slackLen() - 0.25) * sc);
       ctx.beginPath(); ctx.moveTo(hangX, pc[1]); ctx.lineTo(hangX, hy); ctx.stroke();
       // clamp holding the pulley's axle to the end of the ramp or bench
       const cl = R(LEN - 0.03, -0.05); ctx.strokeStyle = T.metal; ctx.lineWidth = 5 * p; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(cl[0], cl[1]); ctx.stroke(); ctx.lineCap = 'butt';
@@ -1115,7 +1135,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     const up = [Math.cos(th), Math.sin(th)];
     if (Math.abs(fz.f) > 1e-9) items.push([fz.kind === 'static' && !bl ? 'f (static)' : bl ? 'f' : 'f (kinetic)', T.fr, up[0] * fz.f, up[1] * fz.f, 1]);
     if (P.F > 0) { const a = th + P.phi * Math.PI / 180; items.push(['F', T.ap, Math.cos(a) * P.F, Math.sin(a) * P.F]); }
-    if (P.m2 > 0) items.push(['T', T.tn, up[0] * fz.T, up[1] * fz.T, -1]);
+    if (P.m2 > 0 && !fz.slack) items.push(['T', T.tn, up[0] * fz.T, up[1] * fz.T, -1]);
     const big = Math.max(...items.map((q) => Math.hypot(q[2], q[3])), 1e-9), k = Rm / big;
     const len = (vx, vy) => (bl ? [vx / (Math.hypot(vx, vy) || 1) * Rm * 0.6, vy / (Math.hypot(vx, vy) || 1) * Rm * 0.6] : [vx * k, vy * k]);
     // axes along and across the ramp
@@ -1145,6 +1165,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     else {
       if (!S.atwood) h += dd('Normal force N', `${f(fz.N, 1)} N`) + dd(`Friction (${fz.kind})`, `${f(Math.abs(fz.f), 1)} N`) + dd('Largest static friction μs N', `${f(S.p.ms * fz.N, 1)} N`);
       if (S.p.m2 > 0) h += dd('Tension T', `${f(fz.T, 1)} N`) + dd('m₂g', `${f(S.p.m2 * G, 1)} N`);
+      if (fz.slack) h += dd('String', 'String is slack: the block outruns the falling mass (a > g), so T = 0 and the mass falls freely at g.', true, 'warn');
       h += dd(S.atwood ? 'Acceleration a (m rising +)' : 'Acceleration a (up the ramp +)', `${f(fz.a, 3)} m/s²`, true);
       if (S.p.F === 0 && S.p.m2 === 0 && !S.atwood) h += dd('Slips when tan θ > μs, at θ =', `${f(slipAngle(S.p.ms), 1)}°`, true);
     }
@@ -1359,6 +1380,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       else {
         if (!S.atwood) out.push(`Normal force N = ${f(fz.N, 1)} N.`, `${fz.kind === 'static' ? 'Static' : 'Kinetic'} friction ${f(Math.abs(fz.f), 1)} N.`, `Largest static friction ${f(P.ms * fz.N, 1)} N.`);
         if (P.m2 > 0) out.push(`Tension ${f(fz.T, 1)} N.`);
+        if (fz.slack) out.push('The string is slack, and the hanging mass falls freely.');
         out.push(`Acceleration ${f(fz.a, 3)} m/s², ${S.atwood ? 'the left mass rising is positive' : 'up the ramp is positive'}.`);
         if (P.F === 0 && P.m2 === 0 && !S.atwood) out.push(`The block slips when the angle is above ${f(slipAngle(P.ms), 1)}°.`);
         if (fz.lift) out.push('The applied force lifts the block off the ramp. This is not modeled.');

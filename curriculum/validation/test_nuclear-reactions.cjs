@@ -112,4 +112,12 @@ group('dose: inverse square, exponential shield with NIST μ; Cs-137 by hand: 0.
   near(c.doseOver(r0, 1, half), r0 / 3600, 1e-4, 'short exposure ≈ rate × time');
   close(c.wRneutron(1), 20.7, 0.05, 'ICRP 103 neutron w_R at 1 MeV');
 });
+group('equal masses (p + ¹H elastic): largest lab angle 90°, one group at each angle, none beyond', () => {
+  const m = c.massMeV(1, 1);
+  for (const K of [0.5, 5, 50]) for (let d = 0; d <= 180; d += 5) {
+    const q = c.kin2(m, m, m, m, K, d * Math.PI / 180); assert(Math.abs(q.thMax - Math.PI / 2) < 1e-12);
+    assert.equal(q.sols.length, d < 90 ? 1 : 0, `K ${K}, ${d}°: ${q.sols.length}`);
+  }
+});
+
 console.log(`${n} groups passed`);

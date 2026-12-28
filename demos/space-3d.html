@@ -511,7 +511,8 @@
     g3 = { root: new THREE.Group(), have: new Map(), labels: [] }; st.scene.add(g3.root);
     st.onTheme(() => { for (const o of g3.have.values()) disposeObj(o); g3.have.clear(); need = true; });
     st.orbit(st.el, S.o, () => { need = true; }, { zMin: 0.4, zMax: 4, phMin: 0.02, phMax: Math.PI - 0.02, grab: grab3 });
-    st.el.tabIndex = 0; return true;
+    st.el.tabIndex = 0;
+    st.el.removeAttribute('aria-hidden'); st.el.setAttribute('role', 'img'); st.el.setAttribute('aria-label', can.getAttribute('aria-label')); return true;   /* the focusable 3D picture has the flat one's name */
   }
   function disposeObj(o) { o.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); if (o.parent) o.parent.remove(o); }
   const mat = (c, op, o) => new THREE.MeshBasicMaterial(Object.assign({ color: new THREE.Color(c), transparent: op != null && op < 1, opacity: op == null ? 1 : op, depthWrite: !(op != null && op < 1) }, o || {}));

@@ -31,7 +31,7 @@ where $$\chi$$ is the material's magnetic susceptibility. In a paramagnet, atomi
 ## Before the lab
 
 1. Find $$B_0$$ for 20 turns per centimeter and 1.00 A.
-2. Aluminum has $$\chi = 2.2\times10^{-5}$$ and bismuth $$\chi = -1.7\times10^{-5}$$. Find $$B - B_0$$ for each in that solenoid.
+2. Aluminum has $$\chi = 2.2\times10^{-5}$$ and bismuth $$\chi = -1.7\times10^{-5}$$. Find $$B - B_0$$ for each in that solenoid. (These are the textbook SI volume susceptibilities the demo uses, from OpenStax Table 12.2; measured values for bismuth are about ten times larger in size.)
 3. OpenStax Example 12.10: with 20 turns per centimeter and 0.20 A, an iron core gives about 1.4 T. Find $$B_0$$ and the effective $$B/B_0 - 1$$.
 4. Why can a single number $$\chi$$ not describe iron?
 5. Without looking them up: the solenoid of Before the lab 1 is filled first with a copper core and then with water. Does each make the field inside much stronger (as iron does), slightly stronger, slightly weaker or leave it exactly the same? Give a reason for each.

@@ -95,4 +95,9 @@ group('calculator text for an event outside the support reads 0, never a negativ
   assert.strictEqual(c.tiText('uniform', { A: 0, B: 23 }, 'between', 2, 5), '(5 − 2)·1/(23 − 0)');
   assert.strictEqual(c.tiText('exponential', { m: 0.25 }, 'right', -2, 0), 'e^(−0.25·0)');
 });
+group('far right tail of a symmetric curve does not cancel to 0: 8σ is 6.22e-16', () => {
+  const z = D('normal', { mu: 0, sigma: 1 }); assert(Math.abs(c.prob(z, false, 'right', 8, 0) / 6.220960574271786e-16 - 1) < 1e-6);
+  assert(c.prob(z, false, 'between', 8, 9) > 6e-16); assert(c.prob(D('t', { df: 100 }), false, 'right', 20, 0) > 0);
+});
+
 console.log(`distribution-explorer: ${n} groups passed`);

@@ -32,8 +32,13 @@
 
   /* what is filled in: the page as the site names it (with its setup in the address, without the language), its title, the
      language shown, and the device in a few words. No name, address or anything else about the student. */
+  var SETUP_KEYS = /^(setup|view|mode|scene|run|ring|rig|outside|machine|con|clap|aperture|ws)$/;
   function pageName() {
-    var q = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^(lang|feedback)=/.test(x); }).join('&');
+    /* only the names the demos read to open a setup: anything else a course site adds to the address (a course or student
+       id) stays out of the form, and so does a second copy of a name (GPT audit VD8-02, 2026-12-28) */
+    var seen = {}, q = location.search.replace(/^\?/, '').split('&').filter(function (x) {
+      var k = x.split('=')[0]; if (!SETUP_KEYS.test(k) || seen[k]) return false; seen[k] = 1; return x.length <= 80;
+    }).join('&');
     var where = demo ? 'demos/' + demo[1] + '.html' : 'worksheet ' + sheet[1];
     var title = (document.querySelector('h1') || {}).textContent || document.title || '';
     return (title.trim() ? title.trim().replace(/\s+/g, ' ') + ' (' + where + ')' : where) + (q ? ' ?' + q : '');

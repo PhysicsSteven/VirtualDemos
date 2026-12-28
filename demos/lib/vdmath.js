@@ -504,12 +504,20 @@ var VDMATH = (function () {
     return P(node)[0];
   }
 
+  /* One sample off the halving grid (at 0.381966 of the piece), compared with the quartic through the five on it. Halving alone can be
+     fooled: cos 512πx reads 1 at every multiple of 1/256. Checked for the first 8 halvings, so a noisy f cannot split forever. */
+  const OFF = 0.381966, OFF_W = [0, 1, 2, 3, 4].map((i) => [0, 1, 2, 3, 4].reduce((w, j) => (j === i ? w : w * (4 * OFF - j) / (i - j)), 1));
+  function aliased(f, a, b, ys, eps) {
+    const y = f(a + OFF * (b - a)), q = ys.reduce((s, v, i) => s + OFF_W[i] * v, 0);
+    const miss = Math.abs(y - q);   /* (and large enough to matter to the integral: not the noise of an f that is zero) */
+    return miss > 1e-6 * Math.max(Math.abs(y), ...ys.map(Math.abs)) && miss * (b - a) > 1000 * eps;
+  }
   /* the area under f from a to b by adaptive Simpson's rule; NaN where it does not converge (a pole such as 1/x at 0) */
   function simpson(f, a, b, fa, fm, fb, whole, eps, depth) {
     const m = (a + b) / 2, lm = (a + m) / 2, rm = (m + b) / 2, flm = f(lm), frm = f(rm);
     const left = (m - a) / 6 * (fa + 4 * flm + fm), right = (b - m) / 6 * (fm + 4 * frm + fb), s = left + right;
     if (!isFinite(s)) return NaN;
-    if (Math.abs(s - whole) <= 15 * eps) return s + (s - whole) / 15;
+    if (Math.abs(s - whole) <= 15 * eps && !(depth > 32 && aliased(f, a, b, [fa, flm, fm, frm, fb], eps))) return s + (s - whole) / 15;
     if (depth <= 0) {
       const big = Math.max(Math.abs(fa), Math.abs(fm), Math.abs(fb), Math.abs(flm), Math.abs(frm));
       return big * Math.abs(b - a) < 1e-7 * (1 + Math.abs(s)) ? s : NaN;

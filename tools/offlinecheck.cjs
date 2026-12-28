@@ -62,7 +62,7 @@ async function checkCopy(browser, t, zip) {
   const base = path.join(dir, top[0]);
   const all = [];
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else all.push(path.relative(base, p)); } })(base);
-  const bad = all.filter((f) => !/^(Start here\.html|demos\/|curriculum\/labs\/|notes\/|thumbs\/|assets\/|vendor\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\/|[a-z0-9-]+\.html$|search\.js$)/.test(f) || /answer|key|teacher|guide/i.test(f.replace(/^demos\/lib\/(shortcuts|vdtools)\.js$/, '')));
+  const bad = all.filter((f) => !/^(Start here\.html|Third-party licenses\.txt|THIRD_PARTY_NOTICES\.md|demos\/|curriculum\/labs\/|notes\/|thumbs\/|assets\/|vendor\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\/|[a-z0-9-]+\.html$|search\.js$)/.test(f) || /answer|key|teacher|guide/i.test(f.replace(/^demos\/lib\/(shortcuts|vdtools)\.js$/, '')));
   if (bad.length) fails.push('unexpected files in the zip: ' + bad.slice(0, 8).join(', '));
   const bytes = all.reduce((s, f) => s + fs.statSync(path.join(base, f)).size, 0);
   notes.push(all.length + ' files, ' + (bytes / 1048576).toFixed(1) + ' MB');

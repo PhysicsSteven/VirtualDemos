@@ -103,4 +103,6 @@ group('sequences: (1 + 1/n)ⁿ → e, n^(1/n) → 1, sin(n)/n and 0.64ⁿ → 0,
   assert.strictEqual(c.nEps(P('(-1)^n n/(n+1)').f, 1, 1, 0.5, 1e5), null);
 });
 
+group('compensated sum: 1e16 + 1 − 1e16 = 1', () => { const S = c.partialSums((n) => [1e16, 1, -1e16][n], 0, 3); assert.equal(S[2], 1); });
+
 console.log(`series: ${n} groups passed`);

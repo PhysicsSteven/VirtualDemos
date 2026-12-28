@@ -605,7 +605,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     m.mAtoms = atoms; m.mBonds = bonds;
 
     // hydrogen bonds: dashed donor–acceptor lines
-    m.hb = hbonds(m);
     const hp = [];
     for (const h of m.hb) hp.push(h.don.x, h.don.y, h.don.z, h.acc.x, h.acc.y, h.acc.z);
     const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3));
@@ -706,6 +705,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return c;
   }
   function applyLook() {
+    if (!G.ready) return;   /* no 3D (no WebGL, or three.js blocked): the readings, selection and sequence still work */
     for (const m of models) {
       const space = S.view === 'space', cart = S.view === 'cartoon';
       const selM = S.sel && S.sel.model === m ? S.sel.pair : null, anySel = S.sel !== null;
@@ -782,11 +782,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function setClip(x) {
     // keep only what lies at world x ≥ x (for looking down the axis at one pair)
     // a slab 3.8 Å thick: the selected pair and its own sugars and phosphates, nothing in front or behind
+    if (!G.ready) return;
     if (x === null) { G.clip.constant = 1e4; G.clip2.constant = 1e4; G.clipOn = false; }
     else { G.clip.constant = -x; G.clip2.constant = x + 3.8; G.clipOn = true; }
   }
 
-  function applySpin() { for (const m of models) m.inner.rotation.z = spinAng; }
+  function applySpin() { if (G.ready) for (const m of models) m.inner.rotation.z = spinAng; }
 
   function render() {
     if (!G.ready) return;
@@ -1032,7 +1033,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function buildAll() {
     const forms = S.form === 'AB' ? ['B', 'A'] : [S.form];
     for (const m of models) if (G.ready) disposeModel(m);
-    models = forms.map((f) => { const m = buildModel(S.seq, f); m.steps = stepParams(m); return m; });
+    models = forms.map((f) => { const m = buildModel(S.seq, f); m.steps = stepParams(m); m.hb = hbonds(m); return m; });
     S.sel = null;
     if (G.ready) rebuild3D();
     renderDuplex(); updateReadouts(); updatePairPanel();

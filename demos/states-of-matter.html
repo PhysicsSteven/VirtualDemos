@@ -463,8 +463,9 @@ table.rows td input { width: 7ch; font: inherit; font-family: var(--font-mono); 
     if (T >= s.Tc) return P >= s.pc ? 'super' : 'gas';
     return P >= s.sat(T) ? 'liquid' : 'gas';
   }
-  /* the temperature where f(T) = P between a and b (f monotonic there), by bisection */
-  function solveT(f, P, a, b) { let fa = f(a) - P; for (let i = 0; i < 100; i++) { const m = (a + b) / 2, fm = f(m) - P; if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
+  /* the temperature where f(T) = P between a and b (f monotonic there), by bisection; when P is at or beyond the curve's value
+     at an end (the triple point pressure, where the fitted curve differs from p_t in the last digits), that end */
+  function solveT(f, P, a, b) { let fa = f(a) - P; const fb = f(b) - P; if (fa * fb >= 0) return Math.abs(fa) <= Math.abs(fb) ? a : b; for (let i = 0; i < 100; i++) { const m = (a + b) / 2, fm = f(m) - P; if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
   /* what happens on heating at a fixed pressure P (Pa): the temperatures (K) where the sample melts, boils or sublimes; null
      where it does not (above the critical pressure the liquid turns into a supercritical fluid with no boiling) */
   function transitions(sub, P) {

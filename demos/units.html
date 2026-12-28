@@ -256,12 +256,17 @@ window.VD_EARTH = { day: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     const decimals = (frac == null ? 0 : frac.length) - exp;   // decimal places in plain notation
     return { value: parseFloat(t), sig, decimals, ambiguous };
   }
-  function roundSig(x, n) { if (x === 0) return 0; const e = Math.floor(Math.log10(Math.abs(x))); const f = 10 ** (n - 1 - e); return Math.sign(x) * Math.round(Math.abs(x) * f) / f; }
+  // Half up (away from zero) on the decimal value: binary 1.015 × 100 is 101.49999999999999, so clear the last-bit error before rounding.
+  const halfUp = (y) => Math.round(Number(y.toPrecision(15)));
+  function roundSig(x, n) { if (x === 0) return 0; const e = Math.floor(Math.log10(Math.abs(x))); const f = 10 ** (n - 1 - e); return Math.sign(x) * halfUp(Math.abs(x) * f) / f; }
   function combine(a, b, op) {
     const A = sigInfo(a), B = sigInfo(b); if (!A || !B) return null;
     const raw = op === '*' ? A.value * B.value : op === '/' ? A.value / B.value : op === '+' ? A.value + B.value : A.value - B.value;
     if (op === '*' || op === '/') { const n = Math.min(A.sig, B.sig); return { A, B, raw, rule: 'sig', keep: n, rounded: roundSig(raw, n) }; }
-    const d = Math.min(A.decimals, B.decimals); return { A, B, raw, rule: 'dec', keep: d, rounded: Math.sign(raw) * Math.round(Math.abs(raw) * 10 ** d) / 10 ** d };
+    // Sum or difference: work in whole units of the finer input's last place, so cancellation leaves no binary error
+    const d = Math.min(A.decimals, B.decimals), D = Math.max(A.decimals, B.decimals), k = 10 ** D, units = Math.round(A.value * k) + (op === '+' ? 1 : -1) * Math.round(B.value * k);
+    const exact = Number.isSafeInteger(units), y = exact ? Math.abs(units) / 10 ** (D - d) : Math.abs(raw) * 10 ** d;
+    return { A, B, raw, rule: 'dec', keep: d, rounded: Math.sign(exact ? units : raw) * halfUp(y) / 10 ** d };
   }
   function formatKeep(x, r) {
     if (r.rule === 'dec') return r.keep >= 0 ? x.toFixed(Math.min(r.keep, 100)) : String(Math.round(x));

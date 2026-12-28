@@ -525,6 +525,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
     G.mats.a.side = THREE.DoubleSide; G.mats.b.side = THREE.DoubleSide;
     VD3.orbit(S3.el, o3, () => { if (G) G.dirty = true; }, { active: () => use3(), phMin: 0.2, phMax: 2.9, zMin: 0.5, zMax: 3 });
     S3.el.tabIndex = 0;
+    S3.el.removeAttribute('aria-hidden'); S3.el.setAttribute('role', 'img'); S3.el.setAttribute('aria-label', 'The solid of revolution in three dimensions. Drag to turn; comma and period turn; plus and minus zoom.');
     return true;
   }
   /* math (x, y) to the scene: the plane of the region is the scene's x–z plane (y up); for cross sections the base lies flat */

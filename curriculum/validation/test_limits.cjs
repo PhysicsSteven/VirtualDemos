@@ -86,4 +86,10 @@ group('no aliasing: sin(π/x) at 0 and sin(πx) at ∞ swing, although x = 2⁻�
   for (const [s, a, L] of [['x cos(pi/x)', 0, 0], ['sin(pi x)/x', Infinity, 0], ['(1 + x)^(1/x)', 0, Math.E]]) { const r = lim(s, a); assert(r.both.kind === 'value', s); near(r.both.L, L, 1e-8, s); }
 });
 
+group('0/0 is zero to rounding, not merely small: (x + 1e-13)/(x + 2e-13) is direct at 0, with value 1/2', () => {
+  const lh = (s, a) => { const p = P(s); return c.lhopital(p.node, p.v, a); };
+  const t = lh('(x+1e-13)/(x+2e-13)', 0); assert.equal(t.kind, 'direct'); near(t.L, 0.5, 1e-12);
+  assert.equal(lh('sin(x)/(x - pi)', Math.PI).kind, 'lhopital'); assert.equal(lh('(x^2-2)/(x-sqrt(2))', Math.SQRT2).kind, 'lhopital');
+});
+
 console.log(`limits: ${n} groups passed`);

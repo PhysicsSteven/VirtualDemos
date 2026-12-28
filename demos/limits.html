@@ -274,13 +274,15 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .d { color: var(--c-d); }
   /* L'Hôpital's rule at a finite a, exactly on the formulas: while N(a) = D(a) = 0, differentiate both (up to 5 times) */
   function lhopital(node, v, a) {
     const M = VDMATH, q = splitQuotient(node); if (!q || !isFinite(a)) return null;
-    let N = q.num, D = q.den; const steps = [], zero = (u) => Math.abs(u) <= 1e-12 * (1 + Math.abs(a));
+    let N = q.num, D = q.den; const steps = [];
+    /* zero means zero to rounding: tiny beside how much the function changes within h of a (so a constant 10⁻¹³ is not zero) */
+    const h = 1e-3 * (1 + Math.abs(a)), zero = (u, F) => u === 0 || Math.abs(u) <= 1e-12 * Math.max(0, ...[F(a - h), F(a + h)].filter(isFinite).map((w) => Math.abs(w - u)));
     for (let i = 0; i <= 5; i++) {
-      const n = M.compile(N, [v])(a), d = M.compile(D, [v])(a);
+      const Nf = M.compile(N, [v]), Df = M.compile(D, [v]), n = Nf(a), d = Df(a);
       steps.push({ N, D, n, d });
       if (!isFinite(n) || !isFinite(d)) return { steps, kind: 'stuck' };
-      if (!zero(d)) return { steps, kind: i ? 'lhopital' : 'direct', L: n / d };
-      if (!zero(n)) return { steps, kind: 'blowup' };
+      if (!zero(d, Df)) return { steps, kind: i ? 'lhopital' : 'direct', L: n / d };
+      if (!zero(n, Nf)) return { steps, kind: 'blowup' };
       N = M.derivative(N, v); D = M.derivative(D, v);
     }
     return { steps, kind: 'stuck' };
@@ -432,6 +434,8 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .d { color: var(--c-d); }
     if (pick.kind === 'value') {
       const fa = finiteA() ? S.f(S.a) : NaN;
       if (isFinite(fa) && Math.abs(fa - pick.L) <= 1e-7 * (1 + Math.abs(pick.L))) lim = { kind: 'value', L: fa, err: 0, how: 'cont' };
+      /* a bottom this small but not zero changes on a scale the sampling cannot reach; the quotient is continuous at a */
+      else if (S.lh && S.lh.kind === 'direct' && Math.abs(S.lh.steps[0].d) < 1e-9 && isFinite(fa)) lim = { kind: 'value', L: S.lh.L, err: 0, how: 'direct' };
       else if (S.lh && (S.lh.kind === 'lhopital' || S.lh.kind === 'direct') && Math.abs(S.lh.L - pick.L) <= 1e-6 * (1 + Math.abs(pick.L))) lim = { kind: 'value', L: S.lh.L, err: 0, how: S.lh.kind === 'lhopital' ? 'lh' : 'direct' };
     }
     S.lim = lim;
@@ -615,7 +619,7 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .d { color: var(--c-d); }
     const q = splitQuotient(S.node);
     if (!q) { note(VDI18N.t('f is not a quotient f/g, so there is nothing to differentiate top and bottom. Try a setup with a fraction.')); return; }
     const lh = S.lh;
-    if (!lh || lh.steps[0].d !== 0 && Math.abs(lh.steps[0].d) > 1e-12 * (1 + Math.abs(S.a)) || lh.kind === 'blowup') { note(VDI18N.t('At a this quotient is not 0/0 (the bottom is {d}), so L\'Hôpital\'s rule does not apply: put a in directly.', { d: f4(lh ? lh.steps[0].d : NaN) })); return; }
+    if (!lh || lh.kind === 'direct' || lh.kind === 'blowup') { note(VDI18N.t('At a this quotient is not 0/0 (the bottom is {d}), so L\'Hôpital\'s rule does not apply: put a in directly.', { d: f4(lh ? lh.steps[0].d : NaN) })); return; }
     const N1 = M.compile(M.derivative(q.num, S.v), [S.v]), D1 = M.compile(M.derivative(q.den, S.v), [S.v]);
     const r1 = (x) => N1(x) / D1(x);
     const vv = { x0: S.x0, x1: S.x1 }, ys = [];

@@ -851,8 +851,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
       el: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }),
       line: new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 }), line2: new THREE.LineBasicMaterial({ transparent: true, opacity: 0.9 }), axis: new THREE.LineBasicMaterial({}),
     };
-    st.orbit(st.el, orb, () => { need = true; }, { zMin: 0.4, zMax: 4, phMin: 0.05, phMax: 2.2 }); st.el.tabIndex = 0;
-    st.el.setAttribute('aria-hidden', 'true');
+    st.orbit(st.el, orb, () => { need = true; }, { zMin: 0.4, zMax: 4, phMin: 0.05, phMax: 2.2 });   /* not focusable: the labelled canvas on top of it takes the keys */
     dirty3 = true; return true;
   }
   /* a typed bound like x^1000 can put a point at infinity: leave out every triangle (k = 9) or segment (k = 6) that has one */
@@ -1312,9 +1311,10 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   can.addEventListener('pointerup', up); can.addEventListener('pointercancel', up);
   can.addEventListener('wheel', (e) => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); zoom(Math.exp(Math.max(-100, Math.min(100, d)) * 0.0018)); }, { passive: false });
   can.addEventListener('keydown', (e) => {
-    const st = solid() ? 0.08 : W * S.vw.s / (e.shiftKey ? 4 : 20);
-    if (e.key === 'ArrowLeft') { if (solid()) orb.th += st; else S.vw.cx -= st; } else if (e.key === 'ArrowRight') { if (solid()) orb.th -= st; else S.vw.cx += st; }
-    else if (e.key === 'ArrowUp') { if (solid()) orb.ph = Math.max(0.05, orb.ph - st); else S.vw.cy += st; } else if (e.key === 'ArrowDown') { if (solid()) orb.ph = Math.min(2.2, orb.ph + st); else S.vw.cy -= st; }
+    const turn = solid() || is3d && S.mode !== 'cov', st = turn ? 0.08 : W * S.vw.s / (e.shiftKey ? 4 : 20);
+    if (e.key === 'ArrowLeft') { if (turn) orb.th += st; else S.vw.cx -= st; } else if (e.key === 'ArrowRight') { if (turn) orb.th -= st; else S.vw.cx += st; }
+    else if (e.key === 'ArrowUp') { if (turn) orb.ph = Math.max(0.05, orb.ph - st); else S.vw.cy += st; } else if (e.key === 'ArrowDown') { if (turn) orb.ph = Math.min(2.2, orb.ph + st); else S.vw.cy -= st; }
+    else if (turn && (e.key === ',' || e.key === '.')) orb.th += e.key === ',' ? 0.12 : -0.12;
     else if (e.key === '+' || e.key === '=') zoom(1 / 1.4); else if (e.key === '-' || e.key === '_') zoom(1.4);
     else if (e.key === ' ') $('play').click(); else return;
     e.preventDefault(); need = true;

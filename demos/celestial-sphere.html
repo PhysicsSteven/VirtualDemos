@@ -55,6 +55,8 @@
 #clock.vd-typable { border-bottom: 1px dashed color-mix(in srgb, currentColor 45%, transparent); }
 .toggles { grid-template-columns: 1fr; }
 .formula { overflow-wrap: anywhere; }
+/* the whole sky is a circle between the view switches and the caption, so its pane is taller and neither one lies on it */
+@media (min-width: 821px) { .pane.sky.dome { min-height: 460px; } :root[data-projector="on"] .pane.sky.dome { min-height: 540px; } }
 .blindtag { position: absolute; right: 10px; bottom: 8px; z-index: 3; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1d1811; background: #eeeae4; border-radius: 5px; padding: 3px 8px; }
 :root[data-projector="on"] .count { font-size: 1rem; }
 @media (max-width: 1100px) and (min-width: 821px) { .setup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -260,7 +262,7 @@
         <div class="btnrow"><button type="button" class="btn primary vd-rec">Record reading</button><button type="button" class="btn vd-export">Export to worksheet</button><button type="button" class="btn vd-clear">Clear</button></div>
         <p class="status" aria-live="polite"></p>
         <div class="twrap"><table class="rows"><caption class="sr">Recorded readings</caption><thead></thead><tbody></tbody></table></div>
-      </section><script>(function(sec){var ws=sec.dataset.ws,title=sec.dataset.title,demo=sec.dataset.demo,rows=[],series=0,q=function(s){return sec.querySelector(s);};
+      </section><script>(function(sec){var ws=sec.dataset.ws,title=sec.dataset.title,demo=sec.dataset.demo,rows=[],series=0,fresh=0,q=function(s){return sec.querySelector(s);};
 function cols(){var c=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(c.indexOf(k)<0)c.push(k);});});return c;}
 function cell(v){var s=v==null?'':String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function csv(){var c=cols(),L=['# '+title+' virtual apparatus: recorded readings (simulated data)','# demo version,'+(window.vdVersion||'')];L.push(['row'].concat(c).join(','));rows.forEach(function(r,i){L.push([i+1].concat(c.map(function(k){return r[k];})).map(cell).join(','));});return L.join('\n')+'\n';}
@@ -268,13 +270,13 @@ function say(m){q('.status').textContent=m;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
 function render(){var show=(window.vdShowCols||cols().slice(0,4)).map(function(k){return typeof k==='string'?[k,k]:k;}),t=q('table');t.tHead.innerHTML='<tr><th>#</th>'+show.map(function(k){return'<th>'+esc(k[1])+'</th>';}).join('')+'<th><span class="sr">Delete</span></th></tr>';
 t.tBodies[0].innerHTML=rows.length?rows.map(function(r,i){return'<tr><td>'+(i+1)+'</td>'+show.map(function(k){return'<td>'+esc(r[k[0]])+'</td>';}).join('')+'<td><button type="button" class="vd-del" data-del="'+i+'" aria-label="Delete row '+(i+1)+'">×</button></td></tr>';}).join(''):'<tr><td colspan="'+(show.length+2)+'">No readings yet.</td></tr>';}
-q('.vd-rec').addEventListener('click',function(){var r=typeof window.vdReadingRow==='function'?window.vdReadingRow():null;if(!r){say('Nothing to record here.');return;}if(typeof r==='string'){say(r);return;}if(!series)series=Date.now();var add=Array.isArray(r)?r:[r];add.forEach(function(x){rows.push(x);});render();say(add.length>1?'Rows '+(rows.length-add.length+1)+' to '+rows.length+' recorded.':'Row '+rows.length+' recorded.');});
-q('.vd-clear').addEventListener('click',function(){rows=[];series=Date.now();render();say('Readings cleared.');});
+q('.vd-rec').addEventListener('click',function(){var r=typeof window.vdReadingRow==='function'?window.vdReadingRow():null;if(!r){say('Nothing to record here.');return;}if(typeof r==='string'){say(r);return;}if(!series)series=Date.now();var add=Array.isArray(r)?r:[r];add.forEach(function(x){rows.push(x);});fresh+=add.length;render();say(add.length>1?'Rows '+(rows.length-add.length+1)+' to '+rows.length+' recorded.':'Row '+rows.length+' recorded.');});
+q('.vd-clear').addEventListener('click',function(){fresh=Math.min(fresh,rows.length);if(fresh&&!window.confirm(fresh===1?'Clear the reading that was never sent to the worksheet? It cannot be brought back.':'Clear '+fresh+' readings that were never sent to the worksheet? They cannot be brought back.'))return;rows=[];fresh=0;series=Date.now();render();say('Readings cleared.');});
 q('table').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);render();}});
 q('.vd-export').addEventListener('click',function(){if(!rows.length){say('No readings to export.');return;}var slug=typeof window.vdWorksheet==='function'?window.vdWorksheet():ws,txt=csv(),name=slug+'-readings.csv',c=cols();
 var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['row'].concat(c),rows:rows.map(function(r,i){return[String(i+1)].concat(c.map(function(k){return r[k]==null?'':String(r[k]);}));}),note:'Simulated data from '+(/^The /.test(title)?'':'the ')+title+' demo.',csv:txt,csvName:name};
 try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
-say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
+fresh=0;say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
         <details class="fold"><summary>Lab</summary><div class="foldbody">
@@ -832,7 +834,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       return { kind: 'horizon', W, H, s, scale: Kp * 2 * D2R, p: (l) => { const z = dot(l, fw); if (z < -0.35) return null; const k = 2 * Kp / (1 + z); return [cx + dot(l, r) * k, cy - dot(l, u) * k]; } };
     }
     if (S.view === 'dome') {
-      const R = Math.min(W, H - 40) * 0.46, cx = W / 2, cy = H / 2 + 12;
+      const y0 = skyCan.getBoundingClientRect().top, top = $('paneSky').querySelector('.pbar').getBoundingClientRect().bottom - y0, bot = $('skyNote').getBoundingClientRect().top - y0;
+      const R = Math.max(40, Math.min(W * 0.46, (bot - top) / 2 - 22 * s)), cx = W / 2, cy = (top + bot) / 2;   /* 22 s: room for the N and S letters */
       return { kind: 'dome', W, H, s, R, cx, cy, scale: R / 90, p: (l) => { const alt = Math.asin(Math.max(-1, Math.min(1, l[2]))) / D2R; if (alt < -12) return null; const az = Math.atan2(l[0], l[1]), rr = (90 - alt) / 90 * R; return [cx - rr * Math.sin(az), cy - rr * Math.cos(az)]; } };
     }
     /* a wide pane shows all 24 hours of right ascension; a narrow one shows 12 (horizon to horizon on the equator), and a drag slides it */
@@ -1388,6 +1391,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     NAMED.slice().sort((a, b) => SKY.names[a].localeCompare(SKY.names[b])).forEach((i) => add('star:' + i, `${SKY.names[i]} (${SKY.bayer[i]})`, g2));
   })();
   function notes() {
+    $('paneSky').classList.toggle('dome', S.view === 'dome');
     $('outNote').textContent = DP.on ? (DP.look === 'earth' ? 'From the Sun: the figure looks as it does in the sky. Turn the view to see how far away each star is.'
       : DP.look === 'side' ? 'From the side: the Sun on the left, the stars at their distances. Dot sizes show how bright each star would look from here.'
         : 'Dot sizes show how bright each star would look from where the view is. Drag to turn, wheel to zoom.')

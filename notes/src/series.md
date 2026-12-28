@@ -55,7 +55,7 @@ Nothing to install. Projector mode enlarges the graphs and labels. Blind (Lab fo
 ## How the demo works
 
 - The box is read by the shared parser (demos/lib/vdmath.js); nothing typed is run as code. n! is computed exactly for whole numbers up to 170.
-- Partial sums are added in double precision with compensated (Kahan) summation, up to N = 1,000,000; the first N to pass a total is found by adding up to 10,000,000 terms.
+- Partial sums are added in double precision with compensated (Kahan–Neumaier) summation, up to N = 1,000,000; the first N to pass a total is found by adding up to 10,000,000 terms.
 - Each setup shows its sum as a closed form (32/9, π²/6, ln 2, e and so on), checked against what the demo finds. For a typed series the demo tries, in order, the divergence test, the ratio test, the alternating series test and the integral test, and names the one that decided; it says so when none decides (1/n^1.01, sin(n)/n²). Sums are found by direct addition (ratio test), Cohen, Rodriguez Villegas and Zagier's acceleration (alternating) or 1,000 terms plus the Euler–Maclaurin tail (integral test), to about 13 significant figures.
 - A sequence's limit is read from short windows of terms at n = 10⁴, 10⁶ and 10⁸; N(ε) is checked term by term up to n = 1,000,000.
 - The bouncing ball assumes a constant coefficient of restitution of 0.8 and no air resistance; real balls lose more energy on small bounces.

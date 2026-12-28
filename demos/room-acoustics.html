@@ -59,6 +59,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 table.mat { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
 table.mat th, table.mat td { text-align: left; padding: 2px 4px; border-bottom: 1px solid var(--grid); }
 table.mat td.num { font-family: var(--font-mono); text-align: right; }
+.mattw { overflow-x: auto; }
 @media (max-width: 820px) { main.bench .stage { height: auto; max-height: none; } .scene { position: relative; inset: auto; height: 520px; max-height: 85vh; } .rack { position: static; margin: 8px; width: auto; max-height: none; } }
 /* folded rail sections and long hints (layout redesign) */
 /* the 3D room: a WebGL canvas over the plan's part of the picture, with HTML tags for r and the level */
@@ -150,7 +151,7 @@ table.mat td.num { font-family: var(--font-mono); text-align: right; }
         <details class="fold" id="matFold">
           <summary>Absorption coefficients</summary>
           <div class="foldbody">
-            <table class="mat" id="matTbl"></table>
+            <div class="mattw" tabindex="0" role="region" aria-label="Absorption coefficients table"><table class="mat" id="matTbl"></table></div>
             <p class="hint">α is the fraction of the sound energy a surface absorbs, averaged over all angles of incidence (measured in a reverberation chamber, ISO 354). Values from the materials database of the pyroomacoustics library (LCAV, EPFL), whose keys are in brackets. Wedges: see Model.</p>
           </div>
         </details>

@@ -187,7 +187,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
           </ul>
         </details>
         <details class="more"><summary>How it works</summary>
-          <p class="hint">The box is read by a small parser (demos/lib/vdmath.js); nothing you type is run as code. The partial sums S_N = a(n₀) + … + a(N) are added in double precision with compensated (Kahan) summation, up to N = 1,000,000.</p>
+          <p class="hint">The box is read by a small parser (demos/lib/vdmath.js); nothing you type is run as code. The partial sums S_N = a(n₀) + … + a(N) are added in double precision with compensated (Neumaier) summation, up to N = 1,000,000.</p>
           <p class="hint">For a setup the sum S is the closed form named in the readout. For a series you type, the demo applies the tests in this order and says which one decided: the divergence test (the largest |a(n)| near n = 10⁹ and 10¹² is not shrinking), the ratio test (|a(n+1)/a(n)| at the largest n whose terms are still normal numbers, extrapolated as 2ρ(n) − ρ(n/2)), the alternating series test (signs alternate and |a(n)| falls), then the integral test on ∫ a(x) dx out to x = 10³⁰⁰. Sums found by the ratio test are added directly; alternating sums are accelerated (Cohen, Rodriguez Villegas and Zagier, 2000); sums by the integral test add 1,000 terms and the Euler–Maclaurin tail. When no test decides, the readout says so.</p>
           <p class="hint">A sequence's limit is read from short windows of terms at n = 10⁴, 10⁶ and 10⁸; it is given when the windows agree to about 10⁻⁵. N(ε) is checked term by term up to n = 1,000,000.</p>
         </details>
@@ -201,12 +201,13 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
 (() => {
   // ==CORE START==
   /* Sequences and infinite series, runnable in Node (curriculum/validation/test_series.cjs). OpenStax Calculus Vol 2 5.1 to 5.6.
-     a(n) is any compiled function of n. Partial sums are added with Kahan's compensated sum, so a million terms keep 15 figures. */
+     a(n) is any compiled function of n. Partial sums are added with Neumaier's compensated sum, so a million terms keep 15 figures. */
   const NMAX = 1000000;
   /* S[i] = a(n0) + … + a(n0 + i), i = 0 … count − 1 */
   function partialSums(f, n0, count) {
     const S = new Float64Array(count); let s = 0, c = 0;
-    for (let i = 0; i < count; i++) { const y = f(n0 + i) - c, t = s + y; c = (t - s) - y; s = t; S[i] = s; }
+    for (let i = 0; i < count; i++) {   // the low part lost from the smaller of the two is kept in c, even when a term dwarfs the sum
+      const y = f(n0 + i), t = s + y; c += Math.abs(s) >= Math.abs(y) ? (s - t) + y : (y - t) + s; s = t; S[i] = isFinite(t) ? t + c : t; }
     return S;
   }
   /* Σ (−1)ᵏ b(k), k = 0, 1, 2, …, by Cohen, Rodriguez Villegas and Zagier's acceleration (Experimental Math. 9, 2000, algorithm 1):

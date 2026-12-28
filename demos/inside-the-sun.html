@@ -143,7 +143,7 @@
         <div class="btnrow"><button type="button" class="btn primary vd-rec">Record reading</button><button type="button" class="btn vd-export">Export to worksheet</button><button type="button" class="btn vd-clear">Clear</button></div>
         <p class="status" aria-live="polite"></p>
         <div class="twrap"><table class="rows"><caption class="sr">Recorded readings</caption><thead></thead><tbody></tbody></table></div>
-      </section><script>(function(sec){var ws=sec.dataset.ws,title=sec.dataset.title,demo=sec.dataset.demo,rows=[],series=0,q=function(s){return sec.querySelector(s);};
+      </section><script>(function(sec){var ws=sec.dataset.ws,title=sec.dataset.title,demo=sec.dataset.demo,rows=[],series=0,fresh=0,q=function(s){return sec.querySelector(s);};
 function cols(){var c=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(c.indexOf(k)<0)c.push(k);});});return c;}
 function cell(v){var s=v==null?'':String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function csv(){var c=cols(),L=['# '+title+' virtual apparatus: recorded readings ('+(typeof window.vdDataNote==='function'&&window.vdDataNote()?'catalog data':'simulated data')+')','# demo version,'+(window.vdVersion||'')];L.push(['row'].concat(c).join(','));rows.forEach(function(r,i){L.push([i+1].concat(c.map(function(k){return r[k];})).map(cell).join(','));});return L.join('\n')+'\n';}
@@ -151,13 +151,13 @@ function say(m){q('.status').textContent=m;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
 function render(){var show=(window.vdShowCols||cols().slice(0,4)).map(function(k){return typeof k==='string'?[k,k]:k;}),t=q('table');t.tHead.innerHTML='<tr><th>#</th>'+show.map(function(k){return'<th>'+esc(k[1])+'</th>';}).join('')+'<th><span class="sr">Delete</span></th></tr>';
 t.tBodies[0].innerHTML=rows.length?rows.map(function(r,i){return'<tr><td>'+(i+1)+'</td>'+show.map(function(k){return'<td>'+esc(r[k[0]])+'</td>';}).join('')+'<td><button type="button" class="vd-del" data-del="'+i+'" aria-label="Delete row '+(i+1)+'">×</button></td></tr>';}).join(''):'<tr><td colspan="'+(show.length+2)+'">No readings yet.</td></tr>';}
-q('.vd-rec').addEventListener('click',function(){var r=typeof window.vdReadingRow==='function'?window.vdReadingRow():null;if(!r){say('Nothing to record here.');return;}if(typeof r==='string'){say(r);return;}if(!series)series=Date.now();var add=Array.isArray(r)?r:[r];add.forEach(function(x){rows.push(x);});render();say(add.length>1?'Rows '+(rows.length-add.length+1)+' to '+rows.length+' recorded.':'Row '+rows.length+' recorded.');});
-q('.vd-clear').addEventListener('click',function(){rows=[];series=Date.now();render();say('Readings cleared.');});
+q('.vd-rec').addEventListener('click',function(){var r=typeof window.vdReadingRow==='function'?window.vdReadingRow():null;if(!r){say('Nothing to record here.');return;}if(typeof r==='string'){say(r);return;}if(!series)series=Date.now();var add=Array.isArray(r)?r:[r];add.forEach(function(x){rows.push(x);});fresh+=add.length;render();say(add.length>1?'Rows '+(rows.length-add.length+1)+' to '+rows.length+' recorded.':'Row '+rows.length+' recorded.');});
+q('.vd-clear').addEventListener('click',function(){fresh=Math.min(fresh,rows.length);if(fresh&&!window.confirm(fresh===1?'Clear the reading that was never sent to the worksheet? It cannot be brought back.':'Clear '+fresh+' readings that were never sent to the worksheet? They cannot be brought back.'))return;rows=[];fresh=0;series=Date.now();render();say('Readings cleared.');});
 q('table').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);render();}});
 q('.vd-export').addEventListener('click',function(){if(!rows.length){say('No readings to export.');return;}var slug=typeof window.vdWorksheet==='function'?window.vdWorksheet():ws,txt=csv(),name=slug+'-readings.csv',c=cols();
 var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['row'].concat(c),rows:rows.map(function(r,i){return[String(i+1)].concat(c.map(function(k){return r[k]==null?'':String(r[k]);}));}),note:(typeof window.vdDataNote==='function'&&window.vdDataNote())||'Simulated data from '+(/^The /.test(title)?'':'the ')+title+' demo.',csv:txt,csvName:name};
 try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
-say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
+fresh=0;say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
         <details class="fold"><summary>Lab</summary><div class="foldbody">
@@ -431,15 +431,19 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const bx = narrow ? x0 + 12 * p : x0 + sw + 10 * p, by = narrow ? y0 + h * 0.64 : y0 + 26 * p, bw = narrow ? w - 24 * p : w - sw - 24 * p;
     const L1 = lf(), mx = Math.max(2, Math.ceil(L1 * 1.1));
     label(ctx, tr('Energy each second'), bx, by, { c: '#fff4e2', s: 12.5, w: 700 });
-    const bar = (yy, v, col, t) => { const bw2 = bw * 0.62, x1 = bx + bw * 0.36; ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x1, yy - 8 * p, bw2, 16 * p); ctx.fillStyle = col; ctx.fillRect(x1, yy - 8 * p, bw2 * Math.min(1, v / mx), 16 * p);
+    ctx.font = `400 ${11 * p}px ${K.ui}`;   /* the bars start after the longer of their two names, so Projector type never runs under them */
+    const lw = Math.max(bw * 0.36, ctx.measureText(tr('made by fusion')).width + 8 * p, ctx.measureText(tr('leaving as light')).width + 8 * p);
+    const bar = (yy, v, col, t) => { const x1 = bx + lw, bw2 = bw * 0.98 - lw; ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(x1, yy - 8 * p, bw2, 16 * p); ctx.fillStyle = col; ctx.fillRect(x1, yy - 8 * p, bw2 * Math.min(1, v / mx), 16 * p);
       label(ctx, t, bx, yy, { c: '#fff4e2', s: 11, w: 400 }); label(ctx, `${fx(v, 2)} L☉`, x1 + bw2 - 4 * p, yy, { a: 'right', c: '#1b120a', s: 10.5, halo: 'rgba(255,255,255,0.6)' }); };
     bar(by + 24 * p, L1, '#ffb347', tr('made by fusion'));
     bar(by + 46 * p, 1, '#f5e6c8', tr('leaving as light'));
     const diff = L1 - 1, msg = Math.abs(diff) < 2e-3 ? tr('balanced: the core stays the same size') : S.lid ? tr('extra heat is trapped: the core gets hotter') : diff > 0 ? tr('more made than lost: the core expands and cools') : tr('more lost than made: the core contracts and heats');
-    label(ctx, msg, bx, by + 70 * p, { c: Math.abs(diff) < 2e-3 ? '#bfe3a6' : '#ffd08a', s: 11.5, w: 700 });
+    ctx.font = `700 ${11.5 * p}px ${K.ui}`;   /* wrap it inside the column, so the Set up card never covers its end */
+    const lines = msg.split(' ').reduce((l, word) => { const t = l[l.length - 1] + ' ' + word; if (l[l.length - 1] && ctx.measureText(t).width > bw) l.push(word); else l[l.length - 1] = l[l.length - 1] ? t : word; return l; }, ['']);
+    lines.forEach((t, k) => label(ctx, t, bx, by + (68 + 15 * k) * p, { c: Math.abs(diff) < 2e-3 ? '#bfe3a6' : '#ffd08a', s: 11.5, w: 700 }));
     if (narrow) return;
     /* the feedback loop, its active step lit */
-    const steps = diff >= 0 ? LOOP : LOOPDN, ly = by + 100 * p, rowH = 25 * p, act = Math.abs(diff) < 2e-3 ? -1 : S.lid ? (diff > 0 ? 1 : 4) : (Math.floor(S.t / MYR * 1.2) % 6);
+    const steps = diff >= 0 ? LOOP : LOOPDN, ly = by + (85 + 15 * lines.length) * p, rowH = 25 * p, act = Math.abs(diff) < 2e-3 ? -1 : S.lid ? (diff > 0 ? 1 : 4) : (Math.floor(S.t / MYR * 1.2) % 6);
     label(ctx, S.lid ? tr('With a lid, the loop is broken:') : tr('The thermostat:'), bx, ly, { c: '#fff4e2', s: 12, w: 700 });
     for (let k = 0; k < 6; k++) {
       const yy = ly + 20 * p + k * rowH, on = k === act, broken = S.lid && k === 3;

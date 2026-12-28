@@ -286,7 +286,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
       <section>
         <details class="fold"><summary>Model</summary><div class="foldbody">
           <p class="hint">The layout follows the common rotating mirror teaching kit used in many modern physics labs: laser, lens L1, beam splitter with a measuring microscope, lens L2, a motor driven mirror MR, and a concave fixed mirror MF several meters away.</p>
-          <p class="hint">Exact within the model: light takes Δt = 2D/c out and back. The mirror turns Δθ = ωΔt, with ω = 2π × (rev/s). A mirror turned by Δθ turns the reflected beam by 2Δθ, so the image of S on MF moves 2DΔθ, and L2 forms an image of that at the microscope with magnification A/(D + B). The shift is Δs′ = 4AD²ω / c(D + B), so c = 4AD²ω / (D + B)Δs′. With CW and CCW readings, Δs′ = |s<sub>CW</sub> − s<sub>CCW</sub>| and ω = 2π(f<sub>CW</sub> + f<sub>CCW</sub>); or measure one direction against the reading at rest. The fit uses the slope k of reading against signed speed: c = 8πAD² / (D + B)k.</p>
+          <p class="hint">Exact within the model: light takes Δt = 2D/c out and back. The mirror turns Δθ = ωΔt, with ω = 2π × (rev/s). A mirror turned by Δθ turns the reflected beam by 2Δθ, so the image of S on MF moves 2DΔθ, and L2 forms an image of that at the microscope with magnification A/(D + B). In focus the shift is Δs′ = 4AD²ω / c(D + B), so c = 4AD²ω / (D + B)Δs′. With CW and CCW readings, Δs′ = |s<sub>CW</sub> − s<sub>CCW</sub>| and ω = 2π(f<sub>CW</sub> + f<sub>CCW</sub>); or measure one direction against the reading at rest. The fit uses the slope k of reading against signed speed. The demo’s own values of c hold for any A: c = 8πD(A + B − AB/f₂) / k, which equals 8πAD² / (D + B)k in focus.</p>
           <p class="hint">A is set by the focus condition 1/f₂ = 1/A + 1/(D + B): for D = 12 m and B = 0.5 m, A = 0.2572 m. c = 299 792 458 m/s exactly (SI). Air (n ≈ 1.000 29) would slow the light to c/n, a 0.03 % change, far below this method's resolution of about 1 %, so the light travels at c here.</p>
           <p class="hint">Idealized: thin lenses without aberration; a perfect point source S at the focus of L1; MF exactly at the image of S; the mirror reaches the set speed at once and holds it; MR is aligned so the beam meets MF. Light comes back only while the turning mirror sweeps the beam across MF, so the real image is a train of short flashes that looks steady; it is drawn as a steady spot here. The image has a Gaussian profile, about 50 µm across, chosen to look like a real spot.</p>
           <p class="hint">Simulated, from the seed: the rest position of the image, its jitter (standard deviation 2 µm, from air currents and vibration), and the speed meter jitter (0.15 %). The 3D mirror is drawn turning slowly; at 1000 rev/s it would be a blur. In slow motion, time is slowed so the 80 ns flight lasts 3 s and the mirror's turn is drawn larger by the stated factor; the path D is not to scale in any view.</p>
@@ -315,10 +315,12 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   function mirrorTurn(D, revs, v) { return omegaOf(revs) * flightTime(D, v); }
   // image shift at the microscope (m), signed with revs (CW positive)
   function imageShift(A, B, D, revs, v) { return 4 * A * D * D * omegaOf(revs) / ((v || C_LIGHT) * (D + B)); }
-  function cFromShift(A, B, D, revs, ds) { return 4 * A * D * D * omegaOf(revs) / ((D + B) * ds); }
-  function cFromPair(A, B, D, fcw, fccw, scw, sccw) { return 4 * A * D * D * omegaOf(fcw + fccw) / ((D + B) * Math.abs(scw - sccw)); }
+  // c is inferred with the general lever arm, for any A: Δs = 4Dω(A + B − AB/f2)/c, which is 4AD²ω/c(D + B) in focus
+  function leverArm(A, B, f2) { f2 = f2 || F2; return A + B - A * B / f2; }
+  function cFromShift(A, B, D, revs, ds) { return 4 * D * leverArm(A, B) * omegaOf(revs) / ds; }
+  function cFromPair(A, B, D, fcw, fccw, scw, sccw) { return 4 * D * leverArm(A, B) * omegaOf(fcw + fccw) / Math.abs(scw - sccw); }
   // k: slope of reading (m) against signed rev/s
-  function cFromSlope(A, B, D, k) { return 4 * A * D * D * 2 * Math.PI / ((D + B) * Math.abs(k)); }
+  function cFromSlope(A, B, D, k) { return 4 * D * leverArm(A, B) * 2 * Math.PI / Math.abs(k); }
   // ordinary least squares y = a + k x, with standard errors
   function fitLine(x, y) {
     const n = Math.min(x.length, y.length); if (n < 2) return null;
@@ -829,7 +831,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   const sameBench = (r) => Math.abs(r.D - S.D) < 1e-9 && Math.abs(r.B - S.B) < 1e-9 && Math.abs(r.A - S.A) < 1e-9;
   function capture() {
     const f = signed();
-    S.rows.push({ dir: S.revs === 0 ? 'rest' : S.dir > 0 ? 'CW' : 'CCW', meter: String(meterShown), mic: S.mic.toFixed(3), D: S.D, B: S.B, A: S.A, sim: false });
+    S.rows.push({ dir: S.revs === 0 ? 'rest' : S.dir > 0 ? 'CW' : 'CCW', meter: String(meterShown), mic: S.mic.toFixed(3), D: S.D, B: S.B, A: S.A, seed: inst.seed, sim: false });
     renderTable();
     return f;
   }
@@ -838,7 +840,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     [0, 500, 750, 1000, -500, -750, -1000].forEach((f, i) => {
       const meter = tachReading(f, inst.seed, 1000 + 3 * i);
       const read = spotTrue(f) + spotJitter(inst.seed, 5000 + i) + 0.0025 * gauss(r);
-      out.push({ dir: f > 0 ? 'CW' : f < 0 ? 'CCW' : 'rest', meter: String(meter), mic: read.toFixed(3), D: S.D, B: S.B, A: S.A, sim: true });
+      out.push({ dir: f > 0 ? 'CW' : f < 0 ? 'CCW' : 'rest', meter: String(meter), mic: read.toFixed(3), D: S.D, B: S.B, A: S.A, seed: inst.seed, sim: true });
     });
     return out;
   }
@@ -861,7 +863,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     note.textContent = parts.join(' '); note.hidden = !parts.length;
     fitAndPlot();
   }
-  $('tbl').addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.f) { S.rows[+t.dataset.i][t.dataset.f] = t.value.trim(); renderTable(); } });
+  $('tbl').addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.f) { const r = S.rows[+t.dataset.i]; r[t.dataset.f] = t.value.trim(); r.sent = false; renderTable(); } });
   $('tbl').addEventListener('click', (e) => { const b = e.target.closest('button[data-del]'); if (b) { S.rows.splice(+b.dataset.del, 1); renderTable(); } });
   function entered() { const D = parseFloat($('eD').value), B = parseFloat($('eB').value), Av = parseFloat($('eA').value); return { D, B, A: Av }; }
   function fits() {
@@ -881,7 +883,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
       const f = F.fit, kum = f.k * 1e3, sek = f.seK * 1e3;
       html += `<div class="wide"><dt>Slope k (${f.n} reading${f.n > 1 ? 's' : ''})</dt><dd>${isFinite(sek) ? `${kum.toFixed(4)} ± ${sek.toFixed(4)}` : kum.toFixed(4)} µm per rev/s</dd></div>`;
       html += `<div class="wide"><dt>Intercept: the reading at rest</dt><dd>${f.a.toFixed(4)}${isFinite(f.seA) ? ` ± ${f.seA.toFixed(4)}` : ''} mm</dd></div>`;
-      if (isFinite(F.c) && !S.blind) html += `<div class="wide big"><dt>c = 8πAD² / (D + B)k</dt><dd>${isFinite(F.sc) ? `(${c8(F.c, 3)} ± ${c8(F.sc, 3)})` : c8(F.c, 3)} × 10⁸ m/s</dd></div>`;
+      if (isFinite(F.c) && !S.blind) html += `<div class="wide big"><dt>${inFocus() ? 'c = 8πAD² / (D + B)k' : 'c = 8πD(A + B − AB/f₂) / k'}</dt><dd>${isFinite(F.sc) ? `(${c8(F.c, 3)} ± ${c8(F.sc, 3)})` : c8(F.c, 3)} × 10⁸ m/s</dd></div>`;
       if (F.pair && isFinite(F.pair.c) && !S.blind) html += `<div class="wide"><dt>Pair method: last CW and CCW rows, ω = 2π(f<sub>CW</sub> + f<sub>CCW</sub>)</dt><dd>${c8(F.pair.c, 3)} × 10⁸ m/s</dd></div>`;
       if (!S.blind && isFinite(F.c)) {
         const diff = (F.c - C_LIGHT) / C_LIGHT * 100, z = isFinite(F.sc) && F.sc > 0 ? Math.abs(F.c - C_LIGHT) / F.sc : NaN;
@@ -926,7 +928,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const L = ['# Speed of Light, rotating mirror virtual bench (simulated data)', `# bench seed,${inst.seed}`,
       `# f1_m,${F1},f2_m,${F2}`, `# entered D_m,${E.D},B_m,${E.B},A_m,${E.A}`,
       `# bench D_m,${S.D},B_m,${S.B},A_m,${A().toFixed(6)}`,
-      F.fit ? `# fit reading_mm = a + k * signed_rev_per_s: k_mm_per_rev_per_s,${F.fit.k.toExponential(6)},se_k,${isFinite(F.fit.seK) ? F.fit.seK.toExponential(3) : ''},a_mm,${F.fit.a.toFixed(5)},c_m_per_s,${isFinite(F.c) ? F.c.toFixed(0) : ''},se_c,${isFinite(F.sc) ? F.sc.toFixed(0) : ''}` : '# fit,none',
+      F.fit ? `# fit reading_mm = a + k * signed_rev_per_s: k_mm_per_rev_per_s,${F.fit.k.toExponential(6)},se_k,${isFinite(F.fit.seK) ? F.fit.seK.toExponential(3) : ''},a_mm,${F.fit.a.toFixed(5)}${S.blind ? '' : `,c_m_per_s,${isFinite(F.c) ? F.c.toFixed(0) : ''},se_c,${isFinite(F.sc) ? F.sc.toFixed(0) : ''}`}` : '# fit,none',
       'row,direction,meter_rev_per_s,signed_rev_per_s,omega_rad_per_s,micrometer_mm,D_m,B_m,in_fit,simulated'];
     S.rows.forEach((r, i) => {
       const f = rowSigned(r);
@@ -1286,11 +1288,12 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const msg = $('expMsg');
     if (!S.rows.length) { msg.textContent = 'No readings to export yet.'; return; }
     const columns = ['row', 'direction', 'meter_rev_per_s', 'signed_rev_per_s', 'micrometer_mm', 'D_m', 'B_m', 'seed', 'simulated'];
-    const rows = S.rows.map((r, i) => { const f = rowSigned(r); return [String(i + 1), r.dir, r.meter, isFinite(f) ? String(f) : '', r.mic, r.D.toFixed(2), r.B.toFixed(3), String(inst.seed), r.sim ? 'yes' : 'no']; });
+    const rows = S.rows.map((r, i) => { const f = rowSigned(r); return [String(i + 1), r.dir, r.meter, isFinite(f) ? String(f) : '', r.mic, r.D.toFixed(2), r.B.toFixed(3), String(r.seed), r.sim ? 'yes' : 'no']; });
     const name = `speed-of-light-readings-seed${inst.seed}.csv`, txt = csvTable();
     const hand = { v: 1, demo: 'speed-of-light', series: wsSeries, sent: new Date().toISOString(), columns, rows, note: `Simulated data from the Speed of Light demo, bench seed ${inst.seed}.`, csv: txt, csvName: name };
     try { VD.handoff('vd-handoff:speed-of-light', JSON.stringify(hand)); }
-    catch (_) { download(name, txt); msg.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; return; }
+    catch (_) { download(name, txt); S.rows.forEach((r) => { r.sent = true; }); msg.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; return; }
+    S.rows.forEach((r) => { r.sent = true; });
     msg.textContent = `${rows.length} reading${rows.length === 1 ? '' : 's'} sent to the worksheet. `;
     const a = document.createElement('a'); a.href = '../curriculum/labs/students/speed-of-light.html'; a.target = 'speed-of-light-worksheet'; a.textContent = 'Open the worksheet';
     a.style.color = 'var(--accent)'; msg.appendChild(a);
@@ -1301,7 +1304,15 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   $('showTrue').addEventListener('change', (e) => { S.truth = e.target.checked; dirtyAll(); });
   $('digits').addEventListener('change', (e) => { S.digits = e.target.checked; dirtyAll(); });
   $('labels').addEventListener('change', (e) => { S.labels = e.target.checked; G.dirty = true; });
-  function setSeed(n) { n = clamp(Math.round(n) || 1, 1, 99999); $('seed').value = n; inst = instrument(n); applyPreset(S.preset); }
+  /* readings from two benches are never exported or fitted together: a new seed starts a new run */
+  function setSeed(n) {
+    n = clamp(Math.round(n) || 1, 1, 99999);
+    if (S.rows.some((r) => r.seed !== n)) {
+      if (S.rows.some((r) => !r.sim && !r.sent) && !window.confirm('A new bench seed starts a new run and clears the readings you have not exported. Change the seed?')) { $('seed').value = inst.seed; return; }
+      S.rows = []; wsSeries = Date.now(); $('expMsg').textContent = '';
+    }
+    $('seed').value = n; inst = instrument(n); applyPreset(S.preset);
+  }
   $('seed').addEventListener('change', (e) => setSeed(+e.target.value));
   $('newSeed').addEventListener('click', () => setSeed(1 + Math.floor(Math.random() * 99999)));
 
