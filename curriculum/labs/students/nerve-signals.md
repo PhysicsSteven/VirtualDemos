@@ -32,6 +32,8 @@ Textbook: OpenStax *College Physics 2e*, §20.7 (nerve conduction and electrocar
 
 Measure how fast a nerve impulse travels along an axon, with and without myelin, and how that speed depends on the axon's diameter. Then find the direction of the heart's electric dipole from an ECG.
 
+**Core and extension.** The core of this worksheet takes about 75 minutes: everything except the parts marked **Extension**, which add about 40 minutes (Part 4, speed against diameter, with Analysis 2 to 4 and Question 2). Do the extension when your instructor assigns it; the core stands on its own.
+
 ## Background
 
 **The resting membrane.** A nerve cell holds more potassium ions (K⁺) inside than outside and more sodium ions (Na⁺) outside than inside. Its membrane, about 8 nm thick, lets potassium leak through much more easily than sodium. Potassium ions leak out, leaving the inside negative, until the electric force on them balances their tendency to spread out. For one kind of ion with charge $$ze$$, the balance is reached at the Nernst potential
@@ -91,7 +93,7 @@ None for the virtual apparatus. A real ECG connects electrodes on a person's ski
 
 **Part 3. Distance and time on a bare axon.** Press **Bare** (in the Set up card). The electrodes stay where they were. Repeat Part 2 with B at about 16, 22, 28 and 33 mm, then Export to worksheet and Clear. The readings go into a second copy of the Data table.
 
-**Part 4. Speed against diameter.** Press the setup **"Thin bare fiber (C fiber)"**: a bare axon 1 µm across, with the electrodes at 30 % and 70 % of its length.
+**Part 4 (Extension). Speed against diameter.** Press the setup **"Thin bare fiber (C fiber)"**: a bare axon 1 µm across, with the electrodes at 30 % and 70 % of its length.
 
 1. Move the **Axon diameter d** slider to 2.0 µm (the arrow keys move it one step at a time). Press **Play**, and when the Delay appears press **Record reading**. The electrodes keep their places as fractions of the axon's length, so you need not move them.
 2. Repeat at 5.0, 10, 15 and 20 µm. Export to worksheet (a third copy of the table) and Clear.
@@ -129,19 +131,19 @@ One copy of this table for each of Parts 2, 3 and 4 (bare) and 4 (myelinated). T
 ## Analysis
 
 1. Graph $$\Delta x$$ (vertical) against $$\Delta t$$ (horizontal) for the myelinated axon of Part 2, with a straight line fit. What is the slope, in m/s? Is the intercept close to zero? Do the same for the bare axon of Part 3. How many times faster is the myelinated impulse? Compare with your prediction in Before the lab 2.
-2. For the bare axons of Part 4, fill in the $$v^2$$ column. Graph $$v^2$$ against $$d$$ with a straight line fit. Give the slope and intercept. Is the intercept close to zero, as it must be if $$v_\text{bare} \propto \sqrt{d}$$? Use your fit to predict the speed of the squid's bare giant axon, 476 µm across.
-3. For the myelinated axons of Part 4, graph $$v$$ against $$d$$ with a straight line fit. Give the slope (in m/s per µm) and the intercept. Is the intercept close to zero? Compare the ratio $$v(20\ \mu\text{m})/v(5\ \mu\text{m})$$ for each kind of axon with your answers to Before the lab 3.
-4. With your fits from Analysis 2 and 3, how thick would a bare axon have to be to match the speed of a myelinated axon 10 µm across? How many times thicker is that?
+2. **Extension.** For the bare axons of Part 4, fill in the $$v^2$$ column. Graph $$v^2$$ against $$d$$ with a straight line fit. Give the slope and intercept. Is the intercept close to zero, as it must be if $$v_\text{bare} \propto \sqrt{d}$$? Use your fit to predict the speed of the squid's bare giant axon, 476 µm across.
+3. **Extension.** For the myelinated axons of Part 4, graph $$v$$ against $$d$$ with a straight line fit. Give the slope (in m/s per µm) and the intercept. Is the intercept close to zero? Compare the ratio $$v(20\ \mu\text{m})/v(5\ \mu\text{m})$$ for each kind of axon with your answers to Before the lab 3.
+4. **Extension.** With your fits from Analysis 2 and 3, how thick would a bare axon have to be to match the speed of a myelinated axon 10 µm across? How many times thicker is that?
 5. For each row of the ECG table, work out the axis from lead I and aVF with the formula in the Background and fill in that column. By how many degrees does each differ from the axis set? Which setups show left or right axis deviation, and which leads have a net negative QRS in each?
 
 ## Questions
 
 1. Part 1: which impulse reached B first, and what speeds did you read? How many times faster was the myelinated one, and how does that compare with your prediction and with your answer to Analysis 1? Explain why wrapping an axon in an insulator makes the impulse faster.
-2. Press the setup **"Squid giant axon"** (Blind still on) and press **Play**. Read its speed. Compare it with your prediction from Analysis 2 and with the 18.8 m/s that Hodgkin and Huxley computed from their model and the 21.2 m/s they measured. Why does a squid need such a thick axon, and why are all the model's speeds lower than those of human nerve fibers?
+2. **Extension.** Press the setup **"Squid giant axon"** (Blind still on) and press **Play**. Read its speed. Compare it with your prediction from Analysis 2 and with the 18.8 m/s that Hodgkin and Huxley computed from their model and the 21.2 m/s they measured. Why does a squid need such a thick axon, and why are all the model's speeds lower than those of human nerve fibers?
 3. Part 5: what was the smallest kick that sent an impulse to B? What happened at B to a smaller kick? Did the 40 mV kick give a taller impulse at B than the kick just above threshold? Explain what *all or none* means, using what the sodium channels do.
 4. Part 6: give the three leads you copied at one instant. Does lead II equal lead I plus lead III? Why must that hold at every instant?
 5. Switch back to **Axon** and press the setup **"Myelin lost"**, in which internodes 12 to 14 have lost their myelin. Press **Play**. What happens to the impulse there? Which disease does this model, and why does a patient lose sensation or movement?
 
 ## What to hand in
 
-Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus.
+Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.

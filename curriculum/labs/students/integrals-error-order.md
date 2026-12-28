@@ -29,6 +29,8 @@ Textbook: OpenStax *Calculus*, Vol. 1, §§5.1 and 5.2, and Vol. 2, §3.6 (Numer
 
 Measure how fast the left, midpoint, trapezoid and Simpson sums close in on an exact integral, find each rule's order from the slope of its error on log axes, and then use the trapezoid rule on a table of force readings to find the impulse of a kick.
 
+**Core and extension.** The core of this worksheet takes about 75 minutes: everything except the parts marked **Extension**, which add about 15 minutes (Analysis 4 and 6). Do the extension when your instructor assigns it; the core stands on its own.
+
 ## Background
 
 **Riemann sums.** To find the area under f(x) from a to b, cut [a, b] into n pieces of width $$h = (b - a)/n$$, with edges $$x_i = a + ih$$. Each rule adds up h times a height for each piece:
@@ -122,9 +124,9 @@ Table 4. The force plate readings.
 1. Look back at Before the lab 3. Were the left, midpoint and trapezoid sums at n = 4 too large or too small, and does that match your prediction? Use a sketch of one piece of each rule on an upward bending, rising curve to explain what you observed.
 2. Graph Table 1 with **Log scales** ticked: the size of the error (vertical) against n (horizontal), one rule at a time. For each rule work out the observed order p from n = 4 to 16 and from 16 to 64 with the formula in Background. Compare them with the slopes in Table 3 and with the orders 1, 2, 2 and 4.
 3. Compare your left and trapezoid errors at n = 16 with your predictions from Before the lab 2. By what percentage does each differ from the leading error formula?
-4. From your n = 64 rows and the order of each rule, estimate the n each of the left, trapezoid and Simpson rules would need for an error of $$1 \times 10^{-6}$$. Which rule reaches that accuracy with the fewest function values?
+4. **Extension.** From your n = 64 rows and the order of each rule, estimate the n each of the left, trapezoid and Simpson rules would need for an error of $$1 \times 10^{-6}$$. Which rule reaches that accuracy with the fewest function values?
 5. Check the trapezoid impulse in Table 2 by hand from Table 4: add the eleven readings with the trapezoid weights. Why do the trapezoid and left sums agree exactly for this table?
-6. Your two trapezoid impulses use steps of 1 ms and 2 ms. Since the trapezoid rule is second order, the better estimate is $$J \approx (4J_{1\,\text{ms}} - J_{2\,\text{ms}})/3$$. Find it, and the speed it gives the 0.43 kg ball of Before the lab 4.
+6. **Extension.** Your two trapezoid impulses use steps of 1 ms and 2 ms. Since the trapezoid rule is second order, the better estimate is $$J \approx (4J_{1\,\text{ms}} - J_{2\,\text{ms}})/3$$. Find it, and the speed it gives the 0.43 kg ball of Before the lab 4.
 
 ## Questions
 
@@ -134,4 +136,4 @@ Table 4. The force plate readings.
 
 ## What to hand in
 
-Before the lab answers, Tables 1 to 4, the log–log graph of Table 1, the observed orders, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured.
+Before the lab answers, Tables 1 to 4, the log–log graph of Table 1, the observed orders, and your answers to the Analysis and Questions. Say that the data are computed by the demo, not measured. Leave out the Extension parts unless they were assigned.

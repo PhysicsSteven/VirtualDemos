@@ -27,6 +27,8 @@ Textbook: OpenStax *College Physics 2e*, §12.7 (molecular transport phenomena: 
 
 Measure how fast molecules spread by diffusion and find the diffusion constant $$D$$, measure the osmotic pressure of sugar and salt solutions and find $$R$$ from it, and find how a red blood cell's volume depends on the salt around it.
 
+**Core and extension.** The core of this worksheet takes about 75 minutes: everything except the parts marked **Extension**, which add about 30 minutes (hemoglobin in Part 1, salt in Part 2, Analysis 2 and 6, and the salt question at the end of Question 2). Do the extension when your instructor assigns it; the core stands on its own.
+
 ## Background
 
 **Diffusion is a random walk.** A molecule in a liquid is hit billions of times a second by its neighbors, so it moves in a zigzag with no preferred direction. Start many molecules on one line and they spread out on both sides. Their typical distance from the line along one direction, the root mean square distance $$x_\text{rms}$$, grows as the square root of the time (§12.7):
@@ -73,7 +75,7 @@ The link at the top opens the demo in Diffusion mode. Open **Lab** (below the Re
 1. Under Setups press **"Glucose spreads in water"**. Leave the pace at Normal pace. Read the **Diffusion constant D** from the readouts and write it in the notes under Table 1.
 2. Press **Play**. About every 4 s on the screen, press **Pause** (the same button), then **Record reading**, then **Play** again. Keep going until the run stops by itself (the spread has nearly filled the view): that gives 6 or 7 readings. Each reading stores the time $$t$$ and the simulated $$x_\text{rms}$$.
 3. Press **Export to worksheet**, then **Clear**. The readings fill the first four columns of Table 1. Fill in the last column, $$x_\text{rms}^2$$, yourself.
-4. Press **"Hemoglobin: big and slow"** under Setups and repeat steps 1 to 3. These readings go to a second copy of Table 1.
+4. **Extension.** Press **"Hemoglobin: big and slow"** under Setups and repeat steps 1 to 3. These readings go to a second copy of Table 1.
 
 **Part 2: osmotic pressure.** Switch modes to **Osmosis in a U tube**. Press **"Sugar water against pure water"** under Setups: pure water on the left, 1.00 mmol/L sugar water on the right, at 20 °C.
 
@@ -81,7 +83,7 @@ The link at the top opens the demo in Diffusion mode. Open **Lab** (below the Re
 2. Now find the osmotic pressure by pushing back. Leave the levels equal (do not press Play). Set **Right side concentration** to 0.50 mmol/L. Then raise **Piston pushing on the right** from 0, a step at a time with the arrow keys near the end, and watch **Water now flows**. It reads "left to right" while the piston is too weak. Stop at the first setting where it reads "right to left (reverse osmosis)" and press **Record reading**.
 3. Repeat step 2 at 1.00, 1.50 and 2.00 mmol/L. Changing the concentration sets the levels equal again; the piston stays where it was, so raise it from there to the first setting where the flow turns.
 4. Press **Export to worksheet**, then **Clear**: these four readings fill Table 2.
-5. Under **Solute** choose **Salt (NaCl), i = 2**, move the piston back to 0, and repeat steps 2 and 3 at 0.50, 1.00 and 1.50 mmol/L. Export to worksheet and Clear: these go to a second copy of Table 2.
+5. **Extension.** Under **Solute** choose **Salt (NaCl), i = 2**, move the piston back to 0, and repeat steps 2 and 3 at 0.50, 1.00 and 1.50 mmol/L. Export to worksheet and Clear: these go to a second copy of Table 2.
 
 **Part 3: a red cell in salt water.** Switch modes to **Red blood cell**.
 
@@ -127,19 +129,19 @@ The link at the top opens the demo in Diffusion mode. Open **Lab** (below the Re
 ## Analysis
 
 1. For each molecule, fit a straight line to $$x_\text{rms}^2$$ against $$t$$. The slope is $$2D$$ in µm²/s. Find $$D$$ in m²/s (1 µm² = 10⁻¹² m²) and compare it with the value the demo uses (the Diffusion constant D readout, in your notes): by what percentage do they differ? Is the intercept close to zero compared with your largest $$x_\text{rms}^2$$?
-2. How many times larger is $$D$$ for glucose than for hemoglobin, from your two slopes? Hemoglobin molecules are much bigger than glucose molecules. Why would a bigger molecule spread more slowly?
+2. **Extension.** How many times larger is $$D$$ for glucose than for hemoglobin, from your two slopes? Hemoglobin molecules are much bigger than glucose molecules. Why would a bigger molecule spread more slowly?
 3. For each solute, fit a straight line to $$P$$ against $$c$$. Van ’t Hoff's law says $$P = i R T\,c$$, so the slope is $$iRT$$ in kPa per mmol/L. Find $$R$$ from the sugar slope (with $$T$$ in kelvins, and 1 kPa per mmol/L = 1000 J/mol) and compare it with 8.314 J/(mol·K). Then find $$i$$ for salt: divide the salt slope by the sugar slope.
 4. In Part 2 step 1 the levels stopped at a height difference $$\Delta h$$ (your reading). Find the pressure $$\rho g\Delta h$$, and compare it with the osmotic pressure of 1.00 mmol/L sugar water from your Before the lab 2. They differ: the water that crossed diluted the sugar. The right arm, filled 30 cm above the membrane, rose by $$\Delta h/2$$, so its concentration fell to $$c' = (1.00\ \text{mmol/L}) \times 30/(30 + \Delta h/2)$$ with $$\Delta h$$ in cm. Find $$c'$$ and $$RTc'$$. Does it match $$\rho g\Delta h$$?
 5. Fit a straight line to $$V$$ against $$1000/c_\text{out}$$ in Table 3. What is the intercept, $$V_s$$? What fraction of the cell's normal volume (its volume in 0.9 % saline) is that?
-6. In pure water the cell can swell only to the sphere its area allows (your reading in Part 3 step 1). Use your line to find the outside concentration at which the cell's volume reaches that sphere, in mOsm/L, and the saline strength that gives it: % NaCl = $$c_\text{out} \times 58.44 / 20{,}000$$. Then press the **0.45%** chip and Play: does the cell burst, as your answer says it should?
+6. **Extension.** In pure water the cell can swell only to the sphere its area allows (your reading in Part 3 step 1). Use your line to find the outside concentration at which the cell's volume reaches that sphere, in mOsm/L, and the saline strength that gives it: % NaCl = $$c_\text{out} \times 58.44 / 20{,}000$$. Then press the **0.45%** chip and Play: does the cell burst, as your answer says it should?
 
 ## Questions
 
 1. From your $$D$$ for glucose, how long does it take glucose to spread 1 cm by diffusion alone? Give the answer in hours. Why do we stir sugar into tea?
-2. In Part 2, which way did water move when the right side held sugar water: toward the side with more dissolved particles or fewer? Did the sugar move? Why does 1.00 mmol/L salt need a stronger push than 1.00 mmol/L sugar?
+2. In Part 2, which way did water move when the right side held sugar water: toward the side with more dissolved particles or fewer? Did the sugar move? **Extension:** why does 1.00 mmol/L salt need a stronger push than 1.00 mmol/L sugar?
 3. Your prediction (Before the lab 4) against what you saw in Part 3 step 1: what was the cell's volume when it burst, and why could it not swell further? Explain with the membrane's area and the largest volume that area can hold.
 4. Intravenous drips use 0.9 % saline. Using your Table 3, explain what would happen to red cells if a drip were pure water, and what if it were 3 % saline.
 
 ## What to hand in
 
-Your answers to Before the lab, the three Data tables with their graphs and fits, your answers to Analysis and Questions. Say that your data came from the simulated apparatus.
+Your answers to Before the lab, the three Data tables with their graphs and fits, your answers to Analysis and Questions. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.

@@ -1,5 +1,5 @@
 {
- "about": "Labels for every worksheet (2026-11-16): min is student minutes working alone with the demo open (rounded to 5; time audit of 2026-11-16, recounted after the cuts and splits), math is algebra or calculus (calculus only when the student must differentiate, integrate or solve a differential equation), level is intro or upper, needs is what a student should know first (needs_es in Mexican Spanish, a draft), why_math notes the reason for the math call. Read by tools/courses.py (tools/activities.py) for the topic pages, the home page filter and search. Since 2026-11-30 worksheets have no Uncertainty section (Steve); the upper level sheets that had a required one were lowered by 5 minutes (docs/handouts.md).",
+ "about": "Labels for every worksheet (2026-11-16): min is student minutes working alone with the demo open (rounded to 5; time audit of 2026-11-16, recounted after the cuts and splits), math is algebra or calculus (calculus only when the student must differentiate, integrate or solve a differential equation), level is intro or upper, needs is what a student should know first (needs_es in Mexican Spanish, a draft), why_math notes the reason for the math call. Read by tools/courses.py (tools/activities.py) for the topic pages, the home page filter and search. Since 2026-11-30 worksheets have no Uncertainty section (Steve); the upper level sheets that had a required one were lowered by 5 minutes (docs/handouts.md). core (2026-12-28, Steve): minutes of the core when a sheet marks its later parts Extension; min stays the whole sheet.",
  "worksheets": {
   "ac-circuits": {
    "min": 70,
@@ -2211,6 +2211,7 @@
   },
   "hearing": {
    "min": 100,
+   "core": 75,
    "math": "algebra",
    "level": "intro",
    "needs": "Sound intensity and decibels; frequency; base 10 logarithms",
@@ -2267,6 +2268,7 @@
   },
   "integrals-error-order": {
    "min": 90,
+   "core": 75,
    "math": "calculus",
    "level": "intro",
    "needs": "Definite integrals; antiderivative of an exponential; natural logs; impulse",
@@ -2275,6 +2277,7 @@
   },
   "millikan": {
    "min": 95,
+   "core": 75,
    "math": "algebra",
    "level": "intro",
    "needs": "Force balance and terminal speed; electric field and charge",
@@ -2283,6 +2286,7 @@
   },
   "nerve-signals": {
    "min": 115,
+   "core": 75,
    "math": "algebra",
    "level": "intro",
    "needs": "Electric potential and capacitance; speed from distance and time; vector components",
@@ -2299,6 +2303,7 @@
   },
   "osmosis": {
    "min": 105,
+   "core": 75,
    "math": "algebra",
    "level": "intro",
    "needs": "Molecular motion; concentration in moles; pressure in fluids",

@@ -30,6 +30,8 @@ Textbook: OpenStax *College Physics 2e*, §18.1 (static electricity and charge, 
 
 Find the charge of ten oil drops from how fast they fall and rise between two charged plates, show that every charge is a whole number times one smallest charge, and measure that charge, $$e$$.
 
+**Core and extension.** The core of this worksheet takes about 75 minutes: everything except the parts marked **Extension**, which add about 20 minutes (the drop held still, with Question 2, and the plain Stokes check of Question 3). Do the extension when your instructor assigns it; the core stands on its own.
+
 ## Background
 
 In 1909 Robert Millikan sprayed tiny oil drops between two horizontal metal plates and watched them through a telescope (§30.2). Spraying rubs electrons on or off the drops, so most of them carry a small charge. By timing a drop falling with the plates off and then rising with the plates on, he found its charge. He found that every charge was a whole number of one basic amount: charge is *quantized* (§18.1). This worksheet repeats his measurement.
@@ -92,7 +94,7 @@ A time appears only when the drop crosses one line and then the other in the sam
 
 **Send the data.** Press **Export to worksheet** (under Readings): the nine rows fill the first nine columns of the Data table below. The $$n$$ and $$q/n$$ columns are yours.
 
-**One more drop: hold it still.** Press the setup **"Hold a drop still"** (your readings stay; this setup switches to ×1 and turns the orange lines off). Tick **Time the followed drop between the two orange lines** again. Press **Plates off** and **Play**, and record the followed drop's fall time as before. Then press **Top plate +** and move the **Plate voltage V** slider down until the drop hangs still: it never stops jiggling, so aim for the voltage where it drifts neither up nor down over 10 s or so. Press **Record: held still at this V**. If the drop leaves the view, press **Reset** and start this drop again. Copy its row of the Readings table (fall time, holding voltage, $$v_f$$, $$r$$ and $$q$$) into your answer to Questions 2. Don't export again: this drop stays out of the Data table.
+**One more drop (Extension): hold it still.** Press the setup **"Hold a drop still"** (your readings stay; this setup switches to ×1 and turns the orange lines off). Tick **Time the followed drop between the two orange lines** again. Press **Plates off** and **Play**, and record the followed drop's fall time as before. Then press **Top plate +** and move the **Plate voltage V** slider down until the drop hangs still: it never stops jiggling, so aim for the voltage where it drifts neither up nor down over 10 s or so. Press **Record: held still at this V**. If the drop leaves the view, press **Reset** and start this drop again. Copy its row of the Readings table (fall time, holding voltage, $$v_f$$, $$r$$ and $$q$$) into your answer to Questions 2. Don't export again: this drop stays out of the Data table.
 
 ## Data
 
@@ -120,10 +122,10 @@ The $$q$$ column is the size of each charge, without its sign.
 ## Questions
 
 1. Pick the drop with the largest and the one with the smallest radius in your table. What is the ratio of their fall speeds, and what is the ratio of their radii squared? Compare with your prediction in Before the lab 2, and explain the result with the balance of drag and $$m'g$$. Is the agreement exact? Which way does the slip correction push it (it is larger for smaller drops)?
-2. The drop you held still: give its row from the Readings table, and work out $$q = m'g\,d/V$$ by hand from its $$r$$ and the voltage that held it still. Does it agree with the table? Divide its $$q$$ by your $$e$$: how far is it from a whole number? Why is it hard to find the holding voltage exactly, and why did Millikan come to prefer timing drops falling and rising?
-3. Tick **Work out r and q with plain Stokes drag (no slip correction)** in Lab and read drop 1's $$q$$ again. By what percentage does it change? Would the charges of all your drops still bunch at whole numbers of one value? Would that value be $$e$$?
+2. **Extension.** The drop you held still: give its row from the Readings table, and work out $$q = m'g\,d/V$$ by hand from its $$r$$ and the voltage that held it still. Does it agree with the table? Divide its $$q$$ by your $$e$$: how far is it from a whole number? Why is it hard to find the holding voltage exactly, and why did Millikan come to prefer timing drops falling and rising?
+3. **Extension.** Tick **Work out r and q with plain Stokes drag (no slip correction)** in Lab and read drop 1's $$q$$ again. By what percentage does it change? Would the charges of all your drops still bunch at whole numbers of one value? Would that value be $$e$$?
 4. Does your data show that charge is quantized? Could all your charges also be whole numbers of $$e/2$$ or $$e/3$$? What would you need to rule that out (think of the ionizing source, which changes a drop's charge by a small amount at a time)?
 
 ## What to hand in
 
-Your answers to Before the lab, the Data table with its graph and fit, Analysis 1 worked by hand with units, your value of $$e$$, and answers to the questions. Say that your data came from the simulated apparatus.
+Your answers to Before the lab, the Data table with its graph and fit, Analysis 1 worked by hand with units, your value of $$e$$, and answers to the questions. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.

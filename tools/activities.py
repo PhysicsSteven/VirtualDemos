@@ -52,7 +52,9 @@ def sheet_meta(slug, lab=None):
     lab = lab if lab is not None else labels().get(slug)
     if not lab:
         return ''
-    return f'{lab["min"]} min · {"calculus" if lab["math"] == "calculus" else "algebra"}'
+    # a sheet with a core and an Extension (Steve 2026-12-28): "75 min + 40 extension"
+    t = f'{lab["core"]} min + {lab["min"] - lab["core"]} extension' if lab.get('core') else f'{lab["min"]} min'
+    return f'{t} · {"calculus" if lab["math"] == "calculus" else "algebra"}'
 
 
 def demo_kinds(demo, sheets, lab, sh):

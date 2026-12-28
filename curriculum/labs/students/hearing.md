@@ -27,6 +27,8 @@ Textbook: OpenStax *College Physics 2e*, §17.3 (sound intensity and sound level
 
 Find where along the cochlea the ear sorts each frequency, measure how the loudness of a tone depends on both its intensity and its frequency, and read hearing loss from an audiogram.
 
+**Core and extension.** The core of this worksheet takes about 75 minutes: everything except the parts marked **Extension**, which add about 25 minutes (Part 3, matching loudness, with Analysis 5 and Question 2). Do the extension when your instructor assigns it; the core stands on its own.
+
 ## Background
 
 **Intensity and sound level.** The intensity $$I$$ of a sound is the power it carries through each square meter, in W/m² (§17.3). The ear hears intensities from about $$10^{-12}$$ W/m² up to more than 1 W/m², a range of a trillion, so we describe intensity with a logarithmic scale, the sound level
@@ -73,7 +75,7 @@ The link at the top opens the demo in **Cochlea**. Readings from each part go to
 
 **Part 2: loudness against level.** Press **Loudness** above the picture to switch modes. In the Tone on the chart card, set **Frequency f** to 1,000 Hz and **Sound level β** to 50 dB (click a slider and use the arrow keys to set it exactly). Press Record reading. Do the same at 60, 70, 80 and 90 dB. Press Export to worksheet, then Clear: these fill Table 2. Now set Frequency f to 100 Hz and record at 50, 60, 70, 80 and 90 dB again. Press Export to worksheet, then Clear: these go to a second copy of Table 2. Look at the 100 Hz reading at 60 dB: this is the check of your prediction in Before the lab 3. (With headphones on, **Play 1 kHz, then this tone** plays a "1 kHz tone" that should sound just as loud, then this one.) Fill in the Intensity column of both copies.
 
-**Part 3: matching loudness.** Press **"OpenStax example (c): 200 Hz at 60 dB"** under Setups and write down its **Loudness level**. Then set Frequency f to 8,000 Hz and move Sound level β until the Loudness level is as close as it gets to the 200 Hz tone's. Write down that β. Last, press **"Most sensitive: 3 to 4 kHz"** and write down the **Threshold of hearing at f**; then set Frequency f to 100 Hz and write down the threshold there too.
+**Part 3 (Extension): matching loudness.** Press **"OpenStax example (c): 200 Hz at 60 dB"** under Setups and write down its **Loudness level**. Then set Frequency f to 8,000 Hz and move Sound level β until the Loudness level is as close as it gets to the 200 Hz tone's. Write down that β. Last, press **"Most sensitive: 3 to 4 kHz"** and write down the **Threshold of hearing at f**; then set Frequency f to 100 Hz and write down the threshold there too.
 
 **Part 4: audiograms.** Press **Your audiogram** above the picture. Open **Lab** (below the Readings) and tick **Blind**, so the Band readout stays hidden until you have worked it out. Press **"Normal hearing"** under Setups and copy the hearing level at each frequency (the Readouts list Right · 250 Hz to Right · 8 kHz; the left ear is the same) into Table 3. Do the same for **"Noise damage: the 4 kHz notch"** and **"Hearing loss with age"**. Don't use "Your own test".
 
@@ -118,16 +120,16 @@ The link at the top opens the demo in **Cochlea**. Readings from each part go to
 2. Use your line from Analysis 1 to predict the place of the peak at 500 Hz, 250 Hz and 125 Hz, and compare with the places you wrote down in Part 1. Where does the line fail, and which way? Explain with Greenwood's map what happens to the place of low tones.
 3. For the 1 kHz copy of Table 2, graph the loudness level (vertical) against the sound level $$\beta$$ (horizontal) with a straight line fit. What are the slope and the intercept, and why must they come out that way? From your loudness column, how many times louder is 70 dB than 60 dB, and how many times the intensity is it?
 4. Make the same graph and fit for the 100 Hz copy. What is the slope? How many phons does the 100 Hz tone gain for each 10 dB, and how far below the 1 kHz tone's loudness level is it at 50 dB and at 90 dB? The 100 Hz reading at 80 dB is OpenStax's example (a): the book reads 75 phons from older curves (Robinson and Dadson, 1956). By how many phons do they differ?
-5. Part 3: what sound level at 8 kHz sounds as loud as 200 Hz at 60 dB? How many times the intensity of one tone is the other's? From the two thresholds you wrote down, how many times the intensity of a just audible 3.5 kHz tone does a 100 Hz tone need to be heard at all?
+5. **Extension.** Part 3: what sound level at 8 kHz sounds as loud as 200 Hz at 60 dB? How many times the intensity of one tone is the other's? From the two thresholds you wrote down, how many times the intensity of a just audible 3.5 kHz tone does a 100 Hz tone need to be heard at all?
 6. For each audiogram in Table 3, work out the average hearing level at 0.5, 1, 2 and 4 kHz and the band it falls in. Then untick Blind and compare with the Band readout. Graph the noise damage audiogram (vertical) against frequency (horizontal): at which frequency is it worst, and does its band tell you how bad that is? At which frequency is the age audiogram worst?
 
 ## Questions
 
 1. Compare your prediction in Before the lab 3 with the 100 Hz reading at 60 dB in Table 2. Explain, with the equal loudness contours and the threshold of hearing at 100 Hz, why a bass tone of the same intensity sounds so much quieter. Use your 100 Hz fit to explain why music played quietly sounds thin, with too little bass.
-2. Model the ear canal as a tube 2.5 cm long, open at the outer end and closed by the eardrum, with sound at 343.2 m/s. What is its lowest resonant frequency? Which result of Part 3 does it explain?
+2. **Extension.** Model the ear canal as a tube 2.5 cm long, open at the outer end and closed by the eardrum, with sound at 343.2 m/s. What is its lowest resonant frequency? Which result of Part 3 does it explain?
 3. Noise damages the hair cells that report about 4 kHz. How far from the base of the basilar membrane are they (Table 1)? From Table 3, why does hearing recover at 8 kHz in the noise damage audiogram but not in the age audiogram? (Think about which end of the membrane each one wears out first.)
 4. A second machine, as loud as the first, is switched on beside a 70 dB machine. What is the new sound level? At 1 kHz, how many sones is that compared with one machine alone? Does twice the intensity sound twice as loud?
 
 ## What to hand in
 
-Your answers to Before the lab, Tables 1 to 3 with their calculated columns and graphs, the fits of Analysis 1, 3 and 4, and answers to the Analysis and Questions sections. Say that your data came from the simulated apparatus.
+Your answers to Before the lab, Tables 1 to 3 with their calculated columns and graphs, the fits of Analysis 1, 3 and 4, and answers to the Analysis and Questions sections. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.
