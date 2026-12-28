@@ -22,7 +22,8 @@ assert.equal(map.schema_version, 1); assert.equal(demos.size, map.demos.length);
 assert.deepEqual([...demos.keys()].sort(), catalog.sort());
 assert.equal(sections.size, map.sections.length);
 for (const d of map.demos) {
- assert(status.has(d.status)); assert(['lab', 'demo'].includes(d.role));
+ assert(status.has(d.status) || d.status === 'beta');   /* beta: a fast track demo (Steve 2026-12-28) */
+ assert(!d.todo || (Array.isArray(d.todo) && d.todo.length)); assert(['lab', 'demo'].includes(d.role));
  assert(d.course.length && d.course.every(c => ['physics-1', 'physics-2', 'acoustics', 'thermo', 'modern', 'astro', 'astro-2203', 'medical-physics', 'later'].includes(c)));
  assert.equal(d.url, `demos/${d.demo}.html`); assert(fs.existsSync(path.join(root, d.url)));
  assert.equal(typeof d.beyond_book, 'boolean');
