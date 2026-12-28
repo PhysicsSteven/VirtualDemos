@@ -223,6 +223,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 .gastab td.up { color: var(--pos); font-weight: 700; }
 .neb { position: absolute; inset: 0; background: #06070a; z-index: 5; }
 .neb canvas { position: absolute; inset: 0 0 46px 0; width: 100%; height: calc(100% - 46px); }
+#nebGL { filter: blur(1.2px); }   /* softens the ray march dither (the cloud is drawn at half resolution) */
 .nebbar { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--surface); border-top: 1px solid var(--line); }
 .nebbar b { font-size: 0.85rem; white-space: nowrap; }
 .nebbar input[type=range] { flex: 1; min-width: 60px; }
@@ -348,7 +349,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
             <input type="range" id="nebT" min="0" max="1000" step="1" value="500" aria-label="Nebula age"><span class="mono" id="nebAge"></span>
             <a class="btn" id="nebPulsar" href="neutron-stars.html" title="Neutron Stars and Pulsars demo" hidden>Pulsars</a>
             <select id="sysFate" hidden aria-label="What the collapse does" title="Whether the collapse turns into an explosion; for stars this massive, models find both (Sukhbold et al. 2016)"><option value="sn">It explodes</option><option value="bh">The explosion fails</option></select>
-            <label class="inline-toggle" id="neb3dLbl" hidden title="Turn the nebula in 3D: drag to turn, scroll or + and − to zoom, double click to reset"><input type="checkbox" id="tNeb3d">3D</label>
+            <label class="inline-toggle" id="neb3dLbl" hidden title="Turn the nebula in 3D: drag to turn, scroll or + and − to zoom, double click to reset"><input type="checkbox" id="tNeb3d" checked>3D</label>
             <select id="nebLook" hidden aria-label="Look"><option value="tel">Telescope colors</option><option value="eye">What the eye sees</option><optgroup label="Explore an element"><option value="el:h1">Hydrogen</option><option value="el:he4">Helium</option><option value="el:c12">Carbon</option><option value="el:n14">Nitrogen</option><option value="el:o16">Oxygen</option><option value="el:ne">Neon</option><option value="el:mg24">Magnesium</option><option value="el:si28">Silicon</option><option value="el:s_ca">Sulfur to calcium</option><option value="el:fe_grp">Iron group</option></optgroup></select>
             <select id="nebShape" hidden aria-label="Shape" title="The run is round; the other shapes are illustrative, after Hubble pictures"><option value="0">Round, as computed</option><option value="1">Ring, like the Ring Nebula</option><option value="2">Lobes, like the Butterfly Nebula</option></select>
             <label class="inline-toggle" id="nebLogLbl" hidden><input type="checkbox" id="tNebLog" checked>Log distance</label>
@@ -3799,7 +3800,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const rho = logOn ? (x) => (Rpx * Math.log10(1 + x / r0)) / L0 : (x) => (x / Rv) * Rpx;
     const unrho = logOn ? (y) => r0 * (10 ** ((y / Rpx) * L0) - 1) : (y) => (y / Rpx) * Rv;
     const rhoMax = Math.hypot(w, h) / 2 + 2, N = 260, bs = []; for (let k = 0; k < N; k++) bs.push(unrho((k / (N - 1)) * rhoMax));
-    const B3 = n3On() ? n3Draw(D, 'pn', tau, unrho, Rpx, w, h, d) : null;
+    const B3 = n3On() ? n3Draw(D, 'pn', tau, unrho, Rpx, w, h, d, dt) : null;
     if (B3) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cvs.width, cvs.height); }
     else {
     const { prof } = nebProfile(D, tau, Rv, bs), ref = nebRef(D);
@@ -3820,6 +3821,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     const tmp = nebC2 || (nebC2 = document.createElement('canvas')); tmp.width = iw; tmp.height = ih; tmp.getContext('2d').putImageData(img, 0, 0);
     c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(tmp, 0, 0, cvs.width, cvs.height);
+    c.setTransform(d, 0, 0, d, 0, 0); flatTexture(c, cx, cy, Rpx);
     }
     c.setTransform(d, 0, 0, d, 0, 0);
     // distance rings (log view) or a scale bar (linear view)
@@ -3884,7 +3886,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       [ns.Mion >= 0.98 * totM && totM > 0 ? 'All the gas glows (red: hydrogen; green blue: oxygen), lit by the hot star\'s ultraviolet light'
         : ns.Mion > 1e-3 * totM ? `Glowing gas (red), lit by the star's ultraviolet light: ${sci(100 * ns.Mion / totM, 2)}% of the gas so far; the rest is cool gas and dust (brown, brightened so you can see it)`
         : 'Cool gas and dust: dark in visible light, brightened here so you can see it', T.muted]];
-    { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
+    { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape; the mottled texture is illustrative.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
       const t2 = (B3 && n3Extra ? n3Extra + ' ' : '') + txt; if (el.dataset.t !== t2) { el.dataset.t = t2; el.textContent = t2; } el.hidden = false; }
     if (B3) n3Place(lines, n3Lines(D, 'pn', tau, T), w, p);
     if (tau >= SYS_END * 0.999) lines.push([`The clock stops here, a million years on: the gas has spread about ${fmtLy(NEB_V * SYS_END * YR_S)} from the star and is mixing into the gas between the stars. Play starts the star's life again; uncheck Nebula forms to follow the white dwarf.`, T.pos]);
@@ -3909,41 +3911,49 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   // The clumps and the shapes (ring, lobes) are illustrative, after Hubble images: a MESA run is round. Distance from the
   // center follows the view's scale (log or linear). Ray marched on a plain WebGL canvas under the overlay, at half
   // resolution and 48 steps a ray, so laptops with integrated graphics keep up.
-  const N3 = { ok: null, gl: null, tex: null, loc: {}, az: 0.6, el: 0.35, zoom: 1, drag: null, data: new Uint8Array(256 * 4) };
+  const N3 = { ok: null, gl: null, tex: null, loc: {}, scale: 0.5, ft: 0, az: 0.6, el: 0.35, zoom: 1, drag: null, data: new Uint8Array(256 * 4) };
   const N3_FS = `precision mediump float;
 varying vec2 vP;
-uniform sampler2D uT; uniform vec3 uCam, uR, uU, uF, uC0, uC1, uC2, uC3; uniform float uAsp, uTan, uShape, uGain, uOp, uSeed;
+uniform sampler2D uT; uniform vec3 uCam, uR, uU, uF, uC0, uC1, uC2, uC3; uniform float uAsp, uTan, uShape, uGain, uOp, uSeed, uDust;
 float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
              mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ return 0.55 * vn(p) + 0.3 * vn(p * 2.03 + 5.1) + 0.15 * vn(p * 4.01 + 9.7); }
 void main(){
   vec3 rd = normalize(uF + vP.x * uAsp * uTan * uR + vP.y * uTan * uU), ro = uCam;
   float b = dot(ro, rd), disc = b * b - (dot(ro, ro) - 4.0);
   vec3 col = vec3(0.0); float T = 1.0;
   if (disc > 0.0) {
-    float t0 = max(0.0, -b - sqrt(disc)), t1 = -b + sqrt(disc), dt = (t1 - t0) / 48.0;
-    float j = h3(vec3(gl_FragCoord.xy, uSeed)) * dt;
-    for (int k = 0; k < 48; k++) {
+    float t0 = max(0.0, -b - sqrt(disc)), t1 = -b + sqrt(disc), dt = (t1 - t0) / 40.0;
+    float j = h3(vec3(gl_FragCoord.xy * 1.37, uSeed)) * dt;   /* random start along each ray (dither), softened by the canvas blur */
+    for (int k = 0; k < 40; k++) {
       vec3 p = ro + rd * (t0 + j + float(k) * dt);
       float u = length(p); vec3 n = p / max(u, 1e-4);
       float s = 1.0, m = 1.0;
       if (uShape > 0.5 && uShape < 1.5) { s = 0.8 + 0.4 * abs(n.z); m = 0.25 + 1.4 * exp(-n.z * n.z / 0.12); }
       else if (uShape > 1.5) { s = 0.3 + 1.1 * pow(abs(n.z), 1.4); m = 0.5 + 0.9 * abs(n.z); }
-      float q = u / s + 0.16 * (vn(p * 2.5 + 11.0) - 0.5);   // illustrative clumps: the gas pushed in and out a little
+      /* illustrative structure: the gas pushed in and out, folded into filaments and knots (warped noise) */
+      vec3 w = p * 2.2 + vec3(vn(p * 1.7 + 1.3), vn(p * 1.7 + 7.1), vn(p * 1.7 + 4.4)) * 1.6;
+      float big = fbm(w), q = u / s + 0.22 * (big - 0.5);
       if (q < 1.5) {
         vec4 d = texture2D(uT, vec2(q / 1.5, 0.5));
-        float cl = 0.3 + 1.2 * (0.6 * vn(p * 4.0 + 3.1) + 0.4 * vn(p * 11.0 + 7.7));
-        m *= cl * cl;
-        vec3 e = d.r * uC0 + d.g * uC1 + d.b * uC2 + d.a * uC3;
-        float a = clamp((d.r + d.g + d.b + d.a) * m * uOp * dt, 0.0, 0.9);
-        col += T * e * m * uGain * dt;
+        float rid = 1.0 - abs(2.0 * vn(w * 1.7 + 2.0) - 1.0);
+        float fil = rid * rid * rid;                    /* thin bright filaments */
+        float clump = big * big * 2.6;                  /* knots and voids */
+        float mH = m * (0.15 + clump * 0.6 + fil * 1.6), mO = m * (0.35 + clump * 0.9), mD = m * clump * (0.4 + 1.2 * vn(w * 2.4));
+        vec3 e = d.r * uC0 * mH + d.g * uC1 * mO + d.b * uC2 * mD + d.a * uC3 * (m * (0.2 + clump + fil));
+        float a = clamp(((d.r + d.g + d.a) * (0.3 + clump) * uOp + d.b * mD * uDust) * m * dt, 0.0, 0.85);
+        col += T * e * uGain * dt;
         T *= 1.0 - a;
         if (T < 0.02) break;
       }
     }
   }
-  gl_FragColor = vec4(col, 1.0 - T);
+  /* faint background stars, so the cloud reads as being in space */
+  vec3 cell = floor(rd * 260.0); float st = h3(cell + 0.5);
+  col += T * vec3(0.8, 0.85, 0.95) * step(0.9988, st) * (0.2 + 0.4 * fract(st * 97.0));
+  gl_FragColor = vec4(1.0 - exp(-1.3 * col), 1.0);   /* soft tone map: bright overlaps keep some color */
 }`;
   function n3Init() {
     if (N3.ok !== null) return N3.ok;
@@ -3960,7 +3970,7 @@ void main(){
     const ap = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    for (const k of ['uT', 'uCam', 'uR', 'uU', 'uF', 'uC0', 'uC1', 'uC2', 'uC3', 'uAsp', 'uTan', 'uShape', 'uGain', 'uOp', 'uSeed']) N3.loc[k] = gl.getUniformLocation(pr, k);
+    for (const k of ['uT', 'uCam', 'uR', 'uU', 'uF', 'uC0', 'uC1', 'uC2', 'uC3', 'uAsp', 'uTan', 'uShape', 'uGain', 'uOp', 'uSeed', 'uDust']) N3.loc[k] = gl.getUniformLocation(pr, k);
     gl.clearColor(0, 0, 0, 0);
     Object.assign(N3, { gl, tex });
     return (N3.ok = true);
@@ -4031,9 +4041,9 @@ void main(){
     return (D.n3Ref = ref);
   }
   // draw the cloud; returns the camera for the overlay, or null when WebGL is missing
-  function n3Draw(D, kind, tau, unrho, Rpx, w, h, d) {
+  function n3Draw(D, kind, tau, unrho, Rpx, w, h, d, dt3) {
     if (!n3Init()) return null;
-    const gl = N3.gl, cv = $('nebGL'), W2 = Math.max(2, Math.round(w * 0.5)), H2 = Math.max(2, Math.round(h * 0.5));   /* half the CSS pixels, whatever the screen's density */
+    const gl = N3.gl, cv = $('nebGL'), W2 = Math.max(2, Math.round(w * N3.scale)), H2 = Math.max(2, Math.round(h * N3.scale));   /* half the CSS pixels or fewer, whatever the screen's density */
     if (cv.width !== W2 || cv.height !== H2) { cv.width = W2; cv.height = H2; }
     gl.viewport(0, 0, W2, H2); gl.clear(gl.COLOR_BUFFER_BIT);
     const look = $('nebLook').value, R = n3Radial(D, kind, tau, unrho, Rpx), cols = n3Channels(D, kind, R, look);
@@ -4042,8 +4052,10 @@ void main(){
     gl.uniform1i(L.uT, 0); gl.uniform3fv(L.uCam, B.c); gl.uniform3fv(L.uR, B.r); gl.uniform3fv(L.uU, B.u); gl.uniform3fv(L.uF, B.f);
     for (let j = 0; j < 4; j++) gl.uniform3fv(L['uC' + j], cols[j]);
     gl.uniform1f(L.uAsp, w / h); gl.uniform1f(L.uTan, B.tan); gl.uniform1f(L.uShape, +$('nebShape').value);
-    gl.uniform1f(L.uGain, look === 'eye' ? 2.2 : 2.6); gl.uniform1f(L.uOp, look === 'eye' ? 0.6 : 1.6); gl.uniform1f(L.uSeed, 1.7);
+    gl.uniform1f(L.uGain, look === 'eye' ? 2.2 : 2.6); gl.uniform1f(L.uOp, look === 'eye' ? 0.6 : 1.6); gl.uniform1f(L.uSeed, 1.7); gl.uniform1f(L.uDust, look === 'tel' && kind === 'pn' ? 2.5 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    /* if frames run slow (a smoothed frame time over 45 ms), draw the cloud with fewer pixels, down to a third */
+    if (dt3 > 0 && dt3 < 0.5) { N3.ft = N3.ft ? 0.9 * N3.ft + 0.1 * dt3 : dt3; if (N3.ft > 0.045 && N3.scale > 0.34) { N3.scale = Math.max(0.33, N3.scale - 0.06); N3.ft = 0.03; } }
     return B;
   }
   // the screen point of a point in view radii (the center is the middle of the canvas)
@@ -4293,6 +4305,23 @@ void main(){
     }
     return (D.snParts = out);
   }
+  // texture for the flat views: a tile of fractal noise laid over the gas (illustrative clumps and filaments)
+  let texTile = null;
+  function flatTexture(c, cx, cy, Rpx) {
+    if (!texTile) {
+      const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N);
+      const L = 32, gr = new Float32Array(L * L); let sd = 4242; for (let i = 0; i < gr.length; i++) gr[i] = (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const at = (x, y, f) => { const X = x * f, Y = y * f, i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, s = (a, b) => gr[((b % L + L) % L) * L + ((a % L + L) % L)];
+        const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v); return (s(i, j) * (1 - su) + s(i + 1, j) * su) * (1 - sv) + (s(i, j + 1) * (1 - su) + s(i + 1, j + 1) * su) * sv; };
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const u = x / N, v = y / N, n = 0.5 * at(u, v, 4) + 0.3 * at(u, v, 8) + 0.2 * at(u, v, 16), r = 1 - Math.abs(2 * at(u + 0.3, v + 0.7, 6) - 1);
+        const val = clamp(0.42 + 0.9 * n * n + 0.4 * r ** 4, 0, 1) * 255, o = 4 * (y * N + x); im.data[o] = im.data[o + 1] = im.data[o + 2] = val; im.data[o + 3] = 255;
+      }
+      g.putImageData(im, 0, 0); texTile = cv;
+    }
+    c.save(); c.globalCompositeOperation = 'multiply';   /* darkens only, so empty space stays black */ c.imageSmoothingEnabled = true;
+    const S = Rpx * 2.6; c.drawImage(texTile, cx - S / 2, cy - S / 2, S, S); c.restore();
+  }
   // draw a list of notes at the top left: [text, color, weight]
   function drawNoteLines(c, lines, p, w) {
     let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
@@ -4333,7 +4362,7 @@ void main(){
     const rho = logOn ? (x) => (Rpx * Math.log10(1 + x / r0)) / L0 : (x) => (x / Rv) * Rpx;
     const unrho = logOn ? (y) => r0 * (10 ** ((y / Rpx) * L0) - 1) : (y) => (y / Rpx) * Rv;
     const rhoMax = Math.hypot(w, h) / 2 + 2;
-    const B3 = kind !== 'none' && n3On() ? n3Draw(D, kind, tau, unrho, Rpx, w, h, d) : null;
+    const B3 = kind !== 'none' && n3On() ? n3Draw(D, kind, tau, unrho, Rpx, w, h, d, dt) : null;
     c.setTransform(1, 0, 0, 1, 0, 0);
     if (B3) c.clearRect(0, 0, cvs.width, cvs.height); else { c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, cvs.width, cvs.height); }
     if (blast && !B3) {
@@ -4376,6 +4405,7 @@ void main(){
       }
       const tmp = nebC2 || (nebC2 = document.createElement('canvas')); tmp.width = iw; tmp.height = ih; tmp.getContext('2d').putImageData(img, 0, 0);
       c.imageSmoothingEnabled = true; c.drawImage(tmp, 0, 0, cvs.width, cvs.height);
+      c.setTransform(d, 0, 0, d, 0, 0); flatTexture(c, cx, cy, Rpx); c.setTransform(1, 0, 0, 1, 0, 0);
     }
     c.setTransform(d, 0, 0, d, 0, 0);
     // distance rings or scale bar, as in the planetary nebula view
@@ -4452,7 +4482,7 @@ void main(){
       lines.push([`Blast wave ${fmtLy(SA.Ro)} out, moving ${grp(Math.round(vs / 1e5))} km/s · ${ph === 'free' ? 'the gas coasts freely' : ph === 'sedov' ? 'slowing as it sweeps up gas (Sedov-Taylor stage)' : 'a cooling shell coasts on (radiative stage)'}`, T.muted]);
       lines.push([`Star's gas: ${sci(SM.Mej, 3)} M☉, ${SN_NI} M☉ of it iron made in the blast · gas swept up from space: ${SA.Msw / MSUN_G >= 1000 ? grp(Math.round(SA.Msw / MSUN_G / 100) * 100) : sci(SA.Msw / MSUN_G, 2)} M☉` + (ratio >= 1 ? `, ${grp(Math.round(ratio))} M☉ for each M☉ of the star's` : ''), T.muted]);
       lines.push([SYS.held ? 'Clock stopped' : SYS.drive ? `Clock after the collapse: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos]);
-      if (w >= 560 && !B3) lines.push(['Colors: where each element is (red hydrogen, gold helium, purple carbon, green oxygen, light green neon, teal magnesium, orange silicon to calcium, blue iron group), each brightened on its own scale like a telescope filter, in a slice through the middle; gray: gas swept up from space', T.muted]);
+      if (w >= 560 && !B3) lines.push(['Colors: where each element is (red hydrogen, gold helium, purple carbon, green oxygen, light green neon, teal magnesium, orange silicon to calcium, blue iron group), each brightened on its own scale like a telescope filter, in a slice through the middle (mottled texture illustrative); gray: gas swept up from space', T.muted]);
       if (SYS.held && tau >= sysEnd(D) * 0.999) lines.push([`The clock stops here: the shell has slowed to ${V_MERGE / 1e5} km/s, about how fast the gas between the stars moves, and merges into it ${fmtLy(SA.Ro)} from the center. The next stars that form from this gas get about 1 part of this star for every ${grp(Math.round(ratio))} parts of older gas.`, T.pos]);
       if (B3) n3Place(lines, n3Lines(D, 'sn', tau, T), w, p);
       if (w < 560) txt.push('Colors: where each element is (red hydrogen, gold helium, purple carbon, green oxygen, light green neon, teal magnesium, orange silicon to calcium, blue iron group), each brightened on its own scale like a telescope filter, in a slice through the middle; gray: gas swept up from space.');
