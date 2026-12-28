@@ -349,6 +349,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
             <input type="range" id="nebT" min="0" max="1000" step="1" value="500" aria-label="Nebula age"><span class="mono" id="nebAge"></span>
             <a class="btn" id="nebPulsar" href="neutron-stars.html" title="Neutron Stars and Pulsars demo" hidden>Pulsars</a>
             <select id="sysFate" hidden aria-label="What the collapse does" title="Whether the collapse turns into an explosion; for stars this massive, models find both (Sukhbold et al. 2016)"><option value="sn">It explodes</option><option value="bh">The explosion fails</option></select>
+            <label id="bhDiskLbl" hidden title="These runs do not rotate, so no disk forms; this shows what a spinning star's infalling gas would make"><input type="checkbox" id="bhDisk"> Disk, as if the star spun</label>
             <label class="inline-toggle" id="neb3dLbl" hidden title="Turn the nebula in 3D: drag to turn, scroll or + and − to zoom, double click to reset"><input type="checkbox" id="tNeb3d" checked>3D</label>
             <select id="nebLook" hidden aria-label="Look"><option value="tel">Telescope colors</option><option value="eye">What the eye sees</option><optgroup label="Explore an element"><option value="el:h1">Hydrogen</option><option value="el:he4">Helium</option><option value="el:c12">Carbon</option><option value="el:n14">Nitrogen</option><option value="el:o16">Oxygen</option><option value="el:ne">Neon</option><option value="el:mg24">Magnesium</option><option value="el:si28">Silicon</option><option value="el:s_ca">Sulfur to calcium</option><option value="el:fe_grp">Iron group</option></optgroup></select>
             <select id="nebShape" hidden aria-label="Shape" title="The run is round; the other shapes are illustrative, after Hubble pictures"><option value="0">Round, as computed</option><option value="1">Ring, like the Ring Nebula</option><option value="2">Lobes, like the Butterfly Nebula</option></select>
@@ -4163,6 +4164,16 @@ void main(){
   }
   // baryon mass (g) that has fallen onto the center by time t (s)
   const cevAcc = (C, t) => { let m = C.Mfe; for (const q of C.z) if (q.tArr <= t) m = Math.max(m, q.m); return m; };
+  /* the star view's element colors, so the layers look the same as in the slice */
+  const elCol = (k) => { const T = sliceTokens(), i = ELS.findIndex((e) => e.key === k); return i >= 0 && T.el[i] ? T.el[i] : [200, 200, 200]; };
+  const EL_NAME = { h1: 'Hydrogen', he4: 'Helium', c12: 'Carbon', n14: 'Nitrogen', o16: 'Oxygen', ne: 'Neon', mg24: 'Magnesium', si28: 'Silicon', s_ca: 'Sulfur to calcium', fe_grp: 'Iron' };
+  // specks spread through the inner layers, to show the gas falling in (and later thrown out)
+  function coreSpecks(C) {
+    if (C.specks) return C.specks;
+    let sd = 99; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647), out = [];
+    for (let k = 0; k < 500; k++) { const i = Math.floor(rnd() ** 1.6 * (C.z.length - 1)); out.push({ i, f: rnd(), th: rnd() * 2 * Math.PI }); }
+    return (C.specks = out);
+  }
   function drawCore(dt, D, fails, t) {
     const cvs = $('nebC'), r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
     if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
@@ -4188,19 +4199,59 @@ void main(){
     let focus = !bounced ? ffR(C.Rfe, C.Mfe, t) * 2.5 : revived ? rShock * 1.6 : edge(Macc + 0.4 * MSUN_G) * 1.5;
     focus = clamp(focus || 0, 300e5, C.Rstar * 1.15);
     const home = Math.log10(focus);
-    if (!SYS.view || SYS.view.D !== D || SYS.view.kind !== 'core' + fails || reduced) SYS.view = { lv: home, tgt: home, D, kind: 'core' + fails };
+    /* first, a dive from the whole star down to its iron core (the clock waits), so there is no cut from the star view */
+    if (!SYS.view || SYS.view.D !== D || SYS.view.kind !== 'core' + fails) {
+      const fresh = !SYS.view || SYS.view.D !== D || !String(SYS.view.kind).startsWith('core');
+      SYS.view = { lv: fresh && !reduced ? Math.log10(C.Rstar * 1.15) : home, tgt: home, D, kind: 'core' + fails }; SYS.dive = fresh && !reduced && t < C.tB; SYS.diveT = 0;
+    }
     { const q = focus / 10 ** SYS.view.tgt; if (q > 1.05 || q < 0.4) SYS.view.tgt = home; }
     let easing = false;
-    { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
-    const Rv = 10 ** SYS.view.lv, r0 = 3e5, L0 = Math.log10(1 + Rv / r0), rho = (x) => (Rpx * Math.log10(1 + x / r0)) / L0, rhoMax = Math.hypot(w, h) / 2;
+    if (SYS.dive && S.playing) SYS.diveT += dt || 0;
+    /* the dive: hold on the star a moment while the cut opens, then fall in */
+    if (SYS.dive && SYS.diveT <= 0.9) easing = S.playing;
+    else if (SYS.dive) { const dd = SYS.view.tgt - SYS.view.lv, st = 1.2 * (dt || 0); if (Math.abs(dd) <= st || reduced) { SYS.view.lv = SYS.view.tgt; SYS.dive = false; } else SYS.view.lv += Math.sign(dd) * st * Math.min(1, 0.25 + Math.abs(dd)); easing = true; }
+    else { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    $('neb3dLbl').hidden = $('nebLook').hidden = $('nebShape').hidden = true;   /* the 3D cloud is for the gas afterward */
+    if (SYS.view.lv0 == null) SYS.view.lv0 = SYS.dive ? SYS.view.lv : SYS.view.lv + 9;
+    /* through the first part of the dive the scale turns from linear (as the 3D star is drawn) to log, and the cut opens
+       from a quarter of the star (as in 3D) to the whole slice */
+    const gone = SYS.view.lv0 - SYS.view.lv, beta = clamp(gone / 1.4, 0, 1), open = SYS.dive ? clamp((SYS.diveT - 0.35) / 2.4, 0, 1) * clamp(gone / 0.5, 0.25, 1) : 1;
+    const Rv = 10 ** SYS.view.lv, r0 = 3e5, L0 = Math.log10(1 + Rv / r0), rhoMax = Math.hypot(w, h) / 2;
+    const rho = (x) => beta * ((Rpx * Math.log10(1 + x / r0)) / L0) + (1 - beta) * ((x / Rv) * Rpx);
     c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, w, h);
+    // the star's surface, as the 3D star shows it: its color with convection cells and a darker limb
+    const rSurf = rho(pos[pos.length - 1].r);
+    if (rSurf > 1 && open < 1) {
+      const sc = bbColor(D.moments[D.N - 1].Teff).map((v) => Math.round(255 * v)), rr = Math.min(rSurf, rhoMax * 1.5);
+      const g = c.createRadialGradient(cx, cy, rr * 0.2, cx, cy, rr); g.addColorStop(0, `rgb(${sc[0]},${sc[1]},${sc[2]})`); g.addColorStop(0.85, `rgb(${Math.round(sc[0] * 0.85)},${Math.round(sc[1] * 0.8)},${Math.round(sc[2] * 0.75)})`); g.addColorStop(1, `rgb(${Math.round(sc[0] * 0.6)},${Math.round(sc[1] * 0.5)},${Math.round(sc[2] * 0.4)})`);
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
+      c.save(); c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.clip(); cellTexture(c, cx, cy, rr); c.restore();
+      const gl2 = c.createRadialGradient(cx, cy, rr, cx, cy, rr * 1.12); gl2.addColorStop(0, `rgba(${sc[0]},${sc[1]},${sc[2]},0.45)`); gl2.addColorStop(1, `rgba(${sc[0]},${sc[1]},${sc[2]},0)`); c.fillStyle = gl2; c.beginPath(); c.arc(cx, cy, rr * 1.12, 0, 7); c.fill();
+    }
+    // the cut: a wedge into the star, opening to the whole slice as the view dives in
+    c.save();
+    if (open < 1) { const a1 = -Math.PI / 2, a2 = a1 + Math.PI / 2 + open * 1.5 * Math.PI; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, rhoMax * 1.5, a1, a2); c.closePath(); c.clip(); }
     // the layers, outermost first, each a disk in its element's color (hot gas behind the shock brighter)
     for (let i = C.z.length - 1; i >= 0; i--) {
       const rr = rho(pos[i].r); if (!(rr > 0.4) || (rr > rhoMax && i < C.z.length - 1 && rho(pos[i + 1] ? pos[i + 1].r : 0) > rhoMax)) continue;
-      const col = C.z[i].col, k = pos[i].hot ? 0.85 : 0.5;
+      const col = elCol(C.z[i].k), k = pos[i].hot ? 1 : 0.72;
       c.fillStyle = `rgb(${Math.round(col[0] * k)},${Math.round(col[1] * k)},${Math.round(col[2] * k)})`;
-      c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.fill();
+      /* each layer edge ripples a little (convection mixes the boundaries), and each layer shades darker toward its top,
+         so the slice reads as nested shells of gas rather than flat rings */
+      /* shading and ripples go by element run (a run of zones with the same main element), not by zone */
+      const top = i === C.z.length - 1 || C.z[i + 1].k !== C.z[i].k; let j = i; while (j > 0 && C.z[j - 1].k === C.z[i].k) j--;
+      const R1 = Math.min(rr, rhoMax), ri = j > 0 ? rho(pos[j - 1].r) : 0, amp = top && R1 < rhoMax ? Math.min(0.03 * R1, 6 * p) : 0;
+      c.beginPath();
+      for (let a = 0; a <= 96; a++) { const th = (a / 96) * 2 * Math.PI, q = R1 + amp * (Math.sin(5 * th + i * 1.7) * 0.6 + Math.sin(11 * th + i * 2.9) * 0.4); a ? c.lineTo(cx + q * Math.cos(th), cy + q * Math.sin(th)) : c.moveTo(cx + q * Math.cos(th), cy + q * Math.sin(th)); }
+      c.closePath(); c.fill();
+      if (top && R1 > 3 && ri < R1) { const gs = c.createRadialGradient(cx, cy, Math.max(0, ri), cx, cy, R1 + amp); gs.addColorStop(0, 'rgba(255,255,255,0.10)'); gs.addColorStop(0.6, 'rgba(0,0,0,0)'); gs.addColorStop(1, 'rgba(0,0,0,0.32)'); c.fillStyle = gs; c.fill(); }
     }
+    swirlTexture(c, cx, cy, Math.min(rSurf, rhoMax * 1.5));
+    if (open < 1) { c.strokeStyle = 'rgba(255,240,220,0.6)'; c.lineWidth = 1.2 * p; c.beginPath(); c.moveTo(cx, cy - Math.min(rSurf, rhoMax * 1.5)); c.lineTo(cx, cy); const a2 = -Math.PI / 2 + Math.PI / 2 + open * 1.5 * Math.PI; c.lineTo(cx + Math.cos(a2) * Math.min(rSurf, rhoMax * 1.5), cy + Math.sin(a2) * Math.min(rSurf, rhoMax * 1.5)); c.stroke(); }
+    c.restore();
+    // specks: each moves with its layer, so the infall (and the push outward) can be seen
+    if (!reduced) { c.fillStyle = 'rgba(255,245,230,0.55)';
+      for (const q of coreSpecks(C)) { const a = pos[q.i], b = pos[q.i + 1] || a; const rr = rho(a.r + q.f * (b.r - a.r)); if (!(rr > 2) || rr > rhoMax) continue; c.fillRect(cx + rr * Math.cos(q.th) - 0.8 * p, cy + rr * Math.sin(q.th) - 0.8 * p, 1.6 * p, 1.6 * p); } }
     // empty space left by gas that has fallen in (inside the stalled shock)
     if (bounced && !revived) { const rr = rho(R_STALL); c.fillStyle = 'rgba(11,10,14,0.92)'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill(); }
     // neutrinos streaming out of the newborn neutron star
@@ -4209,10 +4260,16 @@ void main(){
     if (rShock > 0) { const rr = rho(rShock); c.strokeStyle = 'rgba(255,240,200,0.9)'; c.lineWidth = 2 * p; c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.stroke(); }
     // the center: neutron star (to scale), or black hole horizon
     const Mbh = isBH ? Macc - (NS_MB_MAX - NS_MG_MAX) * MSUN_G : 0, Rs = (2 * G_CGS * Mbh) / C_CGS ** 2;
-    if (bounced) {
-      const rr = Math.max(2.5 * p, rho(isBH ? Rs : NS.radius_km * 1e5));
-      c.fillStyle = isBH ? '#000' : '#cfe6ff'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
-      if (isBH) { c.strokeStyle = 'rgba(255,170,90,0.9)'; c.lineWidth = 1.5 * p; c.beginPath(); c.arc(cx, cy, rr + 1.5 * p, 0, 7); c.stroke(); }
+    $('bhDiskLbl').hidden = !isBH;
+    if (bounced) drawCompact(c, cx, cy, Math.max(2.5 * p, rho(isBH ? Rs : NS.radius_km * 1e5)), isBH, p, d, isBH && $('bhDisk').checked && !reduced);
+    // layer names, along a line to the right of the center
+    { c.font = `700 ${11 * p}px ${uiFont()}`; c.textBaseline = 'middle'; c.textAlign = 'center'; let lastX = -1e9;
+      const put = (x, y, txt, col) => { const tw = c.measureText(txt).width; if (x - tw / 2 < lastX + 6 * p || x + tw / 2 > w - 4 * p) return; c.fillStyle = 'rgba(12,9,6,0.72)'; c.fillRect(x - tw / 2 - 4 * p, y - 8 * p, tw + 8 * p, 16 * p); c.fillStyle = col; c.fillText(txt, x, y); lastX = x + tw / 2; };
+      const runs = []; for (let i = 0; i < C.z.length; i++) { if (!(pos[i].r > 0)) continue; const k = C.z[i].k, L = runs[runs.length - 1]; if (L && L.k === k) L.r1 = pos[i].r; else runs.push({ k, r0: i ? pos[i - 1].r : 0, r1: pos[i].r }); }
+      const y0 = cy + 0.18 * Rpx;
+      if (bounced) put(cx + Math.max(rho(isBH ? 0 : NS.radius_km * 1e5), 6 * p) + 34 * p, y0, isBH ? 'black hole' : 'neutron star', '#dbeaff');
+      for (const L of runs) { const a = rho(L.r0), b = Math.min(rho(L.r1), rhoMax); if (b - a < 18 * p || a > w / 2) continue; put(cx + (a + b) / 2, y0, EL_NAME[L.k] || L.k, '#f1ede7'); }
+      if (rShock > 0) { const rr = rho(rShock); if (rr < h / 2 - 10 * p) { c.textAlign = 'center'; const txt = revived ? 'shock' : 'stalled shock', tw = c.measureText(txt).width; c.fillStyle = 'rgba(12,9,6,0.72)'; c.fillRect(cx - tw / 2 - 4 * p, cy + rr + 4 * p, tw + 8 * p, 16 * p); c.fillStyle = '#fff1c8'; c.fillText(txt, cx, cy + rr + 12 * p); } }
     }
     // distance rings
     c.font = `600 ${10 * p}px ${monoFont()}`; c.textBaseline = 'bottom'; c.textAlign = 'center';
@@ -4224,7 +4281,8 @@ void main(){
     // notes
     const lines = [], vEdge = !bounced ? Math.sqrt(2 * G_CGS * C.Mfe * (1 / Math.max(ffR(C.Rfe, C.Mfe, t), 1) - 1 / C.Rfe)) : 0;
     const MnsB = fails ? Macc : C.MnsB;
-    if (!bounced) lines.push(['The iron core collapses', T.ink, 700], [`Its edge has fallen to ${grp(Math.round(ffR(C.Rfe, C.Mfe, t) / 1e5))} km and is falling at ${grp(Math.round(vEdge / 1e5))} km/s. With nothing left to burn, its pressure gives way and it falls in on itself; the layers outside follow, each later than the one below.`, T.muted]);
+    if (SYS.dive) lines.push(['Diving into the core', T.ink, 700], [`The iron core is ${grp(Math.round(2 * C.Rfe / 1e5))} km across, deep inside a star ${grp(Math.round(2 * C.Rstar / RSUN_CM))} R☉ across. Colors: the element each layer is mostly made of, as in the slice.`, T.muted]);
+    else if (!bounced) lines.push(['The iron core collapses', T.ink, 700], [`Its edge has fallen to ${grp(Math.round(ffR(C.Rfe, C.Mfe, t) / 1e5))} km and is falling at ${grp(Math.round(vEdge / 1e5))} km/s. With nothing left to burn, its pressure gives way and it falls in on itself; the layers outside follow, each later than the one below.`, T.muted]);
     else if (t < C.tB + 0.02) lines.push(['Bounce: the core reaches nuclear density and springs back', T.ink, 700], ['A newborn neutron star forms at the center; the rebound launches a shock wave into the gas still falling in.', T.muted]);
     else if (!fails && !revived) lines.push(['The shock stalls; neutrinos pour out of the newborn neutron star', T.ink, 700], [`It stops about ${R_STALL / 1e5} km out, held back by the gas raining onto it. Neutron star so far: ${sci(MnsB / MSUN_G, 3)} M☉ of baryons.`, T.muted]);
     else if (!fails) lines.push([t < C.tBo ? 'Neutrinos heat the gas behind the shock and it moves out: the explosion' : 'The shock breaks out of the surface', T.ink, 700],
@@ -4233,6 +4291,9 @@ void main(){
     else lines.push([t < C.tBH + 0.05 ? 'The neutron star collapses: a black hole forms' : 'The black hole swallows the rest of the star', T.ink, 700],
       [`Black hole: ${sci(Mbh / MSUN_G, 3)} M☉, horizon radius ${(Rs / 1e5).toPrecision(3)} km; ${sci((C.Mstar * MSUN_G - Macc) / MSUN_G, 3)} M☉ still falling in` + (Macc >= C.z[C.z.length - 1].m * 0.9999 ? ' (none: the whole star is in)' : ''), T.muted]);
     lines.push([`Time since the collapse began: ${fmtDur(t / YR_S)} · clock ×${+(10 ** (sysRate() * S.speed)).toPrecision(2)} each second`, T.pos]);
+    if (isBH && w < 560) lines.push(['Picture: shadow 2.6 times the horizon radius, photon ring, bent light' + ($('bhDisk').checked ? '; disk as if the star spun.' : '.'), T.muted]);
+    else if (isBH) lines.push(['Black hole as drawn: its shadow, 2.6 times the horizon radius (light that comes closer is captured), a bright photon ring at its edge, and the gas behind bent around it by the weak field lens formula (strong field images left out). Picture, not part of the slice.' + ($('bhDisk').checked ? ' The disk is what a spinning star would make; these runs do not rotate.' : ''), T.muted]);
+    else if (bounced) lines.push(['Neutron star as drawn: to scale, its surface glowing with heat from the collapse.', T.muted]);
     if (bounced && !isBH) lines.push([`Neutrinos carry off the neutron star's binding energy, ${sci(fails ? (Macc / MSUN_G - nsMg(Macc / MSUN_G)) * MSUN_G * C_CGS ** 2 : C.Ebind, 2)} erg, over about 10 s` + (fails ? '' : `; the explosion uses about 1/${Math.round(C.Ebind / SN_E)} of it`) + '.', T.muted]);
     if (easing) lines.push([SYS.view.tgt > SYS.view.lv ? 'View zooming out' : 'View zooming in', T.pos, 700]);
     drawNoteLines(c, lines, p, w);
@@ -4304,6 +4365,45 @@ void main(){
       out.push({ s, f, th: rnd() * 2 * Math.PI, col: SNR_COL.find((c) => c[0] === best)[1] });
     }
     return (D.snParts = out);
+  }
+  // the star's look in the collapse view: convection cells on the surface, mottled swirls on the cut faces
+  let cellTile = null, swirlTile = null;
+  function cellTexture(c, cx, cy, R) {
+    if (!cellTile) {
+      const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N);
+      let sd = 31; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647), P = []; for (let i = 0; i < 90; i++) P.push([rnd() * N, rnd() * N]);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        let d1 = 1e9, d2 = 1e9; for (const [px, py] of P) for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { const d = Math.hypot(x - px - ox, y - py - oy); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+        const e = clamp((d2 - d1) / 6, 0, 1), v = 255 * (0.62 + 0.38 * e) * (0.93 + 0.07 * (1 - d1 / 30)), o = 4 * (y * N + x);
+        im.data[o] = im.data[o + 1] = im.data[o + 2] = clamp(v, 0, 255); im.data[o + 3] = 255;
+      }
+      g.putImageData(im, 0, 0); cellTile = cv;
+    }
+    c.save(); c.globalCompositeOperation = 'multiply'; const S = R * 1.1, n = 2;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) c.drawImage(cellTile, cx - R + (i * 2 * R) / n, cy - R + (j * 2 * R) / n, (2 * R) / n + 1, (2 * R) / n + 1);
+    c.restore();
+  }
+  /* the cut faces: warped, ridged noise (seamless, so it tiles) for turbulent gas, as on the 3D star's cut faces */
+  function swirlTexture(c, cx, cy, R) {
+    if (!swirlTile) {
+      const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N);
+      const L = 64, gr = new Float32Array(L * L); let sd = 977; for (let i = 0; i < gr.length; i++) gr[i] = (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const at = (x, y, f) => { const X = x * f, Y = y * f, i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, s = (a, b) => gr[(((b % f) + f) % f) * L + (((a % f) + f) % f) + (f * 7) % 13];
+        const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v); return (s(i, j) * (1 - su) + s(i + 1, j) * su) * (1 - sv) + (s(i, j + 1) * (1 - su) + s(i + 1, j + 1) * su) * sv; };
+      const fb = (u, v) => 0.5 * at(u, v, 4) + 0.3 * at(u, v, 8) + 0.2 * at(u, v, 16);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const u = x / N, v = y / N, wu = u + 0.12 * fb(u + 0.37, v), wv = v + 0.12 * fb(u, v + 0.61);
+        const n = fb(wu, wv), r1 = 1 - Math.abs(2 * at(wu, wv, 8) - 1), r2 = 1 - Math.abs(2 * at(wu + 0.5, wv, 16) - 1);
+        const val = clamp(0.5 + 0.75 * n * n + 0.22 * r1 ** 6 + 0.12 * r2 ** 8 - 0.18 * (1 - r1) ** 2, 0, 1) * 255, o = 4 * (y * N + x);
+        im.data[o] = im.data[o + 1] = im.data[o + 2] = val; im.data[o + 3] = 255;
+      }
+      g.putImageData(im, 0, 0); swirlTile = cv;
+    }
+    const sz = 220;
+    c.save(); c.globalCompositeOperation = 'multiply';
+    const pat = c.createPattern(swirlTile, 'repeat'); if (pat.setTransform) pat.setTransform(new DOMMatrix().translate(cx, cy).scale(sz / 256));
+    c.fillStyle = pat; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+    c.restore(); flatTexture(c, cx, cy, R / 1.3);
   }
   // texture for the flat views: a tile of fractal noise laid over the gas (illustrative clumps and filaments)
   let texTile = null;
@@ -4479,6 +4579,7 @@ void main(){
     } else {
       const ph = SM.phase(t), vs = SM.vShock(t), ratio = SA.Msw / (SM.Mej * MSUN_G);
       lines.push([`Supernova remnant ${fmtDur(tau)} after the core collapsed`, T.ink, 700]);
+      if (t < 30 * coreEvent(D).tBo) lines.push(['The shock is out of the star: the view now follows the gas cloud, and its colors switch to what the gas is made of as a telescope sees it', T.pos]);
       lines.push([`Blast wave ${fmtLy(SA.Ro)} out, moving ${grp(Math.round(vs / 1e5))} km/s · ${ph === 'free' ? 'the gas coasts freely' : ph === 'sedov' ? 'slowing as it sweeps up gas (Sedov-Taylor stage)' : 'a cooling shell coasts on (radiative stage)'}`, T.muted]);
       lines.push([`Star's gas: ${sci(SM.Mej, 3)} M☉, ${SN_NI} M☉ of it iron made in the blast · gas swept up from space: ${SA.Msw / MSUN_G >= 1000 ? grp(Math.round(SA.Msw / MSUN_G / 100) * 100) : sci(SA.Msw / MSUN_G, 2)} M☉` + (ratio >= 1 ? `, ${grp(Math.round(ratio))} M☉ for each M☉ of the star's` : ''), T.muted]);
       lines.push([SYS.held ? 'Clock stopped' : SYS.drive ? `Clock after the collapse: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos]);
@@ -4524,12 +4625,12 @@ void main(){
     const D = S.D, T0 = nebT0(D);
     // past the end of the giant stage while playing: the nebula clock drives the moments
     const kind = sysKind(D), tEnd = sysEnd(D);
-    $('sysFate').hidden = kind !== 'sn';
+    $('sysFate').hidden = kind !== 'sn'; if (kind !== 'sn' || !String(SYS.view && SYS.view.kind).startsWith('core')) $('bhDiskLbl').hidden = true;
     { const can = kind !== 'none' && N3.ok !== false, on = can && $('tNeb3d').checked; $('neb3dLbl').hidden = !can; $('nebLook').hidden = $('nebShape').hidden = !on;
       $('nebGL').hidden = !on; $('nebLook').querySelector('option[value="eye"]').hidden = kind !== 'pn'; if (kind !== 'pn' && $('nebLook').value === 'eye') $('nebLook').value = 'tel'; }
     /* a collapse's clock starts 30 ms after the core starts to fall, a planetary nebula's a year after the giant stage */
     if (S.playing && !SYS.drive && !SYS.held && disp().age >= T0 && (kind !== 'pn' || disp().age < T0 + tEnd)) { SYS.drive = true; SYS.held = false; SYS.tau = Math.max(kind === 'pn' ? 1 : 0.03 / YR_S, disp().age - T0); }
-    if (SYS.drive && S.playing) {
+    if (SYS.drive && S.playing && !SYS.dive) {
       SYS.tau *= 10 ** (dt * sysRate() * S.speed); S.acc = 0;
       const t = T0 + SYS.tau, ms = D.moments; let j = S.idx;
       while (j < D.N - 1 && ms[j + 1].age <= t) j++;
@@ -4612,6 +4713,60 @@ void main(){
     }
     // scale bar in km
     { const x0 = 14 * p, y0 = h - 8 * p, lp = 5 * km; c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke(); c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('5 km', x0 + 4 * p, y0 - 6 * p); c.textBaseline = 'top'; }
+  }
+
+  /* the newborn neutron star or black hole, drawn as a body rather than a dot.
+     Black hole (nonrotating): photons with impact parameter b < (√27/2) r_s are captured, so the shadow has radius 2.598 r_s.
+     Light from behind is bent by the weak field point lens map β = θ − θE²/θ, with θE set to 1.5 times the shadow radius,
+     a picture choice; the strong field (higher order) images are left out apart from the photon ring at the shadow's edge. */
+  function drawCompact(c, cx, cy, rHor, isBH, p, d, disk) {
+    if (!isBH) {
+      const rr = rHor, g = c.createRadialGradient(cx, cy, rr * 0.6, cx, cy, rr * 4); g.addColorStop(0, 'rgba(190,220,255,0.55)'); g.addColorStop(1, 'rgba(190,220,255,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rr * 4, 0, 7); c.fill();
+      const s = c.createRadialGradient(cx - rr * 0.35, cy - rr * 0.35, rr * 0.05, cx, cy, rr); s.addColorStop(0, '#ffffff'); s.addColorStop(0.55, '#d6e8ff'); s.addColorStop(1, '#6f93c8');
+      c.fillStyle = s; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
+      if (rr > 8 * p) { c.save(); c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.clip(); c.globalAlpha = 0.7; cellTexture(c, cx, cy, rr); c.restore(); }
+      return;
+    }
+    const b = 2.598 * rHor, thE = 1.5 * b, RL = Math.min(5 * b, 240 * p);
+    // bend the light of the gas behind: resample the picture already drawn around the hole
+    if (b > 2 * p && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const X0 = Math.round((cx - RL) * d), Y0 = Math.round((cy - RL) * d), S = Math.round(2 * RL * d), W = c.canvas.width, H = c.canvas.height;
+      const x0 = Math.max(0, X0), y0 = Math.max(0, Y0), x1 = Math.min(W, X0 + S), y1 = Math.min(H, Y0 + S);
+      if (x1 > x0 && y1 > y0) {
+        const src = c.getImageData(x0, y0, x1 - x0, y1 - y0), out = c.createImageData(x1 - x0, y1 - y0), sw = x1 - x0, sh = y1 - y0, ccx = cx * d - x0, ccy = cy * d - y0, bD = b * d, eD = thE * d, RD = RL * d;
+        for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+          const dx = x - ccx, dy = y - ccy, th = Math.hypot(dx, dy), o = 4 * (y * sw + x);
+          if (th >= RD) { out.data[o] = src.data[o]; out.data[o + 1] = src.data[o + 1]; out.data[o + 2] = src.data[o + 2]; out.data[o + 3] = 255; continue; }
+          if (th < bD) { out.data[o + 3] = 255; continue; }
+          /* fade the lens to nothing at the edge of the patch, so it joins the picture without a seam */
+          const fade = Math.min(1, ((RD - th) / (0.35 * RD)) ** 2), beta = th - fade * (eD * eD) / th, k = beta / th;
+          const sx = Math.round(ccx + dx * k), sy = Math.round(ccy + dy * k);
+          const q = sx >= 0 && sy >= 0 && sx < sw && sy < sh ? 4 * (sy * sw + sx) : o;
+          out.data[o] = src.data[q]; out.data[o + 1] = src.data[q + 1]; out.data[o + 2] = src.data[q + 2]; out.data[o + 3] = 255;
+        }
+        c.putImageData(out, x0, y0);
+      }
+    }
+    if (disk) {
+      const R1 = 3 * rHor, R2 = Math.min(9 * rHor, 0.42 * c.canvas.width / d), tilt = 0.16;
+      const ring = (above) => { c.save(); c.beginPath(); if (above) c.rect(cx - R2 * 1.2, cy - R2 * 1.2, R2 * 2.4, R2 * 1.2); else c.rect(cx - R2 * 1.2, cy, R2 * 2.4, R2 * 1.2); c.clip();
+        const g = c.createRadialGradient(cx, cy, R1, cx, cy, R2); g.addColorStop(0, 'rgba(255,244,220,0.95)'); g.addColorStop(0.25, 'rgba(255,190,110,0.85)'); g.addColorStop(1, 'rgba(160,60,20,0)');
+        c.translate(cx, cy); c.scale(1, tilt); c.translate(-cx, -cy); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R2, 0, 7); c.arc(cx, cy, R1, 0, 7, true); c.fill('evenodd'); c.restore(); };
+      ring(true);
+      // the far side of the disk, its light bent up over the top of the shadow (and a thinner image under it)
+      for (const [sgn, wd, al] of [[-1, 0.55, 0.85], [1, 0.22, 0.5]]) { const g = c.createRadialGradient(cx, cy, b, cx, cy, b * (1 + wd)); g.addColorStop(0, `rgba(255,236,200,${al})`); g.addColorStop(1, 'rgba(255,150,70,0)');
+        c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, b * (1 + wd), b * (1 + wd), 0, sgn < 0 ? Math.PI : 0, sgn < 0 ? 2 * Math.PI : Math.PI); c.ellipse(cx, cy, b, b, 0, sgn < 0 ? 2 * Math.PI : Math.PI, sgn < 0 ? Math.PI : 0, true); c.fill(); }
+    }
+    // the shadow and the photon ring
+    c.fillStyle = '#000'; c.beginPath(); c.arc(cx, cy, b, 0, 7); c.fill();
+    const pr = c.createRadialGradient(cx, cy, b * 0.97, cx, cy, b * 1.12); pr.addColorStop(0, 'rgba(255,230,190,0)'); pr.addColorStop(0.3, 'rgba(255,236,205,0.95)'); pr.addColorStop(1, 'rgba(255,200,140,0)');
+    c.fillStyle = pr; c.beginPath(); c.arc(cx, cy, b * 1.12, 0, 7); c.arc(cx, cy, b * 0.97, 0, 7, true); c.fill('evenodd');
+    if (disk) { /* the near side of the disk passes in front of the shadow */ const R1 = 3 * rHor, R2 = Math.min(9 * rHor, 0.42 * c.canvas.width / d); c.save(); c.beginPath(); c.rect(cx - R2 * 1.2, cy, R2 * 2.4, R2 * 1.2); c.clip();
+      const g = c.createRadialGradient(cx, cy, R1, cx, cy, R2); g.addColorStop(0, 'rgba(255,248,230,1)'); g.addColorStop(0.25, 'rgba(255,196,120,0.9)'); g.addColorStop(1, 'rgba(160,60,20,0)');
+      c.translate(cx, cy); c.scale(1, 0.16); c.translate(-cx, -cy); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R2, 0, 7); c.arc(cx, cy, R1, 0, 7, true); c.fill('evenodd'); c.restore();
+      /* the side turning toward us is brighter (Doppler beaming) */ const dg = c.createLinearGradient(cx - R2, cy, cx + R2, cy); dg.addColorStop(0, 'rgba(255,255,255,0.35)'); dg.addColorStop(0.5, 'rgba(255,255,255,0)'); dg.addColorStop(1, 'rgba(0,0,0,0.35)');
+      c.save(); c.translate(cx, cy); c.scale(1, 0.16); c.translate(-cx, -cy); c.fillStyle = dg; c.beginPath(); c.arc(cx, cy, R2, 0, 7); c.arc(cx, cy, R1, 0, 7, true); c.fill('evenodd'); c.restore(); }
   }
 
   // ---------- the black hole a failed explosion would leave ----------
@@ -5082,7 +5237,7 @@ void main(){
     buildPresets(); buildNotes(); setMode(S.mode, true);
     $('scrub').max = D.N - 1; $('presetHint').textContent = D.presets.length ? 'Found in the data: each jumps to a moment and a view that shows it well.' : 'No notable moments found in this file.';
     renderLife();
-    nebOpen(false); $('nebBtn').hidden = nebKind(D) !== 'snr'; $('nebLbl').hidden = sysKind(D) == null; $('sysFate').hidden = true; SYS.held = false; SYS.drive = false; SYS.view = null;
+    nebOpen(false); $('nebBtn').hidden = nebKind(D) !== 'snr'; $('nebLbl').hidden = sysKind(D) == null; $('sysFate').hidden = true; $('bhDiskLbl').hidden = true; SYS.held = false; SYS.drive = false; SYS.view = null;
     statDirty = true; markAll();
   }
   $('nebBtn').addEventListener('click', () => nebOpen(!NEB.open));
@@ -5090,6 +5245,7 @@ void main(){
   $('tNeb').addEventListener('change', () => { SYS.drive = false; markAll(); });
   $('tNebLog').addEventListener('change', () => schedule());
   n3Events();
+  $('bhDisk').addEventListener('change', () => schedule());
   $('sysFate').addEventListener('change', () => {
     SYS.view = null; if (!sysOn()) return schedule();
     /* replay the end with the other outcome */
