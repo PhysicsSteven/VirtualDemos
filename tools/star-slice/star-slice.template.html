@@ -313,6 +313,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           <button type="button" data-dim="flat" aria-pressed="false">Flat</button>
         </div>
         <button type="button" class="btn" id="nebBtn" aria-pressed="false" hidden title="The gas this star gives back at the end of its life">Nebula</button>
+        <label class="inline-toggle" id="nebLbl" hidden title="When the star starts losing its outer layers, widen the view to show the gas leaving it, the nebula it forms and the planets"><input type="checkbox" id="tNeb">Nebula forms</label>
         <span class="count mono" id="count" aria-live="off"></span>
         <!-- the playback rate beside the age: saved moments per second at the chosen speed (student view calls, 2026-11-15) -->
         <span class="count prate" id="prate" title="Play steps through the saved MESA moments at this rate; steps where nothing visible changes go ten times faster"></span>
@@ -341,11 +342,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           <div class="nebbar"><b id="nebTitle">Nebula</b><button type="button" class="btn" id="nebPlay">Play</button>
             <input type="range" id="nebT" min="0" max="1000" step="1" value="500" aria-label="Nebula age"><span class="mono" id="nebAge"></span>
             <a class="btn" id="nebPulsar" href="neutron-stars.html" title="Neutron Stars and Pulsars demo" hidden>Pulsars</a>
+            <label class="inline-toggle" id="nebLogLbl" hidden><input type="checkbox" id="tNebLog" checked>Log distance</label>
             <button type="button" class="btn" id="nebClose">Back to the star</button></div>
         </div>
       </div>
       </div>
       <p class="viewline mono" id="viewline"></p>
+      <p class="hint" id="sysNote" hidden></p>
       <p class="hint" id="stageHint" style="margin-top:-6px">Hover or tap any layer to name it and probe it · Scroll or pinch to zoom · Double click to reset · Arrow keys step moments and zoom.</p>
 
       <section class="card" aria-label="Life of this star" id="lifeCard">
@@ -1926,6 +1929,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       if (S.acc >= 1) { S.acc = 0; if (S.idx >= S.D.N - 1) setPlaying(false); else setMoment(S.idx + 1, true); }
     }
     updateBlend();
+    { const sy = sysFrame(dt); if (sy) { if (chartsDirty) { drawCharts(); drawHR(); updatePanel(); chartsDirty = false; } if (S.playing || sy.easing) schedule(); return; } }
     if (view === '3d' && V3.ok) { frame3D(now, dt); return; }
     let growing = false;
     if (growOn()) { const mo = disp(); if (mo) { growing = growStep(mo.R, dt); if (growing || wasGrowing) statDirty = true; } }
@@ -3463,7 +3467,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     out.sort((p, q) => p.r0 - q.r0);
     // the rim: the hot star's fast wind sweeps the slow gas inside R_rim = V_RIM τ into a thin shell (mass and mix kept)
-    const Rr = NEB_VRIM * tau * YR_S, rim = { r0: 0.88 * Rr, r1: Rr, m: 0, x: {}, rim: true }, keep = [];
+    const Rr = Math.max(0, NEB_VRIM * tau * YR_S), rim = { r0: 0.88 * Rr, r1: Rr, m: 0, x: {}, rim: true }, keep = [];
     for (const s of out) {
       if (s.r0 >= Rr) { keep.push(s); continue; }
       const f = s.r1 <= Rr ? 1 : (Rr ** 3 - s.r0 ** 3) / (s.r1 ** 3 - s.r0 ** 3), dm = s.m * f;
@@ -3505,8 +3509,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const SNR_COL = [['h1', [255, 85, 70]], ['he4', [235, 200, 120]], ['c12', [200, 120, 255]], ['n14', [255, 140, 200]], ['o16', [90, 225, 130]], ['ne', [150, 230, 90]],
     ['mg24', [120, 210, 200]], ['si28', [255, 185, 70]], ['s_ca', [255, 150, 60]], ['fe_grp', [90, 150, 255]]];
   let nebView = null;   // { lv, tgt } log10 of the view radius (cm), stepping like Grow and shrink
-  function nebProfile(D, tau, Rv) {
-    const N = 300, bmax = Rv * 1.5, prof = new Array(N);
+  function nebProfile(D, tau, Rv, bs) {
+    const N = bs ? bs.length : 300, bmax = Rv * 1.5, prof = new Array(N);
     const ns = D.explode ? { sh: nebShells(D, tau), st: null } : nebState(D, tau);
     const sh = ns.sh;
     // split a partly ionized shell at the front
@@ -3521,7 +3525,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     const Rion = ns.Rion;
     for (let k = 0; k < N; k++) {
-      const b = (k / (N - 1)) * bmax, p = { ion: 0, oiii: 0, neu: 0, col: [0, 0, 0], mass: 0 };
+      const b = bs ? bs[k] : (k / (N - 1)) * bmax, p = { ion: 0, oiii: 0, neu: 0, col: [0, 0, 0], mass: 0 };
       for (const q of parts) {
         const L = chord(q, b); if (!(L > 0)) continue;
         if (D.explode) {
@@ -3692,6 +3696,201 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     });
   }
 
+  // ---------- Nebula forms: the star's life on one clock, widening to the gas it gives back and its planets ----------
+  // (Steve 2026-12-28) With the box checked, the star plays as usual until it has lost 2 % of what it will lose; from then
+  // until 100,000 years after the giant stage the view is this wide one. Before the end of the giant stage the clock is the
+  // run's saved moments; after it, a clock of its own (a quarter of a decade per second at 1×) drives the moments.
+  // Planet orbits: semimajor axes (AU) from Standish, JPL Keplerian elements for 1800 to 2050 (as in The Solar System to Scale).
+  const SYS_PLANETS = [['Mercury', 0.38709927], ['Venus', 0.72333566], ['Earth', 1.00000261], ['Mars', 1.52371034],
+    ['Jupiter', 5.20288700], ['Saturn', 9.53667594], ['Uranus', 19.18916464], ['Neptune', 30.06992276]];
+  const AU_CM = 1.495978707e13, SYS_END = 1e5;   /* years after the giant stage when the wide view hands back to the star */
+  const sysChecked = () => $('tNeb').checked && S.D && nebKind(S.D) === 'pn';
+  function sysStart(D) {
+    if (D.sysStart != null) return D.sysStart;
+    const ms = D.moments, i0 = D.ageMonoFrom, lost = ms[i0].M - ms[D.N - 1].M; let a = ms[D.N - 1].age;
+    for (let i = i0; i < D.N; i++) if (ms[i0].M - ms[i].M >= 0.02 * lost) { a = ms[Math.max(i0, i - 1)].age; break; }
+    return (D.sysStart = a);
+  }
+  // the age the wide view shows: the nebula clock while it drives, else the moment on screen
+  const sysAge = () => (SYS.drive ? nebT0(S.D) + SYS.tau : disp().age);
+  function sysOn() {
+    if (!sysChecked() || (NEB.open && NEB.kind === 'ns')) return false;
+    const D = S.D, a = sysAge();
+    return isNum(a) && a >= sysStart(D) && a <= nebT0(D) + SYS_END && S.idx >= D.ageMonoFrom;
+  }
+  const SYS = { drive: false, tau: 0, view: null, parts: null };
+  // where each planet ends up: its orbit widens as a ∝ 1/M (slow mass loss keeps a·M fixed), and it is swallowed at the
+  // first saved moment when the star's radius reaches the orbit
+  function sysPlanets(D) {
+    if (D.sysPl) return D.sysPl;
+    const ms = D.moments, M0 = ms[D.ageMonoFrom].M;
+    return (D.sysPl = SYS_PLANETS.map(([nm, a0]) => {
+      let eat = null;
+      for (let i = D.ageMonoFrom; i < D.N; i++) if (ms[i].R / AU_RSUN >= a0 * M0 / ms[i].M) { eat = ms[i].age; break; }
+      return { nm, a0, eat };
+    }));
+  }
+  // tracer specks: each leaves the star at an age drawn from the run's mass loss (more where more gas left) and coasts
+  function sysParts(D) {
+    if (D.sysParts) return D.sysParts;
+    const ms = D.moments, cum = [0], ages = [ms[D.ageMonoFrom].age];
+    for (let i = D.ageMonoFrom + 1; i < D.N; i++) { cum.push(cum[cum.length - 1] + Math.max(0, ms[i - 1].M - ms[i].M)); ages.push(ms[i].age); }
+    const tot = cum[cum.length - 1] || 1, out = [];
+    let seed = 12345; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 700; k++) {
+      const u = rnd() * tot; let j = 1; while (j < cum.length - 1 && cum[j] < u) j++;
+      const f = cum[j] > cum[j - 1] ? (u - cum[j - 1]) / (cum[j] - cum[j - 1]) : 1;
+      out.push({ a: ages[j - 1] + f * (ages[j] - ages[j - 1]), th: rnd() * 2 * Math.PI, h: rnd() });
+    }
+    return (D.sysParts = out);
+  }
+  function drawSystem(dt) {
+    const D = S.D, cvs = $('nebC'); if (!D || !cvs) return false;
+    const r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
+    if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
+    const c = cvs.getContext('2d'), T0 = nebT0(D), age = sysAge(), tau = age - T0, T = sliceTokens(), p = ps();
+    const st = SYS.drive ? starAt(D, age) : (() => { const mo = disp(); return { R: mo.R, Teff: mo.Teff, L: mo.L, M: mo.M }; })();
+    const ns = nebState(D, tau), sh = ns.sh, logOn = $('tNebLog').checked;
+    const Rs = st.R * RSUN_CM, totM = sh.reduce((a, q) => a + q.m, 0);
+    // view radius: the star and most of the gas (95 % of the mass lost so far), stepping like Grow and shrink
+    let fit = Rs * 1.6;
+    { let cm = 0; for (const q of sh.slice().sort((x, y) => x.r1 - y.r1)) { cm += q.m; fit = Math.max(fit, q.r1 * 1.1); if (cm >= 0.95 * totM) break; } }
+    if (logOn) fit = Math.max(fit, 40 * AU_CM);
+    const home = Math.log10(fit);
+    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || reduced) SYS.view = { lv: home, tgt: home, D, log: logOn };
+    { const q = fit / 10 ** SYS.view.tgt; if (q > 1.02 || q < (logOn ? 0.1 : 0.45)) SYS.view.tgt = home; }
+    let easing = false;
+    { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    const Rv = 10 ** SYS.view.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46;
+    // screen radius of a true radius (cm): linear, or log10(1 + r/r0) so the star, the planets and the nebula share a view
+    const r0 = Math.max(Rs * 0.6, 0.15 * AU_CM), L0 = Math.log10(1 + Rv / r0);
+    const rho = logOn ? (x) => (Rpx * Math.log10(1 + x / r0)) / L0 : (x) => (x / Rv) * Rpx;
+    const unrho = logOn ? (y) => r0 * (10 ** ((y / Rpx) * L0) - 1) : (y) => (y / Rpx) * Rv;
+    const rhoMax = Math.hypot(w, h) / 2 + 2, N = 260, bs = []; for (let k = 0; k < N; k++) bs.push(unrho((k / (N - 1)) * rhoMax));
+    const { prof } = nebProfile(D, tau, Rv, bs), ref = nebRef(D);
+    let nMax = 1e-300; for (const q of prof) nMax = Math.max(nMax, q.neu);
+    const sc = 2, iw = Math.ceil((w * d) / sc), ih = Math.ceil((h * d) / sc), img = c.createImageData(iw, ih), px = img.data;
+    const stretch = (x) => Math.asinh(x * 10) / Math.asinh(10);
+    for (let y = 0; y < ih; y++) for (let x = 0; x < iw; x++) {
+      const yy = Math.hypot((x * sc) / d - cx, (y * sc) / d - cy), f = (yy / rhoMax) * (N - 1);
+      let R = 0, G = 0, B = 0;
+      if (f < N - 1) {
+        const k = Math.floor(f), u = f - k, P = prof[k], Q = prof[k + 1];
+        const I = (1 - u) * P.ion + u * Q.ion, O = (1 - u) * P.oiii + u * Q.oiii, Nn = (1 - u) * P.neu + u * Q.neu;
+        if (I > 0) { const br = stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
+        /* cool gas and dust: drawn by its column, scaled to this frame's densest line of sight, so it can be seen */
+        if (Nn > 0) { const n2 = Math.sqrt(Nn / nMax) * 0.55; R += 200 * n2; G += 120 * n2; B += 70 * n2; }
+      }
+      const o = (y * iw + x) * 4; px[o] = Math.min(255, R + 6); px[o + 1] = Math.min(255, G + 7); px[o + 2] = Math.min(255, B + 12); px[o + 3] = 255;
+    }
+    const tmp = nebC2 || (nebC2 = document.createElement('canvas')); tmp.width = iw; tmp.height = ih; tmp.getContext('2d').putImageData(img, 0, 0);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(tmp, 0, 0, cvs.width, cvs.height);
+    c.setTransform(d, 0, 0, d, 0, 0);
+    // distance rings (log view) or a scale bar (linear view)
+    c.font = `600 ${10 * p}px ${monoFont()}`; c.textBaseline = 'bottom';
+    if (logOn) {
+      for (const [x, lab] of [[1, '1 AU'], [10, '10 AU'], [100, '100 AU'], [1000, '1,000 AU'], [1e4, '10,000 AU'], [63241.077, '1 ly']]) {
+        const rr = rho(x * AU_CM); if (rr < 14 * p || rr > rhoMax) continue;
+        c.strokeStyle = 'rgba(226,214,199,0.16)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.stroke();
+        c.fillStyle = 'rgba(226,214,199,0.55)'; c.textAlign = 'center'; c.fillText(lab, cx, cy - rr - 2 * p);
+      }
+    } else {
+      let len = niceStep(Rv * 0.4 / AU_CM) * AU_CM; while (rho(len) > 150 * p) len /= 2;
+      const x0 = 14 * p, y0 = h - 22 * p, lp = rho(len);
+      c.strokeStyle = T.ink; c.lineWidth = 1.6 * p; c.beginPath(); c.moveTo(x0, y0 - 4 * p); c.lineTo(x0, y0); c.lineTo(x0 + lp, y0); c.lineTo(x0 + lp, y0 - 4 * p); c.stroke();
+      c.font = `600 ${11 * p}px ${monoFont()}`; c.fillStyle = T.ink; c.textAlign = 'left'; c.fillText(fmtLy(len), x0, y0 - 6 * p);
+    }
+    // specks of gas leaving the star and coasting out (the swept rim holds the ones it has caught)
+    {
+      const Rr = Math.max(0, NEB_VRIM * tau * YR_S), hot = ns.Q > 1e44;
+      c.fillStyle = hot ? 'rgba(255,170,160,0.55)' : 'rgba(255,205,150,0.6)';
+      for (const q of sysParts(D)) {
+        if (!(age > q.a)) continue;
+        let rr = Rs + NEB_V * (age - q.a) * YR_S;
+        if (rr < Rr) rr = Rr * (0.88 + 0.12 * q.h);
+        const y = rho(rr); if (y > rhoMax) continue;
+        c.fillRect(cx + y * Math.cos(q.th) - 0.8 * p, cy + y * Math.sin(q.th) - 0.8 * p, 1.6 * p, 1.6 * p);
+      }
+    }
+    // planets: orbits now (widened by the mass the star has lost), or where they were swallowed
+    const pl = sysPlanets(D), M0 = D.moments[D.ageMonoFrom].M, sun = Math.abs(M0 - 1) < 0.05;
+    c.font = `600 ${10.5 * p}px ${uiFont()}`; c.textBaseline = 'middle'; c.textAlign = 'left';
+    /* planets sit on one ray to the lower right, labels stacked below it where there is room */
+    const th = 0.55, ux = Math.cos(th), uy = Math.sin(th);
+    const legend = [];
+    pl.forEach((q) => {
+      const aNow = q.a0 * M0 / st.M, gone = q.eat != null && age >= q.eat, rr = rho(aNow * AU_CM), earth = q.nm === 'Earth';
+      legend.push([gone ? `${q.nm}: swallowed` : `${q.nm} ${aNow.toPrecision(3)} AU`, gone, earth]);
+      if (rr < 3 * p || rr > rhoMax) return;
+      c.strokeStyle = gone ? 'rgba(226,214,199,0.22)' : earth ? 'rgba(120,230,190,0.75)' : 'rgba(150,200,255,0.4)'; c.setLineDash(gone ? [2, 4] : []); c.lineWidth = earth ? 1.5 : 1;
+      c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.stroke(); c.setLineDash([]);
+      const x = cx + rr * ux, y = cy + rr * uy;
+      if (!gone) { c.fillStyle = earth ? '#8ff0c8' : '#bfe0ff'; c.beginPath(); c.arc(x, y, 2.6 * p, 0, 7); c.fill(); }
+      if (earth) { c.fillStyle = '#8ff0c8'; c.fillText(gone ? 'Earth: swallowed' : 'Earth', x + 7 * p, y + 1 * p); }
+    });
+    /* the list of planets, lower right */
+    { c.font = `600 ${10.5 * p}px ${uiFont()}`; c.textAlign = 'right'; let yy = h - 12 * p - (legend.length - 1) * 14 * p;
+      const head = sun ? "The Sun's planets" : 'Example planets'; c.fillStyle = T.ink; c.fillText(head, w - 12 * p, yy - 16 * p);
+      for (const [t, gone, earth] of legend) { c.fillStyle = earth ? '#8ff0c8' : gone ? T.muted : '#dbeaff'; c.fillText(t, w - 12 * p, yy); yy += 14 * p; } c.textAlign = 'left'; }
+    // the star, at its true radius on this scale (at least a dot)
+    {
+      const col = bbColor(st.Teff).map((v) => Math.round(255 * v)), rr = Math.max(2.2 * p, rho(Rs));
+      const g = c.createRadialGradient(cx, cy, rr * 0.6, cx, cy, rr + 8 * p); g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0.9)`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rr + 8 * p, 0, 7); c.fill();
+      c.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
+    }
+    // notes
+    const lost = D.moments[D.ageMonoFrom].M - st.M, inst = gasOf(D).some((g) => g.inst);
+    const lines = [[tau < 0 ? 'The star loses its outer layers' : `Planetary nebula ${fmtDur(tau)} after the giant stage`, T.ink, 700],
+      [`Star: R ${fmtRsun(st.R)} · T_eff ${grp(st.Teff)} K · ${sci(st.M, 3)} M☉ left · gas lost so far ${sci(lost, 3)} M☉`, T.muted],
+      [SYS.drive ? `Clock after the giant stage: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos],
+      [ns.Mion >= 0.98 * totM && totM > 0 ? 'All the gas glows (red: hydrogen; green blue: oxygen), lit by the hot star\'s ultraviolet light'
+        : ns.Mion > 1e-3 * totM ? `Glowing gas (red), lit by the star's ultraviolet light: ${sci(100 * ns.Mion / totM, 2)}% of the gas so far; the rest is cool gas and dust (brown, brightened so you can see it)`
+        : 'Cool gas and dust: dark in visible light, brightened here so you can see it', T.muted]];
+    { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
+      if (el.dataset.t !== txt) { el.dataset.t = txt; el.textContent = txt; } el.hidden = false; }
+    if (easing) lines.push([SYS.view.tgt > SYS.view.lv ? 'View zooming out to follow the gas' : 'View zooming in', T.pos, 700]);
+    let y = 10 * p; c.textAlign = 'left'; c.textBaseline = 'top';
+    for (const [txt0, col, wt] of lines) {
+      c.font = `${wt || 600} ${(wt ? 13 : 11.5) * p}px ${uiFont()}`;
+      const fs = (wt ? 13 : 11.5) * p, maxW = Math.min(w - 30 * p, 700 * p);
+      const txt = typeof VDI18N === 'object' ? VDI18N.t(txt0) : txt0;
+      const rows = []; let row = '';
+      for (const wd of txt.split(' ')) { const tr2 = row ? row + ' ' + wd : wd; if (row && c.measureText(tr2).width > maxW) { rows.push(row); row = wd; } else row = tr2; }
+      rows.push(row);
+      const draw = () => { for (const rw of rows) { const tw = c.measureText(rw).width; c.fillStyle = 'rgba(12,9,6,0.78)'; c.fillRect(8 * p, y - 3 * p, tw + 10 * p, fs + 6 * p); c.fillStyle = col; c.fillText(rw, 13 * p, y); y += fs + 5 * p; } };
+      if (typeof VDI18N === 'object' && VDI18N.raw) VDI18N.raw(draw); else draw();
+      y += 3 * p;
+    }
+    $('nebAge').textContent = fmtDur(age);
+    return easing;
+  }
+  // called from frame(): shows or hides the wide view, drives the clock after the giant stage, draws; true when it drew
+  function sysFrame(dt) {
+    const on = sysOn(), wrap = $('nebWrap');
+    if (!on) {
+      if (NEB.kind === 'sys') { NEB.kind = null; NEB.open = false; wrap.hidden = true; $('sysNote').hidden = true; }
+      SYS.drive = false;
+      return false;
+    }
+    if (NEB.kind !== 'sys') {
+      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false;
+      $('nebTitle').textContent = 'Star and its gas'; $('nebT').hidden = $('nebPlay').hidden = true; $('nebAge').hidden = false;
+      $('nebPulsar').hidden = true; $('nebLogLbl').hidden = false;
+    }
+    const D = S.D, T0 = nebT0(D);
+    // past the end of the giant stage while playing: the nebula clock drives the moments
+    if (S.playing && !SYS.drive && disp().age >= T0) { SYS.drive = true; SYS.tau = Math.max(1, disp().age - T0); }
+    if (SYS.drive && S.playing) {
+      SYS.tau *= 10 ** (dt * 0.25 * S.speed); S.acc = 0;
+      const t = T0 + SYS.tau, ms = D.moments; let j = S.idx;
+      while (j < D.N - 1 && ms[j + 1].age <= t) j++;
+      if (j !== S.idx) setMoment(j, true);
+      if (SYS.tau >= SYS_END) { SYS.drive = false; setMoment(Math.min(D.N - 1, j + 1), true); }
+    }
+    return { easing: drawSystem(dt) };
+  }
+
   // ---------- the neutron star the explosion leaves ----------
   // Solved from the Tolman-Oppenheimer-Volkoff equations by tools/star-slice/neutron_star.py --mb 1.5156 (the baryon mass
   // the explosion run cut out at the center): SLy equation of state in the piecewise polytrope form of Read et al. 2009
@@ -3822,8 +4021,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const nk = nebKind(D);
     if (nk) {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
-      b.innerHTML = (nk === 'snr' ? 'Supernova remnant' : 'Planetary nebula') + '<small>see the gas it gives back</small>';
-      b.addEventListener('click', () => { nebOpen(true); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      b.innerHTML = (nk === 'snr' ? 'Supernova remnant' : 'Planetary nebula') + (nk === 'pn' ? '<small>watch it form</small>' : '<small>see the gas it gives back</small>');
+      b.addEventListener('click', () => {
+        if (nk === 'pn') { $('tNeb').checked = true; const t = sysStart(D); let j = D.ageMonoFrom; while (j < D.N - 1 && D.moments[j + 1].age <= t) j++; setMoment(j); setPlaying(true); }
+        else nebOpen(true);
+        $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
       li.appendChild(b); box.appendChild(li);
     }
     if (D.explode) {
@@ -3987,7 +4190,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     S.idx = i;
     const mo = cur();
     if (!S.hold) S.zoomDec = clamp(S.zoomDec, 0, zoomMax(mo));
-    if (!fromPlay) S.preset = -1;
+    if (!fromPlay) { S.preset = -1; SYS.drive = false; }
     markAll();
   }
   function setMode(m, quiet) {
@@ -4160,17 +4363,19 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     buildPresets(); buildNotes(); setMode(S.mode, true);
     $('scrub').max = D.N - 1; $('presetHint').textContent = D.presets.length ? 'Found in the data: each jumps to a moment and a view that shows it well.' : 'No notable moments found in this file.';
     renderLife();
-    nebOpen(false); $('nebBtn').hidden = !nebKind(D);
+    nebOpen(false); $('nebBtn').hidden = nebKind(D) !== 'snr'; $('nebLbl').hidden = nebKind(D) !== 'pn'; SYS.drive = false; SYS.view = null;
     statDirty = true; markAll();
   }
   $('nebBtn').addEventListener('click', () => nebOpen(!NEB.open));
-  $('nebClose').addEventListener('click', () => nebOpen(false));
+  $('nebClose').addEventListener('click', () => { if (NEB.kind === 'sys') { $('tNeb').checked = false; SYS.drive = false; schedule(); } else nebOpen(false); });
+  $('tNeb').addEventListener('change', () => { SYS.drive = false; markAll(); });
+  $('tNebLog').addEventListener('change', () => schedule());
   $('nebPlay').addEventListener('click', () => {
     const [a, b] = NEB_RANGE[NEB.kind]; if (!NEB.playing && NEB.tau >= b * 0.999) NEB.tau = a;
     NEB.playing = !NEB.playing; $('nebPlay').textContent = NEB.playing ? 'Pause' : 'Play'; NEB.lastT = 0; nebLoop();
   });
   $('nebT').addEventListener('input', (e) => { const [a, b] = NEB_RANGE[NEB.kind]; NEB.tau = a * (b / a) ** (+e.target.value / 1000); nebLoop(); });
-  new ResizeObserver(() => { if (NEB.open) { if (NEB.kind === 'ns') drawNS(); else nebLoop(); } }).observe($('nebWrap'));
+  new ResizeObserver(() => { if (NEB.open) { if (NEB.kind === 'ns') drawNS(); else if (NEB.kind === 'sys') schedule(); else nebLoop(); } }).observe($('nebWrap'));
 
   $('loadBtn').addEventListener('click', () => $('fileIn').click());
   $('fileIn').addEventListener('change', (e) => {
@@ -4474,7 +4679,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   else $('msg').textContent = 'No datasets are embedded in this page. Use Load MESA file to open a .json.gz from extract_profiles.py.';
   /* for the break-it test (tools/breakit/star-slice.cjs) */
-  window.__ss = { S, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, nebFitR, get view() { return view; } };
+  window.__ss = { S, SYS, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, nebFitR, get view() { return view; } };
   /* what the picture shows now, for a screen reader (VD.describe): the star at the saved moment on show, from the run's own numbers; the 3D view is described when it is created */
   function srPic() {
     const D = S.D, mo = cur();
