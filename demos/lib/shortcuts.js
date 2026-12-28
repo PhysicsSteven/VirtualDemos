@@ -16,6 +16,9 @@ window.VD_SHORTCUTS = {
     [", .", "Turn the 3D view", "on the picture"]
   ],
   "active-galaxies": [],
+  "solar-system-scale": [
+    ["Space", "Play or pause", "on the picture"]
+  ],
   "ellipse": [
     ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the picture"],
     ["N", "Label it yourself: pick the next name", "on the picture"],

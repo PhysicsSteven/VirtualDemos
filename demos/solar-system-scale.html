@@ -1,0 +1,435 @@
+<!doctype html>
+<!-- © 2026 Steven Anderson. All rights reserved. Not licensed for copying or reuse; terms at https://physicssteven.github.io/VirtualDemos/LICENSE.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="lib/theme.js"></script>
+<link rel="stylesheet" href="lib/vd.css">
+<script src="lib/vd.js"></script>
+<script src="lib/vdpanel.js"></script>
+<script src="lib/vd3.js"></script>
+<script src="lib/constants.js"></script>
+<title>The Solar System to Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* only what this demo needs beyond demos/lib/vd.css: the space picture, its strip and the Set up card's place */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(520px, 1fr); min-height: 640px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #05070c; }
+.stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--canvas); }
+.scene { position: relative; min-height: 0; background: #05070c; }
+.scene canvas { display: block; width: 100%; height: 100%; outline: none; }
+#viewBox { display: flex; flex-direction: column; gap: 7px; }
+#viewBox select { width: 100%; }
+.status { font-size: 0.86rem; color: var(--muted); margin: 0; min-height: 1.3em; }
+@media (max-width: 820px) { .stage { grid-template-rows: auto auto; min-height: 0; } .scene { height: 460px; } }
+</style>
+<link rel="stylesheet" id="vd-paper" href="lib/paper.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div>
+      <h1>The Solar System to Scale</h1>
+      <p>The Sun, the eight planets and Pluto on their real orbits, with the asteroid belt, Jupiter's Trojans and the Kuiper belt, all at their true distances and moving at their true speeds. Turn the view to see how flat it all is, and switch to true sizes to see how empty it is.</p>
+    </div>
+    <div class="bar-right">
+      <div class="units mono">AU</div>
+      <button type="button" class="proj" id="proj" aria-pressed="false">Projector</button>
+    </div>
+  </header>
+
+  <main class="bench">
+    <div class="stage" id="stage">
+      <div class="stage-ctl">
+        <button type="button" class="btn attn" id="go">Play</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+        <select id="speed" aria-label="Speed">
+          <option value="1">1 day a second</option>
+          <option value="7">1 week a second</option>
+          <option value="30.4375">1 month a second</option>
+          <option value="91.3125">3 months a second</option>
+          <option value="365.25">1 year a second</option>
+          <option value="3652.5">10 years a second</option>
+          <option value="36525">100 years a second</option>
+        </select>
+        <span class="status mono" id="clock"></span>
+      </div>
+      <div class="scene" id="scene">
+        <canvas id="can" tabindex="0" role="img" aria-label="The solar system in 3D: the Sun, the planets on their orbits, the asteroid belt and the Kuiper belt. Drag to turn the view, scroll to zoom."></canvas>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <section>
+        <h2>Setups</h2>
+        <div class="chips" id="presets">
+          <button type="button" data-p="whole" aria-pressed="true">The whole solar system</button>
+          <button type="button" data-p="edge" aria-pressed="false">Edge on: nearly flat</button>
+          <button type="button" data-p="inner" aria-pressed="false">Inner planets and the asteroid belt</button>
+          <button type="button" data-p="outer" aria-pressed="false">Outer planets</button>
+          <button type="button" data-p="kuiper" aria-pressed="false">Kuiper belt and Pluto</button>
+          <button type="button" data-p="trojans" aria-pressed="false">Trojans and Hildas, turning with Jupiter</button>
+          <button type="button" data-p="plutinos" aria-pressed="false">Plutinos, turning with Neptune</button>
+          <button type="button" data-p="empty" aria-pressed="false">True sizes: mostly empty space</button>
+          <button type="button" data-p="earth" aria-pressed="false">Earth at true size</button>
+        </div>
+        <details class="more" open><summary>About this setup</summary><p class="hint" id="presetHint"></p></details>
+      </section>
+      <section id="viewBox">
+        <h2>View</h2>
+        <div class="seg" id="sizeSeg" role="group" aria-label="Planet sizes"><button type="button" data-size="big" aria-pressed="true">Enlarged sizes</button><button type="button" data-size="true" aria-pressed="false">True sizes</button></div>
+        <div><label for="follow">Center on</label>
+          <select id="follow"><option value="sun">Sun</option><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option><option value="pluto">Pluto</option></select></div>
+        <div><label for="frame">Turn with</label>
+          <select id="frame"><option value="none">Nothing: the stars stay fixed</option><option value="jupiter">Jupiter (Trojans and Hildas stand still)</option><option value="neptune">Neptune (plutinos stand still)</option></select></div>
+        <label class="check"><input type="checkbox" id="cOrbits" checked><span>Orbits</span></label>
+        <label class="check"><input type="checkbox" id="cNames" checked><span>Names</span></label>
+        <label class="check"><input type="checkbox" id="cRings" checked><span>Distance rings in the plane</span></label>
+        <label class="check"><input type="checkbox" id="cBelt" checked><span>Asteroid belt</span></label>
+        <label class="check"><input type="checkbox" id="cTro" checked><span>Trojans and Hildas</span></label>
+        <label class="check"><input type="checkbox" id="cKuiper" checked><span>Kuiper belt</span></label>
+      </section>
+      <section>
+        <h2>Readouts</h2>
+        <dl class="readout" id="out"></dl>
+        <p class="hint">Drag to turn the view, scroll or pinch to zoom, double click to go back. Fullscreen (F) for lecture.</p>
+      </section>
+      <section>
+        <details class="fold"><summary>Lab</summary><div class="foldbody">
+        <details class="more"><summary>The planets</summary><div id="table"></div></details>
+        <details class="more"><summary>The model and its sources</summary>
+        <p class="hint">Planets and Pluto: each on Kepler's ellipse from JPL's approximate Keplerian elements (E. M. Standish, Table 1, valid 1800 to 2050; later dates carry the same rates on), in the ecliptic of J2000. The view opens on today's date. Positions are good to a fraction of a degree, far better than the picture can show. Earth is the Earth–Moon barycenter.</p>
+        <p class="hint">Sizes: equatorial radii from the NASA planetary fact sheets, the Sun's from IAU 2015. "True sizes" draws every body at its real size on the same scale as the distances (anything under one pixel still gets a one pixel dot so you can find it). "Enlarged sizes" draws them big enough to see; the distances stay to scale either way. Saturn's ring (C ring to A ring, 1.24 to 2.27 Saturn radii) is tilted as Saturn's pole points.</p>
+        <p class="hint">The belts are simulated samples, not catalog objects: their bodies are drawn at random to match the real spread of distances, eccentricities and tilts. Main belt 3,000 bodies from 2.1 to 3.25 AU with the Kirkwood gaps at Jupiter's 3:1, 5:2, 7:3 and 2:1 resonances (2.50, 2.82, 2.96, 3.28 AU), tilts of typically 7°. Hildas at 3.97 AU in the 3:2 resonance (each meets Jupiter only near its perihelion, which makes their triangle). Trojans on Jupiter's orbit 60° ahead and behind; their slow swing about those points (about 150 years) is left out. Kuiper belt: the thin cold classical belt (42 to 47 AU, tilts about 2°), the puffed up hot classical belt (tilts about 12°), plutinos in the 3:2 resonance with Neptune at 39.4 AU (like Pluto, they are never near Neptune at perihelion) and part of the scattered disk out to 120 AU. The counts are set to show each group, not in proportion: the real main belt has over a million bodies bigger than 1 km and the Kuiper belt probably a hundred thousand over 100 km. Each body moves on a fixed Kepler orbit; the planets' pulls are left out except through where the resonant groups were placed.</p>
+        </details>
+        </div></details>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  // ==CORE START==
+  /* The solar system to scale. Runs in Node. Positions in AU, heliocentric ecliptic of J2000, times as Julian dates. */
+  var J2000 = 2451545.0, DEG = Math.PI / 180;
+  /* Standish Table 1 (JPL, approximate positions of the major planets, 1800 to 2050): a (AU), e, I, L, ϖ, Ω (deg), each
+     [value at J2000, rate per Julian century]. R: equatorial radius, km (NASA planetary fact sheets). */
+  var PL = {
+    mercury: { name: 'Mercury', a: [0.38709927, 0.00000037], e: [0.20563593, 0.00001906], I: [7.00497902, -0.00594749], L: [252.25032350, 149472.67411175], w: [77.45779628, 0.16047689], N: [48.33076593, -0.12534081], R: 2439.7, col: '#a9a39a' },
+    venus: { name: 'Venus', a: [0.72333566, 0.00000390], e: [0.00677672, -0.00004107], I: [3.39467605, -0.00078890], L: [181.97909950, 58517.81538729], w: [131.60246718, 0.00268329], N: [76.67984255, -0.27769418], R: 6051.8, col: '#e8d3a2' },
+    earth: { name: 'Earth', a: [1.00000261, 0.00000562], e: [0.01671123, -0.00004392], I: [-0.00001531, -0.01294668], L: [100.46457166, 35999.37244981], w: [102.93768193, 0.32327364], N: [0, 0], R: 6378.1, col: '#5b8fd6' },
+    mars: { name: 'Mars', a: [1.52371034, 0.00001847], e: [0.09339410, 0.00007882], I: [1.84969142, -0.00813131], L: [-4.55343205, 19140.30268499], w: [-23.94362959, 0.44441088], N: [49.55953891, -0.29257343], R: 3396.2, col: '#d0643b' },
+    jupiter: { name: 'Jupiter', a: [5.20288700, -0.00011607], e: [0.04838624, -0.00013253], I: [1.30439695, -0.00183714], L: [34.39644051, 3034.74612775], w: [14.72847983, 0.21252668], N: [100.47390909, 0.20469106], R: 71492, col: '#d9b48a' },
+    saturn: { name: 'Saturn', a: [9.53667594, -0.00125060], e: [0.05386179, -0.00050991], I: [2.48599187, 0.00193609], L: [49.95424423, 1222.49362201], w: [92.59887831, -0.41897216], N: [113.66242448, -0.28867794], R: 60268, col: '#e3cf98' },
+    uranus: { name: 'Uranus', a: [19.18916464, -0.00196176], e: [0.04725744, -0.00004397], I: [0.77263783, -0.00242939], L: [313.23810451, 428.48202785], w: [170.95427630, 0.40805281], N: [74.01692503, 0.04240589], R: 25559, col: '#9fd6dc' },
+    neptune: { name: 'Neptune', a: [30.06992276, 0.00026291], e: [0.00859048, 0.00005105], I: [1.77004347, 0.00035372], L: [-55.12002969, 218.45945325], w: [44.96476227, -0.32241464], N: [131.78422574, -0.00508664], R: 24764, col: '#5a7fe0' },
+    pluto: { name: 'Pluto', a: [39.48211675, -0.00031596], e: [0.24882730, 0.00005170], I: [17.14001206, 0.00004818], L: [238.92903833, 145.20780515], w: [224.06891629, -0.04062942], N: [110.30393684, -0.01183482], R: 1188.3, col: '#c9b59b', dwarf: true },
+  };
+  var ORDER = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  function elements(k, jd) {
+    var p = PL[k], T = (jd - J2000) / 36525, v = function (q) { return q[0] + q[1] * T; };
+    return { a: v(p.a), e: v(p.e), I: v(p.I), L: v(p.L), w: v(p.w), N: v(p.N) };
+  }
+  function kepler(M, e) {
+    var E = M + e * Math.sin(M);
+    for (var i = 0; i < 30; i++) { var d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-13) break; }
+    return E;
+  }
+  /* position on an orbit with a, e, I, ϖ, Ω (deg) and mean anomaly M (rad), heliocentric ecliptic, AU */
+  function orbitPos(a, e, I, w, N, M, out) {
+    var E = kepler(M, e), xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    var om = (w - N) * DEG, c = Math.cos(om), s = Math.sin(om), x = c * xp - s * yp, y = s * xp + c * yp;
+    var cO = Math.cos(N * DEG), sO = Math.sin(N * DEG), cI = Math.cos(I * DEG), sI = Math.sin(I * DEG);
+    out = out || [0, 0, 0]; out[0] = cO * x - sO * cI * y; out[1] = sO * x + cO * cI * y; out[2] = sI * y; return out;
+  }
+  function wrap180(x) { return ((x % 360) + 540) % 360 - 180; }
+  function planetPos(k, jd, out) { var o = elements(k, jd); return orbitPos(o.a, o.e, o.I, o.w, o.N, wrap180(o.L - o.w) * DEG, out); }
+  function meanLong(k, jd) { return PL[k].L[0] + PL[k].L[1] * (jd - J2000) / 36525; }
+  /* mean motion n = 360°/P with P = a^1.5 years (Kepler's third law, Sun's mass only), degrees per day */
+  var GAUSS_DEG = 0.9856076686;
+  function nOf(a) { return GAUSS_DEG / Math.pow(a, 1.5); }
+
+  /* simulated belt samples (see the Lab notes). A seeded random number generator, so the picture is the same every visit. */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function makeBelts() {
+    var R = rng(20261228), B = [];
+    var u = function (a, b) { return a + (b - a) * R(); };
+    var ray = function (s) { return s * Math.sqrt(-2 * Math.log(1 - R())); };
+    var gauss = function () { return Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R()); };
+    var nJ = PL.jupiter.L[1] / 36525, nN = PL.neptune.L[1] / 36525, LJ = PL.jupiter.L[0], LN = PL.neptune.L[0];
+    var aJ = PL.jupiter.a[0], aN = PL.neptune.a[0];
+    var add = function (g, a, e, I, w, N, L0, n) { B.push({ g: g, a: a, e: e, I: I, w: w, N: N, L0: L0, n: n }); };
+    /* main belt: Kirkwood gaps at the 4:1 (inner edge), 3:1, 5:2, 7:3 and 2:1 resonances with Jupiter */
+    var GAPS = [[2.502, 0.03], [2.825, 0.015], [2.958, 0.012], [3.279, 0.05]];
+    var n = 0;
+    while (n < 3000) {
+      var a = u(2.1, 3.25), wgt = a < 2.5 ? 1 : a < 2.83 ? 0.95 : 0.7;
+      if (R() > wgt) continue;
+      if (GAPS.some(function (g) { return Math.abs(a - g[0]) < g[1]; })) continue;
+      var e = Math.min(0.32, Math.abs(0.14 + 0.07 * gauss()));
+      if (a * (1 - e) < 1.75) continue;   /* the inner belt ends where orbits would reach Mars */
+      add('belt', a, e, Math.min(30, ray(7)), u(0, 360), u(0, 360), u(0, 360), nOf(a)); n++;
+    }
+    /* Jupiter's Trojans: Jupiter's a and mean motion, 60° ahead (L4) and behind (L5), spread by their libration */
+    for (var i = 0; i < 700; i++) {
+      var ahead = R() < 0.62, d = (ahead ? 60 : -60) + 22 * gauss() * 0.6;
+      add('trojan', aJ * (1 + 0.012 * gauss()), u(0, 0.12), Math.min(35, ray(11)), u(0, 360), u(0, 360), LJ + d, nJ);
+    }
+    /* Hildas: 3:2 with Jupiter. σ = 3λ_J − 2λ − ϖ stays near 0, so conjunctions fall near the Hilda's perihelion */
+    var aH = aJ * Math.pow(2 / 3, 2 / 3);
+    for (var i2 = 0; i2 < 350; i2++) {
+      var w = u(0, 360), sg = u(-35, 35), L0 = (3 * LJ - w - sg) / 2 + (R() < 0.5 ? 180 : 0);
+      add('hilda', aH * (1 + 0.006 * gauss()), u(0.08, 0.28), Math.min(20, ray(6)), w, u(0, 360), L0, 1.5 * nJ);
+    }
+    /* Kuiper belt: cold classical (thin), hot classical (thick), plutinos (3:2 with Neptune) and scattered disk */
+    for (var c = 0; c < 900; c++) add('cold', u(42.5, 47), u(0, 0.08), ray(2), u(0, 360), u(0, 360), u(0, 360), 0);
+    for (var h = 0; h < 700;) { var a2 = u(40.5, 47.5), e2 = u(0, 0.2); if (a2 * (1 - e2) < 35) continue; add('hot', a2, e2, Math.min(40, ray(12)), u(0, 360), u(0, 360), u(0, 360), 0); h++; }
+    /* plutinos: φ = 3λ − 2λ_N − ϖ librates about 180°, so at perihelion Neptune is far away (Pluto itself has φ near 180°) */
+    var aP = aN * Math.pow(3 / 2, 2 / 3);
+    for (var p = 0; p < 500; p++) {
+      var wp = u(0, 360), ph = 180 + u(-70, 70), Lp = (ph + 2 * LN + wp) / 3 + 120 * Math.floor(R() * 3);
+      add('plutino', aP * (1 + 0.004 * gauss()), u(0.08, 0.3), Math.min(35, ray(10)), wp, u(0, 360), Lp, nN * 2 / 3);
+    }
+    for (var s = 0; s < 300; s++) { var a3 = Math.exp(u(Math.log(50), Math.log(120))), q = u(30, 38); add('scattered', a3, 1 - q / a3, Math.min(45, ray(15)), u(0, 360), u(0, 360), u(0, 360), 0); }
+    B.forEach(function (b) { if (!b.n) b.n = nOf(b.a); });
+    return B;
+  }
+  function bodyPos(b, jd, out) { return orbitPos(b.a, b.e, b.I, b.w, b.N, wrap180(b.L0 + b.n * (jd - J2000) - b.w) * DEG, out); }
+  // ==CORE END==
+  if (typeof document === 'undefined') { module.exports = { PL, elements, planetPos, orbitPos, meanLong, makeBelts, bodyPos, nOf, kepler }; return; }
+
+  const $ = (id) => document.getElementById(id);
+  const AU_KM = VDC.au / 1000, RSUN = VDC.Rsun / 1000;
+  const todayJD = () => Date.now() / 86400000 + 2440587.5;
+  const BELTS = makeBelts(), NB = BELTS.length, BX = new Float64Array(NB * 3);
+  const GROUP = { belt: 'cBelt', trojan: 'cTro', hilda: 'cTro', cold: 'cKuiper', hot: 'cKuiper', plutino: 'cKuiper', scattered: 'cKuiper' };
+  const GCOL = { belt: '#b8aa94', trojan: '#9ccf8a', hilda: '#e0b35c', cold: '#8fb4e8', hot: '#a9c3ee', plutino: '#d4a6e6', scattered: '#7f93b8' };
+  /* fixed background stars: random directions, brightness spread like naked eye stars */
+  const STARS = (() => { const R = rng(7), a = []; for (let i = 0; i < 900; i++) { const z = 2 * R() - 1, t = 2 * Math.PI * R(), r = Math.sqrt(1 - z * z); a.push([r * Math.cos(t), r * Math.sin(t), z, Math.pow(R(), 3)]); } return a; })();
+  /* Saturn's pole (IAU WGCCRE: RA 40.589°, Dec 83.537°) turned into ecliptic coordinates, obliquity 23.4393° */
+  const SAT_POLE = (() => { const a = 40.589 * DEG, d = 83.537 * DEG, e = 23.4392911 * DEG, x = Math.cos(d) * Math.cos(a), y = Math.cos(d) * Math.sin(a), z = Math.sin(d); return [x, y * Math.cos(e) + z * Math.sin(e), -y * Math.sin(e) + z * Math.cos(e)]; })();
+
+  const D0 = 90;   /* camera distance at zoom 1, AU */
+  const PRESETS = {
+    whole: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 1.0, zoom: 0.78, speed: '365.25', hint: 'Everything out to the edge of the Kuiper belt, 50 AU from the Sun. At one year a second, Earth goes round once a second while Neptune hardly moves: it takes 165 years. Drag to turn it edge on.' },
+    edge: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 1.535, zoom: 0.9, speed: '365.25', hint: 'Seen from the side, the planets\' orbits lie within a few degrees of one plane, the ecliptic, left over from the flat disk they formed in. The asteroid belt is a little thicker, the hot Kuiper belt thicker still, and Pluto\'s orbit is tilted 17°.' },
+    inner: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 0.85, zoom: 6.5, speed: '30.4375', hint: 'Mercury to Jupiter, one month a second. The asteroid belt fills the space between Mars and Jupiter, with gaps where an asteroid would go round exactly 3 times (or 5/2, 7/3, 2 times) for each Jupiter orbit. Jupiter\'s Trojans share its orbit.' },
+    outer: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 0.9, zoom: 1.6, speed: '3652.5', hint: 'Jupiter to Neptune at ten years a second. Each step out the planets are about twice as far and move more slowly: Jupiter 12 years, Saturn 29, Uranus 84, Neptune 165.' },
+    kuiper: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 1.2, zoom: 0.72, speed: '3652.5', hint: 'Past Neptune, the Kuiper belt of icy bodies, 30 to 50 AU out, and the scattered disk beyond. Pluto\'s eccentric, tilted orbit brings it inside Neptune\'s for 20 of its 248 years, yet the two never come close.' },
+    trojans: { follow: 'sun', frame: 'jupiter', size: 'big', th: -1.9, ph: 0.35, zoom: 4, speed: '365.25', hint: 'The view turns with Jupiter, so Jupiter stands still. The Trojans gather 60° ahead and behind it, and the Hildas trace a triangle: each passes Jupiter only near its perihelion, when it is farthest from Jupiter\'s orbit. The main belt still streams past.' },
+    plutinos: { follow: 'sun', frame: 'neptune', size: 'big', th: -1.9, ph: 0.35, zoom: 0.75, speed: '3652.5', hint: 'The view turns with Neptune. Plutinos (pink), Pluto among them, go round twice while Neptune goes round three times, and they reach perihelion far from Neptune: they crowd into lobes and stay clear of it.' },
+    empty: { follow: 'sun', frame: 'none', size: 'true', th: -1.9, ph: 0.85, zoom: 6.5, speed: '30.4375', hint: 'The same view of the inner planets with every body at its true size on the same scale as the distances. Even the Sun is under a pixel or two, and the planets are dots placed only so you can find them. Zoom in on a planet to see it.' },
+    earth: { follow: 'earth', frame: 'none', size: 'true', th: -1.9, ph: 1.2, zoom: 45000, speed: '1', hint: 'Centered on Earth at true size. Zoom out (scroll or −) to watch Earth shrink to a dot long before the Sun comes into the picture: the Sun is 109 Earth diameters across and 11,700 Earth diameters away.' },
+  };
+  const S = { jd: todayJD(), run: false, speed: 365.25, size: 'big', follow: 'sun', frame: 'none', preset: 'whole', frameL0: 0 };
+  const O = { th: -1.9, ph: 1.0, zoom: 1 };
+  const can = $('can'), ctx = can.getContext('2d');
+  let W = 0, H = 0, dpr = 1, dirty = true, ORB = {}, orbJD = -1e9;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  function dateText(jd) {
+    const d = new Date((jd - 2440587.5) * 86400000), y = d.getUTCFullYear();
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${d.getUTCDate()} ${M[d.getUTCMonth()]} ${y < 0 ? -y + ' BC' : y}`;
+  }
+  function frameAngle() { return S.frame === 'none' ? 0 : -(meanLong(S.frame, S.jd) - S.frameL0) * DEG; }
+  function buildOrbits() {
+    ORB = {};
+    for (const k of ORDER) {
+      const o = elements(k, S.jd), pts = [];
+      for (let i = 0; i <= 360; i++) pts.push(orbitPos(o.a, o.e, o.I, o.w, o.N, (i / 360) * 2 * Math.PI));
+      ORB[k] = pts;
+    }
+    orbJD = S.jd;
+  }
+
+  /* camera: orbit about the target at distance D0/zoom; th azimuth, ph angle from the ecliptic pole */
+  let cam = null;
+  function setupCam(target) {
+    const d = D0 / O.zoom, s = Math.sin(O.ph), c = [target[0] + d * s * Math.cos(O.th), target[1] + d * s * Math.sin(O.th), target[2] + d * Math.cos(O.ph)];
+    let f = [target[0] - c[0], target[1] - c[1], target[2] - c[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map((v) => v / fl);
+    const r = [-Math.sin(O.th), Math.cos(O.th), 0];
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    cam = { c, f, r, u, d, F: (H / 2) / Math.tan(15 * DEG), near: d * 1e-4 };
+  }
+  /* world point (after the frame turn) to screen: [x, y, depth] or null behind the camera */
+  function proj(p) {
+    const q0 = p[0] - cam.c[0], q1 = p[1] - cam.c[1], q2 = p[2] - cam.c[2];
+    const z = q0 * cam.f[0] + q1 * cam.f[1] + q2 * cam.f[2]; if (z < cam.near) return null;
+    const x = q0 * cam.r[0] + q1 * cam.r[1], y = q0 * cam.u[0] + q1 * cam.u[1] + q2 * cam.u[2];
+    return [W / 2 + cam.F * x / z, H / 2 - cam.F * y / z, z];
+  }
+  let rotC = 1, rotS = 0;
+  const turn = (p) => [rotC * p[0] - rotS * p[1], rotS * p[0] + rotC * p[1], p[2]];
+
+  function draw() {
+    if (!W) return;
+    const P = document.documentElement.getAttribute('data-projector') === 'on' ? 1.35 : 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05070c'; ctx.fillRect(0, 0, W, H);
+    if (Math.abs(S.jd - orbJD) > 3650) buildOrbits();
+    const a = frameAngle(); rotC = Math.cos(a); rotS = Math.sin(a);
+    const PP = {}; for (const k of ORDER) PP[k] = turn(planetPos(k, S.jd));
+    const target = S.follow === 'sun' ? [0, 0, 0] : PP[S.follow];
+    setupCam(target);
+    /* stars: directions only, so they turn with the view but never move */
+    for (const s of STARS) {
+      const x = s[0] * cam.r[0] + s[1] * cam.r[1], y = s[0] * cam.u[0] + s[1] * cam.u[1] + s[2] * cam.u[2], z = s[0] * cam.f[0] + s[1] * cam.f[1] + s[2] * cam.f[2];
+      if (z <= 0.05) continue; const sx = W / 2 + cam.F * x / z, sy = H / 2 - cam.F * y / z; if (sx < 0 || sy < 0 || sx > W || sy > H) continue;
+      ctx.fillStyle = `rgba(220,228,255,${0.15 + 0.6 * s[3]})`; const r = 0.6 + 1.1 * s[3]; ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
+    }
+    ctx.lineJoin = 'round'; ctx.font = `${12 * P}px ${getComputedStyle(document.documentElement).getPropertyValue('--font-mono') || 'monospace'}`;
+    /* distance rings in the ecliptic, 1, 2, 5, 10, 20, 50 AU around the Sun */
+    if ($('cRings').checked) {
+      for (const R of [1, 2, 5, 10, 20, 30, 50]) {
+        ctx.beginPath(); let pen = false, lab = null;
+        for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI, p = proj([R * Math.cos(t), R * Math.sin(t), 0]); if (!p) { pen = false; continue; } if (pen) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); pen = true; if (!lab || p[1] > lab[1]) lab = p; }
+        ctx.strokeStyle = 'rgba(150,160,190,0.16)'; ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
+        if (lab && lab[0] > 0 && lab[0] < W && lab[1] > 0 && lab[1] < H) { ctx.fillStyle = 'rgba(170,180,205,0.5)'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(`${R} AU`, lab[0], lab[1] + 3); }
+      }
+    }
+    /* orbits */
+    if ($('cOrbits').checked) {
+      for (const k of ORDER) {
+        ctx.beginPath(); let pen = false;
+        for (const q of ORB[k]) { const p = proj(turn(q)); if (!p) { pen = false; continue; } if (pen) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); pen = true; }
+        ctx.strokeStyle = PL[k].col; ctx.globalAlpha = PL[k].dwarf ? 0.35 : 0.45; ctx.lineWidth = 1.2 * P; ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    }
+    /* belts */
+    const tmp = [0, 0, 0];
+    let lastCol = '';
+    const ps = 1.5 * P;
+    for (let i = 0; i < NB; i++) {
+      const b = BELTS[i]; if (!$(GROUP[b.g]).checked) continue;
+      bodyPos(b, S.jd, tmp); const p = proj(turn(tmp)); if (!p || p[0] < -2 || p[1] < -2 || p[0] > W + 2 || p[1] > H + 2) continue;
+      const col = GCOL[b.g]; if (col !== lastCol) { ctx.fillStyle = col; lastCol = col; }
+      ctx.globalAlpha = 0.75; ctx.fillRect(p[0] - ps / 2, p[1] - ps / 2, ps, ps);
+    }
+    ctx.globalAlpha = 1;
+    /* belt names, on the near side of each belt */
+    if ($('cNames').checked) {
+      const near = Math.atan2(cam.c[1], cam.c[0]);
+      const sun0 = proj([0, 0, 0]);
+      const tag = (txt, R, z, on, col) => { if (!on) return; const p = proj([R * Math.cos(near), R * Math.sin(near), z]); if (!p || (sun0 && Math.hypot(p[0] - sun0[0], p[1] - sun0[1]) < 70 * P)) return; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(txt, p[0], p[1] + 8 * P); };
+      tag('Asteroid belt', 2.7, 0, $('cBelt').checked, '#d8ccb6');
+      tag('Kuiper belt', 44, 0, $('cKuiper').checked, '#b5cdf2');
+      if ($('cTro').checked) { const LJ = (meanLong('jupiter', S.jd)) * DEG + a, aJ = 5.2;
+        for (const [d, t] of [[60, 'Trojans (L4)'], [-60, 'Trojans (L5)']]) { const p = proj([aJ * Math.cos(LJ + d * DEG), aJ * Math.sin(LJ + d * DEG), 0]); if (p && sun0 && Math.hypot(p[0] - sun0[0], p[1] - sun0[1]) > 110 * P) { ctx.fillStyle = '#b6e0a6'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, p[0], p[1] - 10 * P); } } }
+    }
+    /* the Sun and planets, far to near */
+    const bodies = [{ k: 'sun', p: [0, 0, 0], R: RSUN / AU_KM }].concat(ORDER.map((k) => ({ k, p: PP[k], R: PL[k].R / AU_KM })));
+    const sunS = proj([0, 0, 0]);
+    for (const b of bodies) b.s = proj(b.p);
+    bodies.filter((b) => b.s).sort((x, y) => y.s[2] - x.s[2]).forEach((b) => drawBody(b, sunS, P));
+    /* scale bar: lengths at the distance of the center of the view */
+    const perPx = cam.d / cam.F, want0 = 120 * P * perPx, inKm = want0 < 0.02, want = inKm ? want0 * AU_KM : want0;
+    const e10 = Math.pow(10, Math.floor(Math.log10(want))), nice = [1, 2, 5, 10].map((m) => m * e10).filter((v) => v <= want).pop() || e10;
+    const len = (inKm ? nice / AU_KM : nice) / perPx, x0 = 16 * P, y0 = H - 18 * P;
+    ctx.strokeStyle = '#d8dbe4'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0 - 4); ctx.lineTo(x0, y0); ctx.lineTo(x0 + len, y0); ctx.lineTo(x0 + len, y0 - 4); ctx.stroke();
+    const lab = inKm ? `${Math.round(nice).toLocaleString('en-US')} km` : `${+nice.toPrecision(2)} AU`;
+    ctx.fillStyle = '#d8dbe4'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(`${lab} at the center of the view`, x0, y0 - 6);
+    ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(216,219,228,0.75)';
+    ctx.fillText(S.size === 'true' ? 'True sizes: bodies on the same scale as the distances' : 'Sizes enlarged to be seen; distances to scale', W - 12 * P, H - 12 * P);
+    if (S.frame !== 'none') ctx.fillText(`Turning with ${PL[S.frame].name}`, W - 12 * P, H - 28 * P);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#e8eaf0'; ctx.font = `600 ${15 * P}px ${getComputedStyle(document.documentElement).getPropertyValue('--font-mono') || 'monospace'}`;
+    ctx.fillText(dateText(S.jd), 14 * P, 12 * P);
+    dirty = false;
+  }
+  function shade(hex, f) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = (v) => Math.round(Math.min(255, v * f)); return `rgb(${m(r)},${m(g)},${m(b)})`; }
+  function drawBody(b, sunS, P) {
+    const s = b.s, trueR = cam.F * b.R / s[2];
+    let r;
+    if (S.size === 'true') r = Math.max(trueR, 0.6);
+    else r = Math.max(trueR, b.k === 'sun' ? 13 * P : (2.4 + 2.5 * Math.sqrt(PL[b.k].R / 6378.1)) * P);
+    if (b.k === 'sun') {
+      const g = ctx.createRadialGradient(s[0], s[1], 0, s[0], s[1], r * 3 + 8 * P);
+      g.addColorStop(0, 'rgba(255,236,170,0.55)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s[0], s[1], r * 3 + 8 * P, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = '#fff1c4'; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 2 * Math.PI); ctx.fill();
+      if ($('cNames').checked) label('Sun', s, r, P, '#ffe9a8');
+      return;
+    }
+    const col = PL[b.k].col, wr = r * s[2] / cam.F;   /* the drawn radius back in AU, for the ring */
+    let ring = null;
+    if (b.k === 'saturn') {
+      const n = turn(SAT_POLE), t = Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+      let u = [n[1] * t[2] - n[2] * t[1], n[2] * t[0] - n[0] * t[2], n[0] * t[1] - n[1] * t[0]]; const ul = Math.hypot(...u); u = u.map((v) => v / ul);
+      const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+      ring = [];
+      for (let i = 0; i < 72; i++) {
+        const q = [], t0 = i / 72 * 2 * Math.PI, t1 = (i + 1) / 72 * 2 * Math.PI;
+        for (const [rr, tt] of [[1.239, t0], [2.27, t0], [2.27, t1], [1.239, t1]]) q.push(proj(b.p.map((c0, j) => c0 + wr * rr * (Math.cos(tt) * u[j] + Math.sin(tt) * v[j]))));
+        if (q.every(Boolean)) ring.push({ q, z: (q[0][2] + q[2][2]) / 2 });
+      }
+    }
+    const ringPart = (front) => { if (!ring) return; ctx.fillStyle = 'rgba(222,205,160,0.55)'; for (const g of ring) { if ((g.z < s[2]) !== front) continue; ctx.beginPath(); ctx.moveTo(g.q[0][0], g.q[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(g.q[i][0], g.q[i][1]); ctx.closePath(); ctx.fill(); } };
+    ringPart(false);
+    if (r < 1.2) { ctx.fillStyle = col; ctx.fillRect(s[0] - 0.6, s[1] - 0.6, 1.2, 1.2); }
+    else {
+      let dx = sunS ? sunS[0] - s[0] : 0, dy = sunS ? sunS[1] - s[1] : -1; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+      const g = ctx.createRadialGradient(s[0] + dx * r * 0.45, s[1] + dy * r * 0.45, r * 0.1, s[0], s[1], r * 1.05);
+      g.addColorStop(0, shade(col, 1.25)); g.addColorStop(0.55, col); g.addColorStop(1, shade(col, 0.28));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 2 * Math.PI); ctx.fill();
+    }
+    ringPart(true);
+    if ($('cNames').checked && (!sunS || Math.hypot(s[0] - sunS[0], s[1] - sunS[1]) > 22 * P || S.follow === b.k)) label(PL[b.k].name, s, ring ? r * 2.3 : r, P, shade(col, 1.15));
+  }
+  function label(t, s, r, P, col) { ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `600 ${12.5 * P}px system-ui, sans-serif`; ctx.fillText(t, s[0] + r + 5 * P, s[1] - r - 3 * P); }
+
+  function readouts() {
+    const dd = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+    let h = dd('Date', dateText(S.jd)) + dd('Years from today', ((S.jd - S.t0) / 365.25).toFixed(2));
+    if (S.follow !== 'sun') {
+      const p = planetPos(S.follow, S.jd), r = Math.hypot(...p), lt = r * AU_KM / 299792.458;
+      h += dd(`${PL[S.follow].name} from the Sun`, `${r.toFixed(3)} AU`) + dd('Sunlight takes', lt < 3600 ? `${(lt / 60).toFixed(1)} min` : `${(lt / 3600).toFixed(2)} h`);
+    }
+    $('out').innerHTML = h;
+    $('clock').textContent = dateText(S.jd);
+  }
+  function table() {
+    let h = '<table class="mono" style="font-size:0.8rem;border-collapse:collapse"><tr><th style="text-align:left">Body</th><th>a (AU)</th><th>Period (yr)</th><th>Radius (km)</th></tr>';
+    for (const k of ORDER) h += `<tr><td>${PL[k].name}</td><td style="text-align:right">${PL[k].a[0].toFixed(3)}</td><td style="text-align:right">${(36000 / PL[k].L[1]).toFixed(PL[k].a[0] < 2 ? 3 : 1)}</td><td style="text-align:right">${PL[k].R.toLocaleString('en-US')}</td></tr>`;
+    $('table').innerHTML = h + '</table>';
+  }
+
+  function setRun(on) { S.run = on; $('go').textContent = on ? 'Pause' : 'Play'; $('go').classList.toggle('attn', !on); }
+  function setSize(v) { S.size = v; for (const b of document.querySelectorAll('#sizeSeg button')) b.setAttribute('aria-pressed', String(b.dataset.size === v)); dirty = true; }
+  function setFrame(v) { S.frame = v; $('frame').value = v; S.frameL0 = v === 'none' ? 0 : meanLong(v, S.jd); dirty = true; }
+  function applyPreset(k) {
+    const c = PRESETS[k]; S.preset = k;
+    O.th = c.th; O.ph = c.ph; O.zoom = c.zoom; S.follow = c.follow; $('follow').value = c.follow; setSize(c.size); setFrame(c.frame);
+    $('speed').value = c.speed; S.speed = +c.speed; $('presetHint').textContent = c.hint;
+    for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === k));
+    dirty = true; readouts();
+  }
+  for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
+  for (const b of document.querySelectorAll('#sizeSeg button')) b.addEventListener('click', () => setSize(b.dataset.size));
+  $('follow').addEventListener('change', (e) => { S.follow = e.target.value; dirty = true; readouts(); });
+  $('frame').addEventListener('change', (e) => setFrame(e.target.value));
+  $('speed').addEventListener('change', (e) => { S.speed = +e.target.value; });
+  for (const id of ['cOrbits', 'cNames', 'cRings', 'cBelt', 'cTro', 'cKuiper']) $(id).addEventListener('change', () => { dirty = true; });
+  $('go').addEventListener('click', () => setRun(!S.run));
+  $('reset').addEventListener('click', () => { S.jd = S.t0 = todayJD(); if (S.frame !== 'none') setFrame(S.frame); setRun(false); buildOrbits(); dirty = true; readouts(); });
+  VD3.orbit(can, O, () => { dirty = true; }, { phMin: 0.001, phMax: Math.PI / 2 - 0.0005, zMin: 0.3, zMax: 3e5 });
+  can.addEventListener('keydown', (e) => { if (e.key === ' ') { $('go').click(); e.preventDefault(); } });
+
+  let last = performance.now(), lastRead = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (S.run) { S.jd += dt * S.speed; dirty = true; if (now - lastRead > 250) { readouts(); lastRead = now; } }
+    if (dirty) draw();
+    requestAnimationFrame(frame);
+  }
+  function resize() { dpr = window.devicePixelRatio || 1; const r = $('scene').getBoundingClientRect(); W = r.width; H = r.height; can.width = Math.round(W * dpr); can.height = Math.round(H * dpr); dirty = true; }
+  VD.projector({ onChange: resize });
+  window.vdSolar = { S, O, applyPreset, setRun, draw };
+  S.t0 = S.jd; buildOrbits(); table(); new ResizeObserver(resize).observe($('scene')); applyPreset('whole'); resize();
+  if (window.VD && VD.panel) VD.panel({ play: '#go', reset: '#reset', speed: '#speed', clock: '#clock' });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
