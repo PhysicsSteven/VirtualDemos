@@ -102,8 +102,16 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "Radio del planetesimal R",
 "Forms after the first solids":
   "Se forma después de los primeros sólidos",
+"<span>Show fewer</span>":
+  "<span>Ver menos</span>",
+"Follow Mercury":
+  "Seguir a Mercurio",
+"Follow Venus":
+  "Seguir a Venus",
 "Follow Earth":
   "Seguir a la Tierra",
+"Follow Mars":
+  "Seguir a Marte",
 "Follow Jupiter":
   "Seguir a Júpiter",
 "Our solar nebula":
@@ -188,6 +196,12 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "P (años)",
 "{#}⁻⁴ bar":
   "{#}⁻⁴ bar",
+"Record<span>{#}</span>":
+  "Registrar<span>{#}</span>",
+"Export":
+  "Exportar",
+"<span>Feedback</span>":
+  "<span>Comentarios</span>",
 "tracked parcel":
   "parcela seguida",
 "picture {#} AU across · drag to turn":
@@ -220,6 +234,16 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "Aumento predicho del giro (r₀/R<sub>d</sub>)²",
 "{#} times":
   "{#} veces",
+"A cloud core {#} AU in radius collapsing under gravity.":
+  "Un núcleo de nube de {#} UA de radio que colapsa por gravedad.",
+"It turns once every {#} million years.":
+  "Da una vuelta cada {#} millones de años.",
+"Time since the collapse began {#} yr.":
+  "Tiempo desde que empezó el colapso {#} años.",
+"{#} parcels falling, {#} in the disk, {#} on the Sun.":
+  "{#} parcelas cayendo, {#} en el disco, {#} sobre el Sol.",
+"The tracked parcel is falling.":
+  "La parcela seguida está cayendo.",
 "frost line {#} AU":
   "línea de congelación {#} UA",
 "Ammonia ice":
@@ -322,6 +346,16 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "no (todavía)",
 "t = {#} million yr after the first solids":
   "t = {#} millones de años después de los primeros sólidos",
+"A planetesimal {#} km in radius that forms {#} million years after the first solids.":
+  "Un planetesimal de {#} km de radio que se forma {#} millones de años después de los primeros sólidos.",
+"Time {#} million years.":
+  "Tiempo {#} millones de años.",
+"Center temperature {#} K.":
+  "Temperatura del centro {#} K.",
+"{#} percent of the rock at the center is molten.":
+  "{#} por ciento de la roca del centro está fundida.",
+"No iron core yet.":
+  "Todavía no hay núcleo de hierro.",
 "R = {#} km, cut through the middle":
   "R = {#} km, cortado por la mitad",
 "time after the first solids (million years)":
@@ -338,14 +372,26 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "todo fundido {#} K",
 "forms at {#} Myr":
   "se forma a {#} Ma",
+"The same story, following the material that ends up in the planet nearest Mercury's orbit. The story ends on that planet, with how it compares with the real Mercury: making a planet as small as Mercury is still an open question.":
+  "La misma historia, siguiendo el material que termina en el planeta más cercano a la órbita de Mercurio. La historia termina en ese planeta, con cómo se compara con el Mercurio real: formar un planeta tan pequeño como Mercurio sigue siendo una pregunta abierta.",
+"Following Mercury":
+  "Siguiendo a Mercurio",
+"material from {#} to {#} AU in the disk":
+  "material de {#} a {#} UA en el disco",
+"The same story, following the material that ends up in the planet nearest Venus's orbit, from the falling cloud through the protoplanets and the giant impacts that join them. The story ends on that planet.":
+  "La misma historia, siguiendo el material que termina en el planeta más cercano a la órbita de Venus, desde la nube que cae, pasando por los protoplanetas y los impactos gigantes que los unen. La historia termina en ese planeta.",
+"Following Venus":
+  "Siguiendo a Venus",
 "The same story, following the material that ends up in the planet nearest Earth's orbit: in the cloud it is gas that falls in a little less than halfway out from the spin axis, in the disk rings of rocky planetesimals from {#} to {#} AU, and in the giant impacts the nine protoplanets that crash together to build it.":
   "La misma historia, siguiendo el material que termina en el planeta más cercano a la órbita de la Tierra: en la nube es gas que cae desde un poco menos de la mitad de la distancia al eje de giro, en el disco son anillos de planetesimales rocosos de {#} a {#} UA, y en los impactos gigantes son los nueve protoplanetas que chocan para formarlo.",
 "Following Earth":
   "Siguiendo a la Tierra",
-"material from {#} to {#} AU in the disk":
-  "material de {#} a {#} UA en el disco",
 "Following Earth.":
   "Siguiendo a la Tierra.",
+"The same story, following Mars's material. The giant impact run leaves no planet near Mars's orbit: models like it struggle to make a planet as small as Mars, and the real Mars may be a protoplanet that never took a giant impact.":
+  "La misma historia, siguiendo el material de Marte. La simulación de impactos gigantes no deja ningún planeta cerca de la órbita de Marte: a los modelos como este les cuesta formar un planeta tan pequeño como Marte, y el Marte real quizá sea un protoplaneta que nunca recibió un impacto gigante.",
+"Following Mars":
+  "Siguiendo a Marte",
 "The same story, following the giant planet: the first core beyond the frost line to reach {#} Earth masses while the gas lasts. In this model it forms at about {#} AU; Jupiter orbits at {#} AU today, and where it really formed is still debated (it may have moved through the gas disk). The giant impact chapter starts Jupiter and Saturn on today's orbits.":
   "La misma historia, siguiendo al planeta gigante: el primer núcleo más allá de la línea de hielo que llega a {#} masas terrestres mientras dura el gas. En este modelo se forma a unas {#} UA; Júpiter orbita hoy a {#} UA, y todavía se discute dónde se formó en realidad (quizá se movió a través del disco de gas). El capítulo de los impactos gigantes empieza con Júpiter y Saturno en sus órbitas de hoy.",
 "Following Jupiter":
@@ -400,20 +446,6 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "El disco iluminado por un Sol tan brillante como el actual. La roca y el metal son sólidos casi en todas partes; el agua se congela solo más allá de la línea de congelación, a {#} UA en este modelo, con el gas a {#}⁻⁴ bar en todas partes.",
 "A young Sun four times as bright as today (young stars are brighter while they contract). The temperature everywhere rises by {#}^({#}/{#}) = {#} times, so the frost line moves out by {#}^({#}/{#}) = {#} times.":
   "Un Sol joven cuatro veces más brillante que el actual (las estrellas jóvenes son más brillantes mientras se contraen). La temperatura en todas partes sube {#}^({#}/{#}) = {#} veces, así que la línea de congelación se aleja {#}^({#}/{#}) = {#} veces.",
-"The young Sun is {#} times as bright as today's.":
-  "El Sol joven es {#} veces más brillante que el de hoy.",
-"The probe is {#} AU from the Sun.":
-  "La sonda está a {#} UA del Sol.",
-"Temperature there {#} K.":
-  "Temperatura ahí {#} K.",
-"Gas pressure there {#}⁻⁴ bar.":
-  "Presión del gas ahí {#}⁻⁴ bar.",
-"Water freezes there below {#} K.":
-  "El agua se congela ahí por debajo de {#} K.",
-"Solids that form there: Calcium and aluminum oxides, Silicate rock (olivine), Iron nickel metal, Iron sulfide.":
-  "Sólidos que se forman ahí: óxidos de calcio y aluminio, roca de silicato (olivino), metal de hierro y níquel, sulfuro de hierro.",
-"The frost line is at {#} AU.":
-  "La línea de hielo está a {#} UA.",
 "nebula":
   "nebulosa",
 "Calcium and aluminum oxides":
@@ -472,16 +504,6 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "El mismo planetesimal formado {#} millones de años después de los primeros sólidos: la mayor parte del aluminio {#} ya decayó, el interior se calienta pero nunca se funde, como en los cuerpos progenitores de los meteoritos condríticos.",
 "A planetesimal only {#} km in radius, formed early: heat leaks out of a small body faster than aluminum {#} makes it, so it stays cool.":
   "Un planetesimal de solo {#} km de radio, formado pronto: el calor escapa de un cuerpo pequeño más rápido de lo que el aluminio {#} lo produce, así que se mantiene frío.",
-"A planetesimal {#} km in radius that forms {#} million years after the first solids.":
-  "Un planetesimal de {#} km de radio que se forma {#} millones de años después de los primeros sólidos.",
-"Time {#} million years.":
-  "Tiempo {#} millones de años.",
-"Center temperature {#} K.":
-  "Temperatura del centro {#} K.",
-"{#} percent of the rock at the center is molten.":
-  "{#} por ciento de la roca del centro está fundida.",
-"No iron core yet.":
-  "Todavía no hay núcleo de hierro.",
 "A body the size of the asteroid Vesta (mean radius {#} km), formed {#} million years after the first solids. Vesta did melt and has an iron core (Dawn mission, Russell et al. {#}).":
   "Un cuerpo del tamaño del asteroide Vesta (radio medio de {#} km), formado {#} millones de años después de los primeros sólidos. Vesta sí se fundió y tiene un núcleo de hierro (misión Dawn, Russell y colaboradores {#}).",
 "on the picture ({#} Frost line stage)":
@@ -494,22 +516,14 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "núcleo de hierro",
 "formed at {#} million yr":
   "formado a {#} millones de años",
-"Finished.":
-  "Terminado.",
 "An iron core formed at {#} million years.":
   "Se formó un núcleo de hierro a los {#} millones de años.",
+"Finished.":
+  "Terminado.",
 "Following Jupiter.":
   "Siguiendo a Júpiter.",
-"A cloud core {#} AU in radius collapsing under gravity.":
-  "Un núcleo de nube de {#} UA de radio que colapsa por gravedad.",
 "It has no spin.":
   "No tiene giro.",
-"Time since the collapse began {#} yr.":
-  "Tiempo desde que empezó el colapso {#} años.",
-"{#} parcels falling, {#} in the disk, {#} on the Sun.":
-  "{#} parcelas cayendo, {#} en el disco, {#} sobre el Sol.",
-"The tracked parcel is falling.":
-  "La parcela seguida está cayendo.",
 "No disk forms.":
   "No se forma un disco.",
 "Ca, Al oxides {#} K":
@@ -522,10 +536,28 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "Hielo de amoniaco {#} K",
 "Methane ice {#} K":
   "Hielo de metano {#} K",
+"The young Sun is {#} times as bright as today's.":
+  "El Sol joven es {#} veces más brillante que el de hoy.",
+"The probe is {#} AU from the Sun.":
+  "La sonda está a {#} UA del Sol.",
+"Temperature there {#} K.":
+  "Temperatura ahí {#} K.",
 "Gas pressure there {#}⁻³ bar.":
   "Presión del gas ahí {#}⁻³ bar.",
-"It turns once every {#} million years.":
-  "Da una vuelta cada {#} millones de años.",
+"Water freezes there below {#} K.":
+  "El agua se congela ahí por debajo de {#} K.",
+"Solids that form there: Calcium and aluminum oxides, Silicate rock (olivine), Iron nickel metal, Iron sulfide.":
+  "Sólidos que se forman ahí: óxidos de calcio y aluminio, roca de silicato (olivino), metal de hierro y níquel, sulfuro de hierro.",
+"The frost line is at {#} AU.":
+  "La línea de hielo está a {#} UA.",
+"Following Mercury.":
+  "Siguiendo a Mercurio.",
+"Following Venus.":
+  "Siguiendo a Venus.",
+"Following Mars.":
+  "Siguiendo a Marte.",
+"Gas pressure there {#}⁻⁴ bar.":
+  "Presión del gas ahí {#}⁻⁴ bar.",
 "Ca, Al oxides":
   "Óxidos de Ca y Al",
 "Rock":
@@ -618,8 +650,6 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "Impactos hasta ahora",
 "t = {#} million yr":
   "t = {#} millones de años",
-"Mars today":
-  "Marte hoy",
 "Saturn today":
   "Saturno hoy",
 "The whole story, chapter {#} of {#}: Giant impacts build the rocky planets.":
@@ -630,12 +660,12 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "{#} cuerpos rocosos.",
 "{t} million years after the gas cleared, {n} rocky planets are left. The largest has {m} Earth masses at {a} AU (Earth: {#} at {#} AU, Venus: {#} at {#} AU). This is run {k} of {runs}, the one most like our planets: every run ends differently, because collisions hang on tiny differences in the orbits.":
   "{t} millones de años después de que se fue el gas, quedan {n} planetas rocosos. El más grande tiene {m} masas terrestres a {a} UA (la Tierra: {#} a {#} UA; Venus: {#} a {#} UA). Esta es la corrida {k} de {runs}, la más parecida a nuestros planetas: cada corrida termina distinta, porque los choques dependen de diferencias diminutas en las órbitas.",
-"Earth today":
-  "la Tierra hoy",
 "Venus today":
   "Venus hoy",
 "Mercury today":
   "Mercurio hoy",
+"Mars today":
+  "Marte hoy",
 "young Earth":
   "la Tierra joven",
 "Theia":
@@ -702,6 +732,12 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "la Tierra mientras crece: {#} masas terrestres",
 "{#} Earth masses, a = {#} AU, e = {#}":
   "{#} masas terrestres, a = {#} UA, e = {#}",
+"Earth today":
+  "la Tierra hoy",
+"{name}: {m} Earth masses":
+  "{name}: {m} masas terrestres",
+"Earth: {#} Earth masses":
+  "Tierra: {#} masas terrestres",
 "This run's {name} took its last giant impact {t} million years after the gas cleared: {mi} Earth masses hit at {v} km/s.":
   "En esta corrida, {name} recibió su último impacto gigante {t} millones de años después de que se fue el gas: {mi} masas terrestres chocaron a {v} km/s.",
 "teal: the gas that will settle where {name} forms ({a} to {b} AU)":
@@ -722,38 +758,46 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "gigante",
 "{#} of {#} · Giant impacts build the rocky planets":
   "{#} de {#} · Los impactos gigantes forman los planetas rocosos",
-"Following Mercury":
-  "Siguiendo a Mercurio",
-"Following Mercury.":
-  "Siguiendo a Mercurio.",
-"Following Venus":
-  "Siguiendo a Venus",
-"Following Venus.":
-  "Siguiendo a Venus.",
-"Following Mars":
-  "Siguiendo a Marte",
-"Following Mars.":
-  "Siguiendo a Marte.",
 "No planet is left near {name}'s orbit in this run: the protoplanets that started near it were thrown out or swept up by their neighbors.":
   "En esta corrida no queda ningún planeta cerca de la órbita de {name}: los protoplanetas que empezaron cerca de ella salieron disparados o los barrieron sus vecinos.",
 "Models like this one usually get Mars wrong, too big or missing: the small Mars problem, still being worked on.":
   "Los modelos como este suelen fallar con Marte, que sale demasiado grande o no aparece: el problema del Marte pequeño, que todavía se estudia.",
+"Isotopes in meteorites from Mars say it was nearly finished within {#} to {#} million years (Dauphas and Pourmand {#}): Mars may be a protoplanet that never took a giant impact, like the ones at the end of chapter {#}.":
+  "Los isótopos de los meteoritos de Marte indican que ya estaba casi terminado en {#} a {#} millones de años (Dauphas y Pourmand {#}): Marte quizá sea un protoplaneta que nunca recibió un impacto gigante, como los del final del capítulo {#}.",
 "The collapse is over: {pc} % of the parcels fell onto the young Sun and the rest turn in a disk. The disk's edge goes around {k} times faster than the cloud did.":
   "Terminó el colapso: el {pc} % de las parcelas cayó en el Sol joven y el resto gira en un disco. El borde del disco da vueltas {k} veces más rápido que la nube.",
+"giant planet":
+  "planeta gigante",
+"A core beyond the frost line reached {m} Earth masses while the gas was still there: its gravity pulls in hydrogen and helium, and it becomes a giant planet.":
+  "Un núcleo más allá de la línea de hielo llegó a {m} masas terrestres mientras todavía había gas: su gravedad atrae hidrógeno y helio, y se convierte en un planeta gigante.",
+"The young Sun's light and wind clear away the gas. Left near the Sun: {n} rocky protoplanets, from {m1} to {m2} Earth masses (the Moon is {#}, Mars {#}). Their orbits will cross and they will collide: the giant impacts that build Venus and Earth.":
+  "La luz y el viento del Sol joven barren el gas. Quedan cerca del Sol: {n} protoplanetas rocosos, de {m1} a {m2} masas terrestres (la Luna es {#}, Marte {#}). Sus órbitas se van a cruzar y van a chocar: los impactos gigantes que forman a Venus y a la Tierra.",
+"gone":
+  "ya no",
+"The gas is gone.":
+  "El gas ya no está.",
 "{h} hours before contact":
   "{h} horas antes del contacto",
 "The young Sun warms the disk: hotter near it, colder far out. Inside the frost line ({fl} AU) only rock and metal can be solid; beyond it water freezes too, and there is about four times more solid material. The line uses condensation at 10⁻⁴ bar; the disk's own thinner gas would put it at {fn} AU (the Frost line stage shows why).":
   "El Sol joven calienta el disco: más caliente cerca de él, más frío lejos. Dentro de la línea de hielo ({fl} UA) solo la roca y el metal pueden ser sólidos; más allá también se congela el agua, y hay unas cuatro veces más material sólido. La línea usa la condensación a 10⁻⁴ bar; el gas más tenue del propio disco la pondría a {fn} UA (la etapa Línea de congelación muestra por qué).",
-"A core beyond the frost line reached {m} Earth masses while the gas was still there: its gravity pulls in hydrogen and helium, and it becomes a giant planet.":
-  "Un núcleo más allá de la línea de hielo llegó a {m} masas terrestres mientras todavía había gas: su gravedad atrae hidrógeno y helio, y se convierte en un planeta gigante.",
 "The young Sun's light and wind clear away the gas. Left near the Sun: {n} rocky protoplanets, from {m1} to {m2} Earth masses (the Moon is 0.012, Mars 0.107). Their orbits will cross and they will collide: the giant impacts that build Venus and Earth.":
   "La luz y el viento del Sol joven barren el gas. Quedan cerca del Sol: {n} protoplanetas rocosos, de {m1} a {m2} masas terrestres (la Luna es 0.012, Marte 0.107). Sus órbitas se van a cruzar y van a chocar: los impactos gigantes que forman a Venus y a la Tierra.",
+"{name}'s story in this run: dust from {r1} to {r2} AU of the disk made the planetesimals, they grew into {k} protoplanets, and {g} giant impacts joined them, the last {t} million years after the gas cleared. It ends with {m} Earth masses at {a} AU; the real {name} has {m0} at {a0} AU.":
+  "La historia de {name} en esta simulación: el polvo del disco entre {r1} y {r2} UA formó los planetesimales, estos crecieron hasta ser {k} protoplanetas, y {g} impactos gigantes los unieron, el último {t} millones de años después de que se disipó el gas. Termina con {m} masas terrestres a {a} UA; el {name} real tiene {m0} a {a0} UA.",
+"This Mercury is far too heavy. The real one is small, with an iron core about 83 % of its radius (Hauck et al. 2013); one idea is that a hit and run impact stripped away its rock (Asphaug and Reufer 2014). How Mercury formed is still an open question.":
+  "Este Mercurio tiene demasiada masa. El real es pequeño, con un núcleo de hierro de cerca del 83 % de su radio (Hauck et al. 2013); una idea es que un impacto de roce le arrancó la roca (Asphaug y Reufer 2014). Cómo se formó Mercurio sigue siendo una pregunta abierta.",
+"Models like this one usually make Mars too big: the small Mars problem, still being worked on.":
+  "Los modelos como este suelen formar un Marte demasiado grande: el problema del Marte pequeño, en el que aún se trabaja.",
+"Chapter 5 is the Earth's: the giant impact that made the Moon.":
+  "El capítulo 5 es el de la Tierra: el impacto gigante que formó la Luna.",
 "Loading the giant impact run…":
   "Cargando la corrida de los impactos gigantes…",
 "{t} million years after the gas cleared, {n} rocky planets are left. The largest has {m} Earth masses at {a} AU (Earth: 1 at 1 AU, Venus: 0.815 at 0.723 AU). This is run {k} of {runs}, the one most like our planets: every run ends differently, because collisions hang on tiny differences in the orbits.":
   "{t} millones de años después de que se fue el gas, quedan {n} planetas rocosos. El más grande tiene {m} masas terrestres a {a} UA (la Tierra: 1 a 1 UA; Venus: 0.815 a 0.723 UA). Esta es la corrida {k} de {runs}, la más parecida a nuestros planetas: cada corrida termina distinta, porque los choques dependen de diferencias diminutas en las órbitas.",
 "The real Mars has only 0.107 Earth masses. Models like this one usually make Mars too big: the small Mars problem, still being worked on.":
   "El Marte real tiene solo 0.107 masas terrestres. Los modelos como este suelen hacer a Marte demasiado grande: el problema del Marte pequeño, que todavía se estudia.",
+"Isotopes in meteorites from Mars say it was nearly finished within 2 to 4 million years (Dauphas and Pourmand 2011): Mars may be a protoplanet that never took a giant impact, like the ones at the end of chapter 3.":
+  "Los isótopos de los meteoritos de Marte indican que ya estaba casi terminado en 2 a 4 millones de años (Dauphas y Pourmand 2011): Marte quizá sea un protoplaneta que nunca recibió un impacto gigante, como los del final del capítulo 3.",
 "The gas is gone. Chapter 3's giant core formed near 3 AU; giant planets can drift through the gas disk as they grow, and this chapter starts Jupiter and Saturn full grown on today's orbits. With them, {n} rocky protoplanets: every body pulls on every other.":
   "Se fue el gas. El núcleo gigante del capítulo 3 se formó cerca de 3 UA; los planetas gigantes pueden desplazarse por el disco de gas mientras crecen, y este capítulo empieza con Júpiter y Saturno ya formados en sus órbitas de hoy. Con ellos, {n} protoplanetas rocosos: cada cuerpo atrae a todos los demás.",
 "The gas is gone, and nothing calms the orbits any more. This chapter is an N-body simulation: {n} protoplanets with Jupiter and Saturn, which the model starts full grown on today's orbits. Every body pulls on every other.":
@@ -814,10 +858,6 @@ VDI18N.add('es', 'demo/solar-system-formation', {
   "La historia completa corre los modelos de las etapas uno tras otro para una sola nube ({#} UA de radio, que da una vuelta cada {#} millones de años), con un disco que tiene la masa mínima dentro de la línea de hielo y tres veces esa masa más allá (con la masa mínima ahí, ningún núcleo llega a {#} masas terrestres antes de que se acabe el gas: el problema de la escala de tiempo para formar a Júpiter así), dibujado con distancias reales; los cuerpos se dibujan mucho más grandes que a escala y sus órbitas giran despacio en la pantalla, no a su ritmo real. El capítulo {#} repite una corrida de una simulación de N cuerpos hecha para esta página (tools/solar-system-formation/nbody.c), una de varias con distintos comienzos al azar: los {#} protoplanetas rocosos que quedan cuando se acaba el gas, con pequeñas excentricidades e inclinaciones al azar (Kokubo, Genda e Ida {#}), y Júpiter y Saturno, que empiezan ya formados en sus órbitas de hoy, durante {#} millones de años. Cada cuerpo atrae a todos los demás (un integrador de Wisdom y Holman, que sigue paso a paso los acercamientos); los cuerpos que se tocan se unen completos, conservando la masa y el momento, y se registran la rapidez y el ángulo del impacto. Los impactos reales también lanzan escombros y algunos cuerpos rebotan; los modelos que incluyen esto terminan con casi los mismos planetas (Chambers {#}). Los modelos como este suelen hacer a Marte demasiado grande: el problema del Marte pequeño (Raymond y colaboradores {#}), que todavía se estudia. Los tamaños, las excentricidades y las inclinaciones de las órbitas en la pantalla vienen de la corrida; las direcciones de las órbitas y el lugar de cada cuerpo en su órbita son solo para el dibujo. Seguir elige el planeta rocoso más cercano a la órbita de un planeta al final de la corrida (el más grande a menos del {#} % de ella), los protoplanetas de los que se formó, sus planetesimales iniciales y el gas de la nube que se asienta en sus anillos (el gas se asienta en j²/GM; se deja fuera la expansión posterior del disco, así que esto marca dónde cayó el material, no todos los lugares por donde pasó). Las cuatro etapas: Colapso: el modelo de caída de Ulrich ({#}): las parcelas caen bajo la atracción del Sol joven solamente, conservan su giro alrededor del eje, pierden su movimiento hacia arriba y hacia abajo donde se encuentran en el plano medio las corrientes de arriba y de abajo, y se acomodan en órbitas circulares; se dejan fuera la gravedad y la presión de la propia nube, los campos magnéticos y la expansión posterior del disco. Disco: la nebulosa solar de masa mínima de Hayashi ({#}), con la temperatura de un grano oscuro a plena luz solar (un disco real es más caliente en su parte media densa cerca del Sol), y temperaturas de condensación de Lodders ({#}) a {#}⁻⁴ bar. Crecimiento: crecimiento oligárquico (Kokubo e Ida {#}, {#}): los vecinos a menos de {#} radios de Hill mutuos se unen una vez que pasa el tiempo de crecimiento hasta su masa conjunta, así que los cuerpos terminan entre una y dos veces la masa de aislamiento (se unen cuerpos completos); un núcleo de {#} masas terrestres que se forma mientras dura el gas se convierte en gigante (no se modela cuánto gas reúne); se dejan fuera los impactos gigantes posteriores, la atracción de los gigantes sobre sus vecinos y la migración. Núcleos de hierro: calentamiento por aluminio {#} y conducción en una esfera sólida formada de una vez (valores de Johansen y colaboradores {#}); una celda fundida pierde todo calor adicional, en representación de la agitación de un océano de magma.",
 "The same story, following the giant planet: the first core beyond the frost line to reach {#} Earth masses while the gas lasts. In this model it forms at about {#} AU; Jupiter orbits at {#} AU today, and where it really formed is still debated (it may have moved through the gas disk).":
   "La misma historia, siguiendo al planeta gigante: el primer núcleo más allá de la línea de hielo que llega a {#} masas terrestres mientras dura el gas. En este modelo se forma a unas {#} UA; Júpiter orbita hoy a {#} UA, y todavía se discute dónde se formó en realidad (quizá se movió a través del disco de gas).",
-"The young Sun's light and wind clear away the gas. Left near the Sun: {n} rocky protoplanets, from {m1} to {m2} Earth masses (the Moon is {#}, Mars {#}). Their orbits will cross and they will collide: the giant impacts that build Venus and Earth.":
-  "La luz y el viento del Sol joven barren el gas. Quedan cerca del Sol: {n} protoplanetas rocosos, de {m1} a {m2} masas terrestres (la Luna es {#}, Marte {#}). Sus órbitas se van a cruzar y van a chocar: los impactos gigantes que forman a Venus y a la Tierra.",
-"giant planet":
-  "planeta gigante",
 "Melting: heating {#} × {#}⁻⁷ W/kg × e<sup>−t/{#} Myr</sup>; conduction to a surface at {#} K":
   "Fusión: calentamiento {#} × {#}⁻⁷ W/kg × e<sup>−t/{#} Ma</sup>; conducción hacia una superficie a {#} K",
 "Close":
@@ -825,7 +865,5 @@ VDI18N.add('es', 'demo/solar-system-formation', {
 "Done":
   "Listo",
 "view about {d} across":
-  "vista de unos {d} de ancho",
-"gone":
-  "ya no"
+  "vista de unos {d} de ancho"
 });
