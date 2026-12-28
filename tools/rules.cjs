@@ -181,6 +181,25 @@ rule('shortcuts-list', 'Every demo that handles keys in its own code has a list 
   return bad;
 });
 
+/* Beta (Steve 2026-12-28): a fast track demo is listed with a Beta tag and its "todo" list in textbook-map.json, and gets its
+   What's new entry only when the tag comes off. */
+rule('beta', 'A Beta demo ("status": "beta" in curriculum/textbook-map.json) has a "todo" list of what is left, and no What\'s new '
+  + 'entry until the tag comes off (Steve 2026-12-28).', 'curriculum/textbook-map.json, whats-new.js', () => {
+  const m = JSON.parse(read('curriculum/textbook-map.json')), bad = [];
+  const box = {}; new Function('window', 'document', read('whats-new.js'))(box, { readyState: 'complete', addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; } });
+  const news = box.VD_WHATS_NEW || [];
+  for (const d of m.demos) {
+    if (d.todo && !(Array.isArray(d.todo) && d.todo.length && d.todo.every((x) => typeof x === 'string' && x.trim())))
+      bad.push(['curriculum/textbook-map.json', 0, d.demo, '"todo" must be a list of what is left; remove it when done']);
+    if (d.status !== 'beta') continue;
+    if (!d.todo) bad.push(['curriculum/textbook-map.json', 0, d.demo, 'Beta with no "todo" list']);
+    const t = (d.title || '').toLowerCase();
+    for (const e of news) if ((e.link && new RegExp('demos/' + d.demo + '\\.html').test(e.link.href || '')) || (t && (e.title || '').toLowerCase().includes(t)))
+      bad.push(['whats-new.js', 0, e.id, d.demo + ' is Beta: its What\'s new entry waits until the tag comes off (docs/finish-later.md)']);
+  }
+  return bad;
+});
+
 const NO_VIDEO = { 'intro-stellarium-sky': 'uses Stellarium, no demo of ours to film (2026-10-30)' };
 rule('howto-video', 'Every worksheet has its How this works video: demos/media/how-this-works/<slug>.mp4, or a HOWTO_VIDEO entry in '
   + 'curriculum/labs/worksheet.js naming the demo\'s video.', 'curriculum/labs/students, worksheet.js', () => {

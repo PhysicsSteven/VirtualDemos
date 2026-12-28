@@ -6,7 +6,8 @@
 
    1. House rules: tools/rules.cjs (with --keys when a TeacherKeys clone sits next to this repo or TEACHERKEYS names one,
       which adds the copied answers and stale key PDF checks).
-   2. Map: the demo is in curriculum/catalog.json, curriculum/textbook-map.json and at least one topic in curriculum/topics.json.
+   2. Map: the demo is in curriculum/catalog.json, curriculum/textbook-map.json and at least one topic in curriculum/topics.json,
+      and has its thumbnails (the minimum listing of a Beta demo, Steve 2026-12-28).
    3. Tests: every curriculum/validation/test_<demo>*.cjs that runs in Node.
    4. Translation, only with --spanish (Spanish is paused, Steve 2026-12-28): when the demo changed against origin/main, its
       harvest (demos/lib/i18n/en/demo/<demo>.js) changed too, and tools/i18n.cjs leaks <demo> finds no English left showing.
@@ -42,7 +43,8 @@ for (const d of demos) {
   if (!fs.existsSync(path.join(ROOT, 'demos', d + '.html'))) { step(d, 'file', 'FAIL', 'no demos/' + d + '.html'); continue; }
   /* 2 */
   const quoted = '"' + d + '"', inMap = JSON.stringify(map).includes('"demo":' + quoted);
-  const miss = [catalog.includes(quoted) ? null : 'catalog.json', inMap ? null : 'textbook-map.json', topics.includes(quoted) ? null : 'topics.json'].filter(Boolean);
+  const miss = [catalog.includes(quoted) ? null : 'catalog.json', inMap ? null : 'textbook-map.json', topics.includes(quoted) ? null : 'topics.json',
+    ['light', 'dark'].every((k) => fs.existsSync(path.join(ROOT, 'thumbs', d + '-' + k + '.webp'))) ? null : 'thumbs (tools/thumbs.py)'].filter(Boolean);
   step(d, 'map', miss.length ? 'FAIL' : 'pass', miss.length ? 'missing from ' + miss.join(', ') : '');
   /* 3 */
   /* test_<demo>.cjs and test_<demo>_<part>.cjs, but not the tests of a longer demo name (test_pendulum_wave is pendulum-wave's) */

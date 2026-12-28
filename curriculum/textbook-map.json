@@ -9541,11 +9541,19 @@
       "sections": [],
       "role": "demo",
       "beyond_book": true,
-      "status": "usable",
+      "status": "beta",
       "note": "New 2026-12-28 (Claude, Steve asked for the solar system to scale and in motion, in 3D, with the belts, for his lectures): the Sun, the eight planets and Pluto on JPL elements from today, true distances and speeds, Enlarged or True sizes, the asteroid belt with Kirkwood gaps, Trojans, Hildas, the Kuiper belt with plutinos and the scattered disk as simulated samples; turn with Jupiter or Neptune. No worksheet (Steve).",
       "title": "The Solar System to Scale",
       "url": "demos/solar-system-scale.html",
-      "handouts": []
+      "handouts": [],
+      "todo": [
+        "Keyboard access and Reduce motion",
+        "Screen reader labels (`tools/srcheck.cjs`) and canvas label contrast in all four looks",
+        "Phones at 400 and 360 px, with the two finger pattern where one finger gets stuck",
+        "One minute frame rate test (`tools/perfcheck.cjs`)",
+        "Watched like a student (`docs/checks.md`)",
+        "What's new entry when the tag comes off (the 2026-12-28 entry was taken out for Beta: restore it from git)"
+      ]
     },
     {
       "demo": "kundts-tube",
@@ -11188,10 +11196,19 @@
       ],
       "role": "demo",
       "beyond_book": false,
-      "status": "usable",
+      "status": "beta",
       "note": "Outside the two syllabi; no new lab/manual work in this pass. Volume 3 sections mapped 2026-10-24.",
       "title": "Star Slice",
-      "url": "demos/star-slice.html"
+      "url": "demos/star-slice.html",
+      "todo": [
+        "Keyboard access and Reduce motion for the 2026-12-28 changes (steady view, life of each star)",
+        "Screen reader labels (`tools/srcheck.cjs`) and canvas label contrast in all four looks for the 2026-12-28 changes (steady view, life of each star)",
+        "Phones at 400 and 360 px, with the two finger pattern where one finger gets stuck",
+        "One minute frame rate test (`tools/perfcheck.cjs`)",
+        "Watched like a student (`docs/checks.md`)",
+        "Teaching notes updated for the new views",
+        "What's new entry when the tag comes off (the 2026-12-28 entry was taken out for Beta: restore it from git)"
+      ]
     },
     {
       "demo": "states-of-matter",

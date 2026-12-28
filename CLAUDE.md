@@ -64,13 +64,19 @@ the decisions. This file holds the rules; detail lives in the files it points to
   followable pace, picture matches the physics, worksheet steps still work, controls behave like other demos (scroll and + −
   zoom about the view's center, never the pointer; Steve 2026-11-12). The full list is in `docs/checks.md`; read it before
   judging a demo.
-- House style: Day and Night, projector mode, 400 px and 360 px phones with no sideways scroll, keyboard access, Reduce motion,
-  Blind mode for predictions, the size grip and dividers. Look at desktop and phone width, light and dark.
+- House style (the bar for taking off the Beta tag): Day and Night, projector mode, 400 px and 360 px phones with no sideways
+  scroll, keyboard access, Reduce motion, Blind mode for predictions, the size grip and dividers. Look at desktop and phone
+  width, light and dark.
 - Languages: SPANISH IS PAUSED (Steve 2026-12-28). New and changed demos and worksheets need no harvest, no translation and no
   leak check; Spanish already written stays, and new text simply shows in English. The harvest rules are listed as paused in
   `tools/rules.cjs` and `democheck` skips Spanish unless given `--spanish`. Never read displayed text back as state (the i18n
   layer still runs). How it works, for when the pause ends: `demos/lib/i18n.md`.
-- How to add a demo, and the new demo checklist: `docs/adding-a-demo.md`.
+- FAST TRACK AND BETA (Steve 2026-12-28): "I need this for my lecture" to "ready to teach from" fast. A new demo, or a big
+  change to one, goes live as **Beta** once the physics is right, it runs without errors, survives a quick break-it test and
+  reads in fullscreen, and has its minimum listing (catalog, textbook map, one topic, thumbnail). Everything else (accessibility,
+  phones, frame rate, student view check, notes, worksheet, key, video) goes in its `"todo"` list in `textbook-map.json`, which
+  writes `docs/finish-later.md`. A Beta demo shows a Beta tag and gets no What's new entry until the tag comes off [checked].
+  Checklist and how to take the tag off: `docs/adding-a-demo.md`.
 
 ## Courses, map and What's new
 - Textbook: OpenStax University Physics; `curriculum/textbook-map.json` maps every section to demos and activities. Physics I is
@@ -85,7 +91,7 @@ the decisions. This file holds the rules; detail lives in the files it points to
   Every catalog demo is in at least one topic in `curriculum/topics.json`. Home page: Courses (only `LISTED`, now Astro 2203),
   OpenStax by section, All demos by topic.
 - When students or TAs would notice a change, add an entry at the top of `whats-new.js` in the same commit (English only).
-  Leave out invisible fixes, videos and anything about keys.
+  Leave out invisible fixes, videos and anything about keys. A Beta demo gets its entry when the tag comes off (Steve 2026-12-28).
 
 ## Handouts, worksheets, keys and videos
 - Every worksheet takes a student 75 minutes (a class period) or less, done alone as homework or in place of the lecture, so Background still teaches the idea, and every step says what to do and how: what to set, which readout to
