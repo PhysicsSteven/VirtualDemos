@@ -199,7 +199,7 @@
   }
   function bodyPos(b, jd, out) { return orbitPos(b.a, b.e, b.I, b.w, b.N, wrap180(b.L0 + b.n * (jd - J2000) - b.w) * DEG, out); }
   // ==CORE END==
-  if (typeof document === 'undefined') { module.exports = { PL, elements, planetPos, orbitPos, meanLong, makeBelts, bodyPos, nOf, kepler }; return; }
+  if (typeof document === 'undefined') return;
 
   const $ = (id) => document.getElementById(id);
   const AU_KM = VDC.au / 1000, RSUN = VDC.Rsun / 1000;
@@ -221,7 +221,7 @@
     kuiper: { follow: 'sun', frame: 'none', size: 'big', th: -1.9, ph: 1.2, zoom: 0.72, speed: '3652.5', hint: 'Past Neptune, the Kuiper belt of icy bodies, 30 to 50 AU out, and the scattered disk beyond. Pluto\'s eccentric, tilted orbit brings it inside Neptune\'s for 20 of its 248 years, yet the two never come close.' },
     trojans: { follow: 'sun', frame: 'jupiter', size: 'big', th: -1.9, ph: 0.35, zoom: 4, speed: '365.25', hint: 'The view turns with Jupiter, so Jupiter stands still. The Trojans gather 60° ahead and behind it, and the Hildas trace a triangle: each passes Jupiter only near its perihelion, when it is farthest from Jupiter\'s orbit. The main belt still streams past.' },
     plutinos: { follow: 'sun', frame: 'neptune', size: 'big', th: -1.9, ph: 0.35, zoom: 0.75, speed: '3652.5', hint: 'The view turns with Neptune. Plutinos (pink), Pluto among them, go round twice while Neptune goes round three times, and they reach perihelion far from Neptune: they crowd into lobes and stay clear of it.' },
-    empty: { follow: 'sun', frame: 'none', size: 'true', th: -1.9, ph: 0.85, zoom: 6.5, speed: '30.4375', hint: 'The same view of the inner planets with every body at its true size on the same scale as the distances. Even the Sun is under a pixel or two, and the planets are dots placed only so you can find them. Zoom in on a planet to see it.' },
+    empty: { follow: 'sun', frame: 'none', size: 'true', th: -1.9, ph: 0.85, zoom: 6.5, speed: '30.4375', hint: 'The same view of the inner planets with every body at its true size on the same scale as the distances. Even the Sun is less than a pixel across, and the planets are dots placed only so you can find them. Zoom in on a planet to see it.' },
     earth: { follow: 'earth', frame: 'none', size: 'true', th: -1.9, ph: 1.2, zoom: 45000, speed: '1', hint: 'Centered on Earth at true size. Zoom out (scroll or −) to watch Earth shrink to a dot long before the Sun comes into the picture: the Sun is 109 Earth diameters across and 11,700 Earth diameters away.' },
   };
   const S = { jd: todayJD(), run: false, speed: 365.25, size: 'big', follow: 'sun', frame: 'none', preset: 'whole', frameL0: 0 };
@@ -231,9 +231,9 @@
 
   const pad = (n) => String(n).padStart(2, '0');
   function dateText(jd) {
-    const d = new Date((jd - 2440587.5) * 86400000), y = d.getUTCFullYear();
-    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return `${d.getUTCDate()} ${M[d.getUTCMonth()]} ${y < 0 ? -y + ' BC' : y}`;
+    const d = new Date((jd - 2440587.5) * 86400000), lang = document.documentElement.getAttribute('data-vd-lang');
+    try { return d.toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch (_) { return d.toISOString().slice(0, 10); }
   }
   function frameAngle() { return S.frame === 'none' ? 0 : -(meanLong(S.frame, S.jd) - S.frameL0) * DEG; }
   function buildOrbits() {

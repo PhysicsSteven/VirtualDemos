@@ -64,6 +64,21 @@
      ]
     },
     {
+     "demo": "solar-system-scale",
+     "title": "The Solar System to Scale",
+     "desc": "The Sun, the eight planets and Pluto in 3D at their true distances and moving at their true speeds, with the asteroid belt, Jupiter's Trojans and the Kuiper belt. Turn it edge on to see how flat it is, switch to true sizes to see how empty it is, and turn with Jupiter or Neptune to see the resonant groups stand still.",
+     "tags": [
+      "solar system",
+      "scale model",
+      "planets",
+      "asteroid belt",
+      "Kuiper belt",
+      "Trojans",
+      "ecliptic",
+      "orbits"
+     ]
+    },
+    {
      "demo": "kepler-orbits",
      "title": "Kepler's Laws",
      "desc": "Launch a planet by dragging its velocity arrow. Watch ellipses form, equal areas sweep out in equal times, and the orbit land on P² = a³/M with the real planets.",

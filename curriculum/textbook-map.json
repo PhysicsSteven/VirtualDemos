@@ -2197,6 +2197,7 @@
           "requirement": "module",
           "sections": [],
           "demos": [
+            "solar-system-scale",
             "craters",
             "inside-a-planet",
             "comets"
@@ -2219,6 +2220,7 @@
           "sections": [],
           "demos": [
             "units",
+            "solar-system-scale",
             "celestial-sphere",
             "seasons",
             "moon-phases",
@@ -2301,7 +2303,8 @@
             "solar-system-formation",
             "rotation",
             "planet-temperatures",
-            "life-in-the-universe"
+            "life-in-the-universe",
+            "solar-system-scale"
           ],
           "dates": "Jan 6 to 11, after Test 1",
           "note": "Day 1, forming stars and planets: the clues, collapse and spin, the frost line and building planets. Day 2, planet temperatures: the no greenhouse temperature, habitable zones, and Venus against the formula.",
@@ -2400,7 +2403,8 @@
             "resonances",
             "craters",
             "giant-planets",
-            "tides"
+            "tides",
+            "solar-system-scale"
           ],
           "dates": "Feb 5 to 15, with Mardi Gras inside",
           "required": "intro-giant-planets",
@@ -2421,7 +2425,8 @@
             "seasons",
             "kepler-orbits",
             "resonances",
-            "comets"
+            "comets",
+            "solar-system-scale"
           ],
           "dates": "Feb 17 to 19",
           "required": "comet-tails",
@@ -9525,6 +9530,21 @@
       "note": "New 2026-12-06 (Claude, Steve asked for a thumbtack and string ellipse demo): two tacks (foci), a string of length 2a and a pencil that draws only when the string is tight, so d1 + d2 = 2a everywhere; names the foci, center, vertices, axes, a, b, c and e, the a, b, c triangle, perihelion and aphelion with the Sun on one tack, and a Label it yourself mode. Setups: a 3, 4, 5 ellipse, a circle, Earth, Mars, Mercury, Pluto and Halley. Astro 2203 Week 2 beside Kepler's Laws (supplementary); also Mathematics, Geometry and conic sections. No worksheet (Steve has not asked for one).",
       "title": "Drawing an Ellipse",
       "url": "demos/ellipse.html",
+      "handouts": []
+    },
+    {
+      "demo": "solar-system-scale",
+      "course": [
+        "astro-2203",
+        "astro"
+      ],
+      "sections": [],
+      "role": "demo",
+      "beyond_book": true,
+      "status": "usable",
+      "note": "New 2026-12-28 (Claude, Steve asked for the solar system to scale and in motion, in 3D, with the belts, for his lectures): the Sun, the eight planets and Pluto on JPL elements from today, true distances and speeds, Enlarged or True sizes, the asteroid belt with Kirkwood gaps, Trojans, Hildas, the Kuiper belt with plutinos and the scattered disk as simulated samples; turn with Jupiter or Neptune. No worksheet (Steve).",
+      "title": "The Solar System to Scale",
+      "url": "demos/solar-system-scale.html",
       "handouts": []
     },
     {

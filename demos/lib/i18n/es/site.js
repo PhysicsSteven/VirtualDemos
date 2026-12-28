@@ -1,7 +1,7 @@
 /* site in es: English key, translation (tools/i18n.cjs todo and merge; see demos/lib/i18n.md) */
 VDI18N.add('es', 'site', {
-"Gravitational Waves":
-  "Ondas gravitacionales",
+"Charges in Magnetic Fields":
+  "Cargas en campos magnéticos",
 "See the recent changes to the site":
   "Ve los cambios recientes del sitio",
 "What’s new":
@@ -28,8 +28,8 @@ VDI18N.add('es', 'site', {
   "<a><span>Notas para la enseñanza</span></a>",
 "<a>Showcase: the demos to try first</a>":
   "<a>Muestra: las demos para probar primero</a>",
-"<span>Gravitational Waves →</span>":
-  "<span>Ondas gravitacionales →</span>",
+"<span>Charges in Magnetic Fields →</span>":
+  "<span>Cargas en campos magnéticos →</span>",
 "Teaching with the site":
   "Enseñar con el sitio",
 "Projector mode and a QR code on every demo, so students follow on their phones":
@@ -242,6 +242,10 @@ VDI18N.add('es', 'site', {
   "Leyes de Kepler",
 "Launch a planet by dragging its velocity arrow. Watch ellipses form, equal areas sweep out in equal times, and the orbit land on P² = a³/M with the real planets.":
   "Lanza un planeta arrastrando su flecha de velocidad. Observa cómo se forman elipses, cómo se barren áreas iguales en tiempos iguales y cómo la órbita cumple P² = a³/M con los planetas reales.",
+"The Solar System to Scale":
+  "El sistema solar a escala",
+"The Sun, the eight planets and Pluto in 3D at their true distances and moving at their true speeds, with the asteroid belt, Jupiter's Trojans and the Kuiper belt. Turn it edge on to see how flat it is, switch to true sizes to see how empty it is, and turn with Jupiter or Neptune to see the resonant groups stand still.":
+  "El Sol, los ocho planetas y Plutón en 3D a sus distancias verdaderas y moviéndose a sus velocidades verdaderas, con el cinturón de asteroides, los troyanos de Júpiter y el cinturón de Kuiper. Ponlo de canto para ver qué plano es, cambia a tamaños reales para ver qué vacío está, y gira con Júpiter o Neptuno para ver quietos a los grupos resonantes.",
 "Tides":
   "Mareas",
 "See why the Moon raises two ocean bulges, not one: subtract the pull at Earth's center from the pull everywhere else. Watch a city's tides over a day and spring and neap tides over a month.":
@@ -340,6 +344,10 @@ VDI18N.add('es', 'site', {
   "Timbre y armónicos",
 "Build a tone from its harmonics and hear it: square, sawtooth and triangle waves, spectra like real instruments, the missing fundamental, and why phase barely matters.":
   "Construye un tono a partir de sus armónicos y escúchalo: ondas cuadradas, de diente de sierra y triangulares, espectros como los de instrumentos reales, la fundamental ausente y por qué la fase casi no importa.",
+"Fourier Circles":
+  "Círculos de Fourier",
+"A chain of turning circles, each riding on the rim of the one before, guides a pencil around a square, a star, a heart, your own drawing or the outline of an imported picture: a Fourier series you can watch. Change the number of circles, see the spectrum and every coefficient, and build square, sawtooth and triangle waves from sine terms.":
+  "Una cadena de círculos que giran, cada uno montado en el borde del anterior, guía un lápiz alrededor de un cuadrado, una estrella, un corazón, tu propio dibujo o el contorno de una imagen importada: una serie de Fourier que puedes ver. Cambia el número de círculos, mira el espectro y cada coeficiente, y construye ondas cuadradas, de diente de sierra y triangulares con términos de seno.",
 "From Rhythm to Pitch":
   "Del ritmo a la altura",
 "Spin toothed wheels on one axle and hear a beat speed up into a note: {#} : {#} : {#} is a polyrhythm when the axle turns slowly and a major chord when it spins fast, and changing the axle's speed bar by bar plays a tune.":
@@ -462,8 +470,6 @@ VDI18N.add('es', 'site', {
   "Transformadores",
 "Two coils on an iron core: change the turns and the load and watch V_S/V_P follow N_S/N_P on live traces, switch to a real core with leakage and winding resistance, then send power down a long line and see the I²R loss fall as {#}/V².":
   "Dos bobinas en un núcleo de hierro: cambia el número de vueltas y la carga y observa cómo V_S/V_P sigue a N_S/N_P en trazas en vivo, cambia a un núcleo real con fugas y resistencia del devanado, y luego manda potencia por una línea larga y ve cómo la pérdida I²R baja como {#}/V².",
-"Charges in Magnetic Fields":
-  "Cargas en campos magnéticos",
 "Launch protons, electrons and alphas into a magnetic field and watch them circle at a period that doesn't depend on speed. Build a velocity selector, a mass spectrometer that separates neon isotopes and a cyclotron, trap protons in a magnetic bottle, and watch the Hall voltage build up in a strip.":
   "Lanza protones, electrones y partículas alfa a un campo magnético y obsérvalos girar con un periodo que no depende de la rapidez. Construye un selector de velocidades, un espectrómetro de masas que separa los isótopos del neón y un ciclotrón, atrapa protones en una botella magnética y observa cómo se forma el voltaje Hall en una tira.",
 "Force on a Current":
@@ -596,6 +602,8 @@ VDI18N.add('es', 'site', {
   "Velocidad, momento y energía cerca de c",
 "Time a probe fired from a fast rocket, push a particle with a steady force, and time electrons over {#} m as Bertozzi did: velocities don't simply add, momentum is γmv and kinetic energy is (γ − {#})mc².":
   "Cronometra una sonda disparada desde un cohete rápido, empuja una partícula con una fuerza constante y cronometra electrones a lo largo de {#} m como lo hizo Bertozzi: las velocidades no simplemente se suman, el momento es γmv y la energía cinética es (γ − {#})mc².",
+"Gravitational Waves":
+  "Ondas gravitacionales",
 "Two black holes spiral together and shake space. Watch the orbit shrink and the wave chirp up in pitch to the merger and ringdown, see LIGO's four kilometer arms stretch by a thousandth of a proton, weigh the black holes from the real GW150914 signal, and race gravity against light from GW170817.":
   "Dos agujeros negros giran en espiral uno hacia el otro y sacuden el espacio. Mira cómo se encoge la órbita y cómo la onda sube de tono hasta la fusión y la vibración final, ve cómo los brazos de cuatro kilómetros de LIGO se estiran una milésima de protón, pesa los agujeros negros con la señal real de GW150914 y pon a competir la gravedad contra la luz con GW170817.",
 "Photoelectric Effect":
@@ -2490,6 +2498,8 @@ VDI18N.add('es', 'site', {
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: Zonas habitables y la ecuación de Drake<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "Planets and their surfaces":
   "Los planetas y sus superficies",
+"<a>The Solar System to Scale</a>":
+  "<a>El sistema solar a escala</a>",
 "<a>Craters, Cooling and Surface Ages</a>":
   "<a>Cráteres, enfriamiento y edades de superficies</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet {#}: Craters and the Ages of the Moon's Surface (Astro {#})<span>{#} min · algebra</span></a> <a>Worksheet {#}: Dating the Surface of Mars (Astro {#})<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -2598,8 +2608,8 @@ VDI18N.add('es', 'site', {
   "Examen {#} · Unidad {#}: El cielo, la gravedad y la luz",
 "<span>Test review</span><span>Wed Jan {#}</span>":
   "<span>Repaso para el examen</span><span>Mié {#} de ene.</span>",
-"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
-  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Solar System to Scale</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El sistema solar a escala</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
 "Week {#} · Unit {#}, Days {#} and {#}: Forming planets, their temperatures and habitable zones":
   "Semana {#} · Unidad {#}, días {#} y {#}: La formación de los planetas, sus temperaturas y las zonas habitables",
 "<span>Jan {#} to {#}, after Test {#}</span>":
@@ -2612,6 +2622,8 @@ VDI18N.add('es', 'site', {
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: Construir un sistema solar<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: Planet Temperatures and Habitable Zones<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: Temperaturas planetarias y zonas habitables<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"Also used this week: <a>The Solar System to Scale</a> <span>(card under <a>Week {#}</a>)</span>":
+  "También se usa esta semana: <a>El sistema solar a escala</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
 "Week {#} · Unit {#}, Days {#} to {#}: The Moon, craters and the Earth":
   "Semana {#} · Unidad {#}, días {#} a {#}: La Luna, los cráteres y la Tierra",
 "<span>Jan {#} to {#}</span>":
@@ -2654,8 +2666,8 @@ VDI18N.add('es', 'site', {
   "Examen {#} · Unidad {#}: La formación de los planetas, la Tierra y la Luna, y los planetas terrestres",
 "<span>Test review</span><span>Wed Feb {#}</span>":
   "<span>Repaso para el examen</span><span>Mié {#} de feb.</span>",
-"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: Forming planets, their temperatures and habitable zones</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: The Moon, craters and the Earth</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Mercury, Venus and Mars through the telescope</a> · <a>Week {#} · Unit {#}, Day {#}: Martian geology, water and moons</a>. Their demos: <a>Building a Solar System</a> · <a>Rotation and Torque</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Life in the Universe</a> · <a>Inside a Planet</a> · <a>Tides</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Radioactive Decay</a> · <a>Fluids: Pressure, Buoyancy and Flow</a> · <a>Gas in a Box</a> · <a>Reasons for Seasons</a> · <a>Kepler's Laws</a>":
-  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: La formación de los planetas, sus temperaturas y las zonas habitables</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: La Luna, los cráteres y la Tierra</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Mercurio, Venus y Marte a través del telescopio</a> · <a>Semana {#} · Unidad {#}, día {#}: Geología, agua y lunas de Marte</a>. Sus demos: <a>Construir un sistema solar</a> · <a>Rotación y torca</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>La vida en el universo</a> · <a>El interior de un planeta</a> · <a>Mareas</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Decaimiento radiactivo</a> · <a>Fluidos: presión, flotación y flujo</a> · <a>Gas en una caja</a> · <a>Las razones de las estaciones</a> · <a>Leyes de Kepler</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: Forming planets, their temperatures and habitable zones</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: The Moon, craters and the Earth</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Mercury, Venus and Mars through the telescope</a> · <a>Week {#} · Unit {#}, Day {#}: Martian geology, water and moons</a>. Their demos: <a>Building a Solar System</a> · <a>Rotation and Torque</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Life in the Universe</a> · <a>The Solar System to Scale</a> · <a>Inside a Planet</a> · <a>Tides</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Radioactive Decay</a> · <a>Fluids: Pressure, Buoyancy and Flow</a> · <a>Gas in a Box</a> · <a>Reasons for Seasons</a> · <a>Kepler's Laws</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: La formación de los planetas, sus temperaturas y las zonas habitables</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: La Luna, los cráteres y la Tierra</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Mercurio, Venus y Marte a través del telescopio</a> · <a>Semana {#} · Unidad {#}, día {#}: Geología, agua y lunas de Marte</a>. Sus demos: <a>Construir un sistema solar</a> · <a>Rotación y torca</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>La vida en el universo</a> · <a>El sistema solar a escala</a> · <a>El interior de un planeta</a> · <a>Mareas</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Decaimiento radiactivo</a> · <a>Fluidos: presión, flotación y flujo</a> · <a>Gas en una caja</a> · <a>Las razones de las estaciones</a> · <a>Leyes de Kepler</a>",
 "Week {#} · Unit {#}, Days {#} to {#}: Asteroids, Jupiter, the Galilean moons and Saturn":
   "Semana {#} · Unidad {#}, días {#} a {#}: Asteroides, Júpiter, las lunas galileanas y Saturno",
 "<span>Feb {#} to {#}, with Mardi Gras inside</span>":
@@ -2670,8 +2682,8 @@ VDI18N.add('es', 'site', {
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: Puntos de Lagrange: asteroides troyanos y estacionamientos en el espacio<span>{#} min · álgebra</span></a> <a>Notas</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min</span></a> <a>Worksheet: Orbital Resonances<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min</span></a> <a>Hoja de trabajo: Resonancias orbitales<span>{#} min · álgebra</span></a> <a>Notas</a>",
-"Also used this week: <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Craters, Cooling and Surface Ages</a> <span>(card under <a>Week {#}</a>)</span> · <a>Tides</a> <span>(card under <a>Week {#}</a>)</span>":
-  "También se usa esta semana: <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Cráteres, enfriamiento y edades de superficies</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Mareas</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
+"Also used this week: <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Craters, Cooling and Surface Ages</a> <span>(card under <a>Week {#}</a>)</span> · <a>Tides</a> <span>(card under <a>Week {#}</a>)</span> · <a>The Solar System to Scale</a> <span>(card under <a>Week {#}</a>)</span>":
+  "También se usa esta semana: <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Cráteres, enfriamiento y edades de superficies</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Mareas</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>El sistema solar a escala</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
 "Week {#} · Unit {#}, Days {#} and {#}: Uranus, Neptune, Pluto and comets":
   "Semana {#} · Unidad {#}, días {#} y {#}: Urano, Neptuno, Plutón y los cometas",
 "<span>Feb {#} to {#}</span>":
@@ -2682,8 +2694,8 @@ VDI18N.add('es', 'site', {
   "Día {#}, los gigantes de hielo: un planeta acostado, Neptuno encontrado con un lápiz, y Tritón. Día {#}, Plutón, el cinturón de Kuiper y los cometas: qué es un planeta, Plutón y Neptuno, los cometas y sus colas, de dónde vienen los cometas y las lluvias de meteoros.",
 "More with Comets and Meteor Showers: <a>Start here</a> <span>({#} min)</span> · <a>Notes</a>":
   "Más con Cometas y lluvias de meteoros: <a>Empieza aquí</a> <span>({#} min)</span> · <a>Notas</a>",
-"Also used this week: <a>Planet Temperatures and Habitable Zones</a> <span>(card under <a>Week {#}</a>)</span> · <a>Reasons for Seasons</a> <span>(card under <a>Week {#}</a>)</span> · <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Orbital Resonances</a> <span>(card under <a>Week {#}</a>)</span>":
-  "También se usa esta semana: <a>Temperaturas planetarias y zonas habitables</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Las razones de las estaciones</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Resonancias orbitales</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
+"Also used this week: <a>Planet Temperatures and Habitable Zones</a> <span>(card under <a>Week {#}</a>)</span> · <a>Reasons for Seasons</a> <span>(card under <a>Week {#}</a>)</span> · <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Orbital Resonances</a> <span>(card under <a>Week {#}</a>)</span> · <a>The Solar System to Scale</a> <span>(card under <a>Week {#}</a>)</span>":
+  "También se usa esta semana: <a>Temperaturas planetarias y zonas habitables</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Las razones de las estaciones</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Resonancias orbitales</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>El sistema solar a escala</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
 "Week {#} · Unit {#}, Days {#} and {#}: Binary stars and planets around other stars":
   "Semana {#} · Unidad {#}, días {#} y {#}: Estrellas binarias y planetas alrededor de otras estrellas",
 "<span>Feb {#} to {#}, a review week ending with Test {#}</span>":
@@ -2700,8 +2712,8 @@ VDI18N.add('es', 'site', {
   "Examen {#} · Unidad {#}: Asteroides, los planetas exteriores, los cometas y los exoplanetas",
 "<span>Test review</span><span>Fri Feb {#}</span>":
   "<span>Repaso para el examen</span><span>Vie {#} de feb.</span>",
-"Review the units <a>Week {#} · Unit {#}, Days {#} to {#}: Asteroids, Jupiter, the Galilean moons and Saturn</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Uranus, Neptune, Pluto and comets</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Binary stars and planets around other stars</a>. Their demos: <a>Kepler's Laws</a> · <a>Lagrange Points</a> · <a>Orbital Resonances</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Giant Planets, Rings and Moons</a> · <a>Tides</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Reasons for Seasons</a> · <a>Comets and Meteor Showers</a> · <a>Cosmic Distance Ladder</a> · <a>Doppler Effect and Shock Waves</a> · <a>Finding Exoplanets</a> · <a>Circular Apertures and Resolution</a> · <a>Life in the Universe</a>":
-  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} a {#}: Asteroides, Júpiter, las lunas galileanas y Saturno</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Urano, Neptuno, Plutón y los cometas</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Estrellas binarias y planetas alrededor de otras estrellas</a>. Sus demos: <a>Leyes de Kepler</a> · <a>Puntos de Lagrange</a> · <a>Resonancias orbitales</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Mareas</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>Las razones de las estaciones</a> · <a>Cometas y lluvias de meteoros</a> · <a>Escalera de distancias cósmicas</a> · <a>Efecto Doppler y ondas de choque</a> · <a>Encontrar exoplanetas</a> · <a>Aberturas circulares y resolución</a> · <a>La vida en el universo</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} to {#}: Asteroids, Jupiter, the Galilean moons and Saturn</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Uranus, Neptune, Pluto and comets</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Binary stars and planets around other stars</a>. Their demos: <a>Kepler's Laws</a> · <a>Lagrange Points</a> · <a>Orbital Resonances</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Giant Planets, Rings and Moons</a> · <a>Tides</a> · <a>The Solar System to Scale</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Reasons for Seasons</a> · <a>Comets and Meteor Showers</a> · <a>Cosmic Distance Ladder</a> · <a>Doppler Effect and Shock Waves</a> · <a>Finding Exoplanets</a> · <a>Circular Apertures and Resolution</a> · <a>Life in the Universe</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} a {#}: Asteroides, Júpiter, las lunas galileanas y Saturno</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Urano, Neptuno, Plutón y los cometas</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Estrellas binarias y planetas alrededor de otras estrellas</a>. Sus demos: <a>Leyes de Kepler</a> · <a>Puntos de Lagrange</a> · <a>Resonancias orbitales</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Mareas</a> · <a>El sistema solar a escala</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>Las razones de las estaciones</a> · <a>Cometas y lluvias de meteoros</a> · <a>Escalera de distancias cósmicas</a> · <a>Efecto Doppler y ondas de choque</a> · <a>Encontrar exoplanetas</a> · <a>Aberturas circulares y resolución</a> · <a>La vida en el universo</a>",
 "Thermodynamics · Virtual Physics Demos":
   "Termodinámica · Demos virtuales de física",
 "<b>Heat and the laws of thermodynamics</b>":
@@ -2886,6 +2898,8 @@ VDI18N.add('es', 'site', {
   "<a>Timbre y armónicos</a>",
 "<a>Open demo</a> <a>Worksheet {#}: Timbre and Harmonics<span>{#} min · algebra</span></a> <a>Worksheet {#}: Sampling and Aliasing<span>{#} min · algebra</span></a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Hoja de trabajo {#}: Timbre y armónicos<span>{#} min · álgebra</span></a> <a>Hoja de trabajo {#}: Muestreo y aliasing<span>{#} min · álgebra</span></a> <a>Notas</a>",
+"<a>Fourier Circles</a>":
+  "<a>Círculos de Fourier</a>",
 "<span>{#}:{#}</span> Shock Waves":
   "<span>{#}:{#}</span> Ondas de choque",
 "<a>Open demo</a> <a>Worksheet: Doppler Effect and Shock Waves<span>{#} min · algebra</span></a> <a>Notes</a>":
@@ -3392,12 +3406,12 @@ VDI18N.add('es', 'site', {
   "<a>Intensidad del sonido y decibeles</a> · <a>Interferencia de dos bocinas</a> · <a>Acústica de salas y la cámara anecoica</a> · <a>La audición y el oído</a>",
 "<span>{#}:{#}</span><span>Normal Modes of a Standing Sound Wave</span>":
   "<span>{#}:{#}</span><span>Modos normales de una onda sonora estacionaria</span>",
-"<a>Timbre and Harmonics</a> · <a>Resonators</a> · <a>Kundt's Tube</a>":
-  "<a>Timbre y armónicos</a> · <a>Resonadores</a> · <a>Tubo de Kundt</a>",
+"<a>Timbre and Harmonics</a> · <a>Resonators</a> · <a>Kundt's Tube</a> · <a>Fourier Circles</a>":
+  "<a>Timbre y armónicos</a> · <a>Resonadores</a> · <a>Tubo de Kundt</a> · <a>Círculos de Fourier</a>",
 "<span>{#}:{#}</span><span>Sources of Musical Sound</span>":
   "<span>{#}:{#}</span><span>Fuentes de sonido musical</span>",
-"<a>Timbre and Harmonics</a> · <a>From Rhythm to Pitch</a>":
-  "<a>Timbre y armónicos</a> · <a>Del ritmo a la altura</a>",
+"<a>Timbre and Harmonics</a> · <a>From Rhythm to Pitch</a> · <a>Fourier Circles</a>":
+  "<a>Timbre y armónicos</a> · <a>Del ritmo a la altura</a> · <a>Círculos de Fourier</a>",
 "<span>{#}:{#}</span><span>Beats</span><span><a>Standing Waves</a></span>":
   "<span>{#}:{#}</span><span>Pulsaciones</span><span><a>Ondas estacionarias</a></span>",
 "<span>{#}:{#}</span><span>The Doppler Effect</span>":
@@ -4110,8 +4124,8 @@ VDI18N.add('es', 'site', {
   "<span>Capítulo {#}</span> Otros mundos: introducción al sistema solar <span>{#} secciones · {#} demos</span>",
 "<span>{#}</span><span>Overview of Our Planetary System</span>":
   "<span>{#}</span><span>Panorama de nuestro sistema planetario</span>",
-"<a>Units, Scales and Estimates</a> · <a>Kepler's Laws</a> · <a>Giant Planets, Rings and Moons</a> · <a>Worksheet: How Big Is the Solar System? (Astro {#})</a>":
-  "<a>Unidades, escalas y estimaciones</a> · <a>Leyes de Kepler</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar? (Astro {#})</a>",
+"<a>Units, Scales and Estimates</a> · <a>The Solar System to Scale</a> · <a>Kepler's Laws</a> · <a>Giant Planets, Rings and Moons</a> · <a>Worksheet: How Big Is the Solar System? (Astro {#})</a>":
+  "<a>Unidades, escalas y estimaciones</a> · <a>El sistema solar a escala</a> · <a>Leyes de Kepler</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar? (Astro {#})</a>",
 "<span>{#}</span><span>Composition and Structure of Planets</span>":
   "<span>{#}</span><span>Composición y estructura de los planetas</span>",
 "<a>Inside a Planet</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Worksheet: Inside a Planet (Astro {#})</a>":
@@ -4226,8 +4240,8 @@ VDI18N.add('es', 'site', {
   "<span>Capítulo {#}</span> Cometas y asteroides: los escombros del sistema solar <span>{#} secciones · {#} demos</span>",
 "<span>{#}</span><span>Asteroids</span>":
   "<span>{#}</span><span>Asteroides</span>",
-"<a>Kepler's Laws</a> · <a>Orbital Resonances</a> · <a>Lagrange Points</a> · <a>Worksheet: Lagrange Points: Trojan Asteroids and Parking Spots in Space (Astro {#})</a>":
-  "<a>Leyes de Kepler</a> · <a>Resonancias orbitales</a> · <a>Puntos de Lagrange</a> · <a>Hoja de trabajo: Puntos de Lagrange: asteroides troyanos y estacionamientos en el espacio (Astro {#})</a>",
+"<a>Kepler's Laws</a> · <a>Orbital Resonances</a> · <a>Lagrange Points</a> · <a>The Solar System to Scale</a> · <a>Worksheet: Lagrange Points: Trojan Asteroids and Parking Spots in Space (Astro {#})</a>":
+  "<a>Leyes de Kepler</a> · <a>Resonancias orbitales</a> · <a>Puntos de Lagrange</a> · <a>El sistema solar a escala</a> · <a>Hoja de trabajo: Puntos de Lagrange: asteroides troyanos y estacionamientos en el espacio (Astro {#})</a>",
 "<span>{#}</span><span>Asteroids and Planetary Defense</span>":
   "<span>{#}</span><span>Asteroides y defensa planetaria</span>",
 "<a>Craters, Cooling and Surface Ages</a> · <a>Kepler's Laws</a>":
@@ -4238,12 +4252,14 @@ VDI18N.add('es', 'site', {
   "<a>Cometas y lluvias de meteoros</a> · <a>Leyes de Kepler</a> · <a>Hoja de trabajo: Colas de cometas, órbitas de cometas y lluvias de meteoros</a>",
 "<span>{#}</span><span>The Origin and Fate of Comets and Related Objects</span>":
   "<span>{#}</span><span>Origen y destino de los cometas y objetos afines</span>",
-"<a>Comets and Meteor Showers</a> · <a>Worksheet: Comet Tails, Comet Orbits and Meteor Showers</a>":
-  "<a>Cometas y lluvias de meteoros</a> · <a>Hoja de trabajo: Colas de cometas, órbitas de cometas y lluvias de meteoros</a>",
+"<a>Comets and Meteor Showers</a> · <a>The Solar System to Scale</a> · <a>Worksheet: Comet Tails, Comet Orbits and Meteor Showers</a>":
+  "<a>Cometas y lluvias de meteoros</a> · <a>El sistema solar a escala</a> · <a>Hoja de trabajo: Colas de cometas, órbitas de cometas y lluvias de meteoros</a>",
 "<span>Chapter {#}</span> Cosmic Samples and the Origin of the Solar System <span>{#} sections · {#} demos</span>":
   "<span>Capítulo {#}</span> Muestras cósmicas y el origen del sistema solar <span>{#} secciones · {#} demos</span>",
 "<span>{#}</span><span>Meteors</span>":
   "<span>{#}</span><span>Meteoros</span>",
+"<a>Comets and Meteor Showers</a> · <a>Worksheet: Comet Tails, Comet Orbits and Meteor Showers</a>":
+  "<a>Cometas y lluvias de meteoros</a> · <a>Hoja de trabajo: Colas de cometas, órbitas de cometas y lluvias de meteoros</a>",
 "<span>{#}</span><span>Meteorites: Stones from Heaven</span>":
   "<span>{#}</span><span>Meteoritos: piedras del cielo</span>",
 "<a>Radioactive Decay</a> · <a>Craters, Cooling and Surface Ages</a>":
@@ -5038,8 +5054,8 @@ VDI18N.add('es', 'site', {
   "<a>Efecto Doppler y ondas de choque</a> · <a>Hoja de trabajo: Efecto Doppler y ondas de choque</a>",
 "<span>{#}</span><span>Sound Interference and Resonance: Standing Waves in Air Columns</span>":
   "<span>{#}</span><span>Interferencia y resonancia del sonido: ondas estacionarias en columnas de aire</span>",
-"<a>Resonators</a> · <a>Standing Waves</a> · <a>Timbre and Harmonics</a> · <a>Worksheet: Speed of Sound</a> · <a>Worksheet: Timbre and Harmonics</a>":
-  "<a>Resonadores</a> · <a>Ondas estacionarias</a> · <a>Timbre y armónicos</a> · <a>Hoja de trabajo: Rapidez del sonido</a> · <a>Hoja de trabajo: Timbre y armónicos</a>",
+"<a>Resonators</a> · <a>Standing Waves</a> · <a>Timbre and Harmonics</a> · <a>Fourier Circles</a> · <a>Worksheet: Speed of Sound</a> · <a>Worksheet: Timbre and Harmonics</a>":
+  "<a>Resonadores</a> · <a>Ondas estacionarias</a> · <a>Timbre y armónicos</a> · <a>Círculos de Fourier</a> · <a>Hoja de trabajo: Rapidez del sonido</a> · <a>Hoja de trabajo: Timbre y armónicos</a>",
 "<span>{#}</span><span>Hearing</span>":
   "<span>{#}</span><span>La audición</span>",
 "<a>Hearing and the Ear</a> · <a>Sound Intensity and Decibels</a> · <a>Timbre and Harmonics</a> · <a>Worksheet: Hearing: Decibels, Phons and the Cochlea</a>":
@@ -6602,6 +6618,8 @@ VDI18N.add('es', 'site', {
   "Notas para la enseñanza",
 "One printable page per demo: what it shows, a way to run it in class, questions to ask, common misconceptions and the physics behind it. <a>Back to the demos</a>.":
   "Una página imprimible por demo: qué muestra, una forma de usarla en clase, preguntas para hacer, ideas erróneas comunes y la física detrás. <a>Regresar a las demos</a>.",
+"The Solar System to Scale (notes to come)":
+  "El sistema solar a escala (notas pendientes)",
 "Modern physics":
   "Física moderna",
 "<a>DNA in 3D</a>":
@@ -6630,6 +6648,8 @@ VDI18N.add('es', 'site', {
   "<a>Sucesiones y series</a>",
 "<a>Taylor Polynomials and Series</a>":
   "<a>Polinomios y series de Taylor</a>",
+"Fourier Circles (notes to come)":
+  "Círculos de Fourier (notas pendientes)",
 "<a>Slope Fields and Euler's Method</a>":
   "<a>Campos de pendientes y el método de Euler</a>",
 "<a>Numerical Methods for Motion</a>":
@@ -7238,14 +7258,16 @@ VDI18N.add('es', 'site', {
   "Integrales, series y cambio",
 "Riemann sums and integrals, solids of revolution, sequences and series, Taylor polynomials, slope fields, and how a computer steps the equations of motion.":
   "Sumas de Riemann e integrales, sólidos de revolución, sucesiones y series, polinomios de Taylor, campos de pendientes, y cómo una computadora avanza paso a paso las ecuaciones de movimiento.",
-"<span>OpenStax Vol {#} · Ch. {#}, {#}–{#}, {#}–{#}, {#}, {#} · Vol {#} · Ch. {#} · Vol {#} · Ch. {#}</span>":
-  "<span>OpenStax Vol. {#} · Cap. {#}, {#}–{#}, {#}–{#}, {#}, {#} · Vol. {#} · Cap. {#} · Vol. {#} · Cap. {#}</span>",
+"<span>OpenStax Vol {#} · Ch. {#}, {#}–{#}, {#}–{#}, {#}, {#}, {#} · Vol {#} · Ch. {#} · Vol {#} · Ch. {#}</span>":
+  "<span>OpenStax Vol. {#} · Cap. {#}, {#}–{#}, {#}–{#}, {#}, {#}, {#} · Vol. {#} · Cap. {#} · Vol. {#} · Cap. {#}</span>",
 "Integrals, series and change demos":
   "Demos de integrales, series y cambio",
 "<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: How Fast Do Riemann Sums Converge?</a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: ¿Qué tan rápido convergen las sumas de Riemann?</a> <a>Notas</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: The Small Angle Approximation: How Small Is Small?</a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: La aproximación de ángulo pequeño: ¿qué tan pequeño es pequeño?</a> <a>Notas</a>",
+"In <a>Acoustics</a>":
+  "En <a>Acústica</a>",
 "<a>Open demo</a> <a>Start here<span>{#} min · explore {#} min</span></a> <a>Worksheet: Slope Fields: Cooling Tea and a Growing Culture</a> <a>Notes</a>":
   "<a>Abrir demo</a> <a>Empieza aquí<span>{#} min · explora {#} min</span></a> <a>Hoja de trabajo: Campos de pendientes: té que se enfría y un cultivo que crece</a> <a>Notas</a>",
 "<b>Before the worksheet:</b> Simple harmonic motion; conservation of energy; slopes on log scale graphs":
@@ -7440,8 +7462,6 @@ VDI18N.add('es', 'site', {
   "<b>Antes de la hoja de trabajo:</b> Ondas estacionarias en una cuerda; armónicos; rapidez de onda; pulsaciones entre dos tonos",
 "<b>Before the worksheet:</b> Standing waves on a string; wave speed and tension; fitting a line to data":
   "<b>Antes de la hoja de trabajo:</b> Ondas estacionarias en una cuerda; rapidez de onda y tensión; ajustar una recta a datos",
-"In <a>Acoustics</a>":
-  "En <a>Acústica</a>",
 "<b>Before the worksheet:</b> Waves on a string; wave speed; energy and power of a wave":
   "<b>Antes de la hoja de trabajo:</b> Ondas en una cuerda; rapidez de onda; energía y potencia de una onda",
 "Also under <a>Interference and diffraction</a>":
@@ -7622,6 +7642,8 @@ VDI18N.add('es', 'site', {
   "<b>Antes de la hoja de trabajo:</b> Interferencia de ondas; diferencia de trayectoria; longitud de onda, frecuencia y rapidez de onda",
 "<b>Before the worksheets:</b> {#}. Sound waves, frequency and harmonics; decibels; adding waves · {#}. Frequency and period; harmonics of a tone; sine waves":
   "<b>Antes de las hojas de trabajo:</b> {#}. Ondas sonoras, frecuencia y armónicos; decibeles; suma de ondas · {#}. Frecuencia y periodo; armónicos de un tono; ondas senoidales",
+"Also under <a>Integrals, series and change</a>":
+  "También en <a>Integrales, series y cambio</a>",
 "<b>Before the worksheet:</b> Standing waves in a pipe; nodes and antinodes; speed of sound; fitting a line":
   "<b>Antes de la hoja de trabajo:</b> Ondas estacionarias en un tubo; nodos y antinodos; rapidez del sonido; ajustar una línea",
 "Also under <a>Oscillations and waves</a>":
@@ -7744,6 +7766,30 @@ VDI18N.add('es', 'site', {
   "{n} demos tienen una actividad así.",
 "No demo has that combination. A Start here needs no math; try Any.":
   "Ninguna demo tiene esa combinación. Un Empieza aquí no necesita matemáticas; prueba Cualquiera.",
+"<span>Gravitational Waves →</span>":
+  "<span>Ondas gravitacionales →</span>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: The sky, the Sun and the Moon</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: From Greek models to Newton’s gravity</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: Telescopes, light and spectra</a>. Their demos: <a>Units, Scales and Estimates</a> · <a>The Sky and the Celestial Sphere</a> · <a>Reasons for Seasons</a> · <a>Moon Phases</a> · <a>Gyroscope Precession</a> · <a>Retrograde Motion and World Models</a> · <a>Kepler's Laws</a> · <a>Drawing an Ellipse</a> · <a>Gravity Near Earth</a> · <a>Optics Bench</a> · <a>Circular Apertures and Resolution</a> · <a>Telescope Aberrations</a> · <a>Build a Microscope or Telescope</a> · <a>Electromagnetic Waves</a> · <a>Blackbody Radiation</a> · <a>Spectra Explorer</a> · <a>Doppler Effect and Shock Waves</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: El cielo, el Sol y la Luna</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: De los modelos griegos a la gravedad de Newton</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: Telescopios, luz y espectros</a>. Sus demos: <a>Unidades, escalas y estimaciones</a> · <a>El cielo y la esfera celeste</a> · <a>Las razones de las estaciones</a> · <a>Fases de la Luna</a> · <a>Precesión del giroscopio</a> · <a>Movimiento retrógrado y modelos del mundo</a> · <a>Leyes de Kepler</a> · <a>Cómo dibujar una elipse</a> · <a>Gravedad cerca de la Tierra</a> · <a>Banco óptico</a> · <a>Aberturas circulares y resolución</a> · <a>Aberraciones de telescopios</a> · <a>Construye un microscopio o un telescopio</a> · <a>Ondas electromagnéticas</a> · <a>Radiación de cuerpo negro</a> · <a>Explorador de espectros</a> · <a>Efecto Doppler y ondas de choque</a>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} and {#}: Forming planets, their temperatures and habitable zones</a> · <a>Week {#} · Unit {#}, Days {#} to {#}: The Moon, craters and the Earth</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Mercury, Venus and Mars through the telescope</a> · <a>Week {#} · Unit {#}, Day {#}: Martian geology, water and moons</a>. Their demos: <a>Building a Solar System</a> · <a>Rotation and Torque</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Life in the Universe</a> · <a>Inside a Planet</a> · <a>Tides</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Radioactive Decay</a> · <a>Fluids: Pressure, Buoyancy and Flow</a> · <a>Gas in a Box</a> · <a>Reasons for Seasons</a> · <a>Kepler's Laws</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} y {#}: La formación de los planetas, sus temperaturas y las zonas habitables</a> · <a>Semana {#} · Unidad {#}, días {#} a {#}: La Luna, los cráteres y la Tierra</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Mercurio, Venus y Marte a través del telescopio</a> · <a>Semana {#} · Unidad {#}, día {#}: Geología, agua y lunas de Marte</a>. Sus demos: <a>Construir un sistema solar</a> · <a>Rotación y torca</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>La vida en el universo</a> · <a>El interior de un planeta</a> · <a>Mareas</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Decaimiento radiactivo</a> · <a>Fluidos: presión, flotación y flujo</a> · <a>Gas en una caja</a> · <a>Las razones de las estaciones</a> · <a>Leyes de Kepler</a>",
+"Also used this week: <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Craters, Cooling and Surface Ages</a> <span>(card under <a>Week {#}</a>)</span> · <a>Tides</a> <span>(card under <a>Week {#}</a>)</span>":
+  "También se usa esta semana: <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Cráteres, enfriamiento y edades de superficies</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Mareas</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
+"Also used this week: <a>Planet Temperatures and Habitable Zones</a> <span>(card under <a>Week {#}</a>)</span> · <a>Reasons for Seasons</a> <span>(card under <a>Week {#}</a>)</span> · <a>Kepler's Laws</a> <span>(card under <a>Week {#}</a>)</span> · <a>Orbital Resonances</a> <span>(card under <a>Week {#}</a>)</span>":
+  "También se usa esta semana: <a>Temperaturas planetarias y zonas habitables</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Las razones de las estaciones</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Leyes de Kepler</a> <span>(tarjeta en <a>Semana {#}</a>)</span> · <a>Resonancias orbitales</a> <span>(tarjeta en <a>Semana {#}</a>)</span>",
+"Review the units <a>Week {#} · Unit {#}, Days {#} to {#}: Asteroids, Jupiter, the Galilean moons and Saturn</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Uranus, Neptune, Pluto and comets</a> · <a>Week {#} · Unit {#}, Days {#} and {#}: Binary stars and planets around other stars</a>. Their demos: <a>Kepler's Laws</a> · <a>Lagrange Points</a> · <a>Orbital Resonances</a> · <a>Craters, Cooling and Surface Ages</a> · <a>Giant Planets, Rings and Moons</a> · <a>Tides</a> · <a>Planet Temperatures and Habitable Zones</a> · <a>Reasons for Seasons</a> · <a>Comets and Meteor Showers</a> · <a>Cosmic Distance Ladder</a> · <a>Doppler Effect and Shock Waves</a> · <a>Finding Exoplanets</a> · <a>Circular Apertures and Resolution</a> · <a>Life in the Universe</a>":
+  "Repasa las unidades <a>Semana {#} · Unidad {#}, días {#} a {#}: Asteroides, Júpiter, las lunas galileanas y Saturno</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Urano, Neptuno, Plutón y los cometas</a> · <a>Semana {#} · Unidad {#}, días {#} y {#}: Estrellas binarias y planetas alrededor de otras estrellas</a>. Sus demos: <a>Leyes de Kepler</a> · <a>Puntos de Lagrange</a> · <a>Resonancias orbitales</a> · <a>Cráteres, enfriamiento y edades de superficies</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Mareas</a> · <a>Temperaturas planetarias y zonas habitables</a> · <a>Las razones de las estaciones</a> · <a>Cometas y lluvias de meteoros</a> · <a>Escalera de distancias cósmicas</a> · <a>Efecto Doppler y ondas de choque</a> · <a>Encontrar exoplanetas</a> · <a>Aberturas circulares y resolución</a> · <a>La vida en el universo</a>",
+"<a>Timbre and Harmonics</a> · <a>Resonators</a> · <a>Kundt's Tube</a>":
+  "<a>Timbre y armónicos</a> · <a>Resonadores</a> · <a>Tubo de Kundt</a>",
+"<a>Timbre and Harmonics</a> · <a>From Rhythm to Pitch</a>":
+  "<a>Timbre y armónicos</a> · <a>Del ritmo a la altura</a>",
+"<a>Units, Scales and Estimates</a> · <a>Kepler's Laws</a> · <a>Giant Planets, Rings and Moons</a> · <a>Worksheet: How Big Is the Solar System? (Astro {#})</a>":
+  "<a>Unidades, escalas y estimaciones</a> · <a>Leyes de Kepler</a> · <a>Planetas gigantes, anillos y lunas</a> · <a>Hoja de trabajo: ¿Qué tan grande es el sistema solar? (Astro {#})</a>",
+"<a>Kepler's Laws</a> · <a>Orbital Resonances</a> · <a>Lagrange Points</a> · <a>Worksheet: Lagrange Points: Trojan Asteroids and Parking Spots in Space (Astro {#})</a>":
+  "<a>Leyes de Kepler</a> · <a>Resonancias orbitales</a> · <a>Puntos de Lagrange</a> · <a>Hoja de trabajo: Puntos de Lagrange: asteroides troyanos y estacionamientos en el espacio (Astro {#})</a>",
+"<a>Resonators</a> · <a>Standing Waves</a> · <a>Timbre and Harmonics</a> · <a>Worksheet: Speed of Sound</a> · <a>Worksheet: Timbre and Harmonics</a>":
+  "<a>Resonadores</a> · <a>Ondas estacionarias</a> · <a>Timbre y armónicos</a> · <a>Hoja de trabajo: Rapidez del sonido</a> · <a>Hoja de trabajo: Timbre y armónicos</a>",
+"<span>OpenStax Vol {#} · Ch. {#}, {#}–{#}, {#}–{#}, {#}, {#} · Vol {#} · Ch. {#} · Vol {#} · Ch. {#}</span>":
+  "<span>OpenStax Vol. {#} · Cap. {#}, {#}–{#}, {#}–{#}, {#}, {#} · Vol. {#} · Cap. {#} · Vol. {#} · Cap. {#}</span>",
 "<span>Taylor Polynomials and Series →</span>":
   "<span>Polinomios y series de Taylor →</span>",
 "<span>Rotation and Torque →</span>":

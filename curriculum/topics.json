@@ -76,6 +76,7 @@
       "cavendish",
       "ellipse",
       "kepler-orbits",
+      "solar-system-scale",
       "tides",
       "lagrange-points",
       "resonances",
@@ -364,6 +365,7 @@
      "title": "Planets and the solar system",
      "blurb": "Formation, temperatures, interiors, craters, giant planets and exoplanets.",
      "demos": [
+      "solar-system-scale",
       "solar-system-formation",
       "planet-temperatures",
       "inside-a-planet",

@@ -454,6 +454,7 @@
      "title": "Overview of Our Planetary System",
      "demos": [
       "units",
+      "solar-system-scale",
       "kepler-orbits",
       "giant-planets"
      ],
@@ -754,7 +755,8 @@
      "demos": [
       "kepler-orbits",
       "resonances",
-      "lagrange-points"
+      "lagrange-points",
+      "solar-system-scale"
      ],
      "worksheets": [
       "intro-lagrange"
@@ -783,7 +785,8 @@
      "sec": "13.4",
      "title": "The Origin and Fate of Comets and Related Objects",
      "demos": [
-      "comets"
+      "comets",
+      "solar-system-scale"
      ],
      "worksheets": [
       "comet-tails"
