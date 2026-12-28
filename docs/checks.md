@@ -101,7 +101,7 @@ the last runs are in project memory (breakit-sitewide-2026-11-14, student-view-s
   `scripts` (every inline script and .js file parses), `links` (relative links and images resolve) and `generated` (courses.py,
   theme.py, paper.py and symbols.py `--check`, and notes pages against notes/src when `pip install markdown` has been run). About 9 s in all.
 - `node tools/democheck.cjs <demo> [--fast]` is the one command for a new or changed demo: house rules, map entries (catalog, textbook map,
-  topic), Node tests, harvest and leaks, What's new reminder, `vdcheck --only after` and `--only clip`, and the opening state check.
+  topic), Node tests, What's new reminder (harvest and leaks only with `--spanish`; Spanish is paused, Steve 2026-12-28), `vdcheck --only after` and `--only clip`, and the opening state check.
   `--fast` skips the browser steps.
 - `node tools/opencheck.cjs <demo>... | --all` checks that the opening state is not at equilibrium: the demo moves on open or the first
   Play or Release press visibly changes the stage. Pictures go to `/tmp/vdcheck/opencheck`.

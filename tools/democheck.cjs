@@ -8,8 +8,8 @@
       which adds the copied answers and stale key PDF checks).
    2. Map: the demo is in curriculum/catalog.json, curriculum/textbook-map.json and at least one topic in curriculum/topics.json.
    3. Tests: every curriculum/validation/test_<demo>*.cjs that runs in Node.
-   4. Translation: when the demo changed against origin/main, its harvest (demos/lib/i18n/en/demo/<demo>.js) changed too, and
-      tools/i18n.cjs leaks <demo> finds no English left showing.
+   4. Translation, only with --spanish (Spanish is paused, Steve 2026-12-28): when the demo changed against origin/main, its
+      harvest (demos/lib/i18n/en/demo/<demo>.js) changed too, and tools/i18n.cjs leaks <demo> finds no English left showing.
    5. What's new: when the demo changed, whats-new.js changed too (a warning only: invisible fixes need no entry). Keys: when the
       demo changed, the TeacherKeys captures that load it are named, to rerun and compare with the keys (a warning).
    6. Page checks: tools/vdcheck.cjs --only after (page errors, sideways scroll) and --only clip (controls cut off).
@@ -18,8 +18,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
-const args = process.argv.slice(2), FAST = args.includes('--fast'), demos = args.filter((a) => !a.startsWith('--'));
-if (!demos.length) { console.error('usage: node tools/democheck.cjs demo... [--fast]'); process.exit(2); }
+const args = process.argv.slice(2), FAST = args.includes('--fast'), SPANISH = args.includes('--spanish'), demos = args.filter((a) => !a.startsWith('--'));
+if (!demos.length) { console.error('usage: node tools/democheck.cjs demo... [--fast] [--spanish]'); process.exit(2); }
 // The keys folder: TeachingLibrary's library/virtualdemos/ (2026-11-24; older clones kept worksheet-keys/ at the top)
 const KEYS = [process.env.TEACHERKEYS && path.resolve(process.env.TEACHERKEYS), ...['../teachinglibrary', '../TeachingLibrary', '../teacherkeys', '../TeacherKeys'].map((d) => path.resolve(ROOT, d))]
   .filter(Boolean).flatMap((d) => [path.join(d, 'library/virtualdemos'), d]).find((d) => fs.existsSync(path.join(d, 'worksheet-keys')));
@@ -55,7 +55,7 @@ for (const d of demos) {
   for (const t of tests) { const r = run('node', ['curriculum/validation/' + t]); step(d, 'tests', r.ok ? 'pass' : 'FAIL', t + (r.ok ? '' : ': ' + tail(r.out))); }
   /* 4, 5 */
   const demoChanged = changed('demos/' + d + '.html');
-  if (demoChanged && !changed('demos/lib/i18n/en/demo/' + d + '.js')) step(d, 'harvest', 'warn', 'demo changed but its harvest did not: node tools/i18n.cjs harvest ' + d);
+  if (SPANISH && demoChanged && !changed('demos/lib/i18n/en/demo/' + d + '.js')) step(d, 'harvest', 'warn', 'demo changed but its harvest did not: node tools/i18n.cjs harvest ' + d);
   /* keys captured from this demo: a model or text change can move the numbers a key quotes (stale key numbers recurred:
      physics audit 10-25, overnight recheck 10-25, GPT findings 10-26), so name the captures to rerun and compare */
   const capDir = KEYS && path.join(KEYS, 'worksheet-keys/tools/capture');
@@ -65,8 +65,8 @@ for (const d of demos) {
   }
   if (demoChanged && !whatsNewChanged) step(d, 'whats-new', 'warn', 'demo changed and whats-new.js did not: add an entry if students would notice');
   if (FAST) continue;
-  const lk = run('node', ['tools/i18n.cjs', 'leaks', d]);
-  step(d, 'leaks', lk.ok ? 'pass' : 'FAIL', lk.ok ? '' : tail(lk.out));   /* i18n.cjs exits 1 when English shows or the test language errs */
+  const lk = SPANISH ? run('node', ['tools/i18n.cjs', 'leaks', d]) : null;
+  if (lk) step(d, 'leaks', lk.ok ? 'pass' : 'FAIL', lk.ok ? '' : tail(lk.out));   /* i18n.cjs exits 1 when English shows or the test language errs */
   /* 6 */
   for (const only of ['after', 'clip']) { const r = run('node', ['tools/vdcheck.cjs', '--only', only, d]); step(d, 'vdcheck ' + only, r.ok ? 'pass' : 'FAIL', r.ok ? '' : tail(r.out)); }
   /* 7 */

@@ -75,6 +75,9 @@ const words = (s) => s.replace(/<[^>]*>/g, ' ').replace(/\]\([^)]*\)/g, '] ').re
 /* ---------- the rules ---------- */
 const RULES = [];
 const rule = (id, what, reads, run) => RULES.push({ id, what, reads, run });
+/* Paused rules are listed and skipped; --only <id> still runs one. Spanish is paused (Steve 2026-12-28: new and changed demos
+   need no harvest or translation for now; what is translated stays). Take an id out of PAUSED to turn its rule back on. */
+const PAUSED = { harvest: 'Spanish paused (Steve 2026-12-28)', 'harvest-ws': 'Spanish paused (Steve 2026-12-28)' };
 
 rule('liquid', 'No brace next to a percent sign, and no double brace, in any Markdown file: GitHub Pages runs Liquid on every .md, '
   + 'so {% breaks the site build and {{ }} silently disappears.', 'every tracked .md', () => {
@@ -386,10 +389,11 @@ rule('generated', 'Generated files match their sources: course pages, nav and se
 });
 
 /* ---------- run ---------- */
-if (args.includes('--list')) { for (const r of RULES) console.log(r.id.padEnd(12) + r.what + '\n' + ' '.repeat(12) + 'reads: ' + r.reads + '\n'); process.exit(0); }
+if (args.includes('--list')) { for (const r of RULES) console.log(r.id.padEnd(12) + (PAUSED[r.id] ? '[PAUSED: ' + PAUSED[r.id] + '] ' : '') + r.what + '\n' + ' '.repeat(12) + 'reads: ' + r.reads + '\n'); process.exit(0); }
 let fails = 0;
 for (const r of RULES) {
   if (ONLY && !ONLY.has(r.id)) continue;
+  if (PAUSED[r.id] && !ONLY) { console.log('– ' + r.id + ' (paused: ' + PAUSED[r.id] + ')'); continue; }
   const bad = r.run();
   fails += bad.length;
   console.log((bad.length ? '✗ ' : '✓ ') + r.id + (bad.length ? ': ' + bad.length : ''));

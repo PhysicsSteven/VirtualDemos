@@ -21,11 +21,8 @@ session with `bash tools/cloud/setup.sh` (add `--site` for worksheets or keys) a
    `curriculum/validation/test_<demo>.cjs` when the physics changed.
 3. `node tools/democheck.cjs <demo>`. Then the break-it and student-view checks for what changed (`docs/checks.md`).
 4. Visual fix: `node tools/beforeafter.cjs <demo>` and attach the picture to the reply.
-5. Text changed: `node tools/i18n.cjs harvest <demo>`, then keep Spanish complete: `node tools/i18n.cjs todo es demo/<demo>`
-   prints the new strings as JSON; fill them in Mexican Spanish (decimal point, tú; a haiku subagent is fine for a few dozen)
-   and `node tools/i18n.cjs merge es demo/<demo> filled.json`. Worksheets use `ws/<slug>`: `node tools/i18n.cjs harvest --site $VD_SITE ws/<slug>` after `setup.sh --site`.
-   A local build adds header strings ("Site", "Library", ...) the live page lacks: drop them from the en catalog before committing.
-   Spanish stays a draft; no Spanish review passes (Steve 2026-11-08). Rules: `demos/lib/i18n.md`.
+5. Text changed: nothing to do for Spanish while it is paused (Steve 2026-12-28). When the pause ends: `node tools/i18n.cjs harvest <demo>`,
+   `node tools/i18n.cjs todo es demo/<demo>` and `merge`, as `demos/lib/i18n.md` describes.
 6. Students would notice: add an entry at the top of `whats-new.js`.
 7. democheck named key captures: `rekey.sh` each one (below). Controls, defaults or layout changed: retake its video (below).
 8. Commit (the hook runs rules.cjs), push, confirm CI with `gh run list -R PhysicsSteven/VirtualDemos -L 3`.

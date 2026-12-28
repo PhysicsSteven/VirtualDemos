@@ -66,9 +66,10 @@ the decisions. This file holds the rules; detail lives in the files it points to
   judging a demo.
 - House style: Day and Night, projector mode, 400 px and 360 px phones with no sideways scroll, keyboard access, Reduce motion,
   Blind mode for predictions, the size grip and dividers. Look at desktop and phone width, light and dark.
-- Languages: English text is the key. After you build or change a demo, harvest its strings and check leaks with `?lang=qps`
-  [checked: every demo harvested]; keep Spanish complete (`docs/recipes.md`). Never read displayed text back as state.
-  See `demos/lib/i18n.md`.
+- Languages: SPANISH IS PAUSED (Steve 2026-12-28). New and changed demos and worksheets need no harvest, no translation and no
+  leak check; Spanish already written stays, and new text simply shows in English. The harvest rules are listed as paused in
+  `tools/rules.cjs` and `democheck` skips Spanish unless given `--spanish`. Never read displayed text back as state (the i18n
+  layer still runs). How it works, for when the pause ends: `demos/lib/i18n.md`.
 - How to add a demo, and the new demo checklist: `docs/adding-a-demo.md`.
 
 ## Courses, map and What's new
@@ -109,6 +110,6 @@ the decisions. This file holds the rules; detail lives in the files it points to
 - Work key numbers from the rounded values and the fit the worksheet shows, not from unrounded exports.
 - One value per quantity in the demo, handout, notes and key, with a real citation, in `constants.js` first.
 - After a push, confirm both CI jobs passed (`gh run list -R PhysicsSteven/VirtualDemos -L 3`) and the Pages build.
-- After a layout change, look at 1280 by 720 and a 400 px phone, in English and Spanish: cut off controls and overlapping
+- After a layout change, look at 1280 by 720 and a 400 px phone: cut off controls and overlapping
   labels on phones came back many times. democheck catches cut off controls; overlaps need the pictures.
 - Two threads editing TeacherKeys at once conflict in the key PDFs and `handout-hashes.json`; keep key work in one thread.
