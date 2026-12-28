@@ -608,7 +608,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const d = y * 365.25;
     if (d >= 1) return +d.toPrecision(3) + ' days';
     const hr = d * 24;
-    return hr >= 1 ? +hr.toPrecision(3) + ' hours' : +(hr * 60).toPrecision(2) + ' minutes';
+    if (hr >= 1) return +hr.toPrecision(3) + ' hours';
+    const sec = hr * 3600;
+    return sec >= 60 ? +(sec / 60).toPrecision(2) + ' minutes' : sec >= 1 ? +sec.toPrecision(3) + ' s' : +(sec * 1000).toPrecision(3) + ' ms';
   }
   function fmtRsun(r) { return sci(r, 3) + ' R☉'; }
   function fmtKm(r) { const km = r * RSUN_KM; return (km < 1e5 ? grp(km) : sci(km, 3)) + ' km'; }
@@ -3730,7 +3732,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const sysFails = () => $('sysFate').value === 'bh';
   /* where the nebula clock stops: a million years for a planetary nebula; for a remnant, when its shell slows to the speed
      of the gas between the stars; a star with no nebula just holds its last moment */
-  const sysEnd = (D) => { const k = sysKind(D); return k === 'sn' ? (sysFails() ? 1e-3 : snModel(D).tEnd / YR_S) : k === 'none' ? 1e-3 : SYS_END; };
+  const sysEnd = (D) => { const k = sysKind(D); return k === 'sn' ? (sysFails() ? coreEvent(D).tAll * 1.02 / YR_S : snModel(D).tEnd / YR_S) : k === 'none' ? 1e-3 : SYS_END; };
   function sysStart(D) {
     if (D.sysStart != null) return D.sysStart;
     if (sysKind(D) !== 'pn') return (D.sysStart = D.moments[D.N - 1].age);
@@ -3746,6 +3748,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     /* with the box checked the run ends on the nebula and stays there (Steve 2026-12-28) */
     return isNum(a) && a >= sysStart(D) && S.idx >= D.ageMonoFrom;
   }
+  /* decades of time per second at 1×: slower through the first seconds of a collapse, so the bounce can be followed */
+  const sysRate = () => (sysKind(S.D) === 'sn' && SYS.tau * YR_S < 3 ? 0.12 : 0.25);
   const SYS = { drive: false, held: false, tau: 0, view: null, parts: null };
   // where each planet ends up: its orbit widens as a ∝ 1/M (slow mass loss keeps a·M fixed), and it is swallowed at the
   // first saved moment when the star's radius reaches the orbit
@@ -4091,6 +4095,143 @@ void main(){
     const sync = () => { const on = $('tNeb3d').checked; $('nebLook').hidden = $('nebShape').hidden = !on; schedule(); };
     $('tNeb3d').addEventListener('change', sync); $('nebLook').addEventListener('change', () => schedule()); $('nebShape').addEventListener('change', () => schedule());
   }
+  // ---------- the collapse itself (Steve 2026-12-28): iron core infall, bounce, and an explosion or a black hole ----------
+  // Built on the run's last moment (the star as its core starts to fall in). Stated simplifications:
+  //  - every layer falls freely from rest under the mass inside it (pressure left out, so the real infall is a little slower);
+  //    a shell's path is the free fall cycloid r = r₀ cos²η, t = √(r₀³/2Gm) (η + sinη cosη)
+  //  - bounce when the iron core's edge has fallen to the radius where the core's mean density is nuclear density
+  //    (2.8×10¹⁴ g/cm³, as in neutron_star.py)
+  //  - the bounce shock stalls about R_STALL = 150 km out (100 to 200 km in simulations: Janka 2012, ARNPS 62, 407) and
+  //    gas reaching it piles onto the newborn neutron star
+  //  - explosion: neutrino heating restarts the shock when the base of the oxygen layer reaches it (Ertl et al. 2016);
+  //    it then runs out through the star at v = 0.794 √(E/M_ej) (ρr³/M_ej)^(−0.19) (Matzner and McKee 1999, ApJ 510, 379),
+  //    and the gas it passes moves out at ¾ of that (strong shock, γ = 5/3)
+  //  - failed explosion: everything keeps falling in; the neutron star turns into a black hole when its baryon mass passes
+  //    the most a cold SLy neutron star holds, 2.43 M☉ of baryons (2.05 M☉ gravitational; neutron_star.py), and the black
+  //    hole's mass is what fell in less the 0.38 M☉ the neutrinos carried off before then
+  const RHO_NUC = 2.8e14, R_STALL = 150e5, NS_MB_MAX = 2.428, NS_MG_MAX = 2.048, G_CGS = 6.67430e-8, C_CGS = 2.99792458e10;
+  /* baryon mass to gravitational mass for cold SLy neutron stars, from neutron_star.py's TOV solutions (M☉) */
+  const NS_MBMG = [[1.3233, 1.2174], [1.4309, 1.3064], [1.5396, 1.3947], [1.6481, 1.4812], [1.7551, 1.5649], [1.8537, 1.6407], [1.9473, 1.7113],
+    [2.0347, 1.7759], [2.1149, 1.8341], [2.1871, 1.8854], [2.2504, 1.9297], [2.3045, 1.9668], [2.3488, 1.9967], [2.3832, 2.0195], [2.4077, 2.0355], [2.4225, 2.045], [2.428, 2.0484]];
+  const nsMg = (mb) => { const t = NS_MBMG; if (mb <= t[0][0]) return mb * t[0][1] / t[0][0]; for (let i = 1; i < t.length; i++) if (mb <= t[i][0]) { const f = (mb - t[i - 1][0]) / (t[i][0] - t[i - 1][0]); return t[i - 1][1] + f * (t[i][1] - t[i - 1][1]); } return t[t.length - 1][1]; };
+  // free fall from rest at r0 under mass m (g): the time to reach r, and the radius at time t
+  const ffT = (r0, m) => Math.sqrt(r0 ** 3 / (2 * G_CGS * m));
+  const ffTimeTo = (r0, m, r) => { if (r >= r0) return 0; const e = Math.acos(Math.sqrt(r / r0)); return ffT(r0, m) * (e + Math.sin(e) * Math.cos(e)); };
+  function ffR(r0, m, t) {
+    const x = t / ffT(r0, m); if (x >= Math.PI / 2) return 0;
+    let e = Math.min(1.5, Math.sqrt(x)); for (let k = 0; k < 8; k++) { const f = e + Math.sin(e) * Math.cos(e) - x, df = 2 * Math.cos(e) ** 2; if (df < 1e-9) break; e = clamp(e - f / df, 0, Math.PI / 2); }
+    return r0 * Math.cos(e) ** 2;
+  }
+  function coreEvent(D) {
+    if (D.cev) return D.cev;
+    const mo = D.moments[D.N - 1], Mfe = (mo.fe ? mo.fe.m : 1.4) * MSUN_G, Rfe = (mo.fe ? mo.fe.r : mo.r[0]) * RSUN_CM, z = [];
+    for (let j = 0; j < mo.n; j++) {
+      const m = mo.mass[j] * MSUN_G, r0 = mo.r[j] * RSUN_CM; if (!(m > 0 && r0 > 0)) continue;
+      let best = 0, bk = 'h1'; for (const [k] of SNR_COL) if (mo[k] && (mo[k][j] || 0) > best) { best = mo[k][j]; bk = k; }
+      z.push({ m, r0, rho: mo.logRho ? 10 ** mo.logRho[j] : 0, k: bk, col: SNR_COL.find((c) => c[0] === bk)[1], tArr: ffTimeTo(r0, m, R_STALL) });
+    }
+    const Rnuc = Math.cbrt((3 * Mfe) / (4 * Math.PI * RHO_NUC)), tB = ffTimeTo(Rfe, Mfe, Rnuc);
+    /* the shock restarts when the base of the oxygen layer reaches it: the density drops there, so the gas raining down
+       thins out and the heated gas can push out (Ertl et al. 2016, ApJ 818, 124); the neutron star keeps what fell before */
+    let iO = z.findIndex((q) => q.m > Mfe && q.k === 'o16'); if (iO < 1) iO = z.findIndex((q) => q.m > Mfe);
+    const MnsB = Math.max(Mfe, z[iO - 1].m), tRev = Math.max(tB + 0.05, z[iO].tArr);
+    // explosion: when the restarted shock reaches each layer (layers outside it are taken where they were at the start)
+    let t = tRev, rPrev = R_STALL; const tS = new Float64Array(z.length).fill(Infinity), vS = new Float64Array(z.length);
+    for (let i = 0; i < z.length; i++) {
+      const q = z[i]; if (q.m <= MnsB) continue;
+      const Mej = Math.max(q.m - MnsB, 1e-3 * MSUN_G), v = 0.794 * Math.sqrt(SN_E / Mej) * ((q.rho * q.r0 ** 3) / Mej) ** -0.19;
+      if (q.r0 > rPrev) { t += (q.r0 - rPrev) / v; rPrev = q.r0; }
+      tS[i] = Math.max(t, q.tArr <= t ? q.tArr : t); vS[i] = v;
+    }
+    const tBo = t;   /* the shock reaches the surface */
+    // failed explosion: the neutron star grows as layers arrive, until it is a black hole
+    let tBH = Infinity; for (const q of z) if (q.m / MSUN_G > NS_MB_MAX) { tBH = q.tArr; break; }
+    const tAll = z[z.length - 1].tArr, Ebind = (MnsB / MSUN_G - nsMg(MnsB / MSUN_G)) * MSUN_G * C_CGS * C_CGS;
+    return (D.cev = { z, Mfe, Rfe, Rnuc, tB, tRev, MnsB, tS, vS, tBo, tBH, tAll, Ebind, Mstar: mo.M, Rstar: mo.R * RSUN_CM });
+  }
+  // baryon mass (g) that has fallen onto the center by time t (s)
+  const cevAcc = (C, t) => { let m = C.Mfe; for (const q of C.z) if (q.tArr <= t) m = Math.max(m, q.m); return m; };
+  function drawCore(dt, D, fails, t) {
+    const cvs = $('nebC'), r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
+    if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
+    const c = cvs.getContext('2d'), T = sliceTokens(), p = ps(), C = coreEvent(D), cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46;
+    $('nebGL').hidden = true;
+    const bounced = t >= C.tB, revived = !fails && t >= C.tRev, Macc = cevAcc(C, t), isBH = fails && t >= C.tBH;
+    // where each layer is now: falling, piled on the center, or pushed out by the shock
+    const pos = C.z.map((q, i) => {
+      if (revived && t >= C.tS[i]) { const rS = q.tArr <= C.tS[i] ? R_STALL : ffR(q.r0, q.m, C.tS[i]); return { r: Math.max(rS, R_STALL) + 0.75 * C.vS[i] * (t - C.tS[i]), hot: true }; }
+      if (q.m <= C.Mfe) return { r: bounced ? 0 : ffR(q.r0, q.m, t) };
+      return { r: (bounced || fails) && q.tArr <= t ? 0 : ffR(q.r0, q.m, t) };
+    });
+    // the shock: between the last layer it has reached and the next
+    let rShock = 0;
+    if (revived) { let i = -1; for (let k = 0; k < C.z.length; k++) if (C.tS[k] <= t) i = k; rShock = i < 0 ? R_STALL : Math.min(C.Rstar * 1.5, Math.max(R_STALL, C.z[i].r0 + C.vS[i] * (t - C.tS[i]))); }
+    else if (bounced && !isBH) rShock = R_STALL * Math.min(1, (t - C.tB) / 0.02);
+    /* gas behind the shock stays inside it, and the layers keep their order */
+    /* gas behind the shock: drawn filling the space inside it in its order, as a uniform sphere would (illustrative) */
+    if (revived) { let mF = C.MnsB; C.z.forEach((q, i) => { if (pos[i].hot) mF = Math.max(mF, q.m); });
+      C.z.forEach((q, i) => { if (pos[i].hot) pos[i].r = Math.max(NS.radius_km * 1e5, rShock * Math.cbrt((q.m - C.MnsB) / (mF - C.MnsB || 1))); }); }
+    // the view follows what matters now
+    const edge = (mm) => { for (let i = 0; i < C.z.length; i++) if (C.z[i].m >= mm) return pos[i].r; return C.Rstar; };
+    let focus = !bounced ? ffR(C.Rfe, C.Mfe, t) * 2.5 : revived ? rShock * 1.6 : edge(Macc + 0.4 * MSUN_G) * 1.5;
+    focus = clamp(focus || 0, 300e5, C.Rstar * 1.15);
+    const home = Math.log10(focus);
+    if (!SYS.view || SYS.view.D !== D || SYS.view.kind !== 'core' + fails || reduced) SYS.view = { lv: home, tgt: home, D, kind: 'core' + fails };
+    { const q = focus / 10 ** SYS.view.tgt; if (q > 1.05 || q < 0.4) SYS.view.tgt = home; }
+    let easing = false;
+    { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    const Rv = 10 ** SYS.view.lv, r0 = 3e5, L0 = Math.log10(1 + Rv / r0), rho = (x) => (Rpx * Math.log10(1 + x / r0)) / L0, rhoMax = Math.hypot(w, h) / 2;
+    c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, w, h);
+    // the layers, outermost first, each a disk in its element's color (hot gas behind the shock brighter)
+    for (let i = C.z.length - 1; i >= 0; i--) {
+      const rr = rho(pos[i].r); if (!(rr > 0.4) || (rr > rhoMax && i < C.z.length - 1 && rho(pos[i + 1] ? pos[i + 1].r : 0) > rhoMax)) continue;
+      const col = C.z[i].col, k = pos[i].hot ? 0.85 : 0.5;
+      c.fillStyle = `rgb(${Math.round(col[0] * k)},${Math.round(col[1] * k)},${Math.round(col[2] * k)})`;
+      c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.fill();
+    }
+    // empty space left by gas that has fallen in (inside the stalled shock)
+    if (bounced && !revived) { const rr = rho(R_STALL); c.fillStyle = 'rgba(11,10,14,0.92)'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill(); }
+    // neutrinos streaming out of the newborn neutron star
+    if (bounced && !isBH && !reduced) { const g = c.createRadialGradient(cx, cy, 0, cx, cy, rho(R_STALL) * 1.6); g.addColorStop(0, 'rgba(200,230,255,0.45)'); g.addColorStop(1, 'rgba(200,230,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rho(R_STALL) * 1.6, 0, 7); c.fill(); }
+    // the stalled or moving shock
+    if (rShock > 0) { const rr = rho(rShock); c.strokeStyle = 'rgba(255,240,200,0.9)'; c.lineWidth = 2 * p; c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.stroke(); }
+    // the center: neutron star (to scale), or black hole horizon
+    const Mbh = isBH ? Macc - (NS_MB_MAX - NS_MG_MAX) * MSUN_G : 0, Rs = (2 * G_CGS * Mbh) / C_CGS ** 2;
+    if (bounced) {
+      const rr = Math.max(2.5 * p, rho(isBH ? Rs : NS.radius_km * 1e5));
+      c.fillStyle = isBH ? '#000' : '#cfe6ff'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
+      if (isBH) { c.strokeStyle = 'rgba(255,170,90,0.9)'; c.lineWidth = 1.5 * p; c.beginPath(); c.arc(cx, cy, rr + 1.5 * p, 0, 7); c.stroke(); }
+    }
+    // distance rings
+    c.font = `600 ${10 * p}px ${monoFont()}`; c.textBaseline = 'bottom'; c.textAlign = 'center';
+    for (const [x, lab] of [[10, '10 km'], [100, '100 km'], [1000, '1,000 km'], [1e4, '10,000 km'], [1e5, '100,000 km'], [6.957e5, '1 R☉'], [6.957e6, '10 R☉'], [6.957e7, '100 R☉'], [6.957e8, '1,000 R☉']]) {
+      const rr = rho(x * 1e5); if (rr < 16 * p || rr > rhoMax) continue;
+      c.strokeStyle = 'rgba(226,214,199,0.18)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.stroke();
+      c.fillStyle = 'rgba(226,214,199,0.6)'; c.fillText(lab, cx, cy - rr - 2 * p);
+    }
+    // notes
+    const lines = [], vEdge = !bounced ? Math.sqrt(2 * G_CGS * C.Mfe * (1 / Math.max(ffR(C.Rfe, C.Mfe, t), 1) - 1 / C.Rfe)) : 0;
+    const MnsB = fails ? Macc : C.MnsB;
+    if (!bounced) lines.push(['The iron core collapses', T.ink, 700], [`Its edge has fallen to ${grp(Math.round(ffR(C.Rfe, C.Mfe, t) / 1e5))} km and is falling at ${grp(Math.round(vEdge / 1e5))} km/s. With nothing left to burn, its pressure gives way and it falls in on itself; the layers outside follow, each later than the one below.`, T.muted]);
+    else if (t < C.tB + 0.02) lines.push(['Bounce: the core reaches nuclear density and springs back', T.ink, 700], ['A newborn neutron star forms at the center; the rebound launches a shock wave into the gas still falling in.', T.muted]);
+    else if (!fails && !revived) lines.push(['The shock stalls; neutrinos pour out of the newborn neutron star', T.ink, 700], [`It stops about ${R_STALL / 1e5} km out, held back by the gas raining onto it. Neutron star so far: ${sci(MnsB / MSUN_G, 3)} M☉ of baryons.`, T.muted]);
+    else if (!fails) lines.push([t < C.tBo ? 'Neutrinos heat the gas behind the shock and it moves out: the explosion' : 'The shock breaks out of the surface', T.ink, 700],
+      [`Shock ${rShock < 6.957e10 ? grp(Math.round(rShock / 1e5)) + ' km' : sci(rShock / RSUN_CM, 3) + ' R☉'} out; it reaches the surface ${fmtDur(C.tBo / YR_S)} after the collapse began. Neutron star: ${sci(C.MnsB / MSUN_G, 3)} M☉ of baryons, ${sci(nsMg(C.MnsB / MSUN_G), 3)} M☉ as it weighs.`, T.muted]);
+    else if (!isBH) lines.push(['The shock never restarts: gas keeps falling onto the neutron star', T.ink, 700], [`Neutron star: ${sci(Macc / MSUN_G, 3)} M☉ of baryons, growing toward the most it can hold, ${NS_MB_MAX} M☉ (${NS_MG_MAX} M☉ as it weighs).`, T.muted]);
+    else lines.push([t < C.tBH + 0.05 ? 'The neutron star collapses: a black hole forms' : 'The black hole swallows the rest of the star', T.ink, 700],
+      [`Black hole: ${sci(Mbh / MSUN_G, 3)} M☉, horizon radius ${(Rs / 1e5).toPrecision(3)} km; ${sci((C.Mstar * MSUN_G - Macc) / MSUN_G, 3)} M☉ still falling in` + (Macc >= C.z[C.z.length - 1].m * 0.9999 ? ' (none: the whole star is in)' : ''), T.muted]);
+    lines.push([`Time since the collapse began: ${fmtDur(t / YR_S)} · clock ×${+(10 ** (sysRate() * S.speed)).toPrecision(2)} each second`, T.pos]);
+    if (bounced && !isBH) lines.push([`Neutrinos carry off the neutron star's binding energy, ${sci(fails ? (Macc / MSUN_G - nsMg(Macc / MSUN_G)) * MSUN_G * C_CGS ** 2 : C.Ebind, 2)} erg, over about 10 s` + (fails ? '' : `; the explosion uses about 1/${Math.round(C.Ebind / SN_E)} of it`) + '.', T.muted]);
+    if (easing) lines.push([SYS.view.tgt > SYS.view.lv ? 'View zooming out' : 'View zooming in', T.pos, 700]);
+    drawNoteLines(c, lines, p, w);
+    const note = `Model on this run's last moment, not a MESA run of the collapse: each layer falls freely from rest (pressure left out); bounce when the iron core reaches nuclear density (2.8×10¹⁴ g/cm³); the shock stalls about ${R_STALL / 1e5} km out (Janka 2012)` +
+      (fails ? `; with no restart, layers pile onto the neutron star until it passes the most a cold SLy neutron star holds (neutron_star.py), when a black hole forms. A real failed explosion can still push off part of the loose hydrogen envelope (Lovegrove and Woosley 2013).`
+        : `; neutrino heating restarts it when the base of the oxygen layer arrives, ${Math.round((C.tRev - C.tB) * 1000)} ms after bounce here (Ertl et al. 2016), with ${sci(SN_E, 1)} erg; its speed through the star follows Matzner and McKee 1999. Neutrinos: SN 1987A's burst lasted about 13 s (Hirata et al. 1987, Phys. Rev. Lett. 58, 1490).`) +
+      ' Gas behind the moving shock is drawn filling the space inside it in its order (illustrative). Distance from the center is on a log scale. Colors: the element each layer is mostly made of.';
+    { const el = $('sysNote'); if (el.dataset.t !== note) { el.dataset.t = note; el.textContent = note; } el.hidden = false; }
+    $('nebAge').textContent = fmtDur(t / YR_S);
+    return easing;
+  }
   // ---------- Nebula forms at core collapse: the supernova remnant, and stars that give back almost nothing ----------
   // The runs that end at core collapse have no explosion of their own, so the remnant is a stated model built on the run's
   // layers at collapse:
@@ -4110,7 +4251,7 @@ void main(){
   const SN_E = 1e51, SN_NI = 0.07, ISM_N = 1, ISM_RHO = 1.4 * MH_G * ISM_N, V_MERGE = 10e5, GM_SUN_CGS = 1.3271244e26;
   function snModel(D) {
     if (D.snM) return D.snM;
-    const mo = D.moments[D.N - 1], mcut = mo.fe ? mo.fe.m : mo.mass[0], Mej = mo.M - mcut, MejG = Mej * MSUN_G;
+    const mo = D.moments[D.N - 1], mcut = coreEvent(D).MnsB / MSUN_G, Mej = mo.M - mcut, MejG = Mej * MSUN_G;   /* the neutron star: the iron core and what fell onto it before the shock restarted */
     const vmax = Math.sqrt((10 * SN_E) / (3 * MejG)), sh = [], step = Mej / 240;
     let acc = null;
     for (let j = 0; j < mo.n; j++) {
@@ -4171,8 +4312,10 @@ void main(){
     const D = S.D, cvs = $('nebC'); if (!D || !cvs) return false;
     const r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
     if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
-    const c = cvs.getContext('2d'), T0 = nebT0(D), tau = Math.max(0, sysAge() - T0), t = tau * YR_S, T = sliceTokens(), p = ps(), logOn = $('tNebLog').checked;
+    /* the nebula clock itself, not age − T0: at an age of 10⁷ years a double cannot hold the milliseconds of the collapse */
+    const c = cvs.getContext('2d'), T0 = nebT0(D), tau = SYS.drive || SYS.held ? SYS.tau : Math.max(0, sysAge() - T0), t = tau * YR_S, T = sliceTokens(), p = ps(), logOn = $('tNebLog').checked;
     const last = D.moments[D.N - 1], M0 = D.moments[D.ageMonoFrom].M, fails = kind === 'sn' && sysFails(), blast = kind === 'sn' && !fails;
+    if (kind === 'sn' && (fails || t < coreEvent(D).tBo)) return drawCore(dt, D, fails, t);
     const SM = kind === 'sn' ? snModel(D) : null, SA = blast ? snShellsAt(D, t) : null;
     const Rs = last.R * RSUN_CM;
     // view radius: the blast wave, or the outermost planet
@@ -4354,10 +4497,10 @@ void main(){
     $('sysFate').hidden = kind !== 'sn';
     { const can = kind !== 'none' && N3.ok !== false, on = can && $('tNeb3d').checked; $('neb3dLbl').hidden = !can; $('nebLook').hidden = $('nebShape').hidden = !on;
       $('nebGL').hidden = !on; $('nebLook').querySelector('option[value="eye"]').hidden = kind !== 'pn'; if (kind !== 'pn' && $('nebLook').value === 'eye') $('nebLook').value = 'tel'; }
-    /* a remnant's clock starts an hour after the collapse, a planetary nebula's a year after the giant stage */
-    if (S.playing && !SYS.drive && !SYS.held && disp().age >= T0 && (kind !== 'pn' || disp().age < T0 + tEnd)) { SYS.drive = true; SYS.held = false; SYS.tau = Math.max(kind === 'pn' ? 1 : 1e-4, disp().age - T0); }
+    /* a collapse's clock starts 30 ms after the core starts to fall, a planetary nebula's a year after the giant stage */
+    if (S.playing && !SYS.drive && !SYS.held && disp().age >= T0 && (kind !== 'pn' || disp().age < T0 + tEnd)) { SYS.drive = true; SYS.held = false; SYS.tau = Math.max(kind === 'pn' ? 1 : 0.03 / YR_S, disp().age - T0); }
     if (SYS.drive && S.playing) {
-      SYS.tau *= 10 ** (dt * 0.25 * S.speed); S.acc = 0;
+      SYS.tau *= 10 ** (dt * sysRate() * S.speed); S.acc = 0;
       const t = T0 + SYS.tau, ms = D.moments; let j = S.idx;
       while (j < D.N - 1 && ms[j + 1].age <= t) j++;
       if (j !== S.idx) setMoment(j, true);
@@ -4558,9 +4701,13 @@ void main(){
     }
     if (sysKind(D) === 'sn') {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'next';
-      b.innerHTML = 'If it explodes: a supernova remnant<small>watch it form (model)</small>';
+      b.innerHTML = 'If it explodes: the collapse and the supernova<small>watch it happen (model)</small>';
       b.addEventListener('click', () => { $('tNeb').checked = true; $('sysFate').value = 'sn'; SYS.held = false; setMoment(Math.max(0, D.N - 3)); setPlaying(true); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
       li.appendChild(b); box.appendChild(li);
+      const li2 = document.createElement('li'), b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'next';
+      b2.innerHTML = 'If the explosion fails: a black hole forms<small>watch it happen (model)</small>';
+      b2.addEventListener('click', () => { $('tNeb').checked = true; $('sysFate').value = 'bh'; SYS.held = false; setMoment(Math.max(0, D.N - 3)); setPlaying(true); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+      li2.appendChild(b2); box.appendChild(li2);
     }
     if (D.collapse) {
       for (const [k, t] of [['ns', 'If it explodes: a neutron star<small>open it, to true size</small>'], ['bh', 'If the explosion fails: a black hole<small>its size, to scale</small>']]) {
@@ -4916,7 +5063,7 @@ void main(){
   $('sysFate').addEventListener('change', () => {
     SYS.view = null; if (!sysOn()) return schedule();
     /* replay the end with the other outcome */
-    SYS.held = false; SYS.drive = true; SYS.tau = 1e-4; S.playing = true; $('play').textContent = 'Pause'; schedule();
+    SYS.held = false; SYS.drive = true; SYS.tau = 0.03 / YR_S; S.playing = true; $('play').textContent = 'Pause'; schedule();
   });
   $('nebPlay').addEventListener('click', () => {
     const [a, b] = NEB_RANGE[NEB.kind]; if (!NEB.playing && NEB.tau >= b * 0.999) NEB.tau = a;
@@ -5227,7 +5374,7 @@ void main(){
   }
   else $('msg').textContent = 'No datasets are embedded in this page. Use Load MESA file to open a .json.gz from extract_profiles.py.';
   /* for the break-it test (tools/breakit/star-slice.cjs) */
-  window.__ss = { S, SYS, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, nebFitR, n3Radial, n3Channels, get view() { return view; } };
+  window.__ss = { S, SYS, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, coreEvent, nebFitR, n3Radial, n3Channels, get view() { return view; } };
   /* what the picture shows now, for a screen reader (VD.describe): the star at the saved moment on show, from the run's own numbers; the 3D view is described when it is created */
   function srPic() {
     const D = S.D, mo = cur();
