@@ -1691,6 +1691,10 @@
       [y0, y0 + h + 6, yb].forEach(function (y) { spots.push([(H.width - w) / 2, y], [m, y], [H.width - w - m, y]); });
       spots.push([H.width - w - m, y1], [m, y1]);
       var free = spots.filter(function (p) { return !obs.some(function (r) { return p[0] < r[2] && p[0] + w > r[0] && p[1] < r[3] && p[1] + h > r[1]; }); });
+      /* no free spot along the top with the full labels (a phone): the short ones, so the dock keeps off the middle of the picture
+         (Induction at Work's magnet, 2026-12-29) */
+      if (!dock.classList.contains('vd-rd-short') && !free.some(function (p) { return p[1] === y0; })) {
+        rec.firstChild.nodeValue = 'Record'; ex.textContent = 'Export'; dock.classList.add('vd-rd-short'); place(); return; }
       var at = function (p) { dock.style.left = Math.round(Math.max(m, Math.min(p[0], H.width - w - m))) + 'px'; dock.style.top = Math.round(Math.max(m, p[1])) + 'px'; };
       /* a card outside the picture's box (beside it on the bench, as in Ball Launched from a Moving Cart) is not in obs: take
          the first spot where a tap on each button really reaches it (GPT audit UI-01, 2026-12-28) */
@@ -1754,7 +1758,17 @@
       }
       if (host) { toOver(); dock.dataset.where = 'over-card'; } else if (rail) { toRail(); dock.dataset.where = 'rail-card'; }
     };
-    var later = function () { cancelAnimationFrame(rq2); rq2 = requestAnimationFrame(recheck); };
+    /* a bar floating over the picture that the dock wraps onto a row of its own (a phone): the short labels, when they save the
+       row, so the bar covers less of the picture (Elevator's floor label, GPS Clocks' clock tag, 2026-12-29) */
+    var fitFloat = function () {
+      if (!dock.classList.contains('vd-rd-float') || dock.parentElement !== bar) return;
+      var short = dock.classList.contains('vd-rd-short'), set = function (on) {
+        rec.firstChild.nodeValue = on ? 'Record' : t1; ex.textContent = on ? 'Export' : 'Export to worksheet'; dock.classList.toggle('vd-rd-short', on); };
+      if (short) set(false);
+      var hl = bar.offsetHeight; set(true); if (bar.offsetHeight >= hl) set(false);
+    };
+    fitFloat();
+    var later = function () { cancelAnimationFrame(rq2); rq2 = requestAnimationFrame(function () { fitFloat(); recheck(); }); };
     setTimeout(recheck, 800); setTimeout(recheck, 2000); if (document.fonts) document.fonts.ready.then(later);
     window.addEventListener('resize', later);
     new MutationObserver(function () { setTimeout(recheck, 350); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-projector'] });

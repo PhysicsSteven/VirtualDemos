@@ -688,6 +688,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* a label in the 3D view: text with a soft plate behind it so it reads on any part of the scene */
   function tag(s, x, y, o = {}) {
     const p = ps(); ctx.font = `${o.b ? '700 ' : '600 '}${(o.s || 10.5) * p}px ${T.ui}`; const tw = ctx.measureText(VD3.turnText(s)).width, a = o.a || 'center', bx = a === 'center' ? x - tw / 2 : a === 'right' ? x - tw : x;
+    /* a tag under the Record dock floating over the picture (a phone) drops just below it (2026-12-29) */
+    const D = document.querySelector('.vd-rd.vd-rd-over'); if (D && !D.hidden) { const r = D.getBoundingClientRect(), c = can.getBoundingClientRect();
+      if (bx - 5 * p < r.right - c.left && bx + tw + 5 * p > r.left - c.left && y - 9 * p < r.bottom - c.top && y + 9 * p > r.top - c.top) y = r.bottom - c.top + 12 * p; }
     ctx.fillStyle = VD3.dark() ? 'rgba(29,24,17,0.72)' : 'rgba(254,253,252,0.8)'; ctx.beginPath(); ctx.roundRect(bx - 5 * p, y - 9 * p, tw + 10 * p, 18 * p, 5 * p); ctx.fill();
     txt(s, x, y + 0.5 * p, { a, s: o.s || 10.5, c: o.c || T.ink, b: o.b });
   }
