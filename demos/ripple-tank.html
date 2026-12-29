@@ -17,8 +17,8 @@
 <style>
 /* only what this demo needs beyond demos/lib/vd.css: the water's colors, the tank picture, the strip, the drawing tools and the graph */
 :root { --w-base: #bcd8e8; --w-crest: #fcfbf9; --w-trough: #ab895c; --wallc: #524a40; --plate: #d9c47e; --beach: #d6c6a0; --meas: #c2410c; --pred: #7c3aed; --src: #b8382a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --w-base: #143650; --w-crest: #7cc4f0; --w-trough: #14100b; --wallc: #bab2a8; --plate: #8a7536; --beach: #4d4431; --meas: #fb923c; --pred: #c4a5ff; --src: #ff7a5c; } }
-:root[data-theme="dark"] { --w-base: #143650; --w-crest: #7cc4f0; --w-trough: #14100b; --wallc: #bab2a8; --plate: #8a7536; --beach: #4d4431; --meas: #fb923c; --pred: #c4a5ff; --src: #ff7a5c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --w-base: #143650; --w-crest: #7cc4f0; --w-trough: #14100b; --wallc: #f0c27a; --plate: #8a7536; --beach: #4d4431; --meas: #fb923c; --pred: #c4a5ff; --src: #ff7a5c; } }
+:root[data-theme="dark"] { /* graphics pass 2026-12-29 (GPT VF0-VF9: tell the slit edges from the incident crests): warm walls on the blue water */ --w-base: #143650; --w-crest: #7cc4f0; --w-trough: #14100b; --wallc: #f0c27a; --plate: #8a7536; --beach: #4d4431; --meas: #fb923c; --pred: #c4a5ff; --src: #ff7a5c; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .stage-ctl select { font: inherit; font-size: 0.84rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
