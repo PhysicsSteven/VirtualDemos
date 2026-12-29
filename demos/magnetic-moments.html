@@ -316,11 +316,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     lbl(nar ? 'Quantum picture' : 'Quantum picture: L on a cone about B', vx, 22 * p, { a: 'center', s: 12 * p, w: 700, c: T.ink });
     lbl(nar ? `l = ${o.l}, m_l = ${o.m}: L_z = ${o.m} ħ` : `l = ${o.l}, m_l = ${o.m}: |L| = √(l(l+1)) ħ = ${f(Math.sqrt(o.l * (o.l + 1)), 4)} ħ, L_z = ${o.m} ħ`, vx, 40 * p, { a: 'center', s: 10.5 * p });
     /* z axis and field */
-    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = T.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(vx, vy + sc * 3.3); ctx.lineTo(vx, vy - sc * 3.4); ctx.stroke(); ctx.restore();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: reinforce the measurement axis): a solid z axis with a head and its name, and firmer level ticks */
+    ctx.save(); arrow(ctx, vx, vy + sc * 3.3, vx, vy - sc * 3.55, T.ink, 1.6 * p); ctx.restore(); lbl('z', vx + 8 * p, vy - sc * 3.45, { s: 12 * p, w: 700, c: T.ink });
     if (o.B > 0) { for (const dx of [-2.6, 2.6]) arrow(ctx, vx + dx * sc, vy + sc * 2.6, vx + dx * sc, vy - sc * 2.6, T.field, 2 * p); lbl(`B = ${f(o.B, 1)} T`, vx + 2.6 * sc + 6 * p, vy - sc * 2.6, { s: 11 * p, c: T.field }); }
     else lbl(nar ? 'no field' : 'no field: z is any chosen axis', vx + 1.4 * sc, vy - sc * 3.2, { s: 10 * p });
     /* allowed m levels as horizontal ticks at L_z = mħ */
-    for (let m = -o.l; m <= o.l; m++) { const y = vy - m * sc; ctx.strokeStyle = m === o.m ? T.orbit : T.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(vx - 6, y); ctx.lineTo(vx + 6, y); ctx.stroke(); lbl(`${m}ħ`, vx - 10 * p, y, { a: 'right', s: 9.5 * p, m: true }); }
+    for (let m = -o.l; m <= o.l; m++) { const y = vy - m * sc; ctx.strokeStyle = m === o.m ? T.orbit : T.muted; ctx.lineWidth = (m === o.m ? 3 : 2) * p; ctx.beginPath(); ctx.moveTo(vx - 7 * p, y); ctx.lineTo(vx + 7 * p, y); ctx.stroke(); lbl(`${m}ħ`, vx - 10 * p, y, { a: 'right', s: 9.5 * p, m: true }); }
     if (o.l > 0) {
       const Lm = Math.sqrt(o.l * (o.l + 1)), zT = o.m, rho = Math.sqrt(Math.max(0, Lm * Lm - zT * zT)), tilt = 0.32;
       /* the cone's rim and the vector at the current precession angle */
