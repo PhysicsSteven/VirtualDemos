@@ -525,7 +525,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   'use strict';
   const EMBED = __DATASETS__;
   const RSUN_KM = 6.957e5;
-  const EARTH_RSUN = 1 / 109.2;
+  const EARTH_RSUN = 6.3710088e6 / 6.957e8;   /* Earth mean radius over the nominal solar radius (VDC.RearthMean, VDC.Rsun in demos/lib/constants.js): 1/109.2 */
   const $ = (id) => document.getElementById(id);
   const reduced = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
 
@@ -767,6 +767,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       const peak = mo.ta[ip] || 0, offCenter = mo.mass[ip] > 0.01 * mo.M && (mo.ta[0] || 0) < 0.1 * peak;
       if (peak > 1e4 && offCenter) mo.stage = peak > 1e8 ? 'Helium flash' : 'Helium burning moving inward';
     }
+    /* off center helium burning before the first flash peak is the flash igniting, not the later burning that moves inward
+       (the 1 M☉ run showed "moving inward" first; an audience check, 2026-12-29) */
+    { const iF = ms.findIndex((mo) => mo.stage === 'Helium flash');
+      if (iF > 0) for (let i = iF - 1; i >= 0 && ms[i].stage === 'Helium burning moving inward'; i--) ms[i].stage = 'Helium flash'; }
     // a brown dwarf never burns hydrogen in a steady way: its center hydrogen never falls. It contracts until electron
     // degeneracy at the center holds it up (center η above 3, where degeneracy pressure takes over), then only cools.
     if (cH0 != null && D.moments[0].M < 0.08 && !ms.some((mo) => mo.cH != null && mo.cH < cH0 - 0.005)) {
@@ -1954,7 +1958,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (!W || !H || !S.D) return;
     const dt = S.lastT ? Math.min(0.1, (now - S.lastT) / 1000) : 0; S.lastT = now;
     if (S.playing && !BIRTH.on) {
-      S.acc += dt * 2 * S.speed * (S.D.quiet && S.D.quiet[S.idx] ? QUIET_RATE : 1);
+      /* a step where the radius changes a lot plays slower (0.1 decade of radius a second at 1×, a step at most 5 times slower), so a star that
+         swells fast between two saved moments grows at a pace you can follow instead of lurching (Steve 2026-12-29) */
+      const ms = S.D.moments, nx = ms[Math.min(S.D.N - 1, S.idx + 1)], dR = S.idx < S.D.N - 1 && ms[S.idx].R > 0 && nx.R > 0 && !pairOf(S.D, S.idx).jump ? Math.abs(Math.log10(nx.R / ms[S.idx].R)) : 0;
+      S.acc += (dt * 2 * S.speed * (S.D.quiet && S.D.quiet[S.idx] ? QUIET_RATE : 1)) / clamp(dR / 0.05, 1, 5);   /* a step takes at most 2.5 s at 1× */
       if (S.acc >= 1) { S.acc = 0; if (S.idx >= S.D.N - 1) { if (!SYS.drive && !sysOn()) setPlaying(false); } else setMoment(S.idx + 1, true); }
     }
     updateBlend();
@@ -2268,13 +2275,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
      spring (time constant GROW_TAU): its zoom speed changes gradually, so it never starts or stops with a jolt. */
   function follow(V, tgt, dt) {
     if (V.v == null) V.v = 0;
-    const h = Math.min(dt || 0, 0.1), d = tgt - V.lv, w = (1 + 3 * Math.min(1, Math.abs(d) / 0.3)) / GROW_TAU;   /* stiffer when far behind */
+    const h = Math.min(dt || 0, 0.1), d = tgt - V.lv, w = (1 + 3 * Math.min(1, Math.max(Math.abs(d) / 0.3, Math.abs(V.v || 0) / 0.4))) / GROW_TAU;   /* stiffer when far behind or moving fast (so it brakes without overshooting when a swelling stops) */
     if (!(h > 0)) return Math.abs(d) > 0.002;
     /* the target's own speed (smoothed over 0.15 s) is fed forward at 80 %, so a star that swells steadily is followed with
        little lag: it grows a little in the frame instead of overflowing it */
     if (V.tl == null) { V.tl = tgt; V.tv = 0; }
     V.tv += ((tgt - V.tl) / h - V.tv) * (1 - Math.exp(-h / 0.15)); V.tl = tgt;
-    V.v += (w * w * d + 2 * w * (0.8 * V.tv - V.v)) * h; V.lv += V.v * h;
+    const ff = d * V.tv > 0 ? 0.8 * V.tv : 0;   /* no feed forward once past the target, so it does not overshoot */
+    V.v += (w * w * d + 2 * w * (ff - V.v)) * h; V.lv += V.v * h;
     if (Math.abs(d) < 0.002 && Math.abs(V.v) < 0.003 && Math.abs(V.tv) < 0.003) { V.lv = tgt; V.v = 0; return false; }
     return true;
   }
@@ -4179,7 +4187,7 @@ void main(){
     return { el, ion, oiii, neu, ism, N, ionShare: allM > 0 ? ionM / allM : 0 };
   }
   /* channel weights change smoothly in time (time constant 0.6 s), so the cloud's colors never jump between frames */
-  const N3W = { w: [null, null], t: 0, tn: 0, m: {} };
+  const N3W = { w: [null, null, null], t: 0, tn: 0, m: {} };
   function n3Ease(j, target) {
     const now = performance.now(), dt = N3W.t ? Math.min(0.2, (now - N3W.t) / 1000) : 1; if (j === 0) N3W.t = now;
     /* two easings in a row (0.35 s each), so the glow starts to change gently instead of with its biggest step in the
@@ -4226,7 +4234,11 @@ void main(){
       /* a trace of glowing gas fades in with its share of the gas (full once it is a tenth), so a flicker of ionization
          in a cool giant's wind does not flash the whole cloud red */
       const gI = n3Ease(0, clamp(R.ionShare * 10, 0, 1)), gO = n3Ease(1, n3Max(R.oiii) > 1e-300 ? 1 : 0);
-      ch[0] = norm(R.ion).map((v) => v * gI); ch[1] = norm(R.oiii).map((v) => 0.7 * v * gO); ch[2] = norm(R.neu); cols[0] = [1, 0.25, 0.2]; cols[1] = [0.2, 0.9, 0.85]; cols[2] = [0.95, 0.55, 0.2];
+      /* the glowing gas can come and go between saved moments in a cool giant's wind: it fades in and out over about a
+         second (the last glow it had is kept while it fades) instead of switching in one frame */
+      const ionOn = n3Max(R.ion) > 1e-300, gP = n3Ease(2, ionOn ? 1 : 0);
+      let ion = norm(R.ion); if (ionOn) N3W.lastIon = ion; else if (N3W.lastIon && N3W.lastIon.length === ion.length) ion = N3W.lastIon;
+      ch[0] = ion.map((v) => v * gI * gP); ch[1] = norm(R.oiii).map((v) => 0.7 * v * gO); ch[2] = norm(R.neu); cols[0] = [1, 0.25, 0.2]; cols[1] = [0.2, 0.9, 0.85]; cols[2] = [0.95, 0.55, 0.2];
       const n = idx('n14'); if (n >= 0 && n3Max(R.el[n]) > 1e-200) { ch[3] = norm(R.el[n].map((v, k) => (R.ion[k] > 0 ? v : 0))).map((v) => v * 0.5); cols[3] = [0.95, 0.3, 0.7]; }
     } else {
       /* remnant: hydrogen and the swept up gas red, oxygen teal, silicon to calcium orange, iron group blue */
@@ -4234,6 +4246,13 @@ void main(){
       ch[0] = norm(H); ch[1] = norm(R.el[idx('o16')]); ch[2] = norm(R.el[idx('si28')].map((v, k) => v + R.el[idx('s_ca')][k])); ch[3] = norm(R.el[idx('fe_grp')]);
       cols[0] = [1, 0.25, 0.2]; cols[1] = [0.2, 0.9, 0.8]; cols[2] = [1, 0.62, 0.2]; cols[3] = [0.35, 0.55, 1];
     }
+    /* a planetary nebula's glow eases sample by sample (0.4 s), so a glowing region that changes shape between two saved
+       moments shifts over a few frames instead of in one (the 1 M☉ nebula flickered as it began to glow) */
+    if (kind === 'pn' && !reduced && dtN > 0) {
+      const kf = 1 - Math.exp(-dtN / 0.4); N3W.chS = N3W.chS || [];
+      for (let j = 0; j < 4; j++) { const a = ch[j], b = N3W.chS[j]; if (!b || b.length !== N || N3W.chK !== kind + look) { N3W.chS[j] = Float64Array.from(a); continue; } for (let k = 0; k < N; k++) b[k] += ((a[k] || 0) - b[k]) * kf; ch[j] = Float64Array.from(b); }
+      N3W.chK = kind + look;
+    } else N3W.chS = null;
     /* spread each channel over ±5 samples (±3 % of the view radius) so the ray steps cannot miss a thin shell */
     for (let j = 0; j < 4; j++) { const a = ch[j], b = new Float64Array(N); for (let k = 0; k < N; k++) { let m = 0; for (let i = -5; i <= 5; i++) m = Math.max(m, (a[k + i] || 0) * (1 - Math.abs(i) / 7)); b[k] = m; } ch[j] = b; }
     const out = N3.data;
@@ -4350,7 +4369,7 @@ void main(){
     for (let j = 0; j < mo.n; j++) {
       const m = mo.mass[j] * MSUN_G, r0 = mo.r[j] * RSUN_CM; if (!(m > 0 && r0 > 0)) continue;
       let best = 0, bk = 'h1'; for (const [k] of SNR_COL) if (mo[k] && (mo[k][j] || 0) > best) { best = mo[k][j]; bk = k; }
-      z.push({ m, r0, rho: mo.logRho ? 10 ** mo.logRho[j] : 0, k: bk, col: SNR_COL.find((c) => c[0] === bk)[1], tArr: ffTimeTo(r0, m, R_STALL) });
+      z.push({ j, m, r0, rho: mo.logRho ? 10 ** mo.logRho[j] : 0, k: bk, col: SNR_COL.find((c) => c[0] === bk)[1], tArr: ffTimeTo(r0, m, R_STALL) });
     }
     const Rnuc = Math.cbrt((3 * Mfe) / (4 * Math.PI * RHO_NUC)), tB = ffTimeTo(Rfe, Mfe, Rnuc);
     /* the shock restarts when the base of the oxygen layer reaches it: the density drops there, so the gas raining down
@@ -4383,6 +4402,8 @@ void main(){
     for (let k = 0; k < 500; k++) { const i = Math.floor(rnd() ** 1.6 * (C.z.length - 1)); out.push({ i, f: rnd(), th: rnd() * 2 * Math.PI }); }
     return (C.specks = out);
   }
+  /* what the collapse view's colors mean: the same view (mode) as the star's cut faces */
+  const coreColorWord = () => ({ glow: 'the glow of the gas at its temperature before the collapse', temp: 'temperature before the collapse', dens: 'density before the collapse', burn: 'burning rate before the collapse', gam: 'gamma before the collapse' }[S.mode] || 'the element each layer is mostly made of');
   function drawCore(dt, D, fails, t) {
     const cvs = $('nebC'), r = cvs.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height), d = Math.min(2, window.devicePixelRatio || 1);
     if (cvs.width !== Math.round(w * d) || cvs.height !== Math.round(h * d)) { cvs.width = Math.round(w * d); cvs.height = Math.round(h * d); }
@@ -4456,8 +4477,10 @@ void main(){
     // the layers, outermost first, each a disk in its element's color (hot gas behind the shock brighter)
     for (let i = C.z.length - 1; i >= 0; i--) {
       const rr = rho(pos[i].r); if (!(rr > 0.4) || (rr > rhoMax && i < C.z.length - 1 && rho(pos[i + 1] ? pos[i + 1].r : 0) > rhoMax)) continue;
-      const col = elCol(C.z[i].k), k = pos[i].hot ? 1 : 0.72;
-      c.fillStyle = `rgb(${Math.round(col[0] * k)},${Math.round(col[1] * k)},${Math.round(col[2] * k)})`;
+      /* the same colors as the 3D star's cut faces in the chosen view (Glow, Elements, Temperature...), from the last saved
+         moment, so diving in keeps the picture the star had; gas the shock has heated is drawn brighter */
+      const col = zoneColor(D.moments[D.N - 1], C.z[i].j, T), k = pos[i].hot ? 1.12 : 0.9;
+      c.fillStyle = `rgb(${Math.min(255, Math.round(col[0] * k))},${Math.min(255, Math.round(col[1] * k))},${Math.min(255, Math.round(col[2] * k))})`;
       /* each layer edge ripples a little (convection mixes the boundaries), and each layer shades darker toward its top,
          so the slice reads as nested shells of gas rather than flat rings */
       /* shading and ripples go by element run (a run of zones with the same main element), not by zone */
@@ -4507,7 +4530,7 @@ void main(){
     // notes
     const lines = [], vEdge = !bounced ? Math.sqrt(2 * G_CGS * C.Mfe * (1 / Math.max(ffR(C.Rfe, C.Mfe, t), 1) - 1 / C.Rfe)) : 0;
     const MnsB = fails ? Macc : C.MnsB;
-    if (SYS.dive) lines.push(['Diving into the core', T.ink, 700], [`The iron core is ${grp(Math.round(2 * C.Rfe / 1e5))} km across, deep inside a star ${grp(Math.round(2 * C.Rstar / RSUN_CM))} R☉ across. Colors: the element each layer is mostly made of, as in the slice.`, T.muted]);
+    if (SYS.dive) lines.push(['Diving into the core', T.ink, 700], [`The iron core is ${grp(Math.round(2 * C.Rfe / 1e5))} km across, deep inside a star ${grp(Math.round(2 * C.Rstar / RSUN_CM))} R☉ across. Colors: ${coreColorWord()}, as on the star's cut faces.`, T.muted]);
     else if (!bounced) lines.push(['The iron core collapses', T.ink, 700], [`Its edge has fallen to ${grp(Math.round(ffR(C.Rfe, C.Mfe, t) / 1e5))} km and is falling at ${grp(Math.round(vEdge / 1e5))} km/s. With nothing left to burn, its pressure gives way and it falls in on itself; the layers outside follow, each later than the one below.`, T.muted]);
     else if (t < C.tB + 0.02) lines.push(['Bounce: the core reaches nuclear density and springs back', T.ink, 700], ['A newborn neutron star forms at the center; the rebound launches a shock wave into the gas still falling in.', T.muted]);
     else if (!fails && !revived) lines.push(['The shock stalls; neutrinos pour out of the newborn neutron star', T.ink, 700], [`It stops about ${R_STALL / 1e5} km out, held back by the gas raining onto it. Neutron star so far: ${sci(MnsB / MSUN_G, 3)} M☉ of baryons.`, T.muted]);
@@ -4526,7 +4549,7 @@ void main(){
     const note = `Model on this run's last moment, not a MESA run of the collapse: each layer falls freely from rest (pressure left out); bounce when the iron core reaches nuclear density (2.8×10¹⁴ g/cm³); the shock stalls about ${R_STALL / 1e5} km out (Janka 2012)` +
       (fails ? `; with no restart, layers pile onto the neutron star until it passes the most a cold SLy neutron star holds (neutron_star.py), when a black hole forms. A real failed explosion can still push off part of the loose hydrogen envelope (Lovegrove and Woosley 2013).`
         : `; neutrino heating restarts it when the base of the oxygen layer arrives, ${Math.round((C.tRev - C.tB) * 1000)} ms after bounce here (Ertl et al. 2016), with ${sci(SN_E, 1)} erg; its speed through the star follows Matzner and McKee 1999. Neutrinos: SN 1987A's burst lasted about 13 s (Hirata et al. 1987, Phys. Rev. Lett. 58, 1490).`) +
-      ' Gas behind the moving shock is drawn filling the space inside it in its order (illustrative). Distance from the center is on a log scale. Colors: the element each layer is mostly made of.';
+      ' Gas behind the moving shock is drawn filling the space inside it in its order (illustrative). Distance from the center is on a log scale. Colors: ' + coreColorWord() + '.';
     { const el = $('sysNote'); if (el.dataset.t !== note) { el.dataset.t = note; el.textContent = note; } el.hidden = false; }
     $('nebAge').textContent = fmtDur(t / YR_S);
     return easing;
@@ -4914,24 +4937,32 @@ void main(){
       raw(() => { for (const rw of rows) { c.fillStyle = col; c.fillText(rw, 12 * p, y); y += fs + 4 * p; } });
       y += 3 * p;
     }
-    // the slice: a half disk standing on its cut face, labels in a column to its right (below it on narrow screens)
+    /* the star as the 3D star view draws a star: a lit sphere, darker at its limb, with a quarter cut away to show the layers
+       (Steve 2026-12-29: one graphical style); labels in a column to its right (below it on narrow screens) */
     const top = y + 14 * p, side = w >= 560 * p, colW = side ? Math.min(330 * p, w * 0.4) : 0;
-    const Rpx = Math.max(20, side ? Math.min(w - colW - 60 * p, h - top - 34 * p) : Math.min((w - 30 * p) / 2, h - top - 4 * 23 * p - 30 * p));
-    const cx = side ? 20 * p + Rpx : w / 2, cy = side ? h - 24 * p : top + Rpx, km = Rpx / NS.radius_km;
+    const Rpx = Math.max(20, side ? Math.min((w - colW - 60 * p) / 2, (h - top - 30 * p) / 2) : Math.min((w - 30 * p) / 2, (h - top - 4 * 23 * p - 30 * p) / 2));
+    const cx = side ? 20 * p + Rpx : w / 2, cy = top + Rpx, km = Rpx / NS.radius_km;
     const edges = [0, NS.r_inner_core_km, NS.r_core_km, NS.r_drip_km, NS.radius_km];
+    { /* the surface: about a million kelvin a few years after its birth, so blue white; limb darkened */
+      const sc = bbColor(1e6).map((v) => Math.round(255 * v)), g = c.createRadialGradient(cx - 0.25 * Rpx, cy - 0.25 * Rpx, 0.1 * Rpx, cx, cy, Rpx);
+      g.addColorStop(0, `rgb(${sc.map((v) => Math.min(255, v + 25)).join(',')})`); g.addColorStop(0.75, `rgb(${sc.map((v) => Math.round(v * 0.82)).join(',')})`); g.addColorStop(1, `rgb(${sc.map((v) => Math.round(v * 0.55)).join(',')})`);
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, Rpx, 0, 2 * Math.PI); c.fill();
+      const gl = c.createRadialGradient(cx, cy, Rpx, cx, cy, Rpx * 1.12); gl.addColorStop(0, `rgba(${sc.join(',')},0.4)`); gl.addColorStop(1, `rgba(${sc.join(',')},0)`);
+      c.fillStyle = gl; c.beginPath(); c.arc(cx, cy, Rpx * 1.12, 0, 2 * Math.PI); c.fill(); }
     const lr0 = Math.log10(NS.rho_c), lr1 = 6;   /* shade by log density: darker is denser */
     for (let k = NS.rho.length - 1; k >= 0; k--) {
       const [rk, rho] = NS.rho[k], L = NS_LAYERS[rk < edges[1] ? 0 : rk < edges[2] ? 1 : rk < edges[3] ? 2 : 3];
       const sh = 0.55 + 0.45 * clamp((lr0 - Math.log10(Math.max(rho, 1))) / (lr0 - lr1), 0, 1);
       const rOut = k + 1 < NS.rho.length ? NS.rho[k + 1][0] : NS.radius_km;
       c.fillStyle = `rgb(${L.col.map((v) => Math.round(v * sh)).join(',')})`;
-      c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, rOut * km, Math.PI, 2 * Math.PI); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, rOut * km, -Math.PI / 2, 0); c.closePath(); c.fill();
     }
     c.strokeStyle = 'rgba(244,237,228,0.7)'; c.lineWidth = 1;
-    for (const e of edges.slice(1)) { c.beginPath(); c.arc(cx, cy, e * km, Math.PI, 2 * Math.PI); c.stroke(); }
+    for (const e of edges.slice(1)) { c.beginPath(); c.arc(cx, cy, e * km, -Math.PI / 2, 0); c.stroke(); }
+    c.strokeStyle = 'rgba(255,248,236,0.75)'; c.lineWidth = 1.2 * p; c.beginPath(); c.moveTo(cx, cy - Rpx); c.lineTo(cx, cy); c.lineTo(cx + Rpx, cy); c.stroke();
     // labels: each layer named, with its radii, from the surface down
     const lx = side ? cx + Rpx + 26 * p : 12 * p, lw = side ? w - lx - 10 * p : w - 24 * p;
-    let ly = side ? top : cy + 8 * p;
+    let ly = side ? top : cy + Rpx + 14 * p;
     for (let k = 3; k >= 0; k--) {
       const t1 = VDI18N.t(NS_LAYERS[k].name) + ': ' + (k === 0 ? VDI18N.t('center') : edges[k].toFixed(2) + ' km') + ' ' + VDI18N.t('to') + ' ' + edges[k + 1].toFixed(2) + ' km';
       c.font = `600 ${12 * p}px ${uiFont()}`; const r1 = wrap(t1, lw);
@@ -5427,7 +5458,7 @@ void main(){
     S.datasets.forEach((d, k) => {
       if (slider && !d.local && isNum(d.mass) && d.mass > 0) return;
       const b = document.createElement('button'); b.type = 'button';
-      b.textContent = d.local ? 'Your file: ' + d.label : d.label;
+      b.textContent = d.local ? 'Your file: ' + d.label : d.label.replace(/\bMsun\b/g, 'M☉');
       b.setAttribute('aria-pressed', String(!!(S.D && d.D === S.D)));
       b.addEventListener('click', () => (d.local ? (useDataset(d.D, matchMoment(S.D, S.idx, d.D)), renderDatasetChips(), syncMassSlider()) : selectDataset(k, true)));
       box.appendChild(b);
@@ -5531,7 +5562,7 @@ void main(){
     rateText();
   });
   /* Play shows two saved moments per second at 1×, scaled by the speed buttons (student view calls, 2026-11-15) */
-  function rateText() { $('prate').textContent = 2 * S.speed === 1 ? '· 1 moment/s' : `· ${2 * S.speed} moments/s`; }
+  function rateText() { $('prate').textContent = (2 * S.speed === 1 ? '· 1 moment/s' : `· ${2 * S.speed} moments/s`) + ', slower where the radius changes fast'; }
   rateText();
   for (const b of document.querySelectorAll('#xmodes button')) b.addEventListener('click', () => {
     S.xmode = b.dataset.x; for (const x of document.querySelectorAll('#xmodes button')) x.setAttribute('aria-pressed', String(x === b)); chartsDirty = true; schedule();

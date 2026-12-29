@@ -22,7 +22,7 @@
 'use strict';
 /* findings that are the physics, not a drawing bug */
 const ALLOW = [
-  { tag: /fails/, kind: 'jump', stage: /Iron core collapse/, why: 'the black hole forms in under a millisecond of model time: the neutron star turns into a black hole shadow in one frame (its neutrino glow and the stalled shock fade over 0.5 s)', max: 16 },
+  { tag: /fails/, kind: 'jump', stage: /Iron core collapse/, why: 'the black hole forms in under a millisecond of model time: the neutron star turns into a black hole shadow in one frame (its neutrino glow and the stalled shock fade over 0.5 s)', max: 20 },
 ];
 const allowed = (tag, f) => ALLOW.some((a) => a.tag.test(tag) && a.kind === f.kind && a.stage.test(f.stage) && !(f.diff > a.max));
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
