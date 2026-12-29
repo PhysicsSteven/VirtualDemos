@@ -14,9 +14,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* only what this demo needs beyond demos/lib/vd.css: the paper, the circles, the pencil line, the Set up card's place and the image panel */
-:root { --paper: #fbf6ea; --grid: #e6dccb; --circ: #8a6a3c; --circ2: rgba(138, 106, 60, 0.45); --trace: #c23f2c; --src: #c9bfb0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.45); --trace: #ff7660; --src: #5a534a; } }
-:root[data-theme="dark"] { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.45); --trace: #ff7660; --src: #5a534a; }
+:root { --paper: #fbf6ea; --grid: #e6dccb; --circ: #8a6a3c; --circ2: rgba(138, 106, 60, 0.6); --trace: #c23f2c; --src: #c9bfb0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.6); --trace: #ff7660; --src: #5a534a; } }
+:root[data-theme="dark"] { --paper: #24211c; --grid: #322d26; --circ: #d6b47f; --circ2: rgba(214, 180, 127, 0.6); --trace: #ff7660; --src: #5a534a; }
 .stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(440px, 1fr); min-height: 580px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .scene { position: relative; min-height: 0; }
@@ -336,7 +336,8 @@
       const b = [a[0] + dx, a[1] + dy];
       if (S.circ) {
         if (r > 0.8) { ctx.strokeStyle = T.circ2; ctx.beginPath(); ctx.arc(a[0], a[1], r, 0, 2 * Math.PI); ctx.stroke(); }
-        ctx.strokeStyle = T.circ; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        ctx.strokeStyle = T.circ; ctx.lineWidth = 1.7 * p; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.lineWidth = 1 * p;
+        if (r > 3 * p) { ctx.fillStyle = T.circ; ctx.beginPath(); ctx.arc(b[0], b[1], 1.8 * p, 0, 2 * Math.PI); ctx.fill(); }   /* joints between arms */
       }
       a = b;
     }
@@ -353,9 +354,12 @@
     if (!pts.length) return;
     const v = view();
     if (S.src) { ctx.strokeStyle = T.src; ctx.lineWidth = 4 * p; path(pts, v, true); }
-    ctx.strokeStyle = T.trace; ctx.lineWidth = 2.5 * p; path(curve.slice(0, (S.full ? M : Math.floor(S.tau * M)) + 1), v);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: faint circles vanish into the grid; keep the trace above the construction): the arms
+       are drawn bolder with dots at the joints, then the pencil's trace goes on top, its last stretch wider */
     const steps = chosen.map((c) => { const a = 2 * Math.PI * c.n * S.tau, x = c.re * Math.cos(a) - c.im * Math.sin(a), y = c.re * Math.sin(a) + c.im * Math.cos(a); return [x * v.s, -y * v.s, c.r * v.s]; });
-    const tip = chain(toPx(c0, v), steps, p);
+    const tip = chain(toPx(c0, v), steps, p), done = (S.full ? M : Math.floor(S.tau * M)) + 1;
+    ctx.strokeStyle = T.trace; ctx.lineWidth = 2.5 * p; path(curve.slice(0, done), v);
+    if (!S.full && done > 2) { ctx.lineWidth = 4 * p; path(curve.slice(Math.max(0, done - Math.round(M * 0.06)), done), v); }
     ctx.fillStyle = T.trace; ctx.beginPath(); ctx.arc(tip[0], tip[1], 5 * p, 0, 2 * Math.PI); ctx.fill();
   }
   function drawWave(p) {

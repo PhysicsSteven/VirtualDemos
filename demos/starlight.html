@@ -294,8 +294,16 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const side = (d) => d * u * 0.36, DX = -0.8, DY = 0.45;   /* a square at d is 0.36 d units across; its depth axis drawn down and to the left (oblique view) */
     const P = (x, yy, zz) => [sx + x * u + zz * DX, cy - yy + zz * DY];   /* x: distance (units); yy, zz: px across the screen */
     /* the pyramid edges out to 6 units */
-    ctx.strokeStyle = 'rgba(255,220,150,0.28)'; ctx.lineWidth = 1;
-    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = P(6.2, a * side(6.2) / 2, b * side(6.2) / 2); ctx.beginPath(); ctx.moveTo(sx, cy); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the beam is faint across a long dark field): the light from the bulb to the screen is
+       a soft glow that thins as it spreads (it fades as 1/d², drawn as a gradient), the edges up to the screen are brighter and
+       the edges past it recede */
+    { const s2 = side(S.d) / 2, C = [P(S.d, -s2, -s2), P(S.d, -s2, s2), P(S.d, s2, s2), P(S.d, s2, -s2)], xe = Math.max(...C.map((q) => q[0]));
+      const gr = ctx.createLinearGradient(sx, 0, xe, 0); for (let k = 0; k <= 6; k++) { const f = k / 6, d = Math.max(0.15, f * S.d); gr.addColorStop(f, `rgba(255,214,140,${Math.min(0.3, 0.3 * 0.25 / (d * d))})`); }
+      ctx.fillStyle = gr; ctx.beginPath(); for (let i = 0; i < 4; i++) { ctx.moveTo(sx, cy); ctx.lineTo(C[i][0], C[i][1]); ctx.lineTo(C[(i + 1) % 4][0], C[(i + 1) % 4][1]); ctx.closePath(); } ctx.fill('nonzero'); }
+    ctx.lineWidth = 1;
+    for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const q = P(6.2, a * side(6.2) / 2, b * side(6.2) / 2), m = P(S.d, a * side(S.d) / 2, b * side(S.d) / 2);
+      ctx.strokeStyle = 'rgba(255,220,150,0.5)'; ctx.beginPath(); ctx.moveTo(sx, cy); ctx.lineTo(m[0], m[1]); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,220,150,0.16)'; ctx.beginPath(); ctx.moveTo(m[0], m[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
     /* ghost frames at 1, 2, 3 units */
     for (const k of [1, 2, 3]) { if (Math.abs(k - S.d) < 0.05) continue; frame(k, 'rgba(255,240,220,0.25)', false); label(ctx, `${k}`, P(k, -side(k) / 2, 0)[0], P(k, -side(k) / 2, 0)[1] + 14 * p, { a: 'center', c: 'rgba(255,240,220,0.5)', s: 10 }); }
     /* the photons, behind the screen */
