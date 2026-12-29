@@ -1,9 +1,10 @@
 'use strict';
 // Moon Phases: the month lengths, the lit fraction, rise and set times, the Moon's latitude, and the eclipse limits.
-// The page has no core markers, so pick() takes its one line declarations by name and runs them.
+// The Moon phases view of Sun, Earth and Moon (seasons.html, merged 2026-12-29); its script has no core markers, so pick() takes its one
+// line declarations by name and runs them.
 const assert = require('node:assert');
 const { pick } = require('./demo_source.cjs');
-const c = pick('moon-phases', 'P_SYN,P_SID,YEAR,P_NODE,EC_YEAR,INC,R_EARTH_DEG,R_MOON_DEG,UMBRA_DEG,PENUMBRA_DEG,SOLAR_LIMIT_BETA,UMBRAL_LIMIT_BETA,PEN_LIMIT_BETA,rad,mod,angDist,litFrac,beta,riseH,transitH,setH');
+const c = pick('seasons@moon', 'P_SYN,P_SID,YEAR,P_NODE,EC_YEAR,INC,R_EARTH_DEG,R_MOON_DEG,UMBRA_DEG,PENUMBRA_DEG,SOLAR_LIMIT_BETA,UMBRAL_LIMIT_BETA,PEN_LIMIT_BETA,rad,mod,angDist,litFrac,beta,riseH,transitH,setH');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-300), `${w || ''}: expected ${b}, got ${a}`);
 const close = (a, b, tol, w) => assert(Math.abs(a - b) <= tol, `${w || ''}: expected ${b}, got ${a}`);

@@ -2,7 +2,7 @@
 // Energy and Power of a Wave: a driven string ending in a dashpot absorber, P = ½ μ A² ω² v when matched (OpenStax Vol 1 §16.4).
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('wave-power', 'G_LAB,STRINGS,ABSORBERS,tension,waveSpeed,impedance,travelingPower,energyPerMetre,reflection,pulseG,pulseGd,pulseAt,pulseEnergy,pulsePassed,pulseTaken,pulsePowerIn,field,Yat,dYat,powerAt,absorberPower,energyAt,maxSlope,readingsCSV');
+const c = core('string-density', 'G_LAB,STRINGS,ABSORBERS,tension,waveSpeed,impedance,travelingPower,energyPerMetre,reflection,pulseG,pulseGd,pulseAt,pulseEnergy,pulsePassed,pulseTaken,pulsePowerIn,field,Yat,dYat,powerAt,absorberPower,energyAt,maxSlope,readingsCSV: powerCSV');   /* the absorber view of Linear Density and Wave Power (merged 2026-12-29) */
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }

@@ -113,7 +113,6 @@
       "measurement-uncertainty",
       "standing-waves",
       "string-density",
-      "wave-power",
       "ripple-tank",
       "huygens"
      ]
@@ -337,7 +336,6 @@
      "demos": [
       "seasons",
       "celestial-sphere",
-      "moon-phases",
       "retrograde-motion",
       "rainbows",
       "rotating-frames"
@@ -427,7 +425,6 @@
       "charged-particles",
       "dosimetry",
       "radiobiology",
-      "bragg-peak",
       "proton-qa",
       "ct-range",
       "ct-reconstruction",

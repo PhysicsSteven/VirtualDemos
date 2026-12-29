@@ -555,12 +555,10 @@
      "demos": [
       "standing-waves",
       "string-density",
-      "wave-power",
       "ripple-tank"
      ],
      "worksheets": [
       "string-density",
-      "wave-power",
       "ripple-tank"
      ]
     },

@@ -2095,7 +2095,6 @@
           "demos": [
             "celestial-sphere",
             "seasons",
-            "moon-phases",
             "retrograde-motion",
             "rainbows",
             "rotating-frames"
@@ -2223,7 +2222,6 @@
             "solar-system-scale",
             "celestial-sphere",
             "seasons",
-            "moon-phases",
             "gyroscope"
           ],
           "dates": "Dec 2 to 7",
@@ -2515,8 +2513,7 @@
           "sections": [],
           "demos": [
             "rutherford",
-            "charged-particles",
-            "bragg-peak"
+            "charged-particles"
           ],
           "note": "Single Coulomb scattering, the step that multiple scattering adds up, then stopping power and range."
         },
@@ -2574,16 +2571,15 @@
           "requirement": "required",
           "sections": [],
           "demos": [
-            "bragg-peak",
+            "charged-particles",
             "proton-qa",
             "ct-range",
-            "charged-particles",
             "dosimetry",
             "radiobiology"
           ],
           "note": "Preparation for the seniors’ QA runs and dosimetry walkthrough at the proton therapy center, modeled on its IBA Proteus ONE pencil beam scanning system: the spread out Bragg peak, the morning QA and patient plan checks, a TRS-398 beam calibration and the RBE of protons.",
           "cards": [
-            "bragg-peak"
+            "charged-particles"
           ],
           "worksheets": [
             "mp-proton-calibration"
@@ -5607,7 +5603,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "wave-power"
+        "string-density"
       ],
       "note": "Energy and Power of a Wave (2026-10-23, Claude): P = ½ μ A² ω² v measured on a string ending in a matched absorber.",
       "unit": "waves"
@@ -9768,24 +9764,6 @@
       "url": "demos/molecules.html"
     },
     {
-      "demo": "moon-phases",
-      "course": [
-        "astro",
-        "astro-2203"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet moon-phases (elongation against time for the synodic month, lit fraction against (1 − cos E)/2, moonrise against elongation, eclipse seasons from the drift of the line of nodes) with a key from real runs in TeacherKeys.",
-      "title": "Moon Phases",
-      "url": "demos/moon-phases.html",
-      "handouts": [
-        "moon-phases",
-        "intro-moon"
-      ]
-    },
-    {
       "demo": "celestial-sphere",
       "course": [
         "astro-2203",
@@ -10744,13 +10722,15 @@
       "role": "demo",
       "beyond_book": true,
       "status": "usable",
-      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet seasons (noon altitude against declination, insolation against 1/r² with no tilt, the yearly swing from tilt against distance, the June solstice by latitude) with a key from real runs in TeacherKeys. 2026-10-31 (Claude): two more switches, Sidereal and solar days (a planet's spin against the stars and the Sun, real planets from the NASA fact sheets) and Sundial and clock (equation of time, length of the solar day, analemma), with the Astro 2203 worksheet intro-sidereal-day (NAAP/UNL parity).",
-      "title": "Reasons for Seasons",
+      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet seasons (noon altitude against declination, insolation against 1/r² with no tilt, the yearly swing from tilt against distance, the June solstice by latitude) with a key from real runs in TeacherKeys. 2026-10-31 (Claude): two more switches, Sidereal and solar days (a planet's spin against the stars and the Sun, real planets from the NASA fact sheets) and Sundial and clock (equation of time, length of the solar day, analemma), with the Astro 2203 worksheet intro-sidereal-day (NAAP/UNL parity). Merged 2026-12-29 (Steve, condensing overlapping demos) with Moon Phases as the Moon phases view (?mode=moon, control ids mo-; Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet moon-phases (elongation against time for the synodic month, lit fraction against (1 − cos E)/2, moonrise against elongation, eclipse seasons from the drift of the line of nodes) with a key from real runs in TeacherKeys.); the old page forwards there.",
+      "title": "Sun, Earth and Moon",
       "url": "demos/seasons.html",
       "handouts": [
         "seasons",
         "intro-seasons",
-        "intro-sidereal-day"
+        "intro-sidereal-day",
+        "moon-phases",
+        "intro-moon"
       ]
     },
     {
@@ -11304,13 +11284,19 @@
     {
       "demo": "string-density",
       "course": [
-        "physics-2"
+        "physics-2",
+        "acoustics"
       ],
       "sections": [
         {
           "vol": 1,
           "sec": "16.3",
           "title": "Wave Speed on a Stretched String"
+        },
+        {
+          "vol": 1,
+          "sec": "16.4",
+          "title": "Energy and Power of a Wave"
         },
         {
           "vol": 1,
@@ -11321,11 +11307,12 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT).",
-      "title": "Linear Density of a String",
+      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT). MERGED 2026-12-29 with Energy and Power of a Wave (Acoustics module, 2026-10-23: the same apparatus with a dashpot absorber and a power meter; P against A, f and T), now the \"Into an absorber\" view (?scene=power, ids wp-); wave-power.html forwards there.",
+      "title": "Linear Density and Wave Power",
       "url": "demos/string-density.html",
       "handouts": [
-        "string-density"
+        "string-density",
+        "wave-power"
       ]
     },
     {
@@ -11860,28 +11847,6 @@
       "url": "demos/granular-flow.html"
     },
     {
-      "demo": "wave-power",
-      "course": [
-        "acoustics"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "16.4",
-          "title": "Energy and Power of a Wave"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "Acoustics module (2026-10-23): the Linear Density of a String apparatus with a dashpot absorber and a power meter; P against A, f and T.",
-      "title": "Energy and Power of a Wave",
-      "url": "demos/wave-power.html",
-      "handouts": [
-        "wave-power"
-      ]
-    },
-    {
       "demo": "white-dwarf-cooling",
       "course": [
         "astro"
@@ -12156,27 +12121,12 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-10-25 (Claude), Medical Physics gap 2. Bethe stopping power with PSTAR material data from the shared core demos/lib/vdstop.js (CSDA ranges within 0.2 mm of PSTAR, 10 to 250 MeV), broad beam Bragg curve with Bohr straggling, energy spread and Bortfeld's nuclear losses, Monte Carlo tracks with energy loss straggling and Highland scattering, slabs turned into water equivalent depth, stopping power and range graphs against PSTAR. Worksheet mp-charged-particles with a key from a real run in TeacherKeys.",
-      "title": "Charged Particles in Matter",
+      "note": "New 2026-10-25 (Claude), Medical Physics gap 2. Bethe stopping power with PSTAR material data from the shared core demos/lib/vdstop.js (CSDA ranges within 0.2 mm of PSTAR, 10 to 250 MeV), broad beam Bragg curve with Bohr straggling, energy spread and Bortfeld's nuclear losses, Monte Carlo tracks with energy loss straggling and Highland scattering, slabs turned into water equivalent depth, stopping power and range graphs against PSTAR. Worksheet mp-charged-particles with a key from a real run in TeacherKeys. MERGED 2026-12-29 (Steve: one demo with everything relevant beats several for similar things): The Bragg Peak is now its second half, \"The Bragg peak in therapy\" (?scene=bragg, ids bp-; demos/bragg-peak.html forwards). The Bragg Peak's note: New 2026-10-25 (Claude), Medical Physics, for Steve's request for a demo that showcases the Bragg peak. Broad beam proton depth dose from the shared core demos/lib/vdstop.js (also in tissue), IBA Proteus ONE energies 70 to 230 MeV (Pidikiti et al. 2018), spread out peak with non negative least squares layer weights, 6 MV photon depth dose fitted through the VitalBeam measurements of Chowdhury et al. 2024. Worksheet mp-bragg-peak with a key from a real run in TeacherKeys.",
+      "title": "Charged Particles and the Bragg Peak",
       "url": "demos/charged-particles.html",
       "handouts": [
         "mp-charged-particles",
-        "mp-charged-particles-bragg"
-      ]
-    },
-    {
-      "demo": "bragg-peak",
-      "course": [
-        "medical-physics"
-      ],
-      "sections": [],
-      "role": "lab",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-10-25 (Claude), Medical Physics, for Steve's request for a demo that showcases the Bragg peak. Broad beam proton depth dose from the shared core demos/lib/vdstop.js (also in tissue), IBA Proteus ONE energies 70 to 230 MeV (Pidikiti et al. 2018), spread out peak with non negative least squares layer weights, 6 MV photon depth dose fitted through the VitalBeam measurements of Chowdhury et al. 2024. Worksheet mp-bragg-peak with a key from a real run in TeacherKeys.",
-      "title": "The Bragg Peak",
-      "url": "demos/bragg-peak.html",
-      "handouts": [
+        "mp-charged-particles-bragg",
         "mp-bragg-peak"
       ]
     },

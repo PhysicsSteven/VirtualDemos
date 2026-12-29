@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const path = require('node:path');
 const { core } = require('./demo_source.cjs');
 const V = require(path.join(__dirname, '../../demos/lib/vdstop.js'));
-const c = core('bragg-peak', 'PDD_PTS,PH,photonPDD,layerList,sobpWeights,meanOver,readAt,distalAt,proximalAt,WHY,whyAt,kickAt,zEff,eDensity');
+const c = core('charged-particles', 'PDD_PTS,PH,photonPDD,layerList,sobpWeights,meanOver,readAt,distalAt,proximalAt,WHY,whyAt,kickAt,zEff,eDensity');
 
 let n = 0;
 const within = (a, b, d, w) => assert(Math.abs(a - b) <= d, `${w || ''}: expected ${b} ± ${d}, got ${a}`);
