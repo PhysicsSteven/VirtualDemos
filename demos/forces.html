@@ -1138,6 +1138,15 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     if (P.m2 > 0 && !fz.slack) items.push(['T', T.tn, up[0] * fz.T, up[1] * fz.T, -1]);
     const big = Math.max(...items.map((q) => Math.hypot(q[2], q[3])), 1e-9), k = Rm / big;
     const len = (vx, vy) => (bl ? [vx / (Math.hypot(vx, vy) || 1) * Rm * 0.6, vy / (Math.hypot(vx, vy) || 1) * Rm * 0.6] : [vx * k, vy * k]);
+    /* the body itself, faint, at the ramp's tilt, on a short piece of its support: the arrows start on the same block the scene
+       shows, and the contact the normal force and friction act at is in view (GPT VF0-VF9, Forces, 2026-12-29). A picture only:
+       the arrows are still drawn from the center, as for a point body. */
+    { const e = Math.max(14 * p, Math.min(34 * p, Rm * 0.24));
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(S.atwood ? 0 : -th);
+      ctx.globalAlpha = 0.22; ctx.fillStyle = T.wood; ctx.fillRect(-e, -e, 2 * e, 2 * e); ctx.globalAlpha = 0.6; ctx.strokeStyle = T.ink; ctx.lineWidth = 1.2 * p; ctx.strokeRect(-e, -e, 2 * e, 2 * e);
+      if (!S.atwood) { ctx.globalAlpha = 0.75; ctx.strokeStyle = T.muted; ctx.lineWidth = 1.6 * p; ctx.beginPath(); ctx.moveTo(-2.2 * e, e); ctx.lineTo(2.2 * e, e); ctx.stroke();
+        ctx.lineWidth = 1 * p; ctx.globalAlpha = 0.45; ctx.beginPath(); for (let x = -2.1 * e; x < 2.2 * e; x += 7 * p) { ctx.moveTo(x, e); ctx.lineTo(x - 5 * p, e + 6 * p); } ctx.stroke(); }
+      ctx.restore(); }
     // axes along and across the ramp
     ctx.strokeStyle = T.grid; ctx.lineWidth = 1; ctx.setLineDash([4 * p, 4 * p]);
     ctx.beginPath(); ctx.moveTo(cx - up[0] * Rm * 1.15, cy + up[1] * Rm * 1.15); ctx.lineTo(cx + up[0] * Rm * 1.15, cy - up[1] * Rm * 1.15);
