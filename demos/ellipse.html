@@ -331,8 +331,9 @@
     }
     /* the string: two straight pieces when tight, a sagging loop when slack */
     const P = pencil(), [qx, qy] = scr(P);
-    ctx.strokeStyle = T.twine; ctx.lineWidth = 1.8 * p;
-    for (const F of [S.F1, S.F2]) {
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: both string pieces apart from the axes): a thicker string with a casing in the paper color */
+    for (const [col, lw] of [[T.paper, 7], [T.twine, 3.4]]) for (const F of [S.F1, S.F2]) {
+      ctx.strokeStyle = col; ctx.lineWidth = lw * p; ctx.lineCap = 'round';
       const [fx, fy] = scr(F); ctx.beginPath(); ctx.moveTo(fx, fy);
       if (taut()) ctx.lineTo(qx, qy);
       else { const slack = Math.max(0, S.L - elDist(P, S.F1) - elDist(P, S.F2)), sag = Math.min(60, Math.sqrt(slack) * 3) * s / 5, mx = (fx + qx) / 2, my = (fy + qy) / 2;
