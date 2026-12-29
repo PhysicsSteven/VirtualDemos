@@ -15,7 +15,8 @@
    bug: real physics can jump or swing (a pendulum, a pulsating star, a supernova's flash). Look at the film strip around it.
 
    NODE_PATH=/opt/node-tools/node_modules VD_THREE=<three.min.js r128> node tools/motioncheck.cjs demo... | --all
-       [--jobs 2] [--out DIR] [--seconds 12] [--fps 20] [--setups 8] [--file path/to/old-copy.html] [--strict]
+       [--jobs 2] [--out DIR] [--seconds 12] [--fps 20] [--setups 8] [--cap 20] [--file path/to/old-copy.html] [--strict]
+   node tools/motioncheck.cjs --reanalyse DIR   (the current flag rules on the frames an earlier run saved, no browser)
 
    For each demo, at 1280x800 in Night: the opening (pressing Play if nothing moves), then each setup or preset button in turn
    (pressing Play if it is still), each played for up to --seconds of demo time or until it has been still for 3 s.
@@ -28,10 +29,10 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
-const VALUED = ['--jobs', '--out', '--seconds', '--fps', '--setups', '--file'];
+const VALUED = ['--jobs', '--out', '--seconds', '--fps', '--setups', '--file', '--cap', '--reanalyse'];
 const OUT = opt('--out', path.join(process.env.VDCHECK_DIR || '/tmp/vdcheck', 'motion'));
 const JOBS = Math.max(1, +opt('--jobs', 1)), SECONDS = +opt('--seconds', 12), FPS = +opt('--fps', 20), MAXSET = +opt('--setups', 8);
-const FILE = opt('--file', null);
+const FILE = opt('--file', null), CAP = +opt('--cap', 20);   /* minutes a demo at most */
 const STRICT = argv.includes('--strict');
 const isRedirect = (d) => /http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, 'demos', d + '.html'), 'utf8'));
 let demos = argv.includes('--all') ? fs.readdirSync(path.join(ROOT, 'demos')).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5))
@@ -39,7 +40,9 @@ let demos = argv.includes('--all') ? fs.readdirSync(path.join(ROOT, 'demos')).fi
 for (const d of demos) if (!fs.existsSync(path.join(ROOT, 'demos', d + '.html'))) { console.error('no demo named ' + d + ' (demos/' + d + '.html)'); process.exit(2); }
 demos = demos.filter((d) => !isRedirect(d));
 if (FILE) demos = ['@' + path.basename(FILE, '.html')];
-if (!demos.length) { console.error('usage: node tools/motioncheck.cjs demo... | --all [--jobs N] [--out DIR] [--seconds S] [--fps F] [--file old.html]'); process.exit(2); }
+/* --reanalyse DIR: apply the current flag rules to the frames an earlier run saved (no browser), and print the flags */
+const REAN = opt('--reanalyse', null);
+if (!demos.length && !argv.includes('--reanalyse')) { console.error('usage: node tools/motioncheck.cjs demo... | --all [--jobs N] [--out DIR] [--seconds S] [--fps F] [--file old.html]'); process.exit(2); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.bin': 'application/octet-stream' };
@@ -88,7 +91,7 @@ window.measure = async (url) => {
     if (r > 120 && r > 1.8 * gg && r > 1.8 * b) red++;
     if (prev) { const q = Math.abs(r - prev[k]) + Math.abs(gg - prev[k + 1]) + Math.abs(b - prev[k + 2]); if (q > 60) chg++; }
   }
-  const N = W * H; let zoom = 0;
+  const N = W * H; let zoom = 0, zq = 1;
   if (prev) {
     /* the zoom between frames: the scale from 0.9 to 1.1 that best maps the last frame onto this one, to a fraction of a
        percent (parabola through the best three); none when the picture barely changed or the change is not a zoom */
@@ -98,13 +101,13 @@ window.measure = async (url) => {
       let m = 0; for (let k = 1; k < E.length; k++) if (E[k] < E[m]) m = k;
       let best = S[m];
       if (m > 0 && m < E.length - 1) { const den = E[m - 1] - 2 * E[m] + E[m + 1]; if (den > 0) best += 0.005 * 0.5 * (E[m - 1] - E[m + 1]) / den; }
-      if (E[m] < 0.93 * e0 && m > 0 && m < E.length - 1) zoom = Math.log(best);   /* at the end of the range it is a cut, not a zoom */
+      if (E[m] < 0.93 * e0 && m > 0 && m < E.length - 1) { zoom = Math.log(best); zq = E[m] / e0; }   /* at the end of the range it is a cut, not a zoom */
     }
   }
   let flat = 0; { const m = L / N; for (let k = 0; k < d.length; k += 4 * 7) { const l = 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]; if (Math.abs(l - m) < 6) flat++; } flat /= Math.ceil(d.length / 28); }
   prev = d;
   return { L: L / N / 255, R: R / N / 255, G: G / N / 255, B: B / N / 255, cx: sw ? sx / sw / W : 0.5, cy: sw ? sy / sw / H : 0.5,
-    chg: chg / N, zoom, red: red / N, span: (hi - lo) / 255, flat };
+    chg: chg / N, zoom, zq, red: red / N, span: (hi - lo) / 255, flat };
 };
 window.reset = () => { prev = null; };
 </script>`;
@@ -119,7 +122,7 @@ function analyse(F, fps) {
     flags.push({ kind, frame: i, t: at(i), why, size: +size.toFixed(4) });
   };
   if (n < 8) return flags;
-  const moving = F.map((f) => f.chg > 0.002);
+  const moving = F.map((f) => f.chg > 0.002), frozen = F.map((f) => f.chg < 0.0005), busy = F.map((f) => f.chg > 0.005);
   const typChg = med(F.slice(1).map((f) => f.chg));
   /* cut: most of the picture changes in one frame, much more than the frames around it */
   for (let i = 2; i < n; i++) {
@@ -150,7 +153,8 @@ function analyse(F, fps) {
   for (const [i, j, k] of swings('red', 0.02, 3)) add('flash', i, `the red part of the picture grew and shrank ${k} times in ${((j - i) / fps).toFixed(1)} s (red flashing)`, k);
   for (const [i, j, k] of swings('L', 0.03, 3)) add('flash', i, `brightness went up and down ${k} times in ${((j - i) / fps).toFixed(1)} s (flicker or pulsing)`, k);
   /* zoom: smooth the per frame zoom rate a little (the estimate is coarse), then look for jolts, steps and back and forth */
-  const z = F.map((f) => (f.chg > 0.3 ? 0 : f.zoom || 0)), zs = z.map((_, i) => { let s = 0, c = 0; for (let k = i - 2; k <= i + 2; k++) if (k >= 1 && k < n) { s += z[k]; c++; } return c ? s / c : 0; });
+  /* a zoom counts only where it explains most of the change: a turning striped drum or a moving pattern can fit a zoom loosely */
+  const z = F.map((f) => (f.chg > 0.3 || !((f.zq ?? 0) < 0.8) ? 0 : f.zoom || 0)), zs = z.map((_, i) => { let s = 0, c = 0; for (let k = i - 2; k <= i + 2; k++) if (k >= 1 && k < n) { s += z[k]; c++; } return c ? s / c : 0; });
   const zabs = med(zs.filter((v) => Math.abs(v) > 0.001).map(Math.abs));
   for (let i = 3; i < n - 1; i++) {
     const dz = Math.abs(zs[i] - zs[i - 2]);
@@ -168,13 +172,13 @@ function analyse(F, fps) {
   }
   /* shake: the brightness weighted center jumps back and forth */
   for (const k of ['cx', 'cy']) for (const [i, j, c] of swings(k, 0.04, 1.5)) add('shake', i, `the picture's center jumped back and forth ${c} times in ${((j - i) / fps).toFixed(1)} s`, c);
-  { /* stall: still for 1 s or more between moving stretches (a hitch in a running animation) */
+  { /* stall: frozen (almost no pixel changes) for 1 s or more between busy stretches (a hitch in a running animation) */
     let i = 0;
     while (i < n) {
-      if (moving[i]) { i++; continue; }
-      let j = i; while (j < n && !moving[j]) j++;
-      const before = moving.slice(Math.max(0, i - fps), i).filter(Boolean).length, after = moving.slice(j, j + fps).filter(Boolean).length;
-      if (j - i >= fps && j < n && before > fps * 0.6 && after > fps * 0.6 && typChg > 0.004) add('stall', i, `the picture froze for ${((j - i) / fps).toFixed(1)} s in the middle of the motion, then moved again`, (j - i) / fps);
+      if (!frozen[i]) { i++; continue; }
+      let j = i; while (j < n && frozen[j]) j++;
+      const before = busy.slice(Math.max(0, i - fps), i).filter(Boolean).length, after = busy.slice(j, j + fps).filter(Boolean).length;
+      if (j - i >= fps && j < n && before > fps * 0.6 && after > fps * 0.6) add('stall', i, `the picture froze for ${((j - i) / fps).toFixed(1)} s in the middle of the motion, then moved again`, (j - i) / fps);
       i = j;
     }
   }
@@ -220,8 +224,11 @@ async function runDemo(browser, mp, base, d) {
   });
   const playBtn = () => page.evaluate(() => {
     const vis = (e) => e.offsetParent !== null && !e.disabled;
-    const b = [...document.querySelectorAll('#play, #go, #run, #start, #playBtn, #release, main button, .stage button')].filter(vis)
-      .find((e) => /^(▶\s*)?(play|release|start|go|run|launch|drop)\b/i.test((e.textContent || e.getAttribute('aria-label') || '').trim()));
+    /* the demo's own Play button first; else a short label that starts with Play, Release, Start... (not "Run it backward: ...") */
+    const lab = (e) => (e.textContent || e.getAttribute('aria-label') || '').trim();
+    const b = [...document.querySelectorAll('#play, #go, #run, #start, #playBtn, #release')].filter(vis).find((e) => /^(▶\s*)?(play|release|start|go|run|launch|drop)\b/i.test(lab(e)))
+      || [...document.querySelectorAll('main button, .stage button')].filter(vis)
+        .find((e) => lab(e).length <= 24 && !/[:(]|backward|reverse/i.test(lab(e)) && /^(▶\s*)?(play|release|start|go|run|launch|drop)\b/i.test(lab(e)));
     if (!b) return null; const t = (b.textContent || '').trim().slice(0, 20); b.click(); return t;
   });
   /* play one stretch, measuring every frame; stop after `seconds` or once still for 3 s (after something moved) */
@@ -230,6 +237,7 @@ async function runDemo(browser, mp, base, d) {
     await mp.evaluate(() => window.reset());
     const F = [], jpgs = [], dt = 1000 / FPS; let still = 0, moved = false;
     for (let i = 0; i < SECONDS * FPS; i++) {
+      if (Date.now() - t0 > CAP * 60e3) { errs.push('stopped after ' + CAP + ' minutes in ' + label); break; }
       await step(dt);
       let b; try { b = await page.screenshot({ clip, type: 'jpeg', quality: 70, scale: 'css', animations: 'allow', timeout: 20000 }); } catch (_) { errs.push('picture failed in ' + label); break; }
       const m = await mp.evaluate((u) => window.measure(u), b.toString('base64'));
@@ -266,6 +274,7 @@ async function runDemo(browser, mp, base, d) {
         .map((b) => (b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30));
     }, SKIP.source);
     for (const label of [...new Set(presets)].slice(0, MAXSET)) {
+      if (Date.now() - t0 > CAP * 60e3) break;
       await page.evaluate((label) => {
         const b = [...document.querySelectorAll('.chips button, button.chip, [role=tab], .presets button, .setups button, [data-preset], [data-setup]')]
           .find((e) => e.offsetParent !== null && !e.disabled && !e.closest('header, nav, dialog, .vd-prefs, .vd-tools') && (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) === label);
@@ -286,6 +295,15 @@ async function runDemo(browser, mp, base, d) {
 }
 
 (async () => {
+  if (REAN) {
+    for (const d of fs.readdirSync(REAN).sort()) {
+      const f = path.join(REAN, d, 'motion.json'); if (!fs.existsSync(f)) continue;
+      const j = JSON.parse(fs.readFileSync(f, 'utf8')), flags = j.runs.flatMap((r) => analyse(r.frames_data, j.fps).map((x) => ({ run: r.label, ...x })));
+      console.log(`${d.padEnd(30)}${flags.length ? flags.length + ' flag(s)' : 'smooth'}${j.errors.length ? ', errors: ' + j.errors.slice(0, 2).join('; ') : ''}`);
+      for (const x of flags) console.log(`    ${x.kind.padEnd(6)} ${x.run} at ${x.t} s: ${x.why}${x.count > 1 ? ` (×${x.count})` : ''}`);
+    }
+    return;
+  }
   fs.mkdirSync(OUT, { recursive: true });
   const { s, base } = await serve();
   const queue = demos.slice(); let any = 0;
