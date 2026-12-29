@@ -2910,6 +2910,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const Q = frame3(G3.ot, balls, 46 * projScale()), [ctx, W, H, ps] = start2D();
 
     const P = Q(Pw[0], Pw[1], zp), tip = Q(tipW[0], tipW[1], zp), O = Q(0, 0, zp);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: enlarge the pivot): a ringed mark and its name at the hinge, the point torques are taken about */
+    if (door) {
+      ctx.save(); ctx.beginPath(); ctx.arc(O[0], O[1], 9 * ps, 0, 2 * Math.PI); ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 4.5 * ps; ctx.stroke(); ctx.strokeStyle = T.ink; ctx.lineWidth = 2.2 * ps; ctx.stroke();
+      ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(O[0], O[1], 2.5 * ps, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      label(ctx, 'hinge', O[0] - 14 * ps, O[1] + 17 * ps, T.ink, 'right', 'middle', 11.5);
+    }
     if (showArm && Math.abs(Math.sin(rel)) < 0.985) {
       const fq = Q(foot[0], foot[1], zp), mx = (O[0] + fq[0]) / 2, my = (O[1] + fq[1]) / 2, al = Math.hypot(fq[0] - O[0], fq[1] - O[1]) || 1, nx = -(fq[1] - O[1]) / al, ny = (fq[0] - O[0]) / al;
       const side = nx * (tip[0] - mx) + ny * (tip[1] - my) > 0 ? -1 : 1;
