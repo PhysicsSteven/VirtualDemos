@@ -2866,17 +2866,19 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   const srcOf = (h) => h.demo + ':' + (h.series || '');
   const handTarget = (h) => { for (const T of tables) { const R = T && T.runs.find((x) => x.source === srcOf(h)); if (R) return R; } return null; };
   /* E14 (GPT VE7-VE9, 2026-12-29): readings from another setup of the demo (a Beam in water run for a stopping power table, a
-     single star for a cluster table) lack the columns the table is filled from. They are not offered for the table (only as CSV,
-     or "Put them in anyway"), with a line saying so: a mapped value that comes out "undefined" or NaN, or fewer than half of the
-     named CSV columns present, marks them. */
+     single star for a cluster table) are not offered for the table (only as CSV, or "Put them in anyway"), with a line saying
+     so. They are marked by what the table would get, not by column names, since one map often serves several setups and a
+     column of the other setup is rightly absent (GPT VL-02, 2026-12-29: Hall rows have no orbit timer, the plank no sign cable,
+     Gauss's Law flux rows no prediction while Show predicted flux is off): a mapped value that comes out "undefined" or NaN, or
+     nothing at all in any column but the first for every row. */
   function fits(h) {
     const { cols } = route(h), meta = h.meta || {};
-    const named = cols.filter((m) => typeof m === 'string' && m[0] !== '#' && m !== 'row');
-    const absent = named.filter((m) => h.columns.indexOf(m) < 0);
-    if (named.length && absent.length * 2 > named.length) return { ok: false, absent };
-    const rec = {}; h.columns.forEach((n, k) => { rec[n] = h.rows[0] && h.rows[0][k] != null ? h.rows[0][k] : ''; });
-    const bad = h.rows.length && cols.some((m) => { if (typeof m !== 'function') return false; let v; try { v = m(rec, meta); } catch (_) { return false; } return /\bundefined\b|\bNaN\b/.test(String(v)); });
-    return bad ? { ok: false, absent } : { ok: true };
+    const recs = h.rows.map((vals) => { const r = {}; h.columns.forEach((n, k) => { r[n] = vals[k] != null ? vals[k] : ''; }); return r; });
+    const val = (m, r) => { if (m == null || m === 'row') return ''; let v; try { v = typeof m === 'function' ? m(r, meta) : m[0] === '#' ? meta[m.slice(1)] : r[m]; } catch (_) { v = ''; } return v == null ? '' : String(v); };
+    const bad = recs.some((r) => cols.some((m) => typeof m === 'function' && /\bundefined\b|\bNaN\b/.test(val(m, r))));
+    const empty = recs.length > 0 && recs.every((r) => cols.slice(1).every((m) => val(m, r).trim() === ''));
+    if (!bad && !empty) return { ok: true };
+    return { ok: false, absent: cols.filter((m) => typeof m === 'string' && m[0] !== '#' && m !== 'row' && h.columns.indexOf(m) < 0) };
   }
   function checkHand() {
     if (!dT) return;

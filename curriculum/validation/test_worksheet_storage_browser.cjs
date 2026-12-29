@@ -252,6 +252,31 @@ const cases = {
     assert.match(txt, /setup|material/i, 'says what is missing: ' + txt);
     await ctx.close();
   },
+  async VL02_validSetupsAccepted(browser) {
+    /* real exports from three setups whose rows rightly lack a column of another setup the same map serves (GPT VL-02,
+       2026-12-29): Hall rows (no orbit timer), the plank (no sign cable), Gauss's Law flux with the prediction hidden */
+    const runs = [
+      ['magnetic-force-hall', 'magnetic-force.html', async (d) => { await d.click('[data-p="hall"]'); await d.waitForTimeout(600); await d.click('#play'); await d.waitForTimeout(1500); await d.click('#capture'); await d.waitForTimeout(150); await d.click('#expCsv'); }],
+      ['static-equilibrium', 'equilibrium.html', async (d) => { await d.click('#presets button[data-p="plank"]'); await d.waitForTimeout(300); await d.click('.vd-readings .vd-rec'); await d.waitForTimeout(150); await d.click('.vd-readings .vd-export'); }],
+      ['gauss-law', 'gauss-law.html', async (d) => { await d.click('[data-m="flux"]'); await d.click('[data-p="inside"]'); await d.waitForTimeout(400);
+        if (await d.evaluate(() => document.getElementById('tPred').checked)) await d.click('#tPred');
+        await d.evaluate(() => __gl.computeNum()); await d.waitForTimeout(150); await d.click('#capture'); await d.waitForTimeout(150); await d.click('#expTab'); }],
+    ];
+    for (const [slug, demo, act] of runs) {
+      const ctx = await newCtx(browser), d = await ctx.newPage();
+      await d.goto(`${BASE}/demos/${demo}?ws=${slug}`); await d.waitForTimeout(800);
+      await d.evaluate(() => document.querySelectorAll('details').forEach((x) => { x.open = true; }));
+      await act(d); await d.waitForTimeout(300);
+      assert.ok(await store(d, 'vd-handoff:' + slug), slug + ': the demo exported');
+      const p = await open(ctx, slug); await p.waitForSelector('.ws-hand:not([hidden])');
+      const b = await handButtons(p);
+      assert.ok(b.includes('Put these readings in my table'), slug + ': offered normally, got ' + b.join(' / '));
+      await click(p, 'Put these readings in my table'); await settle(p);
+      assert.ok((await cells(p)).filter(Boolean).length > 1, slug + ': rows went in');
+      assert.ok(!(await cells(p)).some((v) => /undefined|NaN/.test(v)), slug + ': no undefined cells');
+      await ctx.close();
+    }
+  },
   async E08_progress(browser) {
     /* extension items left blank do not hold back the count; one number a printed row is not "ready" */
     const ctx = await newCtx(browser), p = await open(ctx, 'nerve-signals');
