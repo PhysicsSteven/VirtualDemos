@@ -275,7 +275,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     g.el.style.left = x0 + 'px'; g.el.style.top = y0 + 'px';
     const key = [T.canvas, T.wire, T.b, T.loop].join(); if (G3.key !== key) { G3.key = key; const dk = VD3.dark(); g.scene.background = col3(T.canvas, '#fdfcfb'); g.hemi.groundColor = col3(dk ? '#29241d' : '#8c8a84', '#8c8a84');
       g.wireM.color = col3(T.wire, '#b06a2c'); g.plateM.color = col3(T.plate, '#857b6d'); g.qMp.color = col3(T.pos, '#c0392b'); g.qMn.color = col3(T.neg, '#2b60b5'); g.eM.color = col3(T.e, '#a7740b');
-      g.dotM.color = col3(dk ? '#fff2c4' : '#ffe08a', '#ffe08a'); g.loopM.color = g.knobM.color = col3(T.loop, '#a88456'); g.surfM.color = col3(T.surf, '#a88456'); for (const b of g.bRings) { b.m.color = b.hm.color = col3(T.b, '#2f7d4f'); } }
+      g.dotM.color = col3(dk ? '#fff2c4' : '#ffe08a', '#ffe08a'); g.loopM.color = g.knobM.color = col3(T.loop, '#a88456'); g.loopM.emissive.copy(g.loopM.color).multiplyScalar(dk ? 0.45 : 0.15);   /* graphics pass 2026-12-29: the loop lights itself */ g.surfM.color = col3(T.surf, '#a88456'); for (const b of g.bRings) { b.m.color = b.hm.color = col3(T.b, '#2f7d4f'); } }
     const asp = w / Math.max(1, h), span = Math.max(21, 36 / asp);
     VD3.place(g.cam, G3.o, new THREE.Vector3(0, 0, 0), span / (2 * Math.tan(15 * Math.PI / 180)));
     /* plate charges and E lines, in proportion to q */
@@ -290,7 +290,8 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     /* B rings: brightness from fieldB as in the flat view; the arrowhead at the top points along −y (B circles counterclockwise seen from +x) */
     const Bref = fieldB(n.I, 0.05, false), show = !S.blind && n.I > 1e-9;
     for (const b of g.bRings) { const B = fieldB(n.I, b.rr * CM, Math.abs(b.z) < 0.7), a = Bref ? Math.min(1, B / Bref) : 0, vis = show && a >= 0.04;
-      b.ln.visible = b.hd.visible = vis; b.m.opacity = b.hm.opacity = 0.25 + 0.75 * a; b.hd.rotation.set(Math.PI, 0, 0); b.hd.position.set(b.z, 0, b.rr); }
+      b.ln.visible = b.hd.visible = vis; b.m.opacity = b.hm.opacity = 0.15 + 0.5 * a;   /* graphics pass 2026-12-29 (GPT VF0-VF9: the chosen loop leads over the field rings): fainter rings, same order of brightness */
+      b.hd.rotation.set(Math.PI, 0, 0); b.hd.position.set(b.z, 0, b.rr); }
     /* the loop */
     if (G3.lr !== S.r) { G3.lr = S.r; g.loop.geometry.dispose(); g.loop.geometry = new THREE.TorusGeometry(S.r, 0.16, 12, 96).rotateY(Math.PI / 2); } g.loop.position.x = S.z; g.knob.position.set(S.z, 0, S.r); surf3();
     g.r.render(g.scene, g.cam);
