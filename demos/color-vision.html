@@ -566,7 +566,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (let l = 380; l <= 700; l += 2) { const v = cvLms(cvCmf(l)); for (let k = 0; k < 3; k++) { curves[k].push([l, Math.max(0, v[k])]); pk[k] = Math.max(pk[k], v[k]); } }
     ctx.setLineDash([4 * p, 3 * p]); ctx.lineWidth = 1.5 * p;
     for (const [k, col, nm] of cones) { ctx.strokeStyle = col; ctx.beginPath(); curves[k].forEach(([l, v], i) => { const y = y1 - v / pk[k] * (y1 - y0) * 0.95; i ? ctx.lineTo(X(l), y) : ctx.moveTo(X(l), y); }); ctx.stroke();
-      const top = curves[k].reduce((a, b) => (b[1] > a[1] ? b : a)); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(nm, X(top[0]) + (k === 0 ? 10 : k === 1 ? -10 : 0) * p, y0 + 10 * p); }
+      const top = curves[k].reduce((a, b) => (b[1] > a[1] ? b : a)); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; /* graphics pass 2026-12-29 (GPT VF0-VF9: each cone curve named in full at its peak, on a plate) */
+      { const t = `${nm} cone`, f0 = ctx.font; ctx.font = `700 ${11.5 * p}px ${T.ui}`; const w = ctx.measureText(t).width, x = X(top[0]) + (k === 0 ? 12 : k === 1 ? -12 : 0) * p, y = y0 + 12 * p; ctx.fillStyle = T.canvas; ctx.fillRect(x - w / 2 - 3 * p, y - 13 * p, w + 6 * p, 15 * p); ctx.fillStyle = col; ctx.fillText(t, x, y); ctx.font = f0; } }
     ctx.setLineDash([]);
     /* the light's spectrum, scaled to its own peak (a single wavelength is a spike) */
     const sp = cache.sp; let m = 0; for (let i = 0; i <= 320; i++) m = Math.max(m, sp[i]);
