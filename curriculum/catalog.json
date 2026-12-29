@@ -542,22 +542,14 @@
      ]
     },
     {
-     "demo": "binding-energy",
-     "title": "Nuclear Binding Energy",
-     "desc": "The curve of binding energy from 2,550 measured AME2020 masses: why fusing light nuclei and splitting heavy ones both release energy, why stars stop at iron, the liquid drop model term by term, magic numbers and the chart of nuclides.",
-     "tags": [
-      "binding energy",
-      "liquid drop model",
-      "fusion and fission",
-      "magic numbers"
-     ]
-    },
-    {
      "demo": "nuclear-reactions",
-     "title": "Nuclear Reactions, Fission and Fusion",
-     "desc": "Balance a nuclear reaction and weigh it with AME2020 masses to find Q and the threshold energy; grow a chain reaction and find the critical size of a uranium or plutonium sphere; see how the Gamow peak lets the Sun fuse protons at 15 million kelvin; measure the dose from a gamma source with distance and shielding.",
+     "title": "Nuclear Reactions and Binding Energy",
+     "desc": "The curve of binding energy from 2,550 measured AME2020 masses shows why fusing light nuclei and splitting heavy ones both release energy, with the liquid drop model, magic numbers and the chart of nuclides. Balance a nuclear reaction and weigh it to find Q and the threshold; grow a chain reaction and find the critical size of a uranium or plutonium sphere; see how the Gamow peak lets the Sun fuse protons at 15 million kelvin; measure the dose from a gamma source with distance and shielding.",
      "tags": [
       "nuclear reactions",
+      "binding energy",
+      "liquid drop model",
+      "magic numbers",
       "fission",
       "chain reaction",
       "fusion",

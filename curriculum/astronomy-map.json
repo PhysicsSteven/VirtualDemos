@@ -903,7 +903,6 @@
      "title": "Mass, Energy, and the Theory of Relativity",
      "demos": [
       "nuclear-reactions",
-      "binding-energy",
       "inside-the-sun"
      ],
      "worksheets": [
@@ -1251,7 +1250,7 @@
      "demos": [
       "hr-diagram",
       "star-slice",
-      "binding-energy"
+      "nuclear-reactions"
      ]
     }
    ]
@@ -1276,7 +1275,7 @@
      "title": "Evolution of Massive Stars: An Explosive Finish",
      "demos": [
       "star-slice",
-      "binding-energy",
+      "nuclear-reactions",
       "neutron-stars"
      ],
      "worksheets": [

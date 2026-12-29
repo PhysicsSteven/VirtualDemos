@@ -314,9 +314,8 @@
      "blurb": "Decay, binding energy, fission and fusion, gamma spectra, quarks.",
      "demos": [
       "rutherford",
-      "binding-energy",
-      "radioactive-decay",
       "nuclear-reactions",
+      "radioactive-decay",
       "gamma-spectroscopy",
       "particles"
      ]

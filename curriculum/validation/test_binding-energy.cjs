@@ -3,7 +3,7 @@
 const assert = require('node:assert');
 const vm = require('node:vm');
 const { core, readLib } = require('./demo_source.cjs');
-const c = core('binding-energy', 'useNubase,buildInfo,decayModes,decayChain,sepN,sepP,get,DH,DN');
+const c = core('nuclear-reactions@binding', 'useNubase,buildInfo,decayModes,decayChain,sepN,sepP,get,DH,DN');
 { const d = {}; vm.runInNewContext(readLib('nubase.js'), d, { timeout: 5000 }); c.useNubase(d.VDNUBASE); }
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);

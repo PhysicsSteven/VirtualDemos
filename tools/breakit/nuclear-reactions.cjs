@@ -11,7 +11,7 @@ const pre = `const N = window.__nr; if (!N) return true; const S = N.S;
   const get = (k) => { const key = Object.keys(R).find((q) => q.startsWith(k)); return key === undefined ? NaN : parseFloat(R[key]); };
   const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b), 1e-300);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "reactions: Z and A balance when Q is shown, Q = Δm c², products carry K + Q, readouts agree", fn: `(() => { ${pre}
       if (S.view !== 'rx') return true;
@@ -89,4 +89,18 @@ module.exports = {
       N.applyPreset('rxRuth'); await pause(150);
     })()` },
   ],
+};
+
+/* Nuclear Reactions and Binding Energy has a second part, The curve of binding energy (merged from Nuclear Binding Energy 2026-12-29).
+   Its known values stay in nuclear-reactions/binding.cjs, written for the page it came from: here its element ids get the part's
+   prefix (be-), its view and reaction buttons are looked for in its own part, each check passes while the part is not on show, and
+   each step opens the part first and leaves it on show, so the checks after it run in that part. */
+const ids = ['rB', 'rBA', 'rBAm', 'rQ', 'bPm', 'bPp', 'bNm', 'bNp', 'bDecay', 'bClear'];
+const BE = require('./nuclear-reactions/binding.cjs');
+const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g');
+const fix = (s) => s.replace(re, (m, q, h, id) => q + h + 'be-' + id).replace(/(['"])\[data-(v|r)/g, '$1.be [data-$2');
+const shown = "if (window.__vdScene !== 'binding') return true;", go = (p) => `document.querySelector('#partSeg [data-part="${p}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...BE.checks.map((c) => ({ name: c.name + ' (The curve of binding energy)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...own.steps, ...(BE.steps || []).map((st) => ({ name: st.name + ' (The curve of binding energy)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('binding')) }))]
 };
