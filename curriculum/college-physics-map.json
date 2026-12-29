@@ -2139,7 +2139,7 @@
      "title": "Aberrations",
      "demos": [
       "optics-bench",
-      "telescope-aberrations"
+      "resolution"
      ]
     }
    ]
@@ -2302,7 +2302,7 @@
      "title": "Relativistic Energy",
      "demos": [
       "relativistic-motion",
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "relativistic-energy"
@@ -2534,7 +2534,7 @@
      "sec": "31.3",
      "title": "Substructure of the Nucleus",
      "demos": [
-      "binding-energy",
+      "nuclear-reactions",
       "rutherford"
      ],
      "worksheets": [
@@ -2569,7 +2569,7 @@
      "sec": "31.6",
      "title": "Binding Energy",
      "demos": [
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "binding-energy"
@@ -2643,7 +2643,6 @@
      "title": "Fusion",
      "demos": [
       "nuclear-reactions",
-      "binding-energy",
       "inside-the-sun"
      ],
      "worksheets": [
@@ -2655,8 +2654,7 @@
      "sec": "32.6",
      "title": "Fission",
      "demos": [
-      "nuclear-reactions",
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "nuclear-reactions",

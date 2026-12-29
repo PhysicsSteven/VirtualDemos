@@ -3,7 +3,7 @@
 // the lenses against the Abbe number, Hubble 1990 against the Allen report, and the air against Kolmogorov and Noll (1976).
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('telescope-aberrations', 'FFTN,NP0,LAM0,ARCSEC,GLASS,nGlass,LINE,abbe,fft2,pupilSamples,pupilPoints,removeTilt,rms,mirrorWave,traceLens,backFocus,focalLength,lensWave,singletLens,achromatLens,phaseScreen,screenWave,zernBasis,correct,psf,perfectPeak,imageStats,pixelAngle,maxStep,hubbleWave,sag,defocusWave,removeComa,rayImage,cmf,xyzToRgb,r0At,sphereW040,comaLength');
+const c = core('resolution', 'FFTN,NP0,LAM0,ARCSEC,GLASS,nGlass,LINE,abbe,fft2,pupilSamples,pupilPoints,removeTilt,rms,mirrorWave,traceLens,backFocus,focalLength,lensWave,singletLens,achromatLens,phaseScreen,screenWave,zernBasis,correct,psf,perfectPeak,imageStats,pixelAngle,maxStep,hubbleWave,sag,defocusWave,removeComa,rayImage,cmf,xyzToRgb,r0At,sphereW040,comaLength');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(1e-300, Math.abs(b)), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
