@@ -3,7 +3,7 @@ title: Superconductors in a Magnetic Field
 level: Intro modern physics (condensed matter)
 time: 15 to 25 minutes a view (three views)
 ---
-The demo has three views of one idea: below its critical temperature a superconductor will not let the magnetic field inside it change. **Field pushed out** (a type I sphere and the Meissner effect) comes first; **Field in threads** (vortices in a type II slab) and **Magnet held in place** (a levitating magnet over a type II puck) build on it. Each view can be taught on its own.
+The demo has three views of a superconductor in a magnetic field: below its critical temperature it pushes a weak field out, lets a stronger one in only as single threads of flux, and threads pinned in the metal can hold a magnet in place. **Field pushed out** (a type I sphere and the Meissner effect) comes first; **Field in threads** (vortices in a type II slab) and **Magnet held in place** (a levitating magnet over a type II puck) build on it. Each view can be taught on its own.
 
 ## What students should come away with
 

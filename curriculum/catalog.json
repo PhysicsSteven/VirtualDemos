@@ -660,7 +660,7 @@
     {
      "demo": "superconductors",
      "title": "Superconductors in a Magnetic Field",
-     "desc": "Three views of one idea, that a superconductor won't let the field inside it change: a lead sphere pushes the field out (the Meissner effect, unlike a mere perfect conductor), a type II slab lets it in one flux quantum at a time and pins it, and pinned flux holds a magnet floating above a puck, or hanging under it.",
+     "desc": "Three views of a superconductor in a magnetic field: a lead sphere pushes the field out (the Meissner effect, unlike a mere perfect conductor), a type II slab lets it in one flux quantum at a time and pins it, and pinned flux holds a magnet floating above a puck, or hanging under it.",
      "tags": [
       "Meissner effect",
       "critical field",
