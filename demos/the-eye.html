@@ -424,6 +424,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       /* focus behind the retina: show where the rays would meet, dashed */
       const di = 1 / (st.V + st.Pt); if (di > RETINA * 1.002 && di < RETINA * 1.6 && y !== 0) { ctx.setLineDash([4 * p, 4 * p]); ctx.beginPath(); ctx.moveTo(xR, cy - yR * k); ctx.lineTo(xL + di * k, cy); ctx.stroke(); ctx.setLineDash([]); }
     }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: mark where the rays meet): a ring at the focus, green on the retina, red off it */
+    { const di = 1 / (st.V + st.Pt); if (!S.blind && di > 0 && di < RETINA * 1.6) { ctx.save(); ctx.beginPath(); ctx.arc(xL + di * k, cy, 8 * p, 0, 7); ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 4.5 * p; ctx.stroke(); ctx.strokeStyle = st.img.blur < SHARP ? T.np : T.pos; ctx.lineWidth = 2.2 * p; ctx.stroke(); ctx.restore(); } }
     /* blur spot */
     if (!S.blind) { const b = st.img.blur * k; ctx.fillStyle = st.img.blur < SHARP ? T.np : T.pos; ctx.fillRect(xR - 3 * p, cy - Math.max(b, 3 * p) / 2, 6 * p, Math.max(b, 3 * p)); }
     txt('enlarged view of the eye: lens to retina 1.80 cm, pupil 4.0 mm' + (w > 600 ? '; the cornea and lens act as one lens here' : ''), x0 + 8 * p, y0 + h - 12 * p, { s: 9, c: T.muted });
