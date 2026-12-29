@@ -50,7 +50,11 @@ window.VD_SHORTCUTS = {
   "gravitational-waves": [],
   "milky-way": [
     ["+ −", "Zoom in or out about the center", "on the picture"],
-    ["← →", "Pick the previous or next cluster (Shapley's clusters, Two populations)", "on the picture"]
+    ["← →", "Pick the previous or next cluster (Shapley's clusters, Two populations)", "on the picture"],
+    ["← →", "Move the chosen radius in or out (Shift: five times as far) (Rotation curves and dark matter)", "on the picture"],
+    ["↑ ↓", "Raise or lower the dark matter halo density (Shift: five times as far) (Rotation curves and dark matter)", "on the picture"],
+    ["V", "Switch between the face on and edge on views (Rotation curves and dark matter)", "on the picture"],
+    ["H", "Turn the dark matter halo on or off (Rotation curves and dark matter)", "on the picture"]
   ],
   "binding-energy": [
     ["← →", "Step the mass number (the neutron number in Chart; neutrons in Build) (Shift for ten)", "on the picture"],
@@ -740,12 +744,6 @@ window.VD_SHORTCUTS = {
     ["↑ ↓", "Spin scene: change the radius of the masses", "on the picture"],
     ["1 2 3", "Seesaw scene: pick block A, B or C", "on the picture"],
     ["← →", "Seesaw scene: move the picked block left or right (Shift: five steps)", "on the picture"]
-  ],
-  "rotation-curves": [
-    ["← →", "Move the chosen radius in or out (Shift: five times as far)", "on the picture"],
-    ["↑ ↓", "Raise or lower the dark matter halo density (Shift: five times as far)", "on the picture"],
-    ["V", "Switch between the face on and edge on views", "on the picture"],
-    ["H", "Turn the dark matter halo on or off", "on the picture"]
   ],
   "rotational-dynamics": [
     ["↑ ↓", "Hang another 5 g mass or take off the last mass", "on the picture"]

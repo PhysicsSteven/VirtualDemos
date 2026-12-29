@@ -3,7 +3,7 @@ Student laboratory · Astronomy
 
 Textbook: OpenStax *University Physics*, Vol. 1, §§13.4 and 13.5 (circular orbits and Kepler's laws) and §13.2 (gravitation near a spherical mass), and Vol. 3, §§5.7 and 11.6 (the Doppler effect for light, and dark matter). Access for free at https://openstax.org/details/books/university-physics-volume-1.
 
-[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/rotation-curves.html)
+[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/milky-way.html?scene=curves)
 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
@@ -12,7 +12,7 @@ Textbook: OpenStax *University Physics*, Vol. 1, §§13.4 and 13.5 (circular orb
 
 **Using the demo.**
 
-- The galaxy is drawn face on or edge on, beside its rotation curve: the orbital speed of stars and gas against distance from the center. Choose the radius on the galaxy, on the plot or in the rail. The Solar system setup does the same for the planets.
+- The demo opens on its "Rotation curves and dark matter" part (the Part switch at the top of the sidebar). The galaxy is drawn face on or edge on, beside its rotation curve: the orbital speed of stars and gas against distance from the center. Choose the radius on the galaxy, on the plot or in the rail. The Solar system setup does the same for the planets.
 - The galaxy model has a bulge, a stellar disk, a gas disk and a dark matter halo, each with its own mass and size, and each can be turned off. The circles are approximate measured speeds for the Milky Way (the fit of Eilers et al. 2019) or "NGC 3198" (rounded from Begeman 1989).
 - The readouts give the orbital speed at the chosen radius, the speed the visible matter alone would give, the mass inside the radius from the curve, $$v^2r/G$$, the visible mass inside it, the share of $$v^2$$ due to dark matter and the orbital period.
 - In the edge on view a slit along the disk records a spectral line, blueshifted on one side and redshifted on the other. The rail gives the shift of the line's outer edge at the chosen radius and the speed it implies, for the 21 cm line of neutral hydrogen or Hα. The demo's Hα gas ends at four disk scale lengths.

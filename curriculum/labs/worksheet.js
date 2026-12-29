@@ -469,7 +469,7 @@
     'cosmic-expansion', 'thermal-history', 'big-bang-helium' /* The Big Bang and the Fate of the Universe demo, first part */,
     'lattice-energy', 'energy-bands', 'energy-bands-periodic', 'semiconductor-doping', 'pn-junction' /* Crystals, Bands and Semiconductors demo */,
     'particle-reactions', 'quark-model', 'invariant-mass' /* Particles, Quarks and Conservation Laws demo */,
-    'nuclear-reactions', 'critical-mass', 'fusion-gamow', 'radiation-dose' /* Nuclear Reactions, Fission and Fusion demo */];
+    'nuclear-reactions', 'critical-mass', 'fusion-gamow', 'radiation-dose' /* Nuclear Reactions and Binding Energy demo (with binding-energy above, its second part since 2026-12-29) */];
   MODERN.push(...MODERN_9_11); ENABLED.push(...MODERN_9_11);
   Object.assign(FROM_DEMO, {
     /* Reading | Setup and N₀ | Time t | Parents left N | N/N₀ | ln(N/N₀) */
@@ -477,7 +477,7 @@
     /* Reading | Setup and N₀ | Time t | Parents N_P | Daughters N_D | Stable N_S | Activity ratio R_D/R_P | ln N_D */
     'decay-chains': { demo: 'Radioactive Decay (chains)', cols: ['row', (r) => `${r.setup}, N₀ = ${r.N0}, t in ${r.unit}`, 't', 'parent', 'daughter', 'stable', null, null] },
     /* Reading | Nuclide | Z | N | A | Mass excess Δ (MeV) | B (MeV) | B/A (MeV) | B/A liquid drop (MeV) */
-    'binding-energy': { demo: 'Nuclear Binding Energy', cols: ['row', 'nuclide', 'Z', 'N', 'A', 'dm_MeV', 'B_MeV', 'BA_MeV', 'BA_ldm_MeV'] },
+    'binding-energy': { demo: 'Nuclear Reactions and Binding Energy (The curve of binding energy)', cols: ['row', 'nuclide', 'Z', 'N', 'A', 'dm_MeV', 'B_MeV', 'BA_MeV', 'BA_ldm_MeV'] },
     /* Reading | Source | Centroid (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) */
     'gamma-spectroscopy': { demo: 'Gamma Spectroscopy', cols: ['row', 'source', 'centroid_ch', null, 'net', 'fwhm_ch', 'E_keV'] },
     /* Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | ln R | 1/√R (√s) */
@@ -510,13 +510,13 @@
     /* Reading | Event | B (T) | r₊ (cm) | r₋ (cm) | Opening angle θ (°) | p₊ (MeV/c) | p₋ (MeV/c) | M if π⁺π⁻ (MeV/c²) | M if pπ⁻ (MeV/c²) | Parent */
     'invariant-mass': { demo: 'Particles, Quarks and Conservation Laws (Detector)', cols: ['row', 'event', 'B_T', 'r_plus_cm', 'r_minus_cm', 'theta_deg', null, null, null, null, null] },
     /* Reading | Reaction | Mass before (u) | Mass after (u) | Projectile K (MeV) | Products K (MeV) | Allowed? | Q from masses (MeV) | K after − K before (MeV) */
-    'nuclear-reactions': { demo: 'Nuclear Reactions, Fission and Fusion (Reactions)', cols: ['row', 'reaction', 'M_in_u', 'M_out_u', 'K_MeV', 'K_out_MeV', 'allowed', null, null] },
+    'nuclear-reactions': { demo: 'Nuclear Reactions and Binding Energy (Reactions)', cols: ['row', 'reaction', 'M_in_u', 'M_out_u', 'K_MeV', 'K_out_MeV', 'allowed', null, null] },
     /* Reading | Material | Radius R (cm) | Mass M (kg) | Generations | k | Uncertainty in k | Leaked (%) */
-    'critical-mass': { demo: 'Nuclear Reactions, Fission and Fusion (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'leak_pct'] },
+    'critical-mass': { demo: 'Nuclear Reactions and Binding Energy (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'leak_pct'] },
     /* Reading | Nuclei | T (million K) | kT (keV) | Gamow peak E₀ (keV) | Peak width (keV) | Barrier (keV) | ⟨σv⟩ (cm³/s) | ln kT | ln E₀ */
-    'fusion-gamow': { demo: 'Nuclear Reactions, Fission and Fusion (Fusion)', cols: ['row', 'pair', 'T_MK', 'kT_keV', 'E0_keV', 'fwhm_keV', 'VC_keV', 'sigv_cm3_s', null, null] },
+    'fusion-gamow': { demo: 'Nuclear Reactions and Binding Energy (Fusion)', cols: ['row', 'pair', 'T_MK', 'kT_keV', 'E0_keV', 'fwhm_keV', 'VC_keV', 'sigv_cm3_s', null, null] },
     /* Reading | Source | Activity (MBq) | Distance r (m) | Shield | Thickness x (cm) | Dose rate (µSv/h) | 1/r² (1/m²) | ln(dose rate) */
-    'radiation-dose': { demo: 'Nuclear Reactions, Fission and Fusion (Dose)', cols: ['row', 'source', 'A_MBq', 'r_m', 'shield', 'x_cm', 'rate_uSv_h', null, null] },
+    'radiation-dose': { demo: 'Nuclear Reactions and Binding Energy (Dose)', cols: ['row', 'source', 'A_MBq', 'r_m', 'shield', 'x_cm', 'rate_uSv_h', null, null] },
   });
   /* Vol. 3 ch. 7 and 8 (quantum mechanics, atomic structure), kept in its own list so the chapter threads don't collide */
   const MODERN_7_8 = ['orbital-magnetic-moment', 'stern-gerlach', 'zeeman-effect' /* Atoms in a Magnetic Field demo, one per view */,
@@ -591,7 +591,7 @@
     /* Reading | μ | L1 from m₂ (a) | L2 from m₂ (a) | L2 growth time ×e (P) | L4 | L4 libration period (P) | t (P) | C | Perihelion | Aphelion (a) | Period (P) | Tisserand T | (μ/3)^(1/3) | μ^(−1/2) */
     'lagrange-points': { demo: 'Lagrange Points', cols: ['row', 'mu', 'L1_a', 'L2_a', 'L2_efold_P', (r) => (r.L4 === 'stable' ? 'stable' : r.L4 ? `unstable, grows ×e in ${r.L4_efold_P} P` : ''), 'L4_lib_P', 't_P', 'C', 'peri_a', 'apo_a', 'T_P', 'tiss', null, null] },
     /* Reading | Setup | r (kpc, or AU) | v (km/s) | Visible alone (km/s) | M(<r) = v²r/G (M☉) | Visible mass inside r (M☉) | Dark matter share of v² (%) | Period (Myr, or yr) | Line | Shift of the edge | Speed from the shift (km/s) | 1/r | v² */
-    'rotation-curves': { demo: 'Galaxy Rotation Curves', cols: ['row', 'setup', 'r', 'v_km_s', 'v_vis', 'M_dyn', 'M_vis', 'dm_pct', 'period', 'line', 'shift', 'v_shift', null, null] },
+    'rotation-curves': { demo: 'The Milky Way and Galaxy Rotation Curves (Rotation curves and dark matter)', cols: ['row', 'setup', 'r', 'v_km_s', 'v_vis', 'M_dyn', 'M_vis', 'dm_pct', 'period', 'line', 'shift', 'v_shift', null, null] },
   });
   /* Black Holes and Lensing demo (2026-10-24), split 2026-11-16: Gravitational Lensing (black-holes) and Near a Black Hole (black-holes-near) */
   ASTRO.push('black-holes', 'black-holes-near'); ENABLED.push('black-holes', 'black-holes-near');
@@ -730,13 +730,13 @@
     /* Reading | T | Class | Peak wavelength | Ca II | Ca III | Hydrogen on level 2 | 1/T (typed) */
     'stellar-temperature': { demo: 'Spectral Classes', cols: ['row', 'T_K', 'class', 'peak_nm', 'CaII_pct', 'CaIII_pct', 'H_level2_per_billion', null] },
   });
-  /* Group C GenEd astronomy worksheets (2026-11-17): The Milky Way and Spiral Arms, Galaxy Collisions (no graph, so not in ASTRO),
+  /* Group C GenEd astronomy worksheets (2026-11-17): The Milky Way and Spiral Arms (since 2026-12-29 the first part of The Milky Way and Galaxy Rotation Curves), Galaxy Collisions (no graph, so not in ASTRO),
      Active Galaxies and Quasars, Galaxy Clusters and Dark Matter. The other tables are typed from the readouts, except the jet table. */
   ASTRO.push('galaxy-center', 'quasar-engine', 'cluster-dark-matter');
   ENABLED.push('galaxy-center', 'galaxy-tides', 'quasar-engine', 'cluster-dark-matter');
   Object.assign(FROM_DEMO, {
     /* Reading | r (ly) | v | One lap t (million yr) | a (AU) | P (yr) | M inside the orbit | Ghost speed */
-    'galaxy-center': { demo: 'The Milky Way and Spiral Arms', cols: ['row', 'r_ly', 'v_km_s', 'lap_Myr', 'a_AU', 'P_yr', 'M_Msun', 'ghost_km_s'] },
+    'galaxy-center': { demo: 'The Milky Way and Galaxy Rotation Curves (Our galaxy)', cols: ['row', 'r_ly', 'v_km_s', 'lap_Myr', 'a_AU', 'P_yr', 'M_Msun', 'ghost_km_s'] },
     /* Reading | Setup | Blue mass (× gold) | Closest approach set | Time at the end | Closest approach | When | Near ÷ far pull | Gold in tails | Blue in tails | Blue nearer the gold center */
     'galaxy-tides': { demo: 'Galaxy Collisions', cols: ['row', 'setup', 'mass_ratio', 'q_kpc', 't_Myr', 'closest_kpc', 'closest_t_Myr', 'pull_closest', 'gold_tail_pct', 'blue_tail_pct', 'blue_stolen'] },
     /* Table 1: Reading | M | ṁ | η | L (W) | L (L☉) | L_Edd | L ÷ L_Edd; jet readings go to Table 3:
@@ -916,7 +916,7 @@
       alt: [{ table: 1, when: (rows) => new Set(rows.map((r) => [r.V_kV, r.filter_Al_mm, r.filter_Cu_mm].join())).size > 1, cols: ['row', 'V_kV', 'filter_Al_mm', 'filter_Cu_mm', 'hvl1_mm', 'hvl2_mm', 'mean_keV', null, null] }] },
     /* Transmission: Reading | shield | x | narrow | broad | buildup | ln T broad, ln T narrow (typed). Barrier, a series whose barrier
        inputs differ: Reading | N | t | T | P | patient | weekly dose | B | lead broad | lead narrow */
-    'mp-shielding-barrier': { demo: 'Nuclear Reactions, Fission and Fusion (broad beam)', cols: ['row', 'shield', 'x_cm', 'rate_narrow_uSv_h', 'rate_uSv_h', 'buildup', null, null],
+    'mp-shielding-barrier': { demo: 'Nuclear Reactions and Binding Energy (broad beam)', cols: ['row', 'shield', 'x_cm', 'rate_narrow_uSv_h', 'rate_uSv_h', 'buildup', null, null],
       alt: [{ table: 1, when: (rows) => new Set(rows.map((r) => [r.patients_wk, r.t_h, r.T, r.P_mSv_wk, r.patient].join())).size > 1, cols: ['row', 'patients_wk', 't_h', 'T', 'P_mSv_wk', 'patient', 'week_mSv', 'B_needed', 'lead_broad_mm', 'lead_narrow_mm', 'concrete_broad_cm'] }] },
     /* Reading | setup and frequency | muscle depth | cursor time | echo level | TGC | 2d (typed); Table 2 is typed from the fits */
     'mp-ultrasound-attenuation': { demo: 'Ultrasound: Echoes and Blood Flow (absorption)', cols: ['row', (r) => `${r.setup}, ${r.f0_MHz} MHz`, 'depth_cm', 'cursor_time_us', 'level_dB', 'tgc', null] },

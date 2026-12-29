@@ -265,17 +265,6 @@
      ]
     },
     {
-     "demo": "rotation-curves",
-     "title": "Galaxy Rotation Curves",
-     "desc": "Stars far from a galaxy's center orbit as fast as those near it, though the visible matter says they should slow down. Build the curve from a bulge, disk, gas and a dark matter halo, measure it with Doppler shifts, and compare the Milky Way and NGC 3198.",
-     "tags": [
-      "rotation curves",
-      "dark matter",
-      "Doppler shift",
-      "Kepler's laws"
-     ]
-    },
-    {
      "demo": "between-the-stars",
      "title": "Between the Stars",
      "desc": "Look through a lane of dust and watch a star dim and redden, and see how far off its distance comes out if you ignore the dust. Light a cloud with a hot star or a cooler one and watch it glow red or blue, or stay dark. Then count the rare spin flips of hydrogen atoms that make the 21 cm radio line and read a cloud's speed from its Doppler shift.",
@@ -356,14 +345,18 @@
     },
     {
      "demo": "milky-way",
-     "title": "The Milky Way and Spiral Arms",
-     "desc": "Measure 141 real globular clusters, as Shapley did, and find that the Sun is far from the center of the Galaxy, and see how dust once fooled him. Sort the clusters into old metal poor and young metal rich populations, ride the Sun around the Galaxy for a galactic year and weigh the Galaxy from its orbit, then watch spiral arms wind up or move like a traffic jam.",
+     "title": "The Milky Way and Galaxy Rotation Curves",
+     "desc": "Measure 141 real globular clusters, as Shapley did, and find that the Sun is far from the center of the Galaxy, and see how dust once fooled him. Sort the clusters into old metal poor and young metal rich populations, ride the Sun around the Galaxy for a galactic year, and watch spiral arms wind up or move like a traffic jam. Then weigh a galaxy from its rotation curve: build it from a bulge, disk, gas and a dark matter halo, measure it with Doppler shifts, and compare the Milky Way and NGC 3198.",
      "tags": [
       "Milky Way",
       "globular clusters",
       "stellar populations",
       "galactic year",
-      "density waves"
+      "density waves",
+      "rotation curves",
+      "dark matter",
+      "Doppler shift",
+      "Kepler's laws"
      ]
     },
     {
@@ -535,22 +528,14 @@
      ]
     },
     {
-     "demo": "binding-energy",
-     "title": "Nuclear Binding Energy",
-     "desc": "The curve of binding energy from 2,550 measured AME2020 masses: why fusing light nuclei and splitting heavy ones both release energy, why stars stop at iron, the liquid drop model term by term, magic numbers and the chart of nuclides.",
-     "tags": [
-      "binding energy",
-      "liquid drop model",
-      "fusion and fission",
-      "magic numbers"
-     ]
-    },
-    {
      "demo": "nuclear-reactions",
-     "title": "Nuclear Reactions, Fission and Fusion",
-     "desc": "Balance a nuclear reaction and weigh it with AME2020 masses to find Q and the threshold energy; grow a chain reaction and find the critical size of a uranium or plutonium sphere; see how the Gamow peak lets the Sun fuse protons at 15 million kelvin; measure the dose from a gamma source with distance and shielding.",
+     "title": "Nuclear Reactions and Binding Energy",
+     "desc": "The curve of binding energy from 2,550 measured AME2020 masses shows why fusing light nuclei and splitting heavy ones both release energy, with the liquid drop model, magic numbers and the chart of nuclides. Balance a nuclear reaction and weigh it to find Q and the threshold; grow a chain reaction and find the critical size of a uranium or plutonium sphere; see how the Gamow peak lets the Sun fuse protons at 15 million kelvin; measure the dose from a gamma source with distance and shielding.",
      "tags": [
       "nuclear reactions",
+      "binding energy",
+      "liquid drop model",
+      "magic numbers",
       "fission",
       "chain reaction",
       "fusion",
@@ -1967,20 +1952,13 @@
     },
     {
      "demo": "resolution",
-     "title": "Circular Apertures and Resolution",
-     "desc": "Light through a round hole makes an Airy pattern, computed exactly. Measure its first dark ring on a screen, then bring two point sources together until they blur into one: Rayleigh's criterion for an iris, the eye and a car's headlights, the Hubble telescope and a camera lens stopped down.",
+     "title": "Resolution and Star Images",
+     "desc": "Light through a round hole makes an Airy pattern, computed exactly. Measure its first dark ring, then bring two point sources together until they blur into one: Rayleigh's criterion for an iris, the eye and a car's headlights, the Hubble telescope and a camera lens stopped down. Then look at one star through a real telescope, its image computed from the wavefront found by tracing real rays: spherical and parabolic mirrors, coma off the axis, a pinched mirror, a single lens against an achromat, Hubble's 1990 flaw and its fix, and moving air with adaptive optics. Then a mystery telescope to diagnose and fix.",
      "tags": [
       "Airy pattern",
       "θ = 1.22 λ/D",
       "Rayleigh criterion",
-      "resolving power"
-     ]
-    },
-    {
-     "demo": "telescope-aberrations",
-     "title": "Telescope Aberrations",
-     "desc": "Why a real telescope blurs a star, computed: the image is the diffraction pattern of the aperture with the wavefront error found by tracing real rays. Spherical and parabolic mirrors, coma off the axis, a pinched mirror, a single lens against an achromat, Hubble's 1990 flaw and its fix, and moving air with adaptive optics. Then a mystery telescope to diagnose and fix.",
-     "tags": [
+      "resolving power",
       "aberrations",
       "Strehl ratio",
       "seeing",

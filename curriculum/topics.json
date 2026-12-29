@@ -231,7 +231,7 @@
       "optics-bench",
       "the-eye",
       "instrument-builder",
-      "telescope-aberrations",
+      "resolution",
       "polarization",
       "speed-of-light",
       "color-vision",
@@ -314,9 +314,8 @@
      "blurb": "Decay, binding energy, fission and fusion, gamma spectra, quarks.",
      "demos": [
       "rutherford",
-      "binding-energy",
-      "radioactive-decay",
       "nuclear-reactions",
+      "radioactive-decay",
       "gamma-spectroscopy",
       "particles"
      ]
@@ -347,7 +346,6 @@
       "instrument-builder",
       "optics-bench",
       "resolution",
-      "telescope-aberrations",
       "em-waves",
       "spectra",
       "blackbody"
@@ -395,7 +393,6 @@
      "title": "Galaxies and cosmology",
      "blurb": "The Milky Way, colliding and active galaxies, dark matter, the distance ladder and the early universe.",
      "demos": [
-      "rotation-curves",
       "milky-way",
       "galaxy-collisions",
       "active-galaxies",
