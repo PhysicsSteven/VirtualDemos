@@ -466,6 +466,13 @@
     }
     /* a ruler beside the tube, 0 at the liquid's surface, as in the flat view */
     const ruler = mesh(new THREE.PlaneGeometry(0.03, 0.47), g.rulerM, false, true); ruler.rotation.x = Math.PI / 2; ruler.position.set(R + t + 0.022, -0.004, ZS - 0.225); g.tubeG.add(ruler);
+    /* a light box behind the tube, as a lab would use, so the glass walls, the liquid and the ball read against the dark room
+       (GPT VF0-VF9, Viscometer, 2026-12-29): a soft edged panel, self lit */
+    { if (!g.boxT) { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256; const c = cv.getContext('2d'), gx = c.createLinearGradient(0, 0, 64, 0);
+        gx.addColorStop(0, 'rgba(255,248,236,0)'); gx.addColorStop(0.25, 'rgba(255,248,236,0.9)'); gx.addColorStop(0.75, 'rgba(255,248,236,0.9)'); gx.addColorStop(1, 'rgba(255,248,236,0)'); c.fillStyle = gx; c.fillRect(0, 0, 64, 256);
+        c.globalCompositeOperation = 'destination-in'; const gy = c.createLinearGradient(0, 0, 0, 256); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(0.08, '#000'); gy.addColorStop(0.92, '#000'); gy.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gy; c.fillRect(0, 0, 64, 256);
+        g.boxT = new THREE.CanvasTexture(cv); g.boxM = new THREE.MeshBasicMaterial({ map: g.boxT, transparent: true, opacity: 0.32, depthWrite: false }); }
+      const lb = mesh(new THREE.PlaneGeometry(Math.max(0.12, 4 * R), LTUBE + 0.06), g.boxM, false, false); lb.rotation.x = Math.PI / 2; lb.position.set(0, 0.07, ZB + (LTUBE + 0.06) / 2 - 0.01); g.stand.add(lb); }
     /* the stand: base, rod, two boss heads and clamps */
     const rx = -R - 0.11;
     const base = mesh(new THREE.BoxGeometry(0.16, 0.11, 0.012), g.darkM); base.position.set(rx - 0.03, 0.02, 0.006); g.stand.add(base);

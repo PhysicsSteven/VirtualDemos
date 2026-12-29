@@ -330,7 +330,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const caseBase = mesh(new THREE.BoxGeometry(2 * cw + 0.004, 2 * ch + 0.004, 0.003), steelM); caseBase.position.z = -cz - 0.0015;
     const tubeH = 0.11, tube = mesh(upZ(new THREE.CylinderGeometry(0.009, 0.009, tubeH, 24, 1, true)), glassM, false, false); tube.position.z = cz + tubeH / 2;
     const clamp = mesh(new THREE.BoxGeometry(0.03, 0.02, 0.012), steelM); clamp.position.z = cz + tubeH + 0.006;
-    const fibreM = M({ roughness: 0.4, metalness: 0.6 }), fibre = mesh(upZ(new THREE.CylinderGeometry(0.0004, 0.0004, cz + tubeH, 6)), fibreM, false, false); fibre.position.z = (cz + tubeH) / 2;
+    /* the fiber is drawn self lit with a faint halo, so the thin line the whole experiment hangs from reads against the tube and the
+       dark room (GPT VF0-VF9, Cavendish, 2026-12-29); its drawn width is a picture, not to scale */
+    const fibreM = new THREE.MeshBasicMaterial({ color: 0xefece7 }), fibre = mesh(upZ(new THREE.CylinderGeometry(0.0005, 0.0005, cz + tubeH, 6)), fibreM, false, false); fibre.position.z = (cz + tubeH) / 2;
+    { const halo = mesh(upZ(new THREE.CylinderGeometry(0.0022, 0.0022, cz + tubeH, 12, 1, true)), new THREE.MeshBasicMaterial({ color: 0xfff1dc, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }), false, false); fibre.add(halo); }
     /* the beam, the small spheres and the mirror, turned by ×20 the twist */
     const beam = new THREE.Group();
     const rod = mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 2 * CAV.l, 10).rotateZ(Math.PI / 2), steelM); beam.add(rod);

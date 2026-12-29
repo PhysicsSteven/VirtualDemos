@@ -1252,6 +1252,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const cyl = (r, h, m, seg = 24) => mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
     sc.add(VD3K.bench(S3, { w: 3.2, d: 2, y: 0.3 }), VD3K.backdrop(S3, { r: 1.4, h: 1, y: -0.62 }));
     const alu = M({ roughness: 0.35, metalness: 0.7 }, ['#d7d1ca', '#9d968c']), aluDk = M({ roughness: 0.45, metalness: 0.6 }, ['#a39b91', '#6f685e']);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the dark housings merge with the bench): a studio reflection on the aluminum and a
+       warm rim light from behind, so the edges of the lamp, monochromator, phototube base and meters separate from the room */
+    { const env = VD3K.studioEnv ? VD3K.studioEnv(S3.r) : null; if (env) for (const m of [alu, aluDk]) { m.envMap = env; m.envMapIntensity = 0.45; }
+      const rim = new THREE.DirectionalLight(0xffe6c8, 0.45); rim.position.set(-0.6, 2.4, 1.6); sc.add(rim); }
     const lampM = M({ roughness: 0.55, metalness: 0.3 }, ['#5d564c', '#4a433b']), caseM = M({ roughness: 0.6, metalness: 0.1 }, ['#e9e6e2', '#484138']);
     const black = M({ roughness: 0.5, metalness: 0.2 }, ['#221f1c', '#1b1916']), knobM = M({ roughness: 0.4, metalness: 0.35 }, ['#3a342d', '#38322b']);
     const white = new THREE.MeshBasicMaterial({ color: 0xf7f5f2 });
