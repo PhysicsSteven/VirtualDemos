@@ -962,6 +962,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 
   function makePresets(D) {
     const P = [], ms = D.moments;
+    /* Steve 2026-12-29: the whole life, birth cloud to the gas given back, as a setup so it says what it does */
+    if (!D.explode && ms[0].R >= 0.05) P.push({ label: 'Full story: nebula to nebula', story: true, idx: 0, mode: 'glow', log: false, zoom: 0,
+      hint: 'Plays the whole life: the cloud the star forms from, the star itself, its death, and the gas it gives back, which seeds the next stars. Nebula forms stays on; uncheck it to follow the star alone.' });
     const argmax = (f) => { let b = -1, bv = -Infinity; ms.forEach((mo, i) => { const v = f(mo); if (v != null && isFinite(v) && v > bv) { bv = v; b = i; } }); return b; };
     const iR = argmax((mo) => mo.R);
     const rMin = Math.min(...ms.map((mo) => mo.R));
@@ -5178,7 +5181,8 @@ void main(){
     const pr = S.D.presets[k]; if (!pr) return;
     setPlaying(false);
     /* setups show the star itself, so they turn Nebula forms off (it is on when the page opens, for the whole story) */
-    birthStop(false); $('tNeb').checked = false; SYS.drive = false; SYS.held = false;
+    birthStop(false); $('tNeb').checked = !!pr.story; SYS.drive = false; SYS.held = false;
+    if (pr.story) { BIRTH.doneD = null; BIRTH.next = null; setMoment(0); S.preset = k; $('presetHint').textContent = pr.hint; markAll(); setPlaying(true); return; }
     S.hold = false; $('tHold').checked = false;
     /* A moment that needs the flat view's zoom (Strongest burning, Core collapse) showed an empty black cut face in 3D, where the
        camera cannot zoom in that far: there Log radius goes on and the hint says so (student view, 2026-11-15). */
@@ -5375,7 +5379,7 @@ void main(){
   function useDataset(D, start) {
     setPlaying(false);
     S.D = D; S.idx = start != null ? clamp(start, 0, D.N - 1) : 0;
-    S.zoomDec = 0; S.hold = false; $('tHold').checked = false; S.viewAbs = D.moments[S.idx].R; S.preset = -1;
+    S.zoomDec = 0; S.hold = false; $('tHold').checked = false; S.viewAbs = D.moments[S.idx].R; S.preset = S.idx === 0 && $('tNeb').checked && D.presets[0] && D.presets[0].story ? 0 : -1;
     S.probe = null; S.fade = null;
     if (typeof orbit !== 'undefined' && orbit.zoom < 1) { orbit.zoom = 1; orbit.outR = null; }   // a zoom out past the star belongs to the old run
     const showBtn = (m, on) => { document.querySelector(`#modes button[data-m="${m}"]`).hidden = !on; };
