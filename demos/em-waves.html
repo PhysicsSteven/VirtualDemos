@@ -1493,6 +1493,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     update(); requestAnimationFrame(() => SPL.place());
   }
   $('sf').addEventListener('input', (e) => setLogf(+e.target.value));
+  /* tap to type the frequency (Steve 2026-12-29): click or tap the number beside Frequency f and type it in hertz (5e14 is
+     5 × 10¹⁴ Hz). The typed value is kept exactly, not rounded to the slider's steps, so 5e14 reads 500 THz */
+  if (window.VD && VD.typeIn) VD.typeIn($('fOut'), { label: 'Frequency f', get: fNow, seed: () => fNow().toPrecision(4).replace(/\.?0+e/, 'e').replace('e+', 'e'),
+    set: (v) => { S.logf = Math.log10(v); custom(); update(); }, min: () => Math.pow(10, +$('sf').min), max: () => Math.pow(10, +$('sf').max), unit: 'Hz', knobs: [$('sf')] });
   $('sE').addEventListener('input', (e) => setLogE(+e.target.value));
   $('spsi').addEventListener('input', (e) => setPsi(+e.target.value));
   $('sdel').addEventListener('input', (e) => setDelta(+e.target.value));

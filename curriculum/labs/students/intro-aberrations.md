@@ -52,7 +52,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-After each change, wait for the picture to finish before you read the Strehl ratio. To find the best focus, drag the Camera focus slider near the sharpest picture, then use the arrow keys and keep the setting with the highest Strehl ratio.
+After each change, wait for the picture to finish before you read the Strehl ratio. To find the best focus, drag the Camera focus slider near the sharpest picture, then use the arrow keys (or click the number beside Camera focus and type it) and keep the setting with the highest Strehl ratio.
 
 **Part 1. Mirror shape.** The demo opens on "Spherical mirror" (200 mm, Focal ratio f/N at f/6). Find the best focus and record a reading. Do the same with Focal ratio f/N at f/8 and at f/12. Then set Focal ratio f/N back to f/6, press Mirror shape: Parabola, set Camera focus back to 0 mm and record a reading. Finally choose "Hubble in 1990" and record a reading (it opens at its best focus), then "Hubble fixed (1993)" and record a reading. Export the six readings to the worksheet, then press Clear.
 

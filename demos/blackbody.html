@@ -1336,6 +1336,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('presetHint').textContent = 'Slide T and watch the peak shift as 1/T while the height of the curve climbs much faster.';
   });
   $('rad').addEventListener('input', (e) => { S.R = uToR(+e.target.value); S.star = true; schedule(); });
+  /* tap to type the temperature (Steve 2026-12-29): click or tap the number beside Temperature T and type it in kelvin, to the
+     kelvin; the seed is the plain number, since the readout's thousands comma would read as a decimal point */
+  if (window.VD && VD.typeIn) VD.typeIn($('tempOut'), { label: 'Temperature T', get: () => S.T, seed: () => String(+S.T.toFixed(4)),
+    set: (T) => { setT(T); setPressed('#presets', 'p', null); }, min: TMIN, max: TMAX, step: 1, unit: 'K', knobs: [$('temp')] });
   for (const b of document.querySelectorAll('[data-x]')) b.addEventListener('click', () => { S.xMode = b.dataset.x; setPressed('#xSeg', 'x', S.xMode); schedule(); });
   for (const b of document.querySelectorAll('[data-y]')) b.addEventListener('click', () => { S.yMode = b.dataset.y; setPressed('#ySeg', 'y', S.yMode); schedule(); });
   function setView(v) {

@@ -937,6 +937,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   for (const b of document.querySelectorAll('#zoomSeg button')) b.addEventListener('click', () => { S.zoom = +b.dataset.z; sync(); draw(); });
   const slide = (id, key, conv = Number) => $(id).addEventListener('input', (e) => { S[key] = conv(e.target.value); changed(); });
   slide('sD', 'D'); slide('sN', 'N'); slide('sPinch', 'pinch'); slide('sFocus', 'focus'); slide('sTh', 'th'); slide('sIris', 'iris'); slide('sR0', 'r0');
+  /* tap to type the focus (Steve 2026-12-29): click or tap the number beside Camera focus to type an exact setting; the range and
+     step follow the slider, which sync() sets for the telescope in use */
+  if (window.VD && VD.typeIn) VD.typeIn($('oFocus'), { label: 'Camera focus', get: () => S.focus, set: (v) => { S.focus = v; changed(); },
+    min: () => +$('sFocus').min, max: () => +$('sFocus').max, step: () => +$('sFocus').step, unit: 'mm', knobs: [$('sFocus')] });
   $('selFilter').addEventListener('change', (e) => { S.filter = e.target.value; changed(); });
   $('selAO').addEventListener('change', (e) => { S.ao = e.target.value; changed(); });
   $('corr').addEventListener('change', (e) => { S.corr = e.target.checked; changed(); });

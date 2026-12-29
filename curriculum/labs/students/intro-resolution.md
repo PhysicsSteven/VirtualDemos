@@ -49,7 +49,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-Keep the Cursor position slider at 0 µrad (the midpoint between the stars) for every reading. The brightness midway is the readout Intensity at the cursor I/I₀. Drag the Distance between the stars slider to get close, then use the arrow keys, which move it 0.01 light year at a time.
+Keep the Cursor position slider at 0 µrad (the midpoint between the stars) for every reading. The brightness midway is the readout Intensity at the cursor I/I₀. Drag the Distance between the stars slider to get close, then use the arrow keys, which move it 0.01 light year at a time, or click the number beside the slider and type it.
 
 **Part 1. Mirror size.** Choose "Hubble and two stars" (Wavelength λ: Average visible light, 550 nm; Mirror diameter D: 2.40 m). Change Distance between the stars until you find the smallest distance for which Intensity at the cursor I/I₀ is 0.735 or less: there the two stars are just resolved. Record a reading. Do the same with Mirror diameter D set to 0.50, 1.00, 4.00 and 10.0 m (each Keck telescope's mirror is 10 m across; press Zoom 16× for the 10.0 m mirror). Export the five readings to the worksheet, then press Clear.
 

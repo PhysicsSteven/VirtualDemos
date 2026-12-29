@@ -247,14 +247,17 @@
     orbJD = S.jd;
   }
 
-  /* camera: orbit about the target at distance D0/zoom; th azimuth, ph angle from the ecliptic pole */
+  /* camera: orbit about the target at distance D0/zoom; th azimuth, ph angle from the ecliptic pole. The view is 30° tall; a picture
+     narrower than 1.6 times its height (a phone held upright, a square window) shows the width a picture 1.6 times as wide as tall would,
+     so each setup fits side to side as on a laptop (Neptune and Pluto stay in the opening view). Laptop pictures, 1.62 and wider at
+     1280 by 720, are unchanged. */
   let cam = null;
   function setupCam(target) {
     const d = D0 / O.zoom, s = Math.sin(O.ph), c = [target[0] + d * s * Math.cos(O.th), target[1] + d * s * Math.sin(O.th), target[2] + d * Math.cos(O.ph)];
     let f = [target[0] - c[0], target[1] - c[1], target[2] - c[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map((v) => v / fl);
     const r = [-Math.sin(O.th), Math.cos(O.th), 0];
     const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
-    cam = { c, f, r, u, d, F: (H / 2) / Math.tan(15 * DEG), near: d * 1e-4 };
+    cam = { c, f, r, u, d, F: (H / 2) / Math.tan(15 * DEG) * Math.min(1, W / (1.6 * H)), near: d * 1e-4 };
   }
   /* world point (after the frame turn) to screen: [x, y, depth] or null behind the camera */
   function proj(p) {
@@ -335,7 +338,8 @@
     ctx.fillStyle = '#d8dbe4'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(`${lab} at the center of the view`, x0, y0 - 6);
     ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(216,219,228,0.75)';
     const up = W < 620 ? 34 * P : 0;   /* narrow: above the scale bar's label, not on it */
-    ctx.fillText(S.size === 'true' ? 'True sizes: bodies on the same scale as the distances' : 'Sizes enlarged to be seen; distances to scale', W - 12 * P, H - 12 * P - up);
+    const sizeNote = S.size === 'true' ? (ctx.measureText('True sizes: bodies on the same scale as the distances').width < W - 24 * P ? 'True sizes: bodies on the same scale as the distances' : 'True sizes, same scale as the distances') : 'Sizes enlarged to be seen; distances to scale';   /* the short form on a 360 px phone, where the long one ran off the left edge */
+    ctx.fillText(sizeNote, W - 12 * P, H - 12 * P - up);
     if (S.frame !== 'none') ctx.fillText(`Turning with ${PL[S.frame].name}`, W - 12 * P, H - 28 * P - up);
     ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#e8eaf0'; ctx.font = `600 ${15 * P}px ${getComputedStyle(document.documentElement).getPropertyValue('--font-mono') || 'monospace'}`;
     ctx.fillText(dateText(S.jd), 14 * P, 12 * P);

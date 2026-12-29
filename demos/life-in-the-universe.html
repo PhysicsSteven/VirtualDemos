@@ -158,7 +158,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         <label class="check"><input type="checkbox" id="labStill"><span>Reduce motion</span></label>
         <details class="more"><summary>The model and its formulas</summary>
           <p class="formula">time on the clock = (time ago ÷ Earth's age) × the whole clock, counted back from the end</p>
-          <p class="formula">habitable zone = (0.95 to 1.4 au) × √L,  L ≈ M⁴,  lifetime t ≈ 10 billion years × M/L = 10/M³</p>
+          <p class="formula">habitable zone = (0.95 to 1.4 au) × √L (a simple rule, narrower than detailed climate models),  L ≈ M⁴,  lifetime t ≈ 10 billion years × M/L = 10/M³</p>
           <p class="formula">temperature with no greenhouse T = 255 K × L^¼ / √d</p>
           <p class="formula">N = R* × fp × ne × fl × fi × fc × L,  spacing = √(disk area ÷ N)</p>
           <p class="hint" id="about"></p></details>
@@ -373,6 +373,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.strokeStyle = '#e8e0d0'; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(x1 - v * s, y); ctx.lineTo(x1, y); ctx.stroke(); label(ctx, `${+v.toPrecision(2)} au`, x1 - v * s / 2, y - 10 * p, { a: 'center', size: 11, col: '#e8e0d0', haloCol: '#070a12', mono: true });
     label(ctx, `${st.name[0].toUpperCase()}${st.name.slice(1)}: its habitable zone, seen from above`, 14 * p, 20 * p, { w: 700, size: 13, col: '#f4f0ea', haloCol: '#070a12' });
     label(ctx, 'distances to scale; the star is not', 14 * p, 38 * p, { size: 10.5, col: '#b9ad97', haloCol: '#070a12', w: 400 });
+    /* the zone's rule: a simple one, so a student who also uses Planet Temperatures (detailed climate models) sees why the outer edges differ */
+    label(ctx, 'zone from the simple rule 0.95√L to 1.4√L au:', 14 * p, 56 * p, { size: 10.5, col: '#bff0cf', haloCol: '#070a12', w: 400 });
+    label(ctx, 'a rough guide, narrower than detailed climate models', 14 * p, 71 * p, { size: 10.5, col: '#bff0cf', haloCol: '#070a12', w: 400 });
   }
 
   /* Drake: the Galaxy from above (the spiral is an illustration), with the civilizations alive now and their radio bubbles */
@@ -548,7 +551,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   const ABOUT = {
     clock: "Each event's place is its age divided by Earth's age, counted back from the end of the clock. The dates are measured (sources in the page's code and notes); the oldest signs of life and the first humans are debated, so they are given as round values. Writing and radio are too close to the end to see on the dial: their marks sit on top of the end.",
-    zone: "The class's rules: the habitable zone of the Sun, 0.95 to 1.4 au (Kasting et al. 1993, the inner edge where water vapor would run away, the outer where carbon dioxide can no longer keep a planet warm), scaled by √L; L ≈ M⁴ and a main sequence life of 10 billion years × M/L for stars of about 0.5 to 2 solar masses (red dwarfs and big stars differ from M⁴: Proxima and TRAPPIST-1 use their measured luminosities). The temperature is the planet's with no greenhouse and Earth's reflectivity (Earth's real average is 288 K, 33 K warmer). Only the Sun brightens with age here (Gough 1981); other stars keep one luminosity. Planet places around their orbits are drawn, not real.",
+    zone: "The class's rules: the habitable zone of the Sun, 0.95 to 1.4 au (Kasting et al. 1993, the inner edge where water vapor would run away, the outer where carbon dioxide can no longer keep a planet warm), scaled by √L. This simple rule is a rough guide, narrower than detailed climate models: Planet Temperatures uses Kopparapu et al. 2014, whose conservative zone for the Sun runs from 0.951 to 1.68 au, so its outer edge is farther out. L ≈ M⁴ and a main sequence life of 10 billion years × M/L for stars of about 0.5 to 2 solar masses (red dwarfs and big stars differ from M⁴: Proxima and TRAPPIST-1 use their measured luminosities). The temperature is the planet's with no greenhouse and Earth's reflectivity (Earth's real average is 288 K, 33 K warmer). Only the Sun brightens with age here (Gough 1981); other stars keep one luminosity. Planet places around their orbits are drawn, not real.",
     drake: 'The equation is a product of guesses: only R* (a few new stars a year in the Milky Way) and fp (nearly every star has planets, from Kepler) are measured; ne is being measured; fl, fi, fc and L are unknown. The Galaxy is simulated: civilizations appear at random times at the rate the first six factors give and at random places in a disk 100,000 ly across, and each lasts exactly L years. The spiral is an illustration. Spacing assumes they are spread evenly over the disk, as in class.',
   };
 

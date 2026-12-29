@@ -50,7 +50,7 @@ No hazards in the virtual lab.
 
 **Two stars on one graph.** Press "Betelgeuse" again and press Pin this curve (under Compare), then press "Rigel". Above the graph, press Log beside B so that both curves show, and compare them at 700 nm, the red end of the visible band: which star's curve is higher there, and at longer wavelengths? Write it in your answer to Question 5. Then press Linear beside B and Clear pins.
 
-**Part 2. Four times hotter.** Drag the Temperature T slider until the value beside it reads 3000 K (click the slider and use the arrow keys for the last few steps), then press Record reading. Do the same at 12,000 K. Press Export to worksheet.
+**Part 2. Four times hotter.** Drag the Temperature T slider until the value beside it reads 3000 K (click the slider and use the arrow keys for the last few steps, or click the number and type it), then press Record reading. Do the same at 12,000 K. Press Export to worksheet.
 
 ## Data
 

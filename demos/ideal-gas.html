@@ -1902,12 +1902,17 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   nIn.addEventListener('input', () => { nOut.textContent = nIn.value; setN(+nIn.value); setPresetUI(null); });
   tIn.addEventListener('pointerdown', () => { tDragging = true; });
   for (const ev of ['pointerup', 'pointercancel', 'change', 'blur']) tIn.addEventListener(ev, () => { tDragging = false; });
-  tIn.addEventListener('input', () => {
-    Tset = VD.nice(tFromSlider(+tIn.value)); tOut.textContent = fmtK(Tset);
+  tIn.addEventListener('input', () => setTnow(VD.nice(tFromSlider(+tIn.value))));
+  /* tap to type the temperature (Steve 2026-12-29): click or tap the number beside Temperature and type it; the gas is set to
+     exactly that value, as a slider move does, and the slider moves to match */
+  if (window.VD && VD.typeIn) VD.typeIn(tOut, { label: 'Temperature', get: () => Tset, set: (T) => { tIn.value = sliderFromT(T); setTnow(T); },
+    min: T_LO, max: T_HI, step: 0.01, unit: 'K', knobs: [tIn] });
+  function setTnow(T) {
+    Tset = T; tOut.textContent = fmtK(Tset);
     if (brown && GS.big && stats.T > 0) { const f = Math.sqrt(Tset / stats.T); GS.big.vx *= f; GS.big.vy *= f; }   /* the large disk is rescaled with the gas */
     scaleGroup(0, N, Tset); computeStats(); histFresh = true; updateHist(0); dirty = true; setPresetUI(null); szClear();
     Tsmooth = Math.max(stats.T, 1e-5);   /* a slider move is not physics: the playback follows it at once */
-  });
+  }
   wIn.addEventListener('input', () => { GS.wallTarget = +wIn.value; pistonTouched = true; syncW(); dirty = true; });
   $('sIn').addEventListener('input', (e) => { GS.pistonMax = +e.target.value; $('sOut').textContent = GS.pistonMax + ' m/s'; });
   $('tColor').addEventListener('change', (e) => { colorBySpeed = e.target.checked; dirty = true; });

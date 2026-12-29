@@ -50,7 +50,7 @@ No hazards in the virtual lab.
 
 **Part 1: three nearby stars.** With the "1 Parallax" setup on, press Proxima Centauri under Star and Hipparcos under Instrument. In the overlaid photo, drag one end of the ruler onto the center of the January image of the nearby star and the other end onto the center of its July image; the shift appears in the Your ruler readout. Press Record reading. Do the same for Sirius and for Vega.
 
-**Part 2: twice as far, half the angle.** Press Any distance, keep Hipparcos, and set the Distance d slider to 2, 5, 10, 20 and 50 pc in turn (the slider sticks at round values; the arrow keys fine tune). Press Record reading at each (you do not need the ruler here). Press Export to worksheet to send all eight readings, then Clear.
+**Part 2: twice as far, half the angle.** Press Any distance, keep Hipparcos, and set the Distance d slider to 2, 5, 10, 20 and 50 pc in turn (the slider sticks at round values; the arrow keys fine tune, or click the number and type it). Press Record reading at each (you do not need the ruler here). Press Export to worksheet to send all eight readings, then Clear.
 
 **Part 3: how far can it reach?** Keep Any distance. Set Distance d to 100 pc and, pressing Ground, Hipparcos and Gaia in turn, press Record reading with each. Do the same at 1000 pc (1 kpc) and at 10,000 pc (10 kpc). Watch the photos and the warning under the readouts as you go. Press Export to worksheet to send the nine readings; they go into a second copy of the Data table.
 

@@ -1663,16 +1663,27 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     paintCard(disks, 1.1 * ps / Math.hypot(ey[0], ey[1]), T);
     ctx.restore();
   }
+  /* the top of a box drawn at the picture's top from x0 to x1 (CSS px, canvas coordinates), wanted at y: moved down under the
+     Record and Export dock where the dock floats over it (a phone, where the dock sits over the picture's top: 2026-12-29) */
+  function belowDock(x0, x1, y) {
+    const d = document.querySelector('.vd-rd');
+    if (!d || d.hidden) return y;
+    const a = d.getBoundingClientRect(), c = cv.getBoundingClientRect(), l = a.left - c.left, r = a.right - c.left, t = a.top - c.top, b = a.bottom - c.top;
+    if (!a.width || b <= 0 || t > H * 0.4 || r <= x0 || l >= x1 || t > y + 24) return y;
+    return Math.max(y, b + 6);
+  }
+  /* the 5 cm scale bar's line on the bench, top left: under the dock if the dock covers it */
+  const barY = () => belowDock(14 * projScale(), 14 * projScale() + 5 * s, 10 * projScale()) + 20 * projScale();
   function drawScreenInset(sc, disks, T, R) {
     const ps = projScale(), zc = cardHalfW(sc);
     const cardH = Math.max(70, Math.min(H * 0.27, 160 * ps)), k = cardH / sc.h, cardW = 2 * zc * k;
     const pad = 9 * ps, head = 17 * ps, bw = Math.max(cardW + 2 * pad, 96 * ps), bh = head + cardH + 1.5 * pad;
     let bx = W - bw - 10 * ps;
-    const by = 10 * ps;
+    let by = belowDock(bx, bx + bw, 10 * ps);
     // keep clear of the screen itself: slide left of the card if the corner would cover it
     const corners = scene === 'bench' ? [P3(sc.x, sc.y + sc.h / 2, -zc), P3(sc.x, sc.y + sc.h / 2, zc), P3(sc.x, sc.y - sc.h / 2, -zc)] : [toPx(sc.x, sc.y + sc.h / 2)];
     const cTop = Math.min(...corners.map((c) => c[1])), cL = Math.min(...corners.map((c) => c[0])) - 10 * ps, cR = Math.max(...corners.map((c) => c[0])) + 10 * ps;
-    if (cTop < by + bh + 8 * ps && cR > bx && cL < bx + bw) bx = Math.max(10 * ps, cL - bw - 4 * ps);
+    if (cTop < by + bh + 8 * ps && cR > bx && cL < bx + bw) { bx = Math.max(10 * ps, cL - bw - 4 * ps); by = belowDock(bx, bx + bw, 10 * ps); }
     ctx.save();
     ctx.fillStyle = T.halo; ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)'; ctx.lineWidth = 1;
     ctx.beginPath(); rrect(bx, by, bw, bh, 8 * ps); ctx.fill(); ctx.stroke();
@@ -1720,8 +1731,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (xs.length < 3) return;
     const xa = Math.min(...xs), xb = Math.max(...xs), xc = (xa + xb) / 2;
     const along = Math.max(0.3, (xb - xa) * 0.85 + 0.15), across = Math.max(0.02, along * Math.max(...segs.map((s) => s.slope)) * 1.05);
-    const ps = projScale(), bw = Math.min(250 * ps, W * 0.5), head = 17 * ps, ih = Math.min(110 * ps, H * 0.2), pad = 8 * ps;
-    const bx = 10 * ps, by = 42 * ps, bh = head + ih + 22 * ps;
+    const ps = projScale(), bw = Math.min(250 * ps, W * 0.5), head = 17 * ps, pad = 8 * ps;
+    const bx = 10 * ps, by = Math.max(belowDock(bx, bx + bw, 42 * ps), scene === 'bench' ? barY() + 12 * ps : 0);
+    const ih = Math.max(60 * ps, Math.min(110 * ps, H * 0.2) - (by - 42 * ps)), bh = head + ih + 22 * ps;   /* moved down under the dock: shorter, so its foot stays where it was, clear of the bench */
     const iw = bw - 2 * pad, cx = bx + bw / 2, cy = by + head + ih / 2, kx = iw / (2 * along), ky = ih / (2 * across);
     const X = (x) => cx + (x - xc) * kx, Y = (y) => cy - (y - y0) * ky;
     ctx.save();
@@ -1956,7 +1968,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
     // scale bar (top left on the bench, where the ruler fills the bottom)
     ctx.save();
-    const len = 5 * s, x0 = 14 * ps, y0 = R ? 30 * ps : H - 16 * ps;
+    const len = 5 * s, x0 = 14 * ps, y0 = R ? barY() : H - 16 * ps;
     ctx.strokeStyle = T.muted; ctx.lineWidth = 1.5 * ps;
     ctx.beginPath(); ctx.moveTo(x0, y0 - 4 * ps); ctx.lineTo(x0, y0); ctx.lineTo(x0 + len, y0); ctx.lineTo(x0 + len, y0 - 4 * ps); ctx.stroke();
     ctx.restore();

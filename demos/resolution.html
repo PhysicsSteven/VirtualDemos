@@ -756,6 +756,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sL').addEventListener('input', (e) => { stopSweep(); C().L = +e.target.value; changed(); });
   $('nSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; C().n = +b.dataset.n; changed(); });
   $('sSep').addEventListener('input', (e) => { C().sepv = +e.target.value; changed(); });
+  /* tap to type the separation (Steve 2026-12-29): click or tap the number beside the slider to type an exact value, in the
+     setup's own unit and steps (the unit comes from the readout) */
+  if (window.VD && VD.typeIn) VD.typeIn($('oSep'), { label: 'Separation', get: () => C().sepv, set: (v) => { C().sepv = v; changed(); },
+    min: () => +$('sSep').min, max: () => +$('sSep').max, step: () => +$('sSep').step, knobs: [$('sSep')] });
   $('sCur').addEventListener('input', (e) => { C().cur = +e.target.value / ST().uk; sync(); redraw(); });
   $('zoomSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (!b) return; C().zoom = +b.dataset.z; changed(); });
   $('gainToggle').addEventListener('change', (e) => { S.gain = e.target.checked ? 30 : 1; changed(); });

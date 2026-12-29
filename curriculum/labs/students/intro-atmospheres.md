@@ -48,7 +48,7 @@ No hazards in the virtual lab.
 
 **First: all at one speed.** Under Setups, choose "Relax to equilibrium": it starts argon at 300 K with Equal speeds. Right away, read the Mean speed and rms speed readouts and look at the histogram. Let the gas run about 10 seconds, then read them again. Write them in your answer to Question 4.
 
-**Part 1: hotter is faster.** Stay on Relax to equilibrium, with Argon chosen on the Gas card. Drag the Temperature slider until it reads 100 K (drag close, then click the slider and use the arrow keys), then press Random (thermal) (beside Equal speeds) and let the gas run about 5 seconds so the histogram settles onto the curve. Press Record reading. Do the same at 300 K and at 1000 K (the right end of the slider). Press Export to worksheet, then Clear.
+**Part 1: hotter is faster.** Stay on Relax to equilibrium, with Argon chosen on the Gas card. Drag the Temperature slider until it reads 100 K (drag close, then click the slider and use the arrow keys, or click the number and type it), then press Random (thermal) (beside Equal speeds) and let the gas run about 5 seconds so the histogram settles onto the curve. Press Record reading. Do the same at 300 K and at 1000 K (the right end of the slider). Press Export to worksheet, then Clear.
 
 **Part 2: lighter is faster.** Drag the Temperature slider back to 300 K. Press each gas button in turn (Hydrogen H₂, Helium, Nitrogen N₂, Argon, Carbon dioxide CO₂), let it run about 5 seconds, and press Record reading. Watch the speed axis stretch for the light gases: the histogram keeps its shape while the speeds it covers grow. Press Export to worksheet; the five readings go into a second copy of the table.
 
