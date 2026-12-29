@@ -4973,6 +4973,15 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     col: { slug: 'collisions', line: 'Two carts, pucks or balls collide. Total momentum is the same before and after every collision; kinetic energy is kept only when the bounce is perfectly elastic.', show: () => COLV.show() },
     impulse: { slug: 'impulse', line: 'One collision slowed down: a cart rolls into a bumper on a force sensor and bounces back. The area under the force against time graph is the impulse, and it equals the cart’s change of momentum.', show: () => IMV.resize() },
     cm: { slug: 'center-of-mass', line: 'The center of mass is the mass weighted average position. Find it for masses on a plate or a plate cut by curves, then see it keep moving as if all the mass were there: a firework’s pieces, a person walking on a boat.', show: () => CMV.resize() } };
+  /* the picture size grip (VD.pictureSize, demos/lib/vd.js) for each view's own stage, made the first time the view is shown;
+     the grip of a hidden view hides itself on the resize event below */
+  const sized = new Set();
+  function sizeGrip(p) {
+    if (!VD.pictureSize) return;
+    const st = $({ col: 'stage', impulse: 'im-stage', cm: 'cm-stage' }[p]);
+    if (VD.pictureSize.grip && !sized.size) sized.add($('stage'));   /* vd.js made the first one, for #stage */
+    if (st && !sized.has(st)) { sized.add(st); VD.pictureSize(st); }
+  }
   function setPart(p) {
     if (!PARTS[p]) return;
     part = p;
@@ -4982,7 +4991,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     for (const el of document.querySelectorAll('[data-part]')) el.hidden = el.dataset.part !== p;
     $('partLine').textContent = PARTS[p].line;
     /* the view just shown lays out, and the Record dock (VD.readDock, made on load for the view on show) moves into its picture */
-    requestAnimationFrame(() => { PARTS[p].show();
+    requestAnimationFrame(() => { PARTS[p].show(); sizeGrip(p);
       const dk = document.querySelector('.vd-rd'); if (dk && VD.readDock && !dk.closest('[data-part="' + p + '"]')) { dk.remove(); try { VD.readDock(); } catch (_) {} }
       window.dispatchEvent(new Event('resize')); });
   }
