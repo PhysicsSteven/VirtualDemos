@@ -60,9 +60,9 @@ module.exports = {
       for (const id of ['B', 'df', 'detN', 'semi', 'f1']) { const e = document.getElementById(id); if (!e || e.type !== 'range') continue; for (const v of [e.max, e.min, e.max, e.min, e.value]) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); await pause(80); } }
       T.S.mute1 = true; T.S.mute2 = true; T.recompute(); await pause(150); T.S.mute1 = false; T.S.mute2 = false; T.recompute(); await pause(150);
     })()` },
-    { name: 'packet and vowel presets: widen and narrow every slider, then back to square', fn: `(async () => {
+    { name: 'vowel presets: widen and narrow every slider, then back to square', fn: `(async () => {
       const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-      for (const p of ['packet', 'clarinet', 'flute', 'square']) { const b = document.querySelector('#presets [data-p=' + p + ']'); if (b) { b.click(); await pause(200);
+      for (const p of ['clarinet', 'flute', 'square']) { const b = document.querySelector('#presets [data-p=' + p + ']'); if (b) { b.click(); await pause(200);
         for (const e of document.querySelectorAll('input[type=range]')) { if (e.offsetParent === null) continue; const v = e.value; for (const x of [e.min, e.max]) { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); await pause(30); } e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } } }
     })()` },
   ],

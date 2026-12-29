@@ -2002,7 +2002,7 @@
    "why_math": "no derivatives or integrals required"
   },
   "timbre": {
-   "min": 70,
+   "min": 55,
    "math": "algebra",
    "level": "intro",
    "needs": "Sound waves, frequency and harmonics; decibels; adding waves",

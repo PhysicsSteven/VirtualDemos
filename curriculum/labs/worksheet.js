@@ -1061,7 +1061,6 @@
   GRAPH_EVERY_TABLE.push('intro-aberrations');   /* the graph is of the second table: half light diameter against the star's angle (coma) */
   GRAPH_EVERY_TABLE.push('fluids');   /* the pressure table, then the density table */
   GRAPH_EVERY_TABLE.push('rotation');   /* the rolling speed against the launch spin */
-  GRAPH_EVERY_TABLE.push('timbre');   /* the Wave packets table graphs Δx against 1/Δk (2026-10-31) */
   GRAPH_EVERY_TABLE.push('current-sheet', 'induction', 'em-waves', 'lenses-instruments', 'loops-solenoids', 'van-de-graaff');   /* lenses-instruments: the Depth table graphs the depth ratio against m₁m₂ */   /* em-waves: the In a plane table graphs ⟨E²⟩ against r */   /* V against x in the probe tables; R against L/W in the Resistance table */
   GRAPH_EVERY_TABLE.push('main-sequence-fitting', 'cepheid-photometry', 'galactic-habitable-zone');   /* spectroscopic against parallax distance; σ_V against the aperture; P against birth time */   /* its second table graphs the Balmer peak against log₁₀ Pe */
   GRAPH_EVERY_TABLE.push('numerical-methods');   /* Table 2 graphs RK4's energy error against periods; Table 3 the pendulum errors against N */
@@ -1224,7 +1223,7 @@
     'standing-waves': [0, 1], 'fluids': [0], 'rotation': [2], 'shear-bulk': [0, 1], 'terminal-velocity': [0, 1], 'atwood': [0, 1],
     'normal-modes': [0, 1], 'numerical-methods': [0, 1, 2], 'coulomb-sandbox-energy': [2], 'van-de-graaff': [0],
     'induction': [0], 'neutral-attraction': [0, 1], 'em-waves': [0, 1], 'loops-solenoids': [0],
-    'lenses-instruments': [0, 1], 'ripple-tank': [1, 2, 3], 'current-sheet': [0, 1], 'timbre': [0, 1], 'hearing': [0, 1, 2],
+    'lenses-instruments': [0, 1], 'ripple-tank': [1, 2, 3], 'current-sheet': [0, 1], 'hearing': [0, 1, 2],
     'ising': [0, 1], 'diffusion': [0], 'franck-hertz': [0, 1], 'critical-mass': [0, 1], 'bose-einstein-condensation': [0, 1],
     'black-holes': [0, 1], 'black-holes-near': [0, 1], 'hr-diagram': [0], 'hr-diagram-cluster': [0],
     'white-dwarf-cooling': [0, 1], 'hydrogen-in-stars': [0, 1], 'main-sequence-fitting': [0, 1], 'cepheid-photometry': [0, 1],

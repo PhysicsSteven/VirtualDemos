@@ -3058,16 +3058,6 @@ k | Number of semitones from A4
 B | Stiffness (inharmonicity) coefficient
 x_rms | rms value of the signal
 L_n | Level of harmonic n | dB
-n_0 | Harmonic at the center of the wave packet
-sigma | Spread of the wave packet, in harmonics
-k_n | Wave number of harmonic n, n k₁ | rad/m
-k_1 | Wave number of the fundamental, 2π/λ₁ | rad/m
-lambda_1 | Wavelength of the fundamental in air | m
-v | Speed of sound in air | m/s | 343.2 m/s
-Delta k | Spread of the wave numbers in the packet (RMS, weighted by aₙ²) | rad/m
-Delta x | Width of the packet (RMS width of its squared envelope) | m
-x [=x=vt] | Position along the wave | m
-k [=k=2\pif/v] | Wave number | rad/m
 
 == transformers ==
 V_P | rms primary voltage | V
