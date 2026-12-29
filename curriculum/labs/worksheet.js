@@ -585,9 +585,9 @@
     /* Reading | System | R_s (R☉) | R_p (R⊕) | M_p (M⊕) | Time from mid transit (h) | Brightness drop (ppm) | Star velocity (m/s) | (R_p/R_s)² (ppm) */
     exoplanets: { demo: 'Finding Exoplanets', cols: ['row', (r) => (+r.noise_ppm ? `${r.system}, noise ${r.noise_ppm} ppm and ${r.noise_m_s} m/s` : r.system), 'Rs_Rsun', 'Rp_RE', 'Mp_ME', 't_h', 'drop_ppm', 'v_m_s', null] },
     /* Reading | Date | Day of the year | φ (°) | ε (°) | δ (°) | Noon Sun altitude (°) | Day length (h) | r (AU) | Q (W/m²) | (1 AU/r)² */
-    seasons: { demo: 'Reasons for Seasons', cols: ['row', 'date', 'day', 'lat_deg', 'tilt_deg', 'dec_deg', 'alt_deg', 'day_h', 'r_AU', 'Q_W_m2', null] },
+    seasons: { demo: 'Sun, Earth and Moon', cols: ['row', 'date', 'day', 'lat_deg', 'tilt_deg', 'dec_deg', 'alt_deg', 'day_h', 'r_AU', 'Q_W_m2', null] },
     /* Reading | Time from start (d) | Days since new moon | E (°) | Illuminated (%) | Moonrise | Highest | Moonset (h) | Nodes from Sun line (°) | Sun to nearest node (°) | β (°) | Eclipse | (1 − cos E)/2 (%) */
-    'moon-phases': { demo: 'Moon Phases', cols: ['row', 't_d', 'days', 'E_deg', 'lit_pct', 'rise_h', 'transit_h', 'set_h', 'node_deg', 'node_dist_deg', 'beta_deg', 'eclipse', null] },
+    'moon-phases': { demo: 'Sun, Earth and Moon', cols: ['row', 't_d', 'days', 'E_deg', 'lit_pct', 'rise_h', 'transit_h', 'set_h', 'node_deg', 'node_dist_deg', 'beta_deg', 'eclipse', null] },
     /* Reading | μ | L1 from m₂ (a) | L2 from m₂ (a) | L2 growth time ×e (P) | L4 | L4 libration period (P) | t (P) | C | Perihelion | Aphelion (a) | Period (P) | Tisserand T | (μ/3)^(1/3) | μ^(−1/2) */
     'lagrange-points': { demo: 'Lagrange Points', cols: ['row', 'mu', 'L1_a', 'L2_a', 'L2_efold_P', (r) => (r.L4 === 'stable' ? 'stable' : r.L4 ? `unstable, grows ×e in ${r.L4_efold_P} P` : ''), 'L4_lib_P', 't_P', 'C', 'peri_a', 'apo_a', 'T_P', 'tiss', null, null] },
     /* Reading | Setup | r (kpc, or AU) | v (km/s) | Visible alone (km/s) | M(<r) = v²r/G (M☉) | Visible mass inside r (M☉) | Dark matter share of v² (%) | Period (Myr, or yr) | Line | Shift of the edge | Speed from the shift (km/s) | 1/r | v² */
@@ -766,7 +766,7 @@
   /* Reasons for Seasons, Sidereal and solar days and Sundial and clock (2026-10-31). Days: Reading | Planet | Time (h) | Turns against the
      star | Noons | Sidereal day (h) | Year (days) | Solar day (typed). Sundial: Reading | Date | Sundial against the clock (min) | Solar day − 24 h (s) | δ (°) */
   INTRO.push('intro-sidereal-day');
-  FROM_DEMO['intro-sidereal-day'] = { demo: 'Reasons for Seasons', cols: ['row', 'planet', 'time (h)', 'turns against the star', 'noons', 'sidereal day (h)', 'year (days)', null],
+  FROM_DEMO['intro-sidereal-day'] = { demo: 'Sun, Earth and Moon', cols: ['row', 'planet', 'time (h)', 'turns against the star', 'noons', 'sidereal day (h)', 'year (days)', null],
     alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.date != null && r.date !== ''), cols: ['row', 'date', 'equation of time (min)', 'solar day − 24 h (s)', 'declination (°)'] }] };
   /* The Sky and the Celestial Sphere, Real distances (2026-10-31): Reading | Constellation | Star | V | Distance (ly) | M | Visible light (Sun = 1) */
   INTRO.push('intro-constellations-3d');
@@ -804,7 +804,7 @@
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.stage === 'disk'), cols: ['row', 'L_Lsun', 'r_AU', 'T_K', 'solids', 'frost_AU'] },
         { table: 2, when: (rows) => rows.length > 0 && rows.every((r) => r.stage === 'planets'), cols: ['row', 'f', 'gas_Myr', 't_Myr', 'rock_Me', 'ice_Me', 'ice_AU', 'giants'] }] },
     /* Reading | Date | Noon Sun altitude (°) | Day length (h) | Earth to Sun distance (AU) | Daily sunlight (W/m²) */
-    'intro-seasons': { demo: 'Reasons for Seasons', cols: ['row', 'date', 'alt_deg', 'day_h', 'r_AU', 'Q_W_m2'] },
+    'intro-seasons': { demo: 'Sun, Earth and Moon', cols: ['row', 'date', 'alt_deg', 'day_h', 'r_AU', 'Q_W_m2'] },
     'intro-gravity': { demo: 'Gravity Near Earth', cols: ['row', (r) => r.planet + (r.rotation === 'off' ? ', not rotating' : ''), 'h_km', 'r_Mm', 'g_grav_m_s2', 'g_eff_m_s2', null, null] },
     /* Reading | Date | Days since the first reading | λ (°) | Direction of motion | Elongation (°) | Distance from Earth (AU) | Event */
     'intro-retrograde': { demo: 'Retrograde Motion and World Models', cols: ['row', 'date', 'days', 'lambda_deg', 'motion', 'elong_deg', 'dist_AU', 'event'] },
@@ -818,7 +818,7 @@
         { table: 3, when: (rows) => rows.length > 0 && rows.every((r) => r.mode === 'Io'), cols: ['row', 'e', 'heat_W', 'flux_W_m2'] }] },
     'intro-kepler': { demo: 'Kepler Orbits', cols: [(r) => r.preset || 'custom launch', 'ruler_r1_AU', 'ruler_r2_AU', 'timer_T_yr', null, null, null, null] },
     /* Reading | Time from start (d) | Days since new moon | Elongation (°) | Illuminated (%) | Moonrise (h) | Moonset (h) | Sun to nearest node (°) | Moon above or below Earth's orbit β (°) | Eclipse */
-    'intro-moon': { demo: 'Moon Phases', cols: ['row', 't_d', 'days', 'E_deg', 'lit_pct', 'rise_h', 'set_h', 'node_dist_deg', 'beta_deg', 'eclipse'] },
+    'intro-moon': { demo: 'Sun, Earth and Moon', cols: ['row', 't_d', 'days', 'E_deg', 'lit_pct', 'rise_h', 'set_h', 'node_dist_deg', 'beta_deg', 'eclipse'] },
     /* Reading | Wheel | Start | Spin (rpm) | Distance from the post d (m) | Time for one turn around the post (s) */
     'intro-precession': { demo: 'Gyroscope Precession', cols: ['row', 'wheel', 'start', 'spin_rpm', 'd_m', 'P_s'] },
     /* The Sky and the Celestial Sphere: two tables, chosen by what the series recorded (the Moon and pole parts are written down,
@@ -927,9 +927,9 @@
   const MED_CP = ['mp-charged-particles', 'mp-charged-particles-bragg'];
   ENABLED.push(...MED_CP);
   Object.assign(FROM_DEMO, {
-    'mp-charged-particles': { demo: 'Charged Particles in Matter', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp', null, null] },
+    'mp-charged-particles': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp', null, null] },
     /* The Bragg Peak and Slabs (split 2026-11-16): graph readings fill the first table, beam readings the second */
-    'mp-charged-particles-bragg': { demo: 'Charged Particles in Matter', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp'],
+    'mp-charged-particles-bragg': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp'],
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'beam'),
         cols: ['row', (r) => `${r.particle} ${r.E_MeV} MeV` + (r.slab && r.slab !== 'none' ? `, ${r.slab_cm} cm ${r.slab}` : '') + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : '')
           + (r.straggling === 'off' ? ', no straggling' : '') + (r.nuclear === 'off' ? ', no nuclear reactions' : ''), 'depth_cm', 'dose_pct', 'E_mean_MeV'] }] },
@@ -937,7 +937,7 @@
   /* The Bragg Peak: each view's readings fill their own table (one energy, spread out peak, protons and photons). */
   MED_CP.push('mp-bragg-peak'); ENABLED.push('mp-bragg-peak');
   Object.assign(FROM_DEMO, {
-    'mp-bragg-peak': { demo: 'The Bragg Peak', cols: ['row', (r) => `${r.E_MeV} MeV in ${r.medium}` + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : ''), 'depth_cm', 'dose_pct'],
+    'mp-bragg-peak': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.E_MeV} MeV in ${r.medium}` + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : ''), 'depth_cm', 'dose_pct'],
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'spread out peak'),
         cols: ['row', (r) => `${r.from_cm} to ${r.to_cm} cm in ${r.medium}, ${r.layers} layers ${r.step_cm} cm apart`, 'weights', 'depth_cm', 'dose_pct'] },
       { table: 2, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'protons and photons'),

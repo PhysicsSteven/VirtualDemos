@@ -10,7 +10,7 @@ const pre = `const D = window.vdDemo; if (!D) return true; const S = D.S, V = D.
   const cm = (t) => { const m = t.match(/^(-?[\\d.]+) (cm|mm|μm)$/); return m ? parseFloat(m[1]) / (m[2] === 'cm' ? 1 : m[2] === 'mm' ? 10 : 1e4) : NaN; };
   const near = (g, w, t) => Math.abs(g - w) <= t * Math.max(Math.abs(w), 1e-12);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "beam view: R0 readout is the CSDA range in water; peak <= R90 <= R80", fn: `(() => { ${pre}
       if (S.view !== 'beam' || S.blind) return true;
@@ -74,3 +74,19 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Charged Particles and the Bragg Peak has two halves (merged 2026-12-29). The checks above are Particles in matter's (ids as they
+   were); The Bragg peak in therapy keeps its own known values in charged-particles/bragg.cjs, written for the page it came from
+   (demos/bragg-peak.html). Here its element ids get the prefix bp-, each check of a half passes while the other half is on show
+   (window.vdDemo is the hook of the half on show), and each step opens its half first and Particles in matter again after. */
+const half = (scene, pfx, ids, cfg, other) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => pfx ? s.replace(re, (m, q, h, id) => q + h + pfx + id) : s;
+  const shown = `if (!window.__beams || window.__beams.scene !== '${scene}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + (pfx ? ` (${scene})` : ''), fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + (pfx ? ` (${scene})` : ''), fn: fix(st.fn).replace('(async () => {', `(async () => { window.__beams.setScene('${scene}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__beams.setScene('${other}'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const CP = half('particles', '', [], own, 'particles');
+const BP = half('bragg', 'bp-', ['out', 'presets', 'sWu', 'sZ'], require('./charged-particles/bragg.cjs'), 'particles');
+module.exports = { checks: [...CP.checks, ...BP.checks], steps: [...CP.steps, ...BP.steps] };

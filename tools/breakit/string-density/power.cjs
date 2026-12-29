@@ -1,4 +1,4 @@
-/* Known values for the break-it test (tools/breakit.cjs), wave-power. No page hook: everything is read from the readouts and the
+/* Known values for the break-it test (tools/breakit.cjs), wave-power (now the Into an absorber view of string-density; tools/breakit/string-density.cjs prefixes the ids). No page hook: everything is read from the readouts and the
    sliders, and checked against formulas written here. T = mg with g = 9.81 and the 50 g hanger; v = √(T/μ) (strings A, B, C are
    0.40, 1.20 and 3.60 g/m); λ = v/f; waves in L = Lf/v; predicted P = ½ μ A² ω² v; energy per meter ½ μ A² ω² = P/v;
    matched: the power meter reads exactly P and the largest slope is kA; mismatched: the meter reads

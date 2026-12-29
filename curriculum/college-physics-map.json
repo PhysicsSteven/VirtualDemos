@@ -1290,11 +1290,11 @@
      "sec": "16.11",
      "title": "Energy in Waves: Intensity",
      "demos": [
-      "wave-power",
+      "string-density",
       "sound-intensity"
      ],
      "worksheets": [
-      "wave-power"
+      "string-density"
      ]
     }
    ]
@@ -2624,7 +2624,7 @@
      "sec": "32.3",
      "title": "Therapeutic Uses of Ionizing Radiation",
      "demos": [
-      "bragg-peak",
+      "charged-particles",
       "radiobiology",
       "radioactive-decay"
      ],

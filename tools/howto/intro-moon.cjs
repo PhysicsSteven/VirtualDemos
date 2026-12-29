@@ -1,7 +1,7 @@
 // How this works: Phases of the Moon and Eclipse Seasons (Astro 2203, intro-moon). Its first readings: New moon at 0 days, then 3.69 days.
 // Demo (2026-10-25) at 3.690 d: E 44.98°, lit 14.63 %, rise 8.999 h. By hand: E = 360° × 3.69/29.5306 = 44.98°, lit (1 − cos E)/2 = 14.63 %,
 // moonrise 6 h + E/15° = 8.999 h (the demo's rise and set are for an observer on the equator, Moon on the celestial equator).
-require('./lib.cjs')({ demo: 'moon-phases', query: '?ws=intro-moon', title: 'Phases of the Moon and Eclipse Seasons' }, async (r) => {
+require('./lib.cjs')({ demo: 'seasons', query: '?mode=moon&ws=intro-moon', title: 'Phases of the Moon and Eclipse Seasons' }, async (r) => {
   const { state, W, p } = r;
   const STEP = 3.69, STEP_TXT = '3.69', LAST = 'Repeat at the other six times, then send the table to the worksheet';
   const thumb = (sel) => p.evaluate((s) => { const e = document.querySelector(s), q = e.getBoundingClientRect(), f = (e.value - e.min) / (e.max - e.min);
@@ -18,7 +18,7 @@ require('./lib.cjs')({ demo: 'moon-phases', query: '?ws=intro-moon', title: 'Pha
     await r.tick(6); await p.mouse.up(); state.down = false; await r.tick();
     return p.evaluate((s) => document.querySelector(s).value, sel);
   };
-  const readouts = async () => { const a = await r.box('#rPhase'), b = await r.box('#rSet'); return [a[0] - 6, a[1] - 26, 250, b[1] + b[3] - a[1] + 32]; };
+  const readouts = async () => { const a = await r.box('#mo-rPhase'), b = await r.box('#mo-rSet'); return [a[0] - 6, a[1] - 26, 250, b[1] + b[3] - a[1] + 32]; };
   const record = async (n) => {
     await r.scrollRail('.vd-readings .vd-rec');
     await r.click('.vd-readings .vd-rec');
@@ -34,9 +34,9 @@ require('./lib.cjs')({ demo: 'moon-phases', query: '?ws=intro-moon', title: 'Pha
   await r.secs(2.4);
 
   state.caption = 'Choose New moon. The demo pauses at 0 days';
-  await r.click('#presets button[data-p="new"]');
+  await r.click('#mo-presets button[data-p="new"]');
   await r.tick(4);
-  await r.scrollRail('#rPhase');
+  await r.scrollRail('#mo-rPhase');
   state.arrow = { rect: await readouts() };
   await r.secs(1.6);
   state.arrow = null;
@@ -45,15 +45,15 @@ require('./lib.cjs')({ demo: 'moon-phases', query: '?ws=intro-moon', title: 'Pha
   await record(1);
 
   state.caption = `Step ahead: drag Days since new moon to ${STEP_TXT}`;
-  await r.scrollRail('#day');
-  r.check.day = await slideTo('#day', STEP);
-  state.arrow = { rect: await r.box('#dayOut') };
+  await r.scrollRail('#mo-day');
+  r.check.day = await slideTo('#mo-day', STEP);
+  state.arrow = { rect: await r.box('#mo-dayOut') };
   await r.secs(0.7);
   state.arrow = null;
 
   state.caption = 'Read the phase, the share lit and the rise and set times';
-  await r.scrollRail('#rPhase');
-  for (const k of ['rPhase', 'rFrac', 'rDay', 'rElong', 'rRise', 'rTransit', 'rSet']) r.check[k] = await r.text('#' + k);
+  await r.scrollRail('#mo-rPhase');
+  for (const k of ['rPhase', 'rFrac', 'rDay', 'rElong', 'rRise', 'rTransit', 'rSet']) r.check[k] = await r.text('#mo-' + k);
   state.arrow = { rect: await readouts() };
   await r.secs(2.2);
   state.arrow = null;

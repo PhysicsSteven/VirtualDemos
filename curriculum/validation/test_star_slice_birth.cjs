@@ -1,17 +1,17 @@
 'use strict';
-// Star Birth (2026-11-17): the Jeans mass and the moving virial cloud, spin up and the disk edge, the cocoon's Wien peak, and the
+// Star Slice, Before it shines (from Star Birth, 2026-11-17; folded in 2026-12-29): the Jeans mass and the moving virial cloud, and the
 // protostar's core temperature with the brown dwarf limit, checked against the lesson's worked examples, textbook values and limits.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
 const VDC = require('../../demos/lib/constants.js');
-const c = core('star-birth', 'G,KB,M_U,ME,HBAR,WIEN,MSUN,MJUP,RSUN,RJUP,AU,YR,MYR,MU_MOL,MU_ION,MU_E,rhoOf,pressure,soundSq,jeansMass,jeansLength,cloudRadius,freeFall,cloudAccel,cloudStep,spinUp,diskRadius,keplerP,wienPeak,laneEmden,LE,RHOC_MEAN,N15,KDEG,coreT,coreTmax,minMass,igniteRadius');
+const c = core('star-slice', 'G,KB,M_U,ME,HBAR,MSUN,MJUP,RSUN,RJUP,AU,YR,MYR,MU_MOL,MU_ION,MU_E,rhoOf,pressure,soundSq,jeansMass,jeansLength,cloudRadius,freeFall,cloudAccel,cloudStep,laneEmden,LE,RHOC_MEAN,N15,KDEG,coreT,coreTmax,minMass,igniteRadius');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
 
 group('constants equal demos/lib/constants.js', () => {
   assert.strictEqual(c.G, VDC.G); assert.strictEqual(c.KB, VDC.kB); assert.strictEqual(c.M_U, VDC.u); assert.strictEqual(c.ME, VDC.me);
-  assert.strictEqual(c.HBAR, VDC.hbar); assert.strictEqual(c.WIEN, VDC.wienB); assert.strictEqual(c.MU_MOL, VDC.muSolarH2);
+  assert.strictEqual(c.HBAR, VDC.hbar); assert.strictEqual(c.MU_MOL, VDC.muSolarH2);
   near(c.MSUN, VDC.Msun, 1e-15, 'Msun'); near(c.MJUP, VDC.GMjup / VDC.G, 1e-15, 'Mjup');
   assert.strictEqual(c.RSUN, VDC.Rsun); assert.strictEqual(c.RJUP, VDC.Rjup); assert.strictEqual(c.AU, VDC.au); assert.strictEqual(c.YR, VDC.yr);
 });
@@ -48,26 +48,6 @@ group('a pressureless cloud falls in one free fall time', () => {
   near(0.3 * s2.V * s2.V - 0.6 * c.G * M / s2.R, -0.6 * c.G * M / R0, 1e-6, 'energy');
 });
 
-group('protostar and disk: shrink, spin up, Wien', () => {
-  /* Ex8: 10,000 AU to the Sun's size, 0.0093 AU across: shrink 1.1 × 10⁶, density up 1.3 × 10¹⁸ */
-  const f = 10000 / 0.0093; near(f, 1.08e6, 0.005, 'Ex8 shrink'); near(f ** 3, 1.24e18, 0.01, 'Ex8 density (1.1e6 cubed is 1.3e18)');
-  near(2 * c.RSUN / c.AU, 0.0093, 0.001, 'the Sun across in AU');
-  /* Ex9: once a million years at 10,000 AU, to 100 AU across: once every 100 years */
-  near(c.spinUp(c.MYR, 10000, 100) / c.YR, 100, 1e-12, 'Ex9');
-  /* the disk edge is where spin and orbit periods agree: the spin period there equals the Kepler period */
-  for (const P0 of [1, 5, 10]) {
-    const rd = c.diskRadius(10000 * c.AU, P0 * c.MYR, c.MSUN);
-    near(c.spinUp(P0 * c.MYR, 10000 * c.AU, 2 * rd), c.keplerP(rd, c.MSUN), 1e-10, 'edge ' + P0);
-  }
-  /* the default core, once every 5 Myr: edge 25 AU; once every 10 Myr: 6.25 AU (∝ 1/P0²) */
-  near(c.diskRadius(10000 * c.AU, 5 * c.MYR, c.MSUN) / c.AU, 25.0, 0.003, 'edge 5 Myr');
-  near(c.diskRadius(10000 * c.AU, 5 * c.MYR, c.MSUN) / c.diskRadius(10000 * c.AU, 10 * c.MYR, c.MSUN), 4, 1e-12, '1/P0²');
-  /* Kepler: 1 AU around 1 M☉ is one year (to the Gaussian year, 365.2569 d) */
-  near(c.keplerP(c.AU, c.MSUN) / 86400, 365.2569, 1e-5, 'Kepler year');
-  /* the cocoon at 300 K glows at 9.66 µm (the lesson rounds Wien's constant: 9,700 nm) */
-  near(c.wienPeak(300) * 1e6, 9.659, 1e-3, 'Wien');
-});
-
 group('ignition: the n = 3/2 polytrope and the brown dwarf limit', () => {
   /* Lane Emden n = 3/2: ξ₁ = 3.65375, −ξ₁²θ′ = 2.71406, ρ_c/ρ̄ = 5.99071, N = 0.42422 (Chandrasekhar 1939; Horedt 2004) */
   near(c.LE.xi1, 3.65375, 2e-5, 'ξ1'); near(-c.LE.xi1 * c.LE.xi1 * c.LE.dth, 2.71406, 2e-5, 'mass');
@@ -95,4 +75,4 @@ group('ignition: the n = 3/2 polytrope and the brown dwarf limit', () => {
   assert.strictEqual(c.igniteRadius(50 * c.MJUP, 3e6, 20 * c.RSUN), null, 'no ignition');
 });
 
-console.log(`test_star-birth: ${n} groups passed`);
+console.log(`test_star_slice_birth: ${n} groups passed`);

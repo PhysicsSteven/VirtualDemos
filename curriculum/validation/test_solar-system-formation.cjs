@@ -2,7 +2,7 @@
 // Building a Solar System: the collapse (Ulrich infall), the disk's temperature and frost line, oligarchic growth and aluminum 26 melting.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('solar-system-formation', 'condenseT,lineAtP,frostLineP,solidsAtP,nebulaP,iceH2O,waterCheck,AU,GM,M_SUN,M_EARTH,R_STAR,orbitPeriod,omegaOf,diskRadius,spinUp,fallTime,makeCloud,stepCloud,parcel,cloudCounts,T1,CONDENSE,diskT,lineAt,frostLine,solidsAt,sigmaSolid,sigmaGas,diskMass,ICE_FACTOR,B_HILL,CORE_GAS,N_START,isoMass,growTime,hillGap,makeGrowth,growTo,growthSummary,MELT,heatLeft,hOfT,TofH,meltFrac,meltRun,STORY,settleRadius,ringRange,storyGrowth,storyBodies,impactState,finalOf,DISK_IN,DISK_OUT,omegaOf');
+const c = core('solar-system-formation', 'WIEN,COCOON_K,wienPeak,PASS_F,passLog,condenseT,lineAtP,frostLineP,solidsAtP,nebulaP,iceH2O,waterCheck,AU,GM,M_SUN,M_EARTH,R_STAR,orbitPeriod,omegaOf,diskRadius,spinUp,fallTime,makeCloud,stepCloud,parcel,cloudCounts,T1,CONDENSE,diskT,lineAt,frostLine,solidsAt,sigmaSolid,sigmaGas,diskMass,ICE_FACTOR,B_HILL,CORE_GAS,N_START,isoMass,growTime,hillGap,makeGrowth,growTo,growthSummary,MELT,heatLeft,hOfT,TofH,meltFrac,meltRun,STORY,settleRadius,ringRange,storyGrowth,storyBodies,impactState,finalOf,DISK_IN,DISK_OUT,omegaOf');
 
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
@@ -38,6 +38,18 @@ group('collapse run: each parcel reaches the midplane at the semi latus rectum o
   assert(settled > 200, `settled ${settled}`); assert(worst < 2e-4, `settled radius off by ${worst}`);
   const q = c.parcel(C); assert(q.settled, 'tracked parcel settled'); near(q.s, c.diskRadius(r0, P0), 1e-3, 'tracked parcel at the disk edge'); near(q.period, c.orbitPeriod(c.diskRadius(r0, P0)), 2e-3, 'its period');
   const cnt = c.cloudCounts(C); assert.equal(cnt.fall, 0); assert(cnt.sun > 0 && cnt.sun < N / 4, `on the Sun ${cnt.sun}`);
+});
+
+group('spin up table (from Star Birth, 2026-12-29): the tracked parcel keeps its spin, so its period goes as P₀(s/r₀)² at every pass; it settles where that equals the orbit period; the cocoon at 300 K glows at 9.66 µm (Wien)', () => {
+  const VDC = require('../../demos/lib/constants.js'); assert.strictEqual(c.WIEN, VDC.wienB); near(c.wienPeak(c.COCOON_K) * 1e6, 9.659, 1e-3, 'Wien');
+  /* Star Birth's numbers: a core 10,000 AU across turning once every 5 Myr ends with a disk edge 25.0 AU from the star (50 AU across) */
+  near(c.diskRadius(5000, 5), 25.0, 0.003, 'edge 5 Myr');
+  /* the run, stepped in uneven frames as the page does: each pass reads within 0.1 % of the kept spin, P₀/f² */
+  const C = c.makeCloud(60, 5000, 5, 2203), q0 = c.parcel(C), L = [{ f: 1, s: q0.s, spin: q0.period, t: 0 }], tf = c.fallTime(5000);
+  let k = 0; while (C.t < 1.3 * tf) { c.stepCloud(C, tf / (300 + 200 * (k++ % 3))); c.passLog(C, L, c.parcel(C)); }
+  assert.deepStrictEqual(L.map((x) => x.f), [1].concat(c.PASS_F), 'every pass logged once, in order');
+  for (const x of L) near(x.spin, 5e6 / (x.f * x.f), 1e-3, 'spin at r₀/' + x.f);
+  const q = c.parcel(C); assert(q.settled); near(q.period, c.orbitPeriod(q.s), 1e-6, 'settled: spin equals orbit'); near(2 * q.s, 50, 2e-3, '50 AU across');
 });
 
 group('collapse without spin: every parcel falls onto the young Sun', () => {

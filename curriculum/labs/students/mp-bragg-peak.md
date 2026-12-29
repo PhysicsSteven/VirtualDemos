@@ -1,7 +1,7 @@
 # The Bragg Peak: One Energy, a Spread Out Peak, and Photons
 Student laboratory · Medical Physics
 
-[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/bragg-peak.html?ws=mp-bragg-peak)
+[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/charged-particles.html?ws=mp-bragg-peak)
 
 <details class="about" markdown="1">
 <summary>About the demo</summary>

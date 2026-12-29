@@ -8,7 +8,7 @@ const pre = `const rd = (label) => { const d = [...document.querySelectorAll('#o
   const str = (document.querySelector('#strings [aria-pressed=true]') || {}).dataset; const key = str && str.s;
   const mTxt = rd('Hanging mass'), m = num(mTxt), T = num(rd('Tension')), f = num(rd('Driver frequency')), L = num(rd('Length L'));
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "T = m g, and the readouts echo the controls", fn: `(() => { ${pre}
       if (!(m > 0)) return 'mass ' + mTxt;
@@ -59,3 +59,18 @@ module.exports = {
       click('#plotSeg [data-plot=Tn]'); })()` }
   ]
 };
+
+/* Linear Density and Wave Power has two views (merged 2026-12-29). The checks above are the At the pulley view's; the Into an
+   absorber view keeps its own known values in string-density/power.cjs, written for the page it came from (Energy and Power of a
+   Wave). Here its element ids get the view's prefix (wp-), each check passes while its view is not on show, and each step opens its
+   view first and the first view again after. */
+const view = (scene, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id).replace(/\$\('pulse'\)/g, "$('" + pfx + "pulse')");   /* 'pulse' is also a setup id */
+  const shown = `if (!window.__strings || window.__strings.scene !== '${scene}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${scene} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${scene} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.__strings.setScene('${scene}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__strings.setScene('pulley'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const PW = view('power', 'wp-', ['out', 'presets', 'strings', 'absorber', 'sF', 'sA', 'sL', 'play'], require('./string-density/power.cjs'));
+module.exports = { checks: [...own.checks, ...PW.checks], steps: [...own.steps, ...PW.steps] };

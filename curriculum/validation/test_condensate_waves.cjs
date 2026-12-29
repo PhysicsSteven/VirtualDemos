@@ -5,7 +5,7 @@
 // the exact free particle result, and the vortex finder (winding, sign, position within a grid cell).
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('condensate-waves', 'HBAR,M_RB87,A_RB87,oscLength,couplingG,tfMu,tfRadius,healing,fftPrep,fft,makeGrid,potential,step,normalize,norm,moments,energy,seed,imprint,findVortices,fringePeriod,absorber,stableDt');
+const c = core('bose-einstein', 'HBAR,M_RB87,A_RB87,oscLength,couplingG,tfMu,tfRadius,healing,fftPrep,fft,makeGrid,potential,step,normalize,norm,moments,energy,seed,imprint,findVortices,fringePeriod,absorber,stableDt');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
