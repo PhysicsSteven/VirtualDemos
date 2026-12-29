@@ -6,7 +6,7 @@
 const pre = `const X = window.__ss; if (!X || !X.S.D) return true; const S = X.S, D = S.D, mo = X.cur(), $ = (id) => document.getElementById(id);
   const near = (a, b, t) => Math.abs(a - b) <= t * Math.abs(b);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "state is finite and in range: scrub index, zoom, speed", fn: `(() => { ${pre}
       if (!mo) return 'no current moment, idx ' + S.idx;
@@ -54,3 +54,17 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Star Slice has two views since 2026-12-29: its life (above) and Before it shines (Star Birth's cloud and ignition, folded in),
+   whose known values are in star-slice/birth.cjs, written for the page they came from. Here its element ids get the view's prefix
+   (sb-), each check passes while its view is not on show, and each step opens its view first and the life view again after. */
+const view = (scene, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id);
+  const shown = `if (!window.VDScene || window.VDScene.scene !== '${scene}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${scene} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${scene} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.VDScene.set('${scene}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.VDScene.set('life'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const SB = view('birth', 'sb-', ['out', 'play', 'presets', 'modeSeg'], require('./star-slice/birth.cjs'));
+module.exports = { checks: [...own.checks, ...SB.checks], steps: [...own.steps, ...SB.steps] };

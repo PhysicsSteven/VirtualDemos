@@ -113,7 +113,6 @@
       "measurement-uncertainty",
       "standing-waves",
       "string-density",
-      "wave-power",
       "ripple-tank",
       "huygens"
      ]
@@ -289,7 +288,7 @@
       "blackbody",
       "quantum-coin",
       "millikan",
-      "condensate-waves"
+      "bose-einstein"
      ]
     },
     {
@@ -307,8 +306,7 @@
       "solids",
       "superconductors",
       "superfluid-helium",
-      "bose-einstein",
-      "condensate-waves"
+      "bose-einstein"
      ]
     },
     {
@@ -384,7 +382,6 @@
       "spectral-classes",
       "hr-diagram",
       "between-the-stars",
-      "star-birth",
       "star-slice",
       "white-dwarf-cooling",
       "neutron-stars",

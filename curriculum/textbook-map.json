@@ -2161,7 +2161,7 @@
             "spectral-classes",
             "hr-diagram",
             "between-the-stars",
-            "star-birth",
+            "star-slice",
             "white-dwarf-cooling",
             "neutron-stars"
           ]
@@ -5603,7 +5603,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "wave-power"
+        "string-density"
       ],
       "note": "Energy and Power of a Wave (2026-10-23, Claude): P = ½ μ A² ω² v measured on a string ending in a matched absorber.",
       "unit": "waves"
@@ -6729,7 +6729,7 @@
       "demos": [
         "electron-diffraction",
         "double-slit",
-        "condensate-waves"
+        "bose-einstein"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Electron diffraction: λ = h/p from ring radii at several voltages. Double Slit: electrons and buckyballs make fringes with λ = h/p (worksheet wave-particle-duality). (OpenStax recheck 2026-10-24, Claude)",
       "unit": "photons-matter-waves"
@@ -6834,7 +6834,7 @@
       "status": "usable",
       "demos": [
         "quantum-waves",
-        "condensate-waves"
+        "bose-einstein"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Quantum waves: oscillator eigenstates.",
       "unit": "quantum-mechanics"
@@ -9324,6 +9324,16 @@
           "vol": 2,
           "sec": "2.4",
           "title": "Distribution of Molecular Speeds"
+        },
+        {
+          "vol": 3,
+          "sec": "6.5",
+          "title": "De Broglie’s Matter Waves"
+        },
+        {
+          "vol": 3,
+          "sec": "7.5",
+          "title": "The Quantum Harmonic Oscillator"
         }
       ],
       "role": "demo",
@@ -11139,9 +11149,12 @@
       "role": "demo",
       "beyond_book": false,
       "status": "beta",
-      "note": "Outside the two syllabi; no new lab/manual work in this pass. Volume 3 sections mapped 2026-10-24.",
+      "note": "Outside the two syllabi; no new lab/manual work in this pass. Volume 3 sections mapped 2026-10-24. 2026-12-29: Star Birth folded in as the Before it shines view (?scene=birth: Cold and dense and Ignition, worksheet star-formation Parts 1 and 3); its disk stage is Building a Solar System's Collapse stage (Part 2).",
       "title": "Star Slice",
       "url": "demos/star-slice.html",
+      "handouts": [
+        "star-formation"
+      ],
       "todo": [
         "Keyboard access and Reduce motion for the 2026-12-28 changes (steady view, life of each star)",
         "Screen reader labels (`tools/srcheck.cjs`) and canvas label contrast in all four looks for the 2026-12-28 changes (steady view, life of each star)",
@@ -11220,36 +11233,12 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-11-08 (Claude, at Steve's request after a Veritasium video on Bose–Einstein condensation). An ideal Bose gas of N atoms in a two dimensional box: exact Bose–Einstein occupations of the box levels (chemical potential solved for N), thermal atoms drawn as minimum uncertainty packets of the thermal de Broglie wavelength that overlap and drop into the shared ground state as the gas cools; energy ladder, thermometer, phase as color, the velocity distribution picture of 1995, and the condensate fraction curve. Atoms: Rb 87, Na 23, Li 7, H, He 4 (AME2020 masses). 2026-11-09: a Harmonic trap container (round 2D trap, exact occupations of the levels ħω(nx + ny + 1), T_c = ħω√(6N)/π for many atoms, atoms swinging at their level's amplitude, the trap velocity picture). 2026-11-15: worksheet bose-einstein-condensation (thermal wavelength, what sets the touch, condensate fraction in a trap; Readings and Export added).",
+      "note": "New 2026-11-08 (Claude, at Steve's request after a Veritasium video on Bose–Einstein condensation). An ideal Bose gas of N atoms in a two dimensional box: exact Bose–Einstein occupations of the box levels (chemical potential solved for N), thermal atoms drawn as minimum uncertainty packets of the thermal de Broglie wavelength that overlap and drop into the shared ground state as the gas cools; energy ladder, thermometer, phase as color, the velocity distribution picture of 1995, and the condensate fraction curve. Atoms: Rb 87, Na 23, Li 7, H, He 4 (AME2020 masses). 2026-11-09: a Harmonic trap container (round 2D trap, exact occupations of the levels ħω(nx + ny + 1), T_c = ħω√(6N)/π for many atoms, atoms swinging at their level's amplitude, the trap velocity picture). 2026-11-15: worksheet bose-einstein-condensation (thermal wavelength, what sets the touch, condensate fraction in a trap; Readings and Export added). 2026-12-29 (Steve: one demo with everything relevant beats two for similar things): Condensates: Interference and Vortices (new 2026-11-09: the two dimensional Gross–Pitaevskii equation for rubidium 87 in a pancake trap, split step Fourier; two condensates interfering in free flight, Andrews 1997, and colliding in the trap; a vortex precessing; a vortex and antivortex pair; a stirred condensate forming a vortex lattice, damped GPE; breathing at exactly 2ω and sloshing at ω) became this demo's second view, The condensate as a wave (?scene=waves, ids cw-); condensate-waves.html forwards.",
       "title": "Bose–Einstein Condensation",
       "url": "demos/bose-einstein.html",
       "handouts": [
         "bose-einstein-condensation"
       ]
-    },
-    {
-      "demo": "condensate-waves",
-      "course": [
-        "modern"
-      ],
-      "sections": [
-        {
-          "vol": 3,
-          "sec": "6.5",
-          "title": "De Broglie’s Matter Waves"
-        },
-        {
-          "vol": 3,
-          "sec": "7.5",
-          "title": "The Quantum Harmonic Oscillator"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-11-09 (Claude, at Steve's request: the quantum follow ups to Bose–Einstein Condensation). The two dimensional Gross–Pitaevskii equation for rubidium 87 in a pancake trap, split step Fourier: two condensates interfering in free flight (Andrews 1997) and colliding in the trap, a single vortex precessing, a vortex and antivortex pair, a stirred condensate forming a vortex lattice (damped GPE), breathing at exactly 2ω and sloshing at ω. No worksheet.",
-      "title": "Condensates: Interference and Vortices",
-      "url": "demos/condensate-waves.html"
     },
     {
       "demo": "stress-strain",
@@ -11282,13 +11271,19 @@
     {
       "demo": "string-density",
       "course": [
-        "physics-2"
+        "physics-2",
+        "acoustics"
       ],
       "sections": [
         {
           "vol": 1,
           "sec": "16.3",
           "title": "Wave Speed on a Stretched String"
+        },
+        {
+          "vol": 1,
+          "sec": "16.4",
+          "title": "Energy and Power of a Wave"
         },
         {
           "vol": 1,
@@ -11299,11 +11294,12 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT).",
-      "title": "Linear Density of a String",
+      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT). MERGED 2026-12-29 with Energy and Power of a Wave (Acoustics module, 2026-10-23: the same apparatus with a dashpot absorber and a power meter; P against A, f and T), now the \"Into an absorber\" view (?scene=power, ids wp-); wave-power.html forwards there.",
+      "title": "Linear Density and Wave Power",
       "url": "demos/string-density.html",
       "handouts": [
-        "string-density"
+        "string-density",
+        "wave-power"
       ]
     },
     {
@@ -11836,28 +11832,6 @@
       "note": "New 2026-10-31 (Claude, Steve asked after a video of beads sorting in a rotating drum and a sand picture): a soft contact model of grains with Coulomb friction, rolling resistance and liquid drag in five apparatus (rotating drum, shaken box, shear box, landslide, sand picture in glycerol). Sand kinds set by the student: number, diameter, size spread, color, friction, shape, material. No worksheet (Steve: just a demo). Tests in test_granular_flow.cjs.",
       "title": "Granular Flow: Sorting and Landslides",
       "url": "demos/granular-flow.html"
-    },
-    {
-      "demo": "wave-power",
-      "course": [
-        "acoustics"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "16.4",
-          "title": "Energy and Power of a Wave"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "Acoustics module (2026-10-23): the Linear Density of a String apparatus with a dashpot absorber and a power meter; P against A, f and T.",
-      "title": "Energy and Power of a Wave",
-      "url": "demos/wave-power.html",
-      "handouts": [
-        "wave-power"
-      ]
     },
     {
       "demo": "white-dwarf-cooling",
@@ -12487,22 +12461,6 @@
       "url": "demos/spectral-classes.html",
       "handouts": [
         "stellar-temperature"
-      ]
-    },
-    {
-      "demo": "star-birth",
-      "course": [
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, stars unit (OpenStax Astronomy 2e ch. 21). New 2026-11-17 (Claude, group B). Stages: Cold and dense (Jeans mass, virial cloud collapse and fragments), Protostar and disk (spin up, disk edge where spin equals orbit, jets, Wien glow of the cocoon), Ignition (n = 3/2 polytrope core temperature with electron degeneracy; brown dwarf limit 0.078 solar masses at 3 MK). Notes star-birth; worksheet star-formation (2026-11-17).",
-      "title": "Star Birth",
-      "url": "demos/star-birth.html",
-      "handouts": [
-        "star-formation"
       ]
     },
     {

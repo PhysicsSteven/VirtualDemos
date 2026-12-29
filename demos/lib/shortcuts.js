@@ -38,9 +38,6 @@ window.VD_SHORTCUTS = {
   "neutron-stars": [
     ["← → ↑ ↓", "Turn the view of the star", "on the picture"]
   ],
-  "star-birth": [
-    ["← → ↑ ↓", "Turn the view of the cloud", "on the picture"]
-  ],
   "comets": [
     ["+ −", "Zoom in or out", "on the picture"],
     ["← → ↑ ↓", "Turn the view of Earth's orbit and the dust stream", "on the picture (Meteor showers)"]
@@ -73,7 +70,6 @@ window.VD_SHORTCUTS = {
     ["G", "Switch the source between a galaxy and a disk (Lensing)", "on the picture"]
   ],
   "bose-einstein": [],
-  "condensate-waves": [],
   "rhythm-pitch": [
     ["↑ ↓ ← →", "Change the axle speed by a semitone (Shift for an octave)", "on the picture"],
     ["Page Up Page Down", "Double or halve the axle speed", "on the picture"]
@@ -876,7 +872,8 @@ window.VD_SHORTCUTS = {
     ["[ ]", "Step to the earlier or later moment", "on the 3D star"],
     ["Esc 0", "Reset the 3D view", "on the 3D star"],
     ["← → ↑ ↓", "Move the probe one zone along the star (Shift: ten zones)", "on the composition graph or the temperature and density graph"],
-    ["Home End", "Move the probe to the center or the surface", "on the composition graph or the temperature and density graph"]
+    ["Home End", "Move the probe to the center or the surface", "on the composition graph or the temperature and density graph"],
+    ["← → ↑ ↓", "Turn the view of the cloud", "on the picture (Before it shines)"]
   ],
   "states-of-matter": [
     ["← → ↑ ↓", "Move the dot on the phase diagram (Shift: larger steps)", "on the picture (Phase diagram view)"]
@@ -886,7 +883,8 @@ window.VD_SHORTCUTS = {
   ],
   "string-density": [
     ["← →", "Raise or lower the driver frequency by 0.1 Hz (Shift: 1 Hz)", "on the picture"],
-    ["↑ ↓", "Add a 1 g mass or take off the last mass", "on the picture"]
+    ["↑ ↓", "Add a 1 g mass or take off the last mass", "on the picture (At the pulley view)"],
+    ["↑ ↓", "Raise or lower the vibrator amplitude by 0.05 mm", "on the picture (Into an absorber view)"]
   ],
   "sun-surface": [
     ["← →", "Move the date a month in Cycle (Shift for a year)", "on the picture"]
@@ -953,10 +951,6 @@ window.VD_SHORTCUTS = {
   ],
   "viscometer": [
     ["↑ ↓", "Open or close the outlet valve by 1 percent (Shift: 10 percent)", "on the picture (Pipe experiment)"]
-  ],
-  "wave-power": [
-    ["← →", "Lower or raise the driver frequency by 0.1 Hz (Shift: 1 Hz)", "on the picture"],
-    ["↑ ↓", "Raise or lower the vibrator amplitude by 0.05 mm", "on the picture"]
   ],
   "white-dwarf-cooling": [
     ["← →", "Make the star younger or older (Shift: five times as much)", "on the picture"],

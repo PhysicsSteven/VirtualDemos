@@ -13,7 +13,7 @@ time: 25 to 40 minutes
 
 ## Before class
 
-Students need the traveling wave y = A sin(kx − ωt), ω = 2πf and v = √(T/μ) (OpenStax §16.3). The **Linear Density of a String** demo uses the same apparatus with a fixed end; this one replaces the fixed end with an absorber. **Blind** hides μ, v, λ, the predicted power and the energy per meter; the **Unknown string** hides μ for good (choosing another string shows it in the status line).
+Students need the traveling wave y = A sin(kx − ωt), ω = 2πf and v = √(T/μ) (OpenStax §16.3). This is the **Into an absorber: traveling waves** view of the Linear Density and Wave Power demo; its other view, **At the pulley: standing waves**, is the same apparatus with the far end fixed (its own notes: [Linear Density of a String](string-density.html)). The string, its length, the masses and the frequency carry over when you switch, so a class can find an unknown string's μ from its resonances, switch to the absorber and predict the power before reading the meter. **Blind** hides μ, v, λ, the predicted power and the energy per meter; the **Unknown string** hides μ for good (choosing another string shows it in the status line).
 
 ## Running it in class
 

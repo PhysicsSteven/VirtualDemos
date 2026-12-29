@@ -245,8 +245,11 @@
     {
      "demo": "star-slice",
      "title": "Star Slice",
-     "desc": "Cut a real MESA star model in half and zoom from the envelope to the core: composition, convection zones, burning shells, and a white dwarf crystallizing from the center out.",
+     "desc": "Follow a star from the cloud it forms in to the gas it gives back. Squeeze a cold cloud past its Jeans mass, shrink a protostar until its core is hot enough to fuse hydrogen (or find it too light and left a brown dwarf), then cut real MESA star models in half and watch them live and die.",
      "tags": [
+      "Jeans mass",
+      "protostar",
+      "brown dwarf",
       "stellar interiors",
       "convection",
       "shell burning",
@@ -274,17 +277,6 @@
       "reddening",
       "emission nebula",
       "21 cm line"
-     ]
-    },
-    {
-     "demo": "star-birth",
-     "title": "Star Birth",
-     "desc": "Squeeze a cold cloud past its Jeans mass and watch it fall in and break into pieces. Spin a collapsing core up into a disk with jets, then shrink a protostar until its core is hot enough to fuse hydrogen, or find it too light, below 0.08 solar masses, and left a brown dwarf.",
-     "tags": [
-      "Jeans mass",
-      "protostar",
-      "protoplanetary disk",
-      "brown dwarf"
      ]
     },
     {
@@ -1397,27 +1389,18 @@
     {
      "demo": "bose-einstein",
      "title": "Bose–Einstein Condensation",
-     "desc": "Cool a gas of atoms in a box or a harmonic trap from 1 µK toward absolute zero: each atom's wave packet grows to the thermal de Broglie wavelength, the packets overlap, and the atoms pile into one shared ground state. Exact Bose–Einstein occupations of the box levels, an energy ladder, the phase of the wavefunction as color, the velocity picture of 1995 and the condensate fraction curve.",
+     "desc": "Cool a gas of atoms in a box or a harmonic trap from 1 µK toward absolute zero: each atom's wave packet grows to the thermal de Broglie wavelength, the packets overlap, and the atoms pile into one shared ground state. Exact Bose–Einstein occupations of the box levels, an energy ladder, the phase of the wavefunction as color, the velocity picture of 1995 and the condensate fraction curve. A second view treats the condensate as the one wave it is (the Gross–Pitaevskii equation for rubidium in a flat trap): release two and they interfere in stripes, stir one and it fills with quantized vortices that settle into a lattice, and squeeze or shift the trap to see it breathe at exactly 2ω and slosh at ω.",
      "tags": [
       "Bose–Einstein condensate",
       "thermal de Broglie wavelength",
       "quantum statistics",
       "chemical potential",
       "ground state",
-      "ultracold atoms"
-     ]
-    },
-    {
-     "demo": "condensate-waves",
-     "title": "Condensates: Interference and Vortices",
-     "desc": "A Bose–Einstein condensate is one wave for thousands of atoms: release two and they interfere in stripes, stir one and it fills with quantized vortices that settle into a lattice, and squeeze or shift the trap to see it breathe at exactly 2ω and slosh at ω. The Gross–Pitaevskii equation for rubidium atoms in a flat trap.",
-     "tags": [
-      "Bose–Einstein condensate",
+      "ultracold atoms",
       "matter wave interference",
       "quantized vortex",
       "superfluid",
-      "Gross–Pitaevskii equation",
-      "ultracold atoms"
+      "Gross–Pitaevskii equation"
      ]
     },
     {
@@ -1691,13 +1674,17 @@
     },
     {
      "demo": "string-density",
-     "title": "Linear Density of a String",
-     "desc": "Hang masses on a string driven by a vibrator, or sweep the driving frequency with a fixed mass, find the resonances and count the loops, then get the string's mass per meter from the slope of f against n or T against 1/n².",
+     "title": "Linear Density and Wave Power",
+     "desc": "One string from a vibrator over a pulley to a hanging mass, with two far ends. At the pulley the waves reflect: find the resonances, count the loops and get the string's mass per meter from f against n or T against 1/n². Into an absorber the waves travel: read the power meter as you change the amplitude, the frequency and the tension.",
      "tags": [
       "linear density",
       "T = mg",
       "standing waves",
-      "resonance"
+      "resonance",
+      "wave power",
+      "P ∝ A²f²",
+      "impedance",
+      "absorber"
      ]
     },
     {
@@ -1803,17 +1790,6 @@
       "resonance",
       "nodal lines",
       "sound"
-     ]
-    },
-    {
-     "demo": "wave-power",
-     "title": "Energy and Power of a Wave",
-     "desc": "Send waves along a string into an absorber and read the power meter as you change the amplitude, the frequency and the tension, then find how the power a wave carries depends on each.",
-     "tags": [
-      "wave power",
-      "P ∝ A²f²",
-      "impedance",
-      "absorber"
      ]
     },
     {
