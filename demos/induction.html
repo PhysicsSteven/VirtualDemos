@@ -1491,7 +1491,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.fillStyle = T.neg; ctx.beginPath(); ctx.arc(kx + 4 * p, ky + 39 * p, 3 * p, 0, 7); ctx.fill();
     VG.label(ctx, `electrons, 1 dot = ${f(QDOT / NC, 2)} nC, slowed`, kx + 12 * p, ky + 39 * p, { s: 9 * p, c: T.muted });
     /* with no rod on the stage there is no rod to drag: point to the rod buttons instead (student view, 2026-11-15) */
-    if (W > 760 && (S.step <= 0 && !S.drag)) backed(S.rod ? 'Drag the rod, either sphere, or the ground wand' : 'Pick a rod (Glass + or Rubber −), or drag a sphere or the wand', (330 * p + kx) / 2, 26 * p, { a: 'center', s: 10.5 * p, c: T.muted });
+    if (W > 760 && (S.step <= 0 && !S.drag)) backed(S.rod ? 'Drag the rod, either sphere, or the ground wand' : 'Pick a rod (Glass + or Rubber −), or drag a sphere or the wand', (330 * p + kx) / 2, 62 * p, { a: 'center', s: 10.5 * p, c: T.muted });   /* graphics pass 2026-12-29 (GPT VF0-VF9: below the floating buttons, which hid it) */
     S.view = v; S.paths = paths; S.wandAt = { tip: wp.tip, dir: wp.dir };
   }
 
