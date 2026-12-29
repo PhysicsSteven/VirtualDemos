@@ -932,8 +932,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         ctx.fillStyle = T.kin; ctx.globalAlpha = 0.35; ctx.fillRect(pxp - bw / 2, ey, bw, yU - ey); ctx.globalAlpha = 1;
         ctx.strokeStyle = T.kin; ctx.lineWidth = 1.6 * ps; ctx.strokeRect(pxp - bw / 2, ey, bw, yU - ey);
       }
-      ctx.fillStyle = T.ink; ctx.strokeStyle = T.canvas; ctx.lineWidth = 1.4 * ps;
-      ctx.beginPath(); ctx.arc(pxp, yU, 3 * ps, 0, 2 * Math.PI); ctx.fill();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: tie the body to its plotted point): the point in the body's own color, larger, ringed */
+      ctx.fillStyle = T.pos; ctx.strokeStyle = T.ink; ctx.lineWidth = 1.6 * ps;
+      ctx.beginPath(); ctx.arc(pxp, yU, 6 * ps, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
     }
     // ball on a track (illustration)
     if (S.view === 'track' && inViewP) {
