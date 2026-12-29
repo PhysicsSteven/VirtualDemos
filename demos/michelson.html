@@ -414,7 +414,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       c.beginPath(); c.moveTo(X(-232), Y(0)); c.lineTo(X(m1x), Y(0)); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(m2y)); c.stroke(); c.setLineDash([]); }
     c.restore();
     /* graphics pass 2026-12-29 (GPT VF0-VF9: the two directions in each overlapping beam): short arrows, out and back in each arm, down toward the screen */
-    { const arr = (x1, y1, x2, y2) => { const ax = X(x1), ay = Y(y1), bx = X(x2), by = Y(y2), an = Math.atan2(by - ay, bx - ax), hl = 6 * p;
+    if (k > 0.75) { const arr = (x1, y1, x2, y2) => { const ax = X(x1), ay = Y(y1), bx = X(x2), by = Y(y2), an = Math.atan2(by - ay, bx - ax), hl = 6 * p;
         for (const [col, lw] of [['rgba(20,14,10,0.9)', 4.5], ['#fff6ee', 2]]) { c.strokeStyle = col; c.lineWidth = lw * p; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by);
           c.moveTo(bx - hl * Math.cos(an - 0.55), by - hl * Math.sin(an - 0.55)); c.lineTo(bx, by); c.lineTo(bx - hl * Math.cos(an + 0.55), by - hl * Math.sin(an + 0.55)); c.stroke(); } };
       c.save();
