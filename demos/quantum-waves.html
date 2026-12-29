@@ -976,6 +976,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   let sim = null, view = [-25, 25], Vf = () => 0, eig = { vals: [], vecs: [] }, ytop = 1;
   let t = 0, absL = 0, absR = 0, prepared = null, measured = false, speedBase = 10, acc = 0;
   let running = false, psiScale = 1, psiBase = 1, kScale = 1, kView = 5;
+  let eRef = 0;   /* ⟨E⟩ at launch, for the phase colors of a packet in a well (phaseTurn below) */
   let hist = null, histT = -1, copies = 0, ticks = [], lastObs = null, kData = null, Tavg = null, Tpw = null, resE = null;
   const layers = { re: false, im: false, k: false, band: true };
 
@@ -1041,7 +1042,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function afterPrepare() {
     t = 0; absL = 0; absR = 0; measured = false; acc = 0; touched = false; rtPlot = null;
     prepared = { re: Float64Array.from(sim.re), im: Float64Array.from(sim.im) };
-    lastObs = observe(sim, split());
+    lastObs = observe(sim, split()); eRef = lastObs && lastObs.norm ? lastObs.E : 0;
     let mx = 0; for (let i = 0; i < sim.N; i++) mx = Math.max(mx, sim.re[i] * sim.re[i] + sim.im[i] * sim.im[i]);
     psiBase = psiScale = 1.2 * mx;   // equal to the relaxation target, so a fresh packet does not rescale
     clearHist();
@@ -1168,6 +1169,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   let nsPerPt = 12;
   /* has the packet reached the step or barrier yet? R and T mean nothing before it has */
   let touched = false, rtPlot = null;   /* R and T for labels on the wave picture, set once the packet has split */
+  /* A packet launched in a well: every color turns together at ⟨E⟩/h, and at 4× that strobes red (motion check 2026-12-29; Steve
+     said soften it). The flat picture colors such a packet by its phase measured against e^(−i⟨E⟩t/ħ), so the colors change only
+     where the parts of the packet differ in phase. Re ψ, Im ψ, the 3D view, chosen levels and scattering keep the plain phase. */
+  const phaseRel = () => S.mode !== 'levels' && cfg().kind !== 'scatter' && !!eRef, phaseTurn = () => (phaseRel() ? eRef * t / HBAR : 0);
   function nearZone() { let near = 0; const zone = zoneFor(); for (let i = 0; i < sim.N; i++) if (sim.x[i] > zone[0] && sim.x[i] < zone[1]) near += sim.re[i] * sim.re[i] + sim.im[i] * sim.im[i]; return near * sim.dx; }
   function normSides() {
     let n = 0, wl = 0, wr = 0; const re = sim.re, im = sim.im, W = sim.W, x = sim.x, xs = split();
@@ -1595,7 +1600,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     // phase colored fill through a horizontal gradient
     const grad = ctx.createLinearGradient(L, 0, R, 0);
     const stp = Math.max(1, Math.round(cols / 400));
-    for (let c = 0; c <= cols; c += stp) grad.addColorStop(c / cols, hueOf(pr[c], pi[c]));
+    { const ph = phaseTurn(), cs = Math.cos(ph), sn = Math.sin(ph);
+      for (let c = 0; c <= cols; c += stp) grad.addColorStop(c / cols, hueOf(pr[c] * cs - pi[c] * sn, pr[c] * sn + pi[c] * cs)); }
     ctx.fillStyle = grad;
     ctx.beginPath();
     if (!amp) {
@@ -1677,6 +1683,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     { const sg = document.querySelector('.wctl'), sr = sg && sg.getBoundingClientRect(), cr = ctx.canvas.getBoundingClientRect();   /* not under the 3D | Flat switch (a phone) */
       if (sr && sr.width && cx - r - 16 * ps - ctx.measureText('phase of ψ').width < sr.right - cr.left + 6 * ps && cy < sr.bottom - cr.top + 4 * ps) return; }
     ctx.fillText('phase of ψ', cx - r - 16 * ps, cy);
+    if (phaseRel() && !use3()) { ctx.font = `${9.5 * ps}px ${T.mono}`; ctx.fillStyle = T.muted; ctx.textAlign = 'right'; ctx.fillText('against e^(−i⟨E⟩t/ħ)', cx + r + 12 * ps, cy + r + 10 * ps); }
   }
 
   // ---------- momentum pane ----------
