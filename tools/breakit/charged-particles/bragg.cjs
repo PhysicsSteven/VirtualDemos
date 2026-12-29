@@ -1,4 +1,4 @@
-/* Known values for the break-it test (tools/breakit.cjs), bragg-peak. Hook: window.vdDemo (S, V, photonPDD, sobpFacts, pristineFacts, W3).
+/* Known values for the break-it test (tools/breakit.cjs), bragg-peak (now The Bragg peak in therapy in charged-particles, which adds the prefix bp- to its ids). Hook: window.vdDemo (S, V, photonPDD, sobpFacts, pristineFacts, W3).
    One energy: the dose curve peaks at exactly 1 (100 % of the peak), R20 > R80 > peak depth, the range readout is the shared core's CSDA
    range, and the detector readout is the curve read at the detector. The 6 MV photon fit passes through the five cited points
    (surface 50.7, d_max 100, d80 6.6 cm, D10 66.8, d50 15.2 cm). Spread out peak: every weight is >= 0 and the mean dose over the target is

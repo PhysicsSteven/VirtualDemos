@@ -927,9 +927,9 @@
   const MED_CP = ['mp-charged-particles', 'mp-charged-particles-bragg'];
   ENABLED.push(...MED_CP);
   Object.assign(FROM_DEMO, {
-    'mp-charged-particles': { demo: 'Charged Particles in Matter', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp', null, null] },
+    'mp-charged-particles': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp', null, null] },
     /* The Bragg Peak and Slabs (split 2026-11-16): graph readings fill the first table, beam readings the second */
-    'mp-charged-particles-bragg': { demo: 'Charged Particles in Matter', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp'],
+    'mp-charged-particles-bragg': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.particle} in ${r.material}`, 'E_MeV', 'S_MeV_cm2_g', 'R_g_cm2', 'rsp'],
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'beam'),
         cols: ['row', (r) => `${r.particle} ${r.E_MeV} MeV` + (r.slab && r.slab !== 'none' ? `, ${r.slab_cm} cm ${r.slab}` : '') + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : '')
           + (r.straggling === 'off' ? ', no straggling' : '') + (r.nuclear === 'off' ? ', no nuclear reactions' : ''), 'depth_cm', 'dose_pct', 'E_mean_MeV'] }] },
@@ -937,7 +937,7 @@
   /* The Bragg Peak: each view's readings fill their own table (one energy, spread out peak, protons and photons). */
   MED_CP.push('mp-bragg-peak'); ENABLED.push('mp-bragg-peak');
   Object.assign(FROM_DEMO, {
-    'mp-bragg-peak': { demo: 'The Bragg Peak', cols: ['row', (r) => `${r.E_MeV} MeV in ${r.medium}` + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : ''), 'depth_cm', 'dose_pct'],
+    'mp-bragg-peak': { demo: 'Charged Particles and the Bragg Peak', cols: ['row', (r) => `${r.E_MeV} MeV in ${r.medium}` + (r.spread_pct && +r.spread_pct ? `, spread ${r.spread_pct} %` : ''), 'depth_cm', 'dose_pct'],
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'spread out peak'),
         cols: ['row', (r) => `${r.from_cm} to ${r.to_cm} cm in ${r.medium}, ${r.layers} layers ${r.step_cm} cm apart`, 'weights', 'depth_cm', 'dose_pct'] },
       { table: 2, when: (rows) => rows.length > 0 && rows.every((r) => r.view === 'protons and photons'),
