@@ -96,8 +96,6 @@ No hazards in the virtual lab.
 | Edge turned by $$\theta_1$$ (°) | Angle of a crest past the edge (°) | $$\theta_2$$ (°) | $$\sin\theta_1$$ | $$\sin\theta_2$$ |
 |---|---|---|---|---|
 | | | | | |
-| | | | | |
-| | | | | |
 
 ### Quiet lines of two slits
 
