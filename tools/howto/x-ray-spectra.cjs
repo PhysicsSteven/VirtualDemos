@@ -1,7 +1,7 @@
 // How this works: Shells, the Periodic Table and X Rays, worksheet "X-Ray Spectra and Moseley's Law". The first reading: Copper
 // tube, 30 kV, Blind on, the voltage lowered to 10 kV, the cursor set at the shortest wavelength, recorded. Expected (Duane–Hunt):
 // λ_min = hc/eV = 1239.84198 eV·nm / 10 kV = 123.98 pm on the 0.01 pm cursor (key row 1: 123.98 pm, 10.0003 keV).
-require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Shells, the Periodic Table and X Rays', query: '?setup=copper' }, async (r) => {
+require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Atoms, X Rays and Photons in Matter', query: '?setup=copper' }, async (r) => {
   const { state, p, W } = r;
   const pageTo = async (y, s = 0.6) => { const y0 = await p.evaluate(() => scrollY), n = Math.round(s * r.FPS);
     for (let i = 1; i <= n; i++) { const u = i / n, e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2; await p.evaluate((v) => scrollTo(0, v), y0 + (y - y0) * e); await r.tick(); } };

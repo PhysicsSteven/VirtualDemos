@@ -627,9 +627,6 @@ window.VD_SHORTCUTS = {
     ["Page Up Page Down", "Raise or lower the light power", "on the picture"],
     ["R", "Flip the reversing switch", "on the picture"]
   ],
-  "photon-interactions": [
-    ["← →", "Lower or raise the photon energy (Shift for bigger steps)", "on the picture"]
-  ],
   "planet-temperatures": [
     ["← → ↑ ↓", "Move the planet closer to or farther from the star (Shift for bigger steps)", "on the star system picture"],
     ["← →", "Move closer to or farther from the Galactic center (Shift for bigger steps)", "on the galaxy picture"],
@@ -772,7 +769,8 @@ window.VD_SHORTCUTS = {
     ["→ ←", "Add or remove a neutron", "on the picture (Build an atom view)"],
     ["+ −", "Add or remove an electron", "on the picture (Build an atom view)"],
     ["← → ↑ ↓", "Step the atomic number Z down or up", "on the picture (Shells view)"],
-    ["← → ↑ ↓", "Move the cursor along the spectrum (Shift: larger steps)", "on the spectrum graph (X-ray tube view)"]
+    ["← → ↑ ↓", "Move the cursor along the spectrum (Shift: larger steps)", "on the spectrum graph (X-ray tube view)"],
+    ["← →", "Lower or raise the photon energy (Shift for bigger steps)", "on the picture (Photons in matter)"]
   ],
   "solar-system-formation": [
     ["← →", "Move the probe in or out (Shift: larger steps)", "on the picture (2 Frost line stage)"]

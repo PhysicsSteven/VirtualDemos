@@ -1,9 +1,9 @@
 'use strict';
-// Photon Interactions in Matter: the XCOM sums against NIST SRD 126, Klein–Nishina, energy transfer and g, where each process wins,
+// Photon Interactions in Matter (the Photons in matter part of shells-and-x-rays.html since 2026-12-29): the XCOM sums against NIST SRD 126, Klein–Nishina, energy transfer and g, where each process wins,
 // the slab Monte Carlo against e^(−μt), and the X-ray tube half value layers against SpekPy's own.
 const assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { core, readLib } = require('./demo_source.cjs');
-const c = core('photon-interactions', 'MEC2,RE,NA,useData,elem,material,matCS,muRho,muTr,muEn,muSRD,kleinNishina,knSigmaExact,incohTransfer,crossing,evansLine,equivalentZ,mcSlab,tubeSpectrum,filtered,airKerma,hvl,meanEnergy,effectiveEnergy,perAtom,electronDensity');
+const c = core('shells-and-x-rays@matter', 'MEC2,RE,NA,useData,elem,material,matCS,muRho,muTr,muEn,muSRD,kleinNishina,knSigmaExact,incohTransfer,crossing,evansLine,equivalentZ,mcSlab,tubeSpectrum,filtered,airKerma,hvl,meanEnergy,effectiveEnergy,perAtom,electronDensity');
 const dctx = {}; vm.runInNewContext(readLib('photondata.js'), dctx, { timeout: 5000 }); const D = dctx.VDPHOTON; c.useData(D);
 
 let n = 0;

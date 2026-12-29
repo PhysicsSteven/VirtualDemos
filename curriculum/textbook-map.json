@@ -2494,7 +2494,7 @@
           "requirement": "required",
           "sections": [],
           "demos": [
-            "photon-interactions",
+            "shells-and-x-rays",
             "compton",
             "gamma-spectroscopy",
             "photoelectric"
@@ -2549,7 +2549,7 @@
           "demos": [
             "shielding-rooms",
             "nuclear-reactions",
-            "photon-interactions",
+            "shells-and-x-rays",
             "gamma-spectroscopy"
           ],
           "note": "Time, distance and shielding: dose rate from a point source, broad beam transmission and buildup in lead, concrete and water, and a barrier calculation for a PET uptake room with workload, occupancy and the NCRP design goals (Dose view of Nuclear Reactions).",
@@ -10736,13 +10736,15 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-24 (Claude). Shells: orbital boxes for any element (Pauli, Hund), measured NIST ground states against the n + l rule (20 exceptions up to Lr), electrons per shell against 2n², first ionization energies for Z = 1 to 103. X-ray tube: Kramers continuum with the Duane–Hunt cutoff, Kα₁, Kα₂ and Kβ₁ from the NIST X-Ray Transition Energies Database above the K edge, K/L/M level diagram, mystery target for Moseley's law. Two worksheets with keys from real runs in TeacherKeys.",
+      "note": "New 2026-10-24 (Claude). Shells: orbital boxes for any element (Pauli, Hund), measured NIST ground states against the n + l rule (20 exceptions up to Lr), electrons per shell against 2n², first ionization energies for Z = 1 to 103. X-ray tube: Kramers continuum with the Duane–Hunt cutoff, Kα₁, Kα₂ and Kβ₁ from the NIST X-Ray Transition Energies Database above the K edge, K/L/M level diagram, mystery target for Moseley's law. Two worksheets with keys from real runs in TeacherKeys. 2026-12-29: Photon Interactions in Matter merged in as the Photons in matter part (?scene=matter, ids pi-): New 2026-10-25 (Claude), Medical Physics plan gap 1. NIST XCOM cross sections for Z 1 to 92 and SRD 126 μ/ρ and μ_en/ρ for 15 tissues, dosimeters and shields (demos/lib/photondata.js); μ_tr from Klein–Nishina with the incoherent scattering function and K and L fluorescence; where each process wins against Z; a slab Monte Carlo for narrow against broad beam and the buildup factor; SpekPy tungsten spectra for HVL₁, HVL₂ and beam hardening. Worksheet mp-photon-interactions with a key from a real run in TeacherKeys.",
       "handouts": [
         "periodic-table",
         "x-ray-spectra",
-        "mp-x-ray-filtration"
+        "mp-x-ray-filtration",
+        "mp-photon-interactions",
+        "mp-photon-interactions-beams"
       ],
-      "title": "Shells, the Periodic Table and X-Rays",
+      "title": "Atoms, X-Rays and Photons in Matter",
       "url": "demos/shells-and-x-rays.html"
     },
     {
@@ -12061,23 +12063,6 @@
       "handouts": [
         "mp-kerma-equilibrium",
         "mp-proton-calibration"
-      ]
-    },
-    {
-      "demo": "photon-interactions",
-      "course": [
-        "medical-physics"
-      ],
-      "sections": [],
-      "role": "lab",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-10-25 (Claude), Medical Physics plan gap 1. NIST XCOM cross sections for Z 1 to 92 and SRD 126 μ/ρ and μ_en/ρ for 15 tissues, dosimeters and shields (demos/lib/photondata.js); μ_tr from Klein–Nishina with the incoherent scattering function and K and L fluorescence; where each process wins against Z; a slab Monte Carlo for narrow against broad beam and the buildup factor; SpekPy tungsten spectra for HVL₁, HVL₂ and beam hardening. Worksheet mp-photon-interactions with a key from a real run in TeacherKeys.",
-      "title": "Photon Interactions in Matter",
-      "url": "demos/photon-interactions.html",
-      "handouts": [
-        "mp-photon-interactions",
-        "mp-photon-interactions-beams"
       ]
     },
     {

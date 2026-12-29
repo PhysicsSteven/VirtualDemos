@@ -3,7 +3,7 @@
 // then 0.5 mm of aluminum sheets, recorded in the 3D view of the bench. Expected: the air kerma of the SpekPy spectrum behind
 // 0.5 mm more aluminum (XCOM μ/ρ, SRD 126 μ_en/ρ of air), relative to none: 0.8566 (key rows 1 and 2: 1.0000, 0.8566). As a
 // check, −ln(0.8566)/0.05 cm = 3.10 /cm, or μ/ρ = 1.15 cm²/g for aluminum (2.699 g/cm³): the NIST value near 30 keV, a soft beam.
-require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Shells, the Periodic Table and X Rays', query: '?view=3d' }, async (r) => {
+require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Atoms, X Rays and Photons in Matter', query: '?view=3d' }, async (r) => {
   const { state, p, W } = r;
   const pageTo = async (y, s = 0.6) => { const y0 = await p.evaluate(() => scrollY), n = Math.round(s * r.FPS);
     for (let i = 1; i <= n; i++) { const u = i / n, e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2; await p.evaluate((v) => scrollTo(0, v), y0 + (y - y0) * e); await r.tick(); } };

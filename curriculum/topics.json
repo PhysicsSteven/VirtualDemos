@@ -418,7 +418,7 @@
      "title": "Radiation in medicine",
      "blurb": "Photon and proton interactions, dose, radiobiology, shielding, therapy QA and CT.",
      "demos": [
-      "photon-interactions",
+      "shells-and-x-rays",
       "charged-particles",
       "dosimetry",
       "radiobiology",
@@ -427,7 +427,10 @@
       "ct-reconstruction",
       "shielding-rooms",
       "ultrasound"
-     ]
+     ],
+     "open": {
+      "shells-and-x-rays": "scene=matter"
+     }
     },
     {
      "id": "body-senses",

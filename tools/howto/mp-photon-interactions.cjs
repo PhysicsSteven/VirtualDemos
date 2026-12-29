@@ -2,7 +2,7 @@
 // Coefficients view, water, cm²/g, 10 keV, recorded. Expected (NIST XCOM and SRD 126 for liquid water at 10 keV): μ/ρ 5.329 cm²/g,
 // μ_en/ρ 4.944 cm²/g, photoelectric 4.944 cm²/g (key row 1: coh 0.2306, incoh 0.155, τ/ρ 4.944, κ/ρ 0, μ/ρ 5.33, μ_tr/ρ 4.948,
 // μ_en/ρ 4.944, g 0.000737).
-require('./lib.cjs')({ demo: 'photon-interactions', title: 'Photon Interactions in Matter', query: '?ws=mp-photon-interactions' }, async (r) => {
+require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Atoms, X-Rays and Photons in Matter', query: '?ws=mp-photon-interactions' }, async (r) => {
   const { state, p, W } = r;
   const E = () => p.evaluate(() => window.__pi.S.E);
   state.ptr = [640, 420]; await p.mouse.move(...state.ptr);

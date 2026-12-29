@@ -1,7 +1,7 @@
 // How this works: Shells, the Periodic Table and X Rays, worksheet "Shells and the Periodic Table". The first readings: Fill up to
 // neon, then hydrogen and helium picked in the table and recorded. Expected (NIST ionization energies): H 1s¹, 13.5984 eV,
 // Z_eff = n√(IE/13.5984 eV) = 1.000; He 1s², 24.5874 eV, Z_eff 1.345 (key rows 1 and 2).
-require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Shells, the Periodic Table and X Rays' }, async (r) => {
+require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Atoms, X Rays and Photons in Matter' }, async (r) => {
   const { state, p, W } = r;
   const pageTo = async (y, s = 0.6) => { const y0 = await p.evaluate(() => scrollY), n = Math.round(s * r.FPS);
     for (let i = 1; i <= n; i++) { const u = i / n, e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2; await p.evaluate((v) => scrollTo(0, v), y0 + (y - y0) * e); await r.tick(); } };

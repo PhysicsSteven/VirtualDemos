@@ -9,7 +9,7 @@ const pre = `const X = window.__sx; if (!X || !X.S) return true;
   const HC = 1239841.98, SUP = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
   const count = (txt) => txt.split(' ').reduce((s, t) => s + (t.slice(2) ? +[...t.slice(2)].map((c) => SUP[c]).join('') : 0), 0);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "shells: the configurations and the electrons per shell hold exactly Z electrons", fn: `(() => { ${pre}
       if (S.view !== 'shells') return true;
@@ -83,4 +83,18 @@ module.exports = {
       document.querySelector('#axisSeg [data-a]:not([aria-pressed=true])').click(); await pause(100);
     })()` },
   ],
+};
+
+/* Atoms, X-Rays and Photons in Matter has a second part, Photons in matter (merged from Photon Interactions in Matter 2026-12-29).
+   Its known values stay in shells-and-x-rays/matter.cjs, written for the page it came from: here its element ids get the part's prefix
+   (pi-), its setup buttons are looked for in its own Setups, each check passes while the part is not on show, and each step opens the
+   part first and leaves it on show, so the checks after it run in that part. */
+const ids = ["about", "beamBox", "blindTag", "chkEn", "chkParts", "chkTr", "coefBox", "dimSeg", "eBox", "hardBox", "hvlL", "hvlSeg", "labBlind", "matBox", "matNote", "msg3", "newSeed", "oAl", "oE", "oF2", "oKv", "oT", "oZ", "out", "pane", "plot", "presetHint", "presets", "prog", "run", "sAl", "sE", "sF2", "sKv", "sT", "sZ", "seedOut", "selF2", "selMat", "selN", "setupCard", "stage", "strip", "viewSeg", "yL", "ySeg", "zBox"];
+const PI = require('./shells-and-x-rays/matter.cjs');
+const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g');
+const fix = (s) => s.replace(re, (m, q, h, id) => q + h + 'pi-' + id).replace(/(['"])\[data-p/g, '$1#pi-presets [data-p');
+const shown = "if (window.__vdScene !== 'matter') return true;", go = (p) => `document.querySelector('#partSeg [data-part="${p}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...PI.checks.map((c) => ({ name: c.name + ' (Photons in matter)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...own.steps, ...(PI.steps || []).map((st) => ({ name: st.name + ' (Photons in matter)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('matter')) }))]
 };

@@ -532,9 +532,9 @@
     /* Reading | Line | Field B (T) | Seen | Cursor shift Δλ (pm) | Energy shift ΔE (μeV) */
     'zeeman-effect': { demo: 'Atoms in a Magnetic Field (Zeeman effect)', cols: ['row', 'line', 'B_T', (r) => `${r.look} the field`, 'cursor_pm', null] },
     /* Reading | Element | Z | Configuration | Outer shell n | Electrons in outer shell | Ionization energy IE (eV) | Z_eff */
-    'periodic-table': { demo: 'Shells, the Periodic Table and X-Rays (Shells)', cols: ['row', 'element', 'Z', 'configuration', 'outer_n', 'outer_electrons', 'IE_eV', null] },
+    'periodic-table': { demo: 'Atoms, X-Rays and Photons in Matter (Shells)', cols: ['row', 'element', 'Z', 'configuration', 'outer_n', 'outer_electrons', 'IE_eV', null] },
     /* Reading | Target | Z | Tube voltage V (kV) | Cursor wavelength λ (pm) | Cursor energy E (keV) | 1/V (1/kV) | √E (√keV) */
-    'x-ray-spectra': { demo: 'Shells, the Periodic Table and X-Rays (X-ray tube)', cols: ['row', 'target', 'Z', 'V_kV', 'cursor_pm', 'cursor_keV', null, null] },
+    'x-ray-spectra': { demo: 'Atoms, X-Rays and Photons in Matter (X-ray tube)', cols: ['row', 'target', 'Z', 'V_kV', 'cursor_pm', 'cursor_keV', null, null] },
     /* Quantum Wave Packets: Reading | Setup | Height V₀ (eV) | Width a (nm) | Packet energy E₀ (eV) | Reflected R | Transmitted T | ln T */
     'quantum-tunneling': { demo: 'Quantum Wave Packets (scattering)', cols: ['row', 'setup', 'V0_eV', 'a_nm', 'E0_eV', 'R', 'T', null] },
     /* Reading | Well | Width L (nm) | Level spacing ħω (eV) | Level n | Energy E_n (eV) | n²/L² (1/nm²) */
@@ -878,11 +878,11 @@
   ENABLED.push('mp-photon-interactions', 'mp-photon-interactions-beams'); /* graphed on every table: see GRAPHS and GRAPH_EVERY_TABLE below */
   Object.assign(FROM_DEMO, {
     /* Reading | Material | hν (keV) | coh | incoh | photo | pair | μ/ρ | μ_tr/ρ | μ_en/ρ | g (all cm²/g); then Z dependence, Which wins, Beam, Hardening */
-    'mp-photon-interactions': { demo: 'Photon Interactions in Matter', cols: ['row', 'material', 'E_keV', 'coh', 'incoh', 'photo', 'pair', 'mu_rho', 'mu_tr', 'mu_en', 'g'],
+    'mp-photon-interactions': { demo: 'Atoms, X-Rays and Photons in Matter (Photons in matter)', cols: ['row', 'material', 'E_keV', 'coh', 'incoh', 'photo', 'pair', 'mu_rho', 'mu_tr', 'mu_en', 'g'],
       alt: [
         { table: 1, when: (rows) => PI_ALL('Coefficients')(rows) && rows.every((r) => r.Z !== '') && new Set(rows.map((r) => r.Z)).size > 1, cols: ['row', 'material', 'Z', 'E_keV', 'photo_b_atom', 'incoh_b_electron', 'lnZ', 'ln_photo'] }] },
     /* Photon Beams in Matter (split 2026-11-16): Beam readings fill the first table, Hardening readings the second */
-    'mp-photon-interactions-beams': { demo: 'Photon Interactions in Matter', cols: ['row', 'material', 'E_keV', 't_cm', 'mut', 'N', 'T_narrow', 'T_se', 'lnT', 'K_rel', 'K_se', 'B', 'B_se'],
+    'mp-photon-interactions-beams': { demo: 'Atoms, X-Rays and Photons in Matter (Photons in matter)', cols: ['row', 'material', 'E_keV', 't_cm', 'mut', 'N', 'T_narrow', 'T_se', 'lnT', 'K_rel', 'K_se', 'B', 'B_se'],
       alt: [{ table: 1, when: PI_ALL('Hardening'), cols: ['row', 'kVp', 'al_mm', 'filter', 'hvl_in', 'hvl1_mm', 'hvl2_mm', 'h', 'Emean_keV', 'Eeff_keV', 'K_uGy_mAs'] }] },
   });
   /* ==MEDICAL PHYSICS photon interactions END== */
@@ -912,7 +912,7 @@
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.eluted_last !== ''), cols: ['row', 'last_elution_t', 'parent', 'eluted_last', null, null] }] },
     /* Attenuation curve: Reading | V (kV) | filtration (mm Al) | sheets (mm Al) | K/K₀ | ln (typed). Beam survey, a series whose beams
        differ: Reading | V | Al | Cu | HVL₁ | HVL₂ | mean energy | HVL₁/HVL₂, minimum (typed) */
-    'mp-x-ray-filtration': { demo: 'Shells, the Periodic Table and X-Rays (filtration)', cols: ['row', 'V_kV', 'filter_Al_mm', 'absorber_Al_mm', 'chamber', null],
+    'mp-x-ray-filtration': { demo: 'Atoms, X-Rays and Photons in Matter (filtration)', cols: ['row', 'V_kV', 'filter_Al_mm', 'absorber_Al_mm', 'chamber', null],
       alt: [{ table: 1, when: (rows) => new Set(rows.map((r) => [r.V_kV, r.filter_Al_mm, r.filter_Cu_mm].join())).size > 1, cols: ['row', 'V_kV', 'filter_Al_mm', 'filter_Cu_mm', 'hvl1_mm', 'hvl2_mm', 'mean_keV', null, null] }] },
     /* Transmission: Reading | shield | x | narrow | broad | buildup | ln T broad, ln T narrow (typed). Barrier, a series whose barrier
        inputs differ: Reading | N | t | T | P | patient | weekly dose | B | lead broad | lead narrow */

@@ -52,7 +52,7 @@ group("Moseley: √f against Z is a straight line with slope near √(3/4 · 13.
 });
 group('half value layers: SpekPy 2.5.4 within 0.3 %, and the same numbers as Photon Interactions in Matter (shared photondata.js)', () => {
   const dctx = {}; vm.runInNewContext(readLib('photondata.js'), dctx, { timeout: 5000 }); const D = dctx.VDPHOTON;
-  const t = core('shells-and-x-rays', 'useData,beamOK,hvl,meanEnergy,airKerma'), p = core('photon-interactions', 'useData,tubeSpectrum,filtered,hvl,meanEnergy');
+  const t = core('shells-and-x-rays', 'useData,beamOK,hvl,meanEnergy,airKerma'), p = core('shells-and-x-rays@matter', 'useData,tubeSpectrum,filtered,hvl,meanEnergy');
   t.useData(D); p.useData(D);
   /* SpekPy's own get_hvl1, get_hvl2, get_emean: tungsten, 12°, 0.8 mm Be, dk = 1 keV, then the filters */
   for (const [kV, al, cu, h1, h2, em] of [[30, 2.5, 0, 0.9606, 1.1033, 23.362], [50, 2.5, 0, 1.7548, 2.3238, 32.242], [60.5, 2.5, 0, 2.1039, 2.9288, 36.156],

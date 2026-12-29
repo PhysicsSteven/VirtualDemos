@@ -1,4 +1,4 @@
-/* Known values for the break-it test (tools/breakit.cjs), photon-interactions. Hook: window.__pi (S, mc, running, ...).
+/* Known values for the break-it test (tools/breakit.cjs), photon-interactions (since 2026-12-29 the Photons in matter part of shells-and-x-rays, read through ../shells-and-x-rays.cjs). Hook: window.__pi (S, mc, running, ...).
    Coefficients view: the five process shares add to 100 %, their coefficients add to the shown mu/rho (4 significant figures),
    mu = mu/rho x rho, the mean free path is 1/mu and the half value layer is ln 2/mu, and 0 <= mu_en <= mu_tr <= mu/rho (g between 0 and 1).
    The water 100 keV and lead 1 MeV presets show the cited 0.1707 and 0.0710 cm2/g. Beam: the narrow beam fraction from the

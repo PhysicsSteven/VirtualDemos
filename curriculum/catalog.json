@@ -604,18 +604,6 @@
      ]
     },
     {
-     "demo": "photon-interactions",
-     "title": "Photon Interactions in Matter",
-     "desc": "How X-rays and gamma rays are stopped: the NIST coefficients of any element or tissue from 1 keV to 100 MeV split into coherent, Compton, photoelectric and pair, where each one wins, a Monte Carlo beam through a slab for buildup, and beam hardening with half value layers.",
-     "tags": [
-      "attenuation coefficient",
-      "μ_en",
-      "buildup factor",
-      "half value layer",
-      "beam hardening"
-     ]
-    },
-    {
      "demo": "radiobiology",
      "title": "Radiobiology: Cell Survival and Fractionation",
      "desc": "How many cells survive a dose: linear quadratic survival curves in air and without oxygen, a simulated clonogenic assay to count and fit, BED and EQD2 for 1 to 40 fractions, and the RBE of protons against LET and dose.",
@@ -790,13 +778,18 @@
     },
     {
      "demo": "shells-and-x-rays",
-     "title": "Shells, the Periodic Table and X-Rays",
-     "desc": "Fill orbital boxes one electron at a time and watch the periodic table build up, see where the n + l rule fails, then fire electrons at a target and read its X-ray lines, the Duane–Hunt cutoff and Moseley's law.",
+     "title": "Atoms, X-Rays and Photons in Matter",
+     "desc": "Fill orbital boxes one electron at a time and watch the periodic table build up, then fire electrons at a target and read its X-ray lines, the Duane–Hunt cutoff and Moseley's law. Send the tube's beam into matter: the NIST coefficients of any element or tissue from 1 keV to 100 MeV, where photoelectric, Compton and pair production win, a Monte Carlo beam through a slab for buildup, and beam hardening with half value layers.",
      "tags": [
       "Pauli principle",
       "periodic table",
       "X-rays",
-      "Moseley"
+      "Moseley",
+      "attenuation coefficient",
+      "μ_en",
+      "buildup factor",
+      "half value layer",
+      "beam hardening"
      ]
     },
     {
