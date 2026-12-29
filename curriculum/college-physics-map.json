@@ -2140,7 +2140,7 @@
      "title": "Aberrations",
      "demos": [
       "optics-bench",
-      "telescope-aberrations"
+      "resolution"
      ]
     }
    ]

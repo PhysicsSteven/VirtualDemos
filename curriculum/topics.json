@@ -232,7 +232,7 @@
       "optics-bench",
       "the-eye",
       "instrument-builder",
-      "telescope-aberrations",
+      "resolution",
       "polarization",
       "speed-of-light",
       "color-vision",
@@ -348,7 +348,6 @@
       "instrument-builder",
       "optics-bench",
       "resolution",
-      "telescope-aberrations",
       "em-waves",
       "spectra",
       "blackbody"
