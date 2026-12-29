@@ -2682,14 +2682,26 @@ void main() {
     const glass = (side) => new THREE.ShaderMaterial({ uniforms: { tint: { value: new THREE.Color() }, rimCol: { value: new THREE.Color() }, base: { value: 0.05 }, rim: { value: 0.5 }, spec: { value: 0.5 } },
       vertexShader: GLASS_VS, fragmentShader: GLASS_FS, transparent: true, depthWrite: false, side });
     const std = (o) => new THREE.MeshStandardMaterial(o);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the front and back of the surface overlap): arrowheads and crossing marks on the
+       far side of the closed surface fade like its far grid lines, by the surface normal each one sits at (attribute inrm) */
+    function fadeInst() {
+      const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false });
+      m.onBeforeCompile = (sh) => {
+        sh.vertexShader = 'attribute vec3 inrm; varying float vFade;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+          vec4 ipv = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          vFade = mix(0.22, 1.0, smoothstep(-0.12, 0.12, dot(normalize(normalMatrix * inrm), normalize(-ipv.xyz))));`);
+        sh.fragmentShader = 'varying float vFade;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.a *= vFade;');
+      };
+      return m;
+    }
     const map = glowTex();
     const M = {
-      grid: fat(0.65, 0.28, false), sec: fat(1.25, 0.5, false), field: fat(0.95, 1, true), arrow: fat(1.35, 0.35, false), floor: fat(0.55, 1, false), floorS: fat(0.8, 1, false),
+      grid: fat(0.65, 0.14, false), sec: fat(1.25, 0.32, false), field: fat(0.95, 1, true), arrow: fat(1.35, 0.18, false), floor: fat(0.55, 1, false), floorS: fat(0.8, 1, false),
       glassB: glass(THREE.BackSide), glassF: glass(THREE.FrontSide),
       patch: new THREE.ShaderMaterial({ vertexShader: COL_VS, fragmentShader: COL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
       beadP: std({ roughness: 0.28, metalness: 0.1 }), beadN: std({ roughness: 0.28, metalness: 0.1 }), beadZ: std({ roughness: 0.5 }),
       glowP: new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false }), glowN: new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false }),
-      inst: new THREE.MeshBasicMaterial({ color: 0xffffff }), instLit: std({ color: 0xffffff, roughness: 0.4 }),
+      inst: new THREE.MeshBasicMaterial({ color: 0xffffff }), instF: fadeInst(), instLit: std({ color: 0xffffff, roughness: 0.4 }),
       metal: std({ metalness: 0.8, roughness: 0.32, transparent: true, opacity: 0.62, depthWrite: false }),
       ball: std({ roughness: 0.55, transparent: true, opacity: 0.2, depthWrite: false }),
       rod: std({ roughness: 0.35, metalness: 0.35 }),
@@ -2919,23 +2931,34 @@ void main() {
     fb.seg(a, [b[0] - u[0] * h * 0.7, b[1] - u[1] * h * 0.7, b[2] - u[2] * h * 0.7], col, col, nrm, nrm);
     heads.push({ p: b, d: u, hl: h, hr: h * 0.38, c: col });
   }
-  function instCones(list, order) {
+  /* the surface normal at each instance: that of the nearest surface site; returns a geometry copy carrying it, or null */
+  function withNormals(geo, list, Md) {
+    if (!Md || !Md.sites || !Md.sites.length) return null;
+    const a = new Float32Array(list.length * 3);
+    list.forEach((h, i) => { let best = Infinity, n = [0, 0, 1];
+      for (const s of Md.sites) { const d = (s.p[0] - h.p[0]) ** 2 + (s.p[1] - h.p[1]) ** 2 + (s.p[2] - h.p[2]) ** 2; if (d < best) { best = d; n = s.n; } }
+      a[3 * i] = n[0]; a[3 * i + 1] = n[1]; a[3 * i + 2] = n[2]; });
+    const g = geo.clone(); g.setAttribute('inrm', new THREE.InstancedBufferAttribute(a, 3)); return g;
+  }
+  function instCones(list, order, Md) {
     if (!list.length) return null;
-    const m = new THREE.InstancedMesh(G3.coneGeo, G3.M.inst, list.length), D = G3.dummy;
+    const gn = withNormals(G3.coneGeo, list, Md);
+    const m = new THREE.InstancedMesh(gn || G3.coneGeo, gn ? G3.M.instF : G3.M.inst, list.length), D = G3.dummy;
     list.forEach((h, i) => {
       G3.tv.set(h.d[0], h.d[1], h.d[2]);
       D.position.set(h.p[0] - h.d[0] * h.hl / 2, h.p[1] - h.d[1] * h.hl / 2, h.p[2] - h.d[2] * h.hl / 2);
       D.quaternion.setFromUnitVectors(G3.up, G3.tv); D.scale.set(h.hr, h.hl, h.hr); D.updateMatrix();
       m.setMatrixAt(i, D.matrix); m.setColorAt(i, G3.tc.setRGB(h.c[0], h.c[1], h.c[2]));
     });
-    m.userData.shared = true; m.renderOrder = order; m.frustumCulled = false; return m;
+    m.userData.shared = !gn; m.renderOrder = order; m.frustumCulled = false; return m;
   }
-  function instDots(list, mat, order) {
+  function instDots(list, mat, order, Md) {
     if (!list.length) return null;
-    const m = new THREE.InstancedMesh(G3.sphGeo, mat, list.length), D = G3.dummy;
+    const gn = mat === G3.M.inst ? withNormals(G3.sphGeo, list, Md) : null;
+    const m = new THREE.InstancedMesh(gn || G3.sphGeo, gn ? G3.M.instF : mat, list.length), D = G3.dummy;
     D.quaternion.set(0, 0, 0, 1);
     list.forEach((h, i) => { D.position.set(h.p[0], h.p[1], h.p[2]); D.scale.setScalar(h.r); D.updateMatrix(); m.setMatrixAt(i, D.matrix); m.setColorAt(i, G3.tc.setRGB(h.c[0], h.c[1], h.c[2])); });
-    m.userData.shared = true; m.renderOrder = order; m.frustumCulled = false; return m;
+    m.userData.shared = !gn; m.renderOrder = order; m.frustumCulled = false; return m;
   }
   const bead3 = (g, x, y, z, q, r) => {
     const M = G3.M, b = new THREE.Mesh(G3.sphGeo, q > 0 ? M.beadP : q < 0 ? M.beadN : M.beadZ);
@@ -3090,7 +3113,7 @@ void main() {
       addTo(g, fb.mesh(M.field, 1), instCones(heads, 1));
       if (F.layers.cross) {
         const co = hexRGB(T.fout), ci = hexRGB(T.fin);
-        addTo(g, instDots(pr.marks.map((m) => ({ p: m.p, r: 0.17 * ps, c: m.out ? co : ci })), M.inst, 7));
+        addTo(g, instDots(pr.marks.map((m) => ({ p: m.p, r: 0.17 * ps, c: m.out ? co : ci })), M.inst, 7, Md));
       }
     }
     // E on the surface: arrows centered on the surface, length growing with E and leveling off, colored by the sign of E·n
@@ -3103,7 +3126,7 @@ void main() {
         if (L < 0.15) continue;
         arrow3(fb, heads, lerp3(s.p, [s.p[0] + u[0], s.p[1] + u[1], s.p[2] + u[2]], -L / 2), lerp3(s.p, [s.p[0] + u[0], s.p[1] + u[1], s.p[2] + u[2]], L / 2), dot3(E, s.n) >= 0 ? co : ci, s.n, 0.5);
       }
-      addTo(g, fb.mesh(M.arrow, 8), instCones(heads, 8));
+      addTo(g, fb.mesh(M.arrow, 8), instCones(heads, 8, Md));
     }
     // flux patches: each area element colored by its E·dA, against the flux each would carry if all of Σ|q|/ε₀ spread evenly
     const gone = F.typed && F.tf.open ? cellLeftOut : null;
@@ -3233,7 +3256,7 @@ void main() {
     addSurface(g, Md);
     Md.patch.visible = F.layers.patch;
     if (F.layers.patch) paintPatches(Md, (c) => { const [kk, s] = cellK(c); return patchRGBA(kk, s); });
-    addTo(g, fl.mesh(M.field, 1), instCones(fheads, 1), ar.mesh(M.arrow, 8), instCones(heads, 8), instDots(dots, M.instLit, 2), instDots(marks, M.inst, 7));
+    addTo(g, fl.mesh(M.field, 1), instCones(fheads, 1), ar.mesh(M.arrow, 8), instCones(heads, 8, Md), instDots(dots, M.instLit, 2), instDots(marks, M.inst, 7, Md));
     G3.symM = Md;
   }
 

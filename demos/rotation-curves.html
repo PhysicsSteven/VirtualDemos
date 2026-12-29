@@ -757,7 +757,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     // labels last, on halo boxes
     const gx = fg.cx + S.rs * fg.sc * Math.cos(-Math.PI / 4), gy = fg.cy - S.rs * fg.sc * Math.sin(-Math.PI / 4) * ci;
     c.font = `600 ${11 * ps}px ${T.mono}`; const rh = 15 * ps;   /* the ring's r label is placed first, so no speed label lands on it */
-    placeTracerLabels(c, labs, 10.5, [[gx + 10 * ps, gy + 10 * ps - rh / 2, richWidth(c, `r = ${fmtR(S.rs)}`), rh]]);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: central labels crowd the bright bulge): the bright middle is kept clear, so a speed
+       label for a star there moves out past it on a thin leader line */
+    const core = S.P.b.on || S.P.d.on ? Math.min(fg.rad * 0.3, Math.max(S.P.b.on ? 3.2 * S.P.b.a : 0, S.P.d.on ? 1.6 * S.P.d.R : 0) * fg.sc) : 0;
+    const keep = core > 14 * ps ? { cx: fg.cx, cy: fg.cy, r: core, ci } : null;
+    placeTracerLabels(c, labs, 10.5, [[gx + 10 * ps, gy + 10 * ps - rh / 2, richWidth(c, `r = ${fmtR(S.rs)}`), rh]], keep);
     label(c, `r = ${fmtR(S.rs)}`, gx + 10 * ps, gy + 10 * ps, T.skyAccent, 'left', 'middle', true, T.sky);
     // captions and scale bar
     c.font = `${10.5 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textAlign = 'left'; c.textBaseline = 'top';
@@ -771,28 +775,35 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c.restore(); LBOUND = null;
   }
   // tracer labels: try outward, then beside the star (behind its motion), then inward; take the first spot that is free
-  function placeTracerLabels(c, labs, size, seed) {
+  function placeTracerLabels(c, labs, size, seed, keep) {
     const ps = PS, boxes = seed ? seed.slice() : [], sorted = labs.slice().sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0));
     for (const L of sorted) {
       const sz = L.big ? size + 1 : size;
       c.font = `${L.big ? '600 ' : ''}${sz * ps}px ${T.mono}`;
       const w = richWidth(c, L.txt) + 6, h = 15 * ps * sz / 11;
       const ox = Math.cos(L.phi), oy = -Math.sin(L.phi), tx = Math.sin(L.phi), ty = Math.cos(L.phi);   // outward, and backward along the orbit
-      const cand = [[ox, oy], [tx, ty], [-ox, -oy], [-tx, -ty], [ox + tx, oy + ty], [ox - tx, oy - ty], [-ox + tx, -oy + ty], [-ox - tx, -oy - ty]].map(([dx, dy]) => {
-        const n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, d = 10 * ps;
+      /* inside the kept clear middle, first try spots just outside it, straight out from the center (a leader line joins them) */
+      const inK = (x, y) => keep && Math.hypot(x - keep.cx, (y - keep.cy) / keep.ci) < keep.r;
+      const far = inK(L.x, L.y) ? [1.15, 1.5].map((k) => { const ex = L.x - keep.cx, ey = (L.y - keep.cy) / keep.ci, n = Math.hypot(ex, ey) || 1;
+        return [ex / n, ey / n * keep.ci, Math.max(10 * ps, keep.r * k - n)]; }) : [];
+      const cand = [...far, [ox, oy], [tx, ty], [-ox, -oy], [-tx, -ty], [ox + tx, oy + ty], [ox - tx, oy - ty], [-ox + tx, -oy + ty], [-ox - tx, -oy - ty]].map(([dx, dy, dd]) => {
+        const n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, d = dd || 10 * ps;
         const ax = L.x + ux * d, ay = L.y + uy * d, al = ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center';
         const yy = ay + (Math.abs(uy) > 0.6 ? uy * h * 0.4 : 0), x0 = al === 'left' ? ax - 3 : al === 'right' ? ax - w + 3 : ax - w / 2;
         /* test the box where label() will draw it, after it is pushed back inside the pane: Neptune's label, pushed in
            from the edge, used to land on Uranus's (student view, 2026-11-15) */
         const sx = LBOUND ? Math.max(LBOUND.x + 1 - x0, 0) + Math.min(LBOUND.x + LBOUND.w - 1 - (x0 + w), 0) : 0;
-        return { ax, ay: yy, al, b: [x0 + sx, yy - h / 2, w, h] };
+        return { ax, ay: yy, al, b: [x0 + sx, yy - h / 2, w, h], lead: dd ? d : 0 };
       });
       const hit = (b) => boxes.some((q) => b[0] < q[0] + q[2] && q[0] < b[0] + b[2] && b[1] < q[1] + q[3] && q[1] < b[1] + b[3]);
       /* the four diagonals and, when every spot is taken, the least covered one: Saturn, Uranus and Neptune start in a row
          and their labels used to sit on top of each other (student view, 2026-11-15) */
       const cover = (b) => boxes.reduce((s, q) => s + Math.max(0, Math.min(b[0] + b[2], q[0] + q[2]) - Math.max(b[0], q[0])) * Math.max(0, Math.min(b[1] + b[3], q[1] + q[3]) - Math.max(b[1], q[1])), 0);
-      const pick = cand.find((k) => !hit(k.b)) || cand.reduce((a, k) => (cover(k.b) < cover(a.b) ? k : a));
+      const inKb = (b) => inK(b[0] + 2, b[1] + 2) || inK(b[0] + b[2] - 2, b[1] + 2) || inK(b[0] + 2, b[1] + b[3] - 2) || inK(b[0] + b[2] - 2, b[1] + b[3] - 2);
+      const pick = cand.find((k) => !hit(k.b) && !inKb(k.b)) || cand.find((k) => !hit(k.b)) || cand.reduce((a, k) => (cover(k.b) < cover(a.b) ? k : a));
       boxes.push(pick.b);
+      if (pick.lead) { const n = Math.hypot(pick.ax - L.x, pick.ay - L.y) || 1, ux = (pick.ax - L.x) / n, uy = (pick.ay - L.y) / n;
+        c.save(); c.strokeStyle = L.col; c.globalAlpha = 0.7; c.lineWidth = 1 * ps; c.beginPath(); c.moveTo(L.x + ux * 6 * ps, L.y + uy * 6 * ps); c.lineTo(pick.ax - ux * 2 * ps, pick.ay - uy * 2 * ps); c.stroke(); c.restore(); }
       label(c, L.txt, pick.ax, pick.ay, L.col, pick.al, 'middle', L.big, T.sky, sz);
     }
   }

@@ -509,6 +509,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const piston = VD3K.rod([0, 0, 0], [0, 0, 0.016], CYL_D / 2 * 0.97, steel), prod = VD3K.rod([0, 0, 0.016], [0, 0, 0.07], 0.005, steel);
     const pin = VD3K.rod([-0.085, 0, 0.008], [0.085, 0, 0.008], 0.004, VD3K.material(S3, { roughness: 0.35, metalness: 0.6 }, ['#c9a24a', '#a8873a']));
     const pG = new THREE.Group(); pG.add(piston, prod, pin); heat.add(pG);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the piston is lost in the glass): a bright self lit rim round the piston's top edge,
+       and a soft reflection on the steel, so the piston face, whose height is read on the rule, stands out */
+    { const env = VD3K.studioEnv ? VD3K.studioEnv(S3.r) : null; if (env) { steel.envMap = env; steel.envMapIntensity = 0.6; }
+      const rimP = new THREE.Mesh(new THREE.TorusGeometry(CYL_D / 2 * 0.965, 0.0014, 6, 48), new THREE.MeshBasicMaterial({ color: '#fff1d8' }));
+      rimP.position.z = 0.016; pG.add(rimP);
+      const back = new THREE.DirectionalLight(0xffe6c8, 0.45); back.position.set(-0.8, 2.6, 1.4); S3.scene.add(back);   /* rim light: meter edges part from the bench */
+      const rimB = new THREE.Mesh(new THREE.TorusGeometry(CYL_D / 2 * 0.965, 0.0011, 6, 48), new THREE.MeshBasicMaterial({ color: '#e3d6c2' })); pG.add(rimB); }
     const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2 * 2.6, rr = 0.012 + 0.026 * i / 160; pts.push(new THREE.Vector3(rr * Math.cos(a), rr * Math.sin(a), BASE + 0.006)); }
     const coilM = new THREE.MeshStandardMaterial({ color: '#6e675d', roughness: 0.5, metalness: 0.4 });
     heat.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, 0.0018, 6, false), coilM));
