@@ -661,7 +661,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   function drawRuler(ctx, PX, PY, k, ps) {
     const s0 = inst.rulerZero, y0 = R_ * Math.sin(RULER.sMin / R_), y1 = R_ * Math.sin(RULER.sMax / R_);
-    ctx.fillStyle = 'rgba(232,236,226,0.62)'; ctx.fillRect(PX(y0), PY(0), (y1 - y0) * k, RULER.w * k);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: let both edges of the ring survive the ruler): the scale strip with its ticks and numbers
+       stays solid; the rest of the ruler is nearly clear, so the glow of the rings shows through it */
+    const hS = Math.min(RULER.w * k, 4.6 * k + 11 * ps);
+    ctx.fillStyle = 'rgba(232,236,226,0.62)'; ctx.fillRect(PX(y0), PY(0), (y1 - y0) * k, hS);
+    ctx.fillStyle = 'rgba(232,236,226,0.2)'; ctx.fillRect(PX(y0), PY(0) + hS, (y1 - y0) * k, RULER.w * k - hS);
+    ctx.strokeStyle = 'rgba(232,236,226,0.55)'; ctx.lineWidth = 1; ctx.strokeRect(PX(y0) + 0.5, PY(0) + 0.5, (y1 - y0) * k - 1, RULER.w * k - 1);
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PX(y0), PY(0) + 0.5); ctx.lineTo(PX(y1), PY(0) + 0.5); ctx.stroke();
     ctx.strokeStyle = '#25211c'; ctx.fillStyle = '#25211c'; ctx.font = `${8.5 * ps}px ${T.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     let lastLab = -1e9;

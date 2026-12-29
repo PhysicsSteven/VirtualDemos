@@ -1944,8 +1944,9 @@ details.hall[open] > summary { margin-bottom: 8px; }
       const grp = new THREE.Group();
       // the front half of the middle of the coil is cut away by a plane through the axis that turns with the view
       const band = 0.09 * H, clip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
-      /* the far wall seen from inside is in shadow, so the cut part is a darker copper */
-      const cmat = (cl) => glMat(cl ? mix(T.copper, T.canvas, T.dark ? 0.45 : 0.3) : T.copper, { metalness: 0.65, roughness: 0.32, clippingPlanes: cl ? clip : null, side: THREE.DoubleSide, emissive: col3(T.copperLo), emissiveIntensity: cl ? 0.05 : T.dark ? 0.25 : 0.05 });
+      /* the far wall seen from inside is in shadow, so the cut part is a darker copper; set further back (graphics pass 2026-12-29,
+         GPT VF0-VF9: the winding competed with the track), so the path and its arrows lead */
+      const cmat = (cl) => glMat(cl ? mix(T.copper, T.canvas, T.dark ? 0.62 : 0.45) : T.copper, { metalness: 0.65, roughness: 0.32, clippingPlanes: cl ? clip : null, side: THREE.DoubleSide, emissive: col3(T.copperLo), emissiveIntensity: cl ? 0.05 : T.dark ? 0.25 : 0.05 });
       // the winding: one helix of wire, built in three parts (the two end bands whole, the middle cut)
       const nT = Math.max(16, Math.min(110, Math.round(H * 13))), wr = Math.min(0.022, 0.42 * (H - 0.04) / nT);
       const helix = (z0, z1, cl) => {
