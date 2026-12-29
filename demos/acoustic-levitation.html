@@ -116,6 +116,9 @@ table.traps tr.held td { color: var(--accent); font-weight: 600; }
 :root[data-projector="on"] .tip3d { display: none; }
 /* Driver and Bead on a shelf under the picture (lean sidebar, as in Chladni and the pendulum's Set up card) */
 .stage { grid-template-rows: auto minmax(0, 1fr) auto; }
+/* Projector with the shelf of control cards under the picture: the picture keeps a teaching size and the stage grows (GPT classroom audit VT-01/02, 2026-12-29) */
+@media (min-width: 821px) { :root[data-projector="on"] .stage:has(> .shelf) { grid-template-rows: auto minmax(340px, 1fr) auto; } }
+
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); }
 .gen.drv { flex: 1 1 300px; max-width: 460px; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .gen-title { font-size: 0.78rem; font-weight: 700; color: var(--inst-quiet, #d8d2ca); }
