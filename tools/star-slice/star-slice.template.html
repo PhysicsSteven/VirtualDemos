@@ -684,6 +684,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }
     if (!moments.length) throw new Error('The moments in this file have no usable zones.');
     const D = { label: raw.label || fallbackLabel || 'MESA run', source: raw.source || [], mc, moments, N: moments.length };
+    /* an explosion run (extract_profiles.py output with explode: true): the remnant comes from its last moment's real velocities */
+    D.explode = !!raw.explode; D.remnantText = raw.remnantText || '';
     /* quiet steps: from moment i to i + 1 the radius, luminosity and surface temperature change by under 0.3 %, the central
        and surface temperatures by under 0.002 dex and the central H and He by under 0.002, so the picture does not change;
        playback crosses them QUIET_RATE times faster (the age readout still shows the true age) */
@@ -734,6 +736,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   // stage labels that need the whole run: pre main sequence, and helium core burning only once it has started
   function refineStages(D) {
     const ms = D.moments, cH0 = ms[0].cH;
+    /* an explosion run: its stages are its parts (extract_profiles.py keeps each moment's part as mo.run) */
+    if (D.explode) {
+      for (const mo of ms) mo.stage = /infall/.test(mo.run) ? 'Core collapse (the center is cut out)' : /edep/.test(mo.run) ? 'Explosion starts (heat put in by hand)' : 'Shock crosses the star';
+      return;
+    }
     D.msStart = 0;
     if (cH0 != null) {
       const k = ms.findIndex((mo) => mo.cH != null && mo.cH < cH0 - 0.005);
@@ -3486,7 +3493,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const out = [];
     if (D.explode) {
       const mo = D.moments[D.N - 1], t = tau * YR_S;
+      /* MESA stops just before the shock breaks out: the thin outer layer it has not reached yet (still at rest) is left out,
+         since the shock will throw it off fastest of all */
+      let jS = 0; if (mo.vel) for (let j = 1; j < mo.n; j++) if (mo.vel[j] > mo.vel[jS]) jS = j;
       for (let j = 1; j < mo.n; j++) {
+        if (mo.vel && j > jS + 1 && mo.vel[j] < 0.2 * mo.vel[jS]) continue;
         const v = Math.max(0, mo.vel ? mo.vel[j] || 0 : 0), r1 = mo.r[j] * RSUN_CM + v * t, r0p = mo.r[j - 1] * RSUN_CM + Math.max(0, mo.vel ? mo.vel[j - 1] || 0 : 0) * t;
         const dm = (mo.mass[j] - mo.mass[j - 1]) * MSUN_G; if (!(dm > 0)) continue;
         const x = {}; for (const [, k] of GAS_EL) if (mo[k]) x[k] = mo[k][j] || 0;
@@ -3617,7 +3628,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     let easing = false;
     { const dd = nebView.tgt - nebView.lv; if (Math.abs(dd) > 0.002) { nebView.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else nebView.lv = nebView.tgt; }
     const Rv = 10 ** nebView.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46, s = Rpx / Rv;
-    const { prof, bmax, ns } = nebProfile(D, tau, Rv), ref = nebRef(D), N = prof.length;
+    const { prof, bmax, ns } = nebProfile(D, tau, Rv), N = prof.length;
+    /* a supernova remnant on this moment's own scale (its column falls about as t⁻² as it grows; one scale over 3,000 years left it black) */
+    const ref = D.explode ? prof.map((q) => q.mass).sort((x, y) => y - x)[Math.min(prof.length - 1, 3)] || 1e-300 : nebRef(D);   /* below the few central bins, which hold the slow inner gas */
     // image at half resolution, then scaled up smooth
     const sc = 2, iw = Math.ceil((w * d) / sc), ih = Math.ceil((h * d) / sc), img = c.createImageData(iw, ih), px = img.data;
     const stretch = (x) => Math.asinh(x * 10) / Math.asinh(10);
@@ -3628,7 +3641,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         const k = Math.floor(f), u = f - k, P = prof[k], Q = prof[k + 1];
         if (D.explode) {
           const m = (1 - u) * P.mass + u * Q.mass;
-          if (m > 0) { const br = stretch(m / ref); const cr = ((1 - u) * P.col[0] + u * Q.col[0]) / m, cg = ((1 - u) * P.col[1] + u * Q.col[1]) / m, cb = ((1 - u) * P.col[2] + u * Q.col[2]) / m; R = cr * br; G = cg * br; B = cb * br; }
+          if (m > 0) { const br = clamp(1 + Math.log10(m / ref) / 4, 0, 1) ** 1.5;   /* four decades of log stretch: the slow inner gas piles up at the center, so a linear stretch left the rest black */ const cr = ((1 - u) * P.col[0] + u * Q.col[0]) / m, cg = ((1 - u) * P.col[1] + u * Q.col[1]) / m, cb = ((1 - u) * P.col[2] + u * Q.col[2]) / m; R = cr * br; G = cg * br; B = cb * br; }
         } else {
           const I = (1 - u) * P.ion + u * Q.ion, O = (1 - u) * P.oiii + u * Q.oiii, Nn = (1 - u) * P.neu + u * Q.neu;
           if (I > 0) { const br = stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
@@ -3665,7 +3678,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       lines.push([`Supernova remnant ${fmtDur(tau)} after the explosion`, T.ink, 700]);
       lines.push([`Gas thrown off: ${sci(tot / MSUN_G, 3)} M☉ · fastest ${grp(vmax / 1e5)} km/s · view radius ${fmtLy(Rv)}`, T.muted]);
       lines.push([`Free expansion: each layer keeps the speed MESA gives it. Gas swept up from space (1 atom per cm³) would equal the thrown off mass at about ${fmtDur(tsw)}${tau > tsw ? '; past that the real remnant slows and this picture no longer holds' : ''}.`, tau > tsw ? T.pos : T.muted]);
-      lines.push([`Center: the neutron star, ${sci(D.moments[D.N - 1].mass[0], 3)} M☉ (the mass MESA cut out at the start of the explosion), far smaller than a pixel`, T.muted]);
+      lines.push([`Center: the neutron star, ${sci(D.moments[D.N - 1].mass[0], 3)} M☉ (the mass at the inner edge when MESA stops: the 1.52 M☉ cut out at the start, plus gas that fell back), far smaller than a pixel`, T.muted]);
       lines.push(['Colors: which element the gas is made of (key below), not what a telescope sees; brightness: the amount of gas along each line of sight', T.muted]);
     } else {
       const st = ns.st;
@@ -3963,7 +3976,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const B3 = n3On() ? n3Draw(D, 'pn', tau, unrho, Rpx, w, h, d, dt) : null;
     if (B3) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cvs.width, cvs.height); }
     else {
-    const { prof } = nebProfile(D, tau, Rv, bs), ref = nebRef(D);
+    const { prof } = nebProfile(D, tau, Rv, bs), ref = D.explode ? prof.map((q) => q.mass).sort((x, y) => y - x)[Math.min(prof.length - 1, 3)] || 1e-300 : nebRef(D);
     let nMax = 1e-300; for (const q of prof) nMax = Math.max(nMax, q.neu);
     const sc = 2, iw = Math.ceil((w * d) / sc), ih = Math.ceil((h * d) / sc), img = c.createImageData(iw, ih), px = img.data;
     const stretch = (x) => Math.asinh(x * 10) / Math.asinh(10);
