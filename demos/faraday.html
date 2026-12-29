@@ -1576,6 +1576,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     ctx.textBaseline = base || 'alphabetic';
     ctx.font = `${weight} ${size}px ${T.ui}`;
     const w = richParts(str).reduce((acc, [t, sub]) => { ctx.font = `${weight} ${sub ? size * 0.72 : size}px ${T.ui}`; return acc + ctx.measureText(t).width; }, 0);
+    /* a centered label that travels with the magnet stays inside the picture (GPT visual audit VF-C, 2026-12-28) */
+    if (align === 'center') { const cw = ctx.canvas.clientWidth || ctx.canvas.width; x = Math.max(w / 2 + 5, Math.min(cw - w / 2 - 5, x)); }
     const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
     const yt = base === 'top' ? y : base === 'middle' ? y - size * 0.6 : y - size * 0.95;
     ctx.fillStyle = T.canvas; ctx.globalAlpha = 0.82; roundRect(ctx, x0 - 3, yt - 1, w + 6, size * 1.35, 4); ctx.fill(); ctx.globalAlpha = 1;
