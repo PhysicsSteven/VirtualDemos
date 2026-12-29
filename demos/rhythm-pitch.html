@@ -431,6 +431,9 @@
     /* sweep cursor, like a scope triggered once every two turns */
     if (S.run && S.omNow > 0 && S.omNow <= 2.5) {
       const u = ((S.th % 2) + 2) % 2; ctx.strokeStyle = T.ink; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(X(u), lanesTop - 4 * p); ctx.lineTo(X(u), lanesBot + 4 * p); ctx.stroke();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: highlight the current strike, not the row): a ring on each wheel's latest hit */
+      order.forEach((w, k) => { if (!engaged(w, sg)) return; const x = X(Math.floor(u * w.n) / w.n), hw = Math.max(4 * p, Math.min(4 * p, lw / (2 * w.n) * 0.35) / 2 + 3 * p), ly = lanesTop + k * laneH;
+        ctx.fillStyle = T.w[w.slot]; ctx.fillRect(x - hw, ly + laneH * 0.05, 2 * hw, laneH * 0.9); ctx.strokeStyle = T.ink; ctx.lineWidth = 2 * p; ctx.strokeRect(x - hw, ly + laneH * 0.05, 2 * hw, laneH * 0.9); });
     }
     /* the sound pressure: every click as drawn by the model, summed */
     const wy = lanesBot + 18 * p, wh = Math.max(30 * p, B.y + B.h - wy - 14 * p), wmid = wy + wh / 2;
