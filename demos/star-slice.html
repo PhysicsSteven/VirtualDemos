@@ -2244,12 +2244,21 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return w < 0.01 ? 0 : w;
   }
   const zMin = () => (S.size === 'true' && !S.hold && view === '3d' ? 1e-10 : 1);
-  // Grow and shrink (the default size, Steve 2026-12-28): the view holds still while the star stays between GROW_LO and
-  // GROW_HI of the view radius, so a star of steady size looks steady; when the star swells or shrinks out of that band,
-  // it is first seen to grow toward the edge (or shrink inside the frame), then the view eases in log scale (time constant
-  // GROW_TAU) until the star is GROW_AT of the view radius again. Radius stays linear and to scale; the scale bar
-  // (flat) and the view radius note (3D) always give the true size.
-  const GROW_LO = 0.4, GROW_HI = 0.92, GROW_AT = 0.65, GROW_TAU = 0.7;
+  // Grow and shrink (the default size, Steve 2026-12-28): the view follows the star's size (in log scale, through follow
+  // below) so the star sits near GROW_AT of the view radius, a little behind when its size changes fast, so the star is
+  // seen to swell or shrink in the frame. Radius stays linear and to scale; the scale bar (flat) and the view radius note
+  // (3D) always give the true size.
+  const GROW_AT = 0.65, GROW_TAU = 0.7;
+  /* Steve 2026-12-29: the view must zoom smoothly, never in jumps. Every view follows its target with a critically damped
+     spring (time constant GROW_TAU): its zoom speed changes gradually, so it never starts or stops with a jolt. */
+  function follow(V, tgt, dt) {
+    if (V.v == null) V.v = 0;
+    const h = Math.min(dt || 0, 0.1), w = 1 / GROW_TAU, d = tgt - V.lv;
+    if (!(h > 0)) return Math.abs(d) > 0.002;
+    V.v += (w * w * d - 2 * w * V.v) * h; V.lv += V.v * h;
+    if (Math.abs(d) < 0.002 && Math.abs(V.v) < 0.003) { V.lv = tgt; V.v = 0; return false; }
+    return true;
+  }
   let growV = null;   // { lv: log10 of the view radius now, tgt: where it is easing to, D: dataset }
   const growOn = () => S.size === 'grow' && !S.hold;
   // the scale Earth's distance from the star's center, in the view's units: held still in the frame while the star's radius
@@ -2267,12 +2276,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function growStep(R, dt) {
     const lR = Math.log10(R), home = lR - Math.log10(GROW_AT);
     if (!growV || growV.D !== S.D || reduced || !(dt >= 0)) growV = { lv: home, tgt: home, D: S.D, dir: 0 };
-    const q = R / 10 ** growV.tgt;
-    if (q > GROW_HI || q < GROW_LO) growV.tgt = home;
-    const d = growV.tgt - growV.lv;
-    if (Math.abs(d) <= 0.002) { growV.lv = growV.tgt; growV.dir = 0; return false; }
-    growV.lv += d * (1 - Math.exp(-dt / GROW_TAU)); growV.dir = Math.sign(d);
-    return true;
+    /* the view follows the star's size continuously, lagging a little, so a swelling star is seen to grow in the frame */
+    growV.tgt = home;
+    const moving = follow(growV, home, dt); growV.dir = moving && Math.abs(growV.v) > 0.01 ? Math.sign(growV.v) : 0;
+    return moving;
   }
   // the note while the view eases, translated here (literal VDI18N.t calls, so the harvest finds them in the source)
   const growWord = (d) => (typeof VDI18N !== 'object'
@@ -2951,7 +2958,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const HINT2D = 'Hover or tap any layer to name it and probe it · Scroll or pinch to zoom · Double click to reset · Arrow keys step moments and zoom.';
   const COARSE = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } })();
   const HINT3D = (COARSE ? 'Two fingers rotate and pinch to zoom' : 'Drag to rotate · Scroll or pinch to zoom') + ' · Hover or tap any part of the star to name it and probe it · Double click to reset · Arrow keys rotate, Page Up and Page Down step moments.';
-  const GROW_HINT = 'Size, Grow and shrink: the view holds still while the star keeps a steady size, so when the star swells into a giant or shrinks into a white dwarf you see it grow toward the edge of the view or shrink inside it; once it fills more than 92% or less than 40% of the view radius, the view eases out or in until the star fills 65% again. Fit to view always fills the view with the star.';
+  const GROW_HINT = 'Size, Grow and shrink: the view follows the star smoothly, a little behind, so when the star swells into a giant or shrinks into a white dwarf you see it grow or shrink in the frame while the view zooms out or in to keep it at about 65% of the view radius. Fit to view always fills the view with the star.';
   function setView(v) {
     if (v === '3d' && !init3D()) {
       v = '2d';
@@ -3926,10 +3933,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     { let cm = 0; for (const q of sh.slice().sort((x, y) => x.r1 - y.r1)) { cm += q.m; fit = Math.max(fit, q.r1 * 1.1); if (cm >= 0.95 * totM) break; } }
     if (logOn) fit = Math.max(fit, 40 * AU_CM);
     const home = Math.log10(fit);
-    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || reduced) SYS.view = { lv: home, tgt: home, D, log: logOn };
-    { const q = fit / 10 ** SYS.view.tgt; if (q > 1.02 || q < (logOn ? 0.1 : 0.45)) SYS.view.tgt = home; }
+    /* the wide view opens framed as the star view was (the star at about two thirds of the view radius), then widens
+       smoothly to the gas, so there is no cut from the star to the nebula */
+    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || reduced) { const fresh = !SYS.view || SYS.view.D !== D; SYS.view = { lv: fresh && S.playing && !reduced ? Math.min(home, Math.log10(Rs / GROW_AT)) : home, tgt: home, D, log: logOn }; }
+    /* while the gas only spreads (playing forward), the view only widens, so it never zooms back in and out */
+    SYS.view.tgt = S.playing && SYS.view.tgt != null && SYS.view.age != null && tau >= SYS.view.age ? Math.max(SYS.view.tgt, home) : home; SYS.view.age = tau;
     let easing = false;
-    { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    if (follow(SYS.view, SYS.view.tgt, dt)) easing = true;
     const Rv = 10 ** SYS.view.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46;
     // screen radius of a true radius (cm): linear, or log10(1 + r/r0) so the star, the planets and the nebula share a view
     const r0 = Math.max(Rs * 0.6, 0.15 * AU_CM), L0 = Math.log10(1 + Rv / r0);
@@ -4123,7 +4133,7 @@ void main(){
   // glowing (ionized) part, the doubly ionized oxygen rim and the cool gas; for a remnant, the swept up gas
   function n3Radial(D, kind, tau, unrho, Rpx) {
     const N = 256, el = SNR_COL.map(() => new Float64Array(N)), ion = new Float64Array(N), oiii = new Float64Array(N), neu = new Float64Array(N), ism = new Float64Array(N);
-    let sh = [], Rion = Infinity, hot = false, ismS = null;
+    let sh = [], Rion = Infinity, hot = false, ismS = null, ionM = 0, allM = 0;
     if (kind === 'pn') { const ns = nebState(D, tau); sh = ns.sh; Rion = isFinite(ns.Rion) ? ns.Rion : Infinity; hot = !!(ns.st && ns.st.Teff > 40000); }
     else if (kind === 'birth') { const B = birthAt(D, BIRTH.t), out = { el, ion, oiii, neu, ism, N, cold: new Float64Array(N), warm: new Float64Array(N) };
       for (let k = 0; k < N; k++) { const r = unrho(((k + 0.5) / N) * 1.5 * Rpx), rh = birthRho(B, r); out.cold[k] = rh * r * r;   /* mass per unit radius, so the whole core shows (flat for Shu's sphere) */ out.warm[k] = rh / (1 + (r / B.r100) ** 2); }
@@ -4136,10 +4146,17 @@ void main(){
         if (r < s.r0 || r > s.r1) continue;
         const rho = s.rho || 0;
         for (let e = 0; e < el.length; e++) el[e][k] += rho * (s.x[SNR_COL[e][0]] || 0);
-        if (kind === 'pn') { if (r <= Rion) { ion[k] += rho * rho; if (hot && s.rim) oiii[k] += rho * rho; } else neu[k] += rho; }
+        if (kind === 'pn') { if (r <= Rion) { ion[k] += rho * rho; ionM += rho * r * r; if (hot && s.rim) oiii[k] += rho * rho; } else neu[k] += rho; allM += rho * r * r; }
       }
     }
-    return { el, ion, oiii, neu, ism, N };
+    return { el, ion, oiii, neu, ism, N, ionShare: allM > 0 ? ionM / allM : 0 };
+  }
+  /* channel weights change smoothly in time (time constant 0.6 s), so the cloud's colors never jump between frames */
+  const N3W = { w: [null, null], t: 0 };
+  function n3Ease(j, target) {
+    const now = performance.now(), dt = N3W.t ? Math.min(0.2, (now - N3W.t) / 1000) : 1; if (j === 0) N3W.t = now;
+    if (N3W.w[j] == null || reduced) N3W.w[j] = target; else N3W.w[j] += (target - N3W.w[j]) * (1 - Math.exp(-dt / 0.6));
+    return N3W.w[j];
   }
   const n3Max = (a) => { let m = 1e-300; for (const v of a) m = Math.max(m, v); return m; };
   /* fill the four channels the shader reads, and their colors, for the chosen look */
@@ -4162,7 +4179,10 @@ void main(){
     } else if (kind === 'pn') {
       /* telescope colors: each kind of glow on its own scale, like a filter in a Hubble picture; red hydrogen, teal oxygen,
          and the cool gas and dust in amber, as an infrared picture shows it */
-      ch[0] = norm(R.ion); ch[1] = norm(R.oiii).map((v) => 0.7 * v); ch[2] = norm(R.neu); cols[0] = [1, 0.25, 0.2]; cols[1] = [0.2, 0.9, 0.85]; cols[2] = [0.95, 0.55, 0.2];
+      /* a trace of glowing gas fades in with its share of the gas (full once it is a tenth), so a flicker of ionization
+         in a cool giant's wind does not flash the whole cloud red */
+      const gI = n3Ease(0, clamp(R.ionShare * 10, 0, 1)), gO = n3Ease(1, n3Max(R.oiii) > 1e-300 ? 1 : 0);
+      ch[0] = norm(R.ion).map((v) => v * gI); ch[1] = norm(R.oiii).map((v) => 0.7 * v * gO); ch[2] = norm(R.neu); cols[0] = [1, 0.25, 0.2]; cols[1] = [0.2, 0.9, 0.85]; cols[2] = [0.95, 0.55, 0.2];
       const n = idx('n14'); if (n >= 0 && n3Max(R.el[n]) > 1e-200) { ch[3] = norm(R.el[n].map((v, k) => (R.ion[k] > 0 ? v : 0))).map((v) => v * 0.5); cols[3] = [0.95, 0.3, 0.7]; }
     } else {
       /* remnant: hydrogen and the swept up gas red, oxygen teal, silicon to calcium orange, iron group blue */
@@ -4349,13 +4369,19 @@ void main(){
       const fresh = !SYS.view || SYS.view.D !== D || !String(SYS.view.kind).startsWith('core');
       SYS.view = { lv: fresh && !reduced ? Math.log10(C.Rstar * 1.15) : home, tgt: home, D, kind: 'core' + fails }; SYS.dive = fresh && !reduced && t < C.tB; SYS.diveT = 0;
     }
-    { const q = focus / 10 ** SYS.view.tgt; if (q > 1.05 || q < 0.4) SYS.view.tgt = home; }
+    SYS.view.tgt = home;
     let easing = false;
     if (SYS.dive && S.playing) SYS.diveT += dt || 0;
     /* the dive: hold on the star a moment while the cut opens, then fall in */
     if (SYS.dive && SYS.diveT <= 0.9) easing = S.playing;
-    else if (SYS.dive) { const dd = SYS.view.tgt - SYS.view.lv, st = 1.2 * (dt || 0); if (Math.abs(dd) <= st || reduced) { SYS.view.lv = SYS.view.tgt; SYS.dive = false; } else SYS.view.lv += Math.sign(dd) * st * Math.min(1, 0.25 + Math.abs(dd)); easing = true; }
-    else { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    else if (SYS.dive) {
+      /* the dive speeds up gently, then hands its speed to the smooth follow for the last stretch, so it never jolts */
+      const dd = SYS.view.tgt - SYS.view.lv, sp = 1.2 * Math.min(1, (SYS.diveT - 0.9) / 0.8) * Math.min(1, 0.25 + Math.abs(dd));
+      if (reduced) { SYS.view.lv = SYS.view.tgt; SYS.dive = false; }
+      else if (Math.abs(dd) < 0.4) { SYS.dive = false; SYS.view.v = Math.sign(dd) * sp; follow(SYS.view, SYS.view.tgt, dt); }
+      else SYS.view.lv += Math.sign(dd) * sp * (dt || 0);
+      easing = true; }
+    else if (follow(SYS.view, SYS.view.tgt, dt)) easing = true;
     $('neb3dLbl').hidden = $('nebLook').hidden = $('nebShape').hidden = true;   /* the 3D cloud is for the gas afterward */
     if (SYS.view.lv0 == null) SYS.view.lv0 = SYS.dive ? SYS.view.lv : SYS.view.lv + 9;
     /* through the first part of the dive the scale turns from linear (as the 3D star is drawn) to log, and the cut opens
@@ -4597,9 +4623,9 @@ void main(){
     if (logOn) fit = Math.max(fit, 40 * AU_CM);
     const home = Math.log10(fit);
     if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || SYS.view.kind !== kind + fails || reduced) SYS.view = { lv: home, tgt: home, D, log: logOn, kind: kind + fails };
-    { const q = fit / 10 ** SYS.view.tgt; if (q > 1.02 || q < (logOn ? 0.1 : 0.45)) SYS.view.tgt = home; }
+    SYS.view.tgt = home;
     let easing = false;
-    { const dd = SYS.view.tgt - SYS.view.lv; if (Math.abs(dd) > 0.002) { SYS.view.lv += dd * (1 - Math.exp(-(dt || 0) / GROW_TAU)); easing = true; } else SYS.view.lv = SYS.view.tgt; }
+    if (follow(SYS.view, SYS.view.tgt, dt)) easing = true;
     const Rv = 10 ** SYS.view.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46;
     /* after the blast the log scale turns linear inside a twentieth of the blast wave's radius, so the layers of the star's
        gas stay apart on screen */
@@ -4757,16 +4783,18 @@ void main(){
   // called from frame(): shows or hides the wide view, drives the clock after the giant stage, draws; true when it drew
   function sysFrame(dt) {
     if (BIRTH.on) { $('nebNext').hidden = true; return birthFrame(dt); }
+    /* the wide view fades in over the star view as it opens */
+    if (SYS.fadeIn != null && SYS.fadeIn < 1) { SYS.fadeIn = Math.min(1, SYS.fadeIn + (dt || 0) / 0.9); $('nebWrap').style.opacity = SYS.fadeIn < 1 ? String(SYS.fadeIn) : ''; }
     const on = sysOn(), wrap = $('nebWrap');
     if (!on) {
-      if (NEB.kind === 'sys') { NEB.kind = null; NEB.open = false; wrap.hidden = true; $('sysNote').hidden = true; }
+      if (NEB.kind === 'sys') { NEB.kind = null; NEB.open = false; wrap.hidden = true; $('sysNote').hidden = true; wrap.style.opacity = ''; SYS.fadeIn = 1; }
       $('nebNext').hidden = true;
       $('nebGL').hidden = true; $('neb3dLbl').hidden = $('nebLook').hidden = $('nebShape').hidden = true;
       SYS.drive = false;
       return false;
     }
     if (NEB.kind !== 'sys') {
-      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false;
+      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false; SYS.fadeIn = S.playing && !reduced ? 0 : 1;
       $('nebTitle').textContent = sysKind(S.D) === 'sn' ? 'Remnant and its gas' : 'Star and its gas'; $('nebT').hidden = $('nebPlay').hidden = true; $('nebAge').hidden = false;
       $('nebPulsar').hidden = true; $('nebLogLbl').hidden = false;
     }
@@ -5717,7 +5745,7 @@ void main(){
   }
   else $('msg').textContent = 'No datasets are embedded in this page. Use Load MESA file to open a .json.gz from extract_profiles.py.';
   /* for the break-it test (tools/breakit/star-slice.cjs) */
-  window.__ss = { S, SYS, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, coreEvent, nebFitR, n3Radial, n3Channels, get view() { return view; } };
+  window.__ss = { S, SYS, get growV() { return growV; }, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, coreEvent, nebFitR, n3Radial, n3Channels, get view() { return view; } };
   /* what the picture shows now, for a screen reader (VD.describe): the star at the saved moment on show, from the run's own numbers; the 3D view is described when it is created */
   function srPic() {
     const D = S.D, mo = cur();
