@@ -438,6 +438,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const [ax, ay] = back(sx, y0), [bx, by] = back(sx, y1);
     const g = c.createLinearGradient(ax, (ay + by) / 2, sx, (y0 + y1) / 2); g.addColorStop(0, rgba(col, 0.05)); g.addColorStop(1, rgba(col, 0.28));
     c.fillStyle = g; c.beginPath(); c.moveTo(ax, ay); c.lineTo(sx, y0); c.lineTo(sx, y1); c.lineTo(bx, by); c.closePath(); c.fill();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: distinct edge patterns for the two incident beams): solid edges for the reference, dashed for the object */
+    c.save(); c.strokeStyle = rgba(col, 0.9); c.lineWidth = 1.6 * p; c.setLineDash(/^object/.test(name || '') ? [7 * p, 5 * p] : []); c.beginPath(); c.moveTo(ax, ay); c.lineTo(sx, y0); c.moveTo(bx, by); c.lineTo(sx, y1); c.stroke(); c.restore();
     /* wavefronts, drawn 2000 times farther apart than they are */
     const sp = lamNm * 1e-6 * 2000 * sc; c.strokeStyle = rgba(col, 0.5); c.lineWidth = 1;
     c.save(); c.beginPath(); c.moveTo(ax, ay); c.lineTo(sx, y0); c.lineTo(sx, y1); c.lineTo(bx, by); c.closePath(); c.clip();
