@@ -511,7 +511,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.save(); rr(m, m, rw - 2 * m, rh - 2 * m, 14 * p); ctx.clip(); ctx.strokeStyle = T.tableGrain;
       for (const [fy, ph, amp] of DECO.grain) { const y = m + fy * (rh - 2 * m); ctx.lineWidth = (1 + amp / 3) * p; ctx.beginPath(); for (let x = 0; x <= rw; x += 12 * p) { const yy = y + amp * p * Math.sin(x / (90 * p) + ph); x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); }
       ctx.restore();
-      ctx.strokeStyle = T.gridStrong; ctx.lineWidth = 1.5; ctx.setLineDash([5 * p, 5 * p]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: a firmer edge on the orbit) */
+      ctx.save(); ctx.strokeStyle = T.muted; ctx.globalAlpha = 0.8; ctx.lineWidth = 2 * p; ctx.setLineDash([7 * p, 5 * p]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.restore();
     } else if (S.preset === 'flat' || S.preset === 'bank' || S.preset === 'speed') {
       // grass, a two lane road whose outer lane the car follows, red and white curbs, trees outside
       const ri = Math.max(p, R - 31 * p), ro = R + 11 * p;   /* never a negative radius while the stage is still being laid out (student view, 2026-11-15) */
