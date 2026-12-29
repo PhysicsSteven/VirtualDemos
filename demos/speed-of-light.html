@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="lib/vd.css">
 <script src="lib/vd.js"></script>
 <script src="lib/vdpanel.js"></script>
-<script src="lib/vd3.js"></script>
+<script src="lib/vd3.js"></script><script src="lib/vd3kit.js"></script>
 <style>
 /* Layout: the 3D optics bench across the top of the stage, the measuring microscope and the top view below it; instrument rail on the right; stacks on phones. */
 :root {
@@ -959,7 +959,13 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     scene.add(new THREE.HemisphereLight(0xf4f0ea, 0x3a3530, 0.75));
     const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-1.5, -2.5, 4); scene.add(sun);
     const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(2, 1, 1.5); scene.add(fill);
-    const std = (c, r = 0.55, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+    /* graphics pass 2026-12-29: soft shadows from the key light on the table, and a studio reflection on every metal part and
+       on the glass, so steel, mirrors and lenses read as steel, mirrors and lenses (pictures only) */
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.radius = 3;
+    Object.assign(sun.shadow.camera, { left: -1.1, right: 1.1, top: 0.8, bottom: -0.8, near: 0.5, far: 9 }); sun.target.position.set(-0.55, -0.06, 0); scene.add(sun.target);
+    const env = window.VD3K && VD3K.studioEnv ? VD3K.studioEnv(renderer) : null;
+    const std = (c, r = 0.55, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, envMap: m >= 0.3 ? env : null, envMapIntensity: m >= 0.3 ? 0.9 : 1 });
     const add = (m, parent) => { (parent || scene).add(m); return m; };
     const box = (w, d, h, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, d, h), mat); m.position.set(x, y, z); return add(m, parent); };
     const cylX = (r, len, mat, x, y, z, parent, seg = 32) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat); m.rotation.z = Math.PI / 2; m.position.set(x, y, z); return add(m, parent); };
@@ -974,7 +980,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     // rail
     const black = std(0x1b1916, 0.45, 0.3), steel = std(0xaaa39b, 0.32, 0.75), dark = std(0x2d2a25, 0.5, 0.2);
     box(1.42, 0.045, 0.03, black, -0.66, 0, 0.015);
-    const glass = new THREE.MeshStandardMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0.38, roughness: 0.05, metalness: 0.1 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0.38, roughness: 0.05, metalness: 0.1, envMap: env, envMapIntensity: 1.4 });
     const carrier = (w) => { const g = new THREE.Group(); box(w, 0.06, 0.018, steel, 0, 0, 0.039, g); cylZ(0.006, H0 - 0.05, steel, 0, 0, 0.048 + (H0 - 0.05) / 2, g); scene.add(g); return g; };
     // laser
     const laserG = new THREE.Group(); scene.add(laserG);
@@ -1049,6 +1055,8 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const gripMat = () => new THREE.MeshBasicMaterial({ color: 0x69a0ff, transparent: true, opacity: 0.55, depthWrite: false });
     const grip = (r, tube) => { const g = new THREE.Mesh(new THREE.TorusGeometry(r, tube || 0.0025, 8, 40), gripMat()); scene.add(g); return g; };
     const l2Grip = grip(0.04); const l1Grip = grip(0.03); const mfGrip = grip(0.06); const knobGrip = grip(0.023); const thGrip = grip(0.014); thGrip.rotation.y = Math.PI / 2;
+    /* every solid part casts a shadow; the table top takes them (beams, glows, grips, labels and glass do not) */
+    scene.traverse((o) => { if (!o.isMesh || !o.material || o.material.transparent || o.material.isMeshBasicMaterial) return; o.castShadow = true; o.receiveShadow = true; });
     G.renderer = renderer; G.scene = scene; G.cam = cam; G.el = el;
     Object.assign(G, { laserG, L1G, L2G, BSG, MRG, mirrorG, blur, MFG, beams, spots, brk, labels, setLabel, ctl, knob, knobTop, thimble, knurl, l2Grip, mfGrip, knobGrip, thGrip, l1Grip, L2lens, mfHolder });
     G.pick = [{ id: 'L2', objs: [L2G], grip: l2Grip, cursor: 'ew-resize' }, { id: 'L1', objs: [L1G], grip: l1Grip, cursor: 'ew-resize' }, { id: 'MF', objs: [MFG], grip: mfGrip, cursor: 'move' },
@@ -1139,7 +1147,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   }
   function fitCam() {
     const [W, H] = dims.gl; const asp = W / Math.max(1, H), t = Math.tan(15 * Math.PI / 180);
-    const d = Math.max(1.06 / (t * asp), 0.5 / t) * orbit.zoom;
+    const d = Math.max(0.97 / (t * asp), 0.46 / t) * orbit.zoom;
     const tx = -0.6, ty = 0.0, tz = 0.05;
     G.cam.aspect = asp; G.cam.position.set(tx + d * Math.sin(orbit.phi) * Math.cos(orbit.theta), ty + d * Math.sin(orbit.phi) * Math.sin(orbit.theta), tz + d * Math.cos(orbit.phi));
     G.cam.lookAt(tx, ty, tz); G.cam.updateProjectionMatrix();

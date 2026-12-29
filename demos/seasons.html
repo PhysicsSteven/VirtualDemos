@@ -659,7 +659,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const SPACE = { canvas: 'rgba(13,10,6,0.78)', ink: '#eeeae4', muted: '#b6ab9c', relief: '#40372c', gridStrong: '#544a3c', pos: '#ff7660', accent: '#fbc26d', sun: '#f5c451' };
   const T3 = { S: null, on: false, cam: 'orbit', earth: null, tiltG: null, spinG: null, ring: null, pin: null, ghosts: [], ghostMat: null, exag: null, line: null, disc: null, follow: null, tries: 0, sub: null, axis: null };
   // Whole orbit: today's Earth drawn larger than the faded season Earths, so its axis, latitude ring and the point under the Sun read
-  const BIG3 = 1.6;
+  const BIG3 = 2.0;   /* was 1.6; larger since the graphics pass of 2026-12-29 so the day and night halves read in class */
   const spinFor = (T, eps) => { const lam = orbitAt(T).lam; return Math.atan2(Math.sin(lam) * Math.cos(eps), Math.cos(lam)) - OBS_LON; };
   function init3D() {
     const S3 = VD3K.stage(cv.orbit.parentElement, { before: cv.orbit, fov: 30, near: 0.005, far: 3000, sky: '#04060b' });
@@ -680,6 +680,17 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     T3.pin = new THREE.Mesh(new THREE.SphereGeometry(ER3 * 0.09, 16, 12), new THREE.MeshBasicMaterial({ color: '#7fb0ff' }));
     T3.ghostMat = new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0, transparent: true, opacity: 0.55 });
     T3.follow = VD3K.follow({ x: 0, y: 0, z: 0 }, 0.18);
+    /* graphics pass 2026-12-29 (GPT visual audit: keep the terminator legible against both hemispheres). The terminator: the
+       great circle square to the sunlight, a thin warm line, so the boundary of the lit half shows even where the globe's
+       night side meets black space. A thin air glow on the lit limb (a picture only, not to scale). */
+    T3.term = new THREE.Mesh(new THREE.TorusGeometry(1, 0.011, 8, 160), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.85, depthWrite: false }));
+    sc.add(T3.term);
+    T3.air = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({
+      uniforms: { sunW: { value: new THREE.Vector3(1, 0, 0) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+      vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = normalize(mat3(modelMatrix) * normal); vN = normalize(normalMatrix * normal); vV = normalize(-(viewMatrix * w).xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: 'uniform vec3 sunW; varying vec3 vN; varying vec3 vV; varying vec3 vW; void main() { float rim = pow(1.0 - max(dot(vN, vV), 0.0), 2.6); float lit = smoothstep(-0.25, 0.35, dot(vW, sunW)); gl_FragColor = vec4(vec3(0.42, 0.66, 1.0) * rim * lit * 0.8, 1.0); }'
+    }));
+    sc.add(T3.air);
     VD3K.earth(S3, { r: ER3, seg: 64 }, (pl) => {
       T3.earth = pl; T3.tiltG.add(pl); T3.spinG = pl.ball.parent; T3.spinG.add(T3.pin);
       for (let i = 0; i < 4; i++) {
@@ -717,7 +728,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       T3.follow.to(hE[0], hE[1], hE[2], T3.snap); T3.snap = false;
       S3.place(o, T3.follow.at, ER3 * 9 / Math.min(1, asp));
     } else {
-      const rx = layers.exag ? 1.36 : 1.08, half = Math.max(rx / (t * asp), (rx * Math.sin(view.el) + 0.3) / t);
+      const rx = (layers.exag ? 1.36 : 1.08) + ER3 * (BIG3 - 1.6) * 1.5, half = Math.max(rx / (t * asp), (rx * Math.sin(view.el) + 0.3) / t);
       // the date and title go under the picture on a narrow pane, so only a thin band is kept above it there
       const top = (W < 560 * ps ? (W < 470 ? 48 : 18) : 64) * ps, bot = (W < 560 * ps ? (W < 470 ? 110 : 60) : 26) * ps, k = H / Math.max(1, H - top - bot);
       T3.follow.to(0, 0, 0, true);
@@ -731,6 +742,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const big = near ? 1 : BIG3; T3.tiltG.scale.setScalar(big);
     T3.axis.scale.set(near ? 1 : 1.8, 1, near ? 1 : 1.8);
     { const r = Math.hypot(hE[0], hE[1], hE[2]), k = 1 - ER3 * big * 1.01 / r; T3.sub.position.set(hE[0] * k, hE[1] * k, hE[2] * k); T3.sub.scale.setScalar(big); }
+    { const big2 = near ? 1 : BIG3, r = Math.hypot(hE[0], hE[1], hE[2]) || 1;
+      T3.term.position.set(hE[0], hE[1], hE[2]); T3.term.lookAt(0, 0, 0); T3.term.scale.set(ER3 * big2 * 1.003, ER3 * big2 * 1.003, ER3 * big2 * (near ? 0.5 : 1));
+      T3.air.position.set(hE[0], hE[1], hE[2]); T3.air.scale.setScalar(ER3 * big2 * 1.045); T3.air.material.uniforms.sunW.value.set(-hE[0] / r, -hE[1] / r, -hE[2] / r); }
     T3.ring.scale.set(ER3 * 1.004 * Math.cos(ph), ER3 * 1.004 * Math.cos(ph), ER3 * (near ? 0.6 : 1.4));
     T3.ring.position.z = ER3 * Math.sin(ph);
     T3.pin.position.set(ER3 * Math.cos(ph) * Math.cos(OBS_LON), ER3 * Math.cos(ph) * Math.sin(OBS_LON), ER3 * Math.sin(ph)).multiplyScalar(1.01);

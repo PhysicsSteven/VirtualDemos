@@ -327,6 +327,10 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
   const AZ = -0.55, EL = 0.32;
   function proj(x, y, z, cx, cy, sc) { const xr = x * Math.cos(AZ) - y * Math.sin(AZ), yr = x * Math.sin(AZ) + y * Math.cos(AZ);
     return [cx + sc * xr, cy - sc * (z * Math.cos(EL) - yr * Math.sin(EL)), yr * Math.cos(EL) + z * Math.sin(EL)]; }
+  /* the precession's angular velocity Ω, drawn up (or down) the post from the pivot: with L and the torque it closes the picture
+     dL/dt = Ω × L, and it turns over with the spin (graphics pass, 2026-12-29). Direction only: its drawn length is fixed. */
+  const VEC_O = 0.1;
+  const precRate = (c, s) => { const pd = phidot(c, s.th, s.pp ?? c.pphi); return isFinite(pd) && Math.abs(pd) > 1e-4 ? pd : 0; };
   function arrow(a, b, col, w, lab) {
     const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); if (L < 3) return; const ux = dx / L, uy = dy / L, h = Math.min(12, L * 0.4) * w / 2.5;
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] - ux * h, b[1] - uy * h); ctx.stroke();
@@ -353,6 +357,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
       if (S.vecs && c.w3 > 0 && !S.fell) {
         const tau = cross(C, [0, 0, -MW * G]), tm = Math.hypot(...tau) || 1;
         lab(C.map((x, i) => x + e[i] * 0.16), 'L', T.Lv, C); lab(C.map((x, i) => x + tau[i] / tm * VEC_T), 'τ = dL/dt', T.tauInk, C); lab([C[0], C[1], C[2] - VEC_W], 'Mg', T.muted, C);
+        { const pd = precRate(c, s); if (pd) { const a = Q([0, 0, Math.sign(pd) * VEC_O * 0.7]); if (a[2] < 1) { ctx.fillStyle = T.accent; ctx.font = `700 ${12 * p}px ${T.ui}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; halo('Ω', a[0] + 9 * p, a[1]); } } }
       }
       const st = strobeNow(c), cb = $('camBar'); cb.style.bottom = `${Hh - h3 + 8}px`;
       if (st) { ctx.font = `${10.5 * p}px ${T.mono}`; ctx.fillStyle = T.muted; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
@@ -428,6 +433,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
       arrow(wc, P(...C.map((x, i) => x + e[i] * Lsc)), T.Lv, 3 * p, 'L');
       arrow(wc, P(...C.map((x, i) => x + tau[i] / tmag * VEC_T)), T.tau, 2.5 * p, 'τ = dL/dt');
       const mg = P(C[0], C[1], C[2] - VEC_W); arrow(wc, mg, T.muted, 1.5 * p, 'Mg');
+      const pd = precRate(c, s); if (pd) arrow(P(0, 0, 0), P(0, 0, Math.sign(pd) * VEC_O), T.accent, 2.5 * p, 'Ω');
     }
     }
     if (G3.on && g3) { strip3(c, p, stripH); return; }
@@ -673,8 +679,10 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     spinA.add(curl, curlHd); arm.add(spinA);
     // arrows for L, the torque and the weight: a shaft and a cone, scaled to length
     function arrow3() { const m = new THREE.MeshStandardMaterial({ roughness: 0.5 }), g = new THREE.Group(), sh = mesh(unitZ(0.0022, 10), m), hd = mesh(new THREE.ConeGeometry(0.0065, 0.018, 16).rotateX(Math.PI / 2), m); g.add(sh, hd); g.userData = { m, sh, hd }; scene.add(g); return g; }
-    const aL = arrow3(), aT = arrow3(), aW = arrow3();
-    g3 = { S3, r, el, scene, cam, ringM, ring, limM, lims, gate, gateM, eyeM, ledM, beamM, timer, leadM, tipTr, lTr, arm, axle, axleM, wheel, disk, diskSideM, diskFaceM, faceCv, faceTex, rim, tyreM, rimM, spokeM, spokes, valveM, blur, blurM, web, webM, spinA, spinM, aL, aT, aW, baseM, postM, darkM,
+    const aL = arrow3(), aT = arrow3(), aW = arrow3(), aO = arrow3();
+    /* graphics pass 2026-12-29: a studio reflection on the steel and painted metal, so the post, axle, hub and spokes read as metal */
+    { const env = VD3K.studioEnv ? VD3K.studioEnv(r) : null; if (env) for (const m of [baseM, postM, axleM, rimM, spokeM, diskSideM, diskFaceM]) { m.envMap = env; m.envMapIntensity = 0.85; m.needsUpdate = true; } }
+    g3 = { S3, r, el, scene, cam, ringM, ring, limM, lims, gate, gateM, eyeM, ledM, beamM, timer, leadM, tipTr, lTr, arm, axle, axleM, wheel, disk, diskSideM, diskFaceM, faceCv, faceTex, rim, tyreM, rimM, spokeM, spokes, valveM, blur, blurM, web, webM, spinA, spinM, aL, aT, aW, aO, baseM, postM, darkM,
       /* the timer stands to the right on a wide picture, back left on a narrow one (a phone), where the right would be cut off */
       lead: (d, wide) => { const lk = d + (wide ? 'w' : 'n'); if (lk === leadD) return; leadD = lk; if (lead) S3.dispose(lead);
         if (wide) timerAt.position.set(0.28, 0.16, -POST_H); else timerAt.position.set(-0.25, 0.17, -POST_H); timerAt.updateMatrixWorld(true);
@@ -695,7 +703,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     g.ringM.color = col(T.gridStrong, '#dad3ca'); g.gateM.color = col(T.tyre, '#37322c'); g.eyeM.color = col(T.accent, '#c4811c'); g.beamM.color = col(T.accent, '#2b60b5'); g.leadM.color = col(T.tyre, '#37322c');
     g.diskSideM.color = col(T.wheel, '#2b60b5').multiplyScalar(0.8); g.tyreM.color = col(T.tyre, '#37322c'); g.rimM.color = col(T.wheel, '#2b60b5'); g.spokeM.color = col(T.spoke, '#a1998f'); g.valveM.color = col(T.Lv, '#b0452f');
     g.blurM.color = col(T.spoke, '#a1998f'); g.webM.color = col(T.wheel, '#2b60b5'); g.spinM.color = col(T.Lv, '#b0452f'); g.limM.color = col(T.ink, '#2e271e');
-    g.aL.userData.m.color = col(T.Lv, '#b0452f'); g.aT.userData.m.color = col(T.tau, '#1f8a5a'); g.aW.userData.m.color = col(T.muted, '#857b6d');
+    g.aL.userData.m.color = col(T.Lv, '#b0452f'); g.aT.userData.m.color = col(T.tau, '#1f8a5a'); g.aW.userData.m.color = col(T.muted, '#857b6d'); g.aO.userData.m.color = col(T.accent, '#c4811c');
     G3.bg = col(T.canvas, '#fdfcfb'); G3.cTip = col(T.trail, '#a7740b'); G3.cL = col(T.Lv, '#b0452f'); G3.lit = col('#ff4433', '#ff4433'); G3.unlit = col(T.muted, '#857b6d').multiplyScalar(0.6);
     G3.face = '';
   }
@@ -774,6 +782,7 @@ const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, se
     { const lim = limits(), R = S.d + 0.03; g.lims.forEach((l, i) => { l.visible = !!lim && !reduce; if (!lim) return; const th = (90 - lim[i]) * Math.PI / 180; l.scale.set(R * Math.sin(th), R * Math.sin(th), 1); l.position.z = R * Math.cos(th); }); } trace3(g.lTr, (d) => d + 0.16, 0.0016, G3.cL, !reduce && show);
     const C = e.map((x) => x * S.d), tau = cross(C, [0, 0, -MW * G]);
     setArrow(g.aL, C, show ? e : [0, 0, 0], 0.16); setArrow(g.aT, C, show ? tau : [0, 0, 0], VEC_T); setArrow(g.aW, C, show ? [0, 0, -1] : [0, 0, 0], VEC_W);
+    { const pd = show ? precRate(c, s) : 0; setArrow(g.aO, [0, 0, 0], [0, 0, Math.sign(pd)], VEC_O); }
     g.S3.render();
     return (q) => g.S3.project(q);
   }

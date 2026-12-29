@@ -44,7 +44,12 @@
    VD3K.star(S, { r, color, glow })             an emissive sphere with a soft glow sprite (the Sun, a star); .tint(color)
    VD3K.planet(S, { r, color, tex, night, tilt, seg })   a lit sphere; tex is an image URL or data URL; z is its spin axis tilted by tilt (rad)
    VD3K.earth(S, { r, tilt }, cb)               loads lib/earth.js once (NASA Blue Marble) and calls cb(planet)
-   VD3K.ring(r, { color, dashed, opacity, seg })     a circle in the xy plane (an orbit) */
+   VD3K.ring(r, { color, dashed, opacity, seg })     a circle in the xy plane (an orbit)
+
+   Reflections
+   VD3K.studioEnv(renderer)   a soft studio environment (warm light ceiling with a few soft panels over a darker floor) as a
+                       prefiltered texture, made once per renderer. Pass it as envMap to steel, mirrors, glass and polished parts so they
+                       catch highlights instead of reading flat grey (lifted from collisions.html, 2026-12-29). Pictures only. */
 (function () {
   'use strict';
   var K = window.VD3K = window.VD3K || {};
@@ -287,5 +292,17 @@
     var g = new THREE.BufferGeometry().setFromPoints(pts), m = o.dashed ? new THREE.LineDashedMaterial({ color: o.color || '#9e9282', dashSize: r * 0.04, gapSize: r * 0.03, transparent: true, opacity: o.opacity || 0.7 })
       : new THREE.LineBasicMaterial({ color: o.color || '#9e9282', transparent: true, opacity: o.opacity || 0.7 });
     var l = new THREE.Line(g, m); if (o.dashed) l.computeLineDistances(); return l;
+  };
+  K.studioEnv = function (r) {
+    if (r.__vdEnv) return r.__vdEnv;
+    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; var c = cv.getContext('2d');
+    var gr = c.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#f6f1ea'); gr.addColorStop(0.46, '#b9b0a4'); gr.addColorStop(0.54, '#6f685f'); gr.addColorStop(1, '#3b352e');
+    c.fillStyle = gr; c.fillRect(0, 0, 512, 256);
+    c.filter = 'blur(6px)';
+    [[48, 30, 120, 34], [280, 20, 160, 26], [200, 80, 28, 40], [400, 88, 60, 30]].forEach(function (q) { c.fillStyle = 'rgba(255,252,246,0.95)'; c.fillRect(q[0], q[1], q[2], q[3]); });
+    c.filter = 'none';
+    var t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping;
+    var pm = new THREE.PMREMGenerator(r); r.__vdEnv = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
+    return r.__vdEnv;
   };
 })();
