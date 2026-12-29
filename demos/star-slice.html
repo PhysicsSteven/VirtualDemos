@@ -318,7 +318,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           <button type="button" data-dim="flat" aria-pressed="false">Flat</button>
         </div>
         <button type="button" class="btn" id="nebBtn" aria-pressed="false" hidden title="The gas this star gives back at the end of its life">Nebula</button>
-        <label class="inline-toggle" id="nebLbl" hidden title="When the star starts losing its outer layers, widen the view to show the gas leaving it, the nebula it forms and the planets"><input type="checkbox" id="tNeb">Nebula forms</label>
+        <label class="inline-toggle" id="nebLbl" hidden title="When the star starts losing its outer layers, widen the view to show the gas leaving it, the nebula it forms and the planets"><input type="checkbox" id="tNeb" checked>Nebula forms</label>
         <span class="count mono" id="count" aria-live="off"></span>
         <!-- the playback rate beside the age: saved moments per second at the chosen speed (student view calls, 2026-11-15) -->
         <span class="count prate" id="prate" title="Play steps through the saved MESA moments at this rate; steps where nothing visible changes go ten times faster"></span>
@@ -5176,6 +5176,8 @@ void main(){
   function applyPreset(k) {
     const pr = S.D.presets[k]; if (!pr) return;
     setPlaying(false);
+    /* setups show the star itself, so they turn Nebula forms off (it is on when the page opens, for the whole story) */
+    birthStop(false); $('tNeb').checked = false; SYS.drive = false; SYS.held = false;
     S.hold = false; $('tHold').checked = false;
     /* A moment that needs the flat view's zoom (Strongest burning, Core collapse) showed an empty black cut face in 3D, where the
        camera cannot zoom in that far: there Log radius goes on and the hint says so (student view, 2026-11-15). */
