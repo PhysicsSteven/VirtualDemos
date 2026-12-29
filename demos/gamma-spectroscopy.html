@@ -1221,6 +1221,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c.restore();
   }
   let gammas = [], flashes = [];
+  /* where the counts are landing now (GPT flagship list, 2026-12-29): the counts each channel gained in about the last half second,
+     drawn as a pale cap on its bar, so the spectrum visibly fills from single events (pictures only; Reduce motion leaves it out) */
+  let recent = null, recentOf = null, lastCounts = null;
+  function trackRecent(dt) {
+    const n = spec.counts.length;
+    if (recentOf !== spec || !recent || recent.length !== n) { recent = new Float64Array(n); lastCounts = Float64Array.from(spec.counts); recentOf = spec; return; }
+    const k = Math.exp(-dt / 0.35);
+    for (let j = 0; j < n; j++) { const d = spec.counts[j] - lastCounts[j]; recent[j] = recent[j] * k + (d > 0 ? d : 0); lastCounts[j] = spec.counts[j]; }
+  }
   function drawBench(p) {
     const c = ctx, G = benchGeom(), ps = G.ps, X = G.X, Y = G.Y, sc = G.sc;
     c.save(); c.beginPath(); c.rect(p.x, p.y, p.w, p.h); c.clip();
@@ -1444,12 +1453,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     // spectrum: one bar per channel, or the maximum per pixel column when channels outnumber pixels
     c.save(); c.beginPath(); c.rect(box.L, box.T - 1, box.R - box.L, box.B - box.T + 2); c.clip();
     const inRoi = new Uint8Array(S.N); rois.forEach((r, i) => { for (let j = Math.max(0, r.a); j <= Math.min(S.N - 1, r.b); j++) inRoi[j] = i === roiSel ? 2 : 1; });
-    const pxPerCh = (box.R - box.L) / (view[1] - view[0]);
+    const pxPerCh = (box.R - box.L) / (view[1] - view[0]), fresh = acquiring && !reduce && recent && recentOf === spec && recent.length === S.N;
     if (pxPerCh >= 1.5) {
       for (let j = v0; j < v1; j++) {
         const v = spec.counts[j]; if (v <= 0) continue;
         const x = X(j), w = Math.max(1, pxPerCh - (pxPerCh > 4 ? 1 : 0)), y = Y(v);
         c.fillStyle = inRoi[j] ? T.scrRoi : T.scrData; c.globalAlpha = inRoi[j] === 1 ? 0.7 : 1; c.fillRect(x, y, w, box.B - y);
+        if (fresh && recent[j] > 0.05) { const yr = Y(Math.max(0, v - recent[j])); c.fillStyle = '#fff4d6'; c.globalAlpha = Math.min(0.85, 0.35 + recent[j] / 3); c.fillRect(x, y, w, Math.max(1, yr - y)); }
       }
       c.globalAlpha = 1;
     } else {
@@ -1459,6 +1469,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         let v = 0, roi = 0; for (let j = Math.max(0, a); j < Math.min(S.N, b); j++) { if (spec.counts[j] > v) v = spec.counts[j]; if (inRoi[j] > roi) roi = inRoi[j]; }
         if (v <= 0) continue; const y = Y(v);
         c.fillStyle = roi ? T.scrRoi : T.scrData; c.globalAlpha = roi === 1 ? 0.7 : 1; c.fillRect(box.L + px, y, 1, box.B - y);
+        if (fresh) { let r = 0; for (let j = Math.max(0, a); j < Math.min(S.N, b); j++) if (spec.counts[j] === v) { r = recent[j]; break; }
+          if (r > 0.05) { const yr = Y(Math.max(0, v - r)); c.fillStyle = '#fff4d6'; c.globalAlpha = Math.min(0.85, 0.35 + r / 3); c.fillRect(box.L + px, y, 1, Math.max(1, yr - y)); } }
       }
       c.globalAlpha = 1;
     }
@@ -1870,6 +1882,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     recompute();
     if (acquiring && ready) {
       const done = C.acquire(spec, rates, nIn, dt * S.speed, rnd, S.ptime);
+      if (!reduce) trackRecent(dt);
       if (done) stop();
       // drawn gamma rays: a small sample, more when the rate is higher
       if (!reduce && S.src !== 'none' && dep) {
