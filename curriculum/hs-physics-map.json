@@ -433,7 +433,10 @@
      "worksheets": [
       "gps-clocks",
       "spacetime"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     }
    ]
   },
@@ -953,7 +956,10 @@
      "demos": [
       "radioactive-decay",
       "nuclear-reactions"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     },
     {
      "sec": "22.3",
