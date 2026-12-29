@@ -397,6 +397,8 @@
       ctx.strokeStyle = rgbs(sun, 1); ctx.lineWidth = 2.4 * p; ctx.beginPath(); ctx.moveTo(P0.x, y); ctx.lineTo(x, y); ctx.stroke();
       main = rayPath(S.b, 589, S.k, sun, 0, 0, S.lost);
     } else main = rayPath(S.b, S.lam, S.k, specRGB(S.lam), 2.4 * p, 1, S.lost);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: mark successive encounters with the same boundary): a ring wherever the ray meets the drop's surface */
+    for (const q of main.P) { ctx.fillStyle = T.room; ctx.beginPath(); ctx.arc(q[0], q[1], 4.5 * p, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = T.rInk; ctx.lineWidth = 1.8 * p; ctx.stroke(); }
     /* the normal and the angles i and r at the entry point */
     const n = rbN(S.white ? 589 : S.lam), a = rbAngles(S.b, n), E0 = main.P[0], nx = (E0[0] - cx) / R, ny = (E0[1] - cy) / R;
     ctx.strokeStyle = T.rMuted; ctx.lineWidth = 1 * p; ctx.setLineDash([2 * p, 3 * p]);
