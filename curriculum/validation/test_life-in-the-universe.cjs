@@ -3,7 +3,7 @@
    temperature, the Drake equation and spacing, and the simulated galaxy's mean count. */
 const assert = require('node:assert/strict');
 const { core } = require('./demo_source.cjs');
-const C = core('life-in-the-universe', 'EVENTS,EONS,beforeEnd,onClock,HZ_IN,HZ_OUT,SSUN,SIGMA,ALBEDO,T0,hz,lumOfMass,lifeGyr,tempK,SUN_AGE,sunLum,sunLeavesZone,STARS,DISK_R,drake,spacing,galaxy,galaxyStep');
+const C = core('planet-temperatures@life', 'EVENTS,EONS,beforeEnd,onClock,HZ_IN,HZ_OUT,SSUN,SIGMA,ALBEDO,T0,hz,lumOfMass,lifeGyr,tempK,SUN_AGE,sunLum,sunLeavesZone,STARS,DISK_R,drake,spacing,galaxy,galaxyStep');
 const near = (a, b, rel, msg) => assert.ok(Math.abs(a - b) <= rel * Math.abs(b), `${msg}: ${a} against ${b} (allowed ${rel * 100}%)`);
 let n = 0; const ok = (s) => { n++; console.log(`ok ${n} ${s}`); };
 const ev = (id) => C.EVENTS.find((e) => e.id === id).ago;

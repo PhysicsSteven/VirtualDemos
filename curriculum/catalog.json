@@ -179,13 +179,17 @@
     {
      "demo": "planet-temperatures",
      "title": "Planet Temperatures and Habitable Zones",
-     "desc": "Move a planet nearer or farther from its star, change how much light it reflects and how much heat its air traps, and match the measured temperatures of Mercury, Venus, Earth, the Moon and Mars. Then find the habitable zone around the Sun and two red dwarfs, and see which worlds can keep their air.",
+     "desc": "Move a planet nearer or farther from its star, change how much light it reflects and how much heat its air traps, and match the measured temperatures of Mercury, Venus, Earth, the Moon and Mars. Then find the habitable zone around the Sun and two red dwarfs, and see which worlds can keep their air. In the Life in the Universe view, squeeze Earth's history into one class or one year, see which stars live long enough for complex life, and multiply the Drake equation to fill a model Milky Way with civilizations.",
      "tags": [
       "inverse square law",
       "albedo",
       "greenhouse effect",
       "habitable zone",
-      "escape speed"
+      "escape speed",
+      "astrobiology",
+      "Drake equation",
+      "cosmic calendar",
+      "star lifetimes"
      ]
     },
     {
@@ -337,17 +341,6 @@
       "radiation pressure",
       "meteor showers",
       "radiant"
-     ]
-    },
-    {
-     "demo": "life-in-the-universe",
-     "title": "Life in the Universe",
-     "desc": "Squeeze Earth's history into one day or one year and see how late animals and people arrive. Find the habitable zone of the Sun, a red dwarf or TRAPPIST-1 and watch it move out as the Sun brightens. Then multiply the Drake equation, factor by factor, and scatter the civilizations it predicts across a model Milky Way.",
-     "tags": [
-      "astrobiology",
-      "habitable zone",
-      "Drake equation",
-      "cosmic calendar"
      ]
     },
     {

@@ -48,7 +48,6 @@ window.VD_SHORTCUTS = {
     ["← →", "Turn the view 10° (Collision)", "on the picture"]
   ],
   "gravitational-waves": [],
-  "life-in-the-universe": [],
   "milky-way": [
     ["+ −", "Zoom in or out about the center", "on the picture"],
     ["← →", "Pick the previous or next cluster (Shapley's clusters, Two populations)", "on the picture"],

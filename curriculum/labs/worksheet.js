@@ -676,7 +676,7 @@
         { table: 1, when: (rows) => rows.length > 1 && rows.every((r) => r.part === 'tails') && new Set(rows.map((r) => r.comet)).size > 1, cols: ['row', 'comet', 'q_au', 'Q_au', null, 'P_yr', null] }] },
     /* Table 1: Reading | Star | Sun's age | M | L | Inner edge | Outer edge | Lifetime | d | T | In the zone? | √L (typed);
        Drake readings go to Table 2: Reading | L | Born a year | N | Transmitting now | Spacing | Hello and an answer */
-    'habitable-zones': { demo: 'Life in the Universe', cols: ['row', 'star', 'age_Gyr', 'M', 'L', 'hz_in', 'hz_out', 'life_Gyr', 'd_au', 'T_K', 'in_zone', null],
+    'habitable-zones': { demo: 'Planet Temperatures and Habitable Zones (Life in the Universe)', cols: ['row', 'star', 'age_Gyr', 'M', 'L', 'hz_in', 'hz_out', 'life_Gyr', 'd_au', 'T_K', 'in_zone', null],
       alt: [{ table: 1, when: (rows) => rows.length > 0 && rows.every((r) => r.part === 'drake'), cols: ['row', 'L_yr', 'rate', 'N', 'now_sim', 'spacing_ly', 'hello_yr'] }] },
   });
   /* Group B GenEd astronomy demos (2026-11-17): Star Birth, Between the Stars, Neutron Stars and Pulsars, and the binary star views of

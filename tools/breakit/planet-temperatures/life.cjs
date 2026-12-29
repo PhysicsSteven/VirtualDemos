@@ -1,4 +1,5 @@
-/* Known values for the break-it test (tools/breakit.cjs), life-in-the-universe. The checks recompute what the readouts show:
+/* Known values for the break-it test (tools/breakit.cjs), the Life in the Universe view of planet-temperatures (loaded by
+   ../planet-temperatures.cjs, which adds the lu- prefix to the ids). The checks recompute what the readouts show:
    Clock: each event sits at (1 − ago/age) of the clock (Earth 4.6 billion years old in the class setup).
    Zones: the habitable zone is 0.95 √L to 1.4 √L au; the no greenhouse temperature is 254.58 K × L^¼ / √d (S = 1361 W/m², albedo 0.30,
    σ from CODATA 2022); the lifetime is 10 billion years × M/L. Drake: N = R* fp ne fl fi fc L from the sliders, the spacing √(π 50,000² / N) ly.

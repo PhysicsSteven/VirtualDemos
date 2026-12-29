@@ -398,9 +398,11 @@
       "distance-ladder",
       "early-universe",
       "black-holes",
-      "planet-temperatures",
-      "life-in-the-universe"
-     ]
+      "planet-temperatures"
+     ],
+     "open": {
+      "planet-temperatures": "scene=life"
+     }
     }
    ]
   },

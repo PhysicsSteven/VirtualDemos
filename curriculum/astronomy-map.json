@@ -528,8 +528,7 @@
      "sec": "8.4",
      "title": "Life, Chemical Evolution, and Climate Change",
      "demos": [
-      "planet-temperatures",
-      "life-in-the-universe"
+      "planet-temperatures"
      ]
     },
     {
@@ -638,8 +637,7 @@
      "title": "Water and Life on Mars",
      "demos": [
       "planet-temperatures",
-      "seasons",
-      "life-in-the-universe"
+      "seasons"
      ]
     },
     {
@@ -1690,7 +1688,6 @@
      "sec": "30.1",
      "title": "The Cosmic Context for Life",
      "demos": [
-      "life-in-the-universe",
       "planet-temperatures"
      ],
      "worksheets": [
@@ -1701,7 +1698,6 @@
      "sec": "30.2",
      "title": "Astrobiology",
      "demos": [
-      "life-in-the-universe",
       "planet-temperatures"
      ],
      "worksheets": [
@@ -1713,8 +1709,7 @@
      "title": "Searching for Life beyond Earth",
      "demos": [
       "exoplanets",
-      "planet-temperatures",
-      "life-in-the-universe"
+      "planet-temperatures"
      ],
      "worksheets": [
       "habitable-zones"
@@ -1724,7 +1719,7 @@
      "sec": "30.4",
      "title": "The Search for Extraterrestrial Intelligence",
      "demos": [
-      "life-in-the-universe"
+      "planet-temperatures"
      ],
      "worksheets": [
       "habitable-zones"
