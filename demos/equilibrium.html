@@ -401,8 +401,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       arrow(v.x1 * sc, -8 * p - s1 / 2, 0, L(v.m1 * G), T.w, 3 * p, lbl('m₁g', v.m1 * G));
       arrow(v.x2 * sc, -8 * p - s2 / 2, 0, L(v.m2 * G), T.w, 3 * p, lbl('m₂g', v.m2 * G));
       if (v.mb > 0) arrow(0, -4 * p, 0, L(v.mb * G) * 0.999, T.w, 2 * p, lbl('beam', v.mb * G));
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: a dot where each force acts on the beam) */
+      atDot(v.x1 * sc, -8 * p, 4.5 * p); atDot(v.x2 * sc, -8 * p, 4.5 * p); if (v.mb > 0) atDot(0, -4 * p, 3.5 * p);
       ctx.restore();
-      arrow(cx, cy + 4 * p, 0, -L(r.P), T.sup, 3.5 * p, lbl('pivot P', r.P));
+      arrow(cx, cy + 4 * p, 0, -L(r.P), T.sup, 3.5 * p, lbl('pivot P', r.P)); atDot(cx, cy + 4 * p, 6 * p);
       return;
     }
     if (S.preset === 'plank') {
@@ -684,6 +686,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const b = Math.max(6, G3.span * 0.9), sc = g.st.sun.shadow.camera; Object.assign(sc, { left: -b, right: b, top: b, bottom: -b }); sc.updateProjectionMatrix();
     s.traverse((o) => { if (o.isMesh) { o.castShadow = o.castShadow || o.geometry.type !== 'PlaneGeometry'; o.receiveShadow = true; } });
   }
+  /* graphics pass 2026-12-29 (GPT VF0-VF9: the point of application of a force) */
+  function atDot(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#ffc44d'; ctx.fill(); ctx.strokeStyle = 'rgba(20,14,8,0.85)'; ctx.lineWidth = 1.5 * ps(); ctx.stroke(); }
   function arrow3(i, tail, vec, mt, wid) {
     const a = g3.arrows[i], L = Math.hypot(vec[0], vec[2]); if (!(L > 1e-3)) { a.visible = false; return null; }
     const r = G3.span * 0.0042 * wid, hl = Math.min(r * 6, L * 0.5), sl = L - hl * 0.85;
@@ -705,7 +709,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (P !== G3.pre) { G3.pre = P; const h = HOME3[P]; G3.o.th = h[0]; G3.o.ph = h[1]; G3.o.zoom = 1; }
     if (sig !== G3.sig) { G3.sig = sig; build3(); st.theme(true); }
     for (const q of g.people) q.visible = false; for (const a of g.arrows) a.visible = false; g.signG.visible = false; g.slip.visible = false;
-    const out = [], tags = [], nums = []; let verdictMsg = '', k = 1, span = G3.span;
+    const out = [], tags = [], nums = [], dots = []; let verdictMsg = '', k = 1, span = G3.span;
     const L = (Fv) => (bl ? 0.17 * span : Fv * k), put = (i, tail, vec, mt, wid, lab, col) => { const e = arrow3(i, tail, vec, mt, wid); if (e) out.push([e, lab, col]); };
     g.hits = []; g.axis = null;
     if (P === 'seesaw') {
@@ -719,6 +723,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       put(3, [0, 0, HP], [0, 0, L(r.P)], F.sup, 1.15, lbl('pivot P', r.P), T.sup);
       g.axis = { A: W3(-2.5, 0.1), B: W3(2.5, 0.1), va: -2.5, vb: 2.5 };
       for (let x = -2; x <= 2; x++) nums.push([`${f(x, 0)}`, W3(x, -0.02), x === 0]);
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: where each force acts: the children's feet, the beam's center and the fulcrum) */
+      dots.push([W3(v.x1, 0.1), 4.5], [W3(v.x2, 0.1), 4.5], [[0, 0, HP], 6]); if (v.mb > 0) dots.push([W3(0, 0.07), 3.5]);
     } else if (P === 'plank') {
       const r = plank(v.L, v.mb, v.a, v.b, [{ m: v.m1, x: v.x1 }]), tipAng = bl || !r.tips ? 0 : 0.12, piv = r.tips === 'right' ? v.b : v.a, a = r.tips === 'right' ? tipAng : -tipAng;
       g.beam.position.set(piv, 0, HS); g.beam.rotation.y = a; g.beam.children.forEach((c) => { if (c.userData.x0 == null) c.userData.x0 = c.position.x; c.position.x = c.userData.x0 - piv; });
@@ -769,6 +775,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.font = `${10 * p}px ${T.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (const [s2, q, z0] of nums) { const s = st.project(q); if (s[2] > 1) continue; ctx.fillStyle = z0 ? T.ink : T.muted; ctx.fillText(s2, s[0], s[1] + 3 * p); }
+    for (const [q, rr] of dots) { const s = st.project(q); atDot(s[0], s[1], rr * p); }
     ctx.font = `700 ${10.5 * p}px ${T.ui}`; ctx.textBaseline = 'bottom';
     const boxes = [];
     for (const [s2, q] of tags) { const s = st.project(q), w = ctx.measureText(s2).width + 8 * p; boxes.push([s[0] - w / 2, s[1] - 15 * p, w, 15 * p]); ctx.fillStyle = T.panel; ctx.fillRect(s[0] - w / 2, s[1] - 15 * p, w, 15 * p); ctx.fillStyle = T.ink; ctx.fillText(s2, s[0], s[1] - 1.5 * p); }
