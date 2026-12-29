@@ -266,7 +266,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* labels for the lines that show */
     let k = 0; const tags = [];
     for (const L of ALL) { const r = L.tio ? tioDepth(T, Pe) : rel(L, T, Pe); if (r < 0.08) continue; const w = L.tio ? 516.69 : L.nm[L.id === 'H' ? 1 : 0]; tags.push([w, L]); }
-    tags.sort((a, b) => a[0] - b[0]).forEach(([w, L]) => { const x = x0 + (w - SL0) / (SL1 - SL0) * (x1 - x0), yy = y - (8 + 13 * (k++ % 2)) * p; label(ctx, tr(L.name), x, yy, { a: 'center', c: K.line[L.id], s: 10.5, halo: 'rgba(0,0,0,0.65)' }); });
+    tags.sort((a, b) => a[0] - b[0]).forEach(([w, L]) => { const x = x0 + (w - SL0) / (SL1 - SL0) * (x1 - x0), yy = y - (17 + 14 * (k++ % 2)) * p;
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: a leader from each name down to its own dark line) */
+      ctx.strokeStyle = K.line[L.id]; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(x, yy + 8 * p); ctx.lineTo(x, y - 1); ctx.stroke(); label(ctx, tr(L.name), x, yy, { a: 'center', c: K.line[L.id], s: 10.5, halo: 'rgba(0,0,0,0.65)' }); });
     S.spec = { x0, x1, y, h };
   }
   function star(x, y, R, T) {
