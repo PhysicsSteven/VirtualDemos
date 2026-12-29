@@ -577,5 +577,9 @@ VDI18N.add('es', 'demo/comets', {
 "sideways: at perihelion":
   "de lado: en el perihelio",
 "sideways: at aphelion":
-  "de lado: en el afelio"
+  "de lado: en el afelio",
+"Bring a real comet in from the cold on its orbit from JPL and watch it grow two tails that point away from the Sun, not behind it: a straight ion tail blown by the solar wind and a curved dust tail pushed by sunlight.":
+  "Trae un cometa real desde el frío en su órbita del JPL y mira cómo le crecen dos colas que apuntan en sentido contrario al Sol, no hacia atrás: una cola de iones recta, soplada por el viento solar, y una cola de polvo curva, empujada por la luz del Sol.",
+"Then follow the dust it leaves along its orbit, and watch Earth plow through that stream on the same date every year.":
+  "Luego sigue el polvo que deja a lo largo de su órbita y mira cómo la Tierra atraviesa esa corriente en la misma fecha cada año."
 });

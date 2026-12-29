@@ -763,5 +763,9 @@ VDI18N.add('es', 'demo/giant-planets', {
 "Test moon's distance: click, or press Enter, to type a value":
   "Distancia de la luna de prueba: haz clic, o pulsa Enter, para escribir un valor",
 "Io's eccentricity e: click, or press Enter, to type a value":
-  "Excentricidad de Ío e: haz clic, o pulsa Enter, para escribir un valor"
+  "Excentricidad de Ío e: haz clic, o pulsa Enter, para escribir un valor",
+"Jupiter, Saturn, Uranus and Neptune to scale, from NASA's data.":
+  "Júpiter, Saturno, Urano y Neptuno a escala, con los datos de la NASA.",
+"See why Saturn would float, why rings lie close to their planets where a moon would be torn apart, how ring particles shear, and how Io, Europa and Ganymede keep step in a {#}:{#}:{#} rhythm whose tides heat Io.":
+  "Descubre por qué Saturno flotaría, por qué los anillos están cerca de sus planetas, donde una luna sería despedazada, cómo se cizallan las partículas de los anillos y cómo Ío, Europa y Ganímedes mantienen el paso en un ritmo {#}:{#}:{#} cuyas mareas calientan a Ío."
 });
