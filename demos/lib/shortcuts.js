@@ -70,7 +70,6 @@ window.VD_SHORTCUTS = {
     ["G", "Switch the source between a galaxy and a disk (Lensing)", "on the picture"]
   ],
   "bose-einstein": [],
-  "condensate-waves": [],
   "rhythm-pitch": [
     ["↑ ↓ ← →", "Change the axle speed by a semitone (Shift for an octave)", "on the picture"],
     ["Page Up Page Down", "Double or halve the axle speed", "on the picture"]

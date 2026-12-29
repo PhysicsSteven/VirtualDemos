@@ -7,7 +7,7 @@ const pre = `const B = window.__bec; if (!B || !B.O) return true; const S = B.S,
   const rd = (lab) => { for (const d of document.querySelectorAll('#out > div')) if (d.querySelector('dt').textContent.trim().startsWith(lab)) return d.querySelector('dd').textContent.replace(/\\u2212/g, '-'); return null; };
   const stale = O.N !== S.N;   /* between an input and a change event on the N slider S.N runs ahead of the computed gas */
 `;
-module.exports = {
+const own = {
   checks: [
     { name: 'occupations add up to N, n0 within 0..N, mu below the ground state', fn: `(() => { ${pre}
       if (![O.x, O.n0, O.frac, O.inLevels, O.a].every(isFinite)) return 'non finite: x ' + O.x + ' n0 ' + O.n0 + ' frac ' + O.frac;
@@ -63,3 +63,19 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Bose–Einstein Condensation has two views (merged 2026-12-29). The checks above are the gas view's; The condensate as a wave
+   (from Condensates: Interference and Vortices) keeps its known values in bose-einstein/waves.cjs, written for the page it came
+   from. Here its element ids get the view's prefix (cw-), each check passes while its view is not on show, and each step opens
+   its view first and the gas view again after. The gas view's checks likewise pass while the other view shows. */
+const view = (part, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id);
+  const shown = `if (!window.__bec2 || window.__bec2.part !== '${part}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${part} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${part} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.__bec2.setPart('${part}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__bec2.setPart('gas'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const gasOnly = `if (window.__bec2 && window.__bec2.part !== 'gas') return true;`;
+const WAVES = view('waves', 'cw-', ['out', 'presets', 'play', 'reset', 'sN', 'chkInt', 'sW', 'sE', 'sG'], require('./bose-einstein/waves.cjs'));
+module.exports = { checks: [...own.checks.map((c) => ({ ...c, fn: c.fn.replace('(() => {', '(() => { ' + gasOnly) })), ...WAVES.checks], steps: [...own.steps, ...WAVES.steps] };

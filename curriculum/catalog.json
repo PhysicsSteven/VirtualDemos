@@ -1396,27 +1396,18 @@
     {
      "demo": "bose-einstein",
      "title": "Bose–Einstein Condensation",
-     "desc": "Cool a gas of atoms in a box or a harmonic trap from 1 µK toward absolute zero: each atom's wave packet grows to the thermal de Broglie wavelength, the packets overlap, and the atoms pile into one shared ground state. Exact Bose–Einstein occupations of the box levels, an energy ladder, the phase of the wavefunction as color, the velocity picture of 1995 and the condensate fraction curve.",
+     "desc": "Cool a gas of atoms in a box or a harmonic trap from 1 µK toward absolute zero: each atom's wave packet grows to the thermal de Broglie wavelength, the packets overlap, and the atoms pile into one shared ground state. Exact Bose–Einstein occupations of the box levels, an energy ladder, the phase of the wavefunction as color, the velocity picture of 1995 and the condensate fraction curve. A second view treats the condensate as the one wave it is (the Gross–Pitaevskii equation for rubidium in a flat trap): release two and they interfere in stripes, stir one and it fills with quantized vortices that settle into a lattice, and squeeze or shift the trap to see it breathe at exactly 2ω and slosh at ω.",
      "tags": [
       "Bose–Einstein condensate",
       "thermal de Broglie wavelength",
       "quantum statistics",
       "chemical potential",
       "ground state",
-      "ultracold atoms"
-     ]
-    },
-    {
-     "demo": "condensate-waves",
-     "title": "Condensates: Interference and Vortices",
-     "desc": "A Bose–Einstein condensate is one wave for thousands of atoms: release two and they interfere in stripes, stir one and it fills with quantized vortices that settle into a lattice, and squeeze or shift the trap to see it breathe at exactly 2ω and slosh at ω. The Gross–Pitaevskii equation for rubidium atoms in a flat trap.",
-     "tags": [
-      "Bose–Einstein condensate",
+      "ultracold atoms",
       "matter wave interference",
       "quantized vortex",
       "superfluid",
-      "Gross–Pitaevskii equation",
-      "ultracold atoms"
+      "Gross–Pitaevskii equation"
      ]
     },
     {
