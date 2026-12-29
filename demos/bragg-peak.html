@@ -365,6 +365,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.save(); ctx.strokeStyle = T.target; ctx.lineWidth = 2 * p; ctx.setLineDash([6 * p, 4 * p]); ctx.beginPath(); ctx.roundRect(tx0, cy - th, tx1 - tx0, 2 * th, 8 * p); ctx.stroke(); ctx.restore();
       G.label(ctx, 'target', tx0 + 7 * p, cy + th - 9 * p, { s: 10.5 * p, w: 700, c: T.target, alpha: 1 });
     }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: a geometric locator for the peak on a monochrome projector): a triangle under the depth of the largest dose */
+    if (S.view === 'pristine') {
+      const c = tankCurve(), zz = c.z || S.D.z; let im = 0; for (let i = 1; i < c.n.length; i++) if (c.n[i] > c.n[im]) im = i;
+      const x = b.x0 + zz[im] * sx, y = b.y1 - 1.5 * p;
+      if (x > b.x0 && x < b.x1) { ctx.save(); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x, y - 12 * p); ctx.lineTo(x + 7 * p, y); ctx.lineTo(x - 7 * p, y); ctx.closePath(); ctx.lineWidth = 3 * p; ctx.strokeStyle = 'rgba(16,12,8,0.85)'; ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+        G.label(ctx, 'peak', x + 10 * p, y - 7 * p, { s: 10.5 * p, w: 700, c: d ? '#f8f5f2' : '#352c21', alpha: 1 }); }
+    }
     /* moving protons or photons */
     ctx.save(); ctx.beginPath(); ctx.rect(b.x0 - 20 * p, b.y0, b.x1 - b.x0 + 20 * p, b.y1 - b.y0); ctx.clip();
     if (d) ctx.globalCompositeOperation = 'lighter';
