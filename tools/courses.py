@@ -78,7 +78,7 @@ MERGED = {}
 SAME_AS = {c['id']: c['same_as'] for c in json.loads(MAP.read_text())['courses'] if c.get('same_as')}
 INCLUDED = {'astro-2203': 'astro'}
 MERGE_PLACE = {'units': 'sky', 'gyroscope': 'sky', 'rotation': 'gravitation',
-               'instrument-builder': 'telescopes-light', 'optics-bench': 'telescopes-light', 'resolution': 'telescopes-light', 'telescope-aberrations': 'telescopes-light',
+               'instrument-builder': 'telescopes-light', 'optics-bench': 'telescopes-light', 'resolution': 'telescopes-light',
                'em-waves': 'telescopes-light', 'blackbody': 'telescopes-light', 'spectra': 'telescopes-light',
                'radioactive-decay': 'planets', 'fluids': 'planets', 'ideal-gas': 'planets', 'doppler': 'telescopes-light'}   # doppler: Astro 2203 Weeks 3 and 10 (Doppler shift, wobble method), 2026-11-18
 MERGE_UNITS = {'telescopes-light': ('gravitation', {'id': 'telescopes-light', 'title': 'Telescopes and light', 'short': 'Telescopes and light',
@@ -801,6 +801,8 @@ def topic_card(name, demo, topic, where, cards, notes, ctitle):
     """A demo card on a topic page: every worksheet (as the demo's own Handout and worksheet menu has them), the courses and
     modules that use it, and the other topics it is in. Its links open the demo with ?topic= so it steps through this topic."""
     c, q = cards[name], f'?topic={topic["id"]}'
+    if topic.get('open', {}).get(name):   # a topic that opens a demo on one of its views ("open": {demo: query}), e.g. Kepler's Laws' Draw the ellipse
+        q += '&' + topic['open'][name]
     hs = all_handouts(demo)
     lab, sh = ACT.labels(), ACT.start_here()
     links = [f'<a class="go" href="demos/{name}.html{q}">Open demo</a>']
@@ -1368,6 +1370,7 @@ def tiles(m, cards, t):
     fams, jump = [], []
     for f in t['families']:
         names = list(dict.fromkeys(d for x in f['topics'] for d in x['demos'] if d in cards))
+        opens = {d: q for x in f['topics'] for d, q in x.get('open', {}).items()}   # a subject that opens a demo on one of its views
         jump.append(f'<li><a href="#{f["id"]}">{esc(f["title"])} <span class="n">{len(names)}</span></a></li>')
         links = ''.join(f'<li><a href="topics/{x["id"]}.html">{esc(x["title"])} <span class="n">{len(x["demos"])}</span></a></li>' for x in f['topics'])
         # each subject folds shut (Steve, 2026-11-08: the open list "scrolls through all the demos laboriously"), closed at first
@@ -1376,7 +1379,7 @@ def tiles(m, cards, t):
   <summary><h2 id="{f['id']}-h">{esc(f['title'])} <span class="n">{len(names)} demos · {len(f['topics'])} topic{"s" if len(f['topics']) != 1 else ""}</span></h2></summary>
 {fam_links(f)}  <ul class="tlinks" aria-label="Topics in {esc(f['title'])}">{links}</ul>
   <ul class="grid">
-{chr(10).join(demo_card(d, cards[d], m_demos.get(d)) for d in names)}
+{chr(10).join(demo_card(d, cards[d], m_demos.get(d), opens.get(d, '')) for d in names)}
   </ul>
   </details>
 </section>''')
@@ -1452,14 +1455,15 @@ def tiles(m, cards, t):
 {TILE_END}{SPY}'''
 
 
-def demo_card(name, c, d):
-    """A demo on the home page: a pasted photograph, the title, two lines of description and its worksheets in handwriting."""
+def demo_card(name, c, d, query=''):
+    """A demo on the home page: a pasted photograph, the title, two lines of description and its worksheets in handwriting.
+    query opens it on one of its views (topics.json "open")."""
     hs = (d or {}).get('handouts') or []
     ws = f'<span class="ws hand">{len(hs)} worksheet{"s" if len(hs) != 1 else ""}</span>' if hs else ''
     lab, sh = ACT.labels(), ACT.start_here()
     tag = '<span class="sh-tag">Start here</span>' if name in sh else ''
     act = ACT.demo_kinds(name, all_handouts(d) if d else [], lab, sh)
-    return (f'    <li data-act="{act}"><a class="card" href="demos/{name}.html">{thumb(name, "")}'
+    return (f'    <li data-act="{act}"><a class="card" href="demos/{name}.html{"?" + query if query else ""}">{thumb(name, "")}'
             f'<span class="body"><h3>{esc(c["title"])}</h3><p>{c["desc"]}</p>{tag}{ws}</span></a></li>')
 
 

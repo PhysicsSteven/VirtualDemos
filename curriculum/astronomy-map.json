@@ -164,8 +164,7 @@
      "sec": "3.1",
      "title": "The Laws of Planetary Motion",
      "demos": [
-      "kepler-orbits",
-      "ellipse"
+      "kepler-orbits"
      ],
      "worksheets": [
       "intro-kepler",
@@ -382,8 +381,7 @@
      "demos": [
       "instrument-builder",
       "optics-bench",
-      "resolution",
-      "telescope-aberrations"
+      "resolution"
      ],
      "worksheets": [
       "intro-telescope",
@@ -395,7 +393,6 @@
      "sec": "6.2",
      "title": "Telescopes Today",
      "demos": [
-      "telescope-aberrations",
       "resolution"
      ],
      "worksheets": [
@@ -429,15 +426,14 @@
      "title": "Observations outside Earth’s Atmosphere",
      "demos": [
       "em-waves",
-      "telescope-aberrations"
+      "resolution"
      ]
     },
     {
      "sec": "6.6",
      "title": "The Future of Large Telescopes",
      "demos": [
-      "resolution",
-      "telescope-aberrations"
+      "resolution"
      ],
      "worksheets": [
       "intro-seeing"
@@ -904,7 +900,6 @@
      "title": "Mass, Energy, and the Theory of Relativity",
      "demos": [
       "nuclear-reactions",
-      "binding-energy",
       "inside-the-sun"
      ],
      "worksheets": [
@@ -1252,7 +1247,7 @@
      "demos": [
       "hr-diagram",
       "star-slice",
-      "binding-energy"
+      "nuclear-reactions"
      ]
     }
    ]
@@ -1277,7 +1272,7 @@
      "title": "Evolution of Massive Stars: An Explosive Finish",
      "demos": [
       "star-slice",
-      "binding-energy",
+      "nuclear-reactions",
       "neutron-stars"
      ],
      "worksheets": [
@@ -1626,7 +1621,6 @@
      "sec": "29.2",
      "title": "A Model of the Universe",
      "demos": [
-      "fate-of-the-universe",
       "early-universe"
      ],
      "worksheets": [
@@ -1661,9 +1655,8 @@
      "sec": "29.5",
      "title": "What Is the Universe Really Made Of?",
      "demos": [
-      "fate-of-the-universe",
-      "galaxy-clusters",
-      "early-universe"
+      "early-universe",
+      "galaxy-clusters"
      ],
      "worksheets": [
       "cosmic-fate",
@@ -1674,8 +1667,7 @@
      "sec": "29.6",
      "title": "The Inflationary Universe",
      "demos": [
-      "early-universe",
-      "fate-of-the-universe"
+      "early-universe"
      ]
     },
     {

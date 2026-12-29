@@ -9,7 +9,7 @@ const orbit = `const K = window.__kepler; if (!K || K.S.sand || !K.S.A || K.S.A.
   const near = (got, want, tol) => Math.abs(got - want) <= tol * Math.max(Math.abs(want), 1e-12);
   const yrs = (t) => { const m = t.match(/^(-?[\\d.eE+-]+) (d|yr)$/); return m ? parseFloat(m[1]) / (m[2] === 'd' ? 365.25 : 1) : NaN; };
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "third law P² = a³/M from the live state, and the readouts agree", fn: `(() => { ${orbit}
       if (!el.bound || el.parabolic) return true;
@@ -164,4 +164,17 @@ module.exports = {
       q('#presets [data-p=earth]').click(); await pause(300);
     })()` },
   ],
+};
+
+/* Kepler's Laws has two views (Drawing an Ellipse merged in 2026-12-29). The checks above are the Orbits view's (each passes while
+   Draw the ellipse is on show, since the orbit is then paused and hidden); the drawing's known values are in kepler-orbits/ellipse.cjs.
+   Its checks pass while its view is not on show, and each of its steps opens the view first and Orbits again after, then flies the
+   drawing with Make it an orbit. */
+const shown = (sc) => `if (!window.__kepler || window.__kepler.scene !== '${sc}') return true;`;
+const EL = require('./kepler-orbits/ellipse.cjs');
+const wrap = (fn, sc) => fn.replace('(() => {', '(() => { ' + shown(sc));
+module.exports = {
+  checks: [...own.checks.map((c) => ({ name: c.name, fn: wrap(c.fn, 'orbit') })), ...EL.checks.map((c) => ({ name: c.name + ' (Draw the ellipse view)', fn: wrap(c.fn, 'ellipse') }))],
+  steps: [...own.steps, ...EL.steps.map((st) => ({ name: st.name + ' (Draw the ellipse view)', fn: st.fn.replace('(async () => {', "(async () => { window.__kepler.setScene('ellipse'); await new Promise((r) => setTimeout(r, 300));")
+    .replace(/\}\)\(\)\s*$/, "  document.getElementById('el-orbit').click(); await new Promise((r) => setTimeout(r, 1500)); window.__kepler.setScene('ellipse'); await new Promise((r) => setTimeout(r, 300)); window.__kepler.setScene('orbit'); await new Promise((r) => setTimeout(r, 300));\n    })()") }))],
 };

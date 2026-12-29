@@ -1,8 +1,8 @@
 'use strict';
-// Drawing an Ellipse: the string construction d1 + d2 = 2a, b^2 + c^2 = a^2, e = c/a, the tack clamp and the numbers the setups quote.
+// Draw the ellipse (the Kepler's Laws view merged from Drawing an Ellipse 2026-12-29): the string construction d1 + d2 = 2a, b^2 + c^2 = a^2, e = c/a, the tack clamp and the numbers the setups quote.
 const assert = require('node:assert/strict');
 const { core } = require('./demo_source.cjs');
-const C = core('ellipse', 'elDist,elFromFoci,elWorld,elRay,elClampTack,elPeri,elAph');
+const C = core('kepler-orbits', 'elDist,elFromFoci,elWorld,elRay,elClampTack,elPeri,elAph');
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('PASS', name); };
 const near = (a, b, tol, msg) => assert(Math.abs(a - b) <= tol, `${msg || ''} expected ${b}, got ${a}`);

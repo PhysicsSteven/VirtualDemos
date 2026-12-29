@@ -267,6 +267,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
           <button type="button" data-p="down" aria-pressed="false">Lower the field: flux stays trapped</button>
           <button type="button" data-p="fc" aria-pressed="false">Cooled in the field, then the field removed</button>
           <button type="button" data-p="loop" aria-pressed="false">Up and down: a loop</button>
+          <button type="button" data-p="strong" aria-pressed="false" hidden data-vd-retired>Strong pinning</button>
         </div>
         <details class="more" open><summary>About this setup</summary><p class="hint" id="vx-presetHint"></p></details>
       </section>
@@ -298,6 +299,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
           <button type="button" data-p="fc" aria-pressed="false">Cooled with the magnet in place</button>
           <button type="button" data-p="hang" aria-pressed="false">Hanging underneath</button>
           <button type="button" data-p="warm" aria-pressed="false">Floating, then warm the puck</button>
+          <button type="button" data-p="weak" aria-pressed="false" hidden data-vd-retired>A weaker superconductor</button>
         </div>
         <details class="more" open><summary>About this setup</summary><p class="hint" id="lv-presetHint"></p></details>
       </section>
@@ -967,6 +969,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const PRESETS = {
       bean: { fp: 1.0, np: 1.5, from: 0, to: 90, hint: 'The slab has defects that pin vortices. The applied field rises steadily from zero: vortices come in at both faces, but the defects hold them back, so they pile up near the faces and the field falls off toward the middle in straight slopes. That slope is the critical current density, the most current the slab can carry: the Bean model, seen vortex by vortex.' },
       clean: { fp: 0, np: 0, from: 0, to: 80, hint: 'No defects at all. Vortices come in and spread across the slab until the field inside is the same everywhere, and they settle into a triangular lattice, each with six neighbors: the Abrikosov lattice. Its spacing follows from one flux quantum per vortex.' },
+      /* retired 2026-12-29: no chip on show, kept so old links and set= links to it still open the same setup */
+      strong: { fp: 3.0, np: 1.5, from: 0, to: 90, hint: 'Three times stronger pins: the slopes are steeper, so the field gets less far in and the critical current density is higher. Strong pinning is what engineers add to wires for magnets.' },
       down: { fp: 1.0, np: 1.5, from: 90, to: 0, pre: 'up', hint: 'The field was raised to 90 mT (computed before the page shows it) and now falls to zero. Vortices near the faces leave, but the defects keep the rest. The field never reached the middle on the way up, so the trapped field now peaks part way in from each face and falls to zero at both faces. This trapped flux is what holds a magnet over a superconductor that was cooled with the magnet near it.' },
       fc: { fp: 1.0, np: 1.5, from: 90, to: 0, pre: 'fc', hint: 'The slab was cooled in 90 mT, so vortices are everywhere inside at that density (a little disordered by the defects). Now the applied field goes to zero: only vortices near the faces leave, and most of the flux stays trapped, highest in the middle and sloping down to the faces: the roof shape of the Bean model.' },
       loop: { fp: 1.0, np: 1.5, from: 0, to: 90, loop: true, graph: 'loop', hint: 'The applied field goes up to 90 mT and back to zero while the graph plots the average field inside against the applied field. Up and down follow different paths: the field inside lags on the way up and stays behind on the way down. The area between the paths is energy lost to the pins each cycle.' },
@@ -1192,6 +1196,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const PRESETS = {
       drop: { side: 'above', cool: 'far', at: 30, free: false, jc: 8, dia: 10, len: 5, Br: 1.3, PD: 30, PH: 10,
         hint: 'The puck was cooled with no magnet nearby (zero field cooled). The magnet hangs 30 mm above it in your hand. Let go: as it falls, the flux it pushes toward the puck makes currents in the puck that push back, and it bounces on a cushion of field. It keeps bouncing, because none of the currents reaches the critical current: below jc the puck has no resistance and loses no energy.' },
+      /* retired 2026-12-29: no chip on show, kept so old links and set= links to it still open the same setup */
+      weak: { side: 'above', cool: 'far', at: 30, free: false, jc: 7, dia: 10, len: 5, Br: 1.3, PD: 30, PH: 10,
+        hint: 'The same drop as the first setup, onto a puck with a tenth of the critical current density (10⁷ A/m²). Near the bottom of each bounce some rings reach jc (outlined), flux moves, and energy is lost, so the bounces die away and the magnet settles. Compare the energy lost with the first setup, where it stays zero.' },
       lower: { side: 'above', cool: 'far', at: 30, free: false, jc: 8, dia: 10, len: 5, Br: 1.3, PD: 30, PH: 10,
         hint: 'The same zero field cooled puck. Lower the magnet slowly with the hand slider (or drag it, or use the arrow keys) and watch the force on the graph grow as the gap shrinks. Where the force equals the weight, let go: the magnet stays where you left it, floating.' },
       push: { side: 'above', cool: 'far', at: 3, free: false, jc: 7, dia: 10, len: 5, Br: 1.3, PD: 30, PH: 10,
@@ -1617,7 +1624,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     let sc = q.get('scene');
     /* setups dropped 2026-12-29 (Steve: they repeated others): Strong pinning is the Pin strength slider, and A weaker
        superconductor showed the energy lost at jc that Push it down hard shows; their old links open their view */
-    const GONE = { strong: 'vortices', weak: 'levitation' };
+    const GONE = {};   /* both retired setups keep their recipes and hidden chips (2026-12-29), so they are found below */
     if (!SCENES[sc]) sc = p ? GONE[p] || Object.keys(UI).find((k) => UI[k].PRESETS[p]) : null;
     setScene(sc || 'meissner');
     if (p && UI[scene].PRESETS[p]) UI[scene].applyPreset(p);

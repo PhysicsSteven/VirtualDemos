@@ -466,10 +466,10 @@
   const MODERN_9_11 = ['radioactive-decay', 'decay-chains' /* Radioactive Decay demo: one step setups, chains */, 'binding-energy',
     'gamma-spectroscopy', 'gamma-absorption' /* Gamma Spectroscopy demo */, 'hubble-law' /* Cosmic Distance Ladder, rung 4 */,
     'molecular-bonds', 'hcl-spectrum', 'hcl-spectrum-light' /* Molecules: Bonds and Spectra demo */,
-    'cosmic-expansion', 'thermal-history', 'big-bang-helium' /* The Big Bang and the Early Universe demo */,
+    'cosmic-expansion', 'thermal-history', 'big-bang-helium' /* The Big Bang and the Fate of the Universe demo, first part */,
     'lattice-energy', 'energy-bands', 'energy-bands-periodic', 'semiconductor-doping', 'pn-junction' /* Crystals, Bands and Semiconductors demo */,
     'particle-reactions', 'quark-model', 'invariant-mass' /* Particles, Quarks and Conservation Laws demo */,
-    'nuclear-reactions', 'critical-mass', 'fusion-gamow', 'radiation-dose' /* Nuclear Reactions, Fission and Fusion demo */];
+    'nuclear-reactions', 'critical-mass', 'fusion-gamow', 'radiation-dose' /* Nuclear Reactions and Binding Energy demo (with binding-energy above, its second part since 2026-12-29) */];
   MODERN.push(...MODERN_9_11); ENABLED.push(...MODERN_9_11);
   Object.assign(FROM_DEMO, {
     /* Reading | Setup and N₀ | Time t | Parents left N | N/N₀ | ln(N/N₀) */
@@ -477,7 +477,7 @@
     /* Reading | Setup and N₀ | Time t | Parents N_P | Daughters N_D | Stable N_S | Activity ratio R_D/R_P | ln N_D */
     'decay-chains': { demo: 'Radioactive Decay (chains)', cols: ['row', (r) => `${r.setup}, N₀ = ${r.N0}, t in ${r.unit}`, 't', 'parent', 'daughter', 'stable', null, null] },
     /* Reading | Nuclide | Z | N | A | Mass excess Δ (MeV) | B (MeV) | B/A (MeV) | B/A liquid drop (MeV) */
-    'binding-energy': { demo: 'Nuclear Binding Energy', cols: ['row', 'nuclide', 'Z', 'N', 'A', 'dm_MeV', 'B_MeV', 'BA_MeV', 'BA_ldm_MeV'] },
+    'binding-energy': { demo: 'Nuclear Reactions and Binding Energy (The curve of binding energy)', cols: ['row', 'nuclide', 'Z', 'N', 'A', 'dm_MeV', 'B_MeV', 'BA_MeV', 'BA_ldm_MeV'] },
     /* Reading | Source | Centroid (channel) | Known energy E (keV) | Net counts | FWHM (channel) | Energy from the demo's calibration (keV) */
     'gamma-spectroscopy': { demo: 'Gamma Spectroscopy', cols: ['row', 'source', 'centroid_ch', null, 'net', 'fwhm_ch', 'E_keV'] },
     /* Reading | Distance d (cm) | Absorber | Mass thickness x (g/cm²) | Live time (s) | Net counts | Net rate R (1/s) | ln R | 1/√R (√s) */
@@ -489,11 +489,11 @@
     /* Reading | Wavenumber (cm⁻¹) | Relative absorbance | Line | m | Spacing to the next line (cm⁻¹) */
     'hcl-spectrum': { demo: 'Molecules: Bonds and Spectra (HCl spectrum)', cols: ['row', 'nu_cm', 'absorbance', null, null, null] },
     /* Reading | Model | Time from today t (Gyr) | Galaxy | Distance d (Mpc) | Speed v (km/s) */
-    'cosmic-expansion': { demo: 'The Big Bang and the Early Universe (Expansion)', cols: ['row', 'model', 't_Gyr', 'galaxy', 'd_Mpc', null] },
+    'cosmic-expansion': { demo: 'The Big Bang and the Fate of the Universe (Expansion)', cols: ['row', 'model', 't_Gyr', 'galaxy', 'd_Mpc', null] },
     /* Reading | Time t (s) | Temperature T (K) | kT (eV) | log₁₀ t | log₁₀ T */
-    'thermal-history': { demo: 'The Big Bang and the Early Universe (Thermal history)', cols: ['row', 't_s', 'T_K', 'kT_eV', null, null] },
+    'thermal-history': { demo: 'The Big Bang and the Fate of the Universe (Thermal history)', cols: ['row', 't_s', 'T_K', 'kT_eV', null, null] },
     /* Reading | Freeze out kT_f (MeV) | Lifetime τ (s) | Deuterium time t_D (s) | Neutrons at freeze out | Neutrons left at t_D | Helium nuclei | 1/kT_f | ln(n/p) | Y */
-    'big-bang-helium': { demo: 'The Big Bang and the Early Universe (Helium)', cols: ['row', 'kTf_MeV', 'tau_s', 'tD_s', 'n_f', 'n_D', 'He', null, null, null, null] },
+    'big-bang-helium': { demo: 'The Big Bang and the Fate of the Universe (Helium)', cols: ['row', 'kTf_MeV', 'tau_s', 'tD_s', 'n_f', 'n_D', 'He', null, null, null, null] },
     /* Reading | Salt | Structure | r0 (nm) | n | α | Table U (kJ/mol) | U per ion pair (eV) | (1 − 1/n)/r0 (1/nm) */
     'lattice-energy': { demo: 'Crystals, Bands and Semiconductors (Crystal)', cols: ['row', 'salt', 'structure', 'r0_nm', 'n', 'alpha', 'U_table_kJ_mol', null, null] },
     /* Reading | Atoms N | Spacing d (nm) | Lowest s level (eV) | Highest s level (eV) | Lowest p level (eV) | Width w (eV) | Gap (eV) | ln(w / 1 eV) */
@@ -510,13 +510,13 @@
     /* Reading | Event | B (T) | r₊ (cm) | r₋ (cm) | Opening angle θ (°) | p₊ (MeV/c) | p₋ (MeV/c) | M if π⁺π⁻ (MeV/c²) | M if pπ⁻ (MeV/c²) | Parent */
     'invariant-mass': { demo: 'Particles, Quarks and Conservation Laws (Detector)', cols: ['row', 'event', 'B_T', 'r_plus_cm', 'r_minus_cm', 'theta_deg', null, null, null, null, null] },
     /* Reading | Reaction | Mass before (u) | Mass after (u) | Projectile K (MeV) | Products K (MeV) | Allowed? | Q from masses (MeV) | K after − K before (MeV) */
-    'nuclear-reactions': { demo: 'Nuclear Reactions, Fission and Fusion (Reactions)', cols: ['row', 'reaction', 'M_in_u', 'M_out_u', 'K_MeV', 'K_out_MeV', 'allowed', null, null] },
+    'nuclear-reactions': { demo: 'Nuclear Reactions and Binding Energy (Reactions)', cols: ['row', 'reaction', 'M_in_u', 'M_out_u', 'K_MeV', 'K_out_MeV', 'allowed', null, null] },
     /* Reading | Material | Radius R (cm) | Mass M (kg) | Generations | k | Uncertainty in k | Leaked (%) */
-    'critical-mass': { demo: 'Nuclear Reactions, Fission and Fusion (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'leak_pct'] },
+    'critical-mass': { demo: 'Nuclear Reactions and Binding Energy (Chain reaction)', cols: ['row', 'material', 'R_cm', 'M_kg', 'generations', 'k', 'leak_pct'] },
     /* Reading | Nuclei | T (million K) | kT (keV) | Gamow peak E₀ (keV) | Peak width (keV) | Barrier (keV) | ⟨σv⟩ (cm³/s) | ln kT | ln E₀ */
-    'fusion-gamow': { demo: 'Nuclear Reactions, Fission and Fusion (Fusion)', cols: ['row', 'pair', 'T_MK', 'kT_keV', 'E0_keV', 'fwhm_keV', 'VC_keV', 'sigv_cm3_s', null, null] },
+    'fusion-gamow': { demo: 'Nuclear Reactions and Binding Energy (Fusion)', cols: ['row', 'pair', 'T_MK', 'kT_keV', 'E0_keV', 'fwhm_keV', 'VC_keV', 'sigv_cm3_s', null, null] },
     /* Reading | Source | Activity (MBq) | Distance r (m) | Shield | Thickness x (cm) | Dose rate (µSv/h) | 1/r² (1/m²) | ln(dose rate) */
-    'radiation-dose': { demo: 'Nuclear Reactions, Fission and Fusion (Dose)', cols: ['row', 'source', 'A_MBq', 'r_m', 'shield', 'x_cm', 'rate_uSv_h', null, null] },
+    'radiation-dose': { demo: 'Nuclear Reactions and Binding Energy (Dose)', cols: ['row', 'source', 'A_MBq', 'r_m', 'shield', 'x_cm', 'rate_uSv_h', null, null] },
   });
   /* Vol. 3 ch. 7 and 8 (quantum mechanics, atomic structure), kept in its own list so the chapter threads don't collide */
   const MODERN_7_8 = ['orbital-magnetic-moment', 'stern-gerlach', 'zeeman-effect' /* Atoms in a Magnetic Field demo, one per view */,
@@ -712,7 +712,7 @@
   ENABLED.push('cosmic-fate', 'black-hole-chirp', 'equivalence-principle');
   Object.assign(FROM_DEMO, {
     /* Reading | t | a | z | Matter density | Dark energy density | Speeding up? | (1 + z)³ typed */
-    'cosmic-fate': { demo: 'The Fate of the Universe', cols: ['row', 't_Gyr', 'a', 'z', 'matter', 'dark_energy', 'speeding_up', null] },
+    'cosmic-fate': { demo: 'The Big Bang and the Fate of the Universe (From today to the end)', cols: ['row', 't_Gyr', 'a', 'z', 'matter', 'dark_energy', 'speeding_up', null] },
     /* Reading | Pair | m₁ | m₂ | M | Chirp mass | Last stable orbit f | Ringdown f | Time from 20 Hz | Final black hole | 1/M typed */
     'black-hole-chirp': { demo: 'Gravitational Waves', cols: ['row', 'pair', 'm1', 'm2', 'M_total', 'Mc', 'f_lso_Hz', 'f_ring_Hz', 't_lso_ms', 'M_final', null] },
     /* Reading | Rocket's a | Mass | Earth scale (N) | Rocket scale (N) | Rocket scale (kg) | Earth fall time | Rocket fall time */
@@ -916,7 +916,7 @@
       alt: [{ table: 1, when: (rows) => new Set(rows.map((r) => [r.V_kV, r.filter_Al_mm, r.filter_Cu_mm].join())).size > 1, cols: ['row', 'V_kV', 'filter_Al_mm', 'filter_Cu_mm', 'hvl1_mm', 'hvl2_mm', 'mean_keV', null, null] }] },
     /* Transmission: Reading | shield | x | narrow | broad | buildup | ln T broad, ln T narrow (typed). Barrier, a series whose barrier
        inputs differ: Reading | N | t | T | P | patient | weekly dose | B | lead broad | lead narrow */
-    'mp-shielding-barrier': { demo: 'Nuclear Reactions, Fission and Fusion (broad beam)', cols: ['row', 'shield', 'x_cm', 'rate_narrow_uSv_h', 'rate_uSv_h', 'buildup', null, null],
+    'mp-shielding-barrier': { demo: 'Nuclear Reactions and Binding Energy (broad beam)', cols: ['row', 'shield', 'x_cm', 'rate_narrow_uSv_h', 'rate_uSv_h', 'buildup', null, null],
       alt: [{ table: 1, when: (rows) => new Set(rows.map((r) => [r.patients_wk, r.t_h, r.T, r.P_mSv_wk, r.patient].join())).size > 1, cols: ['row', 'patients_wk', 't_h', 'T', 'P_mSv_wk', 'patient', 'week_mSv', 'B_needed', 'lead_broad_mm', 'lead_narrow_mm', 'concrete_broad_cm'] }] },
     /* Reading | setup and frequency | muscle depth | cursor time | echo level | TGC | 2d (typed); Table 2 is typed from the fits */
     'mp-ultrasound-attenuation': { demo: 'Ultrasound: Echoes and Blood Flow (absorption)', cols: ['row', (r) => `${r.setup}, ${r.f0_MHz} MHz`, 'depth_cm', 'cursor_time_us', 'level_dB', 'tgc', null] },

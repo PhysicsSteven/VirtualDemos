@@ -3,7 +3,7 @@ Student laboratory · Astronomy
 
 Textbook: OpenStax *Astronomy 2e*, §26.5 (the expanding universe), §29.1 and §29.2 (the age of the universe, a model of the universe). Access for free at https://openstax.org/details/books/astronomy-2e. The physics behind it: OpenStax *University Physics*, Vol. 3, §§11.6 and 11.7. Access for free at https://openstax.org/details/books/university-physics-volume-3.
 
-[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/fate-of-the-universe.html?ws=cosmic-fate)
+[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/early-universe.html?scene=fate&ws=cosmic-fate)
 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
