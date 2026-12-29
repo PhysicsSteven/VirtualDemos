@@ -140,8 +140,8 @@ VDI18N.add('es', 'demo/bragg-peak', {
   "Profundidad del pico",
 "Peak to entrance dose":
   "Dosis del pico respecto a la de entrada",
-"Distal falloff, R80 − R20":
-  "Caída distal, R80 − R20",
+"Distal falloff, R20 − R80":
+  "Caída distal, R20 − R80",
 "Water equivalent depth of R80":
   "Profundidad equivalente en agua de R80",
 "At the detector":

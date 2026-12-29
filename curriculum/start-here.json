@@ -1534,8 +1534,8 @@
    "q": "Does a proton beam put most of its dose where it enters the body or where it stops?",
    "q_es": "¿Un haz de protones deja la mayor parte de su dosis donde entra al cuerpo o donde se detiene?",
    "setup": "",
-   "do": "150 MeV protons enter water from the left. Decide where along the beam the dose is largest, then press <b>Beam on</b> and read <b>Peak depth</b>, <b>Peak to entrance dose</b> and <b>Distal falloff, R80 − R20</b>.",
-   "do_es": "Protones de 150 MeV entran al agua por la izquierda. Decide en qué parte del haz la dosis es mayor, luego presiona <b>Haz encendido</b> y lee <b>Profundidad del pico</b>, <b>Dosis del pico respecto a la de entrada</b> y <b>Caída distal, R80 − R20</b>.",
+   "do": "150 MeV protons enter water from the left. Decide where along the beam the dose is largest, then press <b>Beam on</b> and read <b>Peak depth</b>, <b>Peak to entrance dose</b> and <b>Distal falloff, R20 − R80</b>.",
+   "do_es": "Protones de 150 MeV entran al agua por la izquierda. Decide en qué parte del haz la dosis es mayor, luego presiona <b>Haz encendido</b> y lee <b>Profundidad del pico</b>, <b>Dosis del pico respecto a la de entrada</b> y <b>Caída distal, R20 − R80</b>.",
    "see": "The dose peaks at 15.63 cm, just before the protons stop, at 5.08 times the entrance dose, and falls from 80 % to 20 % of the peak within 2.23 mm. A proton loses energy faster the slower it goes (the Bethe stopping power grows roughly as 1/v²), so the last centimeter of its path gets the most. Past its range, 15.77 cm (R80), there is almost no dose at all.",
    "see_es": "La dosis tiene su pico a 15.63 cm, justo antes de que los protones se detengan, con 5.08 veces la dosis de entrada, y cae del 80 % al 20 % del pico en 2.23 mm. Un protón pierde energía más rápido cuanto más lento va (el poder de frenado de Bethe crece aproximadamente como 1/v²), así que el último centímetro de su camino recibe la mayor parte. Más allá de su alcance, 15.77 cm (R80), casi no hay dosis.",
    "explore": [

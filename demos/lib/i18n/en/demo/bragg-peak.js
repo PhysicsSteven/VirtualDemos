@@ -70,7 +70,7 @@ VDI18N.add('en', 'demo/bragg-peak', [
 "Depth of {#} % (distal), R80",
 "Peak depth",
 "Peak to entrance dose",
-"Distal falloff, R80 − R20",
+"Distal falloff, R20 − R80",
 "Water equivalent depth of R80",
 "At the detector",
 "{#} % of the peak",
