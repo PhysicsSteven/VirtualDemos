@@ -67,7 +67,7 @@ Strong neodymium magnets snap together hard enough to pinch skin and shatter; ke
 
 ## Analysis
 
-1. For Part 1, work out the top speed $$2\pi fA$$ for each of the nine rows ($$f$$ from the Shakes per second column, $$A$$ the Stroke in meters) and graph the Largest EMF (vertical) against it (horizontal). Is the EMF proportional to the top speed? Why might it not be exactly, for a short stroke?
+1. For Part 1, work out the top speed $$2\pi fA$$ for each of the nine rows ($$f$$ from the Shakes per second column, $$A$$ the Stroke in meters) and graph the Largest EMF (vertical) against it (horizontal): press Add a column, head it Top speed (m/s), and fill it in first. Is the EMF proportional to the top speed? Why might it not be exactly, for a short stroke?
 2. For Part 2, graph the Capacitor voltage against Time, one curve for each capacitor. What voltage does it approach, and why? Check the energy balance in the last row for each capacitor: does From your hand equal the sum of the four energy columns after it? What fraction of the energy from your hand ends up in the capacitor? Where does the rest go?
 3. For Part 3, graph the Capacitor voltage against Time for the first six rows (the light running alone). What voltage does it approach? Compare the energy given to the light with the drop in $$\tfrac12 CV^2$$. Explain from Part 2 why shaking at 3 per second cannot keep the light on, while 6 per second can.
 4. For Part 4, explain each observation from Faraday's law: why the still pen vanishes, why a faster swipe gives taller pulses, and how the number can still be read from an uneven swipe.

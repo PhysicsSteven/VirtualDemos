@@ -71,7 +71,7 @@ Fill in the last four columns yourself: $$v = L/t$$ in units of c, $$v^2$$, $$\g
 ## Analysis
 
 1. Graph $$v^2$$ (vertical) against $$V$$ (horizontal) for the electrons. Does it follow Newton's straight line $$v^2/c^2 = 2K/mc^2$$ at the lowest voltages? What happens above about 0.1 MV?
-2. Graph $$\gamma$$ (vertical) against $$V$$ (horizontal) for the electrons, using only the readings with $$\gamma$$ below 4: above that, the electrons all fly at nearly the speed of light, so the flight times differ by too little for the 0.01 ns timer to pin down $$\gamma$$. Find $$mc^2$$ from the slope and compare with 0.511 MeV. Is the intercept 1?
+2. Graph $$\gamma$$ (vertical) against $$V$$ (horizontal) for the electrons, using only the readings with $$\gamma$$ below 4: above that, the electrons all fly at nearly the speed of light, so the flight times differ by too little for the 0.01 ns timer to pin down $$\gamma$$. To fit only those readings, press Add another copy of this table under it, type in only the electron rows with $$\gamma$$ below 4, and graph that copy (the graph fits every row of the copy it sits under). Find $$mc^2$$ from the slope and compare with 0.511 MeV. Is the intercept 1?
 3. For three electron readings (low, middle and high voltage), find $$E = K + mc^2$$ and check $$E^2 - (pc)^2$$ against $$(mc^2)^2$$.
 4. Find the mystery particle's rest energy two ways: from the slope of $$\gamma$$ against $$V$$ (again with $$\gamma$$ below 4), and from the magnet alone, since $$(pc)^2 = K^2 + 2Kmc^2$$ gives $$mc^2 = \big((pc)^2 - K^2\big)/(2K)$$ for each reading. Which particle is it?
 

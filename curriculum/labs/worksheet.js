@@ -1216,11 +1216,12 @@
      compare numbers in a table). GRAPH_EVERY_TABLE is kept only for a new sheet that graphs every table. */
   const NO_GRAPH = [
     'collisions', 'estimation-and-evidence', 'impulse', 'measurement-and-units', 'potential-curves', 'force-table', 'vectors',
-    'gauss-law', 'rlc-transients', 'household-wiring', 'induction-at-work', 'straight-wire-fields-ampere',
+    'gauss-law', 'rlc-transients', 'household-wiring', 'straight-wire-fields-ampere',
     'lenses-instruments-scopes', 'hcl-spectrum-light', 'particle-reactions', 'nuclear-reactions', 'pulsar-spin',
     'mp-charged-particles-bragg', 'ws-chi-square'];
   const GRAPH_TABLES = {
-    'fluids': [0], 'rotation': [2], 'shear-bulk': [0, 1], 'terminal-velocity': [0, 1], 'atwood': [0, 1],
+    /* standing-waves graphs its Beats table too and induction-at-work its data table (GPT VL-07, 2026-12-29: both sheets ask for those graphs) */
+    'standing-waves': [0, 1], 'fluids': [0], 'rotation': [2], 'shear-bulk': [0, 1], 'terminal-velocity': [0, 1], 'atwood': [0, 1],
     'normal-modes': [0, 1], 'numerical-methods': [0, 1, 2], 'coulomb-sandbox-energy': [2], 'van-de-graaff': [0],
     'induction': [0], 'neutral-attraction': [0, 1], 'em-waves': [0, 1], 'loops-solenoids': [0],
     'lenses-instruments': [0, 1], 'ripple-tank': [1, 2, 3], 'current-sheet': [0, 1], 'timbre': [0, 1], 'hearing': [0, 1, 2],

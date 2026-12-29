@@ -85,7 +85,7 @@ Use one copy of the table for Parts 1 and 2 together and one for Part 3, and say
 3. For the sunlight row, how does the reflected pressure compare with the absorbed one? Use it to find the force of sunlight on a perfectly reflecting solar sail 1 km on a side. What would be the acceleration of a 1000 kg spacecraft from it?
 4. For the laser pointer and the radio rows, compare $$E_0$$ with that of sunlight. Why can a 5 mW laser pointer be brighter than sunlight while a 50 kW station gives a field thousands of times weaker?
 5. Write down your Part 4 readings and compare each with $$\sin^2\theta$$. In which direction does the antenna send nothing, and in which does it send the most?
-6. Part 5: graph $$\langle E^2\rangle$$ against $$1/r$$ for the one wire readings. Is $$r\langle E^2\rangle$$ the same at every distance? Explain it with the energy a long wire sends out spreading over ever larger circles, and say how a point source's intensity would fall instead. Compare the two wires in phase with one wire at the same distance (read it off your graph; what factor do you expect when two equal waves arrive in step?).
+6. Part 5: graph $$\langle E^2\rangle$$ against $$1/r$$ for the one wire readings: press Add another copy of this table under it, type in only the one wire rows, and graph that copy (the graph fits every row of the copy it sits under). Is $$r\langle E^2\rangle$$ the same at every distance? Explain it with the energy a long wire sends out spreading over ever larger circles, and say how a point source's intensity would fall instead. Compare the two wires in phase with one wire at the same distance (read it off your graph; what factor do you expect when two equal waves arrive in step?).
 
 ## Questions
 

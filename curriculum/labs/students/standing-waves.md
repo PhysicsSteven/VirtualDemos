@@ -95,8 +95,8 @@ Keep the harmonic and tension scans separate and record how each peak was identi
 ## Analysis
 
 1. Graph $$f_n$$ (vertical) against $$n$$ (horizontal) for the harmonic scan and fit a straight line with a free intercept. Determine wave speed and compare it with $$\sqrt{T/\mu}$$.
-2. Plot $$f_1^2$$ (vertical) against $$T$$ (horizontal) for the tension check. Use the slope to infer $$\mu$$ and compare with the selected string density.
-3. Plot $$f_{\rm beat}$$ (vertical) against $$f_1$$ (horizontal) for the mystery tone. Fit a straight line to the points below the slowest beats and another to the points above. What slopes do you expect, and what do you get? Find $$f_2$$ where the two lines meet. Then reveal $$f_2$$ and compare.
+2. Press Add a column under the tension check, head it f² (Hz²), fill in $$f_1^2$$ for each row, and plot it (vertical) against $$T$$ (horizontal). Use the slope to infer $$\mu$$ and compare with the selected string density.
+3. Plot $$f_{\rm beat}$$ (vertical) against $$f_1$$ (horizontal) for the mystery tone. Fit a straight line to the points below the slowest beats and another to the points above: for each line press Add another copy of this table under it, type in only those points, and graph that copy (the graph fits every row of the copy it sits under). What slopes do you expect, and what do you get? Find $$f_2$$ where the two lines meet. Then reveal $$f_2$$ and compare.
 
 ## Questions
 

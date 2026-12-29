@@ -73,7 +73,7 @@ Work out ln(K/K₀) in Table 1, and the last two columns of Table 2 (the minimum
 1. Graph ln(K/K₀) (vertical) against the sheets x (horizontal) from Table 1. Is it a straight line? Describe the residuals of a straight line fit and what they show.
 2. Interpolate in your table (linearly in ln K, between the two points on either side) to find the thickness where K/K₀ = 0.5 (HVL₁) and the extra thickness from there to K/K₀ = 0.25 (HVL₂). Find the homogeneity coefficient. Check your values against the first row at 80 kV in Table 2.
 3. Graph HVL₁ (vertical) against tube voltage (horizontal) from the first copy of Table 2. At which voltages does the model's beam meet the federal minimum?
-4. From the second copy of Table 2, graph HVL₁ (vertical) against the aluminum filtration (horizontal) for the rows with no copper (the first five rows). How much total aluminum filtration does the model need for HVL₁ ≥ 2.9 mm? Compare the effect on HVL₁ of 0.1 mm of copper with that of 1 mm of extra aluminum.
+4. From the second copy of Table 2, graph HVL₁ (vertical) against the aluminum filtration (horizontal) for the rows with no copper (the first five rows): press Add another copy of this table under it, type in only those five rows, and graph that copy (the graph fits every row of the copy it sits under). How much total aluminum filtration does the model need for HVL₁ ≥ 2.9 mm? Compare the effect on HVL₁ of 0.1 mm of copper with that of 1 mm of extra aluminum.
 
 ## Questions
 

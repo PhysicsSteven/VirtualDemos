@@ -74,7 +74,7 @@ Add rows for every frequency. Keep the two resistance sweeps separate. With the 
 
 ## Analysis
 
-1. Plot $$I_{\rm rms}$$ (vertical) against $$f$$ (horizontal) for the 22 Ω sweep. Identify $$f_0$$, the peak current and the half power frequencies.
+1. Plot $$I_{\rm rms}$$ (vertical) against $$f$$ (horizontal) for the 22 Ω sweep. Identify $$f_0$$, the peak current and the half power frequencies from the points (the straight line the graph fits says nothing about a peak, so leave it aside here).
 2. Infer $$R$$ from the peak current, then $$L$$ from the bandwidth and $$C$$ from $$f_0$$.
 3. Compare the measured phase with the sign of $$X_L - X_C$$. Use the scope or phasor diagram to check Kirchhoff's voltage rule.
 4. Calculate $$Q$$ for the 22 Ω and 100 Ω sweeps. Explain how the width and height change.

@@ -72,7 +72,7 @@ $$\lambda_1$$ is the wavelength the hologram was recorded with and $$\theta$$ th
 
 1. Graph $$d$$ (vertical) against $$1/\sin(\theta/2)$$ (horizontal) for Part 1. From the slope find the wavelength, and compare it with 633 nm.
 2. Graph $$\sin\theta_\mathrm{im}$$ against $$\lambda_2$$ for Part 2. From the slope find the fringe spacing $$d$$ recorded on the plate, and compare it with $$\lambda_1/\sin 25°$$. What should the intercept be?
-3. Graph the image distance $$z$$ against $$1/\lambda_2$$ for Part 3 (leave out the real image). Compare the slope with $$-z_0\lambda_1$$. The simple rule assumes the image beam leaves straight on; it actually leaves at $$\sin\alpha = \sin\theta_r(1 - \lambda_2/\lambda_1)$$, and ray tracing in the plane of the slice puts the image at $$z_0(\lambda_1/\lambda_2)\cos^3\alpha$$. Find $$\alpha$$ for 450 nm and say whether this explains the point farthest from your line.
+3. Graph the image distance $$z$$ against $$1/\lambda_2$$ for Part 3, leaving out the real image: press Add another copy of this table under it, type in only the virtual image rows, and graph that copy (the graph fits every row of the copy it sits under). Compare the slope with $$-z_0\lambda_1$$. The simple rule assumes the image beam leaves straight on; it actually leaves at $$\sin\alpha = \sin\theta_r(1 - \lambda_2/\lambda_1)$$, and ray tracing in the plane of the slice puts the image at $$z_0(\lambda_1/\lambda_2)\cos^3\alpha$$. Find $$\alpha$$ for 450 nm and say whether this explains the point farthest from your line.
 
 ## Questions
 

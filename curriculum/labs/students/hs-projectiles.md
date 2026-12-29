@@ -74,7 +74,7 @@ The last two columns are for Part 1 only. Write the flight times T from Part 2 b
 1. For Part 1, make a graph of $$x$$ (vertical) against $$t$$ (horizontal). What shape is it? Find its slope and compare it with the launch speed.
 2. For Part 1, make a graph of the distance fallen $$y_0 - y$$ (vertical) against $$t^2$$ (horizontal). It should be a straight line. Find its slope; since $$y_0 - y = \tfrac12 g t^2$$, the slope is $$\tfrac12 g$$. What value of $$g$$ do you get?
 3. For Part 2, compare the five flight times with each other and with $$T = \sqrt{2h/g}$$ for $$h$$ = 10.0 m. Then make a graph of the range $$R$$ (vertical) against the launch speed $$v_0$$ (horizontal). What does its slope mean?
-4. For Part 3, make a graph of $$R$$ (vertical) against $$\theta$$ (horizontal), and draw a smooth curve through the points. At which angle is the range longest? Which pairs of angles give the same range?
+4. For Part 3, make a graph of $$R$$ (vertical) against $$\theta$$ (horizontal), and draw a smooth curve through the points (the straight line the graph fits cannot follow a curve like this, so leave it aside here). At which angle is the range longest? Which pairs of angles give the same range?
 5. Work out $$R = v_0^2 \sin 2\theta / g$$ for each angle in Part 3 and compare with your measured ranges.
 
 ## Questions
