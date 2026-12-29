@@ -21,6 +21,7 @@ to rebuild it (about 10 s).
 | One changed demo | `node tools/democheck.cjs <demo>` (`--fast` skips the browser) | 3 min | any demo change: rules, map, tests, strings, layout, opening state, names the key captures to rerun |
 | Break-it, scripted | `node tools/breakit.cjs <demo>` (`--zoom-only` for just zoom and drag) | 30 s a demo | any interactive change; then try the odd sequences yourself |
 | Watch like a student | `node tools/watch.cjs <demo>` then look at `/tmp/vdcheck/watch/<demo>/*.png` | 40 s a demo | any change a student would see; judge the pictures (below) |
+| Jarring motion | `node tools/motioncheck.cjs <demo>` (`--seconds 30 --fps 30` for a long story; `--file old.html` checks an older copy from `git show`) | 3 to 15 min a demo (3D is slow in the cloud) | anything that plays, zooms, crossfades or changes view; look at each flag's film strip in `/tmp/vdcheck/motion/<demo>/` |
 | Frame rate over time | `node tools/perfcheck.cjs <demo>` (`--seconds 60`) | 70 s a demo | anything that animates, adds particles or tracks; run it alone |
 | Opening state | `node tools/opencheck.cjs <demo>` | 20 s | part of democheck; alone after a default change |
 | Start here setups | `node tools/startcheck.cjs [demo]` (`--lang es`; `--link <demo> click:<chip>` makes a setup string) | 15 s a step | after a change to `curriculum/start-here.json` or to a demo with a Start here; look at the pictures |
@@ -88,9 +89,21 @@ the reason. `node tools/rules.cjs --keys $TEACHERKEYS` then confirms no handout 
 
 ## Site-wide runs (rare, expensive)
 
-`--all` works on breakit, watch, perfcheck and opencheck. A full breakit or perfcheck run takes 1 to 1.5 hours of machine time;
+`--all` works on breakit, watch, perfcheck, motioncheck and opencheck. A full breakit or perfcheck run takes 1 to 1.5 hours of machine time;
 a student-view run of all 153 demos took a night of Opus agents. Ask Steve before starting one on a smaller plan. Results of
 the last runs are in project memory (breakit-sitewide-2026-11-14, student-view-sitewide-2026-11-15).
+
+## Motion check: what its flags mean (Steve 2026-12-29)
+
+`tools/motioncheck.cjs` plays the opening (pressing Play like a student) and each setup, one frame at a time on the page's own
+clock, so a slow cloud machine sees the same frames a laptop would; CSS fades are stepped with it. It measures every frame
+(brightness, color, how much changed, the zoom from the frame before, the center of the picture) and flags: **cut** (most of
+the picture changes in one frame), **flash** (brightness or color jumps in a frame, or red or brightness pulses up and down),
+**lurch** (the zoom speed jumps), **pulse** (the view zooms out and in again and again), **shake**, **stall** (frozen for a
+second mid motion) and **blank**. A flag is a place to look, not a bug: real physics can jump or swing (a supernova, a
+pulsating star, a chapter change that is meant to be quick). Open the film strip (six frames around the flag) and decide.
+It found Star Slice's zoom steps, red flashes and the cut to the nebula (the version before 79d2d99) and passed Pendulum and
+Galaxy Collisions with no flags.
 
 ## Tool details (moved from docs/tools.md)
 `source ~/.vd-env` sets `NODE_PATH` and `VD_THREE`, which every browser check needs in the cloud container.

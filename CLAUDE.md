@@ -64,6 +64,8 @@ the decisions. This file holds the rules; detail lives in the files it points to
   followable pace, picture matches the physics, worksheet steps still work, controls behave like other demos (scroll and + −
   zoom about the view's center, never the pointer; Steve 2026-11-12). The full list is in `docs/checks.md`; read it before
   judging a demo.
+  Anything that plays, zooms or changes view also gets `node tools/motioncheck.cjs <demo>`: it watches every frame and flags
+  cuts, flashes, zoom lurches and pulsing (Steve 2026-12-29); look at each flag's film strip before calling it a bug.
 - House style (the bar for taking off the Beta tag): Day and Night, projector mode, 400 px and 360 px phones with no sideways
   scroll, keyboard access, Reduce motion, Blind mode for predictions, the size grip and dividers. Look at desktop and phone
   width, light and dark.
