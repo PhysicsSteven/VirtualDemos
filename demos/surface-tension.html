@@ -410,8 +410,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const a = tw / 2, c = Math.cos(th * D2R), R = Math.abs(c) > 0.02 ? a / Math.abs(c) : 1e9, sag = Math.min(a * 0.8, R - Math.sqrt(Math.max(0, R * R - a * a))) * Math.sign(c);
       ctx.fillStyle = K.wall; ctx.fillRect(xl, tTop, tw, Math.max(0, Math.min(tubeBot, yTop + Math.abs(sag)) - tTop));
       ctx.fillStyle = liquidFill(S.T.liq, xl, 0, xr, 0); ctx.beginPath(); ctx.moveTo(xl, tubeBot); ctx.lineTo(xl, yTop - sag); ctx.quadraticCurveTo(cx, yTop + sag, xr, yTop - sag); ctx.lineTo(xr, tubeBot); ctx.closePath(); ctx.fill();
-      /* graphics pass 2026-12-29 (GPT VF0-VF9: meniscus at a consistent stroke): one light line along every meniscus */
-      ctx.strokeStyle = 'rgba(225,244,255,0.95)'; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(xl, yTop - sag); ctx.quadraticCurveTo(cx, yTop + sag, xr, yTop - sag); ctx.stroke();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: meniscus at a consistent stroke): one line along every meniscus, light at Night and dark at Day */
+      ctx.strokeStyle = K.dark ? 'rgba(225,244,255,0.95)' : 'rgba(20,60,95,0.9)'; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(xl, yTop - sag); ctx.quadraticCurveTo(cx, yTop + sag, xr, yTop - sag); ctx.stroke();
       /* the glass */
       ctx.strokeStyle = K.glass; ctx.lineWidth = 2.4 * p; ctx.beginPath(); ctx.moveTo(xl - 1.5 * p, tTop); ctx.lineTo(xl - 1.5 * p, tubeBot); ctx.moveTo(xr + 1.5 * p, tTop); ctx.lineTo(xr + 1.5 * p, tubeBot); ctx.stroke();
       ctx.strokeStyle = K.glasshi; ctx.lineWidth = 1 * p; ctx.beginPath(); ctx.moveTo(xl + 1.2 * p, tTop + 4 * p); ctx.lineTo(xl + 1.2 * p, tubeBot - 4 * p); ctx.stroke();
