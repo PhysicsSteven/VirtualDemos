@@ -4,7 +4,7 @@
 // angular momentum by the integrator, equal areas in equal times, open orbits, and the fit and CSV helpers.
 const assert = require('node:assert/strict');
 const { core } = require('./demo_source.cjs');
-const K = core('kepler-orbits', 'TAU,KMS,R_HIT,orbitElements,accelOf,specificEnergy,newBody,startWedgesOn,resetPeriodClock,advanceBody,launchState,energyParts,launchAtFraction,num,fitOrigin,csvCell,buildCSV');
+const K = core('kepler-orbits', 'TAU,KMS,R_HIT,orbitElements,accelOf,specificEnergy,newBody,startWedgesOn,resetPeriodClock,advanceBody,launchState,energyParts,launchAtFraction,num,fitOrigin,csvCell,buildCSV,turnLaunch');
 let n = 0;
 const close = (a, b, rel = 1e-12, abs = 1e-12, msg = '') => assert(Math.abs(a - b) <= abs + rel * Math.abs(b), `${msg} expected ${b}, got ${a}`);
 const test = (name, fn) => { fn(); n++; console.log('PASS', name); };
@@ -136,6 +136,19 @@ test('bound and unbound: the sign of E from v0/v_esc, e = |2f² − 1| sideways,
     assert.ok(Math.abs(E1.E - E0.E) < 2e-6 * scale, `f = ${f}: E drifted ${E1.E - E0.E}`);
     assert.ok(Math.abs(E1.K - E0.K) > 0.05 * scale || f === 0.4, 'kinetic energy changed along the path');
   }
+});
+
+test('Make it an orbit: the drawn ellipse turned so perihelion points at the Sun tack keeps a, e, P and the energy', () => {
+  /* the 3, 4, 5 drawing (string 40 cm, e = 0.6) as an orbit: 20 cm of semimajor axis is 1 AU, so a = 1 AU, P = 1 yr around 1 M☉ */
+  const m = GM(1);
+  for (const [a, e, at, th] of [[1, 0.6, 'peri', 0], [0.387098, 0.20563593, 'peri', 0.7], [17.8, 0.967, 'aph', -2.1], [1, 0, 'peri', 1]]) {
+    const st0 = K.launchState({ a, e, at }, m), peri0 = at === 'aph' ? Math.PI : 0, st = K.turnLaunch(st0, th + Math.PI - peri0), el = K.orbitElements(st, m);
+    close(el.a, a, 1e-9, 1e-12, 'a'); close(el.e, e, 1e-9, 1e-9, 'e'); close(el.P, Math.pow(a, 1.5), 1e-9, 1e-12, 'P');
+    close(K.specificEnergy(st, m), K.specificEnergy(st0, m), 1e-12, 1e-12, 'energy');
+    if (e > 0) { const w = Math.atan2(el.ey, el.ex), d = Math.atan2(Math.sin(w - (th + Math.PI)), Math.cos(w - (th + Math.PI))); close(d, 0, 0, 1e-9, 'perihelion direction'); }
+    assert.ok(st.x * st.vy - st.y * st.vx > 0, 'still counterclockwise');
+  }
+  const P = K.launchState({ a: 1, e: 0.6, at: 'peri' }, m); close(Math.hypot(P.x, P.y), 0.4, 1e-12); close(Math.hypot(P.vx, P.vy), 4 * Math.PI, 1e-12, 1e-12, 'v at perihelion = 2π√((1 + e)/(1 − e)) AU/yr');
 });
 
 console.log(`${n} kepler-orbits test groups passed`);

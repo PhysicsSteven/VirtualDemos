@@ -81,12 +81,16 @@
     {
      "demo": "kepler-orbits",
      "title": "Kepler's Laws",
-     "desc": "Launch a planet by dragging its velocity arrow. Watch ellipses form, equal areas sweep out in equal times, and the orbit land on P² = a³/M with the real planets.",
+     "desc": "Draw an ellipse with two thumbtacks and a string and name its parts, then make it an orbit: launch a planet by dragging its velocity arrow, watch equal areas sweep out in equal times, and land the orbit on P² = a³/M with the real planets.",
      "tags": [
       "ellipses",
       "equal areas",
       "P² = a³",
-      "escape speed"
+      "escape speed",
+      "thumbtacks and string",
+      "foci",
+      "eccentricity",
+      "conic sections"
      ]
     },
     {
@@ -2428,19 +2432,6 @@
       "between groups",
       "within groups",
       "test of two variances"
-     ]
-    },
-    {
-     "demo": "ellipse",
-     "title": "Drawing an Ellipse",
-     "desc": "Push in two thumbtacks, tie a string between them and pull it tight with a pencil: the pencil draws an ellipse, because the two pieces of string always add to the same length. Move the tacks, change the string, put the Sun on one tack, and name the foci, axes, a, b, c and the eccentricity, or drag the names on yourself. Setups for a circle and the orbits of Earth, Mars, Mercury, Pluto and Halley's Comet.",
-     "tags": [
-      "ellipse",
-      "foci",
-      "eccentricity",
-      "conic sections",
-      "Kepler's first law",
-      "perihelion and aphelion"
      ]
     }
    ]

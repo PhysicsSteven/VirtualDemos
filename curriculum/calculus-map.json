@@ -800,8 +800,7 @@
        "title": "Conic Sections",
        "demos": [
         "curves-and-motion",
-        "kepler-orbits",
-        "ellipse"
+        "kepler-orbits"
        ],
        "worksheets": [
         "kepler-orbits"
@@ -855,8 +854,7 @@
        "title": "Conic Sections",
        "demos": [
         "curves-and-motion",
-        "kepler-orbits",
-        "ellipse"
+        "kepler-orbits"
        ],
        "worksheets": [
         "kepler-orbits"

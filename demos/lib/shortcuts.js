@@ -19,11 +19,6 @@ window.VD_SHORTCUTS = {
   "solar-system-scale": [
     ["Space", "Play or pause", "on the picture"]
   ],
-  "ellipse": [
-    ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the picture"],
-    ["N", "Label it yourself: pick the next name", "on the picture"],
-    ["← → Enter", "Label it yourself: choose a circle for the picked name, then drop it", "on the picture"]
-  ],
   "nerve-signals": [
     ["A B", "Pick recording electrode A or B (Axon)", "on the picture"],
     ["← →", "Move the picked electrode along the axon", "on the picture"],
@@ -546,7 +541,10 @@ window.VD_SHORTCUTS = {
     ["← →", "Turn the velocity of the picked body (Sandbox, Shift for smaller steps)", "on the picture"],
     ["↑ ↓", "Speed the picked body up or slow it down (Sandbox, Shift for smaller steps)", "on the picture"],
     ["C", "Put the picked body on a circular orbit around its host (Sandbox)", "on the picture"],
-    ["Delete", "Remove the picked body (Sandbox)", "on the picture"]
+    ["Delete", "Remove the picked body (Sandbox)", "on the picture"],
+    ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the drawing (Draw the ellipse view)"],
+    ["N", "Label it yourself: pick the next name", "on the drawing (Draw the ellipse view)"],
+    ["← → Enter", "Label it yourself: choose a circle for the picked name, then drop it", "on the drawing (Draw the ellipse view)"]
   ],
   "kundts-tube": [
     ["S", "Stroke the rod", "on the picture"],
