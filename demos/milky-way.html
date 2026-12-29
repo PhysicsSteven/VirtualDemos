@@ -415,7 +415,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     /* the true center and the Sun */
     const gx = cx, gy = cy; ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.2 * p; ctx.beginPath(); ctx.moveTo(gx - 7 * p, gy); ctx.lineTo(gx + 7 * p, gy); ctx.moveTo(gx, gy - 7 * p); ctx.lineTo(gx, gy + 7 * p); ctx.stroke();
-    if (!S.blind) txt(ctx, 'Galactic center (Sagittarius)', gx, gy - 16 * p, { s: 10, ui: true, a: 'center', c: T.skyMuted, halo: 'rgba(0,0,0,0.6)' });
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: pull the labels clear of the bright nucleus): the name sits above it, on a plate, with a line back to the center */
+    if (!S.blind) { const ly = gy - Math.min(66 * p, H * 0.2), cl = 'Galactic center (Sagittarius)'; ctx.font = `400 ${10 * p}px ${T.ui}`; const hw = ctx.measureText(cl).width / 2 + 6 * p;
+      ctx.lineWidth = 1 * p; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.moveTo(gx, gy - 9 * p); ctx.lineTo(gx, ly + 8 * p); ctx.stroke();
+      ctx.fillStyle = 'rgba(6,9,18,0.82)'; ctx.fillRect(gx - hw, ly - 8 * p, 2 * hw, 16 * p); txt(ctx, cl, gx, ly, { s: 10, ui: true, a: 'center', c: T.skyInk }); }
     sunMark(ctx, sunX, sunY, 'Sun');
     /* the swarm's center */
     if (sv.n && !S.blind) {
