@@ -387,5 +387,9 @@ VDI18N.add('es', 'demo/rhythm-pitch', {
 "Range {lo} to {hi} Hz":
   "Rango de {lo} a {hi} Hz",
 "Type a frequency in Hz, or a note such as A4":
-  "Escribe una frecuencia en Hz, o una nota como La4"
+  "Escribe una frecuencia en Hz, o una nota como La4",
+"Turn a toothed wheel slowly and a card clicks on every tooth: a beat you can count. Spin it faster and the clicks run together into a note.":
+  "Gira despacio una rueda dentada y una tarjeta hace clic en cada diente: un pulso que puedes contar. Hazla girar más rápido y los clics se juntan en una nota.",
+"Put more wheels on the same axle and their teeth set a ratio: {#} : {#} : {#} is a rhythm when the axle turns slowly and a major chord when it spins fast. Change the axle's speed bar by bar and the chords make a tune.":
+  "Pon más ruedas en el mismo eje y sus dientes fijan una razón: {#} : {#} : {#} es un ritmo cuando el eje gira despacio y un acorde mayor cuando gira rápido. Cambia la velocidad del eje compás por compás y los acordes forman una melodía."
 });

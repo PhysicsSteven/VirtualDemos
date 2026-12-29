@@ -132,7 +132,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 }
 
 /* with the shelf under it the picture keeps its room (a stage at least 760 px tall); on a short screen the page scrolls instead of squeezing it */
-@media (min-width: 821px) { .stage:has(> .shelf) { min-height: 760px; } .stage.w3d:has(> .shelf) { min-height: 880px; } }
+@media (min-width: 821px) { .stage:has(> .shelf) { min-height: 760px; } .stage.w3d:has(> .shelf) { min-height: max(720px, min(880px, calc(100svh + 10px))); } }
 @media (max-width: 820px) { .stage.w3d:has(> .shelf) > .pane { height: 86vh; min-height: 620px; } }
 </style>
 <link rel="stylesheet" id="vd-look" href="lib/look.css">

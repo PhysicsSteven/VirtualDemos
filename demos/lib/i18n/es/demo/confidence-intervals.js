@@ -253,5 +253,9 @@ VDI18N.add('es', 'demo/confidence-intervals', {
 "<span><a><span>←</span> <span>Sampling Lab</span></a></span>":
   "<span><a><span>←</span> <span>Laboratorio de muestreo</span></a></span>",
 "Times between decays are strongly skewed, not normal. The t interval assumes a normal population; at n = {#} it catches fewer than {#} %. Raise n to {#} and the central limit theorem rescues it.":
-  "Los tiempos entre decaimientos están muy sesgados, no son normales. El intervalo t supone una población normal; con n = {#} atrapa menos del {#} %. Sube n a {#} y el teorema del límite central lo rescata."
+  "Los tiempos entre decaimientos están muy sesgados, no son normales. El intervalo t supone una población normal; con n = {#} atrapa menos del {#} %. Sube n a {#} y el teorema del límite central lo rescata.",
+"Draw a sample, build its interval, and stack it under the last one against the true value.":
+  "Toma una muestra, construye su intervalo y apílalo bajo el anterior contra el valor real.",
+"About {#} of every {#} intervals at {#} % catch the truth; the rest miss, and you can see which. Try a small n with t and with z, a proportion, and watch the width shrink as {#}/√n.":
+  "Cerca de {#} de cada {#} intervalos al {#} % atrapan el valor real; los demás fallan, y puedes ver cuáles. Prueba una n pequeña con t y con z, una proporción, y mira cómo el ancho se reduce como {#}/√n."
 });

@@ -50,7 +50,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 :root { --sky: #eaf2fb; --sky2: #f7fafd; --grass: #9cc58a; --grass-dark: #6f9c5d; --tape: #f2d36b; --tape-edge: #b8962e; --spk: #4c4338; --spk-b: #7a4fb0; --meter: #3b3328; --lcd: #c9e7c1; --lcd-ink: #2a2219; --wave: #2b60b5; --fit: #a7740b; --fit-ink: #7a5406; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #0f1822; --sky2: #131d29; --grass: #2f4a2a; --grass-dark: #223820; --tape: #8a7536; --tape-edge: #5e4f22; --spk: #dad3ca; --spk-b: #b08ae0; --meter: #51483c; --lcd: #9fd39a; --lcd-ink: #17130e; --wave: #69a0ff; --fit: #e2b350; --fit-ink: #e2b350; } }
 :root[data-theme="dark"] { --sky: #0f1822; --sky2: #131d29; --grass: #2f4a2a; --grass-dark: #223820; --tape: #8a7536; --tape-edge: #5e4f22; --spk: #dad3ca; --spk-b: #b08ae0; --meter: #51483c; --lcd: #9fd39a; --lcd-ink: #17130e; --wave: #69a0ff; --fit: #e2b350; --fit-ink: #e2b350; }
-.stage { min-height: 640px; }
+.stage { min-height: max(480px, min(640px, calc(100svh - 222px))); }
 .rack { right: 10px; left: auto; top: 10px; }
 .rack .seg button { font-size: 0.76rem; padding: 3px 8px; }
 .rack .inline { gap: 4px 8px; }

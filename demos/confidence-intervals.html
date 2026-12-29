@@ -47,7 +47,7 @@ dl.formulas dd { margin: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
   <header class="bar">
     <div>
       <h1>Confidence Intervals</h1>
-      <p>Draw a sample, build its interval, and stack it under the last one against the true value. About 95 of every 100 intervals at 95 % catch the truth; the rest miss, and you can see which. Try a small n with t and with z, a proportion, and watch the width shrink as 1/√n.</p>
+      <p>Draw a sample, build its interval, and stack it under the last one against the true value.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -97,6 +97,7 @@ dl.formulas dd { margin: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
       <div class="lower" id="lower">
         <canvas id="low" tabindex="0" role="img" aria-label="The lower graph: the share of intervals that captured the true value as they pile up, or the width of the intervals against n."></canvas>
       </div>
+      <p class="vd-about">About 95 of every 100 intervals at 95 % catch the truth; the rest miss, and you can see which. Try a small n with t and with z, a proportion, and watch the width shrink as 1/√n.</p>
     </div>
 
     <aside class="rail">
