@@ -303,7 +303,6 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const gm = VDSTATS.mean(g.flat()), gy = Yv(gm);
     if (S.mode === 'anova') {
       ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 * p; ctx.setLineDash([7 * p, 5 * p]); ctx.beginPath(); ctx.moveTo(left, gy); ctx.lineTo(x1, gy); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = T.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = `${10.5 * p}px ${T.mono}`; lab(ctx, `${VDI18N.t('grand mean')} ${num(gm, c.dec)}`, left + 2, gy - 3);
     }
     for (let j = 0; j < k; j++) {
       const cx = left + cw * (j + 0.5), col = T.g[j], m = S.means[j], s = S.sds[j], my = Yv(m), half = Math.min(cw * 0.36, 70 * p), r = Math.max(2.6, Math.min(5, cw / 22)) * p;
@@ -329,6 +328,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.fillStyle = col;
       if (ctx.measureText(st2).width < cw - 4) lab(ctx, st2, cx, bot + 17 * p);
       else { lab(ctx, `x̄ ${num(m, c.dec)}`, cx, bot + 15 * p); lab(ctx, `s ${sig(s, 3)}`, cx, bot + 26 * p); }
+    }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: a common mean marker): the grand mean is named in a key over the plot, where no point or bracket crosses it */
+    if (S.mode === 'anova') {
+      ctx.font = `${10.5 * p}px ${T.mono}`; const gl = `${VDI18N.t('grand mean')} ${num(gm, c.dec)}`, gx = x1 - ctx.measureText(gl).width;
+      ctx.fillStyle = T.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; lab(ctx, gl, gx, y0);
+      ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 * p; ctx.setLineDash([7 * p, 5 * p]); ctx.beginPath(); ctx.moveTo(gx - 26 * p, y0 + 6 * p); ctx.lineTo(gx - 5 * p, y0 + 6 * p); ctx.stroke(); ctx.setLineDash([]);
     }
   }
   /* the squares: area = mean square (or variance), side √MS, both to one scale */
