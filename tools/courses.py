@@ -491,7 +491,7 @@ def week_section(u, us, ukeys, names, fresh, seen, activity_names, activities, d
             items.append(f'      <li class="also">More with {esc(cards[rdemo]["title"])}: ' + ' · '.join(more) + '</li>')
     for n in fresh:
         if n != rdemo:
-            items.append(card(n, demos[n], ukeys, cards, notes, cid, None, hl=4))
+            items.append(card(n, demos[n], ukeys, cards, notes, cid, None, hl=4, view=opened(u, n)))
             n_demos += 1
             n_sheets += len(course_handouts(cid, demos[n]))
     for a in activity_names:
@@ -528,12 +528,20 @@ def week_section(u, us, ukeys, names, fresh, seen, activity_names, activities, d
   </section>'''
 
 
-def card(name, demo, unit_secs, cards, notes, cid=None, required=None, hl=3, only=None):
+def opened(s, d):
+    """A book section or course unit that opens a demo on one of its views ("open": {demo: query} in the map), e.g. the binding
+    energy sections open Nuclear Reactions and Binding Energy on The curve of binding energy (2026-12-29)."""
+    return (s.get('open') or {}).get(d) or ''
+
+
+def card(name, demo, unit_secs, cards, notes, cid=None, required=None, hl=3, only=None, view=''):
     """required: the handout this unit requires (a course week, unit 'required'): listed first and marked Required.
     hl: the title's heading level (4 inside a week's Required and Supplementary parts). only: the week's required handout alone,
     with Open demo and no other links (the Required part of a week, Steve 2026-11-20)."""
     c = cards[name]
     q = f'?course={cid}' if cid else ''   # the demo shows this course's worksheets and steps through this course (nav.js)
+    if view:   # the unit opens it on one of its views (opened())
+        q += ('&' if q else '?') + view
     secs = sorted([s for s in demo['sections'] if (s['vol'], s['sec']) in unit_secs], key=sec_key)
     chips = ''.join(f'<li><span class="sec">{s["vol"]}:{s["sec"]}</span> {esc(s["title"])}</li>' for s in secs)
     links = [f'<a class="go" href="demos/{name}.html{q}">Open demo</a>']
@@ -616,7 +624,10 @@ def course_page(course, m, cards, notes):
         jump.append(f'<li><a href="#{u["id"]}"{" class=\"opt\"" if opt else ""}>{esc(u.get("short", u["title"]))}</a></li>')   # short: a shorter jump label
         fresh = [n for n in names if home[n] is u]
         seen = [n for n in names if home[n] is not u]
-        items = [card(n, demos[n], ukeys, cards, notes, cid, u.get('required')) for n in fresh]
+        def unit_view(n):   # the unit's own "open", or the view every one of its sections listing the demo opens it on
+            ws = [opened(x, n) for x in us if n in x['demos']]
+            return opened(u, n) or (ws[0] if ws and all(w == ws[0] for w in ws) else '')
+        items = [card(n, demos[n], ukeys, cards, notes, cid, u.get('required'), view=unit_view(n)) for n in fresh]
         items.extend(activity_card(activities[a], ukeys, cid) for a in activity_names)
         if seen:
             def where(n):
@@ -879,7 +890,7 @@ def openstax_page(m, cards, notes):
             for s in cs:
                 ds = [d for d in s['demos'] if d in cards and d in demos]
                 n_d.update(ds)
-                links = [f'<a href="demos/{d}.html">{esc(html.unescape(re.sub(r"<[^>]+>", "", cards[d]["title"])))}</a>' for d in ds]
+                links = [f'<a href="demos/{d}.html{"?" + opened(s, d) if opened(s, d) else ""}">{esc(html.unescape(re.sub(r"<[^>]+>", "", cards[d]["title"])))}</a>' for d in ds]
                 for a in s.get('activities', []):
                     if a in activities and activities[a].get('kind') and not set(activities[a].get('handouts', [])) & {h for d in ds for h in demos[d].get('handouts') or []}:
                         href = activities[a]['url'].removesuffix('.md') + '.html'
@@ -974,7 +985,7 @@ def openstax_book_page(b, a, cards):
             lines, n_d = [], set()
             for s in c['sections']:
                 n_d.update(s['demos'])
-                links = [f'<a href="demos/{d}.html">{plain(cards[d]["title"])}</a>' for d in s['demos']]
+                links = [f'<a href="demos/{d}.html{"?" + opened(s, d) if opened(s, d) else ""}">{plain(cards[d]["title"])}</a>' for d in s['demos']]
                 links += [f'<a class="ws" href="curriculum/labs/students/{h}.html">{esc(handout_label(h))}</a>' for h in s.get('worksheets', [])]
                 st = '' if s['demos'] else '<span class="st st-missing">no activity yet</span>'
                 lines.append(f'<li id="{b["sec"]}-{s["sec"].replace(".", "-")}"><span class="sec">{s["sec"]}</span><span class="stitle">{esc(s["title"])}{st}</span>'
@@ -1025,7 +1036,7 @@ def openstax_calc_page(a, cards):
             lines, n_d = [], set()
             for s in c['sections']:
                 n_d.update(s['demos'])
-                links = [f'<a href="demos/{d}.html">{plain(cards[d]["title"])}</a>' for d in s['demos']]
+                links = [f'<a href="demos/{d}.html{"?" + opened(s, d) if opened(s, d) else ""}">{plain(cards[d]["title"])}</a>' for d in s['demos']]
                 links += [f'<a class="ws" href="curriculum/labs/students/{h}.html">{esc(handout_label(h))}</a>' for h in s.get('worksheets', [])]
                 st = '' if s['demos'] else '<span class="st st-missing">no activity yet</span>'
                 lines.append(f'<li id="sc-{v}-{s["sec"].replace(".", "-")}"><span class="sec">{v}:{s["sec"]}</span><span class="stitle">{esc(s["title"])}{st}</span>'
