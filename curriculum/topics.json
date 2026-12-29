@@ -288,7 +288,7 @@
       "blackbody",
       "quantum-coin",
       "millikan",
-      "condensate-waves"
+      "bose-einstein"
      ]
     },
     {
@@ -306,8 +306,7 @@
       "solids",
       "superconductors",
       "superfluid-helium",
-      "bose-einstein",
-      "condensate-waves"
+      "bose-einstein"
      ]
     },
     {
