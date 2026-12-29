@@ -994,7 +994,7 @@
    "why_math": "Percent and angle comparisons only"
   },
   "intro-scale": {
-   "min": 60,
+   "min": 70,
    "math": "algebra",
    "level": "intro",
    "needs": "Scientific notation; astronomical unit and light year; speed of light as distance over time",
