@@ -360,6 +360,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* the pair at the center, at true scale (a few pixels) */
     const sc = g.fs / 2 / R, cx = g.fx + g.fs / 2, cy = g.fy + g.fs / 2, o = orbitNow();
     c.fillStyle = T.hole; for (const b of o.bodies) { c.beginPath(); c.arc(cx + b.x * sc, cy - b.y * sc, Math.max(1.6, b.r * sc), 0, 7); c.fill(); }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the field dominates the tiny binary): a ring and a name mark the source; the bodies stay at true scale */
+    const mr = Math.max(13 * p, (o.a || 0) * sc + 7 * p);
+    for (const [w, col] of [[4, dark() ? 'rgba(20,16,10,0.85)' : 'rgba(255,252,246,0.9)'], [1.6, T.ink]]) { c.lineWidth = w * p; c.strokeStyle = col; c.beginPath(); c.arc(cx, cy, mr, 0, 7); c.stroke(); }
+    const sl = o.merged ? 'source' : 'the pair', ly = cy + mr + 11 * p; c.font = `700 ${10 * p}px ${T.ui}`; const hw = c.measureText(sl).width / 2 + 5 * p;
+    c.fillStyle = dark() ? 'rgba(27,22,16,0.8)' : 'rgba(251,248,243,0.85)'; c.fillRect(cx - hw, ly - 7 * p, 2 * hw, 14 * p); txt(c, sl, cx, ly, { a: 'center', c: T.ink, s: 10, ui: true, w: 700 });
     c.restore(); c.strokeStyle = T.line; c.lineWidth = 1; c.beginPath(); c.roundRect(g.fx + 0.5, g.fy + 0.5, g.fs - 1, g.fs - 1, 10); c.stroke();
     /* scale bar and labels */
     const bar = nice(R * 0.5), bx = g.fx + 14 * p, by = g.fy + g.fs - 16 * p;
