@@ -1701,7 +1701,7 @@
       var y0 = bar && host.contains(bar) ? Math.max(m, bar.getBoundingClientRect().bottom - H.top + 6) : m, y1 = H.height - h - m;
       var obs = [].filter.call((host.closest('.stage') || host).querySelectorAll('*'), function (e) {   /* the stage: a tray below can reach up into the picture */
         if (dock.contains(e) || e.contains(dock) || e.tagName === 'CANVAS' || !e.getClientRects().length) return false;
-        var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
+        var cs = getComputedStyle(e);   /* a card faded out for a moment still counts (Rotational Dynamics' mass tray hides during a drop) */
         var r = e.getBoundingClientRect(); if (r.width * r.height > 0.4 * H.width * H.height || r.width < 12 || r.height < 10) return false;
         return cs.position === 'absolute' || cs.position === 'fixed' || !!e.closest('.vd-panel, .stage-ctl, .viewbar, .seg') || e.matches('button, input, select, textarea, a[href]');   /* nor a control laid in the picture (Rotational Dynamics' mass tray) */
       }).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - H.left, r.top - H.top, r.right - H.left, r.bottom - H.top]; });
