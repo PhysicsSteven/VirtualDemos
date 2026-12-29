@@ -1246,7 +1246,10 @@
       "hr-diagram",
       "star-slice",
       "nuclear-reactions"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     }
    ]
   },
@@ -1275,7 +1278,10 @@
      ],
      "worksheets": [
       "binding-energy"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     },
     {
      "sec": "23.3",

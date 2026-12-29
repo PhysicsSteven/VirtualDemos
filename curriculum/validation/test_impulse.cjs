@@ -1,8 +1,8 @@
 'use strict';
-// Impulse: the bumper force law, the cart's motion, impulse = momentum change, sampling.
+// Impulse (the Impulse view of collisions.html since 2026-12-29): the bumper force law, the cart's motion, impulse = momentum change, sampling.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('impulse', 'GAP,BUMPERS,IM_VERSION,contact,force,cartState,samples,trapezoid,runCSV,readingsCSV');
+const c = core('collisions', 'GAP,BUMPERS,IM_VERSION,contact,force,cartState,samples,trapezoid,runCSV,readingsCSV: impulseReadingsCSV')   /* the Impulse view of Collisions, Impulse and Center of Mass (merged 2026-12-29) */;
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(1e-12, Math.abs(b)), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }

@@ -337,7 +337,6 @@
      "sec": "8.1",
      "title": "Linear Momentum, Force, and Impulse",
      "demos": [
-      "impulse",
       "collisions"
      ],
      "worksheets": [
@@ -434,7 +433,10 @@
      "worksheets": [
       "gps-clocks",
       "spacetime"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     }
    ]
   },
@@ -954,7 +956,10 @@
      "demos": [
       "radioactive-decay",
       "nuclear-reactions"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     },
     {
      "sec": "22.3",

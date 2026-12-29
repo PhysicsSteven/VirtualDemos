@@ -3420,8 +3420,7 @@
       "requirement": "required",
       "status": "usable",
       "demos": [
-        "collisions",
-        "impulse"
+        "collisions"
       ],
       "unit": "momentum"
     },
@@ -3438,7 +3437,6 @@
       "status": "usable",
       "demos": [
         "collisions",
-        "impulse",
         "integrals"
       ],
       "unit": "momentum",
@@ -3506,7 +3504,6 @@
       "status": "usable",
       "demos": [
         "collisions",
-        "center-of-mass",
         "multiple-integrals"
       ],
       "unit": "momentum",
@@ -6634,7 +6631,10 @@
         "nuclear-reactions"
       ],
       "note": "Velocity, Momentum and Energy Near c (2026-10-24, Claude): Electron flight view after Bertozzi (1964), K = (γ − 1)mc² by time of flight and E² = (pc)² + (mc²)² with a bending magnet; worksheet relativistic-energy. Compton and binding energy also use E = mc². Volume 3 mapping (2026-10-24, Claude).",
-      "unit": "relativity"
+      "unit": "relativity",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,
@@ -7110,7 +7110,10 @@
         "rutherford"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Binding energy: chart of nuclides from AME2020 masses; Rutherford: scattering from a small nucleus.",
-      "unit": "nuclear"
+      "unit": "nuclear",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,
@@ -7127,7 +7130,10 @@
         "nuclear-reactions"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Curve of binding energy and the liquid drop model.",
-      "unit": "nuclear"
+      "unit": "nuclear",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,
@@ -7537,28 +7543,6 @@
       "url": "demos/catenary.html"
     },
     {
-      "demo": "center-of-mass",
-      "course": [
-        "physics-1"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "9.6",
-          "title": "Center of Mass"
-        }
-      ],
-      "role": "demo",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-10-22 (Claude). Masses on a plate (drag, add, remove, set mass), exploding firework (mass split, explosion speed and direction) and walking on a boat (masses); CM marker and coordinates; Blind hides the CM.",
-      "handouts": [
-        "center-of-mass"
-      ],
-      "title": "Center of Mass",
-      "url": "demos/center-of-mass.html"
-    },
-    {
       "demo": "chladni",
       "course": [
         "acoustics"
@@ -7783,11 +7767,13 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open.",
+      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open. 2026-12-29 (Steve: one big demo with everything relevant beats several for similar things): Impulse and Momentum (new 2026-10-22: a cart into a bumper on a force sensor, stiff spring, soft spring or clay, sample rates 200 Hz to 10 kHz, exact F(t), readings and per run F(t) CSV, Blind hides the area, the momentum change and the peak force) became this demo's Impulse view (?scene=impulse, ids im-), and Center of Mass (new 2026-10-22: masses on a plate, an exploding firework, walking on a boat, and since 2026-11-19 a plate bounded by curves with strips, Pappus and a pin to balance it on) its Center of mass view (?scene=cm, ids cm-); impulse.html and center-of-mass.html forward. Each view sends its readings to its own worksheet.",
       "handouts": [
-        "collisions"
+        "collisions",
+        "impulse",
+        "center-of-mass"
       ],
-      "title": "Collisions and Momentum",
+      "title": "Collisions, Impulse and Center of Mass",
       "url": "demos/collisions.html"
     },
     {
@@ -9284,33 +9270,6 @@
         "diffusion",
         "intro-atmospheres"
       ]
-    },
-    {
-      "demo": "impulse",
-      "course": [
-        "physics-1"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "9.1",
-          "title": "Linear Momentum"
-        },
-        {
-          "vol": 1,
-          "sec": "9.2",
-          "title": "Impulse and Collisions"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-10-22 (Claude). Cart into a bumper on a force sensor: stiff spring, soft spring or clay; cart mass and launch speed; sample rate 200 Hz/1 kHz/10 kHz; motion detector velocities; exact F(t); Capture, readings CSV and per-run F(t) CSV; Blind hides the area, Δp and peak force. Student/private instructor lab completed 2026-10-22, including signed impulse, independent force CSV integration, bumper comparison and sensor sampling. Source/core/reference checks only; browser/classroom acceptance pending.",
-      "handouts": [
-        "impulse"
-      ],
-      "title": "Impulse and Momentum",
-      "url": "demos/impulse.html"
     },
     {
       "demo": "induced-electric-field",
