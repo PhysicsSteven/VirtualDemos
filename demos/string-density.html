@@ -622,16 +622,19 @@
     const plate = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 0.002), Ms({ color: 0xaea69c, roughness: 0.4, metalness: 0.4 })); plate.position.set(-0.012, -0.0405, 0.04); plate.rotation.x = Math.PI / 2;
     const blade = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.012, 1), hiM); vib3.add(body, plate, blade);
     /* the string: the vibrating part, the blur band a real eye sees, and the part over the pulley down to the hanger */
-    const strM = Ms({ roughness: 0.5 }), sGeo = tube3(N3, 0.0018, 6), str = new THREE.Mesh(sGeo, strM);
+    const strM = Ms({ roughness: 0.5, emissive: 0x000000 }), sGeo = tube3(N3, 0.0021, 6), str = new THREE.Mesh(sGeo, strM);
     const envPos = new Float32Array((N3 + 1) * 2 * 3), envIdx = []; for (let i = 0; i < N3; i++) { const a = 2 * i; envIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
     const envGeo = new THREE.BufferGeometry(); envGeo.setAttribute('position', new THREE.BufferAttribute(envPos, 3)); envGeo.setIndex(envIdx);
     const envM = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false }), env = new THREE.Mesh(envGeo, envM);
     const dp = []; for (let i = 0; i <= 16; i++) { const a = Math.PI / 2 * (1 - i / 16); dp.push(new THREE.Vector3(PR * Math.cos(a), 0, SH - PR + PR * Math.sin(a))); } dp.push(new THREE.Vector3(PR, 0, Z_HOOK + 0.01));
-    const down = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(dp, false, 'catmullrom', 0.1), 40, 0.0014, 6, false), strM);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: set the pulley contact apart from the hanging length): the vibrating length L is drawn
+       bright and a touch thicker; the string over the pulley and down to the hanger, which is not part of L, is drawn dimmer */
+    const downM = Ms({ roughness: 0.6, transparent: true, opacity: 0.55 });
+    const down = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(dp, false, 'catmullrom', 0.1), 40, 0.0012, 6, false), downM);
     const hook = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0012, 8, 20, Math.PI * 1.5).rotateX(Math.PI / 2).rotateY(Math.PI / 2), metalM); hook.position.set(PR, 0, Z_HOOK + 0.004);
     const hanger = new THREE.Group(); hanger.position.set(PR, 0, Z_HOOK);
     sc.add(table, rule, rod, clampB, wheel, axle, vib3, str, env, down, hook, hanger);
-    g3 = { r, el, sc, cam, hemi, woodM, ruleCan, ruleTex, rule, vib3, blade, strM, sGeo, envM, envPos, envGeo, hanger, metalM, steelM: Ms({ color: 0xbab3aa, roughness: 0.35, metalness: 0.55 }), brassM: Ms({ color: 0xc9a040, roughness: 0.35, metalness: 0.55 }), xs: new Float32Array(N3 + 1), zs: new Float32Array(N3 + 1), stack: [0, 0], base: 0 };
+    g3 = { r, el, sc, cam, hemi, woodM, downM, ruleCan, ruleTex, rule, vib3, blade, strM, sGeo, envM, envPos, envGeo, hanger, metalM, steelM: Ms({ color: 0xbab3aa, roughness: 0.35, metalness: 0.55 }), brassM: Ms({ color: 0xc9a040, roughness: 0.35, metalness: 0.55 }), xs: new Float32Array(N3 + 1), zs: new Float32Array(N3 + 1), stack: [0, 0], base: 0 };
     VD3.orbit(can, G3.o, () => { if (use3()) draw(); }, { grab: (e) => !use3() || onStack(e), phMin: 0.7, phMax: 1.5, zMin: 0.7, zMax: 3, keys: false });
     return true;
   }
@@ -657,7 +660,7 @@
     const g = g3, p = ps(), narrow = W < 620, overlay = getComputedStyle(shelf).position === 'absolute', shelfR = shelf.getBoundingClientRect(), cr = can.getBoundingClientRect();
     if (G3.w !== W || G3.h !== Hh) { G3.w = W; G3.h = Hh; g.r.setSize(W, Hh); }
     const key = [T.canvas, T.wood, T.string, T.env].join(); if (G3.key !== key) { G3.key = key; G3.rkey = ''; const dk = VD3.dark(); g.sc.background = col3(T.canvas, '#fdfcfb');
-      g.hemi.groundColor = col3(dk ? '#29241d' : '#8c8a84', '#8c8a84'); g.woodM.color = col3(T.wood, '#d8bf98'); g.strM.color = g.envM.color = col3(T.string, '#b4532a'); }
+      g.hemi.groundColor = col3(dk ? '#29241d' : '#8c8a84', '#8c8a84'); g.woodM.color = col3(T.wood, '#d8bf98'); g.strM.color = g.envM.color = g.downM.color = col3(T.string, '#b4532a'); g.strM.emissive = col3(T.string, '#b4532a').multiplyScalar(dk ? 0.35 : 0.12); }
     const rk = S.L.toFixed(3) + VD3.dark(); if (G3.rkey !== rk) { G3.rkey = rk; rule3(); }
     const mk = S.masses.join(); if (G3.mkey !== mk) { G3.mkey = mk; hanger3(); }
     /* the camera follows the string's length, but holds still while the vibrator is being dragged */

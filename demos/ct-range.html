@@ -581,6 +581,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const outer = mesh(new THREE.CylinderGeometry(RO, RO, DEP, 72, 1, true), shell, true), inner = mesh(new THREE.CylinderGeometry(RI, RI, DEP, 72, 1, true), shell);
       ring.add(outer, inner); for (const y of [-DEP / 2, DEP / 2]) { const c = new THREE.Mesh(new THREE.RingGeometry(RI, RO, 72), cover); c.rotation.x = Math.PI / 2; c.position.y = y; c.renderOrder = 3; ring.add(c); }
       G.add(K.box(1.5, DEP, GC - RO + 0.25, shell, 0, 0, 0));
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: the couch points into a dark opening): soft self lit rims on both edges of the bore,
+         and the slice being scanned drawn as a bright line round the phantom and a faint disk across the bore */
+      { const rimM = new THREE.MeshBasicMaterial({ color: 0xf3e6d2, transparent: true, opacity: 0.75 });
+        st.onTheme((dk) => { rimM.color.set(dk ? '#e9d8bf' : '#8f8578'); rimM.opacity = dk ? 0.7 : 0.8; });
+        for (const y of [-DEP / 2, DEP / 2]) { const t = new THREE.Mesh(new THREE.TorusGeometry(RI, 0.005, 6, 96), rimM); t.rotation.x = Math.PI / 2; t.position.y = y; ring.add(t); }
+        const sliceM = new THREE.MeshBasicMaterial({ color: 0xffbe5a, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide });
+        const slice = new THREE.Mesh(new THREE.CircleGeometry(RI * 0.98, 72), sliceM); slice.rotation.x = Math.PI / 2; slice.renderOrder = 4; ring.add(slice);
+        const lineM = new THREE.MeshBasicMaterial({ color: 0xffc46a }); st.onTheme((dk) => lineM.color.set(dk ? '#ffc46a' : '#d08a1c'));
+        const line = new THREE.Mesh(new THREE.TorusGeometry(0.1015, 0.0016, 6, 96), lineM); line.rotation.x = Math.PI / 2; ring.add(line); }
       /* the rotating tube and detector arc */
       const rot = new THREE.Group(); rot.position.set(0, 0, GC); G.add(rot);
       const tubeM = M({ roughness: 0.4, metalness: 0.5 }, ['#847a6d', '#a3998d']); const tube = K.box(0.16, 0.22, 0.12, tubeM, 0, 0, 0); tube.position.set(0, 0, 0.62); rot.add(tube);

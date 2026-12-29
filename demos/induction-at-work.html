@@ -699,6 +699,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const in3 = use3(), paneH = narrow ? 210 * p : Math.max(220 * p, Math.min(420 * p, Hh * 0.52)), ch = FL.a * 2 * k + 8 * p;
     if (in3) { G3.pane = [0, 0, W, paneH]; ctx.clearRect(0, 0, W, paneH); const Q = flash3(n);
       const lm = Q([st.z * 100, 0, 5.0 + 5.4]), lc = Q([0, -2.4, 1.0]), lb = Q([5.6, -2.4, 1.2]), ll = Q([11.2, 0, 5.0 + 2.9]);
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: show the travel path): the stroke drawn as a bar above the tube, end stops where the
+         magnet turns back, a tick over the coil's middle and a dot that follows the magnet */
+      { const zb = 5.0 + 3.4, A0 = Q([-F.A * 100, 0, zb]), A1 = Q([F.A * 100, 0, zb]), C0 = Q([0, 0, zb]), M0 = Q([st.z * 100, 0, zb]), pp = ps(), col = T.accent;
+        const nx = A1[0] - A0[0], ny = A1[1] - A0[1], nl = Math.hypot(nx, ny) || 1, ox = -ny / nl, oy = nx / nl;
+        ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.globalAlpha = 0.85; ctx.lineWidth = 2 * pp; ctx.beginPath(); ctx.moveTo(A0[0], A0[1]); ctx.lineTo(A1[0], A1[1]); ctx.stroke();
+        ctx.lineWidth = 2.4 * pp; for (const E of [A0, A1]) { ctx.beginPath(); ctx.moveTo(E[0] - ox * 6 * pp, E[1] - oy * 6 * pp); ctx.lineTo(E[0] + ox * 6 * pp, E[1] + oy * 6 * pp); ctx.stroke(); }
+        ctx.lineWidth = 1.2 * pp; ctx.beginPath(); ctx.moveTo(C0[0] - ox * 4 * pp, C0[1] - oy * 4 * pp); ctx.lineTo(C0[0] + ox * 4 * pp, C0[1] + oy * 4 * pp); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(M0[0], M0[1], 3.6 * pp, 0, 7); ctx.fill(); ctx.restore(); }
       tag(`magnet, stroke ±${(F.A * 100).toFixed(1)} cm`, lm[0], lm[1]); tag('coil, 1000 turns', lc[0], lc[1]); if (!narrow) tag('rectifier and capacitor', lb[0], lb[1]); tag('LED', ll[0], ll[1]);
       caption3('Field lines: the magnet as a point dipole, as in the model. Coil tinted by the sign of the EMF. Drag to turn.'); }
     else {
