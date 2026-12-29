@@ -56,6 +56,9 @@ html, body { height: 100%; }
 #pane { position: relative; }
 #pane canvas.cyl3 { position: absolute; pointer-events: none; }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+/* the leg's name and pace get a row of their own, so the stage does not jump up and down a row as the name's length changes from leg to leg (motion check, 2026-12-29) */
+.stage-ctl .ctl-status { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; }
+.stage-ctl .ctl-status .count { margin-left: 0; text-align: left; }
 .count { margin-left: auto; font-size: 0.86rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere; text-align: right; }
 .pace { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }   /* the playback rate after the leg (student view calls, 2026-11-15) */
 #can { touch-action: none; outline: none; }
@@ -150,7 +153,7 @@ select { font: inherit; font-size: 0.82rem; color: var(--ink); background: var(-
           <button type="button" data-s="2" aria-pressed="false">Fast</button>
         </div>
         <div class="seg" role="group" aria-label="Cylinder picture" id="dimSeg"><button type="button" data-dim="3d" aria-pressed="false">3D</button><button type="button" data-dim="flat" aria-pressed="true">Flat</button></div>
-        <span class="count" id="count" aria-live="off"></span><small class="pace" id="pace"></small>
+        <span class="ctl-status"><span class="count" id="count" aria-live="off"></span><small class="pace" id="pace"></small></span>
       </div>
       <div class="pane" id="pane">
         <canvas id="can" tabindex="0" aria-label="PV diagram of the cycle with the piston cylinder under it, the T–S diagram, and the energy flow per cycle. Drag a corner of the cycle, or the grip in the middle of a leg, to reshape it. Keys: 1 to 6 pick a corner, arrow keys move it, space plays or pauses, N goes to the next leg, R runs the cycle the other way."></canvas>
