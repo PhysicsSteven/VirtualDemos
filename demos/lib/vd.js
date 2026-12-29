@@ -38,7 +38,7 @@
   var wsMatch = /[?&]ws=([a-z0-9-]+)/.exec(location.search);
   /* Opened from such a course's page (?course=<id>, no ?ws=), a demo with exactly one worksheet for that course sends to it the
      same way. COURSE_WS is written by tools/courses.py: edit the script, not the table. */
-  /* COURSE_WS START */ var COURSE_WS = {"astro":{"blackbody":"intro-blackbody","comets":"comet-tails","em-waves":"intro-em-spectrum","giant-planets":"intro-giant-planets","gyroscope":"intro-precession","ideal-gas":"intro-atmospheres","inside-a-planet":"intro-inside-a-planet","instrument-builder":"intro-telescope","life-in-the-universe":"habitable-zones","optics-bench":"intro-mirrors","resolution":"intro-resolution","resonances":"intro-resonances","solar-system-formation":"intro-solar-system-formation","spectra":"intro-spectra","units":"intro-scale"},"astro-2203":{"blackbody":"intro-blackbody","comets":"comet-tails","distance-ladder":"intro-parallax","em-waves":"intro-em-spectrum","giant-planets":"intro-giant-planets","gravity-near-earth":"intro-gravity","gyroscope":"intro-precession","ideal-gas":"intro-atmospheres","inside-a-planet":"intro-inside-a-planet","instrument-builder":"intro-telescope","kepler-orbits":"intro-kepler","lagrange-points":"intro-lagrange","life-in-the-universe":"habitable-zones","moon-phases":"intro-moon","optics-bench":"intro-mirrors","planet-temperatures":"intro-planet-temperatures","resolution":"intro-resolution","resonances":"intro-resonances","solar-system-formation":"intro-solar-system-formation","spectra":"intro-spectra","tides":"intro-tides","units":"intro-scale"},"medical-physics":{"bragg-peak":"mp-bragg-peak","ct-reconstruction":"mp-ct-reconstruction","hearing":"hearing","nerve-signals":"nerve-signals","proton-qa":"mp-proton-qa","shielding-rooms":"mp-shielding-rooms"}}; /* COURSE_WS END */
+  /* COURSE_WS START */ var COURSE_WS = {"astro":{"blackbody":"intro-blackbody","comets":"comet-tails","em-waves":"intro-em-spectrum","giant-planets":"intro-giant-planets","gyroscope":"intro-precession","ideal-gas":"intro-atmospheres","inside-a-planet":"intro-inside-a-planet","instrument-builder":"intro-telescope","life-in-the-universe":"habitable-zones","optics-bench":"intro-mirrors","resolution":"intro-resolution","resonances":"intro-resonances","solar-system-formation":"intro-solar-system-formation","spectra":"intro-spectra","units":"intro-scale"},"astro-2203":{"blackbody":"intro-blackbody","comets":"comet-tails","distance-ladder":"intro-parallax","em-waves":"intro-em-spectrum","giant-planets":"intro-giant-planets","gravity-near-earth":"intro-gravity","gyroscope":"intro-precession","ideal-gas":"intro-atmospheres","inside-a-planet":"intro-inside-a-planet","instrument-builder":"intro-telescope","kepler-orbits":"intro-kepler","lagrange-points":"intro-lagrange","life-in-the-universe":"habitable-zones","moon-phases":"intro-moon","optics-bench":"intro-mirrors","planet-temperatures":"intro-planet-temperatures","resolution":"intro-resolution","resonances":"intro-resonances","solar-system-formation":"intro-solar-system-formation","spectra":"intro-spectra","tides":"intro-tides","units":"intro-scale"},"medical-physics":{"ct-reconstruction":"mp-ct-reconstruction","hearing":"hearing","nerve-signals":"nerve-signals","proton-qa":"mp-proton-qa","shielding-rooms":"mp-shielding-rooms"}}; /* COURSE_WS END */
   if (!wsMatch) {
     var cm = /[?&]course=([a-z0-9-]+)/.exec(location.search), here0 = location.pathname.split('/').pop().replace(/\.html$/, '');
     var cw = cm && COURSE_WS[cm[1]] && COURSE_WS[cm[1]][here0];
@@ -1817,6 +1817,17 @@
     var follow = function () {
       var b = cur(); if (b) { var s2 = secOf(b); if (s2 !== sec || tb === undefined) { sec = s2; tb = sec.querySelector('tbody'); status = sec.querySelector('.status, [role="status"]'); mo.disconnect(); if (tb) mo.observe(tb, { childList: true, subtree: true }); last = -1; count(); } }
       var h = !b || !onShow(sec); if (dock.hidden !== h) dock.hidden = h;   /* only on a change: setting it fires the observer again */
+      if (!h && host && !onShow(host)) rehome();
+    };
+    /* a demo with one picture and strip per scene and one Readings section for all of them (Charged Particles and the Bragg Peak,
+       2026-12-29): the dock moves to the strip on show, in the same place it had (in the strip, or over the picture) */
+    var rehome = function () {
+      var nb = [].filter.call(document.querySelectorAll('.vd-panel, .stage-ctl, .viewbar'), function (e) { return !e.closest('.rail') && onShow(e); }).filter(fixed)[0];
+      var nh = nb && (nb.closest('.pane') || nb.parentElement); if (!nh || getComputedStyle(nh).position === 'static') return;
+      bar = nb; host = nh;
+      if (dock.classList.contains('vd-rd-over')) { host.appendChild(dock); place(); }
+      else if (!dock.classList.contains('vd-rd-rail')) bar.insertBefore(dock, bar.querySelector(':scope > .vd-end') || bar.querySelector(':scope > #vdTools') || null);
+      setTimeout(recheck, 60);
     };
     new MutationObserver(follow).observe(document.body, { attributes: true, attributeFilter: ['hidden', 'style', 'class'], subtree: true });
     follow();

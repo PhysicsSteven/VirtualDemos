@@ -455,7 +455,7 @@ footer a { color: var(--accent); text-underline-offset: 3px; }
     <p class="eyebrow"><b>Life and medicine</b></p>
     <h1>Radiation in medicine</h1>
     <p class="lede">Photon and proton interactions, dose, radiobiology, shielding, therapy QA and CT.</p>
-    <ul class="facts"><li><span><strong>10</strong> demos</span></li><li><span><strong>16</strong> worksheets</span></li><li><span>OpenStax Vol 1 · Ch. 17</span></li></ul>
+    <ul class="facts"><li><span><strong>9</strong> demos</span></li><li><span><strong>16</strong> worksheets</span></li><li><span>OpenStax Vol 1 · Ch. 17</span></li></ul>
   </div>
 </header>
 <nav class="tools" aria-label="Sections">
@@ -480,10 +480,10 @@ footer a { color: var(--accent); text-underline-offset: 3px; }
         <a class="pic" href="demos/charged-particles.html?topic=medical" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/charged-particles-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/charged-particles-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
         <div class="body">
           <p class="kind"><span class="role role-lab">Lab</span></p>
-          <h3><a href="demos/charged-particles.html?topic=medical">Charged Particles in Matter</a></h3>
-          <p>Send protons, alpha particles or carbon ions into water, through bone, lung, plastic or metal first. Watch the tracks slow, scatter and stop, build the Bragg peak from them, and compare the Bethe stopping power and CSDA range with NIST PSTAR.</p>
-          <p class="used">In <a href="medical-physics.html">Medical Physics</a></p><p class="used needs"><b>Before the worksheets:</b> 1. Stopping power and the Bethe formula; range of protons; log log fits; derivatives · 2. Stopping power and proton range; Bragg peak; relative stopping power</p>
-          <p class="links"><a class="go" href="demos/charged-particles.html?topic=medical">Open demo</a> <a href="demos/charged-particles.html?start=1&topic=medical">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/mp-charged-particles.html">Worksheet 1: Stopping Power and Range (Medical Physics)<span class="wsm">50 min · calculus</span></a> <a href="curriculum/labs/students/mp-charged-particles-bragg.html">Worksheet 2: The Bragg Peak and Slabs (Medical Physics)<span class="wsm">40 min · algebra</span></a> <a href="notes/charged-particles.html">Notes</a></p>
+          <h3><a href="demos/charged-particles.html?topic=medical">Charged Particles and the Bragg Peak</a></h3>
+          <p>Send protons, alpha particles or carbon ions into water, through bone, lung, plastic or metal first, and watch the tracks slow, scatter, stop and build the Bragg peak; compare the Bethe stopping power and range with NIST PSTAR. Then stack energy layers into a spread out Bragg peak over a target, compare it with a measured 6 MV photon beam, and follow one proton to see why the dose peaks.</p>
+          <p class="used">In <a href="medical-physics.html">Medical Physics</a></p><p class="used needs"><b>Before the worksheets:</b> 1. Stopping power and the Bethe formula; range of protons; log log fits; derivatives · 2. Stopping power and proton range; Bragg peak; relative stopping power · 3. Proton stopping power and range; Bragg peak; photon attenuation; percent depth dose</p>
+          <p class="links"><a class="go" href="demos/charged-particles.html?topic=medical">Open demo</a> <a href="demos/charged-particles.html?start=1&topic=medical">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/mp-charged-particles.html">Worksheet 1: Stopping Power and Range (Medical Physics)<span class="wsm">50 min · calculus</span></a> <a href="curriculum/labs/students/mp-charged-particles-bragg.html">Worksheet 2: The Bragg Peak and Slabs (Medical Physics)<span class="wsm">40 min · algebra</span></a> <a href="curriculum/labs/students/mp-bragg-peak.html">Worksheet 3: The Bragg Peak and the Spread Out Bragg Peak (Medical Physics)<span class="wsm">75 min · algebra</span></a> <a href="notes/charged-particles.html">Notes</a></p>
         </div>
       </li>
       <li class="item" data-act="start explore sheet-calculus sheet-algebra">
@@ -504,16 +504,6 @@ footer a { color: var(--accent); text-underline-offset: 3px; }
           <p>How many cells survive a dose: linear quadratic survival curves in air and without oxygen, a simulated clonogenic assay to count and fit, BED and EQD2 for 1 to 40 fractions, and the RBE of protons against LET and dose.</p>
           <p class="used">In <a href="medical-physics.html">Medical Physics</a></p><p class="used needs"><b>Before the worksheets:</b> 1. Exponential decay and natural logs; derivative of a function; fitting a quadratic · 2. Linear quadratic survival model; solving a quadratic equation; fitting a line</p>
           <p class="links"><a class="go" href="demos/radiobiology.html?topic=medical">Open demo</a> <a href="demos/radiobiology.html?set=sFD~60!sFn~30!chkIso~0!sCab~5!labTrue~0!g%3AviewSeg~frac!g%3Apresets~frac30&start=1&topic=medical">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/mp-radiobiology.html">Worksheet 1: Radiobiology: Cell Survival, Oxygen and the Clonogenic Assay<span class="wsm">65 min · calculus</span></a> <a href="curriculum/labs/students/mp-radiobiology-fractionation.html">Worksheet 2: Radiobiology: Fractionation and Proton RBE<span class="wsm">60 min · algebra</span></a> <a href="notes/radiobiology.html">Notes</a></p>
-        </div>
-      </li>
-      <li class="item" data-act="start explore sheet-algebra">
-        <a class="pic" href="demos/bragg-peak.html?topic=medical" tabindex="-1" aria-hidden="true"><picture class="thumb"><source srcset="thumbs/bragg-peak-dark.webp" media="(prefers-color-scheme: dark)"><img src="thumbs/bragg-peak-light.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture></a>
-        <div class="body">
-          <p class="kind"><span class="role role-lab">Lab</span></p>
-          <h3><a href="demos/bragg-peak.html?topic=medical">The Bragg Peak</a></h3>
-          <p>A proton beam's depth dose in water, muscle, fat or bone: move the peak with the energy, stack weighted energy layers into a spread out Bragg peak over a target, and compare it with a measured 6 MV photon beam.</p>
-          <p class="used">In <a href="medical-physics.html">Medical Physics</a></p><p class="used needs"><b>Before the worksheet:</b> Proton stopping power and range; Bragg peak; photon attenuation; percent depth dose</p>
-          <p class="links"><a class="go" href="demos/bragg-peak.html?topic=medical">Open demo</a> <a href="demos/bragg-peak.html?start=1&topic=medical">Start here<span class="wsm">5 min · explore 15 min</span></a> <a href="curriculum/labs/students/mp-bragg-peak.html">Worksheet: The Bragg Peak and the Spread Out Bragg Peak (Medical Physics)<span class="wsm">75 min · algebra</span></a> <a href="notes/bragg-peak.html">Notes</a></p>
         </div>
       </li>
       <li class="item" data-act="start explore sheet-algebra">

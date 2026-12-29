@@ -2625,7 +2625,7 @@
      "sec": "32.3",
      "title": "Therapeutic Uses of Ionizing Radiation",
      "demos": [
-      "bragg-peak",
+      "charged-particles",
       "radiobiology",
       "radioactive-decay"
      ],

@@ -2515,8 +2515,7 @@
           "sections": [],
           "demos": [
             "rutherford",
-            "charged-particles",
-            "bragg-peak"
+            "charged-particles"
           ],
           "note": "Single Coulomb scattering, the step that multiple scattering adds up, then stopping power and range."
         },
@@ -2574,16 +2573,15 @@
           "requirement": "required",
           "sections": [],
           "demos": [
-            "bragg-peak",
+            "charged-particles",
             "proton-qa",
             "ct-range",
-            "charged-particles",
             "dosimetry",
             "radiobiology"
           ],
           "note": "Preparation for the seniors’ QA runs and dosimetry walkthrough at the proton therapy center, modeled on its IBA Proteus ONE pencil beam scanning system: the spread out Bragg peak, the morning QA and patient plan checks, a TRS-398 beam calibration and the RBE of protons.",
           "cards": [
-            "bragg-peak"
+            "charged-particles"
           ],
           "worksheets": [
             "mp-proton-calibration"
@@ -12153,27 +12151,12 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-10-25 (Claude), Medical Physics gap 2. Bethe stopping power with PSTAR material data from the shared core demos/lib/vdstop.js (CSDA ranges within 0.2 mm of PSTAR, 10 to 250 MeV), broad beam Bragg curve with Bohr straggling, energy spread and Bortfeld's nuclear losses, Monte Carlo tracks with energy loss straggling and Highland scattering, slabs turned into water equivalent depth, stopping power and range graphs against PSTAR. Worksheet mp-charged-particles with a key from a real run in TeacherKeys.",
-      "title": "Charged Particles in Matter",
+      "note": "New 2026-10-25 (Claude), Medical Physics gap 2. Bethe stopping power with PSTAR material data from the shared core demos/lib/vdstop.js (CSDA ranges within 0.2 mm of PSTAR, 10 to 250 MeV), broad beam Bragg curve with Bohr straggling, energy spread and Bortfeld's nuclear losses, Monte Carlo tracks with energy loss straggling and Highland scattering, slabs turned into water equivalent depth, stopping power and range graphs against PSTAR. Worksheet mp-charged-particles with a key from a real run in TeacherKeys. MERGED 2026-12-29 (Steve: one demo with everything relevant beats several for similar things): The Bragg Peak is now its second half, \"The Bragg peak in therapy\" (?scene=bragg, ids bp-; demos/bragg-peak.html forwards). The Bragg Peak's note: New 2026-10-25 (Claude), Medical Physics, for Steve's request for a demo that showcases the Bragg peak. Broad beam proton depth dose from the shared core demos/lib/vdstop.js (also in tissue), IBA Proteus ONE energies 70 to 230 MeV (Pidikiti et al. 2018), spread out peak with non negative least squares layer weights, 6 MV photon depth dose fitted through the VitalBeam measurements of Chowdhury et al. 2024. Worksheet mp-bragg-peak with a key from a real run in TeacherKeys.",
+      "title": "Charged Particles and the Bragg Peak",
       "url": "demos/charged-particles.html",
       "handouts": [
         "mp-charged-particles",
-        "mp-charged-particles-bragg"
-      ]
-    },
-    {
-      "demo": "bragg-peak",
-      "course": [
-        "medical-physics"
-      ],
-      "sections": [],
-      "role": "lab",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-10-25 (Claude), Medical Physics, for Steve's request for a demo that showcases the Bragg peak. Broad beam proton depth dose from the shared core demos/lib/vdstop.js (also in tissue), IBA Proteus ONE energies 70 to 230 MeV (Pidikiti et al. 2018), spread out peak with non negative least squares layer weights, 6 MV photon depth dose fitted through the VitalBeam measurements of Chowdhury et al. 2024. Worksheet mp-bragg-peak with a key from a real run in TeacherKeys.",
-      "title": "The Bragg Peak",
-      "url": "demos/bragg-peak.html",
-      "handouts": [
+        "mp-charged-particles-bragg",
         "mp-bragg-peak"
       ]
     },

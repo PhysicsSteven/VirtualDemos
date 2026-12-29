@@ -191,9 +191,6 @@ window.VD_SHORTCUTS = {
   "blackbody": [
     ["↑ ← ↓ →", "Raise the temperature (↑ ←) or lower it (↓ →) (Shift for bigger steps)", "on the spectrum chart"]
   ],
-  "bragg-peak": [
-    ["← → ↑ ↓", "Move the detector depth (Shift for 1 cm steps); in Why it peaks, move along the proton track", "on the picture"]
-  ],
   "bz-reaction": [
     ["← → ↑ ↓", "Change the stoichiometric factor f (Stirred beaker) or the flow rate (Flow reactor) (Shift for bigger steps)", "on the vessel or a plot"],
     ["← → ↑ ↓", "Turn the 3D phase portrait (Stirred beaker)", "on the upper plot"],
@@ -229,7 +226,8 @@ window.VD_SHORTCUTS = {
     ["← → ↑ ↓", "Move the picked mass (Masses on a plate)", "on the picture"]
   ],
   "charged-particles": [
-    ["← → ↑ ↓", "Move the detector depth (Shift for bigger steps) (Beam in water)", "on the picture"]
+    ["← → ↑ ↓", "Move the detector depth (Shift for bigger steps) (Beam in water)", "on the picture"],
+    ["← → ↑ ↓", "Move the detector depth (Shift for 1 cm steps); in Why it peaks, move along the proton track (The Bragg peak in therapy)", "on the picture"]
   ],
   "chladni": [
     ["← →", "Change the frequency in small steps (Shift for bigger steps)", "on the picture"],
