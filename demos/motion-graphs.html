@@ -688,7 +688,8 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 5.2em; b
       ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.strokeRect(L.left + 0.5, y0 + 0.5, L.right - L.left, h);
       ctx.font = `${10 * p}px ${T.mono}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       for (let v = r.lo; v <= r.hi + 1e-9; v += r.step) {
-        const py = Y(v); ctx.strokeStyle = Math.abs(v) < 1e-9 ? T.gridStrong : T.grid; ctx.lineWidth = Math.abs(v) < 1e-9 ? 1.5 : 1;
+        /* graphics pass 2026-12-29 (GPT VF0-VF9: a visible zero line in each graph) */
+        const py = Y(v); ctx.strokeStyle = Math.abs(v) < 1e-9 ? T.muted : T.grid; ctx.lineWidth = Math.abs(v) < 1e-9 ? 1.6 * p : 1;
         ctx.beginPath(); ctx.moveTo(L.left, py); ctx.lineTo(L.right, py); ctx.stroke();
         if (h > 60 * p || Math.abs(v) < 1e-9 || v === r.lo || v === r.hi) { ctx.fillStyle = T.muted; ctx.fillText(fx(v, r.step < 1 ? 1 : 0), L.left - 5 * p, py); }
       }
