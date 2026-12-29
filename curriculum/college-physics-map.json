@@ -2745,8 +2745,7 @@
      "title": "Cosmology and Particle Physics",
      "demos": [
       "early-universe",
-      "distance-ladder",
-      "fate-of-the-universe"
+      "distance-ladder"
      ],
      "worksheets": [
       "hubble-law",
@@ -2779,7 +2778,7 @@
      "demos": [
       "rotation-curves",
       "galaxy-clusters",
-      "fate-of-the-universe"
+      "early-universe"
      ],
      "worksheets": [
       "rotation-curves",

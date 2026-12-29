@@ -466,7 +466,7 @@
   const MODERN_9_11 = ['radioactive-decay', 'decay-chains' /* Radioactive Decay demo: one step setups, chains */, 'binding-energy',
     'gamma-spectroscopy', 'gamma-absorption' /* Gamma Spectroscopy demo */, 'hubble-law' /* Cosmic Distance Ladder, rung 4 */,
     'molecular-bonds', 'hcl-spectrum', 'hcl-spectrum-light' /* Molecules: Bonds and Spectra demo */,
-    'cosmic-expansion', 'thermal-history', 'big-bang-helium' /* The Big Bang and the Early Universe demo */,
+    'cosmic-expansion', 'thermal-history', 'big-bang-helium' /* The Big Bang and the Fate of the Universe demo, first part */,
     'lattice-energy', 'energy-bands', 'energy-bands-periodic', 'semiconductor-doping', 'pn-junction' /* Crystals, Bands and Semiconductors demo */,
     'particle-reactions', 'quark-model', 'invariant-mass' /* Particles, Quarks and Conservation Laws demo */,
     'nuclear-reactions', 'critical-mass', 'fusion-gamow', 'radiation-dose' /* Nuclear Reactions, Fission and Fusion demo */];
@@ -489,11 +489,11 @@
     /* Reading | Wavenumber (cm⁻¹) | Relative absorbance | Line | m | Spacing to the next line (cm⁻¹) */
     'hcl-spectrum': { demo: 'Molecules: Bonds and Spectra (HCl spectrum)', cols: ['row', 'nu_cm', 'absorbance', null, null, null] },
     /* Reading | Model | Time from today t (Gyr) | Galaxy | Distance d (Mpc) | Speed v (km/s) */
-    'cosmic-expansion': { demo: 'The Big Bang and the Early Universe (Expansion)', cols: ['row', 'model', 't_Gyr', 'galaxy', 'd_Mpc', null] },
+    'cosmic-expansion': { demo: 'The Big Bang and the Fate of the Universe (Expansion)', cols: ['row', 'model', 't_Gyr', 'galaxy', 'd_Mpc', null] },
     /* Reading | Time t (s) | Temperature T (K) | kT (eV) | log₁₀ t | log₁₀ T */
-    'thermal-history': { demo: 'The Big Bang and the Early Universe (Thermal history)', cols: ['row', 't_s', 'T_K', 'kT_eV', null, null] },
+    'thermal-history': { demo: 'The Big Bang and the Fate of the Universe (Thermal history)', cols: ['row', 't_s', 'T_K', 'kT_eV', null, null] },
     /* Reading | Freeze out kT_f (MeV) | Lifetime τ (s) | Deuterium time t_D (s) | Neutrons at freeze out | Neutrons left at t_D | Helium nuclei | 1/kT_f | ln(n/p) | Y */
-    'big-bang-helium': { demo: 'The Big Bang and the Early Universe (Helium)', cols: ['row', 'kTf_MeV', 'tau_s', 'tD_s', 'n_f', 'n_D', 'He', null, null, null, null] },
+    'big-bang-helium': { demo: 'The Big Bang and the Fate of the Universe (Helium)', cols: ['row', 'kTf_MeV', 'tau_s', 'tD_s', 'n_f', 'n_D', 'He', null, null, null, null] },
     /* Reading | Salt | Structure | r0 (nm) | n | α | Table U (kJ/mol) | U per ion pair (eV) | (1 − 1/n)/r0 (1/nm) */
     'lattice-energy': { demo: 'Crystals, Bands and Semiconductors (Crystal)', cols: ['row', 'salt', 'structure', 'r0_nm', 'n', 'alpha', 'U_table_kJ_mol', null, null] },
     /* Reading | Atoms N | Spacing d (nm) | Lowest s level (eV) | Highest s level (eV) | Lowest p level (eV) | Width w (eV) | Gap (eV) | ln(w / 1 eV) */
@@ -712,7 +712,7 @@
   ENABLED.push('cosmic-fate', 'black-hole-chirp', 'equivalence-principle');
   Object.assign(FROM_DEMO, {
     /* Reading | t | a | z | Matter density | Dark energy density | Speeding up? | (1 + z)³ typed */
-    'cosmic-fate': { demo: 'The Fate of the Universe', cols: ['row', 't_Gyr', 'a', 'z', 'matter', 'dark_energy', 'speeding_up', null] },
+    'cosmic-fate': { demo: 'The Big Bang and the Fate of the Universe (From today to the end)', cols: ['row', 't_Gyr', 'a', 'z', 'matter', 'dark_energy', 'speeding_up', null] },
     /* Reading | Pair | m₁ | m₂ | M | Chirp mass | Last stable orbit f | Ringdown f | Time from 20 Hz | Final black hole | 1/M typed */
     'black-hole-chirp': { demo: 'Gravitational Waves', cols: ['row', 'pair', 'm1', 'm2', 'M_total', 'Mc', 'f_lso_Hz', 'f_ring_Hz', 't_lso_ms', 'M_final', null] },
     /* Reading | Rocket's a | Mass | Earth scale (N) | Rocket scale (N) | Rocket scale (kg) | Earth fall time | Rocket fall time */

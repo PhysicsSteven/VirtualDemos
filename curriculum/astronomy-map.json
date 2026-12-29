@@ -1625,7 +1625,6 @@
      "sec": "29.2",
      "title": "A Model of the Universe",
      "demos": [
-      "fate-of-the-universe",
       "early-universe"
      ],
      "worksheets": [
@@ -1660,9 +1659,8 @@
      "sec": "29.5",
      "title": "What Is the Universe Really Made Of?",
      "demos": [
-      "fate-of-the-universe",
-      "galaxy-clusters",
-      "early-universe"
+      "early-universe",
+      "galaxy-clusters"
      ],
      "worksheets": [
       "cosmic-fate",
@@ -1673,8 +1671,7 @@
      "sec": "29.6",
      "title": "The Inflationary Universe",
      "demos": [
-      "early-universe",
-      "fate-of-the-universe"
+      "early-universe"
      ]
     },
     {
