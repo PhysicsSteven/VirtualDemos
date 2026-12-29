@@ -296,9 +296,16 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     const oc = drawSurface._oc || (drawSurface._oc = document.createElement('canvas')); oc.width = iw; oc.height = ih; oc.getContext('2d').putImageData(gImg, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(oc, x0, y0, iw * res, ih * res);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: spot boundary apart from the texture): a thin dark line round the outer penumbra */
+    if (spot && !S.alone) { ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip(); ctx.strokeStyle = 'rgba(70,45,28,0.7)'; ctx.lineWidth = 1.6 * p;
+      ctx.beginPath(); ctx.arc(x0 + cx / kmpx, y0 + cy / kmpx, rp / kmpx, 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: labels on the bright surface): a solid dark plate behind each label */
+    const plate = (t, x, y, a) => { ctx.font = `600 ${10.5 * p}px ${K.ui}`; const tw = ctx.measureText(t).width, l = a === 'center' ? x - tw / 2 : x;
+      ctx.fillStyle = 'rgba(24,16,10,0.82)'; roundRect(ctx, l - 5 * p, y - 9 * p, tw + 10 * p, 18 * p, 5 * p); ctx.fill(); };
     /* the slit of the spectrograph, through the spot */
     const sx = x0 + cx / kmpx;
     if (!S.alone) { ctx.strokeStyle = 'rgba(120,200,255,0.9)'; ctx.lineWidth = 1.5 * p; ctx.setLineDash([6 * p, 4 * p]); ctx.beginPath(); ctx.moveTo(sx, y0 + 6 * p); ctx.lineTo(sx, y0 + h - 6 * p); ctx.stroke(); ctx.setLineDash([]);
+      plate(tr('spectrograph slit'), sx + 6 * p, y0 + (W < 600 ? 34 : 16) * p);
       label(ctx, tr('spectrograph slit'), sx + 6 * p, y0 + (W < 600 ? 34 : 16) * p, { c: '#d8f0ff', halo: 'rgba(0,0,0,0.6)', s: 10.5 }); }
     /* scale bar and Earth for size */
     const bar = 10000 / kmpx, by = y0 + h - 20 * p;
@@ -306,7 +313,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.fillStyle = '#fff'; ctx.fillRect(x0 + 18 * p, by, bar, 3 * p); label(ctx, '10,000 km', x0 + 18 * p, by - 9 * p, { c: '#fff', s: 10.5 });
     const er = 6371 / kmpx, ex = x0 + 18 * p + er, ey = by - 40 * p - er;
     const eg = ctx.createRadialGradient(ex - er * 0.35, ey - er * 0.35, er * 0.1, ex, ey, er); eg.addColorStop(0, '#7fb2ec'); eg.addColorStop(1, '#244f8c');
-    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(ex, ey, er, 0, 2 * Math.PI); ctx.fill(); label(ctx, tr('Earth, to scale'), ex, ey - er - 8 * p, { a: 'center', c: '#fff', halo: 'rgba(0,0,0,0.6)', s: 10.5 });
+    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(ex, ey, er, 0, 2 * Math.PI); ctx.fill(); plate(tr('Earth, to scale'), ex, ey - er - 10 * p, 'center'); label(ctx, tr('Earth, to scale'), ex, ey - er - 10 * p, { a: 'center', c: '#fff', halo: 'rgba(0,0,0,0.6)', s: 10.5 });
+    const expo = S.alone ? tr('camera exposure set for the spot, against a black sky') : tr('camera exposure set for the bright surface');
+    plate(expo, x0 + 10 * p, y0 + 16 * p);
     label(ctx, S.alone ? tr('camera exposure set for the spot, against a black sky') : tr('camera exposure set for the bright surface'), x0 + 10 * p, y0 + 16 * p, { c: '#fff', halo: 'rgba(0,0,0,0.6)', s: 10.5 });
     S.slitX = sx;
   }
