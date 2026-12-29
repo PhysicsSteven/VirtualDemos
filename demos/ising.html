@@ -1346,7 +1346,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
     const rows = S.rows.map((r, i) => [String(i + 1), r.T.toFixed(4), String(r.L), String(r.J), String(r.h), methName(r.method), String(r.seed), String(r.eq), String(r.sweeps),
       r.absq.toPrecision(5), r.absqErr.toPrecision(2), r.e.toPrecision(5), r.eErr.toPrecision(2), r.c.toPrecision(4), r.cErr.toPrecision(2),
       r.chi.toPrecision(4), r.chiErr.toPrecision(2), r.tau.toPrecision(3), r.reliable ? 'yes' : 'no']);
-    const hand = { v: 1, demo: 'ising', series: wsSeries, sent: new Date().toISOString(), columns, rows, note: 'Simulated data from the Ising Model demo (Monte Carlo, seed ' + S.seed + ').', csv: csvTable(), csvName: `ising-readings-seed${S.seed}.csv` };
+    const hand = { v: 1, demo: 'ising', series: wsSeries, sent: new Date().toISOString(), columns, rows, note: 'Simulated data from the Ising Model demo (Monte Carlo, seed ' + ([...new Set(S.rows.map((r) => r.seed))].join(', ') || S.seed) + ').',   /* the rows' own seeds (GPT VX-02 sweep) */ csv: csvTable(), csvName: `ising-readings-seed${S.seed}.csv` };
     try { VD.handoff('vd-handoff:ising', JSON.stringify(hand)); }
     catch (_) { download(hand.csvName, hand.csv); st.textContent = 'This browser blocks storage, so the readings were saved as a CSV file instead.'; return; }
     st.textContent = `${rows.length} reading${rows.length === 1 ? '' : 's'} sent to the worksheet. `;

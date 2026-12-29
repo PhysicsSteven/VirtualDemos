@@ -24,6 +24,10 @@ group('fit of T² against L gives g', () => {
   const xs = [0.4, 0.8, 1.2, 1.6], ys = xs.map((L) => Math.round(c.smallT(L, 3.71, false) * 1000) ** 2 / 1e6);
   near(4 * Math.PI ** 2 / c.fitLine(xs, ys).b, 3.71, 2e-3);
   const L = c.readingsCSV([{ type: 'bob', L: '1.00', A: '8', m: '0.20', T: '2.009' }], { version: c.PD_VERSION, g: '9.81 m/s2' }).trim().split('\n');
-  const h = L.indexOf('row,type,L_m,theta0_deg,m_kg,T_s,T2_s2'); assert.equal(L[h + 1], '1,bob,1.00,8,0.20,2.009,4.03608');
+  const h = L.indexOf('row,type,L_m,theta0_deg,m_kg,T_s,T2_s2,where'); assert.equal(L[h + 1], '1,bob,1.00,8,0.20,2.009,4.03608,');
+  /* GPT VX-02: each row carries where it was taken; a run mixing places names it in the type too, and a Mystery planet only by its draw */
+  const M = c.readingsCSV([{ type: 'bob', L: '0.50', A: '5', m: '0.20', T: '1.419', where: 'Earth' }, { type: 'bob', L: '1.00', A: '5', m: '0.20', T: '4.939', where: 'Mystery planet 2' }],
+    { version: c.PD_VERSION, g: 'more than one setting', mixed: true }).trim().split('\n'), m0 = M.indexOf('row,type,L_m,theta0_deg,m_kg,T_s,T2_s2,where');
+  assert.equal(M[m0 + 1], '1,"bob, Earth",0.50,5,0.20,1.419,2.01356,Earth'); assert.equal(M[m0 + 2], '2,"bob, Mystery planet 2",1.00,5,0.20,4.939,24.3937,Mystery planet 2');
 });
 console.log(`${n} pendulum test groups passed`);

@@ -290,11 +290,15 @@
 
   /* ---------- readings: one row per drop and charge ---------- */
   function rowFor(id) { for (let i = S.rows.length - 1; i >= 0; i--) if (S.rows[i].id === id) return i; return -1; }
-  function newRow(id) { S.rows.push({ id: id, sub: S.rows.filter((r) => r.id === id).length, fall: [], fld: [], hold: null, L: S.L }); return S.rows.length - 1; }
+  /* each row keeps the air and oil it was timed in, and works out r and q with them: changing the air later starts a new row and never
+     recasts the old times (GPT VX-02 sweep, 2026-12-29) */
+  const airSig = () => `${S.T}|${S.p}|${S.rho}`, airTxt = (r) => `${f(r.T, 1)} °C and ${f(r.p, 1)} kPa`;
+  function newRow(id) { S.rows.push({ id: id, sub: S.rows.filter((r) => r.id === id).length, fall: [], fld: [], hold: null, L: S.L, sig: airSig(), air: air, rho: S.rho, T: S.T, p: S.p }); return S.rows.length - 1; }
+  const rowHere = (id) => { const i = rowFor(id); return i >= 0 && S.rows[i].sig === airSig() ? i : -1; };
   function record() {
     const L = S.last; if (!L) { recSay('Time the followed drop first.'); return; }
     if (L.L <= 0 || L.t <= 0) { recSay('That time has no distance: let the drop move first.'); return; }
-    let i = rowFor(L.id); if (i < 0) i = newRow(L.id);
+    let i = rowHere(L.id); if (i < 0) i = newRow(L.id);
     const row = S.rows[i], v = L.dir * L.L / L.t;
     if (L.pol === 0 || L.V === 0) {
       if (L.dir > 0) { recSay('With the plates off a drop falls: that time was mostly Brownian jiggle. Time it again.'); return; }
@@ -308,20 +312,20 @@
   function recordHold() {
     const d = S.drops[S.pick]; if (!d) { recSay('Follow a drop first.'); return; }
     if (S.pol === 0 || S.V === 0) { recSay('Turn the plates on and set the voltage that holds the drop still.'); return; }
-    let i = rowFor(d.id); if (i < 0) i = newRow(d.id);
+    let i = rowHere(d.id); if (i < 0) i = newRow(d.id);
     if (S.rows[i].fld.length || S.rows[i].hold) i = newRow(d.id);
     S.rows[i].hold = { V: S.V, pol: S.pol, E: Eup() }; S.cur = i; renderRows(); recSay(`Recorded drop ${d.id} held at ${S.V} V.`);
   }
   const mean = (a, k) => a.reduce((s, x) => s + x[k], 0) / a.length;
   function rowCalc(row) {
-    const prev = row.fall.length ? row : S.rows.find((r) => r.id === row.id && r.fall.length);
+    const prev = row.fall.length ? row : S.rows.find((r) => r.id === row.id && r.fall.length && r.sig === row.sig), air = row.air;
     if (!prev) return null;
     const vf = mean(prev.fall, 'v');
     let vE = null, E = null;
     if (row.fld.length) { vE = mean(row.fld, 'v'); E = row.fld[0].E; } else if (row.hold) { vE = 0; E = row.hold.E; }
-    const slip = !S.noslip, r = mkRadius(vf, S.rho, air, slip), r0 = mkRadius(vf, S.rho, air, false);
+    const slip = !S.noslip, r = mkRadius(vf, row.rho, air, slip), r0 = mkRadius(vf, row.rho, air, false);
     if (vE === null) return { vf: vf, r: r, r0: r0 };
-    const c = mkCharge(vf, vE, E, S.rho, air, slip);
+    const c = mkCharge(vf, vE, E, row.rho, air, slip);
     return { vf: vf, vE: vE, r: r, r0: r0, q: c.q };
   }
   function renderRows() {
@@ -626,8 +630,9 @@
   $('cNoSlip').addEventListener('change', (e) => { S.noslip = e.target.checked; renderRows(); });
   /* Export to worksheet (worksheet millikan, 2026-11-19): each row as the table shows it, the mean times and speeds and the r and
      |q| the table works out (left blank while Blind is on), never q/e: finding e is the student's job */
+  const airs = () => [...new Set(S.rows.map((r) => airTxt(r) + (r.rho !== S.rows[0].rho ? `, oil ${r.rho} kg/m³` : '')))];
   function wsCsv() {
-    const L = ['# Millikan Oil Drop (simulated drops)', `# air,${f(S.T, 1)} °C ${f(S.p, 1)} kPa`, `# blind,${S.blind ? 'on' : 'off'}`, `# slip correction,${S.noslip ? 'off' : 'on'}`,
+    const L = ['# Millikan Oil Drop (simulated drops)', `# air,${airs().length === 1 ? airs()[0].replace(' and ', ' ') : 'different for some rows: see the note'}`, `# blind,${S.blind ? 'on' : 'off'}`, `# slip correction,${S.noslip ? 'off' : 'on'}`,
       'drop,t_fall_s,V_volts,top_plate,t_E_s,vf_um_s,vE_um_s,r_um,abs_q_1e19_C'];
     S.rows.forEach((row) => {
       const c = rowCalc(row), on = row.fld.length ? row.fld[0] : row.hold, name = row.id + (row.sub ? String.fromCharCode(97 + Math.min(25, row.sub)) : '');
@@ -644,7 +649,7 @@
     const txt = wsCsv(), lines = txt.trim().split('\n'), data = lines.filter((l) => l[0] !== '#'), meta = {};
     lines.filter((l) => l[0] === '#').forEach((l) => { const c = l.replace(/^#\s*/, '').split(','); if (c.length > 1) meta[c[0]] = c[1]; });
     const hand = { v: 1, demo: 'millikan', sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta,
-      note: `Simulated drops from the Millikan Oil Drop demo, air at ${f(S.T, 1)} °C and ${f(S.p, 1)} kPa${S.blind ? ', Blind on' : ''}. Mean times; r and |q| as the readings table works them out.`, csv: txt, csvName: `${slug}-readings.csv` };
+      note: `Simulated drops from the Millikan Oil Drop demo, ${airs().length === 1 ? `air at ${airs()[0]}` : `air not the same for every row (${S.rows.map((r) => `drop ${r.id}${r.sub ? String.fromCharCode(97 + Math.min(25, r.sub)) : ''}: ${airTxt(r)}${r.rho !== S.rows[0].rho ? `, oil ${r.rho} kg/m³` : ''}`).filter((x, k, a) => a.indexOf(x) === k).join('; ')}); each row's r and |q| use its own air`}${S.blind ? ', Blind on' : ''}. Mean times; r and |q| as the readings table works them out.`, csv: txt, csvName: `${slug}-readings.csv` };
     try { VD.handoff('vd-handoff:' + slug, JSON.stringify(hand)); }
     catch (_) {
       try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = hand.csvName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}

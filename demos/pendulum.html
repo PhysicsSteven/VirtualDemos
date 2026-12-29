@@ -630,8 +630,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const L = ['# Pendulum virtual apparatus: captured readings (simulated data)', `# demo version,${meta.version}`, `# gravity,${csvCell(meta.g)}`,
       '# model,"point bob on a massless string (or a uniform rod about its end), frictionless pivot; RK4 with 1 ms steps; air drag in proportion to speed when on"',
       '# rounding,"L to 0.01 m, theta0 to 1 deg, mass to 0.05 kg, photogate period to 0.001 s; T2_s2 from the row; edited cells exported as typed"', '# noise,none',
-      'row,type,L_m,theta0_deg,m_kg,T_s,T2_s2'];
-    rows.forEach((r, i) => { const t = cellNum(r.T); L.push([i + 1, r.type, r.L, r.A, r.m, r.T, isFinite(t) ? +(t * t).toPrecision(6) : ''].map(csvCell).join(',')); });
+      'row,type,L_m,theta0_deg,m_kg,T_s,T2_s2,where'];
+    rows.forEach((r, i) => { const t = cellNum(r.T); L.push([i + 1, meta.mixed && r.where ? `${r.type}, ${r.where}` : r.type, r.L, r.A, r.m, r.T, isFinite(t) ? +(t * t).toPrecision(6) : '', r.where || ''].map(csvCell).join(','));   /* a run mixing places names each row's place in its type, which the worksheet's Type column shows */ });
     return L.join('\n') + '\n';
   }
   // ---------- exact period and double pendulum ----------
@@ -886,7 +886,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       rod: { rod: true, L: 1.0, A: 8, m: 0.5, g: 9.81, hint: 'A uniform 1.00 m rod swinging from one end has a shorter period than a 1.00 m simple pendulum: its mass is spread along it. It swings like a simple pendulum 2L/3 long: T = 2π√(2L/3g).' },
       moon: { rod: false, L: 1.0, A: 8, m: 0.2, g: 1.62, hint: 'The same pendulum on the Moon, where g = 1.62 m/s²: the period grows by √(9.81/1.62) = 2.46. Try the Mystery planet and measure its g.' }
     };
-    const S = { preset: 'simple', rod: false, L: 1.0, A: 8, m: 0.2, g: 9.81, gKey: '9.81', mystery: null, damp: false, st: { th: 8 * Math.PI / 180, w: 0 }, run: false, t: 0, trace: [], passes: [], lastT: null, blind: false, rows: [], plot: 'TL' };
+    const S = { preset: 'simple', rod: false, L: 1.0, A: 8, m: 0.2, g: 9.81, gKey: '9.81', mystery: null, draw: 0, damp: false, st: { th: 8 * Math.PI / 180, w: 0 }, run: false, t: 0, trace: [], passes: [], lastT: null, blind: false, rows: [], plot: 'TL' };
     const can = $('can'), ctx = can.getContext('2d'), stage = $('stage'), VG = window.VDGear;
     let W = 0, H = 0, dpr = 1, T = null, geo = null;
     /* the divider between the pendulum and its angle trace (VD.split): side by side when wide, the trace below on a phone */
@@ -1132,7 +1132,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       $('sL').value = S.L; $('oL').textContent = `${f(S.L, 2)} m`; $('sA').value = S.A; $('oA').textContent = `${S.A}°`;
       for (const b of document.querySelectorAll('#massRack button')) b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.m - S.m) < 1e-9));
       $('tSimple').setAttribute('aria-pressed', String(!S.rod)); $('tRod').setAttribute('aria-pressed', String(S.rod)); $('damp').checked = S.damp;
-      for (const b of document.querySelectorAll('#gSeg button')) b.setAttribute('aria-pressed', String(b.dataset.g === S.gKey));
+      for (const b of document.querySelectorAll('#gSeg button')) b.setAttribute('aria-pressed', String(b.dataset.g === S.gKey.split(':')[0]));
       for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
       for (const b of document.querySelectorAll('[data-plot]')) b.setAttribute('aria-pressed', String(b.dataset.plot === S.plot));
     }
@@ -1145,7 +1145,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('massRack').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) { S.m = +b.dataset.m; S.preset = 'custom'; sync(); draw(); readouts(); } });
     $('tSimple').addEventListener('click', () => { S.rod = false; changed(); });
     $('tRod').addEventListener('click', () => { S.rod = true; changed(); });
-    $('gSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; S.gKey = b.dataset.g; if (S.gKey === 'mystery') S.mystery = Math.round((2 + Math.random() * 20) * 100) / 100; else { S.mystery = null; S.g = +S.gKey; } changed(); fit(); });
+    $('gSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; S.gKey = b.dataset.g; if (S.gKey === 'mystery') { S.mystery = Math.round((2 + Math.random() * 20) * 100) / 100; S.draw++; S.gKey = 'mystery:' + S.draw; } else { S.mystery = null; S.g = +S.gKey; } if (S.rows.some((r) => r.gKey !== S.gKey)) capStatus(`${S.mystery ? `A new Mystery planet (number ${S.draw})` : 'A new place'}. The rows taken elsewhere stay in the table, marked with their place, and out of this fit: Export and Clear them first to keep each place in its own run.`); changed(); fit(); });
     $('damp').addEventListener('change', (e) => { S.damp = e.target.checked; draw(); });
     for (const b of document.querySelectorAll('[data-plot]')) b.addEventListener('click', () => { S.plot = b.dataset.plot; sync(); fit(); });
     /* the Set up card fades while the pendulum swings and comes back on Pause; its title drags it anywhere over the picture */
@@ -1193,20 +1193,23 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { S.L = Math.max(0.1, Math.min(2, Math.round((S.L + (e.key === 'ArrowDown' ? 1 : -1) * (e.shiftKey ? 0.1 : 0.01)) * 100) / 100)); changed(); } else return; e.preventDefault(); });
 
     // ---------- readings ----------
+    /* where a row was taken: the place (a Mystery planet by its draw number, never its g) and air drag, so a run that mixes places stays readable (GPT VX-02, VX-03) */
+    const placeNow = () => (S.mystery ? `Mystery planet ${S.draw}` : ({ '9.81': 'Earth', '1.62': 'Moon', '3.71': 'Mars' })[S.gKey] || `g ${S.g} m/s2`) + (S.damp ? ', air drag' : '');
     function capStatus(m) { $('capStatus').textContent = m; }
     $('capture').addEventListener('click', () => { if (!S.lastT) { capStatus('Release the pendulum and let the photogate time a full swing first.'); return; }
-      S.rows.push({ type: S.rod ? 'rod' : 'bob', L: S.L.toFixed(2), A: String(S.A), m: S.m.toFixed(2), T: S.lastT.toFixed(3), gKey: S.gKey }); renderRows(); capStatus(`Row ${S.rows.length} captured.`); });
+      S.rows.push({ type: S.rod ? 'rod' : 'bob', L: S.L.toFixed(2), A: String(S.A), m: S.m.toFixed(2), T: S.lastT.toFixed(3), gKey: S.gKey, where: placeNow() }); renderRows(); capStatus(`Row ${S.rows.length} captured.`); });
     $('clearRows').addEventListener('click', () => { S.rows = []; S.series = Date.now(); renderRows(); capStatus('Readings cleared.'); });
     /* Export to worksheet: the readings go to the student worksheet through localStorage (same site), and the worksheet offers to put
        them in its Data table. The CSV travels with them, and is downloaded here instead if this browser blocks storage. */
     const WORKSHEET = '../curriculum/labs/students/pendulum.html';
     $('exportCsv').addEventListener('click', () => {
       if (!S.rows.length) { capStatus('No readings to export.'); return; }
-      const g = S.mystery ? 'mystery planet (hidden)' : `${S.g} m/s2`, txt = readingsCSV(S.rows, { version: PD_VERSION, g });
+      const places = [...new Set(S.rows.map((r) => r.where))], mixed = places.length > 1, last = S.rows[S.rows.length - 1],
+        g = mixed ? 'more than one setting: see the where column' : /^Mystery/.test(last.where) ? 'mystery planet (hidden)' : last.gKey && !/^mystery/.test(last.gKey) ? `${last.gKey} m/s2` : `${S.g} m/s2`, txt = readingsCSV(S.rows, { version: PD_VERSION, g, mixed });
       const lines = txt.trim().split('\n').filter((l) => l[0] !== '#'), split = (l) => { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const h = l[i]; if (q) { if (h === '"' && l[i + 1] === '"') { c += h; i++; } else if (h === '"') q = false; else c += h; } else if (h === '"') q = true; else if (h === ',') { o.push(c); c = ''; } else c += h; } o.push(c); return o; };   /* CSV cells, quotes and all */
       if (!S.series) S.series = Date.now(); /* a new series after each Clear, so the worksheet starts a new copy of its table */
       const hand = { v: 1, demo: 'pendulum', series: S.series, sent: new Date().toISOString(), columns: split(lines[0]), rows: lines.slice(1).map(split),
-        note: `Simulated data from the Pendulums demo (gravity ${g}).`, csv: txt, csvName: 'pendulum-readings.csv' };
+        note: mixed ? `Simulated data from the Pendulums demo, taken in more than one setting (${places.join('; ')}): the Type column gives each row's. Fit each setting on its own.` : `Simulated data from the Pendulums demo (${places[0] || 'gravity ' + g}${/^Mystery/.test(places[0] || '') ? ', g hidden' : ''}).`, csv: txt, csvName: 'pendulum-readings.csv' };
       try { VD.handoff('vd-handoff:pendulum', JSON.stringify(hand)); }
       catch (_) {
         try { const u = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = 'pendulum-readings.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (_) {}
@@ -1217,7 +1220,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     });
     function renderRows() {
       const tb = $('rowsTbl').querySelector('tbody');
-      tb.innerHTML = S.rows.length ? S.rows.map((r, i) => `<tr title="${r.type}, m ${r.m} kg"><td>${i + 1}</td><td><input data-i="${i}" data-f="L" value="${r.L}" aria-label="L, row ${i + 1}"></td><td>${r.A}</td><td><input data-i="${i}" data-f="T" value="${r.T}" aria-label="T, row ${i + 1}"></td><td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td></tr>`).join('')
+      tb.innerHTML = S.rows.length ? S.rows.map((r, i) => `<tr title="${r.type}, m ${r.m} kg, ${r.where || ''}"><td>${i + 1}</td><td><input data-i="${i}" data-f="L" value="${r.L}" aria-label="L, row ${i + 1}"></td><td>${r.A}</td><td><input data-i="${i}" data-f="T" value="${r.T}" aria-label="T, row ${i + 1}"></td><td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td></tr>`).join('')
         : '<tr><td class="empty" colspan="5">No readings yet. Release, wait for a period, capture.</td></tr>';
       fit();
     }

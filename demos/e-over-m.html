@@ -645,7 +645,7 @@ table.rows tr.sim td.n { color: var(--equi); }
     return { V, I, B, rb, em, x: (B * rb) ** 2, y: 2 * V, ok: isFinite(em) && em > 0 && isFinite(B) && B > 0 && rb > 0 };
   }
   function capture() {
-    S.rows.push({ V: shownV.toFixed(1), I: shownI.toFixed(3), rl: Math.abs(S.ptr.L).toFixed(2), rr: S.ptr.R.toFixed(2), sim: false, tilt: S.tilt, uniform: S.uniform, earth: S.earth, eye: S.eye });
+    S.rows.push({ V: shownV.toFixed(1), I: shownI.toFixed(3), rl: Math.abs(S.ptr.L).toFixed(2), rr: S.ptr.R.toFixed(2), sim: false, tilt: S.tilt, uniform: S.uniform, earth: S.earth, eye: S.eye, seed: S.seed });
     renderTable();
   }
   function renderTable() {
@@ -707,7 +707,7 @@ table.rows tr.sim td.n { color: var(--equi); }
   }
   function csvTable() {
     const a = coilA();
-    const L = ['# e/m of the Electron virtual apparatus (simulated data)', `# instrument seed,${S.seed}`, `# coil inner diameter cm,${S.din},outer diameter cm,${S.dout},mean radius a m,${isFinite(a) ? a.toFixed(5) : ''},N,${N_TURNS}`,
+    const L = ['# e/m of the Electron virtual apparatus (simulated data)', `# instrument seed,${rowSeeds()}`, `# coil inner diameter cm,${S.din},outer diameter cm,${S.dout},mean radius a m,${isFinite(a) ? a.toFixed(5) : ''},N,${N_TURNS}`,
       'row,source,V_volts,I_amps,r_left_cm,r_right_cm,r_mean_cm,B_center_mT,Br_squared_T2m2,two_V,e_over_m_C_per_kg,tube_rotation_deg,field_model,earth_field'];
     S.rows.forEach((r, i) => {
       const c = rowCalc(r);
@@ -1071,7 +1071,7 @@ table.rows tr.sim td.n { color: var(--equi); }
      computed from them. Each Clear starts a new series, which goes into a new copy of the Data table. */
   const WS = { series: 1 };
   function wsCsv() {
-    const L = ['# e/m of the Electron virtual apparatus (simulated data)', `# instrument seed,${S.seed}`, `# blind,${S.blind ? 'on' : 'off'}`, 'row,source,V_volts,I_amps,r_left_cm,r_right_cm'];
+    const L = ['# e/m of the Electron virtual apparatus (simulated data)', `# instrument seed,${rowSeeds()}`, `# blind,${S.blind ? 'on' : 'off'}`, 'row,source,V_volts,I_amps,r_left_cm,r_right_cm'];
     S.rows.forEach((r, i) => L.push([i + 1, r.sim ? 'procedure (simulated readings)' : 'student', r.V, r.I, r.rl, r.rr].join(',')));
     return L.join('\n') + '\n';
   }
@@ -1081,7 +1081,7 @@ table.rows tr.sim td.n { color: var(--equi); }
     const txt = wsCsv(), lines = txt.trim().split('\n'), data = lines.filter((l) => l[0] !== '#'), meta = {};
     lines.filter((l) => l[0] === '#').forEach((l) => { const c = l.replace(/^#\s*/, '').split(','); if (c.length > 1) meta[c[0]] = c[1]; });
     const hand = { v: 1, demo: 'e-over-m', series: WS.series, sent: new Date().toISOString(), columns: data[0].split(','), rows: data.slice(1).map((l) => l.split(',')), meta,
-      note: `Simulated data from the e/m of the Electron demo, instrument seed ${S.seed}${S.blind ? ', Blind on' : ''}. Meter readings as shown; radii read with the pointers on the mirrored scale.`, csv: txt, csvName: `e-over-m-readings-seed${S.seed}.csv` };
+      note: `Simulated data from the e/m of the Electron demo, instrument seed ${rowSeeds()}${S.blind ? ', Blind on' : ''}. Meter readings as shown; radii read with the pointers on the mirrored scale.`, csv: txt, csvName: `e-over-m-readings-seed${S.seed}.csv` };
     try { VD.handoff('vd-handoff:e-over-m', JSON.stringify(hand)); }
     catch (_) { download(hand.csvName, txt); say('This browser blocks storage, so the readings were saved as a CSV file instead.'); return; }
     const n = hand.rows.length, url = '../curriculum/labs/students/e-over-m.html';
@@ -1094,6 +1094,8 @@ table.rows tr.sim td.n { color: var(--equi); }
   $('earth').addEventListener('change', (e) => { S.earth = +e.target.value; changed(); });
   $('blind').addEventListener('change', (e) => { S.blind = e.target.checked; if (S.blind) { S.truth = false; $('truth').checked = false; } syncUI(); fitAndPlot(); dirtyAll(); });
   $('truth').addEventListener('change', (e) => { S.truth = e.target.checked; dirty.sv = true; });
+  /* the seed each row was read with: a new seed is a new instrument, so a table that mixes them says so (GPT VX-02 sweep, 2026-12-29) */
+  function rowSeeds() { const s = [...new Set(S.rows.map((r) => r.seed == null ? S.seed : r.seed))]; return s.length > 1 ? `not the same for every row (${S.rows.map((r, i) => `row ${i + 1}: ${r.seed}`).join('; ')})` : String(s.length ? s[0] : S.seed); }
   function setSeed(n) { n = clamp(Math.round(n) || 1, 1, 99999); $('seed').value = n; S.seed = n; refreshMeters(); if (S.preset === 'measure') applyPreset('measure'); dirtyAll(); }
   $('seed').addEventListener('change', (e) => setSeed(+e.target.value));
   $('newSeed').addEventListener('click', () => setSeed(1 + Math.floor(Math.random() * 99999)));
@@ -1107,7 +1109,7 @@ table.rows tr.sim td.n { color: var(--equi); }
       const t = trace({ V, I, tilt: 0, uniform: S.uniform, earth: S.earth });
       if (t.xL === null || t.xR === null) return;
       const read = (x) => Math.round((Math.abs(x) * 100 + 0.06 * gauss(r)) * 20) / 20;   // cm; 0.6 mm standard deviation
-      out.push({ V: meterV(V, S.seed, 1000 + n).toFixed(1), I: meterI(I, S.seed, 1000 + n).toFixed(3), rl: read(t.xL).toFixed(2), rr: read(t.xR).toFixed(2), sim: true, tilt: 0, uniform: S.uniform, earth: S.earth, eye: null });
+      out.push({ V: meterV(V, S.seed, 1000 + n).toFixed(1), I: meterI(I, S.seed, 1000 + n).toFixed(3), rl: read(t.xL).toFixed(2), rr: read(t.xR).toFixed(2), sim: true, tilt: 0, uniform: S.uniform, earth: S.earth, eye: null, seed: S.seed });
     });
     return out;
   }
