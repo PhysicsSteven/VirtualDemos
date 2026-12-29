@@ -2184,7 +2184,7 @@
             "galaxy-collisions",
             "active-galaxies",
             "galaxy-clusters",
-            "life-in-the-universe"
+            "planet-temperatures"
           ]
         },
         {
@@ -2297,7 +2297,6 @@
             "solar-system-formation",
             "rotation",
             "planet-temperatures",
-            "life-in-the-universe",
             "solar-system-scale"
           ],
           "dates": "Jan 6 to 11, after Test 1",
@@ -2441,7 +2440,7 @@
             "doppler",
             "exoplanets",
             "resolution",
-            "life-in-the-universe"
+            "planet-temperatures"
           ],
           "dates": "Feb 22 to 26, a review week ending with Test 3",
           "note": "Day 7, distances and the wobble: parallax, binary stars, the center of mass and the wobble method. Day 8, transits: reading a transit, the planet zoo, taking a picture, and where to look for life. Then review for Test 3.",
@@ -8623,10 +8622,11 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-10-25 (Claude), gap demo 4 of the Astro 2203 plan. A planet's energy balance with starlight S = L/(4πd²), Bond albedo and heat shared over the whole planet, the day side or the subsolar point; a greenhouse factor e (the share of the ground's heat radiation that escapes) matched to Venus, Earth and Mars and read as the one layer or N layer model; habitable zone edges from Kopparapu et al. 2014; which gases a world keeps (6 v_rms against escape speed). NASA fact sheet values; presets Mercury, Venus, Earth, Moon, Mars, Earth under the young Sun, Proxima Centauri b and TRAPPIST-1 e. Intro worksheet intro-planet-temperatures with a key from a real run in TeacherKeys.",
+      "note": "New 2026-10-25 (Claude), gap demo 4 of the Astro 2203 plan. A planet's energy balance with starlight S = L/(4πd²), Bond albedo and heat shared over the whole planet, the day side or the subsolar point; a greenhouse factor e (the share of the ground's heat radiation that escapes) matched to Venus, Earth and Mars and read as the one layer or N layer model; habitable zone edges from Kopparapu et al. 2014; which gases a world keeps (6 v_rms against escape speed). NASA fact sheet values; presets Mercury, Venus, Earth, Moon, Mars, Earth under the young Sun, Proxima Centauri b and TRAPPIST-1 e. Intro worksheet intro-planet-temperatures with a key from a real run in TeacherKeys. Merged 2026-12-29 (Steve's condensing list): Life in the Universe is the second view (?scene=life, ids lu-; life-in-the-universe.html forwards): Earth's history on a clock or a calendar (boundaries from the ICS chart), habitable zones of the Sun, red dwarfs, Proxima and TRAPPIST-1 with the Sun brightening (Gough 1981), and the Drake equation with each factor's range and a simulated galaxy of civilizations; its worksheet habitable-zones has a key from a real run.",
       "handouts": [
         "intro-planet-temperatures",
-        "galactic-habitable-zone"
+        "galactic-habitable-zone",
+        "habitable-zones"
       ],
       "title": "Planet Temperatures and Habitable Zones",
       "url": "demos/planet-temperatures.html"
@@ -12010,23 +12010,6 @@
       "url": "demos/comets.html",
       "handouts": [
         "comet-tails"
-      ]
-    },
-    {
-      "demo": "life-in-the-universe",
-      "course": [
-        "astro",
-        "astro-2203"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-11-17 (Claude, astronomy GenEd demos group E). Earth's history on a clock or a calendar (boundaries from the ICS chart), habitable zones of the Sun, red dwarfs, Proxima and TRAPPIST-1 with the Sun brightening (Gough 1981), and the Drake equation with each factor's range and a simulated galaxy of civilizations. Notes life-in-the-universe; worksheet habitable-zones (2026-11-17: the class clock, six stars' zones and lifetimes with inner edge against the square root of L, the aging Sun, N and spacing for four values of L) with a key from a real run.",
-      "title": "Life in the Universe",
-      "url": "demos/life-in-the-universe.html",
-      "handouts": [
-        "habitable-zones"
       ]
     },
     {

@@ -3,7 +3,7 @@ Student laboratory · Astronomy
 
 Textbook: OpenStax *Astronomy 2e*, §30.1 to §30.4 (the cosmic context for life, astrobiology, searching for life beyond Earth, the search for extraterrestrial intelligence). Access for free at https://openstax.org/details/books/astronomy-2e. Light spreading over a sphere: OpenStax *University Physics*, Vol. 2, §16.3. Access for free at https://openstax.org/details/books/university-physics-volume-2.
 
-[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/life-in-the-universe.html?ws=habitable-zones)
+[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/planet-temperatures.html?scene=life&ws=habitable-zones)
 
 <details class="about" markdown="1">
 <summary>About the demo</summary>

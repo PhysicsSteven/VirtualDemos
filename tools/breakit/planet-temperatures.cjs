@@ -3,12 +3,12 @@
    are ordered and Kopparapu 2014's Sun values hold for the Sun; the preset planets come out at their cited temperatures while the setup is
    its own (Earth 288 K and 255 K bare, Venus 737 K, Mars 214 K, Mercury and the Moon with no air); the CO₂ forcing readout is
    5.35 ln(C / 420) and the warming is zero at 420 ppm. */
-const base = `const P = window.__pt; if (!P || !P.S) return true; const S = P.S, B = S.blind, SIG = 5.670374419e-8;
+const base = `if (window.__vdScene === 'life') return true; const P = window.__pt; if (!P || !P.S) return true; const S = P.S, B = S.blind, SIG = 5.670374419e-8;
   const rd = (lab) => { for (const d of document.querySelectorAll('#out > div')) { const t = d.querySelector('dt').textContent; if (t === lab || t.startsWith(lab)) return d.querySelector('dd').textContent.replace(/−/g, '-'); } return null; };
   const near = (g, w, tol) => Math.abs(g - w) <= tol * Math.max(Math.abs(w), 1e-12);
   const f = { whole: 4, day: 2, sub: 1 }[S.sp], e = S.gh ? S.e : 1;
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "energy balance: e σ T⁴ = S (1 − a) / f and the readouts show it", fn: `(() => { ${base}
       if (!(S.L > 0 && S.d > 0 && S.e > 0)) return 'bad state ' + JSON.stringify({ L: S.L, d: S.d, e: S.e });
@@ -81,4 +81,18 @@ module.exports = {
       const bl = document.getElementById('labBlind'); bl.click(); document.querySelector('#presets [data-p=venus]').click(); await pause(150); bl.click(); await pause(150);
     })()` },
   ],
+};
+
+/* Planet Temperatures and Habitable Zones has a second view, Life in the Universe (merged from Life in the Universe 2026-12-29).
+   Its known values stay in planet-temperatures/life.cjs, written for the page it came from: here its element ids get the view's prefix
+   (lu-), each check passes while the view is not on show, and each step opens the view first and leaves it on show, so the checks
+   after it run in that view. */
+const ids = ['out', 'selStar', 'sMass', 'sDist', 'dR', 'dFp', 'dNe', 'dFl', 'dFi', 'dFc', 'dL'];
+const LU = require('./planet-temperatures/life.cjs');
+const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g');
+const fix = (s) => s.replace(re, (m, q, h, id) => q + h + 'lu-' + id);
+const shown = "if (window.__vdScene !== 'life') return true;", go = (p) => `document.querySelector('#partSeg [data-part="${p}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...LU.checks.map((c) => ({ name: c.name + ' (Life in the Universe)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...own.steps, ...(LU.steps || []).map((st) => ({ name: st.name + ' (Life in the Universe)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('life')) }))]
 };

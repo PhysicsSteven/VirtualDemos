@@ -52,7 +52,6 @@ OVERRIDES = {
     "surface-tension": {"wait": 900, "crop": "#scene", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__st.applyPreset('water3'); window.__st.S.t = 0.8; window.__st.redraw();"},
     "osmosis": {"wait": 900, "crop": "#scene", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__os.applyPreset('sugar'); for (let i = 0; i < 40; i++) window.__os.advance(0.1); window.__os.redraw();"},
     "comets": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__cm.applyPreset('halley'); for (let i = 0; i < 40; i++) window.__cm.stepTails(1); window.__cm.redraw();"},
-    "life-in-the-universe": {"wait": 900, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__life.setMode('drake'); window.__life.applyPreset('ex1m'); window.__life.setRun(true);"},
     "force-lab": {"wait": 800, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__fl.applyPreset('c1');"},
     "granular-flow": {"wait": 600, "crop": ".stage", "js": "document.getElementById('setupCard').style.visibility = 'hidden'; window.__gf.applyPreset('drum3'); window.__gf.runTo(16);"},
     "solar-system-scale": {"wait": 1200, "crop": ".scene"},
