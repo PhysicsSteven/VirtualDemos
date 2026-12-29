@@ -146,4 +146,4 @@ One copy of this table for each of Parts 2, 3 and 4 (bare) and 4 (myelinated). T
 
 ## What to hand in
 
-Your answers to Before the lab, the four copies of the Data table with their graphs and fits, the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.
+Your answers to Before the lab, the copies of the Data table with their graphs and fits (two copies, from Parts 2 and 3, for the core; four with the Extension's Part 4), the ECG table, and your answers to Analysis and Questions. Say that your data came from the simulated apparatus. Leave out the Extension parts unless they were assigned.

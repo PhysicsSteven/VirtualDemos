@@ -2196,7 +2196,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
           const num = start + i, label = `Answer to ${plain(s.h)} ${num}`;
           const f = field('area', label);
           li.appendChild(el('div', { class: 'ws ws-answer tex2jax_ignore' }, [withPrint(f)]));
-          answers.push({ key: `${s.id}-${num}`, q: plain(li).slice(0, 90), f, where: `${plain(s.h)} ${num}` });
+          answers.push({ key: `${s.id}-${num}`, q: plain(li).slice(0, 90), f, where: `${plain(s.h)} ${num}`, ext: (f.wsExt = /^\s*Extension\b/.test(plain(li))) });
         });
       });
     } else if (ONE_BOX.test(s.id)) {
@@ -2237,22 +2237,29 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
       list.textContent = '';
       prog.tasks.forEach((t) => {
         const name = VDI18N.t(t.name);
-        let m = 0, d = 0, label = '';
+        let m = 0, d = 0, label = '', part = 0;
         if (t.tables) {
           t.tables.forEach((T) => {
             const need = T.tpl.length, runs = T.runs.filter((R) => !R.removed);
-            const got = runs.reduce((n, R) => n + R.rows.filter((row) => row.cells.some(filled)).length, 0);
+            /* a row counts once at least half the cells the student fills in it have something, not at its first entry, so one
+               number a row is not "ready" (GPT VE7-VE9 E08, 2026-12-29), while a column some rows leave empty by design (nerve
+               signals: the last column is for Part 4 only) still lets a row count; rows begun but short are listed. The student's
+               added columns are not counted. */
+            const whole = (row) => { const fs = row.cells.slice(0, T.ncol).filter(Boolean); return fs.filter(filled).length * 2 >= fs.length; };
+            const got = runs.reduce((n, R) => n + R.rows.filter((row) => row.cells.some(filled) && whole(row)).length, 0);
+            part += runs.reduce((n, R) => n + R.rows.filter((row) => row.cells.some(filled) && !whole(row)).length, 0);
             m += need; d += Math.min(got, need);
           });
           label = d < m ? VDI18N.t('{d} of {m} rows', { d, m }) : '';
-          if (d < m) miss.push(VDI18N.t('{name}: {n} more rows to fill in', { name, n: m - d }));
+          if (d < m) miss.push(part ? VDI18N.t('{name}: {n} more rows to fill in ({p} begun with empty cells)', { name, n: m - d, p: part }) : VDI18N.t('{name}: {n} more rows to fill in', { name, n: m - d }));
         } else {
-          const fs = t.fields();
+          /* an item marked Extension (a long sheet's extension, done when assigned) counts only once it is answered (E08) */
+          const all = t.fields(), fs = all.filter((f) => !f.wsExt || filled(f));
           m = fs.length; d = fs.filter(filled).length;
           if (t.extra && !d) { const tag0 = t.s.h.querySelector('.ws-h2tag'); if (tag0) tag0.textContent = ''; return; }
           label = m > 1 && d < m ? VDI18N.t('{d} of {m}', { d, m }) : '';
           if (d < m) miss.push(m === 1 ? VDI18N.t('{name}: not answered yet', { name }) : VDI18N.t('{name}: {n} of {m} unanswered', { name, n: m - d, m }));
-          fs.forEach((f) => {
+          all.forEach((f) => {
             const box = f.closest('.ws-answer'); if (!box) return;
             let tick = box.nextElementSibling && box.nextElementSibling.classList.contains('ws-tick') ? box.nextElementSibling : null;
             if (filled(f) && !tick) box.insertAdjacentElement('afterend', el('span', { class: 'ws-tick', 'aria-hidden': 'true', text: VDI18N.t('✓ answered') }));
@@ -2346,9 +2353,20 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
         want = (Array.isArray(want) ? want : [want]).filter((x) => typeof x === 'number' && isFinite(x));
         if (!have.length || !want.length) { const n = note(box, false); if (n) n.remove(); return; }
         const n = note(box, true);
-        const hit = want.map((w) => have.some((h) => near(h, w, def.tol)));
-        const ok = any ? hit.some(Boolean) : hit.every(Boolean);
-        n.textContent = ok ? VDI18N.t('✓ Agrees with your data') : VDI18N.t('Check this one: no number here matches what your table gives for this step');
+        /* Every one of several numbers (the two ends of an interval) must be its own number in the answer, written finely enough
+           to tell them apart: one rounded "2" no longer stands for both 1.9947 and 2.0217 (GPT VE7-VE9 E09, 2026-12-29). Some but
+           not all found says so, without saying which. */
+        let ok, got = 0;
+        if (any) ok = want.some((w) => have.some((h) => near(h, w, def.tol)));
+        else {
+          const gap = (w) => Math.min(Infinity, ...want.filter((x) => x !== w).map((x) => Math.abs(x - w)));
+          const can = want.map((w) => have.map((h, k) => (near(h, w, def.tol) && (want.length < 2 || (h.round || 0) < gap(w) / 2) ? k : -1)).filter((k) => k >= 0));
+          const used = new Set(), match = (i) => { if (i === want.length) return 0; let best = match(i + 1); for (const k of can[i]) if (!used.has(k)) { used.add(k); best = Math.max(best, 1 + match(i + 1)); used.delete(k); } return best; };
+          got = want.length > 8 ? can.filter((c) => c.length).length : match(0);
+          ok = got === want.length;
+        }
+        n.textContent = ok ? VDI18N.t('✓ Agrees with your data') : got ? VDI18N.t('Check this one: {k} of the {n} numbers this step needs agree with your table', { k: got, n: want.length })
+          : VDI18N.t('Check this one: no number here matches what your table gives for this step');
         n.title = ok ? VDI18N.t('The same arithmetic on your own table gives this number too.') : VDI18N.t('Redo this step from your table. Nothing is shown: the check only says whether the number follows from your data.');
         n.className = 'ws-check' + (ok ? '' : ' ws-check-look');
       });
@@ -2382,14 +2400,67 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     return S;
   }
   let leftovers = [], storageOK = true, received = null;
+  /* save() returns whether the record is really in the browser's storage. A write that fails (storage blocked, or full) leaves a
+     warning that stays until a save works, and the callers that would lose something on a failed save (taking readings from the
+     demo, opening a file) check it first (GPT VE7-VE9 E01, 2026-12-29). */
   function save() {
-    clearTimeout(saveTimer);
-    const S = collect();
-    try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; }
+    clearTimeout(saveTimer); saveTimer = 0;
+    const conflicts = syncIn();   /* another tab's newer save is merged in first, never written over (E03) */
+    const S = collect(), txt = JSON.stringify(S);
+    try { localStorage.setItem(KEY, txt); storageOK = true; lastRaw = txt; base = S; }
     catch (_) { storageOK = false; }
     const t = new Date(S.saved).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    if (storageOK) setStatus(VDI18N.t('Saved in this browser at {t}.', { t }));
-    else setStatus(VDI18N.t('Not saved: this browser is blocking storage (a private window?). Use Save to a file before you leave.'), true);
+    if (storageOK && !conflicts) setStatus(VDI18N.t('Saved in this browser at {t}.', { t }));
+    else if (storageOK) setStatus(VDI18N.t('Saved at {t}. This worksheet is open in another tab too, and both changed the same box: the version in this tab was kept.', { t }), true);
+    else setStatus(VDI18N.t('Not saved: this browser is blocking storage (a private window?) or it is full. Use Save to a file before you leave.'), true);
+    return storageOK;
+  }
+  /* Two tabs of one worksheet share its record (GPT VE7-VE9 E03, 2026-12-29). Each tab remembers the record as it last wrote or
+     read it (base, lastRaw). When the stored record is not that one, another tab saved: a three way merge keeps every box the
+     other tab changed and every box this tab changed since; a box both changed keeps this tab's text, and the status says so.
+     It runs before every save and on the storage event, so the tabs also show each other's changes as they are typed. */
+  let base = null, lastRaw = null;
+  const BLANK = () => ({ student: {}, tables: [], answers: {} });
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function merge3(b, m, t, n) {
+    if (same(m, t)) return m;
+    if (same(m, b)) return t;
+    if (same(t, b)) return m;
+    const arr = Array.isArray(m) && Array.isArray(t), obj = m && t && typeof m === 'object' && typeof t === 'object' && !Array.isArray(m) && !Array.isArray(t);
+    if (!arr && !obj) { n.c++; return m; }
+    const bb = b && typeof b === 'object' ? b : (arr ? [] : {}), out = arr ? [] : {};
+    const keys = arr ? [...Array(Math.max(m.length, t.length)).keys()] : [...new Set(Object.keys(m).concat(Object.keys(t)))];
+    keys.forEach((k) => { const v = merge3(bb[k], m[k], t[k], n); if (v !== undefined) out[k] = v; else if (arr) out[k] = t[k] !== undefined ? t[k] : m[k] !== undefined ? m[k] : null; });
+    return out;
+  }
+  const bare = (S) => { if (!S) return S; const c = Object.assign({}, S); delete c.saved; return c; };
+  /* returns how many boxes both tabs changed (0 when nothing was merged) */
+  function syncIn(raw) {
+    if (raw === undefined) { try { raw = localStorage.getItem(KEY); } catch (_) { return 0; } }
+    if (raw === lastRaw) return 0;
+    let theirs = null;
+    if (raw == null) { if (lastRaw == null) return 0; theirs = BLANK(); }   /* cleared in another tab */
+    else { try { theirs = JSON.parse(raw); } catch (_) { return 0; } }
+    if (!theirs || typeof theirs !== 'object') return 0;
+    const mine = bare(collect()), n = { c: 0 };
+    const merged = merge3(bare(base), mine, bare(theirs), n);
+    lastRaw = raw; base = theirs;
+    if (!same(merged, mine)) replaceState(merged);
+    return n.c;
+  }
+  /* put a whole record on the page, as Open a saved file does: everything not in it is emptied (E02). The box being typed in
+     keeps its caret. */
+  function replaceState(S) {
+    const a = document.activeElement, sel = a && a.classList && a.classList.contains('ws-f') && 'selectionStart' in a ? [a.value, a.selectionStart, a.selectionEnd] : null;
+    reset(); blankAll(); apply(S);
+    if (sel && a.value === sel[0]) try { a.setSelectionRange(sel[1], sel[2]); } catch (_) {}
+    replot(); progress(); checks();
+    try { checkHand(); } catch (_) {}   /* before the readings box exists (a save during start up) there is nothing to redraw */
+  }
+  function blankAll() {
+    tables.forEach((T) => T.runs.forEach((R) => { R.source = null; setAxes(R, null); if (R.label) R.label.wsSet(''); R.rows.forEach((r) => r.cells.forEach((f) => f && f.wsSet(''))); R.notes.wsSet(''); }));
+    answers.forEach((b) => b.f.wsSet(''));
+    WHO.forEach(([k]) => who[k].wsSet(''));
   }
   function apply(S) {
     if (!S || typeof S !== 'object') return;
@@ -2504,19 +2575,27 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
       if (!S || !S.worksheet) { alert(VDI18N.t('That file is not a worksheet save file.')); return; }
       if (S.worksheet !== SLUG && !confirm(VDI18N.t('That file is for a different worksheet ("{title}"). Open it here anyway?', { title: S.title || S.worksheet }))) return;
       if (!confirm(VDI18N.t('Replace what is on this page with the saved file?'))) return;
-      reset(); apply(S); save(); replot(); progress(); checks(); setStatus(VDI18N.t('Opened {file}.', { file: file.name }));
+      replaceState(S);
+      if (save()) setStatus(VDI18N.t('Opened {file}.', { file: file.name }));
+      else setStatus(VDI18N.t('Opened {file}, but not saved: this browser is blocking storage or it is full. Keep that file, and use Save to a file before you leave.', { file: file.name }), true);
     }, () => alert(VDI18N.t('The file could not be read.')));
   }
   function reset() {
     tables.forEach((T) => { T.runs.slice(1).forEach((R) => R.wrap.remove()); T.runs.length = 1; const R = T.runs[0]; while (R.extra) { R.rows.pop().tr.remove(); R.extra--; } R.removeRow.hidden = true; while (R.xcols.length) dropCol(T, R, true); showOriginal(T, true); });
     leftovers = [];
   }
+  /* Clear my answers also clears readings from the demo that are waiting to be put in the table, so a shared computer offers the
+     next person nothing of the last one's (GPT VE7-VE9 E04, 2026-12-29; the coordinator's pick); the confirmation says so when
+     there are any. */
   function clearAll() {
-    if (!confirm(VDI18N.t('Clear your name, data and answers from this worksheet? Save to a file first if you might need them.'))) return;
-    reset(); apply({ student: {}, tables: tables.map(() => ({ runs: [] })), answers: {} });
-    tables.forEach((T) => T.runs.forEach((R) => { R.source = null; setAxes(R, null); }));
-    tables.forEach((T) => T.runs.forEach((R) => { R.rows.forEach((r) => r.cells.forEach((f) => f && f.wsSet(''))); R.notes.wsSet(''); }));
-    try { localStorage.removeItem(KEY); } catch (_) {}
+    let waitingN = 0;
+    try { const h = JSON.parse(localStorage.getItem('vd-handoff:' + SLUG) || 'null'); waitingN = (h && h.sent && h.sent !== received ? 1 : 0) + (JSON.parse(localStorage.getItem('vd-handoff-waiting:' + SLUG) || '[]') || []).length; } catch (_) {}
+    const ask = waitingN ? VDI18N.t('Clear your name, data and answers from this worksheet, and the readings from the demo still waiting to be put in your table? Save to a file first (and download the readings as CSV) if you might need them.')
+      : VDI18N.t('Clear your name, data and answers from this worksheet? Save to a file first if you might need them.');
+    if (!confirm(ask)) return;
+    reset(); blankAll(); received = null;
+    try { localStorage.removeItem(KEY); localStorage.removeItem('vd-handoff:' + SLUG); localStorage.removeItem('vd-handoff-waiting:' + SLUG); } catch (_) {}
+    lastRaw = null; base = null;
     setStatus(VDI18N.t('Cleared.')); checkHand(); replot(); progress(); checks();
   }
 
@@ -2768,14 +2847,28 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   let handHidden = null;
   const okHand = (h) => !!(h && h.sent && Array.isArray(h.rows) && Array.isArray(h.columns));
   function readHand() { try { const h = JSON.parse(localStorage.getItem(HKEY) || 'null'); return okHand(h) ? h : null; } catch (_) { return null; } }
-  /* Series a demo sent before this page took the one before them (VD.handoff in demos/lib/vd.js keeps the last 5): offered below
+  /* Series a demo sent before this page took the one before them (VD.handoff in demos/lib/vd.js keeps up to 20): offered below
      the newest, each to put in the table or discard, so no export is lost (GPT review VD0-D02, 2026-12-28). */
   const WKEY = 'vd-handoff-waiting:' + SLUG;
   function readWaiting() { try { const w = JSON.parse(localStorage.getItem(WKEY) || '[]'); return Array.isArray(w) ? w.filter(okHand) : []; } catch (_) { return []; } }
   function dropWaiting(h) { try { const w = readWaiting().filter((x) => x.sent !== h.sent); if (w.length) localStorage.setItem(WKEY, JSON.stringify(w)); else localStorage.removeItem(WKEY); } catch (_) {} }
   const sentWhen = (h) => { const t = new Date(h.sent).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), n = h.rows.length;
     return n === 1 ? VDI18N.t('1 row, sent {when}.', { when: t }) : VDI18N.t('{n} rows, sent {when}.', { n, when: t }); };
-  const handTarget = (h) => route(h).T.runs.find((R) => R.source === h.demo + ':' + (h.series || ''));
+  const srcOf = (h) => h.demo + ':' + (h.series || '');
+  const handTarget = (h) => { for (const T of tables) { const R = T && T.runs.find((x) => x.source === srcOf(h)); if (R) return R; } return null; };
+  /* E14 (GPT VE7-VE9, 2026-12-29): readings from another setup of the demo (a Beam in water run for a stopping power table, a
+     single star for a cluster table) lack the columns the table is filled from. They are not offered for the table (only as CSV,
+     or "Put them in anyway"), with a line saying so: a mapped value that comes out "undefined" or NaN, or fewer than half of the
+     named CSV columns present, marks them. */
+  function fits(h) {
+    const { cols } = route(h), meta = h.meta || {};
+    const named = cols.filter((m) => typeof m === 'string' && m[0] !== '#' && m !== 'row');
+    const absent = named.filter((m) => h.columns.indexOf(m) < 0);
+    if (named.length && absent.length * 2 > named.length) return { ok: false, absent };
+    const rec = {}; h.columns.forEach((n, k) => { rec[n] = h.rows[0] && h.rows[0][k] != null ? h.rows[0][k] : ''; });
+    const bad = h.rows.length && cols.some((m) => { if (typeof m !== 'function') return false; let v; try { v = m(rec, meta); } catch (_) { return false; } return /\bundefined\b|\bNaN\b/.test(String(v)); });
+    return bad ? { ok: false, absent } : { ok: true };
+  }
   function checkHand() {
     if (!dT) return;
     handBox.innerHTML = '';
@@ -2784,24 +2877,30 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     if (!fresh && !waiting.length) { handBox.hidden = true; return; }
     if (fresh) showFresh(h);
     waiting.forEach((w) => {
-      const target = handTarget(w);
+      const target = handTarget(w), fit = fits(w);
       handBox.appendChild(el('p', { class: 'ws-hand-old' }, [el('strong', { text: VDI18N.t('Earlier readings, not yet in your table: ') }), sentWhen(w)]));
+      if (!fit.ok) handBox.appendChild(misfit(fit));
       handBox.appendChild(el('div', { class: 'ws-btns' }, [
-        el('button', { type: 'button', class: 'ws-btn', text: target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(w, true) } }),
+        el('button', { type: 'button', class: fit.ok ? 'ws-btn' : 'ws-btn ws-quiet', text: !fit.ok ? VDI18N.t('Put them in anyway') : target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(w, true) } }),
         el('button', { type: 'button', class: 'ws-btn', text: VDI18N.t('Download them as CSV'), on: { click: () => download(w.csvName || SLUG + '-readings.csv', w.csv || '', 'text/csv') } }),
         el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Discard'), on: { click: () => { if (confirm(VDI18N.t('Discard these readings? They cannot be brought back.'))) { dropWaiting(w); checkHand(); } } } })]));
     });
     handBox.hidden = false;
   }
+  function misfit(fit) {
+    return el('p', { class: 'ws-note ws-warn', text: fit.absent && fit.absent.length ? VDI18N.t('These readings do not fit this table: they have no {cols} column. They probably come from another setup of the demo; check the Procedure for the setup to use, and export again from it.', { cols: fit.absent.join(', ') })
+      : VDI18N.t('These readings do not fit this table: some of its columns would come out empty or "undefined". They probably come from another setup of the demo; check the Procedure for the setup to use, and export again from it.') });
+  }
   function showFresh(h) {
-    const src = h.demo + ':' + (h.series || ''), target = route(h).T.runs.find((R) => R.source === src);
+    const target = handTarget(h), fit = fits(h);
     handBox.appendChild(el('p', {}, [el('strong', { text: /^The /.test(MAP.demo) ? VDI18N.t('New readings from {demo} demo: ', { demo: VDI18N.t(MAP.demo) }) : VDI18N.t('New readings from the {demo} demo: ', { demo: VDI18N.t(MAP.demo) }) }),
       sentWhen(h)]));
     handBox.appendChild(el('div', { class: 'ws-btns' }, [
-      el('button', { type: 'button', class: 'ws-btn ws-main', text: target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(h) } }),
+      el('button', { type: 'button', class: fit.ok ? 'ws-btn ws-main' : 'ws-btn ws-quiet', text: !fit.ok ? VDI18N.t('Put them in anyway') : target ? VDI18N.t('Update my table with these readings') : VDI18N.t('Put these readings in my table'), on: { click: () => takeHand(h) } }),
       el('button', { type: 'button', class: 'ws-btn', text: VDI18N.t('Download them as CSV'), on: { click: () => download(h.csvName || SLUG + '-readings.csv', h.csv || '', 'text/csv') } }),
       el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Not now'), on: { click: () => { handHidden = h.sent; checkHand(); } } })]));
-    if (target) handBox.appendChild(el('p', { class: 'ws-note', text: target.label ? VDI18N.t("Updating replaces the demo's columns in copy {n} with these readings; your other columns and notes stay.", { n: route(h).T.runs.indexOf(target) + 1 }) : VDI18N.t("Updating replaces the demo's columns in the table with these readings; your other columns and notes stay.") }));
+    if (!fit.ok) handBox.insertBefore(misfit(fit), handBox.lastChild);
+    else if (target) handBox.appendChild(el('p', { class: 'ws-note', text: target.label ? VDI18N.t("Updating replaces the demo's columns in copy {n} with these readings; your other columns and notes stay.", { n: Math.max(0, ...tables.map((T) => (T ? T.runs.indexOf(target) : -1))) + 1 }) : VDI18N.t("Updating replaces the demo's columns in the table with these readings; your other columns and notes stay.") }));
   }
   /* The demo sends every reading of its current series (it starts a new series at Clear), so a later export of the same series
      replaces the earlier one in the same table instead of adding duplicates, and a new series goes into a new copy of the table. */
@@ -2817,6 +2916,17 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     const meta = h.meta || {}, { T: dT, cols } = route(h);
     const get = cols.map((m) => (m == null ? null : typeof m === 'function' ? m : m[0] === '#' ? () => meta[m.slice(1)] : (r) => r[m]));
     const filled = (R) => R.source || R.rows.some((r) => get.some((g, c) => g && r.cells[c] && r.cells[c].value)); /* the demo's columns already used */
+    /* GPT VE7-VE9 E06 (2026-12-29): a later send of the same series can belong in another table (Atwood: one pair goes to Table 1,
+       five pairs with one difference to Table 2). The copy it filled before is emptied of the demo's columns (the student's own
+       columns and notes stay) and, when nothing of the student's is left in an added copy, removed, so no stale copy stays. */
+    tables.forEach((T0) => { if (!T0 || T0 === dT) return; T0.runs.slice().forEach((R0) => { if (R0.source !== src) return;
+      const a = (MAP.alt || []).find((x) => tables[x.table] === T0), c0 = T0 === tables[0] || !a ? MAP.cols : a.cols;
+      R0.rows.forEach((r) => c0.forEach((m, c) => { if (m != null && r.cells[c]) r.cells[c].wsSet(''); }));
+      R0.source = null;
+      const mine = R0.notes.value.replace(h.note || '\u0000', '').trim() || R0.xcols.length || R0.rows.some((r) => r.cells.some((f) => f && f.value));
+      if (!mine && T0.runs.indexOf(R0) > 0) { R0.wrap.remove(); T0.runs.splice(T0.runs.indexOf(R0), 1); syncOriginal(T0); }
+      else if (!mine && R0.label) R0.label.wsSet('');
+    }); });
     let R = dT.runs.find((x) => x.source === src);
     if (!R) {
       R = dT.runs[0].removed || filled(dT.runs[0]) ? addRun(dT) : dT.runs[0];
@@ -2831,16 +2941,30 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     });
     for (let i = h.rows.length; i < R.rows.length; i++) get.forEach((g, c) => { if (g && R.rows[i].cells[c]) R.rows[i].cells[c].wsSet(''); });
     if (h.note && R.notes.value.indexOf(h.note) < 0) R.notes.wsSet(R.notes.value ? R.notes.value + '\n' + h.note : h.note);
-    if (old) dropWaiting(h); else received = h.sent;
-    checkHand(); save(); replot(); progress(); checks();
-    setStatus(/^The /.test(MAP.demo) ? VDI18N.t('{n} readings from {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }) : VDI18N.t('{n} readings from the {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }));
+    /* The readings leave the demo's waiting slots only once the table holding them is saved; when the save fails they stay
+       offered (and the warning stays), so a reload loses nothing (GPT VE7-VE9 E01, 2026-12-29). */
+    const was = received;
+    if (!old) received = h.sent;
+    const ok = save();
+    if (ok && old) dropWaiting(h);
+    if (!ok) received = was;
+    checkHand(); replot(); progress(); checks();
+    if (!ok) setStatus(VDI18N.t('These readings are in your table on screen but could not be saved: this browser is blocking storage or it is full. They are still waiting from the demo, so nothing is lost if you reload; use Save to a file or Download them as CSV before you leave.'), true);
+    else setStatus(/^The /.test(MAP.demo) ? VDI18N.t('{n} readings from {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }) : VDI18N.t('{n} readings from the {demo} demo are in your table.', { n: h.rows.length, demo: VDI18N.t(MAP.demo) }));
     (R.wrap || R.table).scrollIntoView({ block: 'nearest' });
   }
-  window.addEventListener('storage', (e) => { if (e.key === HKEY || e.key === WKEY) checkHand(); });
+  window.addEventListener('storage', (e) => {
+    if (e.key === HKEY || e.key === WKEY) checkHand();
+    /* another tab saved this worksheet: show its changes here, and save the merge if this tab had changes of its own (E03) */
+    if (e.key === KEY && e.newValue !== lastRaw) {
+      const pending = !!saveTimer, n = syncIn(e.newValue);
+      if (pending || n) save(); else setStatus(VDI18N.t('Updated with changes made in another tab of this worksheet.'));
+    }
+  });
 
   /* ---------- start ---------- */
   let stored = null;
-  try { stored = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) { storageOK = false; }
+  try { lastRaw = localStorage.getItem(KEY); stored = JSON.parse(lastRaw || 'null'); base = stored; } catch (_) { storageOK = false; }
   if (stored) { apply(stored); setStatus(VDI18N.t('Your work from {when} is back.', { when: new Date(stored.saved).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) })); }
   else if (!storageOK) setStatus(VDI18N.t('This browser is blocking storage (a private window?), so nothing is saved as you type. Use Save to a file.'), true);
   else setStatus(VDI18N.t('Nothing typed yet. Your work saves in this browser as you type.'));

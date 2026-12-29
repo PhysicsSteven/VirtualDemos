@@ -44,6 +44,12 @@
     var cw = cm && COURSE_WS[cm[1]] && COURSE_WS[cm[1]][here0];
     if (cw) wsMatch = [null, cw];
   }
+  /* Worksheets with no Data table for a demo's readings (filled in by hand). A demo opened from one sends its readings to its own
+     worksheet instead, so "sent to the worksheet" names a page that takes them (GPT VE7-VE9 E13, 2026-12-29: Springs from
+     Springs in Series and Parallel). curriculum/validation/test_worksheet_manual_list.cjs keeps this list equal to the
+     worksheets that have no FROM_DEMO map in curriculum/labs/worksheet.js. */
+  VD.WS_MANUAL = ['estimation-and-evidence', 'hcl-spectrum-light', 'hs-energy-skate', 'intro-scale', 'intro-stellarium-sky', 'measurement-and-units', 'potential-curves', 'rotation', 'springs-series-parallel'];
+  if (wsMatch && VD.WS_MANUAL.indexOf(wsMatch[1]) >= 0) wsMatch = null;
   VD.ws = function (own) { return wsMatch ? wsMatch[1] : own; };
   if (wsMatch) {
     try { Object.defineProperty(window, 'vdWorksheet', { configurable: true, get: function () { return function () { return wsMatch[1]; }; }, set: function () {} }); } catch (_) {}
@@ -743,20 +749,26 @@
   /* Export to worksheet hands readings over in one slot per worksheet, vd-handoff:<worksheet>. A new series sent before the
      worksheet took the last one used to overwrite it, and those readings were lost (GPT review VD0-D02, 2026-12-28). VD.handoff
      writes the slot like localStorage.setItem (and throws as it does, so a demo's CSV fallback still runs), but first keeps an
-     untaken series in vd-handoff-waiting:<worksheet> (the last 5), which the worksheet offers too. Not kept: a series the
-     worksheet already took (its save's received) and an earlier send of the same series, since a later send holds all of it. */
+     untaken series in vd-handoff-waiting:<worksheet> (up to 20, as Ground State keeps), which the worksheet offers too. Not kept: a
+     series the worksheet already took (its save's received) and an earlier send of the same series, since a later send holds all
+     of it. A series is never dropped to make room (GPT VE7-VE9 E05, 2026-12-29): with 20 waiting, or when the waiting list cannot
+     be written (storage full), VD.handoff throws before touching the slot, so the demo saves the new readings as a CSV file. */
+  VD.HANDOFF_WAITING = 20;
   VD.handoff = function (key, value) {
+    var slug = key.replace(/^vd-handoff:/, ''), prev = null, next = {}, took = null, w = [];
+    var wk = 'vd-handoff-waiting:' + slug;
     try {
-      var slug = key.replace(/^vd-handoff:/, ''), prev = JSON.parse(localStorage.getItem(key) || 'null'), next = JSON.parse(value) || {};
-      var took = (JSON.parse(localStorage.getItem('vd-worksheet:' + slug) || 'null') || {}).received;
-      var same = function (a, b) { return a.demo === b.demo && String(a.series) === String(b.series); };
-      if (prev && prev.sent && prev.sent !== took && !same(prev, next)) {
-        var wk = 'vd-handoff-waiting:' + slug, w = JSON.parse(localStorage.getItem(wk) || '[]');
-        w = (Array.isArray(w) ? w : []).filter(function (x) { return x && !same(x, prev); });
-        w.push(prev);
-        localStorage.setItem(wk, JSON.stringify(w.slice(-5)));
-      }
+      prev = JSON.parse(localStorage.getItem(key) || 'null'); next = JSON.parse(value) || {};
+      took = (JSON.parse(localStorage.getItem('vd-worksheet:' + slug) || 'null') || {}).received;
+      w = JSON.parse(localStorage.getItem(wk) || '[]');
     } catch (_) {}
+    var same = function (a, b) { return a.demo === b.demo && String(a.series) === String(b.series); };
+    if (prev && prev.sent && prev.sent !== took && !same(prev, next)) {
+      w = (Array.isArray(w) ? w : []).filter(function (x) { return x && !same(x, prev); });
+      w.push(prev);
+      if (w.length > VD.HANDOFF_WAITING) throw new Error('vd-handoff: ' + VD.HANDOFF_WAITING + ' series already waiting for ' + slug);
+      localStorage.setItem(wk, JSON.stringify(w));
+    }
     localStorage.setItem(key, value);
   };
   VD.share = function (btn) {

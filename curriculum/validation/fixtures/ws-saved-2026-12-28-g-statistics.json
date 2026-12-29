@@ -1,0 +1,154 @@
+{
+ "worksheet": "g-statistics",
+ "title": "Is g Really 9.81? Statistics on a Pendulum",
+ "version": 1,
+ "saved": "2026-12-29T01:57:53.904Z",
+ "student": {
+  "name": "Test Student",
+  "partners": "",
+  "section": "",
+  "date": "2026-12-28"
+ },
+ "tables": [
+  {
+   "columns": [
+    "Row",
+    "L as read (m)",
+    "Timer",
+    "Swings N",
+    "Time t (s)",
+    "Period T = t/N (s)",
+    "Length read to"
+   ],
+   "runs": [
+    {
+     "label": null,
+     "notes": "",
+     "source": null,
+     "added": [
+      "v2 (m2/s2)"
+     ],
+     "rows": [
+      [
+       "1.5",
+       "2.5",
+       "3.5",
+       "4.5",
+       "5.5",
+       "6.5",
+       "=2*3",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "columns": [
+    "Copy",
+    "Setup",
+    "n",
+    "Mean T̄ (s)",
+    "s (s)",
+    "Within ± s",
+    "Within ± 2s",
+    "ḡ (m/s²)",
+    "s_g (m/s²)"
+   ],
+   "runs": [
+    {
+     "label": null,
+     "notes": "",
+     "source": null,
+     "rows": [
+      [
+       "A",
+       "Hand, center, L = 1.000 m",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C",
+       "Photogate, center, L = 1.000 m",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "D",
+       "Hand, bottom, L = 1.030 m as read",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": {
+  "before-the-lab-1": {
+   "q": "You time one swing of a pendulum by hand 100 times. Sketch what you expect the histogram o",
+   "text": "Answer 1 for g-statistics"
+  },
+  "before-the-lab-3": {
+   "q": "A classmate reads every length to the bottom of the bob instead of the center. Will their ",
+   "text": "Answer 3 for g-statistics"
+  },
+  "analysis-2": {
+   "q": "A 95 % t interval (row A). Work out s/√ n and the interval T̄ ± t^* s/√ n with t^* = 1.984",
+   "text": "Answer 5 for g-statistics"
+  },
+  "analysis-4": {
+   "q": "Hand against photogate (rows A and C). Is the hand stopwatch biased? Test whether the mean",
+   "text": "Answer 7 for g-statistics"
+  },
+  "analysis-6": {
+   "q": "In Part D, did the timings themselves (T̄ and s) differ from Part A by more than chance? W",
+   "text": "Answer 9 for g-statistics"
+  },
+  "questions-1": {
+   "q": "The photogate’s period, 2.007 s, gives g = 9.801 m/s², a little below 9.81 m/s², although ",
+   "text": "Answer 11 for g-statistics"
+  },
+  "questions-3": {
+   "q": "Failing to reject H_0: g = 9.81 m/s² in Analysis 3 does not prove g = 9.81 m/s². Explain t",
+   "text": "Answer 13 for g-statistics"
+  }
+ },
+ "unplaced": [],
+ "received": null
+}

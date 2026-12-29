@@ -1,0 +1,99 @@
+{
+ "worksheet": "heat-capacities-of-gases",
+ "title": "Heat Capacities of Gases",
+ "version": 1,
+ "saved": "2026-12-29T01:57:48.046Z",
+ "student": {
+  "name": "Test Student",
+  "partners": "",
+  "section": "",
+  "date": "2026-12-28"
+ },
+ "tables": [
+  {
+   "columns": [
+    "Reading",
+    "Gas and piston",
+    "Heat Q (J)",
+    "Temperature T (°C)",
+    "Volume V (L)",
+    "Pressure P (kPa)"
+   ],
+   "runs": [
+    {
+     "label": null,
+     "notes": "",
+     "source": "heat-capacity:7",
+     "axes": {
+      "x": "",
+      "y": ""
+     },
+     "added": [
+      "v2 (m2/s2)"
+     ],
+     "rows": [
+      [
+       "1",
+       "Argon, 1 mol, piston locked",
+       "100",
+       "24.0",
+       "22.4",
+       "101.3",
+       ""
+      ],
+      [
+       "2",
+       "Argon, 1 mol, piston locked",
+       "200",
+       "28.0",
+       "22.4",
+       "102.6",
+       ""
+      ],
+      [
+       "1.5",
+       "2.5",
+       "3.5",
+       "4.5",
+       "5.5",
+       "6.5",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": {
+  "before-the-lab-1": {
+   "q": "Predict the temperature rise when 100 J goes into 0.10 mol of argon with the piston locked",
+   "text": "Answer 1 for heat-capacities-of-gases"
+  },
+  "before-the-lab-3": {
+   "q": "How much higher does the piston rise for each kelvin, for 0.10 mol of gas at 1 atm in a cy",
+   "text": "Answer 3 for heat-capacities-of-gases"
+  },
+  "analysis-1": {
+   "q": "Fit T (vertical) against Q (horizontal) for each run. Each slope is 1/(nC); find C_V and C",
+   "text": "Answer 5 for heat-capacities-of-gases"
+  },
+  "analysis-3": {
+   "q": "Find γ = C_P/C_V for each gas and compare with the predictions in the Background.",
+   "text": "Answer 7 for heat-capacities-of-gases"
+  },
+  "analysis-5": {
+   "q": "Find C_V/R for the mystery gas. Is it monatomic, diatomic or more complex? Compare with Ta",
+   "text": "Answer 9 for heat-capacities-of-gases"
+  },
+  "questions-2": {
+   "q": "For solids and liquids, C_P and C_V are almost the same. Why?",
+   "text": "Answer 11 for heat-capacities-of-gases"
+  },
+  "with-calculus-1": {
+   "q": "Write the first law for a small step, dQ = dU + P dV, where for an ideal gas dU = nC_V dT ",
+   "text": "Answer 13 for heat-capacities-of-gases"
+  }
+ },
+ "unplaced": [],
+ "received": "2026-12-28T09:00:00.000Z"
+}
