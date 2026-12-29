@@ -2477,7 +2477,6 @@
           "sections": [],
           "demos": [
             "radioactive-decay",
-            "binding-energy",
             "nuclear-reactions",
             "shells-and-x-rays"
           ],
@@ -6634,7 +6633,7 @@
       "demos": [
         "relativistic-motion",
         "compton",
-        "binding-energy"
+        "nuclear-reactions"
       ],
       "note": "Velocity, Momentum and Energy Near c (2026-10-24, Claude): Electron flight view after Bertozzi (1964), K = (γ − 1)mc² by time of flight and E² = (pc)² + (mc²)² with a bending magnet; worksheet relativistic-energy. Compton and binding energy also use E = mc². Volume 3 mapping (2026-10-24, Claude).",
       "unit": "relativity"
@@ -7109,7 +7108,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
+        "nuclear-reactions",
         "rutherford"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Binding energy: chart of nuclides from AME2020 masses; Rutherford: scattering from a small nucleus.",
@@ -7127,7 +7126,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy"
+        "nuclear-reactions"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Curve of binding energy and the liquid drop model.",
       "unit": "nuclear"
@@ -7181,9 +7180,8 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
-        "energy-sources",
-        "nuclear-reactions"
+        "nuclear-reactions",
+        "energy-sources"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Nuclear Reactions, Fission and Fusion: Q of ²³⁵U splits and Example 10.9 from masses (worksheet nuclear-reactions); a chain reaction by generations with Terrell's random ν, and a Monte Carlo bare sphere of ²³⁵U or ²³⁹Pu metal in which students find the critical radius and mass (worksheet critical-mass). Binding energy curve and energy sources (200 MeV per fission) as before.",
       "unit": "nuclear"
@@ -7201,9 +7199,8 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
-        "star-slice",
-        "nuclear-reactions"
+        "nuclear-reactions",
+        "star-slice"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Nuclear Reactions, Fission and Fusion: D–T and D–D Q values (worksheet nuclear-reactions); the Coulomb barrier, the Gamow peak from the Maxwell–Boltzmann tail and tunneling, ⟨σv⟩ for p + p and D + T against temperature, why the Sun is 1.5 × 10⁷ K and reactors 10⁸ K (worksheet fusion-gamow). Binding energy curve and star slice as before.",
       "unit": "nuclear",
@@ -7375,49 +7372,6 @@
       "url": "demos/acoustic-levitation.html",
       "handouts": [
         "acoustic-levitation"
-      ]
-    },
-    {
-      "demo": "binding-energy",
-      "course": [
-        "modern",
-        "medical-physics"
-      ],
-      "sections": [
-        {
-          "vol": 3,
-          "sec": "5.9",
-          "title": "Relativistic Energy"
-        },
-        {
-          "vol": 3,
-          "sec": "10.1",
-          "title": "Properties of Nuclei"
-        },
-        {
-          "vol": 3,
-          "sec": "10.2",
-          "title": "Nuclear Binding Energy"
-        },
-        {
-          "vol": 3,
-          "sec": "10.5",
-          "title": "Fission"
-        },
-        {
-          "vol": 3,
-          "sec": "10.6",
-          "title": "Nuclear Fusion"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "Binding energies of every nuclide with a measured mass (AME2020), the liquid drop model with its terms, shell effects and the chart of nuclides; Q values of D + T, uranium 235 fission, the proton chain and triple alpha. Readings and Export to worksheet added 2026-10-24 (Claude): worksheet The Curve of Binding Energy, key in TeacherKeys.",
-      "title": "Nuclear Binding Energy",
-      "url": "demos/binding-energy.html",
-      "handouts": [
-        "binding-energy"
       ]
     },
     {
@@ -9817,6 +9771,21 @@
       "sections": [
         {
           "vol": 3,
+          "sec": "5.9",
+          "title": "Relativistic Energy"
+        },
+        {
+          "vol": 3,
+          "sec": "10.1",
+          "title": "Properties of Nuclei"
+        },
+        {
+          "vol": 3,
+          "sec": "10.2",
+          "title": "Nuclear Binding Energy"
+        },
+        {
+          "vol": 3,
           "sec": "10.4",
           "title": "Nuclear Reactions"
         },
@@ -9839,15 +9808,16 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-10-24 (Claude). Four views: Reactions (balance Z and A, Q from AME2020 atomic masses, thresholds, relativistic two body kinematics; famous reactions and OpenStax Examples 10.7 and 10.9); Chain reaction (generations with factor k and Terrell's ν distribution, and a Monte Carlo bare sphere with Chadwick 2021 one group constants for finding the critical size); Fusion (Coulomb barrier, Gamow peak, ⟨σv⟩ for p + p and D + T, beyond the book); Dose (γ point source, inverse square, NIST attenuation, Gy and Sv, background). Four worksheets with keys from real runs in TeacherKeys.",
+      "note": "New 2026-10-24 (Claude). Four views: Reactions (balance Z and A, Q from AME2020 atomic masses, thresholds, relativistic two body kinematics; famous reactions and OpenStax Examples 10.7 and 10.9); Chain reaction (generations with factor k and Terrell's ν distribution, and a Monte Carlo bare sphere with Chadwick 2021 one group constants for finding the critical size); Fusion (Coulomb barrier, Gamow peak, ⟨σv⟩ for p + p and D + T, beyond the book); Dose (γ point source, inverse square, NIST attenuation, Gy and Sv, background). Four worksheets with keys from real runs in TeacherKeys. 2026-12-29 (Steve, condensing overlapping demos: one demo with everything relevant beats two for similar things): Nuclear Binding Energy became this page's second part, The curve of binding energy (?scene=binding, ids be-): binding energies of every nuclide with a measured mass (AME2020), the liquid drop model with its terms, shell effects, the chart of nuclides and Build a nucleus (NUBASE2020); Q values of D + T, uranium 235 fission, the proton chain and triple alpha. Worksheet binding-energy. demos/binding-energy.html forwards there.",
       "handouts": [
         "nuclear-reactions",
         "critical-mass",
         "fusion-gamow",
         "radiation-dose",
-        "mp-shielding-barrier"
+        "mp-shielding-barrier",
+        "binding-energy"
       ],
-      "title": "Nuclear Reactions, Fission and Fusion",
+      "title": "Nuclear Reactions and Binding Energy",
       "url": "demos/nuclear-reactions.html"
     },
     {
