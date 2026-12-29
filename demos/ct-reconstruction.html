@@ -20,6 +20,7 @@
 .stage { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .stage-ctl .clock { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.stage-ctl .seg { flex-wrap: wrap; max-width: 100%; }   /* the image switch wraps rather than run past the stage on a 360 px phone */
 .stage-ctl .zoom { display: flex; gap: 4px; }
 .stage-ctl .zoom button { min-width: 2.2em; }
 .work { display: flex; flex: 1 0 auto; min-height: min-content; }
