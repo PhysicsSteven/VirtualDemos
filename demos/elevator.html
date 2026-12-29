@@ -326,6 +326,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const scaleM = M({ roughness: 0.4, metalness: 0.2 }), dispCv = document.createElement('canvas'); dispCv.width = 256; dispCv.height = 96; const dispTex = new THREE.CanvasTexture(dispCv);
     const scaleB = box(0.42, 0.36, 0.06, scaleM, -0.25, 0.05, 0.03, true), disp = mesh(new THREE.PlaneGeometry(0.2, 0.075), new THREE.MeshBasicMaterial({ map: dispTex })); disp.position.set(-0.25, -0.1, 0.0605);
     car.add(person, scaleB, disp);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the dark shaft swallows the car's outline): a thin self lit frame along the car's
+       open front edges (floor, ceiling and both sides), so the car reads as a box against the shaft */
+    { const fM = new THREE.MeshBasicMaterial({ color: 0xe8dccb, transparent: true, opacity: 0.85 }), y = -CD / 2, t = 0.025;
+      for (const [w, h, x, z] of [[CW, t, 0, 0.005], [CW, t, 0, CH], [t, CH, -CW / 2, CH / 2], [t, CH, CW / 2, CH / 2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, t, h), fM); b.position.set(x, y, z); car.add(b); }
+      car.userData.frameM = fM; }
     /* the counterweight and the cables */
     const cwM = M({ roughness: 0.5, metalness: 0.4 }), cw = box(0.5, 0.4, 2.2, cwM, 1.6, 0.4, 0, true);
     const lineG = () => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); return g; };
@@ -341,7 +346,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function theme3() {
     const g = g3, dk = VD3.dark(), bg = col3(T.canvas, '#ffffff');
     g.scene.background = bg; g.scene.fog = new THREE.Fog(bg, 14, 34);
-    g.hemi.intensity = dk ? 0.6 : 0.7; g.sun.intensity = dk ? 0.35 : 0.5;
+    g.hemi.intensity = dk ? 0.6 : 0.7; g.sun.intensity = dk ? 0.35 : 0.5; g.car.userData.frameM.color.set(dk ? '#e8dccb' : '#6d6458');
     g.slabM.color = col3(T.slab, '#d6cfc6'); g.wallM.color = col3(T.building, '#f0ede9'); g.shaftM.color = col3(T.shaft, '#e7e2dc'); g.doorM.color = col3(T.door, '#c6bfb5');
     g.winOnM.color = col3(T.window, '#f1d58c'); g.winOnM.emissive = col3(T.window, '#f1d58c').multiplyScalar(dk ? 0.6 : 0.25); g.winOffM.color = col3(T.windowOff, '#e2dcd4'); g.railM.color = col3(T.rail, '#cec7be');
     g.carM.color = col3(T.car, '#dad3ca'); g.carWallM.color = col3(T.carWall, '#ebe6e0'); g.pM.color = col3(T.person, '#61584c'); g.scaleM.color = col3(dk ? '#e2ded9' : '#35312b', '#35312b');
@@ -424,8 +429,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       arrow(r.side[0], r.side[1], r.side[1] + S.m * G * k, T.Wc, 'mg', 1);
       /* N sits far enough right that its line clears the mg label even when N > mg (student view, 2026-11-15) */
       if (!S.blind) arrow(r.side[0] + 32 * p, r.sideFeet[1], r.sideFeet[1] - N * k, T.N, 'N', 1);
-      ctx.font = `700 ${12 * p}px ${T.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; const lab = S.blind ? '?? kg' : `${f(N / G, 1)} kg`, lw = ctx.measureText(lab).width + 8 * p;
-      ctx.fillStyle = T.canvas; ctx.globalAlpha = 0.85; ctx.fillRect(r.disp[0] - lw / 2, r.disp[1] + 4 * p, lw, 17 * p); ctx.globalAlpha = 1; ctx.fillStyle = T.ink; ctx.fillText(lab, r.disp[0], r.disp[1] + 6 * p);
+      /* the scale's reading, enlarged as a copy of its display (green on dark, as on the scale), with an up or down mark when it
+         reads more or less than at rest (graphics pass 2026-12-29, GPT VF0-VF9: enlarge the scale face) */
+      ctx.font = `700 ${15 * p}px ${T.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const dev = S.blind ? 0 : N / (S.m * G) - 1, mark = Math.abs(dev) < 0.005 ? '' : dev > 0 ? ' ▲' : ' ▼';
+      const lab = (S.blind ? '?? kg' : `${f(N / G, 1)} kg`) + mark, lw = ctx.measureText(lab).width + 12 * p;
+      ctx.fillStyle = '#0b1a12'; ctx.strokeStyle = '#3d5a47'; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.roundRect(r.disp[0] - lw / 2, r.disp[1] + 4 * p, lw, 22 * p, 4 * p); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7ee0a0'; ctx.fillText(lab, r.disp[0], r.disp[1] + 7.5 * p);
       ctx.restore();
     } else {
     // building cross section: the floors and landings at the left, the shaft with its rails and counterweight lane at the right

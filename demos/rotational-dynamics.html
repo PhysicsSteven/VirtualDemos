@@ -468,7 +468,7 @@
   }
   function theme3(dk) {
     const g = g3, col = (s, fb) => { try { return new THREE.Color(s || fb); } catch (_) { return new THREE.Color(fb); } };
-    g.strM.color = col(T.str, '#a7740b'); g.objM.color = col(T.obj, '#2b60b5'); g.steelM.color = col(dk ? '#aea69c' : '#c9c2ba', '#c9c2ba'); g.brassM.color = col(dk ? '#c9a24a' : '#c79a3a', '#c79a3a');
+    g.strM.color = col(T.str, '#a7740b'); g.strM.emissive = col(T.str, '#a7740b').multiplyScalar(dk ? 0.55 : 0.25);   /* self lit, so the string parts from the bench edge behind it (graphics pass 2026-12-29, GPT VF0-VF9) */ g.objM.color = col(T.obj, '#2b60b5'); g.steelM.color = col(dk ? '#aea69c' : '#c9c2ba', '#c9c2ba'); g.brassM.color = col(dk ? '#c9a24a' : '#c79a3a', '#c79a3a');
     g.arrowM.color = col(T.accent, '#c4811c'); g.arrowM.emissive = col(T.accent, '#c4811c').multiplyScalar(dk ? 0.35 : 0.1);
     // the platter's top: brushed metal, a ring of 24 strobe sectors near the rim, degree marks (every 10°, longer every 90°) and the red reference line
     const c = g.platCv.getContext('2d'), N = 1024, R = N / 2; c.fillStyle = T.plat; c.fillRect(0, 0, N, N);
