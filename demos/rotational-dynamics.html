@@ -198,9 +198,9 @@
   function readingsCSV(rows, meta) {
     const L = ['# Rotational Dynamics virtual turntable: captured readings (simulated data)', `# demo version,${meta.version}`, `# drop_height_m,${H}`, `# g_m_per_s2,${G}`, `# friction,${csvCell(meta.friction)}`,
       '# model,"rigid turntable, massless non-slipping string, frictionless pulley; constant bearing friction torque when on"',
-      '# rounding,"m to 0.005 kg, r as set, t to 0.001 s; a, alpha and tau computed from the row; edited cells exported as typed"', '# noise,none',
+      '# rounding,"m to 0.005 kg, r as set, t to 0.001 s; a, alpha and tau computed from the row (blank for rows recorded in Blind); edited cells exported as typed"', '# noise,none',
       'row,load,m_kg,r_m,t_s,a_m_per_s2,alpha_rad_per_s2,tau_N_m'];
-    rows.forEach((r, i) => { const m = cellNum(r.m), rr = cellNum(r.r), t = cellNum(r.t); const q = isFinite(m) && rr > 0 && t > 0 ? fromRow(m, rr, t) : null;
+    rows.forEach((r, i) => { const m = cellNum(r.m), rr = cellNum(r.r), t = cellNum(r.t); const q = !r.b && isFinite(m) && rr > 0 && t > 0 ? fromRow(m, rr, t) : null;   /* a row timed in Blind leaves a, alpha and tau to the student */
       L.push([i + 1, r.load, r.m, r.r, r.t, q ? +q.a.toPrecision(6) : '', q ? +q.alpha.toPrecision(6) : '', q ? +q.tau.toPrecision(6) : ''].map(csvCell).join(',')); });
     return L.join('\n') + '\n';
   }
@@ -653,7 +653,7 @@
   function capStatus(m) { $('capStatus').textContent = m; }
   const loadKey = () => (S.obj === 'pair' ? `pair at ${f(S.d * 100, 1)} cm` : S.obj) + (S.fric ? ', friction' : '');
   $('capture').addEventListener('click', () => { if (!S.done) { capStatus('Release and let the mass fall the full 0.500 m first.'); return; }
-    S.rows.push({ load: loadKey(), m: S.m.toFixed(3), r: S.r.toFixed(2), t: mot().t.toFixed(3) }); renderRows(); capStatus(`Row ${S.rows.length} captured.`); });
+    S.rows.push({ load: loadKey(), m: S.m.toFixed(3), r: S.r.toFixed(2), t: mot().t.toFixed(3), b: S.blind }); renderRows(); capStatus(`Row ${S.rows.length} captured.`); });
   $('clearRows').addEventListener('click', () => { wsSeries = Date.now(); S.rows = []; renderRows(); capStatus('Readings cleared.'); });
   /* Export to worksheet: the readings go to the student worksheet through localStorage (same site), and the worksheet offers to put
      them in its Data table. The CSV travels with them, and is downloaded here instead if this browser blocks storage. Clear starts

@@ -331,9 +331,9 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     const L = ['# Forces and Friction virtual ramp: captured readings (simulated data)', `# demo version,${meta.version}`, `# setup at export,${csvCell(meta.setup)}`,
       `# g_m_per_s2,${G}`, `# gate_distance_m,${GATE_D}`, `# surface,${csvCell(meta.surface)}`,
       '# model,"block on a ramp, Coulomb friction (static up to mu_s N, kinetic mu_k N), massless string and frictionless pulley; time to slide 1.000 m from rest"',
-      '# rounding,"theta to 0.5 deg, m and m2 to 0.5 kg, F to 1 N, phi to 1 deg, time to 0.001 s; a_m_per_s2 = 2 d / t^2 from the row time; edited cells exported as typed"', '# noise,none',
+      '# rounding,"theta to 0.5 deg, m and m2 to 0.5 kg, F to 1 N, phi to 1 deg, time to 0.001 s; a_m_per_s2 = 2 d / t^2 from the row time (blank for ramp rows recorded in Blind); edited cells exported as typed"', '# noise,none',
       'row,theta_deg,m_kg,m2_kg,F_N,phi_deg,t_gate_s,a_m_per_s2'];
-    rows.forEach((r, i) => { const t = cellNum(r.t); L.push([i + 1, r.th, r.m, r.m2, r.F, r.phi, r.t, isFinite(t) && t > 0 ? +(2 * GATE_D / (t * t)).toPrecision(6) : ''].map(csvCell).join(',')); });
+    rows.forEach((r, i) => { const t = cellNum(r.t); L.push([i + 1, r.th, r.m, r.m2, r.F, r.phi, r.t, !r.b && isFinite(t) && t > 0 ? +(2 * GATE_D / (t * t)).toPrecision(6) : ''].map(csvCell).join(',')); });
     return L.join('\n') + '\n';
   }
   // Friction up close. Kinetic friction turns work into thermal energy at the rate μk N |v| (the friction force times the sliding
@@ -1241,7 +1241,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       renderRows(); capStatus(`Row ${S.rows.length} captured.`); return;
     }
     if (!S.lastGate) { capStatus('Use Release at the top mark first, and let the timer finish.'); return; }
-    S.rows.push({ th: S.p.th.toFixed(1), m: S.p.m.toFixed(1), m2: S.p.m2.toFixed(1), F: S.p.F.toFixed(0), phi: S.p.phi.toFixed(0), t: S.lastGate.toFixed(3), atw: S.atwood });
+    S.rows.push({ th: S.p.th.toFixed(1), m: S.p.m.toFixed(1), m2: S.p.m2.toFixed(1), F: S.p.F.toFixed(0), phi: S.p.phi.toFixed(0), t: S.lastGate.toFixed(3), atw: S.atwood, b: S.blind && !S.atwood });   /* Blind on the ramp: a is the student's to work out */
     renderRows(); capStatus(`Row ${S.rows.length} captured.`);
   });
   /* shown only after a press the harvest may not make: written as VDI18N.t literals */
@@ -1281,10 +1281,10 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     $('rowsTbl').querySelector('thead th:nth-child(2)').textContent = S.mach ? 'Machine' : S.atwood ? 'm₂ (kg)' : 'θ (°)';
     $('rowsTbl').querySelector('thead th:nth-child(3)').textContent = S.mach ? 'Effort (N)' : 't (s)'; $('rowsTbl').querySelector('thead th:nth-child(4)').textContent = S.mach ? 'd_in (m)' : 'a (m/s²)';
     tb.innerHTML = S.rows.length ? S.rows.map((r, i) => { if (r.mach) return `<tr title="${MACH_NAME[r.kind]}, ${r.set}, m ${r.m} kg, mu ${r.mu}; load ${r.Fout} N raised ${r.dout} m"><td>${i + 1}</td><td>${MACH_NAME[r.kind]}</td><td><input data-i="${i}" data-f="Fin" value="${r.Fin}" aria-label="effort, row ${i + 1}"></td><td>${r.din}</td><td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td></tr>`;
-      const t = cellNum(r.t), a = isFinite(t) && t > 0 ? 2 * GATE_D / (t * t) : NaN;
+      const t = cellNum(r.t), a = !r.b && isFinite(t) && t > 0 ? 2 * GATE_D / (t * t) : NaN;
       /* Atwood's machine has no angle to vary (the ramp stands at 90°), so its rows show m₂ in that column */
       const c2 = r.atw ? `<input data-i="${i}" data-f="m2" value="${r.m2}" aria-label="m2, row ${i + 1}">${S.atwood ? '' : ' <span class="unit">kg</span>'}` : `<input data-i="${i}" data-f="th" value="${r.th}" aria-label="theta, row ${i + 1}">${S.atwood ? ' <span class="unit">°</span>' : ''}`;
-      return `<tr title="m ${r.m} kg, m2 ${r.m2} kg, F ${r.F} N at ${r.phi}°"><td>${i + 1}</td><td>${c2}</td><td><input data-i="${i}" data-f="t" value="${r.t}" aria-label="time, row ${i + 1}"></td><td>${isFinite(a) ? a.toFixed(3) : '—'}</td><td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td></tr>`; }).join('')
+      return `<tr title="m ${r.m} kg, m2 ${r.m2} kg, F ${r.F} N at ${r.phi}°"><td>${i + 1}</td><td>${c2}</td><td><input data-i="${i}" data-f="t" value="${r.t}" aria-label="time, row ${i + 1}"></td><td>${r.b ? 'hidden' : isFinite(a) ? a.toFixed(3) : '—'}</td><td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td></tr>`; }).join('')
       : `<tr><td class="empty" colspan="5">${S.mach ? 'No readings yet. Press Play, let the load rise, then record.' : 'No readings yet. Release at the top mark, then capture.'}</td></tr>`;
     fit();
   }
@@ -1303,7 +1303,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
     if (!F) h = '<div class="wide"><dt>Fit</dt><dd class="ok">Record at least two rows from sliding down the ramp at different angles, with F = 0 and no hanging mass.</dd></div>';
     else {
       const pm = (v, e, d) => `${f(v, d)}${isFinite(e) ? ` ± ${f(e, d)}` : ''}`;
-      h = `<div><dt>Slope (m/s²)</dt><dd>${pm(F.b, F.seB, 3)}</dd></div><div><dt>Intercept (m/s²)</dt><dd>${pm(F.a, F.seA, 3)}</dd></div>`;
+      h = S.blind ? '<div class="wide"><dt>Slope and intercept</dt><dd class="ok">hidden in Blind: fit them in the worksheet</dd></div>' : `<div><dt>Slope (m/s²)</dt><dd>${pm(F.b, F.seB, 3)}</dd></div><div><dt>Intercept (m/s²)</dt><dd>${pm(F.a, F.seA, 3)}</dd></div>`;
       h += S.blind ? '<div class="wide"><dt>μk = −intercept / slope</dt><dd class="ok">hidden in Blind: work it out</dd></div>' : `<div class="wide"><dt>μk = −intercept / slope</dt><dd>${f(-F.a / F.b, 3)}</dd></div>`;
     }
     $('fitOut').innerHTML = h;
@@ -1401,7 +1401,7 @@ table.rows input { font: inherit; font-family: var(--font-mono); width: 4.6em; b
       const pts = fitPoints(), F = pts.length >= 2 ? fitLine(pts.map((q) => q[0]), pts.map((q) => q[1])) : null;
       const out = [pts.length === 1 ? 'Plot of a divided by cos θ against tan θ with 1 point.' : `Plot of a divided by cos θ against tan θ with ${pts.length} points.`];
       if (!F) out.push('The line needs at least two rows of sliding down the ramp at different angles.');
-      else out.push(`The fitted line has slope ${f(F.b, 3)} m/s² and intercept ${f(F.a, 3)} m/s².`, S.blind ? 'The value of μk is hidden while Blind is on.' : `The fitted μk is ${f(-F.a / F.b, 3)}.`);
+      else out.push(S.blind ? 'The fitted slope and intercept are hidden while Blind is on.' : `The fitted line has slope ${f(F.b, 3)} m/s² and intercept ${f(F.a, 3)} m/s².`, S.blind ? 'The value of μk is hidden while Blind is on.' : `The fitted μk is ${f(-F.a / F.b, 3)}.`);
       return out.map((t) => ({ t, live: false }));
     }, { label: 'Describe the fit plot' });
   }

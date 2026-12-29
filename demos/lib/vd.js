@@ -1676,19 +1676,22 @@
     var host = (bar && (bar.closest('.pane') || bar.parentElement)) || document.querySelector('.stage .pane.main, #mainPane, .stage .pane, .stage');
     if (host && getComputedStyle(host).position === 'static') host = null;
     var place = function () {
+      var H0 = host.getBoundingClientRect(); dock.style.maxWidth = Math.max(0, H0.width - 16) + 'px';   /* a narrow phone: the dock stays inside the picture, */
+      if (ex.offsetTop > rec.offsetTop + 4 && !dock.classList.contains('vd-rd-short')) { rec.firstChild.nodeValue = 'Record'; ex.textContent = 'Export'; dock.classList.add('vd-rd-short'); }   /* on one row */
       var H = host.getBoundingClientRect(), w = dock.offsetWidth, h = dock.offsetHeight, m = 8;
       var y0 = bar && host.contains(bar) ? Math.max(m, bar.getBoundingClientRect().bottom - H.top + 6) : m, y1 = H.height - h - m;
-      var obs = [].filter.call(host.querySelectorAll('*'), function (e) {
+      var obs = [].filter.call((host.closest('.stage') || host).querySelectorAll('*'), function (e) {   /* the stage: a tray below can reach up into the picture */
         if (dock.contains(e) || e.contains(dock) || e.tagName === 'CANVAS' || !e.getClientRects().length) return false;
         var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.opacity === '0') return false;
         var r = e.getBoundingClientRect(); if (r.width * r.height > 0.4 * H.width * H.height || r.width < 12 || r.height < 10) return false;
-        return cs.position === 'absolute' || cs.position === 'fixed' || !!e.closest('.vd-panel, .stage-ctl, .viewbar, .seg');
+        return cs.position === 'absolute' || cs.position === 'fixed' || !!e.closest('.vd-panel, .stage-ctl, .viewbar, .seg') || e.matches('button, input, select, textarea, a[href]');   /* nor a control laid in the picture (Rotational Dynamics' mass tray) */
       }).map(function (e) { var r = e.getBoundingClientRect(); return [r.left - H.left, r.top - H.top, r.right - H.left, r.bottom - H.top]; });
       var spots = [];   /* the top middle, left and right, then a row lower (under a strip of tabs over the picture), then the bottom corners */
-      [y0, y0 + h + 6].forEach(function (y) { spots.push([(H.width - w) / 2, y], [m, y], [H.width - w - m, y]); });
+      var yb = obs.reduce(function (t, r) { return r[1] < H.height / 3 && r[3] > t ? r[3] : t; }, 0) + 6;   /* just under the tabs and cards along the top */
+      [y0, y0 + h + 6, yb].forEach(function (y) { spots.push([(H.width - w) / 2, y], [m, y], [H.width - w - m, y]); });
       spots.push([H.width - w - m, y1], [m, y1]);
       var free = spots.filter(function (p) { return !obs.some(function (r) { return p[0] < r[2] && p[0] + w > r[0] && p[1] < r[3] && p[1] + h > r[1]; }); });
-      var at = function (p) { dock.style.left = Math.round(p[0]) + 'px'; dock.style.top = Math.round(p[1]) + 'px'; };
+      var at = function (p) { dock.style.left = Math.round(Math.max(m, Math.min(p[0], H.width - w - m))) + 'px'; dock.style.top = Math.round(Math.max(m, p[1])) + 'px'; };
       /* a card outside the picture's box (beside it on the bench, as in Ball Launched from a Moving Cart) is not in obs: take
          the first spot where a tap on each button really reaches it (GPT audit UI-01, 2026-12-28) */
       for (var i = 0; i < free.length; i++) { at(free[i]); if (!covered()) return; }
