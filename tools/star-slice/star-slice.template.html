@@ -1655,7 +1655,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 
     // annotations go on their own layer so glow and particles stay underneath
     if (S.layers.glow) {
-      const shown = mo.shells.filter((s) => (rin(s.pi) + rout(s.pi)) / 2 <= Rp && rout(s.i1) >= 1.5);
+      const shown = [];
+      /* one label for two burning zones of the same kind close together (MESA can split one shell into two peaks; Steve saw
+         "H burning shell" twice, one above the other) */
+      for (const s of mo.shells.filter((s) => (rin(s.pi) + rout(s.pi)) / 2 <= Rp && rout(s.i1) >= 1.5)) {
+        const rm = (rin(s.pi) + rout(s.pi)) / 2;
+        if (!shown.some((q) => q.name === s.name && Math.abs((rin(q.pi) + rout(q.pi)) / 2 - rm) < 0.12 * Rp)) shown.push(s);
+      }
       // up to three labels keep their old spots; more are spread over the rest of the half disk
       shown.forEach((s, k) => labels.push({ r: (rin(s.pi) + rout(s.pi)) / 2, f: shown.length <= 3 ? 0.55 + 0.17 * k : 0.42 + (0.53 * k) / (shown.length - 1),
         text: s.name, color: chanOf(s).label }));
@@ -2273,7 +2279,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   const GROW_AT = 0.65, GROW_TAU = 0.7;
   /* Steve 2026-12-29: the view must zoom smoothly, never in jumps. Every view follows its target with a critically damped
      spring (time constant GROW_TAU): its zoom speed changes gradually, so it never starts or stops with a jolt. */
-  function follow(V, tgt, dt) {
+  function follow(V, tgt, dt, vmax) {
     if (V.v == null) V.v = 0;
     const h = Math.min(dt || 0, 0.1), d = tgt - V.lv, w = (1 + 3 * Math.min(1, Math.max(Math.abs(d) / 0.3, Math.abs(V.v || 0) / 0.4))) / GROW_TAU;   /* stiffer when far behind or moving fast (so it brakes without overshooting when a swelling stops) */
     if (!(h > 0)) return Math.abs(d) > 0.002;
@@ -2282,7 +2288,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (V.tl == null) { V.tl = tgt; V.tv = 0; }
     V.tv += ((tgt - V.tl) / h - V.tv) * (1 - Math.exp(-h / 0.15)); V.tl = tgt;
     const ff = d * V.tv > 0 ? 0.8 * V.tv : 0;   /* no feed forward once past the target, so it does not overshoot */
-    V.v += (w * w * d + 2 * w * (ff - V.v)) * h; V.lv += V.v * h;
+    V.v += (w * w * d + 2 * w * (ff - V.v)) * h; if (vmax) V.v = clamp(V.v, -vmax, vmax); V.lv += V.v * h;
     if (Math.abs(d) < 0.002 && Math.abs(V.v) < 0.003 && Math.abs(V.tv) < 0.003) { V.lv = tgt; V.v = 0; return false; }
     return true;
   }
@@ -2305,7 +2311,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (!growV || growV.D !== S.D || reduced || !(dt >= 0)) growV = { lv: home, tgt: home, D: S.D, dir: 0 };
     /* the view follows the star's size continuously, lagging a little, so a swelling star is seen to grow in the frame */
     growV.tgt = home;
-    const moving = follow(growV, home, dt); growV.dir = moving && Math.abs(growV.v) > 0.01 ? Math.sign(growV.v) : 0;
+    /* under the wide view (fading in over it, or open) the star view holds its frame, so it does not zoom about behind the
+       fading picture when the star shrinks to its core in one step (3.7 M☉) */
+    const moving = NEB.kind === 'sys' ? false : follow(growV, home, dt); growV.dir = moving && Math.abs(growV.v) > 0.01 ? Math.sign(growV.v) : 0;
     return moving;
   }
   // the note while the view eases, translated here (literal VDI18N.t calls, so the harvest finds them in the source)
@@ -3537,16 +3545,26 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return keep;
   }
   // ionization front and per shell emission measure density (n_e n_p) for a planetary nebula
+  /* gas far from the star thins into the gas between the stars: drawn fading beyond about 2 pc (ASSUMED, as the star view
+     does), so wind blown off over billions of years, now spread over tens of parsecs, is not drawn as a nebula */
+  const NEB_MERGE = 2 * PC_CM, mergeKeep = (r) => 1 / (1 + (r / NEB_MERGE) ** 4);
+  /* whether the gas glows is set by how many ionizing photons the star gives off each second: none below 10^41 per second
+     (a cool giant gives 10^29 to 10^36), full from 10^45 (a planetary nebula's hot core gives 10^46 to 10^47); a log scale
+     chosen for the picture. Where it glows, the glow is still brightened on its own scale like a telescope filter */
+  const glowOfQ = (q) => clamp((Math.log10(Math.max(q, 1)) - 41) / 4, 0, 1);
   function nebState(D, tau) {
     const sh = nebShells(D, tau);
+    if (!D.explode) for (const s of sh) {
+      let wsum = 0, ksum = 0; for (let k = 0; k < 8; k++) { const r = s.r0 + ((k + 0.5) / 8) * (s.r1 - s.r0), wt = r * r; wsum += wt; ksum += wt * mergeKeep(r); }
+      s.m *= wsum > 0 ? ksum / wsum : 1;
+    }
     for (const s of sh) {
       const V = (4 / 3) * Math.PI * (s.r1 ** 3 - s.r0 ** 3), rho = s.m / V, X = s.x.h1 ?? 0.7, Y = s.x.he4 ?? 0.28;
       s.np = (X * rho) / MH_G; s.ne = s.np + (Y * rho) / (4 * MH_G); s.rho = rho; s.V = V;
     }
     const st = D.explode ? null : starAt(D, nebT0(D) + tau);
-    let Q = st ? qIon(st.L, st.Teff) : 0, Rion = 0, Mion = 0;
+    let Q = st ? qIon(st.L, st.Teff) : 0, Rion = 0, Mion = 0, left = Q;
     if (st) {
-      let left = Q;
       for (const s of sh) {
         const rate = s.ne * s.np * ALPHA_B * s.V;   // recombinations per second if the whole shell were ionized
         if (rate <= left) { s.ion = 1; left -= rate; Rion = s.r1; Mion += s.m; continue; }
@@ -3555,7 +3573,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       }
       if (left > 0) Rion = Infinity;   // the photons run out of gas first: the whole nebula is ionized
     }
-    return { sh, st, Q, Rion, Mion };
+    return { sh, st, Q, Rion, Mion, glow: glowOfQ(Q) };
   }
   // projected brightness through a shell structure, at impact parameter b (cm): Σ w·(chord length inside each shell)
   function chord(s, b) {
@@ -3652,7 +3670,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
           if (m > 0) { const br = clamp(1 + Math.log10(m / ref) / 4, 0, 1) ** 1.5;   /* four decades of log stretch: the slow inner gas piles up at the center, so a linear stretch left the rest black */ const cr = ((1 - u) * P.col[0] + u * Q.col[0]) / m, cg = ((1 - u) * P.col[1] + u * Q.col[1]) / m, cb = ((1 - u) * P.col[2] + u * Q.col[2]) / m; R = cr * br; G = cg * br; B = cb * br; }
         } else {
           const I = (1 - u) * P.ion + u * Q.ion, O = (1 - u) * P.oiii + u * Q.oiii, Nn = (1 - u) * P.neu + u * Q.neu;
-          if (I > 0) { const br = stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
+          if (I > 0) { const br = (ns && ns.glow != null ? ns.glow : 1) * stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
           if (Nn > 0) { const n2 = Math.min(1, Math.sqrt(Nn / (ns.sh.reduce((a, s2) => Math.max(a, s2.rho), 0) * Rv * 0.2 || 1))) * 0.22; R += 120 * n2; G += 80 * n2; B += 55 * n2; }
         }
       }
@@ -3915,7 +3933,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     if (D.sysStart != null) return D.sysStart;
     if (sysKind(D) !== 'pn') return (D.sysStart = D.moments[D.N - 1].age);
     const ms = D.moments, i0 = D.ageMonoFrom, lost = ms[i0].M - ms[D.N - 1].M; let a = ms[D.N - 1].age;
-    for (let i = i0; i < D.N; i++) if (ms[i0].M - ms[i].M >= 0.02 * lost) { a = ms[Math.max(i0, i - 1)].age; break; }
+    /* the gas counted is the gas still near the star (nebState fades what has spread past about 2 pc), so the view widens
+       once the giant's wind has built a cloud around it, not for wind lost billions of years before */
+    for (let i = i0; i < D.N; i++) { const ns = nebState(D, ms[i].age - nebT0(D)); if (ns.sh.reduce((q, x) => q + x.m, 0) / MSUN_G >= 0.02 * lost) { a = ms[Math.max(i0, i - 1)].age; break; } }
     return (D.sysStart = a);
   }
   // the age the wide view shows: the nebula clock while it drives, else the moment on screen
@@ -3970,11 +3990,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const home = Math.log10(fit);
     /* the wide view opens framed as the star view was (the star at about two thirds of the view radius), then widens
        smoothly to the gas, so there is no cut from the star to the nebula */
-    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || reduced) { const fresh = !SYS.view || SYS.view.D !== D; SYS.view = { lv: fresh && S.playing && !reduced ? Math.min(home, Math.log10(Rs / GROW_AT)) : home, tgt: home, D, log: logOn }; }
+    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || reduced) { const fresh = !SYS.view || SYS.view.D !== D; SYS.view = { lv: fresh && !reduced ? Math.min(home, Math.log10(Rs / GROW_AT)) : home, tgt: home, D, log: logOn }; }
     /* while the gas only spreads (playing forward), the view only widens, so it never zooms back in and out */
     SYS.view.tgt = S.playing && SYS.view.tgt != null && SYS.view.age != null && tau >= SYS.view.age ? Math.max(SYS.view.tgt, home) : home; SYS.view.age = tau;
     let easing = false;
-    if (follow(SYS.view, SYS.view.tgt, dt)) easing = true;
+    /* half a decade a second, or the whole way in about four seconds when it is far, so the pull back from the star to its
+       gas can be followed (it took under a second) */
+    if (follow(SYS.view, SYS.view.tgt, dt, Math.max(0.5, Math.abs(SYS.view.tgt - SYS.view.lv) / 4))) easing = true;
     const Rv = 10 ** SYS.view.lv, cx = w / 2, cy = h / 2, Rpx = Math.min(w, h) * 0.46;
     // screen radius of a true radius (cm): linear, or log10(1 + r/r0) so the star, the planets and the nebula share a view
     const r0 = Math.max(Rs * 0.6, 0.15 * AU_CM), L0 = Math.log10(1 + Rv / r0);
@@ -3994,7 +4016,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       if (f < N - 1) {
         const k = Math.floor(f), u = f - k, P = prof[k], Q = prof[k + 1];
         const I = (1 - u) * P.ion + u * Q.ion, O = (1 - u) * P.oiii + u * Q.oiii, Nn = (1 - u) * P.neu + u * Q.neu;
-        if (I > 0) { const br = stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
+        if (I > 0) { const br = (ns && ns.glow != null ? ns.glow : 1) * stretch(I / ref), fo = O / I; R = br * (255 * (1 - fo) + 70 * fo); G = br * (70 * (1 - fo) + 225 * fo); B = br * (60 * (1 - fo) + 200 * fo); }
         /* cool gas and dust: drawn by its column, scaled to this frame's densest line of sight, so it can be seen */
         if (Nn > 0) { const n2 = Math.sqrt(Nn / nMax) * 0.55; R += 200 * n2; G += 120 * n2; B += 70 * n2; }
       }
@@ -4057,17 +4079,21 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       const col = bbColor(st.Teff).map((v) => Math.round(255 * v)), rr = Math.max(2.2 * p, rho(Rs));
       const g = c.createRadialGradient(cx, cy, rr * 0.6, cx, cy, rr + 8 * p); g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0.9)`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
       c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rr + 8 * p, 0, 7); c.fill();
-      c.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
+      /* limb darkened as the 3D star is (dimmer toward the edge), so the star the view opens on looks like the one before */
+      const ld = c.createRadialGradient(cx, cy, 0, cx, cy, rr); ld.addColorStop(0, `rgb(${col[0]},${col[1]},${col[2]})`); ld.addColorStop(0.7, `rgb(${Math.round(col[0] * 0.9)},${Math.round(col[1] * 0.85)},${Math.round(col[2] * 0.8)})`); ld.addColorStop(1, `rgb(${Math.round(col[0] * 0.6)},${Math.round(col[1] * 0.5)},${Math.round(col[2] * 0.42)})`);
+      c.fillStyle = ld; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill();
     }
     // notes
     const lost = D.moments[D.ageMonoFrom].M - st.M, inst = gasOf(D).some((g) => g.inst);
     const lines = [[tau < 0 ? 'The star loses its outer layers' : `Planetary nebula ${fmtDur(tau)} after the giant stage`, T.ink, 700],
       [`Star: R ${fmtRsun(st.R)} · T_eff ${grp(st.Teff)} K · ${sci(st.M, 3)} M☉ left · gas lost so far ${sci(lost, 3)} M☉`, T.muted],
       [SYS.held ? 'Clock stopped' : SYS.drive ? `Clock after the giant stage: time since then ×${+(10 ** (0.25 * S.speed)).toPrecision(2)} each second` : 'Clock: the saved moments of the MESA run', T.pos],
-      [ns.Mion >= 0.98 * totM && totM > 0 ? 'All the gas glows (red: hydrogen; green blue: oxygen), lit by the hot star\'s ultraviolet light'
+      [ns.glow < 0.02 ? `Cool gas and dust: the star, at ${grp(Math.round(st.Teff / 100) * 100)} K, gives off almost no ultraviolet light, so nothing makes the gas glow; dark in visible light, brightened here so you can see it`
+        : ns.glow < 0.6 ? 'The gas begins to glow (red: hydrogen) as the star\'s exposed core heats up and its ultraviolet light grows'
+        : ns.Mion >= 0.98 * totM && totM > 0 ? 'All the gas glows (red: hydrogen; green blue: oxygen), lit by the hot star\'s ultraviolet light'
         : ns.Mion > 1e-3 * totM ? `Glowing gas (red), lit by the star's ultraviolet light: ${sci(100 * ns.Mion / totM, 2)}% of the gas so far; the rest is cool gas and dust (brown, brightened so you can see it)`
         : 'Cool gas and dust: dark in visible light, brightened here so you can see it', T.muted]];
-    { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape; the mottled texture is illustrative.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
+    { const el = $('sysNote'), txt = `Assumed: the gas leaves at ${V_WIND} km/s and coasts; after the giant stage the hot star's fast wind sweeps the inner gas into a rim moving at ${NEB_VRIM / 1e5} km/s; a round shape; the mottled texture is illustrative; gas farther than about 2 pc fades as it mixes into the gas between the stars. The glow fades in with the star's ionizing (ultraviolet) photons each second: none below 10⁴¹ (a cool giant gives far fewer), full from 10⁴⁵ (a hot exposed core gives 10⁴⁶ to 10⁴⁷), on a log scale chosen for the picture.` + (inst ? ' This run removed the last of the envelope in one step (its setup), so that gas all leaves at one age.' : '') + (sun ? ' Planets: the Sun\'s eight, at their present distances.' : ' Planets: an example, at the distances of the Sun\'s planets.') + ' Their orbits widen as the star loses mass (a × M stays the same), and a planet is swallowed when the star reaches its orbit. Tides, left out here, can pull close planets in sooner, so whether Earth survives is not certain. With Log distance on, distance from the center is on a log scale so the star, the planets and the nebula fit in one view.';
       const t2 = (B3 && n3Extra ? n3Extra + ' ' : '') + txt; if (el.dataset.t !== t2) { el.dataset.t = t2; el.textContent = t2; } el.hidden = false; }
     if (B3) n3Place(lines, n3Lines(D, 'pn', tau, T), w, p);
     if (tau >= SYS_END * 0.999) lines.push([`The clock stops here, a million years on: the gas has spread about ${fmtLy(NEB_V * SYS_END * YR_S)} from the star and is mixing into the gas between the stars. Play starts the star's life again; uncheck Nebula forms to follow the white dwarf.`, T.pos]);
@@ -4168,8 +4194,8 @@ void main(){
   // glowing (ionized) part, the doubly ionized oxygen rim and the cool gas; for a remnant, the swept up gas
   function n3Radial(D, kind, tau, unrho, Rpx) {
     const N = 256, el = SNR_COL.map(() => new Float64Array(N)), ion = new Float64Array(N), oiii = new Float64Array(N), neu = new Float64Array(N), ism = new Float64Array(N);
-    let sh = [], Rion = Infinity, hot = false, ismS = null, ionM = 0, allM = 0;
-    if (kind === 'pn') { const ns = nebState(D, tau); sh = ns.sh; Rion = isFinite(ns.Rion) ? ns.Rion : Infinity; hot = !!(ns.st && ns.st.Teff > 40000); }
+    let sh = [], Rion = Infinity, hot = false, ismS = null, ionM = 0, allM = 0, glow = 1;
+    if (kind === 'pn') { const ns = nebState(D, tau); sh = ns.sh; glow = ns.glow; Rion = isFinite(ns.Rion) ? ns.Rion : Infinity; hot = !!(ns.st && ns.st.Teff > 40000); }
     else if (kind === 'birth') { const B = birthAt(D, BIRTH.t), out = { el, ion, oiii, neu, ism, N, cold: new Float64Array(N), warm: new Float64Array(N) };
       for (let k = 0; k < N; k++) { const r = unrho(((k + 0.5) / N) * 1.5 * Rpx), rh = birthRho(B, r); out.cold[k] = rh * r * r;   /* mass per unit radius, so the whole core shows (flat for Shu's sphere) */ out.warm[k] = rh / (1 + (r / B.r100) ** 2); }
       return out; }
@@ -4184,12 +4210,13 @@ void main(){
         if (kind === 'pn') { if (r <= Rion) { ion[k] += rho * rho; ionM += rho * r * r; if (hot && s.rim) oiii[k] += rho * rho; } else neu[k] += rho; allM += rho * r * r; }
       }
     }
-    return { el, ion, oiii, neu, ism, N, ionShare: allM > 0 ? ionM / allM : 0 };
+    return { el, ion, oiii, neu, ism, N, ionShare: allM > 0 ? ionM / allM : 0, glow };
   }
   /* channel weights change smoothly in time (time constant 0.6 s), so the cloud's colors never jump between frames */
   const N3W = { w: [null, null, null], t: 0, tn: 0, m: {} };
   function n3Ease(j, target) {
-    const now = performance.now(), dt = N3W.t ? Math.min(0.2, (now - N3W.t) / 1000) : 1; if (j === 0) N3W.t = now;
+    /* each slot keeps its own time (one shared time, set by slot 0, left slots 1 and 2 with no time step, so they never moved) */
+    N3W.ts = N3W.ts || []; const now = performance.now(), dt = N3W.ts[j] ? Math.min(0.2, (now - N3W.ts[j]) / 1000) : 1; N3W.ts[j] = now;
     /* two easings in a row (0.35 s each), so the glow starts to change gently instead of with its biggest step in the
        first frame (the gas lighting up as the white dwarf gets hot read as a flash) */
     N3W.v = N3W.v || [];
@@ -4233,7 +4260,7 @@ void main(){
          and the cool gas and dust in amber, as an infrared picture shows it */
       /* a trace of glowing gas fades in with its share of the gas (full once it is a tenth), so a flicker of ionization
          in a cool giant's wind does not flash the whole cloud red */
-      const gI = n3Ease(0, clamp(R.ionShare * 10, 0, 1)), gO = n3Ease(1, n3Max(R.oiii) > 1e-300 ? 1 : 0);
+      const gI = n3Ease(0, clamp(R.ionShare * 10, 0, 1) * R.glow),   /* and with the star's ionizing photons (glowOfQ) */ gO = n3Ease(1, n3Max(R.oiii) > 1e-300 ? R.glow : 0);
       /* the glowing gas can come and go between saved moments in a cool giant's wind: it fades in and out over about a
          second (the last glow it had is kept while it fades) instead of switching in one frame */
       const ionOn = n3Max(R.ion) > 1e-300, gP = n3Ease(2, ionOn ? 1 : 0);
@@ -4879,7 +4906,7 @@ void main(){
       return false;
     }
     if (NEB.kind !== 'sys') {
-      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false; SYS.fadeIn = S.playing && !reduced ? 0 : 1; wrap.style.opacity = SYS.fadeIn < 1 ? '0' : '';   /* not one frame at full strength before the fade starts */
+      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false; SYS.fadeIn = !reduced ? 0 : 1;   /* a step or the slider opens it the same way */ wrap.style.opacity = SYS.fadeIn < 1 ? '0' : '';   /* not one frame at full strength before the fade starts */
       $('nebTitle').textContent = sysKind(S.D) === 'sn' ? 'Remnant and its gas' : 'Star and its gas'; $('nebT').hidden = $('nebPlay').hidden = true; $('nebAge').hidden = false;
       $('nebPulsar').hidden = true; $('nebLogLbl').hidden = false;
     }
