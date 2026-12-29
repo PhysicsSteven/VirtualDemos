@@ -486,6 +486,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.stroke();
     }
     ctx.restore();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: each curve carries its method's name, so color only helps): at its latest stretch, pushed apart where two meet */
+    { const tags = [];
+      for (const m of shown()) { const hs = R[m].hist; let last = null; for (let i = hs.length - 1; i >= 0; i--) { const v = log ? Math.abs(hs[i][key]) : hs[i][key]; if (isFinite(v) && (!log || v > 0)) { last = hs[i]; break; } }
+        if (!last || !(last.t > 0.02 * tEnd)) continue; let top = -Infinity; for (let i = hs.length - 1; i >= 0 && hs[i].t >= last.t - 0.06 * tEnd; i--) { const v = log ? Math.abs(hs[i][key]) : hs[i][key]; if (isFinite(v) && (!log || v > 0)) top = Math.max(top, v); }
+        tags.push({ m, x: Math.max(A.x0 + 40 * p, Math.min(A.x0 + A.w - 3 * p, A.X(last.t))), y: Math.max(A.y0 + 12 * p, Math.min(A.y0 + A.h - 28 * p, A.Y(top) - 4 * p)) }); }
+      tags.sort((a, b) => a.y - b.y); for (let i = 1; i < tags.length; i++) tags[i].y = Math.max(tags[i].y, tags[i - 1].y + 13 * p);
+      ctx.font = `700 ${10 * p}px ${T.ui}`; for (const g of tags) { const w = ctx.measureText(NAME[g.m]).width; ctx.fillStyle = T.canvas; ctx.globalAlpha = 0.82; ctx.fillRect(g.x - w - 3 * p, g.y - 10 * p, w + 6 * p, 12 * p); ctx.globalAlpha = 1; ctx.fillStyle = T[g.m]; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillText(NAME[g.m], g.x, g.y); } }
     if (log && key === 'dE' && SYS.name !== 'orbit') {
       const note = window.VDI18N ? VDI18N.t('symplectic Euler and Verlet: |ΔE| dips to zero twice a period') : 'symplectic Euler and Verlet: |ΔE| dips to zero twice a period';
       ctx.font = `${9.5 * p}px ${T.ui}`; const cut = note.indexOf(': ');
