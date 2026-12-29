@@ -1,10 +1,10 @@
 'use strict';
-// Rotation Curves: modified Bessel functions against mpmath, the exponential disk (Freeman 1970) peak at 2.15 R_d and its
+// Rotation Curves (the Rotation curves and dark matter part of milky-way.html since 2026-12-29): modified Bessel functions against mpmath, the exponential disk (Freeman 1970) peak at 2.15 R_d and its
 // Keplerian tail, enclosed masses against the densities (dM/dr = 4πr²ρ), the halo limits, the NFW peak at 2.163 r_s,
 // unit conversions, the terminal velocity method, and the planets (Kepler's third law).
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('rotation-curves', 'G,MYR,G_AU,besselI,besselK,diskF,vDisk2,mDisk,vHern2,mHern,mIso,mNfw,vIso2,vNfw2,rhoIso,rhoNfw,rhoHern,DISK_YPK,NFW_XPK,vTotal,mDyn,periodMyr,vKepler,isoAsym,dopplerNm,terminalV,vPlanet,periodYr,PLANETS');
+const c = core('milky-way@curves', 'G,MYR,G_AU,besselI,besselK,diskF,vDisk2,mDisk,vHern2,mHern,mIso,mNfw,vIso2,vNfw2,rhoIso,rhoNfw,rhoHern,DISK_YPK,NFW_XPK,vTotal,mDyn,periodMyr,vKepler,isoAsym,dopplerNm,terminalV,vPlanet,periodYr,PLANETS');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-300), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }

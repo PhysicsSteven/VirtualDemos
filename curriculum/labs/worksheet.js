@@ -591,7 +591,7 @@
     /* Reading | μ | L1 from m₂ (a) | L2 from m₂ (a) | L2 growth time ×e (P) | L4 | L4 libration period (P) | t (P) | C | Perihelion | Aphelion (a) | Period (P) | Tisserand T | (μ/3)^(1/3) | μ^(−1/2) */
     'lagrange-points': { demo: 'Lagrange Points', cols: ['row', 'mu', 'L1_a', 'L2_a', 'L2_efold_P', (r) => (r.L4 === 'stable' ? 'stable' : r.L4 ? `unstable, grows ×e in ${r.L4_efold_P} P` : ''), 'L4_lib_P', 't_P', 'C', 'peri_a', 'apo_a', 'T_P', 'tiss', null, null] },
     /* Reading | Setup | r (kpc, or AU) | v (km/s) | Visible alone (km/s) | M(<r) = v²r/G (M☉) | Visible mass inside r (M☉) | Dark matter share of v² (%) | Period (Myr, or yr) | Line | Shift of the edge | Speed from the shift (km/s) | 1/r | v² */
-    'rotation-curves': { demo: 'Galaxy Rotation Curves', cols: ['row', 'setup', 'r', 'v_km_s', 'v_vis', 'M_dyn', 'M_vis', 'dm_pct', 'period', 'line', 'shift', 'v_shift', null, null] },
+    'rotation-curves': { demo: 'The Milky Way and Galaxy Rotation Curves (Rotation curves and dark matter)', cols: ['row', 'setup', 'r', 'v_km_s', 'v_vis', 'M_dyn', 'M_vis', 'dm_pct', 'period', 'line', 'shift', 'v_shift', null, null] },
   });
   /* Black Holes and Lensing demo (2026-10-24), split 2026-11-16: Gravitational Lensing (black-holes) and Near a Black Hole (black-holes-near) */
   ASTRO.push('black-holes', 'black-holes-near'); ENABLED.push('black-holes', 'black-holes-near');
@@ -730,13 +730,13 @@
     /* Reading | T | Class | Peak wavelength | Ca II | Ca III | Hydrogen on level 2 | 1/T (typed) */
     'stellar-temperature': { demo: 'Spectral Classes', cols: ['row', 'T_K', 'class', 'peak_nm', 'CaII_pct', 'CaIII_pct', 'H_level2_per_billion', null] },
   });
-  /* Group C GenEd astronomy worksheets (2026-11-17): The Milky Way and Spiral Arms, Galaxy Collisions (no graph, so not in ASTRO),
+  /* Group C GenEd astronomy worksheets (2026-11-17): The Milky Way and Spiral Arms (since 2026-12-29 the first part of The Milky Way and Galaxy Rotation Curves), Galaxy Collisions (no graph, so not in ASTRO),
      Active Galaxies and Quasars, Galaxy Clusters and Dark Matter. The other tables are typed from the readouts, except the jet table. */
   ASTRO.push('galaxy-center', 'quasar-engine', 'cluster-dark-matter');
   ENABLED.push('galaxy-center', 'galaxy-tides', 'quasar-engine', 'cluster-dark-matter');
   Object.assign(FROM_DEMO, {
     /* Reading | r (ly) | v | One lap t (million yr) | a (AU) | P (yr) | M inside the orbit | Ghost speed */
-    'galaxy-center': { demo: 'The Milky Way and Spiral Arms', cols: ['row', 'r_ly', 'v_km_s', 'lap_Myr', 'a_AU', 'P_yr', 'M_Msun', 'ghost_km_s'] },
+    'galaxy-center': { demo: 'The Milky Way and Galaxy Rotation Curves (Our galaxy)', cols: ['row', 'r_ly', 'v_km_s', 'lap_Myr', 'a_AU', 'P_yr', 'M_Msun', 'ghost_km_s'] },
     /* Reading | Setup | Blue mass (× gold) | Closest approach set | Time at the end | Closest approach | When | Near ÷ far pull | Gold in tails | Blue in tails | Blue nearer the gold center */
     'galaxy-tides': { demo: 'Galaxy Collisions', cols: ['row', 'setup', 'mass_ratio', 'q_kpc', 't_Myr', 'closest_kpc', 'closest_t_Myr', 'pull_closest', 'gold_tail_pct', 'blue_tail_pct', 'blue_stolen'] },
     /* Table 1: Reading | M | ṁ | η | L (W) | L (L☉) | L_Edd | L ÷ L_Edd; jet readings go to Table 3:

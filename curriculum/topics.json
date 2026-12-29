@@ -391,7 +391,6 @@
      "title": "Galaxies and cosmology",
      "blurb": "The Milky Way, colliding and active galaxies, dark matter, the distance ladder and the early universe.",
      "demos": [
-      "rotation-curves",
       "milky-way",
       "galaxy-collisions",
       "active-galaxies",

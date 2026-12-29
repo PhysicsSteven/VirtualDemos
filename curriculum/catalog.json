@@ -261,17 +261,6 @@
      ]
     },
     {
-     "demo": "rotation-curves",
-     "title": "Galaxy Rotation Curves",
-     "desc": "Stars far from a galaxy's center orbit as fast as those near it, though the visible matter says they should slow down. Build the curve from a bulge, disk, gas and a dark matter halo, measure it with Doppler shifts, and compare the Milky Way and NGC 3198.",
-     "tags": [
-      "rotation curves",
-      "dark matter",
-      "Doppler shift",
-      "Kepler's laws"
-     ]
-    },
-    {
      "demo": "between-the-stars",
      "title": "Between the Stars",
      "desc": "Look through a lane of dust and watch a star dim and redden, and see how far off its distance comes out if you ignore the dust. Light a cloud with a hot star or a cooler one and watch it glow red or blue, or stay dark. Then count the rare spin flips of hydrogen atoms that make the 21 cm radio line and read a cloud's speed from its Doppler shift.",
@@ -363,14 +352,18 @@
     },
     {
      "demo": "milky-way",
-     "title": "The Milky Way and Spiral Arms",
-     "desc": "Measure 141 real globular clusters, as Shapley did, and find that the Sun is far from the center of the Galaxy, and see how dust once fooled him. Sort the clusters into old metal poor and young metal rich populations, ride the Sun around the Galaxy for a galactic year and weigh the Galaxy from its orbit, then watch spiral arms wind up or move like a traffic jam.",
+     "title": "The Milky Way and Galaxy Rotation Curves",
+     "desc": "Measure 141 real globular clusters, as Shapley did, and find that the Sun is far from the center of the Galaxy, and see how dust once fooled him. Sort the clusters into old metal poor and young metal rich populations, ride the Sun around the Galaxy for a galactic year, and watch spiral arms wind up or move like a traffic jam. Then weigh a galaxy from its rotation curve: build it from a bulge, disk, gas and a dark matter halo, measure it with Doppler shifts, and compare the Milky Way and NGC 3198.",
      "tags": [
       "Milky Way",
       "globular clusters",
       "stellar populations",
       "galactic year",
-      "density waves"
+      "density waves",
+      "rotation curves",
+      "dark matter",
+      "Doppler shift",
+      "Kepler's laws"
      ]
     },
     {
