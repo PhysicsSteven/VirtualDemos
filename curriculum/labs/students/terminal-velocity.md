@@ -100,8 +100,6 @@ Open the **Lab** fold and tick **Blind: hide predictions and answers** before yo
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
-| | | | | | | |
-| | | | | | | |
 
 ## Analysis
 

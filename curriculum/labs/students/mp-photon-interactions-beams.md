@@ -70,10 +70,6 @@ The buildup $$B$$ is the broad beam $$K/K_0$$ divided by $$e^{-\mu t}$$ with the
 | | | | | | | | | | | |
 | | | | | | | | | | | |
 | | | | | | | | | | | |
-| | | | | | | | | | | |
-| | | | | | | | | | | |
-| | | | | | | | | | | |
-| | | | | | | | | | | |
 
 ## Analysis
 

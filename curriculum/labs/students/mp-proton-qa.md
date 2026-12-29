@@ -106,7 +106,6 @@ No hazards in the virtual lab. In a real treatment room, nobody stays in the roo
 |---|---|---|---|---|
 | | | | | |
 | | | | | |
-| | | | | |
 
 ### Range against energy
 

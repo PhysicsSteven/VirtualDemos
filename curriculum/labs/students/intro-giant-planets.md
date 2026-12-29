@@ -84,13 +84,11 @@ No hazards in the virtual lab.
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
-| | | | | | | |
 
 ### Io
 
 | Reading | Eccentricity $$e$$ | Tidal heating (W) | Heat per square meter (W/m²) |
 |---|---|---|---|
-| | | | |
 | | | | |
 | | | | |
 | | | | |

@@ -113,8 +113,6 @@ Note what each trial is (a velocity, a sum) and give the unit of the result.
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
-| | | | | | | |
-| | | | | | | |
 
 ## Analysis
 

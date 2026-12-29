@@ -86,8 +86,6 @@ The orbit rows fill this table: $$v$$, $$B$$, $$r$$, Turns, Elapsed time and $$T
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
-| | | | | | | |
-| | | | | | | |
 
 ## Analysis
 

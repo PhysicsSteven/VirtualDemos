@@ -88,9 +88,6 @@ Copy this table for each scan. Record real meter ranges/resolutions and diameter
 | | | | | | | | | | |
 | | | | | | | | | | |
 | | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
 
 ## Analysis
 
