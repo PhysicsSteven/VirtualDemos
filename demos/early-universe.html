@@ -2092,7 +2092,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const b of document.querySelectorAll('#partSeg button')) b.setAttribute('aria-pressed', String(b.dataset.part === p));
     for (const el of document.querySelectorAll('[data-scene]')) el.hidden = el.dataset.scene !== p;
     $('partLine').textContent = PARTS[p].line; units();
-    if (p === 'fate') window.__fate.setRun(false); else window.__eu.setRun(false);   /* each part opens paused, as its page did */
+    if (p === 'fate') window.__eu.setRun(false); else window.__fate.setRun(false);   /* the part left behind stops, and waits paused */
     if (!(window.vdRows && window.vdRows().length)) window.dispatchEvent(new Event('load'));   /* the readings table takes this part's columns */
     requestAnimationFrame(() => { window.__eu.redraw(); window.__fate.resize(); window.dispatchEvent(new Event('resize')); });   /* the part just shown lays out, and the Record dock finds its place */
   }
