@@ -2596,10 +2596,10 @@
     }
    ]
   },
-  "star-birth": {
+  "star-slice": {
    "q": "Does heating a cloud of gas help it collapse into a star?",
    "q_es": "¿Calentar una nube de gas la ayuda a colapsarse en una estrella?",
-   "setup": "set=sT~1000!sN~571!sM~286!labBlind~0!g%3Apresets~hot",
+   "setup": "scene=birth&set=sb-sT~1000!sb-sN~571!sb-sM~286!sb-labBlind~0!g%3Asb-presets~hot",
    "do": "The cold core from the start, warmed a thousand times, to 10,000 K, with the same mass and density. Guess whether it falls in faster, then read <b>Who wins?</b> and <b>Jeans mass M_J</b> and press <b>Play</b>. Then pick <b>A cold dense core: 10 K</b> and press <b>Play</b> again.",
    "do_es": "El núcleo frío del inicio, calentado mil veces, a 10,000 K, con la misma masa y densidad. Adivina si cae más rápido, luego lee <b>¿Quién gana?</b> y <b>Masa de Jeans M_J</b> y presiona <b>Iniciar</b>. Después elige <b>Un núcleo frío y denso: 10 K</b> y presiona <b>Iniciar</b> otra vez.",
    "see": "At 10,000 K the gas pushes back 1,000 times harder, the least mass gravity can pull together (the Jeans mass) jumps to 173,000 M☉, and pressure wins: the cloud spreads out. At 10 K the Jeans mass is only 5.46 M☉, the 10 M☉ core holds 1.83 of them, and gravity wins: it collapses. Stars form in the coldest clouds, not the hottest.",

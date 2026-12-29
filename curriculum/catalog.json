@@ -252,8 +252,11 @@
     {
      "demo": "star-slice",
      "title": "Star Slice",
-     "desc": "Cut a real MESA star model in half and zoom from the envelope to the core: composition, convection zones, burning shells, and a white dwarf crystallizing from the center out.",
+     "desc": "Follow a star from the cloud it forms in to the gas it gives back. Squeeze a cold cloud past its Jeans mass, shrink a protostar until its core is hot enough to fuse hydrogen (or find it too light and left a brown dwarf), then cut real MESA star models in half and watch them live and die.",
      "tags": [
+      "Jeans mass",
+      "protostar",
+      "brown dwarf",
       "stellar interiors",
       "convection",
       "shell burning",
@@ -281,17 +284,6 @@
       "reddening",
       "emission nebula",
       "21 cm line"
-     ]
-    },
-    {
-     "demo": "star-birth",
-     "title": "Star Birth",
-     "desc": "Squeeze a cold cloud past its Jeans mass and watch it fall in and break into pieces. Spin a collapsing core up into a disk with jets, then shrink a protostar until its core is hot enough to fuse hydrogen, or find it too light, below 0.08 solar masses, and left a brown dwarf.",
-     "tags": [
-      "Jeans mass",
-      "protostar",
-      "protoplanetary disk",
-      "brown dwarf"
      ]
     },
     {

@@ -3,20 +3,23 @@ Student laboratory · Astronomy
 
 Textbook: OpenStax *Astronomy 2e*, §21.1 (star formation). Access for free at https://openstax.org/details/books/astronomy-2e. The physics behind it: OpenStax *University Physics*, Vol. 2, §2.1 (the ideal gas law, $$P = nkT$$), Vol. 1, §13.5 (Kepler's laws) and §11.3 (conservation of angular momentum). Access for free at https://openstax.org/details/books/university-physics-volume-1 and https://openstax.org/details/books/university-physics-volume-2.
 
-[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/star-birth.html?ws=star-formation)
+[Open the virtual apparatus](https://physicssteven.github.io/VirtualDemos/demos/star-slice.html?scene=birth&ws=star-formation) (Star Slice, its "Before it shines" view, for Parts 1 and 3)
+
+[Open the second apparatus](https://physicssteven.github.io/VirtualDemos/demos/solar-system-formation.html?ws=star-formation) (Building a Solar System, its "1 Collapse" stage, for Part 2)
 
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** Cold and dense, with "A cold dense core: 10 K"; "The same core at 10,000 K"; "A giant molecular cloud"; "Warm thin gas between clouds". Protostar and disk, with "A core turning once in 5 million years"; "Once a million years, to 100 AU". Ignition, with "A star like the Sun"; "A red dwarf, 0.1 M☉"; "Right at the limit"; "A brown dwarf, 50 Jupiters"; "Jupiter".
+**Setups in Star Slice, "Before it shines":** Cold and dense, with "A cold dense core: 10 K"; "The same core at 10,000 K"; "A giant molecular cloud"; "Warm thin gas between clouds". Ignition, with "A star like the Sun"; "A red dwarf, 0.1 M☉"; "Right at the limit"; "A brown dwarf, 50 Jupiters"; "Jupiter". **In Building a Solar System:** "Our solar nebula" in the 1 Collapse stage.
 
-**Using the demo.**
+**Using the demos.**
 
-- The three buttons above the picture switch modes: **Cold and dense** (a cloud fighting its own pressure), **Protostar and disk** (a spinning core shrinking to the size of the Sun) and **Ignition** (a protostar shrinking until its core is hot enough for fusion, or not).
+- In Star Slice, **Before it shines** (at the top of the sidebar) holds this lab. The two buttons above its picture switch modes: **Cold and dense** (a cloud fighting its own pressure) and **Ignition** (a protostar shrinking until its core is hot enough for fusion, or not). **Its life and death** follows the star after that.
+- In Building a Solar System, the **1 Collapse** stage lets a slowly spinning cloud fall in. An orange ring marks the **tracked parcel**, which starts at the cloud's edge on its equator.
 - **Play** runs the stage; the time scale is written at the bottom of the picture. The sliders set the cloud or the star. Click a slider's readout (the number beside its name) to type an exact value.
 - The readouts list what the demo works out. **Blind** (in the Lab section) hides the answers, so you can work them out first.
-- **Record reading** stores the setup and the readouts of the mode you are in. **Export to worksheet** sends the readings to the table for that mode below; **Clear** starts a new series.
-- The model: the cloud is a uniform ball of cold molecular gas whose size follows the virial theorem, so it stands still exactly at the Jeans mass. The spinning core keeps its spin as it shrinks. The protostar is a simple model star whose core is held up by its hot gas and by its electrons; it gives a lightest star of 0.078 $$M_\odot$$, where detailed models give 0.075. The fragments, jets and cocoon are drawn schematically.
+- **Record reading** stores the setup and the readouts of the mode you are in. **Export to worksheet** sends the readings to the table for that mode below; **Clear** starts a new series. In Building a Solar System, one Record reading stores the tracked parcel at six moments of its fall.
+- The model: the cloud is a uniform ball of cold molecular gas whose size follows the virial theorem, so it stands still exactly at the Jeans mass. In Building a Solar System each parcel of gas falls freely toward the young Sun and keeps its spin. The protostar is a simple model star whose core is held up by its hot gas and by its electrons; it gives a lightest star of 0.078 $$M_\odot$$, where detailed models give 0.075. The fragments are drawn schematically.
 
 </details>
 
@@ -42,7 +45,7 @@ Doubling the temperature makes the Jeans mass $$2^{3/2} = 2.83$$ times bigger. T
 
 $$P_\text{spin} = P_0\left(\frac{D}{D_0}\right)^2.$$
 
-Gas spinning fast enough is held up in orbit, like a planet. Kepler's third law gives the time for one orbit at a distance $$r$$ from a star of mass $$M$$: $$P^2 = r^3/M$$, with $$P$$ in years, $$r$$ in AU and $$M$$ in solar masses. Where the spin period would be shorter than the orbit period, the gas cannot fall any farther; it settles into a **disk** around the young star. The disk is where planets form.
+Gas spinning fast enough is held up in orbit, like a planet. Kepler's third law gives the time for one orbit at a distance $$r$$ from a star of mass $$M$$: $$P^2 = r^3/M$$, with $$P$$ in years, $$r$$ in AU and $$M$$ in solar masses. The spin period shrinks faster than the orbit period as the gas falls in. Where the two become equal, the gas's spin holds it in orbit and it cannot fall any farther; it settles into a **disk** around the young star. The disk is where planets form.
 
 **Ignition.** A shrinking protostar heats up inside, the way any gas heats when squeezed. Hydrogen fusion needs very hot protons: about 10 million K in a star like the Sun, and about 3 million K in the lightest stars, which are far denser (the demo uses 3 million K). If the star is heavy enough, its core reaches that temperature, fusion turns on and it becomes a star. If not, its electrons refuse to be squeezed any further before the core is hot enough. It stops shrinking, never fuses hydrogen steadily, and cools forever: a **brown dwarf**. The dividing line is about $$0.08\ M_\odot$$. Jupiter has $$1/1{,}048$$ of the Sun's mass.
 
@@ -59,13 +62,13 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**Part 1. Cold and dense.** The demo opens in **Cold and dense** with **"A cold dense core: 10 K"** chosen. Press **Record reading**. Now set the temperature: click the readout beside **Temperature T** and type 20, then press **Record reading**. Do the same for 40, 80 and 160 K. Each new temperature restarts the cloud; the density stays at 10,000 particles per cm³. That makes five readings. Press **Export to worksheet**: they go into Table 1.
+**Part 1. Cold and dense.** Star Slice opens in its **Before it shines** view, in **Cold and dense**, with **"A cold dense core: 10 K"** chosen. Press **Record reading**. Now set the temperature: click the readout beside **Temperature T** and type 20, then press **Record reading**. Do the same for 40, 80 and 160 K. Each new temperature restarts the cloud; the density stays at 10,000 particles per cm³. That makes five readings. Press **Export to worksheet**: they go into Table 1.
 
 Now watch two cores. Press **"A cold dense core: 10 K"**, then **Play**, and watch the cloud and the graph of its radius below it until it stops. Then press the setup **"The same core at 10,000 K"**: the same density and mass, a thousand times warmer. Write down its readouts **Pressure P = nkT**, **Jeans mass M_J**, **Cloud mass M/M_J** and **Who wins?**, then press **Play**. Write a sentence on what each cloud does.
 
-**Part 2. Spin.** Press **Clear**. Switch to **Protostar and disk** and press the setup **"A core turning once in 5 million years"**: a core 10,000 AU across, of 1 $$M_\odot$$. The slider **Collapse so far** says how far it has shrunk toward the size of the Sun. Click its readout and type 0, then press **Record reading**. Do the same at 20, 30, 40, 50 and 60%. That makes six readings. Press **Export to worksheet**: they go into Table 2. Then press **Play** and watch the gas settle into a disk with two jets. Write down the readout **Disk edge, where spin holds the gas in orbit**.
+**Part 2. Spin.** Open the second apparatus, Building a Solar System. Press the setup **"Our solar nebula"**: it opens the **1 Collapse** stage and starts to play, so press **Pause**. Click the readout beside **Cloud turns once every** and type 5: now the cloud core is 5,000 AU in radius, so 10,000 AU across, and turns once every 5 million years around a young Sun of 1 $$M_\odot$$. Press **To the end**, then **Record reading**: the demo records the tracked parcel at six moments of its fall, at the start, when it first comes within 1/3, 1/10, 1/30 and 1/100 of its starting distance from the axis, and where it settled in the disk. Press **Export to worksheet**: they go into Table 2. Then press **Reset** and **Play**, and watch the gas settle into a disk. Write down the readout **Predicted disk radius R<sub>d</sub>**.
 
-**Part 3. Ignition.** Press **Clear**. Switch to **Ignition**. Press each setup in turn: **"A star like the Sun"**, **"A red dwarf, 0.1 M☉"**, **"Right at the limit"**, **"A brown dwarf, 50 Jupiters"** and **"Jupiter"**. For each, press **Play** and watch the core temperature on the graph until it stops, then press **Record reading**. Last, with Jupiter still chosen, click the readout beside **Fusion holds the star up once its core reaches**, type 5 and press **Record reading**. That makes six readings. Press **Export to worksheet**: they go into Table 3.
+**Part 3. Ignition.** Back in Star Slice, press **Clear**. Switch to **Ignition**. Press each setup in turn: **"A star like the Sun"**, **"A red dwarf, 0.1 M☉"**, **"Right at the limit"**, **"A brown dwarf, 50 Jupiters"** and **"Jupiter"**. For each, press **Play** and watch the core temperature on the graph until it stops, then press **Record reading**. Last, with Jupiter still chosen, click the readout beside **Fusion holds the star up once its core reaches**, type 5 and press **Record reading**. That makes six readings. Press **Export to worksheet**: they go into Table 3.
 
 ## Data
 
@@ -77,7 +80,7 @@ Now watch two cores. Press **"A cold dense core: 10 K"**, then **Play**, and wat
 | | | | | | | | | |
 | | | | | | | | | |
 
-**Table 2. Spin.** A core 10,000 AU across turning once in 5,000,000 years, at six stages of its collapse. Type the shrink factor squared yourself.
+**Table 2. Spin.** A core 10,000 AU across turning once in 5,000,000 years: the tracked parcel at six moments of its fall. The size D is twice its distance from the axis. Type the shrink factor squared yourself.
 
 | Reading | Size D (AU) | Shrink factor D₀/D | Spin period (yr) | Orbit period (yr) | Shrink factor squared |
 |---|---|---|---|---|---|
@@ -97,14 +100,14 @@ Now watch two cores. Press **"A cold dense core: 10 K"**, then **Play**, and wat
 
 1. Graph the Jeans mass (vertical) against T^1.5 (horizontal) for Table 1. Is it a straight line through the origin? Use your slope to predict the Jeans mass at 10,000 K (T^1.5 = 1,000,000), and compare it with the value you wrote down for the core at 10,000 K.
 2. How many times bigger is the pressure of the core at 10,000 K (you wrote it down) than at 10 K (Table 1)? Compare with Before the lab 1.
-3. In Table 2, divide the starting spin period, 5,000,000 years, by the spin period of each reading. Does it equal the shrink factor squared? Then find the two readings between which the spin period becomes shorter than the orbit period.
-4. The disk edge you wrote down in Part 2 is a distance from the star. How wide is the disk across? Does it fall between the two sizes you found in Analysis 3?
+3. In Table 2, divide the starting spin period, 5,000,000 years, by the spin period of each reading. Does it equal the shrink factor squared? Then compare the spin period with the orbit period in each reading. In which reading are they equal, and why does the parcel stop falling there?
+4. The disk radius you wrote down in Part 2 is a distance from the star. How wide is the disk across? Compare it with the size D of your last reading in Table 2.
 5. From Table 3, which setups become stars? What is the lightest star at 3 million K, in solar masses and in Jupiter masses (divide by $$1/1{,}048$$, that is, multiply by 1,048)? When fusion needs 5 million K instead, does the lightest star get heavier or lighter? Why?
 
 ## Questions
 
 1. Switch back to **Cold and dense** and press **"A giant molecular cloud"**. How many Jeans masses does it hold (**Cloud mass M/M_J**)? What does that mean for how many stars it can make, and why are stars born in clusters?
-2. In **Protostar and disk**, the readout **Cocoon glow peaks at (Wien)** gives the wavelength where the dusty cocoon around the young star glows brightest. What is it, and in what part of the spectrum? Why do astronomers use infrared telescopes, such as the James Webb Space Telescope, to watch stars form?
+2. In Building a Solar System's **1 Collapse** stage, the readout **A dusty cocoon at 300 K glows brightest at (Wien)** gives the wavelength where the dusty cocoon around the young star glows brightest. What is it, and in what part of the spectrum? Why do astronomers use infrared telescopes, such as the James Webb Space Telescope, to watch stars form?
 3. In your own words, why can a brown dwarf never become a star, even if you wait a very long time?
 4. Look back at your prediction in Before the lab 4. In Part 1, what did the 10 K core do, and what did the 10,000 K core do? Use the pressures and the values of $$M/M_J$$ you recorded to explain why heating a cloud works against its collapse, and say whether your prediction held up. Table 1 shows how quickly it happens: at which temperature does pressure already win?
 

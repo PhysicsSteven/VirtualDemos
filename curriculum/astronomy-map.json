@@ -1125,7 +1125,7 @@
      "title": "The Life Cycle of Cosmic Material",
      "demos": [
       "between-the-stars",
-      "star-birth"
+      "star-slice"
      ]
     },
     {
@@ -1145,7 +1145,7 @@
      "sec": "21.1",
      "title": "Star Formation",
      "demos": [
-      "star-birth"
+      "star-slice"
      ],
      "worksheets": [
       "star-formation"
@@ -1156,7 +1156,7 @@
      "title": "The H–R Diagram and the Study of Stellar Evolution",
      "demos": [
       "hr-diagram",
-      "star-birth"
+      "star-slice"
      ],
      "worksheets": [
       "star-formation"
@@ -1166,8 +1166,7 @@
      "sec": "21.3",
      "title": "Evidence That Planets Form around Other Stars",
      "demos": [
-      "solar-system-formation",
-      "star-birth"
+      "solar-system-formation"
      ]
     },
     {

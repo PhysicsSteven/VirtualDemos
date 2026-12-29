@@ -2162,7 +2162,7 @@
             "spectral-classes",
             "hr-diagram",
             "between-the-stars",
-            "star-birth",
+            "star-slice",
             "white-dwarf-cooling",
             "neutron-stars"
           ]
@@ -11158,9 +11158,12 @@
       "role": "demo",
       "beyond_book": false,
       "status": "beta",
-      "note": "Outside the two syllabi; no new lab/manual work in this pass. Volume 3 sections mapped 2026-10-24.",
+      "note": "Outside the two syllabi; no new lab/manual work in this pass. Volume 3 sections mapped 2026-10-24. 2026-12-29: Star Birth folded in as the Before it shines view (?scene=birth: Cold and dense and Ignition, worksheet star-formation Parts 1 and 3); its disk stage is Building a Solar System's Collapse stage (Part 2).",
       "title": "Star Slice",
       "url": "demos/star-slice.html",
+      "handouts": [
+        "star-formation"
+      ],
       "todo": [
         "Keyboard access and Reduce motion for the 2026-12-28 changes (steady view, life of each star)",
         "Screen reader labels (`tools/srcheck.cjs`) and canvas label contrast in all four looks for the 2026-12-28 changes (steady view, life of each star)",
@@ -12537,22 +12540,6 @@
       "url": "demos/spectral-classes.html",
       "handouts": [
         "stellar-temperature"
-      ]
-    },
-    {
-      "demo": "star-birth",
-      "course": [
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, stars unit (OpenStax Astronomy 2e ch. 21). New 2026-11-17 (Claude, group B). Stages: Cold and dense (Jeans mass, virial cloud collapse and fragments), Protostar and disk (spin up, disk edge where spin equals orbit, jets, Wien glow of the cocoon), Ignition (n = 3/2 polytrope core temperature with electron degeneracy; brown dwarf limit 0.078 solar masses at 3 MK). Notes star-birth; worksheet star-formation (2026-11-17).",
-      "title": "Star Birth",
-      "url": "demos/star-birth.html",
-      "handouts": [
-        "star-formation"
       ]
     },
     {

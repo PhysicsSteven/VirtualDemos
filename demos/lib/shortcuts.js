@@ -38,9 +38,6 @@ window.VD_SHORTCUTS = {
   "neutron-stars": [
     ["← → ↑ ↓", "Turn the view of the star", "on the picture"]
   ],
-  "star-birth": [
-    ["← → ↑ ↓", "Turn the view of the cloud", "on the picture"]
-  ],
   "comets": [
     ["+ −", "Zoom in or out", "on the picture"],
     ["← → ↑ ↓", "Turn the view of Earth's orbit and the dust stream", "on the picture (Meteor showers)"]
@@ -882,7 +879,8 @@ window.VD_SHORTCUTS = {
     ["[ ]", "Step to the earlier or later moment", "on the 3D star"],
     ["Esc 0", "Reset the 3D view", "on the 3D star"],
     ["← → ↑ ↓", "Move the probe one zone along the star (Shift: ten zones)", "on the composition graph or the temperature and density graph"],
-    ["Home End", "Move the probe to the center or the surface", "on the composition graph or the temperature and density graph"]
+    ["Home End", "Move the probe to the center or the surface", "on the composition graph or the temperature and density graph"],
+    ["← → ↑ ↓", "Turn the view of the cloud", "on the picture (Before it shines)"]
   ],
   "states-of-matter": [
     ["← → ↑ ↓", "Move the dot on the phase diagram (Shift: larger steps)", "on the picture (Phase diagram view)"]
