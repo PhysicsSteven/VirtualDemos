@@ -253,8 +253,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(...far.pts[1]); ctx.lineTo(...far.pts[2]); ctx.closePath(); ctx.fill();
         ctx.globalAlpha = 0.45; ctx.strokeStyle = T.fit; ctx.lineWidth = 1 * p; ctx.beginPath(); for (const c of far.pts) { ctx.moveTo(sx, sy); ctx.lineTo(...c); } ctx.stroke();
         Q.forEach((q, i) => { const n = i + 1, P = q.pts, lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-          ctx.globalAlpha = n === m ? 0.30 : 0.16; ctx.fillStyle = T.fit; ctx.beginPath(); P.forEach((c, j) => (j ? ctx.lineTo(...c) : ctx.moveTo(...c))); ctx.closePath(); ctx.fill();
-          ctx.globalAlpha = 0.8; ctx.strokeStyle = T.fit; ctx.lineWidth = (n === m ? 1.8 : 1.1) * p; ctx.stroke();
+          const near = n === m || n === 1;   /* graphics pass 2026-12-29 (GPT VF0-VF9: the nearest face stands out) */
+          ctx.globalAlpha = near ? 0.30 : 0.16; ctx.fillStyle = T.fit; ctx.beginPath(); P.forEach((c, j) => (j ? ctx.lineTo(...c) : ctx.moveTo(...c))); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 0.8; ctx.strokeStyle = T.fit; ctx.lineWidth = (near ? 2 : 1.1) * p; ctx.stroke();
           ctx.globalAlpha = 0.7; ctx.lineWidth = 1 * p; ctx.beginPath();
           for (let k = 1; k < n; k++) { const t = k / n; ctx.moveTo(...lerp(P[0], P[1], t)); ctx.lineTo(...lerp(P[3], P[2], t)); ctx.moveTo(...lerp(P[0], P[3], t)); ctx.lineTo(...lerp(P[1], P[2], t)); }
           ctx.stroke();
