@@ -8,7 +8,7 @@ Textbook: OpenStax *University Physics*, Vol. 3, §2.5. Access for free at https
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** "Red + green + blue"; "Red + green"; "Red + blue"; "Green + blue"; "Pure yellow, 580 nm"; "Pure cyan, 490 nm"; "Red filter on a bulb"; "Green filter, photons"; "Narrow filter at 589 nm".
+**Setups in the demo** (the Setups list shows the ones for the light source picked above the drawing)**:** "Red + green + blue"; "Red + green"; "Red + blue"; "Green + blue"; "Pure yellow, 580 nm"; "Pure cyan, 490 nm"; "Red filter on a bulb"; "Green filter, photons"; "Narrow filter at 589 nm".
 
 **Using the demo.**
 
