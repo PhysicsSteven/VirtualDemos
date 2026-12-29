@@ -11,7 +11,7 @@ const pre = `const E = window.__mw; if (!E) return true; const S = E.S;
   const near = (got, want, tol) => Math.abs(got - want) <= tol * Math.max(Math.abs(want), 1e-300);
   const o = rd();
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "Shapley: the center readout is the survey's; all 141 at 50 L☉ with dust: 7.593 kpc, 125 toward Sagittarius", fn: `(() => { ${pre}
       if (S.view !== 'sh' || S.blind) return true; const sv = E.survey(Math.floor(S.sh.n), S.sh.L, S.sh.dust, S.sh.ir);
@@ -24,4 +24,16 @@ module.exports = {
       const m = o["Mass inside the Sun's orbit"]; if (m !== undefined && !near(num(m), 9.971e10, 2e-3)) return 'mass inside the Sun shows ' + m;
       return true; })()` },
   ],
+};
+
+/* The Milky Way and Galaxy Rotation Curves has a second part, Rotation curves and dark matter (merged from Galaxy Rotation Curves
+   2026-12-29). Its known values stay in milky-way/curves.cjs, written for the page it came from: here its element ids get the part's
+   prefix (rc-), its setup buttons are looked for in its own Setups, each check passes while the part is not on show, and each step
+   opens the part first and leaves it on show, so the checks after it run in that part. */
+const RC = require('./milky-way/curves.cjs');
+const fix = (s) => s.replace(/document\.getElementById\(id\)/g, "document.getElementById('rc-' + id)").replace(/(['"])\[data-p/g, '$1#rc-presets [data-p');
+const shown = "if (window.__vdScene !== 'curves') return true;", go = (p) => `document.querySelector('#partSeg [data-part="${p}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...RC.checks.map((c) => ({ name: c.name + ' (Rotation curves and dark matter)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...(own.steps || []), ...(RC.steps || []).map((st) => ({ name: st.name + ' (Rotation curves and dark matter)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('curves')) }))]
 };

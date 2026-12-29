@@ -1,4 +1,5 @@
-/* Known values for the break-it test (tools/breakit.cjs), rotation-curves. Hook: window.__rc (S, vAt, applyPreset, ...).
+/* Known values for the break-it test (tools/breakit.cjs), rotation-curves (since 2026-12-29 the Rotation curves and dark matter part of
+   milky-way.html; tools/breakit/milky-way.cjs runs these there with the ids prefixed rc-). Hook: window.__rc (S, vAt, applyPreset, ...).
    Galaxy: the readouts obey the laws the page states: v² = v_b² + v_d² + v_g² + v_h² (shown speeds, halo share and "halo alone"
    agree), M(<r) = v²r/G, the period is 2πr/v, the visible mass total is the sum of the parts that are on; edge on, the line edge
    shift equals f0·v/c (21 cm, 1420.405752 MHz) or λ0·v/c (Hα, 656.28 nm) for the speed shown, and the terminal speed is at

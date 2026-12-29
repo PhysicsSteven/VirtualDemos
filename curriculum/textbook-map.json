@@ -2179,7 +2179,6 @@
             }
           ],
           "demos": [
-            "rotation-curves",
             "milky-way",
             "galaxy-collisions",
             "active-galaxies",
@@ -10609,22 +10608,6 @@
       ]
     },
     {
-      "demo": "rotation-curves",
-      "course": [
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, galaxies and cosmology unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet rotation-curves (the Sun's mass from v² against 1/r, the Milky Way's mass inside r against the visible mass, 21 cm and Hα Doppler speeds) with a key from real runs in TeacherKeys.",
-      "title": "Galaxy Rotation Curves",
-      "url": "demos/rotation-curves.html",
-      "handouts": [
-        "rotation-curves"
-      ]
-    },
-    {
       "demo": "rotational-dynamics",
       "course": [
         "physics-1"
@@ -12469,11 +12452,12 @@
       "role": "demo",
       "beyond_book": true,
       "status": "usable",
-      "note": "Astronomy module, galaxies and cosmology unit. New 2026-11-17 (Claude, group C). Views: Shapley's clusters (157 globular clusters from Harris 1996, 2010 edition, measured brightest first with RR Lyrae at the book's 50 L☉ and dust corrected or not; the median center), Two populations ([Fe/H] split), Galactic year (R₀ = 8.178 kpc, v = 229 km/s, Eilers et al. 2019 rotation curve against Kepler), Spiral arms (material arms wind up; a density wave slows stars in the arms). Notes milky-way; worksheet galaxy-center (2026-11-17).",
-      "title": "The Milky Way and Spiral Arms",
+      "note": "Astronomy module, galaxies and cosmology unit. New 2026-11-17 (Claude, group C). Views: Shapley's clusters (157 globular clusters from Harris 1996, 2010 edition, measured brightest first with RR Lyrae at the book's 50 L☉ and dust corrected or not; the median center), Two populations ([Fe/H] split), Galactic year (R₀ = 8.178 kpc, v = 229 km/s, Eilers et al. 2019 rotation curve against Kepler), Spiral arms (material arms wind up; a density wave slows stars in the arms). Notes milky-way; worksheet galaxy-center (2026-11-17). 2026-12-29 (Steve's merge): Galaxy Rotation Curves is now this page's second part, Rotation curves and dark matter (?scene=curves, ids rc-): 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet rotation-curves (the Sun's mass from v² against 1/r, the Milky Way's mass inside r against the visible mass, 21 cm and Hα Doppler speeds) with a key from real runs in TeacherKeys.",
+      "title": "The Milky Way and Galaxy Rotation Curves",
       "url": "demos/milky-way.html",
       "handouts": [
-        "galaxy-center"
+        "galaxy-center",
+        "rotation-curves"
       ]
     },
     {

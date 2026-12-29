@@ -1421,7 +1421,6 @@
      "sec": "25.3",
      "title": "The Mass of the Galaxy",
      "demos": [
-      "rotation-curves",
       "milky-way"
      ],
      "worksheets": [
@@ -1487,7 +1486,7 @@
      "sec": "26.3",
      "title": "Properties of Galaxies",
      "demos": [
-      "rotation-curves",
+      "milky-way",
       "galaxy-clusters"
      ]
     },
@@ -1588,7 +1587,7 @@
      "title": "The Challenge of Dark Matter",
      "demos": [
       "galaxy-clusters",
-      "rotation-curves",
+      "milky-way",
       "black-holes"
      ],
      "worksheets": [
