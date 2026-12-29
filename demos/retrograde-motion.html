@@ -804,7 +804,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     $('out').innerHTML = h;
     $('clock').textContent = `${nice(S.jd)} · ${MODEL_NAME[S.model]}`;
-    $('date').value = iso(S.jd);
+    /* not while the date box is being typed in: Chrome sends change for each field, so typing a year 2025 passes through 0002, 0020
+       and 0202, which are out of range, and writing the date back then threw the typed year away (Astro 2203 student run, 2026-12-29) */
+    if (document.activeElement !== $('date')) $('date').value = iso(S.jd);
   }
 
   /* ---------- controls ---------- */
@@ -856,6 +858,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('selPlanet').addEventListener('change', (e) => { S.planet = e.target.value; custom(true); });
   for (const b of document.querySelectorAll('#modelSeg button')) b.addEventListener('click', () => { if (S.model === b.dataset.m) return; S.model = b.dataset.m; S.preset = 'custom'; cache = null; ensure(); frameSky(); hintFor(); syncControls(); dirty3 = true; redraw(); });
   for (const b of document.querySelectorAll('#frameSeg button')) b.addEventListener('click', () => { S.frame = b.dataset.f; S.preset = 'custom'; hintFor(); syncControls(); dirty3 = true; redraw(); });
+  $('date').addEventListener('blur', () => { $('date').value = iso(S.jd); });
   $('date').addEventListener('change', (e) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value); if (!m) return; const jd = toJD(+m[1], +m[2], +m[3]); if (jd < VALID[0] || jd > VALID[1]) { readouts(); return; } setRun(false); S.jd = jd; custom(jd < S.t0 || jd > S.t1); });
   function jump(dir) {
     setRun(false); const kind = $('evKind').value, e = findEvent(S.model, S.planet, kind, S.jd, dir);

@@ -49,7 +49,7 @@ No hazards in the virtual lab.
 
 **Part 2. Real planets.** Choose the setup "Earth", press Next solar day once, then press Record reading. Do the same for the setups "Mars", "Mercury" and "Venus" (choosing a setup starts its clock again from zero). Press Export to worksheet.
 
-**Part 3. Sundial and clock.** Switch modes to Sundial and clock and choose the setup "Earth: sundial and clock", which opens on 11 February. Press Record reading. Then set the Date slider to each of these dates and press Record reading each time: 15 April, 14 May, 13 June, 26 July, 1 September, 3 November and 22 December (eight readings in all; drag close, then use the arrow keys to move one day at a time). Press Export to worksheet.
+**Part 3. Sundial and clock.** Switch modes to Sundial and clock and choose the setup "Earth: sundial and clock", which opens on 11 February. Press Record reading. Then set the Date slider to each of these dates and press Record reading each time: 15 April (day 105), 14 May (day 134), 13 June (day 164), 26 July (day 207), 1 September (day 244), 3 November (day 307) and 22 December (day 356) (eight readings in all; drag close, then use the arrow keys to move one day at a time, or click the date beside the slider, type the day number and press Enter). Press Export to worksheet.
 
 ## Data
 

@@ -46,7 +46,7 @@ No hazards in the virtual lab.
 
 **Part 1. A flint glass lens.** Choose "Lens in white light": a flint glass lens with a focal length of 20 cm (for yellow light, 589 nm). Look at the "on the screen" picture and note the colors of the spot, from the middle out. Record a reading (it adds seven rows, one per color), export it to the worksheet, then press Clear.
 
-**Part 2. A crown glass lens.** Click the lens and choose Crown glass; its focal length stays 20 cm at 589 nm. Look at the "on the screen" picture again and note the colors from the middle out, as in Part 1; write the colors for both lenses in your answer to Question 4. Record a reading, export it to the worksheet, then press Clear.
+**Part 2. A crown glass lens.** Click the lens and choose Crown glass; its focal length stays 20 cm at 589 nm. Look at the "on the screen" picture again and note the colors from the middle out, as in Part 1. That picture zooms in to fit each spot (its magnification is printed above it: × 9 for flint glass, × 17 for crown glass), so compare the sizes of the two spots by the 1 mm grid behind them, not by how big they look; write the colors for both lenses in your answer to Question 4. Record a reading, export it to the worksheet, then press Clear.
 
 **Part 3. A mirror.** Choose "Mirror in white light": a concave mirror with a radius of curvature of 40 cm. In the "close up of the focus" picture, watch where the colors cross. Record a reading and export it to the worksheet.
 

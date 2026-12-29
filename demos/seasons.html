@@ -1962,7 +1962,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('sdCardTitle').textContent = S.view === 'orbit' ? 'The planet' : "Earth's orbit and tilt";
     const nShow = S.planet ? sdPerYear(S.P.rot, S.P.orb).sid : S.n; $('sdN').value = Math.min(30, Math.max(1, Math.round(nShow)));
     $('sdNOut').textContent = S.planet ? f(nShow, nShow > 100 ? 2 : 3) : String(S.n); $('sdRetro').checked = S.P.rot < 0; $('sdZoom').checked = S.zoom; $('sdTrail').checked = S.trail;
-    $('sdDate').value = S.date; $('sdDateOut').textContent = dateName(S.date); $('sdE').value = S.e; $('sdEOut').textContent = f(S.e, 4); $('sdTilt').value = S.tilt; $('sdTiltOut').textContent = `${f(S.tilt, 2)}°`; $('sdParts').checked = S.parts;
+    $('sdDate').value = S.date; $('sdDateOut').textContent = `${dateName(S.date)} · day ${S.date + 1}`; $('sdE').value = S.e; $('sdEOut').textContent = f(S.e, 4); $('sdTilt').value = S.tilt; $('sdTiltOut').textContent = `${f(S.tilt, 2)}°`; $('sdParts').checked = S.parts;
     $('sdPlay').textContent = S.run ? 'Pause' : S.t > 0 ? 'Play' : 'Play'; $('sdPlay').classList.toggle('attn', !S.run && S.t === 0);
     const locked = !isFinite(sdSolar(S.P.rot, S.P.orb)); $('sdStepSol').disabled = locked;
   }
@@ -2008,6 +2008,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sdZoom').addEventListener('change', (e) => { S.zoom = e.target.checked; draw(); });
   $('sdTrail').addEventListener('change', (e) => { S.trail = e.target.checked; draw(); });
   $('sdDate').addEventListener('input', (e) => { S.date = +e.target.value; sync(); drawAll(); });
+  /* typed entry on the Sundial and clock date (day of the year, 1 Jan = 1), as on the Seasons date: a phone has no arrow keys and the
+     slider moves about one day per pixel (Astro 2203 student run, 2026-12-29) */
+  if (window.VD && VD.typeIn) VD.typeIn($('sdDateOut'), { label: 'Day of the year', get: () => S.date + 1, seed: () => String(S.date + 1), set: (d) => { S.date = d - 1; sync(); drawAll(); }, min: 1, max: 365, step: 1, unit: '', knobs: [$('sdDate')] });
   $('sdE').addEventListener('input', (e) => { S.e = +e.target.value; S.preset = 'custom'; sync(); drawAll(); });
   $('sdTilt').addEventListener('input', (e) => { S.tilt = +e.target.value; S.preset = 'custom'; sync(); drawAll(); });
   $('sdParts').addEventListener('change', (e) => { S.parts = e.target.checked; drawAll(); });

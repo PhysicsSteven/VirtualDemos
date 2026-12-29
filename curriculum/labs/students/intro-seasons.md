@@ -42,7 +42,7 @@ No hazards in the virtual lab.
 
 ## Procedure
 
-**The year in Ruston.** Press Pause. Leave Observer latitude at 32.5° N and Axial tilt ε at 23.44° (where the demo opens). Set the Date slider to each of these six dates and press Record reading each time: January 3 (day 3), March 21 (day 80), June 21 (day 172), July 4 (day 185), September 21 (day 264) and December 21 (day 355). The Date readout shows the date and day number; drag close, then use the arrow keys to move one day at a time. Press Export to worksheet, then Clear.
+**The year in Ruston.** Press Pause. Leave Observer latitude at 32.5° N and Axial tilt ε at 23.44° (where the demo opens). Set the Date slider to each of these six dates and press Record reading each time: January 3 (day 3), March 21 (day 80), June 21 (day 172), July 4 (day 185), September 21 (day 264) and December 21 (day 355). The Date readout shows the date and day number; drag close, then use the arrow keys to move one day at a time (or click the date beside the slider, type the day number and press Enter). Press Export to worksheet, then Clear.
 
 **Distance alone.** Choose the setup "No tilt", which sets Axial tilt ε to 0° and keeps 32.5° N. Set the Date slider to the same six dates and press Record reading each time, then press Export to worksheet and Clear.
 

@@ -1716,7 +1716,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const fr = Math.min(4, (now - last) / (1000 / 60)); last = now;
     if (S.run) {
       if (S.st === 'story') stepStory(fr); else if (S.st === 'collapse') stepCollapse(fr); else if (S.st === 'planets') stepGrowth(fr); else if (S.st === 'melt') stepMelt(fr);
-      if (finished()) setRun(false);
+      if (finished()) { setRun(false); lastOut = -1e9; }   /* the last frame's readouts and clock always show, so a run that ends reads its end (100 million years), not the last 250 ms refresh */
       draw(); if (now - lastOut > 250) { lastOut = now; readouts(); clock(); }
     } else if ((S.st === 'planets' || (S.st === 'story' && (CHAPTERS[SY.ch].k !== 'cloud' || SY.snap))) && !reduce) { if (S.st === 'story' && CHAPTERS[SY.ch].k === 'disk') turnCloud(fr); draw(); }
     if (S.st === 'story' && !reduce) SY.tauD += fr / 60;

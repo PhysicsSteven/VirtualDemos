@@ -1736,6 +1736,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const tIn = $('tIn'), tOut = $('tOut'), wIn = $('wIn'), wOut = $('wOut'), nIn = $('nIn'), nOut = $('nOut');
   function syncT(force) {
     if (tDragging && !force) return;
+    /* the slider already reads this temperature (it sits inside a round value's sticky span): leave it there, or each arrow key
+       step off 300 K is put back before the next one and the keys can never leave a round value (student run 2026-12-29) */
+    if (!force && Math.abs(VD.nice(tFromSlider(+tIn.value)) / stats.T - 1) < 1e-6) { tOut.textContent = fmtK(stats.T); return; }
     tIn.value = sliderFromT(stats.T); tOut.textContent = fmtK(stats.T);
   }
   function syncW() { wIn.value = GS.wallTarget; wOut.textContent = GS.wallTarget.toFixed(1) + ' nm'; }
