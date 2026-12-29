@@ -583,7 +583,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const limits = [['aperture', rayleigh], ['air', seeing], ['eye', eyeLim]];
     let worst = limits[0]; for (const L of limits) if (L[1] > worst[1]) worst = L;
     return { M, zE, er, dEx, eps, beam, bright, gather, Deff, Vc, acc, dV, blurApp, afov, fstop, trueField, rayleigh, eyeLim, seeing,
-      limitBy: worst[0], smallest: worst[1], km: worst[1] * MOON_KM.d, ratio: F / D, sharp: Math.abs(dV[1]) * beam <= EYE_ACUITY };
+      limitBy: worst[0], smallest: worst[1], km: worst[1] * MOON_KM.d, ratio: F / D,
+      /* sharp while the focus blur on the sky is no wider than the finest detail the view can show anyway (aperture, air or eye):
+         judged by the eye's 1′ alone, a 4 mm eyepiece read "Blurred 1″" under 2″ seeing while the picture did not change */
+      sharp: Math.abs(dV[1]) * beam / M <= worst[1] * (1 + 1e-9) };
   }
   /* Bessel J0 (rational approximations of Numerical Recipes, 2nd ed., §6.5; error below 1e−8) */
   function besselJ0(x) {
@@ -1760,7 +1763,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('scFoc').textContent = o.sharp ? (o.acc < -1e-9 ? `Sharp: the eye focuses ${fx(-1 / o.acc, 0)} cm away.` : 'Sharp, with the eye relaxed.')
       : `Blurred ${as(blurSky)} on the sky: turn the focuser ${o.Vc[1] > 0 ? 'in' : 'out'}${o.Vc[1] > 0 ? ' (the light reaches the eye converging)' : ' (the image is too close for the eye)'}.`;
     $('scUp').textContent = SC.design !== 'mirror' && SC.diag ? 'Upright but reversed left to right: the diagonal\'s one mirror flips it.' : `Upside down (turned 180°): ${SC.design === 'mirror' ? 'the mirror and the eyepiece each turn it over' : SC.design === 'cdk' ? 'the mirrors make an upside down image and the eyepiece magnifies it as it is' : 'the objective makes an upside down image and the eyepiece magnifies it as it is'}.`;
-    $('scLimA').textContent = `${as(o.rayleigh)}, ${km(o.rayleigh)} on the Moon${o.Deff < SC.D - 1e-6 ? ` (the eye's pupil uses only ${fx(o.Deff, 1)} cm of the objective)` : ''}`;
+    $('scLimA').textContent = `${as(o.rayleigh)}, ${km(o.rayleigh)} on the Moon${o.Deff < SC.D * 0.995 ? ` (the eye's pupil uses only ${fx(o.Deff, 1)} cm of the objective)` : ''}`;
     $('scLimS').textContent = `${as(o.seeing)}, ${km(o.seeing)}`;
     $('scLimE').textContent = `${as(o.eyeLim)}, ${km(o.eyeLim)}`;
     if (SC.design === 'mirror' || SC.design === 'cdk') $('scCol').textContent = SC.design === 'cdk' ? 'Almost none: mirrors reflect every color alike, and the lens group near the focus is left out.' : 'None: a mirror reflects every color alike.';
@@ -2002,7 +2005,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!dg) { const k = scopeHit(px, py); can.style.cursor = k ? (k === 'D' ? 'ns-resize' : k === 'x' ? (SCOPE.knobAxis === 'y' ? 'ns-resize' : 'ew-resize') : 'ew-resize') : 'default'; return; }
     if (dg.k === 'D') SC.D = Math.max(2.5, Math.min(30, Math.round(2 * (dg.cy - py) / dg.sx * 10) / 10));
     else if (dg.k === 'F') SC.F = Math.max(30, Math.min(350, Math.round(dg.F + (px - dg.px) / dg.sx)));
-    else { const dpx = SCOPE.knobAxis === 'y' ? -(py - dg.py) : (px - dg.px); SC.x = Math.max(-15, Math.min(15, Math.round((dg.x + dpx / 6) * 20) / 20)); }
+    else {   /* the knob turns finer for a short eyepiece, whose focus range is narrower (6 px per mm with the 25 mm, 37 with the 4 mm) */
+      const dpx = SCOPE.knobAxis === 'y' ? -(py - dg.py) : (px - dg.px), mmPx = Math.min(1 / 6, EYEPIECES[SC.ep][0] / 150);
+      SC.x = Math.max(-15, Math.min(15, Math.round((dg.x + dpx * mmPx) * 100) / 100)); }
     scopeUpdate({ fast: true });
   });
   const scEnd = () => { if (SCOPE.on && SCOPE.drag) { SCOPE.drag = null; scopeUpdate(); } };

@@ -131,6 +131,10 @@ group('focus: at x = 0 green leaves parallel (relaxed eye); racked in, the eye a
   const fin = sc.scopeOptics(Object.assign({}, T0, { x: -0.02 })); assert(fin.Vc[1] < 0 && fin.sharp && fin.acc === fin.Vc[1], 'accommodates');
   const out = sc.scopeOptics(Object.assign({}, T0, { x: 0.05 })); assert(out.Vc[1] > 0 && !out.sharp, 'converging light cannot be focused');
   near(out.blurApp[1], out.Vc[1] * out.beam, 1e-12, 'blur = vergence error × beam width');
+  /* sharp means the focus blur on the sky is within the finest detail the view shows (here the air, 2″): a 4 mm eyepiece 0.05 mm out
+     blurs 1″ on the sky and reads sharp; 0.2 mm out blurs 4″ and does not */
+  const e4 = (x) => sc.scopeOptics(Object.assign({}, T0, { fe: 0.4, afov: 68, x }));
+  assert(e4(0.005).sharp && e4(0.005).Vc[1] > 0 && !e4(0.02).sharp, 'short eyepiece: within the seeing is sharp');
   /* Newton: an image δ inside the eyepiece's focal point leaves with vergence ≈ −δ/fe² */
   near(sc.scopeOptics(Object.assign({}, T0, { x: -0.001 })).Vc[1], -0.001 / 6.25, 0.01);
 });
