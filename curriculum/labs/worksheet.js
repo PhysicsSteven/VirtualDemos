@@ -2406,8 +2406,10 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   function save() {
     clearTimeout(saveTimer); saveTimer = 0;
     const conflicts = syncIn();   /* another tab's newer save is merged in first, never written over (E03) */
-    const S = collect(), txt = JSON.stringify(S);
-    try { localStorage.setItem(KEY, txt); storageOK = true; lastRaw = txt; base = S; }
+    const S = collect();
+    S.rev = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); S.parent = (base && base.rev) || null;
+    const txt = JSON.stringify(S);
+    try { localStorage.setItem(KEY, txt); storageOK = true; lastRaw = txt; base = S; remember(S); }
     catch (_) { storageOK = false; }
     const t = new Date(S.saved).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     if (storageOK && !conflicts) setStatus(VDI18N.t('Saved in this browser at {t}.', { t }));
@@ -2419,7 +2421,11 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
      read it (base, lastRaw). When the stored record is not that one, another tab saved: a three way merge keeps every box the
      other tab changed and every box this tab changed since; a box both changed keeps this tab's text, and the status says so.
      It runs before every save and on the storage event, so the tabs also show each other's changes as they are typed. */
-  let base = null, lastRaw = null;
+  /* Each save carries rev (its own id) and parent (the rev it was made from). Two saves made at once in two windows have the same
+     parent, and each window may not yet see the other's write: the merge then starts from that shared parent, found among the
+     last few records this window wrote or read, so neither window's new boxes read as deleted. */
+  let base = null, lastRaw = null, syncAhead = false;
+  const hist = new Map(), remember = (S) => { if (S && S.rev) { hist.set(S.rev, S); if (hist.size > 12) hist.delete(hist.keys().next().value); } };
   const BLANK = () => ({ student: {}, tables: [], answers: {} });
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   function merge3(b, m, t, n) {
@@ -2433,9 +2439,10 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     keys.forEach((k) => { const v = merge3(bb[k], m[k], t[k], n); if (v !== undefined) out[k] = v; else if (arr) out[k] = t[k] !== undefined ? t[k] : m[k] !== undefined ? m[k] : null; });
     return out;
   }
-  const bare = (S) => { if (!S) return S; const c = Object.assign({}, S); delete c.saved; return c; };
+  const bare = (S) => { if (!S) return S; const c = Object.assign({}, S); delete c.saved; delete c.rev; delete c.parent; return c; };
   /* returns how many boxes both tabs changed (0 when nothing was merged) */
   function syncIn(raw) {
+    syncAhead = false;
     if (raw === undefined) { try { raw = localStorage.getItem(KEY); } catch (_) { return 0; } }
     if (raw === lastRaw) return 0;
     let theirs = null;
@@ -2443,8 +2450,10 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     else { try { theirs = JSON.parse(raw); } catch (_) { return 0; } }
     if (!theirs || typeof theirs !== 'object') return 0;
     const mine = bare(collect()), n = { c: 0 };
-    const merged = merge3(bare(base), mine, bare(theirs), n);
-    lastRaw = raw; base = theirs;
+    const from = (theirs.parent && hist.get(theirs.parent)) || base;
+    const merged = merge3(bare(from), mine, bare(theirs), n);
+    syncAhead = !same(merged, bare(theirs));   /* this window holds boxes the stored record lacks: save them */
+    lastRaw = raw; base = theirs; remember(theirs);
     if (!same(merged, mine)) replaceState(merged);
     return n.c;
   }
@@ -2958,13 +2967,13 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     /* another tab saved this worksheet: show its changes here, and save the merge if this tab had changes of its own (E03) */
     if (e.key === KEY && e.newValue !== lastRaw) {
       const pending = !!saveTimer, n = syncIn(e.newValue);
-      if (pending || n) save(); else setStatus(VDI18N.t('Updated with changes made in another tab of this worksheet.'));
+      if (pending || n || syncAhead) save(); else setStatus(VDI18N.t('Updated with changes made in another tab of this worksheet.'));
     }
   });
 
   /* ---------- start ---------- */
   let stored = null;
-  try { lastRaw = localStorage.getItem(KEY); stored = JSON.parse(lastRaw || 'null'); base = stored; } catch (_) { storageOK = false; }
+  try { lastRaw = localStorage.getItem(KEY); stored = JSON.parse(lastRaw || 'null'); base = stored; remember(stored); } catch (_) { storageOK = false; }
   if (stored) { apply(stored); setStatus(VDI18N.t('Your work from {when} is back.', { when: new Date(stored.saved).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) })); }
   else if (!storageOK) setStatus(VDI18N.t('This browser is blocking storage (a private window?), so nothing is saved as you type. Use Save to a file.'), true);
   else setStatus(VDI18N.t('Nothing typed yet. Your work saves in this browser as you type.'));

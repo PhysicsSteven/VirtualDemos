@@ -167,6 +167,20 @@ const cases = {
     assert.equal((await answers(b))[0], 'Response A');
     assert.deepEqual(a.errors.concat(b.errors), []); await ctx.close();
   },
+  async E03_sameInstantSaves(browser) {
+    /* two windows save at the same moment, each before it can see the other's write (storage reaches other windows a little
+       later): B's record is made from the same parent as A's and lacks A's answer; A must keep its answer and take B's */
+    const ctx = await newCtx(browser), a = await open(ctx, 'pendulum'), b = await open(ctx, 'pendulum');
+    await type(a, ANS, 0, 'first'); await settle(a); await settle(b);
+    const r0 = await store(a, 'vd-worksheet:pendulum');
+    await type(a, ANS, 1, 'A only'); await settle(a);
+    await b.evaluate((r0) => { const S = JSON.parse(r0), p = S.rev; const k = Object.keys(S.answers)[0].replace(/\d+$/, '3'); S.answers[k] = { q: '', text: 'B only' };
+      S.rev = 'Bconcurrent'; S.parent = p; S.saved = new Date().toISOString(); localStorage.setItem('vd-worksheet:pendulum', JSON.stringify(S)); }, r0);
+    await settle(a); await settle(a);
+    const t = Object.values(JSON.parse(await store(a, 'vd-worksheet:pendulum')).answers).map((x) => x.text);
+    assert.ok(t.includes('A only') && t.includes('B only') && t.includes('first'), 'both windows\' answers kept: ' + t.join('|'));
+    await ctx.close();
+  },
   async E04_clearAlsoClearsWaiting(browser) {
     const ctx = await newCtx(browser), p = await open(ctx, SLUG_GAS);
     await setStore(p, 'vd-handoff-waiting:' + SLUG_GAS, [gas('1', '2026-12-29T10:00:00.000Z', 'Argon', 21)]);
