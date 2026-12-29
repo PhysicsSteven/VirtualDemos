@@ -2135,7 +2135,6 @@
             }
           ],
           "demos": [
-            "ellipse",
             "lagrange-points",
             "exoplanets",
             "planet-temperatures",
@@ -2161,7 +2160,6 @@
             "spectral-classes",
             "hr-diagram",
             "between-the-stars",
-            "star-slice",
             "white-dwarf-cooling",
             "neutron-stars"
           ]
@@ -2186,7 +2184,6 @@
             "galaxy-collisions",
             "active-galaxies",
             "galaxy-clusters",
-            "fate-of-the-universe",
             "life-in-the-universe"
           ]
         },
@@ -2244,7 +2241,6 @@
           "demos": [
             "retrograde-motion",
             "kepler-orbits",
-            "ellipse",
             "gravity-near-earth"
           ],
           "dates": "Dec 9 to 14",
@@ -8288,13 +8284,14 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-24 (Claude). Views: Expansion (galaxies at fixed comoving places as space stretches; a(t) from the Friedmann equation for Planck 2018 ΛCDM, matter only, empty and de Sitter; students time distances to get H and the age), Thermal history (T and kT against t from 10⁻⁴⁴ s to today with Standard Model g*, the book's eras and kT = mc² thresholds), Helium (n/p freeze out, neutron decay, Y from a simulated sample of 2000 nucleons), Microwave background (blackbody stretched by 1 + z, COBE FIRAS data). Blind hides speeds, ages and predictions.",
+      "note": "New 2026-10-24 (Claude). Views: Expansion (galaxies at fixed comoving places as space stretches; a(t) from the Friedmann equation for Planck 2018 ΛCDM, matter only, empty and de Sitter; students time distances to get H and the age), Thermal history (T and kT against t from 10⁻⁴⁴ s to today with Standard Model g*, the book's eras and kT = mc² thresholds), Helium (n/p freeze out, neutron decay, Y from a simulated sample of 2000 nucleons), Microwave background (blackbody stretched by 1 + z, COBE FIRAS data). Blind hides speeds, ages and predictions. 2026-12-29 (Steve's merge): The Fate of the Universe is now this page's second part, From today to the end (?scene=fate, ids fu-): Expansion (a(t) from the Friedmann equation with radiation, matter, dark energy of constant w and curvature, by fourth order Runge–Kutta; the Ω_m–Ω_Λ map with the no Big Bang, recollapse, flat and speeding up lines; densities against time), Supernovae (1,473 Pantheon+ type Ia, z > 0.01, fitted with a free offset; Δχ² regions on the map), Shape of space (equilateral triangles on a sphere, plane and saddle with the curvature radius; CMB spot size r*/D_M), Endings (timelines of the freeze, crunch and rip, Hawking evaporation, Caldwell 2003 rip times). Worksheet cosmic-fate (2026-11-17).",
       "handouts": [
         "cosmic-expansion",
         "thermal-history",
-        "big-bang-helium"
+        "big-bang-helium",
+        "cosmic-fate"
       ],
-      "title": "The Big Bang and the Early Universe",
+      "title": "The Big Bang and the Fate of the Universe",
       "url": "demos/early-universe.html"
     },
     {
@@ -9321,16 +9318,6 @@
           "vol": 2,
           "sec": "2.4",
           "title": "Distribution of Molecular Speeds"
-        },
-        {
-          "vol": 3,
-          "sec": "6.5",
-          "title": "De Broglie’s Matter Waves"
-        },
-        {
-          "vol": 3,
-          "sec": "7.5",
-          "title": "The Quantum Harmonic Oscillator"
         }
       ],
       "role": "demo",
@@ -9512,28 +9499,13 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open.",
+      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open. Merged 2026-12-29 (Steve, condensing overlapping demos) with Drawing an Ellipse as the Draw the ellipse view (?scene=ellipse, ids el-): thumbtacks, string and pencil, the parts named, Label it yourself, the same setups; Make it an orbit puts the Sun on tack F1 and flies the same ellipse in the Orbits view. demos/ellipse.html forwards there.",
       "handouts": [
         "kepler-orbits",
         "intro-kepler"
       ],
       "title": "Kepler's Laws",
       "url": "demos/kepler-orbits.html"
-    },
-    {
-      "demo": "ellipse",
-      "course": [
-        "astro-2203",
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-12-06 (Claude, Steve asked for a thumbtack and string ellipse demo): two tacks (foci), a string of length 2a and a pencil that draws only when the string is tight, so d1 + d2 = 2a everywhere; names the foci, center, vertices, axes, a, b, c and e, the a, b, c triangle, perihelion and aphelion with the Sun on one tack, and a Label it yourself mode. Setups: a 3, 4, 5 ellipse, a circle, Earth, Mars, Mercury, Pluto and Halley. Astro 2203 Week 2 beside Kepler's Laws (supplementary); also Mathematics, Geometry and conic sections. No worksheet (Steve has not asked for one).",
-      "title": "Drawing an Ellipse",
-      "url": "demos/ellipse.html",
-      "handouts": []
     },
     {
       "demo": "solar-system-scale",
@@ -11203,6 +11175,16 @@
           "vol": 2,
           "sec": "2.4",
           "title": "Distribution of Molecular Speeds"
+        },
+        {
+          "vol": 3,
+          "sec": "6.5",
+          "title": "De Broglie’s Matter Waves"
+        },
+        {
+          "vol": 3,
+          "sec": "7.5",
+          "title": "The Quantum Harmonic Oscillator"
         }
       ],
       "role": "lab",
@@ -12357,22 +12339,6 @@
       "note": "New 2026-11-19 (Claude, Steve's approved Calculus plan): a math tool for OpenStax Calculus Vol 2 7.1 to 7.5 and Vol 3 3.1 to 3.4. Typed parametric, polar or space curves with velocity, acceleration split into tangential and normal parts, T, N, the osculating circle, curvature, arc length and swept area; conics from a focus and a directrix as Kepler orbits (equal areas). Mapped here only where it serves University Physics: the acceleration vector, nonuniform circular motion, Kepler's laws and the helix of a charged particle. No worksheet yet.",
       "title": "Curves and Motion",
       "url": "demos/curves-and-motion.html"
-    },
-    {
-      "demo": "fate-of-the-universe",
-      "course": [
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, galaxies and cosmology unit. New 2026-11-17 (Claude, group D). Views: Expansion (a(t) from the Friedmann equation with radiation, matter, dark energy of constant w and curvature, by fourth order Runge–Kutta; the Ω_m–Ω_Λ map with the no Big Bang, recollapse, flat and speeding up lines; densities against time), Supernovae (1,473 Pantheon+ type Ia, z > 0.01, fitted with a free offset; Δχ² regions on the map), Shape of space (equilateral triangles on a sphere, plane and saddle with the curvature radius; CMB spot size r*/D_M), Endings (timelines of the freeze, crunch and rip, Hawking evaporation, Caldwell 2003 rip times). Worksheet cosmic-fate (2026-11-17).",
-      "title": "The Fate of the Universe",
-      "url": "demos/fate-of-the-universe.html",
-      "handouts": [
-        "cosmic-fate"
-      ]
     },
     {
       "demo": "between-the-stars",

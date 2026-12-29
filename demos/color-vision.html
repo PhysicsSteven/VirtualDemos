@@ -140,6 +140,7 @@ select.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
           <button type="button" data-p="paintInc" aria-pressed="false">Blue paint under a bulb</button>
           <button type="button" data-p="stageShadows" aria-pressed="false">Colored shadows</button>
           <button type="button" data-p="stageTwo" aria-pressed="false">Shadows in red and green light</button>
+          <button type="button" data-p="stageNear" aria-pressed="false" hidden data-vd-retired>Performer near the backdrop</button>
           <button type="button" data-p="stageFar" aria-pressed="false">Performer near the lamps</button>
           <button type="button" data-p="stageRedGreen" aria-pressed="false">Red costume, green light</button>
           <button type="button" data-p="stageYellow" aria-pressed="false">Yellow costume, magenta light</button>
@@ -350,6 +351,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     paintInc: { mode: 'paint', parts: { cyan: 1, magenta: 1 }, lit: 'inc', hint: 'Blue paint (cyan + magenta) under an incandescent bulb. The bulb has little blue light, so the paint sends back far less blue: S falls from 0.80 in daylight to 0.24, and the blue looks dull violet. Switch to Daylight to compare. The eye in life adapts to the bulb; here nothing adapts.' },
     stageShadows: { mode: 'stage', r: 1, g: 1, b: 1, probe: [0.6, 1.7], hint: 'Red, green and blue footlights on a white backdrop. Each lamp throws its own shadow of the performer; the ring sits in the red lamp\'s shadow, where only green and blue arrive, so it looks cyan (L 0.50, M 0.74, S 0.88). The green lamp\'s shadow is magenta and the blue lamp\'s yellow; where two shadows overlap only one lamp lights the backdrop. The red lamp is on the left, so its shadow falls to the right. Tap anywhere to look there.' },
     stageTwo: { mode: 'stage', r: 1, g: 1, b: 0, probe: [0.3, 2.2], hint: 'Only the red and green lamps: the backdrop is yellow, the red lamp\'s shadow is green, the green lamp\'s shadow is red, and where both shadows overlap (the ring) no light arrives, so it is black. Turn the blue lamp on and the overlap turns blue.' },
+    /* retired 2026-12-29 (the Performer to backdrop slider does it): no chip on show, kept so old links still open the same shadow */
+    stageNear: { mode: 'stage', r: 1, g: 1, b: 1, dist: 0.3, probe: [-0.25, 1.15], hint: 'The performer stands 0.3 m from the backdrop: the shadows are only 1.08 times life size and lie almost on top of each other, with thin colored fringes. The ring is on a fringe in the blue lamp\'s shadow, lit by red and green: yellow. Move the performer forward to pull the shadows apart.' },
     stageFar: { mode: 'stage', r: 1, g: 1, b: 1, dist: 3, probe: [0.15, 2.9], hint: 'The performer stands 3 m from the backdrop, 1 m from the lamps: each shadow is 4 times life size (m = D/(D − d) = 4/1), and the three spread far apart. The ring is in the green lamp\'s shadow, lit by red and blue: magenta.' },
     stageRedGreen: { mode: 'stage', r: 0, g: 1, b: 0, costume: 'red', probe: [0, 1.15], hint: 'A red costume under the green lamp alone. Red pigment reflects only the red third, and the green lamp has almost no light there, so the costume sends back 3% of the light (Y = 0.03) and looks nearly black against the green backdrop. Turn the red lamp up to see the red.' },
     stageYellow: { mode: 'stage', r: 1, g: 0, b: 1, costume: 'yellow', probe: [0, 1.15], hint: 'A yellow costume under red and blue light (magenta). Yellow pigment absorbs the blue and reflects the red, so the costume looks red (L 0.38, M 0.15, S 0.04). In white light it is yellow; on stage a costume\'s color depends on the light as much as on the cloth.' },
@@ -655,7 +658,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-pressed', String(b.dataset.v === S.view));
     for (const b of document.querySelectorAll('#bulbSeg button')) b.setAttribute('aria-pressed', String(b.dataset.b === S.bulb));
     /* Setups shows only the light source in use (Steve 2026-12-29, trimming): 27 chips in one list mixed five different benches */
-    for (const b of document.querySelectorAll('#presets button')) { b.setAttribute('aria-pressed', String(b.dataset.p === S.preset)); b.hidden = PRESETS[b.dataset.p].mode !== S.mode; }
+    for (const b of document.querySelectorAll('#presets button')) { b.setAttribute('aria-pressed', String(b.dataset.p === S.preset)); b.hidden = PRESETS[b.dataset.p].mode !== S.mode || 'vdRetired' in b.dataset; }
   }
   function status() { $('status').textContent = S.msg; }
   /* the Set up card floats over the picture on wide screens: grow the stage so a tall card (Stage lights, Projector) never hangs below it */

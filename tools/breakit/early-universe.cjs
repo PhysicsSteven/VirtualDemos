@@ -14,7 +14,7 @@ const pre = `const E = window.__eu; if (!E) return true; const S = E.S;
   const near = (got, want, tol) => Math.abs(got - want) <= tol * Math.max(Math.abs(want), 1e-300);
   const o = rd();
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "expansion: H = H₀E(a) from the Friedmann equation, 1/H, age, time since the Big Bang; the models close", fn: `(() => { ${pre}
       const Xp = E.X(), m = Xp.m, a = E.aNow(); if (!isFinite(a)) return 'a is ' + a;
@@ -107,4 +107,18 @@ module.exports = {
       document.getElementById('olbAgeBtn').click(); document.getElementById('olbAvgBtn').click(); document.getElementById('labBlind').click(); await pause(100); document.getElementById('labBlind').click();
     })()` },
   ],
+};
+
+/* The Big Bang and the Fate of the Universe has a second part, From today to the end (merged from The Fate of the Universe 2026-12-29).
+   Its known values stay in early-universe/fate.cjs, written for the page it came from: here its element ids get the part's prefix (fu-),
+   its setup buttons are looked for in its own Setups, each check passes while the part is not on show, and each step opens the part
+   first and leaves it on show, so the checks after it run in that part. */
+const ids = ['aboutEnd', 'aboutEx', 'aboutGeo', 'aboutSn', 'back', 'can', 'cardEx', 'cardGeo', 'cardSn', 'cardU', 'clock', 'clockT', 'curve', 'everySn', 'flat', 'fwd', 'go', 'now', 'oH0', 'oOL', 'oOm', 'oSide', 'oT', 'oW', 'oZ', 'out', 'pane', 'planckBtn', 'presetHint', 'presets', 'rateTag', 'restart', 'sH0', 'sOL', 'sOm', 'sSide', 'sT', 'sW', 'sZ', 'shelf', 'showReg', 'spanSeg', 'speedSeg', 'stage', 'units', 'viewSeg'];
+const FU = require('./early-universe/fate.cjs');
+const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g');
+const fix = (s) => s.replace(re, (m, q, h, id) => q + h + 'fu-' + id).replace(/(['"])\[data-p/g, '$1#fu-presets [data-p');
+const shown = "if (window.__vdScene !== 'fate') return true;", go = (p) => `document.querySelector('#partSeg [data-part="${p}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...FU.checks.map((c) => ({ name: c.name + ' (From today to the end)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...own.steps, ...(FU.steps || []).map((st) => ({ name: st.name + ' (From today to the end)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('fate')) }))]
 };

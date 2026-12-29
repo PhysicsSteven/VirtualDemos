@@ -74,7 +74,6 @@
       "gravity-near-earth",
       "force-lab",
       "cavendish",
-      "ellipse",
       "kepler-orbits",
       "solar-system-scale",
       "tides",
@@ -404,7 +403,6 @@
       "early-universe",
       "black-holes",
       "planet-temperatures",
-      "fate-of-the-universe",
       "life-in-the-universe"
      ]
     }
@@ -514,8 +512,11 @@
      "title": "Geometry and conic sections",
      "blurb": "Draw an ellipse with two thumbtacks and a string, and name its foci, axes and eccentricity.",
      "demos": [
-      "ellipse"
-     ]
+      "kepler-orbits"
+     ],
+     "open": {
+      "kepler-orbits": "scene=ellipse"
+     }
     },
     {
      "id": "probability-data",

@@ -2,118 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../demos/lib/theme.js"></script>
-<title>Drawing an Ellipse: teaching notes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-:root {
-  --bg: #ffffff; --surface: #f6f8fb; --ink: #17202b; --muted: #5a6575; --line: #d3d9e2;
-  --accent: #2b60b5; --pos: #c23f2c; --equi: #a7740b; --tag: #e9eef6;
-  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f141b; --surface: #161d27; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3442;
-  --accent: #7aa7f0; --pos: #f08a77; --equi: #e0b452; --tag: #1d2633; color-scheme: dark; } }
-@media screen { :root[data-theme="dark"] {
-  --bg: #0f141b; --surface: #161d27; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3442;
-  --accent: #7aa7f0; --pos: #f08a77; --equi: #e0b452; --tag: #1d2633; color-scheme: dark; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
-main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; overflow-wrap: break-word; }   /* a long file name breaks instead of pushing a phone sideways */
-a { color: var(--accent); }
-header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 18px; }
-.kicker { font: 600 0.78rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
-.meta li { background: var(--tag); border-radius: 999px; padding: 2px 10px; }
-.meta a { font-weight: 700; }
-h2 { font-size: 1.15rem; margin: 26px 0 8px; padding-top: 4px; border-top: 1px solid var(--line); }
-h2:first-of-type { border-top: 0; }
-h3 { font-size: 1rem; margin: 16px 0 4px; }
-p, ul, ol { margin: 6px 0 10px; }
-li { margin: 3px 0; }
-code { font: 0.9em var(--mono); background: var(--surface); padding: 0 4px; border-radius: 4px; }
-em.preset, .preset { font-style: normal; font-weight: 700; }
-.q { margin: 10px 0 14px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 6px 6px 0; break-inside: avoid; }
-.q > p:first-child { margin-top: 0; } .q > :last-child { margin-bottom: 0; }
-.q strong:first-child { color: var(--accent); }
-.a { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--equi); background: var(--bg); border-radius: 0 6px 6px 0; }
-.a > :first-child { margin-top: 0; } .a > :last-child { margin-bottom: 0; }
-.a .lbl { font: 700 0.75rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--equi); display: block; margin-bottom: 4px; }
-.keynote { border: 2px solid var(--pos); color: var(--pos); border-radius: 8px; padding: 6px 10px; font-weight: 700; margin: 0 0 14px; }
-footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-.toc { columns: 2 260px; padding-left: 0; list-style: none; }
-.toc li { break-inside: avoid; margin: 2px 0; }
-.toc h3 { break-after: avoid; }
-.missing { color: var(--muted); }
-.print { float: right; font: inherit; font-size: 0.85rem; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
-@media print {
-  :root { --bg: #fff; --surface: #f3f5f8; --ink: #000; --muted: #444; --line: #bbb; --tag: #eef1f5; color-scheme: light; }
-  body { font-size: 11pt; } main { max-width: none; padding: 0; }
-  .print { display: none; } a { color: inherit; text-decoration: none; }
-  h2 { break-after: avoid; } .q { break-inside: avoid; }
-  @page { margin: 16mm 16mm 18mm; }
-}
-@media (max-width: 480px) { main { padding: 18px 16px 40px; } h1 { font-size: 1.5rem; } }
-</style>
-<link rel="stylesheet" id="vd-paper" href="../demos/lib/paper.css">
+<title>Teaching notes: Kepler's Laws</title>
+<!-- Drawing an Ellipse was merged into the Kepler's Laws demo as its Draw the ellipse view on 2026-12-29; its notes are part of that demo's notes. -->
+<meta http-equiv="refresh" content="0; url=kepler-orbits.html">
+<link rel="canonical" href="https://physicssteven.github.io/VirtualDemos/notes/kepler-orbits.html">
 </head>
-<body class="notes">
-<header class="top" aria-label="Site"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-30 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(30 16 16)"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>Virtual Physics Demos</a><nav class="tabs" aria-label="Library"><a class="tab" href="../index.html#topics">Demos</a><a class="tab" href="../openstax.html">OpenStax</a><a class="tab" href="index.html" aria-current="page">Notes</a></nav><span class="hfind"></span><span data-vd-theme></span><a class="courses" href="../courses.html"><b>For a class</b> Courses</a></header>
-<main>
-<header><button class="print" type="button" onclick="print()">Print</button><p class="kicker">Teaching notes · Virtual Physics Demos</p><h1>Drawing an Ellipse</h1><ul class="meta"><li><a href="../demos/ellipse.html">Open the demo</a></li><li>Intro astronomy (majors and non majors); intro mechanics before gravitation; precalculus conic sections</li><li>15 to 25 minutes</li></ul></header><h2>What students should come away with</h2>
-<ul>
-<li>An ellipse is the set of points whose distances to two fixed points, the foci, add to the same total. With two tacks and a string, that total is the string's length, 2a.</li>
-<li>The semimajor axis a, the semiminor axis b and the distance c from the center to a focus make a right triangle: a² = b² + c².</li>
-<li>The eccentricity e = c/a runs from 0 (a circle) toward 1 (a long, thin ellipse). It measures how far off center the foci are.</li>
-<li>An orbit of small eccentricity looks like a circle. What gives it away is that the Sun, at one focus, is off center. The nearest point to the Sun is perihelion, a(1 − e), and the farthest is aphelion, a(1 + e).</li>
-</ul>
-<h2>Before class</h2>
-<p>Nothing to install. <strong>Projector</strong> enlarges the labels. The page opens on <strong>Tacks apart: a 3, 4, 5 ellipse</strong>: a 40 cm string on tacks 24 cm apart. The text under <strong>About this setup</strong> gives b and e, so close it before asking for predictions. In the <strong>Lab</strong> fold, <strong>Blind: hide b and e (measure them on the graph paper first)</strong> hides them in the readouts.</p>
-<p>A real pair of thumbtacks, a loop of string and a sheet of cardboard make a good companion demonstration. The demo ties the two ends of the string to the tacks, so its length is exactly d₁ + d₂.</p>
-<h2>Running it in class</h2>
-<ol>
-<li><strong>What shape will it be?</strong> Before pressing <strong>Play</strong>, ask what curve a pencil will trace if it keeps the string tight. Press <strong>Play</strong>: the pencil goes once around in 8 s. Point at the line in the corner of the paper, d₁ + d₂, while it moves: the two pieces change and the sum does not.</li>
-<li><strong>By hand.</strong> Press <strong>Reset</strong> and drag the pencil around (or use the left and right arrow keys with the drawing in focus). Pull the pencil inward: the string goes slack and no line is drawn.</li>
-<li><strong>Find b.</strong> Check <strong>The a, b, c triangle</strong> and ask Q1. Turn on <strong>Blind: hide b and e (measure them on the graph paper first)</strong> first, then count squares on the 1 cm grid from the center straight up to the curve. <strong>Lengths a, b and c</strong> adds the dimension lines.</li>
-<li><strong>Change one thing.</strong> Move the slider <strong>Distance between the tacks 2c</strong> to zero, then toward its maximum. Then set it back to 24 cm and shorten <strong>String length 2a</strong> to 30 cm (Q2). Earlier drawings stay on the paper in a fainter line, so the family of shapes can be compared.</li>
-<li><strong>Put the Sun on a tack.</strong> Press <strong>Earth's orbit, e = 0.017</strong>, then check <strong>Sun at one focus (an orbit)</strong>, which stays on as you change setups. Go on to <strong>Mars's orbit, e = 0.093</strong> and ask Q3 before showing the numbers. Then <strong>Mercury's orbit, e = 0.206</strong> (Q4), <strong>Pluto's orbit, e = 0.249</strong> and <strong>Halley's Comet, e = 0.967</strong> (Q5).</li>
-<li><strong>The circle.</strong> Press <strong>Tacks together: a circle</strong>. A circle is the special ellipse with both foci at the center.</li>
-<li><strong>Name the parts.</strong> Check <strong>Drag the names onto the ellipse</strong> and let a student drag the ten names from the tray while the class directs. A wrong name goes back to the tray. With the Sun on, the names change to the orbit words. Keyboard: N picks the next name, the left and right arrows pick a circle, Enter drops it. If the eccentricity is below 0.45 or above 0.8, the demo first returns to the 3, 4, 5 ellipse so that the circles have room.</li>
-</ol>
-<h2>Questions</h2>
-<div class="q"><p><strong>Q1.</strong> A 40 cm string is tied to tacks 24 cm apart. How far from the center does the pencil get along the line through the tacks, and how far straight out at right angles to that line? What is e?</p></div>
-
-<div class="q"><p><strong>Q2.</strong> Keep the tacks 24 cm apart and shorten the string to 30 cm. Predict b and e. Is the new ellipse rounder or thinner?</p></div>
-
-<div class="q"><p><strong>Q3.</strong> Mars's orbit has e = 0.0934. Draw it with a 40 cm string. By how much does b differ from a, and how far is the Sun from the center? Which would you notice by eye?</p></div>
-
-<div class="q"><p><strong>Q4.</strong> For Mercury, e = 0.206. Find the ratio of the aphelion distance to the perihelion distance. How does the intensity of sunlight at perihelion compare with that at aphelion?</p></div>
-
-<div class="q"><p><strong>Q5.</strong> Halley's Comet has e = 0.967. Find b/a and the ratio of aphelion to perihelion distance. Why should you not use the demo's <strong>Play</strong> button to say how long the comet spends near the Sun?</p></div>
-
-<div class="q"><p><strong>Q6.</strong> Why is the string length equal to the long axis, 2a? Hint: put the pencil at one end of that axis and add the two pieces.</p></div>
-<h2>Common misconceptions</h2>
-<ul>
-<li><strong>"The Sun is at the center of the ellipse."</strong> It is at one focus. Nothing is at the other focus, and the center is an empty point between them.</li>
-<li><strong>"Planetary orbits are very elongated."</strong> Textbook pictures often show them tilted in perspective. Seen face on, Earth's orbit has b equal to 99.986% of a.</li>
-<li><strong>"An ellipse is an oval, any stretched circle shape."</strong> An ellipse has a definite rule, d₁ + d₂ = 2a. An egg shape or a running track does not obey it.</li>
-<li><strong>"The seasons come from Earth's elliptical orbit."</strong> The distance changes by only about 3.4% between perihelion and aphelion. Seasons come from the tilt of Earth's axis, and the two hemispheres have opposite seasons at the same distance.</li>
-<li><strong>"A planet moves at a steady rate, like the pencil."</strong> It moves fastest at perihelion and slowest at aphelion (Kepler's second law).</li>
-</ul>
-<h2>How the demo works</h2>
-<ul>
-<li>The pencil's position is computed from the geometry: with foci F₁ and F₂ and string length 2a, a = half the string, c = half the tack separation and b = √(a² − c²). Seen from the center at angle ψ from the long axis, the distance to the curve is ab/√((b cos ψ)² + (a sin ψ)²).</li>
-<li><strong>Play</strong> turns the pencil around the center at a steady angle. It is a way of drawing, not the motion of a planet. For Kepler's second law, use the Kepler's Laws demo.</li>
-<li>The string does not stretch, and the tacks and pencil have no width. Real tacks and pencils have some width, which changes the curve slightly. A tack dragged too far is stopped at 98% of the string length, so the ellipse never collapses to a line.</li>
-<li>The orbit setups use the true eccentricity drawn at a size of a = 20 cm, so only the shape is to scale, not the size of one orbit against another.</li>
-<li>Eccentricities: E. M. Standish, JPL approximate Keplerian elements (J2000) for the planets and Pluto, and the JPL Small Body Database for Halley's Comet.</li>
-</ul><footer>Part of <a href="index.html">the teaching notes</a> for <a href="../index.html">Virtual Physics Demos</a>. © 2026 Steven Anderson. All rights reserved; see the <a href="../LICENSE.html">terms of use</a>.</footer>
-</main>
+<body>
+<p>These notes are now part of the <a href="kepler-orbits.html">Kepler's Laws</a> teaching notes.</p>
 </body>
 </html>

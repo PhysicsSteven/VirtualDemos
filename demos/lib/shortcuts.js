@@ -19,11 +19,6 @@ window.VD_SHORTCUTS = {
   "solar-system-scale": [
     ["Space", "Play or pause", "on the picture"]
   ],
-  "ellipse": [
-    ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the picture"],
-    ["N", "Label it yourself: pick the next name", "on the picture"],
-    ["← → Enter", "Label it yourself: choose a circle for the picked name, then drop it", "on the picture"]
-  ],
   "nerve-signals": [
     ["A B", "Pick recording electrode A or B (Axon)", "on the picture"],
     ["← →", "Move the picked electrode along the axon", "on the picture"],
@@ -82,9 +77,6 @@ window.VD_SHORTCUTS = {
   "ct-reconstruction": [
     ["↑ ↓ ← →", "Step the view shown on the scanner and the graph (Shift for ten)", "on the picture"],
     ["+ −", "Zoom the image in or out about its center", "on the picture"]
-  ],
-  "fate-of-the-universe": [
-    ["← → ↑ ↓", "Move your universe on the map of matter against dark energy (Shift for bigger steps)", "on the picture"]
   ],
   "series": [
     ["↑ ↓ ← →", "One more or one fewer term N (Shift for ten)", "on either graph"],
@@ -363,7 +355,8 @@ window.VD_SHORTCUTS = {
     ["← →", "Move the picked pointer or the eye (Shift for bigger steps)", "on the scale view"]
   ],
   "early-universe": [
-    ["H", "Make the Milky Way the home galaxy again (Expansion)", "on the picture"]
+    ["H", "Make the Milky Way the home galaxy again (Expansion)", "on the picture"],
+    ["← → ↑ ↓", "Move your universe on the map of matter against dark energy (Shift for bigger steps) (From today to the end)", "on the picture"]
   ],
   "eddy-currents": [],
   "electron-diffraction": [
@@ -540,7 +533,10 @@ window.VD_SHORTCUTS = {
     ["← →", "Turn the velocity of the picked body (Sandbox, Shift for smaller steps)", "on the picture"],
     ["↑ ↓", "Speed the picked body up or slow it down (Sandbox, Shift for smaller steps)", "on the picture"],
     ["C", "Put the picked body on a circular orbit around its host (Sandbox)", "on the picture"],
-    ["Delete", "Remove the picked body (Sandbox)", "on the picture"]
+    ["Delete", "Remove the picked body (Sandbox)", "on the picture"],
+    ["← →", "Move the pencil around the ellipse (Shift for small steps)", "on the drawing (Draw the ellipse view)"],
+    ["N", "Label it yourself: pick the next name", "on the drawing (Draw the ellipse view)"],
+    ["← → Enter", "Label it yourself: choose a circle for the picked name, then drop it", "on the drawing (Draw the ellipse view)"]
   ],
   "kundts-tube": [
     ["S", "Stroke the rod", "on the picture"],

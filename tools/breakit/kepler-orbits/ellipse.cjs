@@ -1,8 +1,8 @@
-/* Known values for the break-it test (tools/breakit.cjs), ellipse. Hook: window.__el (S, E, applyPreset, movePencilTo, targets, dropChip).
+/* Known values for the break-it test (tools/breakit.cjs), Kepler's Laws' Draw the ellipse view (from the Drawing an Ellipse demo, ids el-). Hook: window.__el (S, E, applyPreset, movePencilTo, targets, dropChip).
    With the string tight the pencil is always 2a from the two tacks together; b² + c² = a²; e = c/a stays below 1 (the tack clamp);
    the readouts show the ellipse's own a, c, b and e (unless Blind); a name only sits on a circle of its own kind. */
 const pre = `const H = window.__el; if (!H) return true; const S = H.S, E = H.E();
-  const rd = (k) => { for (const r of document.querySelectorAll('#out > div')) if (r.querySelector('dt').textContent.indexOf(k) === 0) return parseFloat(r.querySelector('dd').textContent.replace(/\\u2212/g, '-')); return null; };
+  const rd = (k) => { for (const r of document.querySelectorAll('#el-out > div')) if (r.querySelector('dt').textContent.indexOf(k) === 0) return parseFloat(r.querySelector('dd').textContent.replace(/\\u2212/g, '-')); return null; };
 `;
 module.exports = {
   checks: [
@@ -26,14 +26,14 @@ module.exports = {
   steps: [
     { name: 'drag tacks past the string, shrink the string under them, slack pencil, Play mid change, quiz with wrong and right drops, Sun on', fn: `(async () => {
       const H = window.__el, pause = (ms) => new Promise((r) => setTimeout(r, ms)), set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
-      document.getElementById('go').click(); await pause(300);
-      set('sC', '49'); await pause(150); set('sL', '10'); await pause(150); set('sC', '0'); await pause(150); set('sL', '50'); await pause(150);
+      document.getElementById('el-go').click(); await pause(300);
+      set('el-sC', '49'); await pause(150); set('el-sL', '10'); await pause(150); set('el-sC', '0'); await pause(150); set('el-sL', '50'); await pause(150);
       H.movePencilTo({ x: 0, y: 0 }); await pause(100); H.movePencilTo({ x: 100, y: 3 }); await pause(100);
-      for (const k of ['halley', 'circle', 'earth', 'start']) { document.querySelector('[data-p=' + k + ']').click(); await pause(150); }
-      document.getElementById('cQuiz').click(); await pause(150);
+      for (const k of ['halley', 'circle', 'earth', 'start']) { document.querySelector('#el-presets [data-p=' + k + ']').click(); await pause(150); }
+      document.getElementById('el-cQuiz').click(); await pause(150);
       const t = H.targets(); H.dropChip(H.S.chips[0], t.find((x) => x.id === 'ctr')); H.dropChip(H.S.chips[2], t.find((x) => x.id === 'ctr')); await pause(100);
-      document.getElementById('cSun').click(); await pause(150); document.getElementById('cQuiz').click(); await pause(100);
-      document.getElementById('labBlind').click(); await pause(100); document.getElementById('labBlind').click(); document.getElementById('reset').click();
+      document.getElementById('el-cSun').click(); await pause(150); document.getElementById('el-cQuiz').click(); await pause(100);
+      document.getElementById('el-labBlind').click(); await pause(100); document.getElementById('el-labBlind').click(); document.getElementById('el-reset').click();
     })()` },
   ],
 };

@@ -430,8 +430,7 @@
      "sec": "6.6",
      "title": "Satellites and Kepler’s Laws: An Argument for Simplicity",
      "demos": [
-      "kepler-orbits",
-      "ellipse"
+      "kepler-orbits"
      ],
      "worksheets": [
       "kepler-orbits"
@@ -2746,8 +2745,7 @@
      "title": "Cosmology and Particle Physics",
      "demos": [
       "early-universe",
-      "distance-ladder",
-      "fate-of-the-universe"
+      "distance-ladder"
      ],
      "worksheets": [
       "hubble-law",
@@ -2780,7 +2778,7 @@
      "demos": [
       "rotation-curves",
       "galaxy-clusters",
-      "fate-of-the-universe"
+      "early-universe"
      ],
      "worksheets": [
       "rotation-curves",
