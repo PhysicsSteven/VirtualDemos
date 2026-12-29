@@ -1012,6 +1012,8 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const mirrorG = new THREE.Group(); mirrorG.position.set(0, 0, H0); MRG.add(mirrorG);
     box(0.0025, 0.026, 0.03, std(0xf3efe9, 0.08, 1.0), 0, 0, 0, mirrorG);
     box(0.002, 0.028, 0.032, dark, -0.0022, 0, 0, mirrorG);
+    /* the reflecting face gets a thin bright rim and the back stays dark, so the face that turns reads at normal size (GPT VF-E) */
+    { const rimM = new THREE.MeshBasicMaterial({ color: 0xfff4e6 }); for (const [w, d, h, y, z] of [[0.0008, 0.028, 0.0012, 0, 0.0155], [0.0008, 0.028, 0.0012, 0, -0.0155], [0.0008, 0.0012, 0.03, 0.0135, 0], [0.0008, 0.0012, 0.03, -0.0135, 0]]) box(w, d, h, rimM, 0.0014, y, z, mirrorG); }
     const blur = cylZ(0.0135, 0.03, new THREE.MeshStandardMaterial({ color: 0xede7e0, transparent: true, opacity: 0.2, roughness: 0.2, metalness: 0.8, depthWrite: false }), 0, 0, 0, mirrorG);
     // speed control box with a meter and a knob
     const CB = { x: 0.13, y: -0.25 };
@@ -1038,6 +1040,10 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const mkPair = (r0, r1) => ({ core: beamSeg(r0, r1, bMat), glow: beamSeg(r0 * 3 + 0.002, r1 * 3 + 0.002, gMat) });
     const beams = { las: mkPair(0.0009, 0.0009), l1s: mkPair(0.0012, 0.0003), sl2: mkPair(0.0003, 0.0035), l2mr: mkPair(0.0035, 0.003), out: mkPair(0.003, 0.0012), bsimg: mkPair(0.0016, 0.0003),
       r1: mkPair(0.0012, 0.0012), r2: mkPair(0.0012, 0.0012), r3: mkPair(0.0012, 0.0006) };
+    /* which way the light runs: small arrowheads on the beams, outgoing near the start of each leg and returning near its end,
+       so where the two paths share a line both directions show (GPT VF-E, 2026-12-29) */
+    const headM = new THREE.MeshBasicMaterial({ color: 0xff7a5c, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+    const heads = Array.from({ length: 7 }, () => { const g = new THREE.ConeGeometry(0.009, 0.026, 12); g.translate(0, 0.013, 0); const m = new THREE.Mesh(g, headM.clone()); scene.add(m); return m; });
     const glowTex = mkTex(64, 64); { const x = glowTex.x, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); glowTex.t.needsUpdate = true; }
     const glow = (col, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex.t, color: col, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.set(s, s, 1); scene.add(sp); return sp; };
     const spots = { mf: glow(0xff4a30, 0.03), img: glow(0xff4a30, 0.02), las: glow(0xff4a30, 0.025), pulse: glow(0xffd0c0, 0.05), pulse2: glow(0xff3a20, 0.09) };
@@ -1058,7 +1064,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     /* every solid part casts a shadow; the table top takes them (beams, glows, grips, labels and glass do not) */
     scene.traverse((o) => { if (!o.isMesh || !o.material || o.material.transparent || o.material.isMeshBasicMaterial) return; o.castShadow = true; o.receiveShadow = true; });
     G.renderer = renderer; G.scene = scene; G.cam = cam; G.el = el;
-    Object.assign(G, { laserG, L1G, L2G, BSG, MRG, mirrorG, blur, MFG, beams, spots, brk, labels, setLabel, ctl, knob, knobTop, thimble, knurl, l2Grip, mfGrip, knobGrip, thGrip, l1Grip, L2lens, mfHolder });
+    Object.assign(G, { heads, laserG, L1G, L2G, BSG, MRG, mirrorG, blur, MFG, beams, spots, brk, labels, setLabel, ctl, knob, knobTop, thimble, knurl, l2Grip, mfGrip, knobGrip, thGrip, l1Grip, L2lens, mfHolder });
     G.pick = [{ id: 'L2', objs: [L2G], grip: l2Grip, cursor: 'ew-resize' }, { id: 'L1', objs: [L1G], grip: l1Grip, cursor: 'ew-resize' }, { id: 'MF', objs: [MFG], grip: mfGrip, cursor: 'move' },
       { id: 'knob', objs: [knob], grip: knobGrip, cursor: 'ns-resize' }, { id: 'thimble', objs: [thimble, knurl], grip: thGrip, cursor: 'ns-resize' }];
     G.ready = true;
@@ -1094,6 +1100,10 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     placeSeg(G.beams.las, V(b.xLas, 0), pL1, true, pa); placeSeg(G.beams.l1s, pL1, pS, true, pa); placeSeg(G.beams.sl2, pS, pL2, true, pa);
     placeSeg(G.beams.l2mr, pL2, pMR, true, pa); placeSeg(G.beams.out, pMR, b.pMF, true, pa); placeSeg(G.beams.bsimg, pBS, pImg, true, slow ? 0.1 : 0.8);
     G.brk.position.copy(brkAt); G.brk.rotation.z = Math.atan2(b.u.y, b.u.x);
+    { /* arrowheads: [from, to, where along it, out (true) or back]; the return shares the outgoing line in normal running */
+      const legs = [[V(b.xLas, 0), pL1, 0.5, true], [pS, pL2, 0.35, true], [pMR, b.pMF, 0.3, true], [b.pMF, pMR, 0.62, false], [pL2, pMR, 0.35, true], [pMR, pL2, 0.75, false], [pBS, pImg, 0.55, false]];
+      legs.forEach(([a, c, f, out], i) => { const m = G.heads[i], d = new THREE.Vector3().subVectors(c, a), L = d.length(); m.visible = !slow && L > 1e-3; if (!m.visible) return;
+        d.normalize(); m.position.copy(a).addScaledVector(d, f * L); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); m.material.opacity = out ? 0.95 : 0.75; m.scale.setScalar(projOn() ? 1.3 : 1); }); }
     G.spots.mf.position.copy(b.pMF).add(b.u.clone().multiplyScalar(-0.012)); G.spots.mf.visible = !slow;
     G.spots.img.position.copy(pImg); G.spots.img.visible = !slow;
     G.spots.las.position.copy(V(b.xLas, 0));
@@ -1121,7 +1131,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     const L = G.labels, put = (o, p, txt) => { o.sp.visible = on; if (!on) return; if (txt) G.setLabel(o, txt); o.sp.position.copy(p); const asp = 768 / 96; o.sp.scale.set(ls * asp, ls, 1); };
     put(L.laser, V(b.xLas - 0.15, 0, H0 + 0.06)); put(L.L1, V(b.xL1, 0, H0 + 0.05)); put(L.BS, V(b.xBS, -0.29, H0 + 0.045));
     put(L.L2, V(b.xL2, 0, H0 + 0.065)); /* the 3D mirror turns about 1 rev/s on screen while the readout says up to 1000 rev/s: say so on the mirror itself (student view, 2026-11-15) */
-    put(L.MR, V(0, 0, H0 + 0.055), (S.view !== 'slow' && S.revs) ? 'MR, turn drawn slowed' : 'MR'); put(L.MF, V(b.pMF.x, b.pMF.y, H0 + 0.085));
+    put(L.MR, V(0, 0, H0 + 0.09), (S.view !== 'slow' && S.revs) ? 'MR, turn drawn slowed' : 'MR'); put(L.MF, V(b.pMF.x, b.pMF.y, H0 + 0.085));
     put(L.ctl, V(CBX(), -0.2, 0.135)); put(L.D, V(brkAt.x, brkAt.y, H0 + 0.05), `D = ${S.D.toFixed(2)} m, not to scale`);
     // grips
     G.l2Grip.position.set(b.xL2, 0, 0.052); G.l1Grip.position.set(b.xL1, 0, 0.052); G.mfGrip.position.set(b.pMF.x, b.pMF.y, 0.03);
