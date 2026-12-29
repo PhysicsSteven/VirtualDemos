@@ -2,7 +2,7 @@
 // Center of Mass: weighted average, the exploding firework's CM parabola, the boat.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('center-of-mass', 'G,centre,firework,boatShift,adaptSimpson,laminaStrips,laminaExact,pappusVolumes,pinTip');
+const c = core('collisions', 'G,centre,firework,boatShift,adaptSimpson,laminaStrips,laminaExact,pappusVolumes,pinTip');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }

@@ -40,9 +40,7 @@
       "potential-curves",
       "energy-track",
       "energy-sources",
-      "impulse",
       "collisions",
-      "center-of-mass",
       "rocket"
      ]
     },

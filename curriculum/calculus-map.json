@@ -279,7 +279,7 @@
        "demos": [
         "integrals",
         "derivatives",
-        "impulse"
+        "collisions"
        ],
        "worksheets": [
         "impulse"
@@ -302,7 +302,7 @@
        "title": "Integration Formulas and the Net Change Theorem",
        "demos": [
         "motion-graphs",
-        "impulse"
+        "collisions"
        ],
        "worksheets": [
         "motion-graphs",
@@ -371,7 +371,7 @@
        "sec": "6.6",
        "title": "Moments and Centers of Mass",
        "demos": [
-        "center-of-mass",
+        "collisions",
         "equilibrium"
        ],
        "worksheets": [
@@ -432,7 +432,7 @@
        "demos": [
         "integrals",
         "derivatives",
-        "impulse"
+        "collisions"
        ],
        "worksheets": [
         "impulse"
@@ -455,7 +455,7 @@
        "title": "Integration Formulas and the Net Change Theorem",
        "demos": [
         "motion-graphs",
-        "impulse"
+        "collisions"
        ],
        "worksheets": [
         "motion-graphs",
@@ -524,7 +524,7 @@
        "sec": "2.6",
        "title": "Moments and Centers of Mass",
        "demos": [
-        "center-of-mass",
+        "collisions",
         "equilibrium"
        ],
        "worksheets": [
@@ -1078,7 +1078,7 @@
        "title": "Calculating Centers of Mass and Moments of Inertia",
        "demos": [
         "multiple-integrals",
-        "center-of-mass",
+        "collisions",
         "rotation",
         "rotational-dynamics"
        ]
