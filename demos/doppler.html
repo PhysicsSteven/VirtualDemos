@@ -1182,13 +1182,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const losM = new THREE.LineDashedMaterial({ dashSize: 3, gapSize: 3, transparent: true, opacity: 0.85 }), los = new THREE.LineSegments(losG, losM); los.frustumCulled = false; scene.add(los);
     // crests: spheres (instanced, faint, brighter at the rim) and their circles on the ground (one set of line segments)
     const shellM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { uCol: { value: new THREE.Color() }, uK: { value: 1 }, uBase: { value: 0.035 } },
-      vertexShader: 'attribute float aAlpha; varying float vA; varying vec3 vN; varying vec3 vV; varying float vZ;\n' +
+      uniforms: { uCol: { value: new THREE.Color() }, uK: { value: 1 }, uBase: { value: 0.035 }, uNear: { value: 1 } },
+      vertexShader: 'attribute float aAlpha; varying float vA; varying vec3 vN; varying vec3 vV; varying float vZ; varying float vD;\n' +
         'void main() { vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0); vZ = wp.z; vN = normalize(mat3(modelMatrix * instanceMatrix) * normal);\n' +
-        ' vV = normalize(cameraPosition - wp.xyz); vA = aAlpha; gl_Position = projectionMatrix * viewMatrix * wp; }',
-      fragmentShader: 'uniform vec3 uCol; uniform float uK; uniform float uBase; varying float vA; varying vec3 vN; varying vec3 vV; varying float vZ;\n' +
+        ' vV = normalize(cameraPosition - wp.xyz); vD = length(cameraPosition - wp.xyz); vA = aAlpha; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: 'uniform vec3 uCol; uniform float uK; uniform float uBase; varying float vA; varying vec3 vN; varying vec3 vV; varying float vZ; varying float vD;\n' +
         'void main() { if (vZ < -0.05) discard; float rim = 1.0 - abs(dot(normalize(vN), normalize(vV)));\n' +
-        ' gl_FragColor = vec4(uCol, vA * uK * (uBase + 0.6 * pow(rim, 4.0))); }' });
+        ' gl_FragColor = vec4(uCol, vA * uK * (uBase + 0.6 * pow(rim, 4.0)) * smoothstep(0.4 * uNear, uNear, vD)); }' });
+    /* Drawing only: a crest's wall thins out as it nears the camera, so a sphere sweeping past the viewpoint no longer washes the
+       whole picture pale for a frame and then vanishes (motion check, Steve 2026-12-29). */
     const shells = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 48, 24), shellM, MAXC);
     const aAlpha = new THREE.InstancedBufferAttribute(new Float32Array(MAXC), 1); shells.geometry.setAttribute('aAlpha', aAlpha);
     shells.frustumCulled = false; shells.renderOrder = 2; scene.add(shells);
@@ -1270,7 +1272,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const ow = w3(S.ox, S.oy); g.cam.fov = 55; g.cam.position.set(ow[0], ow[1], ow[2] + 1.6); g.cam.up.set(0, 0, 1);
       g.cam.lookAt(sw[0], sw[1], sw[2] + (D3.plane === 'ground' ? 1.5 : 0)); dist = 300;
     } else { g.cam.fov = 34; VD3.place(g.cam, o, new THREE.Vector3(c0[0], c0[1], c0[2]), dist); }
-    g.cam.far = dist * 8 + 3000; g.cam.near = Math.max(0.3, dist / 2000); g.cam.updateProjectionMatrix();
+    g.cam.far = dist * 8 + 3000; g.cam.near = Math.max(0.3, dist / 2000); g.cam.updateProjectionMatrix(); g.shellM.uniforms.uNear.value = 0.25 * dist;
     g.scene.fog.near = dist * 1.4; g.scene.fog.far = dist * 5 + 800;
   }
   const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);

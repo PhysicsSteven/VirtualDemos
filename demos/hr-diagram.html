@@ -1221,6 +1221,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   function updateCluster() {
     for (const c of CL) c.st = stateAtAge(c.track, S.cAge);
+    if (S.selAuto && S.playing) {
+      /* while the cluster ages, follow the turnoff star (the heaviest still on the main sequence): each giant lives less than a
+         frame at this pace, so following the brightest star flipped the to scale strip between giants of very different
+         sizes every frame (Steve 2026-12-29, motion check). The turnoff star changes smoothly with age. */
+      let best = -1, bm = -Infinity;
+      CL.forEach((c, i) => { if (c.st.p.key === 'ms' && c.M > bm) { bm = c.M; best = i; } });
+      if (best >= 0) { S.sel = best; return; }
+    }
     if (S.selAuto) {   // brightest star still on the diagram
       let best = -1, bl = -Infinity;
       CL.forEach((c, i) => { if (!c.st.p.gone && c.st.p.key !== 'wd' && c.st.p.key !== 'knee' && c.st.ll > bl) { bl = c.st.ll; best = i; } });

@@ -828,7 +828,18 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     void top;
   }
 
+  /* Steve 2026-12-29 (motion check): when the loop starts over, the light from the events no longer vanishes in one frame;
+     everything the moving now draws fades out over the loop's last 0.4 s of play and back in over its first 0.4 s */
+  function nowFade() {
+    if (!playing || reduce) return 1;
+    const b = viewBounds(), len = Math.max(1e-6, 0.4 * playRate());
+    return Math.max(0, Math.min(1, (b.t1 + 0.5 - nowT) / len, (nowT - b.t0) / len + 0.15));
+  }
   function drawNow() {
+    ctx.save(); ctx.globalAlpha = nowFade();
+    try { drawNowInner(); } finally { ctx.restore(); }
+  }
+  function drawNowInner() {
     const R = BIG();
     const col = S.mode === 'moving' ? C.pos : C.neg;
     // light pulses from events already reached

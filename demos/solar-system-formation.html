@@ -1170,7 +1170,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     else if (c === 'moon' || (c === 'impacts' && !MOON()) || (c === 'grow' && !IMP())) { const D = MOON(); if (c === 'moon' && D) { SY.mt = D.frames[D.frames.length - 1][0]; SY.moonU = 1; } SY.done = true; }
     else storyChapter(SY.ch + 1);
   }
-  const gasLeftStory = () => (SY.gt <= STORY.tGas * 0.8 ? 1 : Math.max(0, (STORY.tGas - SY.gt) / (0.2 * STORY.tGas)));
+  /* Drawing only: the gas disk thins smoothly over the last factor of 2 in time before the model's gas lifetime, eased in log time
+     so the fade takes about 2 s at 1x instead of a 0.2 s drop (motion check, Steve 2026-12-29). */
+  const gasLeftStory = () => { const u = Math.max(0, Math.min(1, Math.log(STORY.tGas / SY.gt) / Math.LN2)); return u * u * (3 - 2 * u); };
   /* what the caption says: the chapter's opening line, then what is happening now */
   function storyCaption() {
     const c = CHAPTERS[SY.ch].k, fl = frostLine(STORY.L), rd = diskRadius(STORY.r0, STORY.P0);

@@ -67,5 +67,9 @@ group('Vortices: an imprinted winding is found with its sign and to within a ten
 });
 group('Absorbing edge: the mask is 1 inside 85 % of the half width and falls toward the edge', () => {
   const gr = c.makeGrid(64, 10), m = c.absorber(gr, 0.01, 40); assert.strictEqual(m[32 * 64 + 32], 1); assert(m[32 * 64 + 0] < 1 && m[32 * 64 + 0] > 0.6);
+
+  /* the wide, gentle edge the free flight uses: 1 inside 60 % of the half width, below 1 beyond it */
+  const w = c.absorber(gr, 0.01, 10, 0.6), i60 = gr.x.findIndex((u) => u > -0.6 * 10), o60 = i60 - 2;
+  assert.strictEqual(w[32 * 64 + i60], 1); assert(w[32 * 64 + o60] < 1 && w[32 * 64 + 0] < w[32 * 64 + o60]);
 });
 console.log(`${n} groups passed`);

@@ -223,10 +223,12 @@ html.vd-fs .pane { min-height: calc(100svh - 120px); }
     if (gr.mask) for (let q = 0; q < n * n; q++) { re[q] *= gr.mask[q]; im[q] *= gr.mask[q]; }
     if (mode !== 'real') normalize(gr);
   }
-  /* an absorbing edge for free flight: atoms that reach the outer tenth of the grid fade out (rate κ per unit time), so nothing
-     wraps around the periodic grid; the atom count then falls, and the page says so */
-  function absorber(gr, dt, kappa) {
-    const { n, x, half } = gr, m = new Float64Array(n * n), edge = 0.85 * half, fall = (u) => { const a = Math.abs(u); return a < edge ? 0 : ((a - edge) / (half - edge)) ** 2; };
+  /* an absorbing edge for free flight: atoms that reach the outer part of the grid (beyond the fraction ef of the half width)
+     fade out (rate up to κ per unit time), so nothing wraps around the periodic grid; the atom count then falls, and the page says
+     so. A wide, gentle edge reflects far less of the slow atoms than a narrow, steep one: with ef 0.85 and κ 40 the last tenth of
+     the atoms bounced back into a checkerboard that flickered after about 150 ms (motion check, Steve 2026-12-29) */
+  function absorber(gr, dt, kappa, ef = 0.85) {
+    const { n, x, half } = gr, m = new Float64Array(n * n), edge = ef * half, fall = (u) => { const a = Math.abs(u); return a < edge ? 0 : ((a - edge) / (half - edge)) ** 2; };
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) m[j * n + i] = Math.exp(-kappa * dt * (fall(x[i]) + fall(x[j])));
     return m;
   }
@@ -345,7 +347,7 @@ html.vd-fs .pane { min-height: calc(100svh - 120px); }
   function prepare() {
     const c = cfg(); G = S.inter ? couplingG(S.N, A_RB87, M_RB87, W_AX) : 0;
     gr = makeGrid(c.n, c.half); dt = stableDt(gr);
-    gr.mask = c.absorb ? absorber(gr, dt, 40) : null;
+    gr.mask = c.absorb ? absorber(gr, dt, 10, 0.6) : null;   /* the edge starts at 19 a⊥, outside the 18 a⊥ view */
     const pn = (c.prep.n || c.n), pg = makeGrid(pn, c.half * pn / c.n), PV = potential(pg, c.prep.P);
     seed(pg, G, c.prep.P.x0 || 0, 0);
     prep = { pg, PV, done: 0, total: c.prep.imprint ? 500 : 400, imprint: c.prep.imprint };
