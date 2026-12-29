@@ -4,7 +4,7 @@
 // trapped flux when the field is removed.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('superconducting-vortices', 'besselK0,besselK1,makeStrip,setField,fillInside,stepV,profile,PHI0,MU0,LAMBDA,BU,latticeSpacing,beanSlope');
+const c = core('superconductors', 'besselK0,besselK1,makeStrip,setField,fillInside,stepV,profile,PHI0,MU0,LAMBDA,BU,latticeSpacing,beanSlope');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }

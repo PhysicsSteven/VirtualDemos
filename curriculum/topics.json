@@ -202,8 +202,7 @@
       "magnetism-in-matter",
       "e-over-m",
       "relativity-em",
-      "superconducting-levitation",
-      "superconducting-vortices"
+      "superconductors"
      ]
     },
     {
@@ -307,8 +306,6 @@
       "molecules",
       "solids",
       "superconductors",
-      "superconducting-levitation",
-      "superconducting-vortices",
       "superfluid-helium",
       "bose-einstein",
       "condensate-waves"

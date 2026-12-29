@@ -7102,9 +7102,7 @@
       "status": "usable",
       "demos": [
         "resistivity",
-        "superconductors",
-        "superconducting-levitation",
-        "superconducting-vortices"
+        "superconductors"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Resistivity of a wire: cold stage with superconductors (critical temperatures). Superconductors and the Meissner Effect (2026-10-24, Claude): field expulsion from a type I sphere, a perfect conductor for contrast, Bc(T) from Table 9.5 and Equation 9.39; worksheet meissner-effect. Superconducting Levitation and Flux Pinning (2026-11-05, Claude): a magnet over a type II puck, Bean critical state on rings; zero field cooled floating, field cooled pinning and hanging; no worksheet (Steve 2026-11-05). Vortices in a Superconductor (2026-11-05, Claude): London vortices in a YBCO slab, Abrikosov lattice, pinning and Bean slopes, trapped flux; no worksheet.",
       "unit": "condensed-matter"
@@ -10841,50 +10839,12 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-24 (Claude). A type I sphere 10.00 mm across in a solenoid: exact field lines (uniform field plus the sphere's dipole), Meissner state, intermediate state from (2/3)Bc to Bc, normal above; a perfect conductor (zero resistance only) keeps the flux it had at cooling. Tc and Bc(0) from OpenStax Vol. 3 Table 9.5, Bc(T) from Equation 9.39; magnetometer and equator Hall probe; mystery metal. Worksheet meissner-effect with a key from real runs in TeacherKeys.",
+      "note": "New 2026-10-24 (Claude). A type I sphere 10.00 mm across in a solenoid: exact field lines (uniform field plus the sphere's dipole), Meissner state, intermediate state from (2/3)Bc to Bc, normal above; a perfect conductor (zero resistance only) keeps the flux it had at cooling. Tc and Bc(0) from OpenStax Vol. 3 Table 9.5, Bc(T) from Equation 9.39; magnetometer and equator Hall probe; mystery metal. Worksheet meissner-effect with a key from real runs in TeacherKeys. Merged 2026-12-29 (Steve, condensing overlapping demos) with Vortices in a Superconductor and Superconducting Levitation as the views Field in threads (?scene=vortices: London vortices in a YBCO slab, λ = 141.5 nm, random point pins, Bean profiles) and Magnet held in place (?scene=levitation: NdFeB magnet over a YBCO puck, Bean critical state ring model); the old pages forward there.",
       "handouts": [
         "meissner-effect"
       ],
-      "title": "Superconductors and the Meissner Effect",
+      "title": "Superconductors in a Magnetic Field",
       "url": "demos/superconductors.html"
-    },
-    {
-      "demo": "superconducting-levitation",
-      "course": [
-        "modern"
-      ],
-      "sections": [
-        {
-          "vol": 3,
-          "sec": "9.8",
-          "title": "Superconductivity"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-11-05 (Claude). A NdFeB magnet on the axis of a type II puck in liquid nitrogen. Bean critical state: the puck is rings whose currents follow flux conservation until they reach jc; mutual inductances from Maxwell's formula. Zero field cooled floating, a weak puck that damps, a hard push, field cooled pinning and hanging, warming. Flat cross section with field lines and a 3D view. Steve: no worksheet yet.",
-      "title": "Superconducting Levitation and Flux Pinning",
-      "url": "demos/superconducting-levitation.html"
-    },
-    {
-      "demo": "superconducting-vortices",
-      "course": [
-        "modern"
-      ],
-      "sections": [
-        {
-          "vol": 3,
-          "sec": "9.8",
-          "title": "Superconductivity"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "New 2026-11-05 (Claude). A YBCO slab seen along the field (λ = 141.5 nm, Harshman et al. 1989): London vortices, each one flux quantum h/2e, repelling as K1(r/λ), overdamped motion, random point pins; the applied field enters at the faces (Bean boundary condition). Abrikosov lattice, Bean slopes and the critical current density, trapped flux, field cooled roof, hysteresis loop. Steve: no worksheet yet.",
-      "title": "Vortices in a Superconductor",
-      "url": "demos/superconducting-vortices.html"
     },
     {
       "demo": "sound-intensity",

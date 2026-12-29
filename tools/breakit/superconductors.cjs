@@ -10,7 +10,7 @@ const pre = `const K = window.__sc; if (!K) return true;
   const rd = (a) => { for (const d of document.querySelectorAll('#out > div')) if (d.querySelector('dt').textContent === a) return d.querySelector('dd').textContent.replace(/\\u2212/g, '-'); return null; };
   const cold = S.T < mt.Tc, Bc = cold ? mt.Bc0 * (1 - (S.T / mt.Tc) ** 2) : 0;
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "critical field Bc(0)[1 - (T/Tc)^2] below Tc, zero above, and the readout shows it", fn: `(() => { ${pre}
       if (!(Bc >= 0) || !isFinite(Bc)) return 'Bc is ' + Bc;
@@ -78,3 +78,19 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Superconductors in a Magnetic Field has three views (merged 2026-12-29). The checks above are the Field pushed out view's; the
+   Field in threads and Magnet held in place views keep their own known values in superconductors/vortices.cjs and
+   superconductors/levitation.cjs, written for the pages they came from. Here their element ids get the view's prefix (vx-, lv-),
+   each check passes while its view is not on show, and each step opens its view first and the first view again after. */
+const view = (scene, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id);
+  const shown = `if (!window.__super || window.__super.scene !== '${scene}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${scene} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${scene} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.__super.setScene('${scene}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__super.setScene('meissner'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const VX = view('vortices', 'vx-', ['out', 'presets', 'spdSeg', 'sB', 'sFp', 'sNp'], require('./superconductors/vortices.cjs'));
+const LV = view('levitation', 'lv-', ['out', 'presets', 'sideSeg', 'go', 'temp', 'sHand', 'sJc', 'sBr', 'sDia', 'sLen', 'sPD', 'sPH'], require('./superconductors/levitation.cjs'));
+module.exports = { checks: [...own.checks, ...VX.checks, ...LV.checks], steps: [...own.steps, ...VX.steps, ...LV.steps] };

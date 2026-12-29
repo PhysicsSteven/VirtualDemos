@@ -897,12 +897,10 @@ window.VD_SHORTCUTS = {
   "sun-surface": [
     ["← →", "Move the date a month in Cycle (Shift for a year)", "on the picture"]
   ],
-  "superconducting-levitation": [
-    ["↑ ↓", "Move the hand holding the magnet, changing the gap (Shift: larger steps)", "on the picture"]
-  ],
   "superconductors": [
-    ["↑ ↓", "Raise or lower the magnetic field B (Shift: larger steps)", "on the picture"],
-    ["← →", "Lower or raise the temperature T (Shift: larger steps)", "on the picture"]
+    ["↑ ↓", "Raise or lower the magnetic field B (Shift: larger steps)", "on the picture (Field pushed out view)"],
+    ["← →", "Lower or raise the temperature T (Shift: larger steps)", "on the picture (Field pushed out view)"],
+    ["↑ ↓", "Move the hand holding the magnet, changing the gap (Shift: larger steps)", "on the picture (Magnet held in place view)"]
   ],
   "telescope-aberrations": [],
   "temperature": [

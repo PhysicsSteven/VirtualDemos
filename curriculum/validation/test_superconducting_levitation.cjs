@@ -3,7 +3,7 @@
 // flux pinning after field cooling, energy balance on a closed path, and convergence with the number of rings.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('superconducting-levitation', 'MU0,NR,ellipKE,mutual,dMutual,build,magFlux,cool,warm,step,force,fluxAt,imageForce');
+const c = core('superconductors', 'MU0,NR,ellipKE,mutual,dMutual,build,magFlux,cool,warm,step,force,fluxAt,imageForce');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.abs(b), `${w || ''}: expected ${b}, got ${a}`);
 function group(name, f) { f(); n++; console.log('PASS', name); }
