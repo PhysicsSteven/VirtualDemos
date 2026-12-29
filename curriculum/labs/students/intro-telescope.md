@@ -6,7 +6,7 @@ Student worksheet · Astro 2203
 <details class="about" markdown="1">
 <summary>About the demo</summary>
 
-**Setups in the demo:** "Magnifier"; "Compound microscope"; "Keplerian telescope"; "Galilean telescope"; "Terrestrial telescope"; "Start from scratch".
+**Setups in the demo:** "Magnifier"; "Compound microscope"; "Keplerian telescope"; "Galilean telescope"; "Terrestrial telescope"; "Telescope on the Moon"; "Start from scratch".
 
 **Using the demo.**
 

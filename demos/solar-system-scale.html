@@ -263,7 +263,7 @@
     const x = q0 * cam.r[0] + q1 * cam.r[1], y = q0 * cam.u[0] + q1 * cam.u[1] + q2 * cam.u[2];
     return [W / 2 + cam.F * x / z, H / 2 - cam.F * y / z, z];
   }
-  let rotC = 1, rotS = 0;
+  let rotC = 1, rotS = 0, LABELS = [];
   const turn = (p) => [rotC * p[0] - rotS * p[1], rotS * p[0] + rotC * p[1], p[2]];
 
   function draw() {
@@ -324,7 +324,8 @@
     const bodies = [{ k: 'sun', p: [0, 0, 0], R: RSUN / AU_KM }].concat(ORDER.map((k) => ({ k, p: PP[k], R: PL[k].R / AU_KM })));
     const sunS = proj([0, 0, 0]);
     for (const b of bodies) b.s = proj(b.p);
-    bodies.filter((b) => b.s).sort((x, y) => y.s[2] - x.s[2]).forEach((b) => drawBody(b, sunS, P));
+    LABELS = []; bodies.filter((b) => b.s).sort((x, y) => y.s[2] - x.s[2]).forEach((b) => drawBody(b, sunS, P));
+    LABELS.forEach((f) => f());   /* names last, so no body covers one */
     /* scale bar: lengths at the distance of the center of the view */
     const perPx = cam.d / cam.F, want0 = 120 * P * perPx, inKm = want0 < 0.02, want = inKm ? want0 * AU_KM : want0;
     const e10 = Math.pow(10, Math.floor(Math.log10(want))), nice = [1, 2, 5, 10].map((m) => m * e10).filter((v) => v <= want).pop() || e10;
@@ -333,8 +334,9 @@
     const lab = inKm ? `${Math.round(nice).toLocaleString('en-US')} km` : `${+nice.toPrecision(2)} AU`;
     ctx.fillStyle = '#d8dbe4'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(`${lab} at the center of the view`, x0, y0 - 6);
     ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(216,219,228,0.75)';
-    ctx.fillText(S.size === 'true' ? 'True sizes: bodies on the same scale as the distances' : 'Sizes enlarged to be seen; distances to scale', W - 12 * P, H - 12 * P);
-    if (S.frame !== 'none') ctx.fillText(`Turning with ${PL[S.frame].name}`, W - 12 * P, H - 28 * P);
+    const up = W < 620 ? 34 * P : 0;   /* narrow: above the scale bar's label, not on it */
+    ctx.fillText(S.size === 'true' ? 'True sizes: bodies on the same scale as the distances' : 'Sizes enlarged to be seen; distances to scale', W - 12 * P, H - 12 * P - up);
+    if (S.frame !== 'none') ctx.fillText(`Turning with ${PL[S.frame].name}`, W - 12 * P, H - 28 * P - up);
     ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#e8eaf0'; ctx.font = `600 ${15 * P}px ${getComputedStyle(document.documentElement).getPropertyValue('--font-mono') || 'monospace'}`;
     ctx.fillText(dateText(S.jd), 14 * P, 12 * P);
     dirty = false;
@@ -350,7 +352,7 @@
       g.addColorStop(0, 'rgba(255,236,170,0.55)'); g.addColorStop(1, 'rgba(255,200,90,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s[0], s[1], r * 3 + 8 * P, 0, 2 * Math.PI); ctx.fill();
       ctx.fillStyle = '#fff1c4'; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 2 * Math.PI); ctx.fill();
-      if ($('cNames').checked) label('Sun', s, r, P, '#ffe9a8');
+      if ($('cNames').checked) LABELS.push(() => label('Sun', s, r, P, '#ffe9a8'));
       return;
     }
     const col = PL[b.k].col, wr = r * s[2] / cam.F;   /* the drawn radius back in AU, for the ring */
@@ -376,9 +378,12 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 2 * Math.PI); ctx.fill();
     }
     ringPart(true);
-    if ($('cNames').checked && (!sunS || Math.hypot(s[0] - sunS[0], s[1] - sunS[1]) > 22 * P || S.follow === b.k)) label(PL[b.k].name, s, ring ? r * 2.3 : r, P, shade(col, 1.15));
+    /* a planet inside the Sun's enlarged disk and glow gets no name (it would sit on the Sun's) */
+    const sunR = !sunS || S.size === 'true' ? 0 : 1.6 * Math.max(cam.F * (RSUN / AU_KM) / sunS[2], 13 * P);
+    if ($('cNames').checked && (!sunS || Math.hypot(s[0] - sunS[0], s[1] - sunS[1]) > Math.max(22 * P, sunR + r) || S.follow === b.k)) LABELS.push(() => label(PL[b.k].name, s, ring ? r * 2.3 : r, P, shade(col, 1.15), sunS && S.follow !== b.k && sunS[0] > s[0]));
   }
-  function label(t, s, r, P, col) { ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `600 ${12.5 * P}px system-ui, sans-serif`; ctx.fillText(t, s[0] + r + 5 * P, s[1] - r - 3 * P); }
+  /* a name beside its body, to the upper right, or the upper left when the Sun is to the right (so it reads clear of the Sun) */
+  function label(t, s, r, P, col, left) { ctx.fillStyle = col; ctx.textAlign = left ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.font = `600 ${12.5 * P}px system-ui, sans-serif`; ctx.fillText(t, s[0] + (left ? -1 : 1) * (r + 5 * P), s[1] - r - 3 * P); }
 
   function readouts() {
     const dd = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
@@ -396,7 +401,7 @@
     $('table').innerHTML = h + '</table>';
   }
 
-  function setRun(on) { S.run = on; $('go').textContent = on ? 'Pause' : 'Play'; $('go').classList.toggle('attn', !on); }
+  function setRun(on) { S.run = on; $('go').textContent = on ? 'Pause' : 'Play'; $('go').classList.toggle('attn', !on); if (!on) { readouts(); dirty = true; } }   /* on pause the strip's date and the readouts catch up with the picture */
   function setSize(v) { S.size = v; for (const b of document.querySelectorAll('#sizeSeg button')) b.setAttribute('aria-pressed', String(b.dataset.size === v)); dirty = true; }
   function setFrame(v) { S.frame = v; $('frame').value = v; S.frameL0 = v === 'none' ? 0 : meanLong(v, S.jd); dirty = true; }
   function applyPreset(k) {

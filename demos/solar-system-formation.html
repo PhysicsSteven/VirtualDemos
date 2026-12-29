@@ -1033,6 +1033,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* the view carries on from the chapter before (eased from there), except where the scale itself changes: the cloud starts
        wide, and the Moon's chapter is in km and opens at its own scale (the giant impacts chapter ends zoomed onto the young Earth) */
     const ck = CHAPTERS[SY.ch].k; SY.view = ck === 'cloud' ? STORY.r0 * 1.15 : ck === 'moon' ? storyView().R : Math.min(SY.view, 52);
+    /* the Moon's chapter is in km about the impact's center of mass: its camera starts there, not eased from the last chapter's
+       target (in that chapter's units), which swept the young Earth across the screen for about a second */
+    if (ck === 'moon') SY.at = null;
     if ($('selChapter')) $('selChapter').value = String(SY.ch);
   }
   const CHAPTER_CAM = { cloud: { ph: 1.32 }, disk: { ph: 0.95 }, grow: { ph: 0.82 }, impacts: { ph: 0.9 }, moon: { ph: 0.62 } };

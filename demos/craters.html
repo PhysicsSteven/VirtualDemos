@@ -667,8 +667,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       for (let k = 1; k <= 450; k++) { const T = k / 100, y = Math.log10(density(body, D, T)); k > 1 ? c.lineTo(A.X(T), A.Y(y)) : c.moveTo(A.X(T), A.Y(y)); } c.stroke(); c.restore();
       const n = marked() / areaKm2();
       if (n > 0) { const y = Math.log10(n), a = ageFrom(body, D, n);
-        c.strokeStyle = K.mark; c.setLineDash([5 * p, 4 * p]); c.lineWidth = 1.5 * p; c.beginPath(); c.moveTo(A.Lm, A.Y(y)); c.lineTo(a == null ? A.Lm + A.pw : A.X(a), A.Y(y)); if (a != null) c.lineTo(A.X(a), A.Tm + A.ph); c.stroke(); c.setLineDash([]);
-        c.font = `600 ${10.5 * p}px ${K.ui}`; c.fillStyle = K.mark; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(`your count: ${marked()} in ${areaKm2().toLocaleString('en-US')} km²`, A.Lm + 6 * p, A.Y(y) - 3 * p); }
+        /* a count below the graph's lowest line (the first few marks on a young floor) is drawn on the box's bottom edge, so its label
+           stays inside the box instead of over the axis title (student run 2026-12-29) */
+        const yy = Math.max(A.Tm, Math.min(A.Tm + A.ph, A.Y(y)));
+        c.strokeStyle = K.mark; c.setLineDash([5 * p, 4 * p]); c.lineWidth = 1.5 * p; c.beginPath(); c.moveTo(A.Lm, yy); c.lineTo(a == null ? A.Lm + A.pw : A.X(a), yy); if (a != null) c.lineTo(A.X(a), A.Tm + A.ph); c.stroke(); c.setLineDash([]);
+        c.font = `600 ${10.5 * p}px ${K.ui}`; c.fillStyle = K.mark; c.textAlign = 'left'; c.textBaseline = yy - A.Tm < 16 * p ? 'top' : 'bottom'; c.fillText(`your count: ${marked()} in ${areaKm2().toLocaleString('en-US')} km²`, A.Lm + 6 * p, yy + (yy - A.Tm < 16 * p ? 3 : -3) * p); }
       if (S.show && !S.blind) { const T = S.surf.T; c.strokeStyle = K.gauge; c.lineWidth = 1.2 * p; c.beginPath(); c.moveTo(A.X(T), A.Tm); c.lineTo(A.X(T), A.Tm + A.ph); c.stroke();
         c.fillStyle = K.gauge; c.textAlign = 'right'; c.textBaseline = 'top'; c.font = `600 ${10.5 * p}px ${K.ui}`; c.fillText(`set age ${T.toFixed(2)} Gyr`, A.X(T) - 4 * p, A.Tm + 2 * p); }
       c.font = `${10.5 * p}px ${K.ui}`; c.fillStyle = K.muted; c.textAlign = 'left'; c.textBaseline = 'middle';
