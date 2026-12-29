@@ -2266,10 +2266,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   smpSync(); smpMark(null);
   setRunning(!reduce);
   readouts();
-  view3 = VD3K.view({ seg: '#dimSeg', init: init3, status: (m) => { $('modelHint').textContent = m; },
+  const wsSmp = !!(VD.ws && VD.ws('') === 'sampling-aliasing');   /* that worksheet opens flat and Sampled */
+  view3 = VD3K.view({ seg: '#dimSeg', start: wsSmp ? 'flat' : '3d', init: init3, status: (m) => { $('modelHint').textContent = m; },
     change: (on) => { if (g3) g3.el.hidden = !on; $('stage').classList.toggle('v3d', on); if (on && S.smp.on) smpSet({ on: false }, true); dirty = true; requestAnimationFrame(resize); } });
   /* opened from the Sampling and Aliasing worksheet: start in the Sampled view, where its section is */
-  if (VD.ws && VD.ws('') === 'sampling-aliasing') smpSet({ on: true }, true);
+  if (wsSmp) smpSet({ on: true }, true);
   new ResizeObserver(resize).observe(pane);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { dirty = true; });
   requestAnimationFrame(loop);
