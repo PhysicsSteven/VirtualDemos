@@ -546,7 +546,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   function init3D() {
     if (!window.THREE) { G.failed = true; return false; }
     let renderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (_) { G.failed = true; return false; }
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (_) { G.failed = true; G.noGL = true; return false; }
     renderer.localClippingEnabled = true;
     const el = renderer.domElement;
     el.id = 'gl'; el.tabIndex = 0; el.setAttribute('role', 'application');
@@ -789,8 +789,35 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 
   function applySpin() { if (G.ready) for (const m of models) m.inner.rotation.z = spinAng; }
 
+  /* No WebGL (GPT visual audit VQ, 2026-12-29): a flat drawing of the same atoms stands in, seen from the side with the helix
+     axis across the stage and turned by Spin; atoms are drawn far to near so nearer ones cover farther ones. */
+  const hexCol = (c) => '#' + c.toString(16).padStart(6, '0');
+  function drawFlat() {
+    const ctx = octx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (!models.length) return;
+    const top = 60, rows = models.length, rowH = (H - top - 50) / rows;
+    const len = Math.max(...models.map((m) => (m.n - 1) * m.rise + 20));
+    const k = Math.min((W - 40) / len, rowH / 26);
+    const rad = S.view === 'space' ? { C: 1.7, N: 1.55, O: 1.52, P: 1.8 } : { C: 0.45, N: 0.45, O: 0.45, P: 0.6 };
+    models.forEach((m, r) => {
+      const cy = top + rowH * (r + 0.5), cx = W / 2, cs = Math.cos(spinAng), sn = Math.sin(spinAng);
+      const P = m.atoms.map((a) => ({ a, X: cx + a.z * k, Y: cy - (a.y * cs + a.x * sn) * k, D: a.x * cs - a.y * sn }));
+      const col = atomColor;
+      if (S.view !== 'space') {
+        ctx.lineWidth = Math.max(1, 0.3 * k); ctx.strokeStyle = 'rgba(200,190,175,0.55)'; ctx.beginPath();
+        for (const [i, j] of m.bonds) { ctx.moveTo(P[i].X, P[i].Y); ctx.lineTo(P[j].X, P[j].Y); }
+        ctx.stroke();
+      }
+      P.slice().sort((p, q) => p.D - q.D).forEach((p) => {
+        const rr = Math.max(1.2, (rad[p.a.el] || 0.5) * k), shade = 0.55 + 0.45 * (p.D + 10) / 20;
+        ctx.globalAlpha = 1; ctx.fillStyle = hexCol(col(p.a)); ctx.beginPath(); ctx.arc(p.X, p.Y, rr, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,' + Math.max(0, Math.min(0.6, 1 - shade)).toFixed(2) + ')'; ctx.fill();
+      });
+      if (rows > 1) label(ctx, FORMS[m.form].name, 70, cy - rowH / 2 + 14, '#f2ede7', { bold: true, size: 14 });
+    });
+  }
   function render() {
-    if (!G.ready) return;
+    if (!G.ready) { if (G.noGL) drawFlat(); return; }
     const t0 = performance.now();
     const c = G.cam, o = orbit;
     c.position.set(o.target.x + o.dist * Math.sin(o.phi) * Math.cos(o.theta), o.target.y + o.dist * Math.sin(o.phi) * Math.sin(o.theta), o.target.z + o.dist * Math.cos(o.phi));
@@ -1217,7 +1244,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 
   // ---------- start ----------
   init3D();
-  if (G.failed) $('failNote').hidden = false;
+  if (G.failed) {
+    if (G.noGL) $('failNote').textContent = 'This browser has 3D graphics (WebGL) turned off, so a flat drawing of the same atoms stands in: Spin turns it and the views and colors still work. Turn on hardware acceleration in the browser settings for the full 3D view.';
+    $('failNote').hidden = false;
+  }
   sliderText();
   new ResizeObserver(resize).observe(stage);
   resize();
