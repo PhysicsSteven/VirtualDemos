@@ -312,6 +312,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const st of SYS.stars) { const [X, Y] = P(st.p); if (X < -2 || Y < -2 || X > W + 2 || Y > H + 2) continue; const c = col[st.k], al = 0.95 - 0.045 * st.ring; ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${al})`; ctx.fillRect(X - q / 2, Y - q / 2, q, q); }
     for (const k of [0, 1]) { const [X, Y] = P(SYS.g[k].p), r = (k === 0 || S.mode === 'lg' ? 14 : 14 * Math.sqrt(S.m2)) * p; const gr = ctx.createRadialGradient(X, Y, 0, X, Y, r); gr.addColorStop(0, 'rgba(255,245,225,0.95)'); gr.addColorStop(0.3, k ? 'rgba(159,200,255,0.5)' : 'rgba(255,198,110,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fill(); }
     ctx.restore();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: keep a marker for each original center): a ring in the galaxy's own color, drawn over the stars */
+    for (const k of [0, 1]) { const [X, Y] = P(SYS.g[k].p); ctx.beginPath(); ctx.arc(X, Y, 8 * p, 0, 7); ctx.strokeStyle = 'rgba(8,10,20,0.9)'; ctx.lineWidth = 4.5 * p; ctx.stroke(); ctx.strokeStyle = k ? '#9fc8ff' : '#ffc66e'; ctx.lineWidth = 2 * p; ctx.stroke(); }
     if (S.mode === 'lg') for (const k of [0, 1]) { const [X, Y] = P(SYS.g[k].p); txt(ctx, SYS.g[k].name, X + 14 * p, Y - 14 * p, { c: k ? T.g2 : T.g1, s: 11, w: 700, ui: true, halo: 'rgba(0,0,0,0.65)' }); }
     /* scale bar */
     const kpc = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((k) => k * s > 70 * p) || 500, x0 = 14 * p, y0 = H - 18 * p;
