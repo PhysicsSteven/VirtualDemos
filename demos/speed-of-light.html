@@ -289,7 +289,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
           <p class="hint">Exact within the model: light takes Δt = 2D/c out and back. The mirror turns Δθ = ωΔt, with ω = 2π × (rev/s). A mirror turned by Δθ turns the reflected beam by 2Δθ, so the image of S on MF moves 2DΔθ, and L2 forms an image of that at the microscope with magnification A/(D + B). In focus the shift is Δs′ = 4AD²ω / c(D + B), so c = 4AD²ω / (D + B)Δs′. With CW and CCW readings, Δs′ = |s<sub>CW</sub> − s<sub>CCW</sub>| and ω = 2π(f<sub>CW</sub> + f<sub>CCW</sub>); or measure one direction against the reading at rest. The fit uses the slope k of reading against signed speed. The demo’s own values of c hold for any A: c = 8πD(A + B − AB/f₂) / k, which equals 8πAD² / (D + B)k in focus.</p>
           <p class="hint">A is set by the focus condition 1/f₂ = 1/A + 1/(D + B): for D = 12 m and B = 0.5 m, A = 0.2572 m. c = 299 792 458 m/s exactly (SI). Air (n ≈ 1.000 29) would slow the light to c/n, a 0.03 % change, far below this method's resolution of about 1 %, so the light travels at c here.</p>
           <p class="hint">Idealized: thin lenses without aberration; a perfect point source S at the focus of L1; MF exactly at the image of S; the mirror reaches the set speed at once and holds it; MR is aligned so the beam meets MF. Light comes back only while the turning mirror sweeps the beam across MF, so the real image is a train of short flashes that looks steady; it is drawn as a steady spot here. The image has a Gaussian profile, about 50 µm across, chosen to look like a real spot.</p>
-          <p class="hint">Simulated, from the seed: the rest position of the image, its jitter (standard deviation 2 µm, from air currents and vibration), and the speed meter jitter (0.15 %). The 3D mirror is drawn turning slowly; at 1000 rev/s it would be a blur. In slow motion, time is slowed so the 80 ns flight lasts 3 s and the mirror's turn is drawn larger by the stated factor; the path D is not to scale in any view.</p>
+          <p class="hint">Simulated, from the seed: the rest position of the image, its jitter (standard deviation 2 µm, from air currents and vibration), and the speed meter jitter (0.15 %). The 3D mirror is drawn turning slowly; at 1000 rev/s it would be a blur. In slow motion, time is slowed so the 80 ns flight lasts 3 s and the mirror's turn is drawn larger by the stated factor; the path D is not to scale in any view. When the pulse is back, the eyepiece shows the image's shift Δs′ at its true size, next to a dashed ring where the image would sit with the mirror standing still (hidden in Blind).</p>
         </div></details>
       </section>
     </aside>
@@ -367,7 +367,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   const PHIS = 160 * Math.PI / 180;        // and in the top view
   const MIC_RANGE = [0, 15];
   const FIELD = 0.40;                      // mm, radius of the microscope field in the image plane
-  const SLOW_T = { pre: 1.2, fly: 3.0, post: 1.3, hold: 1.8 };
+  const SLOW_T = { pre: 1.2, fly: 3.0, post: 1.3, hold: 2.8 };
 
   // ---------- state ----------
   let inst = instrument(2718);
@@ -490,6 +490,22 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
       ctx.setLineDash([2 * ps, 3 * ps]); ctx.strokeStyle = T.equi; ctx.lineWidth = 1.2 * ps;
       ctx.beginPath(); ctx.moveTo(tx, ey - R); ctx.lineTo(tx, ey - 3.2 * sg); ctx.moveTo(tx, ey + 3.2 * sg); ctx.lineTo(tx, ey + R); ctx.stroke(); ctx.setLineDash([]);
     }
+    /* slow motion (GPT flagship list, 2026-12-29): when the one pulse is back, the eyepiece shows the miss at its TRUE size: a
+       dashed ring where the image would sit if the mirror stood still, the image Δs′ away from it, and a brief flash as it lands.
+       The top view and the bench draw the angles exaggerated; this is the real shift the micrometer measures. Hidden in Blind. */
+    if (S.view === 'slow' && S.revs && !S.blind) { const P = slowPhase();
+      if (P.ph === 'hold') {
+        const rx = ex + (inst.rest - S.mic) * k, age = slowState.t - SLOW_T.pre - SLOW_T.fly - SLOW_T.post, by = sy + 3.6 * sg + 6 * ps;
+        ctx.setLineDash([3 * ps, 3 * ps]); ctx.strokeStyle = 'rgba(236,230,222,0.85)'; ctx.lineWidth = 1.3 * ps;
+        ctx.beginPath(); ctx.arc(rx, sy, 2.2 * sg, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = `600 ${10 * ps}px ${T.ui}`; ctx.fillStyle = 'rgba(236,230,222,0.92)'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText('if the mirror stood still', rx, sy - 2.6 * sg - 4 * ps);
+        if (Math.abs(sx - rx) > 3) { ctx.strokeStyle = T.equi; ctx.fillStyle = T.equi; ctx.lineWidth = 1.5 * ps;
+          ctx.beginPath(); ctx.moveTo(rx, by - 4 * ps); ctx.lineTo(rx, by); ctx.lineTo(sx, by); ctx.lineTo(sx, by - 4 * ps); ctx.stroke();
+          ctx.textBaseline = 'top'; ctx.font = `600 ${11 * ps}px ${T.mono}`; ctx.fillText('Δs′, true size', (rx + sx) / 2, by + 3 * ps); }
+        if (!reduce && age < 0.6) { const q = age / 0.6; ctx.strokeStyle = `rgba(255,200,180,${(1 - q).toFixed(3)})`; ctx.lineWidth = 2 * ps;
+          ctx.beginPath(); ctx.arc(sx, sy, (1.5 + 4 * q) * sg, 0, 2 * Math.PI); ctx.stroke(); }
+      } }
     // crosshair
     ctx.strokeStyle = 'rgba(214,226,240,0.78)'; ctx.lineWidth = Math.max(1, 0.9 * ps);
     ctx.beginPath(); ctx.moveTo(ex - R, ey + 0.5); ctx.lineTo(ex + R, ey + 0.5); ctx.moveTo(ex + 0.5, ey - R); ctx.lineTo(ex + 0.5, ey + R); ctx.stroke();
@@ -706,7 +722,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     // header
     ctx.font = `600 ${fs}px ${T.ui}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = T.ink;
     ctx.fillText(flat ? '3D view needs WebGL: the bench from above' : (slow ? 'Slow motion: one pulse, seen from above' : 'Top view'), 12 * ps, 9 * ps);
-    if (slow) slowText(ctx, W - 12 * ps, 9 * ps, ps, P);
+    if (slow) slowText(ctx, W - 12 * ps, W < 560 * ps ? 25 * ps : 9 * ps, ps, P);   /* narrow: below the title, not on it */
     else if (!flat) { ctx.font = `${10.5 * ps}px ${T.mono}`; ctx.fillStyle = T.muted; ctx.textAlign = 'right'; ctx.fillText('Δs′ = 4AD²ω / c(D + B)', W - 12 * ps, 9 * ps); }
   }
   function slowText(ctx, x, y, ps, P) {
@@ -1086,6 +1102,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
     return { a, xL2, xS, xL1, xBS, xLas: xL1 - 0.03, u, Lc, pMF: new THREE.Vector3(u.x * Lc, u.y * Lc, H0) };
   }
   const yaw0_3 = Math.atan2(Math.sin(PHI3), -1 + Math.cos(PHI3));
+  let camK = 0;   /* 0: the whole bench; 1: the slow motion framing */
   function update3D() {
     if (!G.ready) return;
     const b = bench3(), V = (x, y, z) => new THREE.Vector3(x, y, z === undefined ? H0 : z);
@@ -1157,15 +1174,20 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
   }
   function fitCam() {
     const [W, H] = dims.gl; const asp = W / Math.max(1, H), t = Math.tan(15 * Math.PI / 180);
-    const d = Math.max(0.97 / (t * asp), 0.46 / t) * orbit.zoom;
-    const tx = -0.6, ty = 0.0, tz = 0.05;
+    const e = camK * camK * (3 - 2 * camK);   /* eased: in slow motion the camera glides in on the return path (L2 to MR) and back out after */
+    const d = Math.max(0.97 / (t * asp), 0.46 / t) * orbit.zoom * (1 - 0.26 * e);
+    const tx = -0.6 + 0.2 * e, ty = 0.03 * e, tz = 0.05;
     G.cam.aspect = asp; G.cam.position.set(tx + d * Math.sin(orbit.phi) * Math.cos(orbit.theta), ty + d * Math.sin(orbit.phi) * Math.sin(orbit.theta), tz + d * Math.cos(orbit.phi));
     G.cam.lookAt(tx, ty, tz); G.cam.updateProjectionMatrix();
   }
   let bgCache = '';
   function render3D() {
     if (!G.ready || !dims.gl[0]) return;
-    if (bgCache !== T.benchBg) { bgCache = T.benchBg; G.renderer.setClearColor(new THREE.Color(T.benchBg || '#2c261e')); }
+    if (bgCache !== T.benchBg) { bgCache = T.benchBg; const c0 = new THREE.Color(T.benchBg || '#2c261e'); G.renderer.setClearColor(c0);
+      /* depth behind the bench: a soft pool of light where the table sits, falling off to a darker room at the edges (GPT flagship list) */
+      const bg = mkTex(512, 256), x = bg.x, css = (f) => `rgb(${Math.round(255 * Math.min(1, c0.r * f + 0.012 * f))},${Math.round(255 * Math.min(1, c0.g * f + 0.01 * f))},${Math.round(255 * Math.min(1, c0.b * f + 0.008 * f))})`;
+      const gr = x.createRadialGradient(256, 100, 10, 256, 120, 330); gr.addColorStop(0, css(1.9)); gr.addColorStop(0.55, css(1.15)); gr.addColorStop(1, css(0.6));
+      x.fillStyle = gr; x.fillRect(0, 0, 512, 256); bg.t.needsUpdate = true; if (G.scene.background && G.scene.background.dispose) G.scene.background.dispose(); G.scene.background = bg.t; }
     update3D(); fitCam(); G.renderer.render(G.scene, G.cam);
   }
   function bindGL(el) {
@@ -1391,6 +1413,7 @@ table.rows tr.sim td { background: color-mix(in srgb, var(--equi) 9%, transparen
       if (S.view === 'slow') { slowState.t += dts; if (slowState.t > slowTotal()) slowState.t = 0; dirty.top = true; dirty.flat = true; G.dirty = true; }
       if (now - lastEye > 50) { dirty.eye = true; lastEye = now; }
     }
+    { const goal = S.view === 'slow' ? 1 : 0; if (camK !== goal) { camK = reduce ? goal : camK < goal ? Math.min(goal, camK + dts / 1.2) : Math.max(goal, camK - dts / 1.2); G.dirty = true; } }
     if (dirty.eye) { drawEye(); dirty.eye = false; }
     if (dirty.top) { drawTop(); dirty.top = false; }
     if (G.ready) { if (G.dirty && now - last3D > 1000 / 30) { render3D(); G.dirty = false; last3D = now; } }
