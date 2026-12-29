@@ -414,7 +414,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.strokeStyle = TK.stickInk; ctx.fillStyle = TK.stickInk;
     for (let k = 0; k * step <= stickLen + 1e-9; k++) {
       const v = k * step, yy = py + v * sc, big = Math.abs(v * 10 - Math.round(v * 10)) < 1e-6, mid = !big && Math.abs(v * 20 - Math.round(v * 20)) < 1e-6;
-      ctx.beginPath(); ctx.moveTo(stickX, yy + 0.5); ctx.lineTo(stickX + (big ? 10 : mid ? 7 : 4) * p, yy + 0.5); ctx.stroke();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: reinforce every major tick): each 10 cm mark is heavier and longer */
+      ctx.lineWidth = big ? 2.4 * p : 1; ctx.beginPath(); ctx.moveTo(stickX, yy + 0.5); ctx.lineTo(stickX + (big ? 12 : mid ? 7 : 4) * p, yy + 0.5); ctx.stroke();
       if (big && k > 0 && (sc * 0.1 > 22 * p || Math.round(v * 10) % 2 === 0)) txt(String(Math.round(v * 100)), stickX + stickW - 2 * p, yy + 4 * p, { size: 9, align: 'right', mono: true, color: TK.stickInk });
     }
     txt('cm', stickX + stickW / 2, py + stickLen * sc + 12 * p, { size: 9, align: 'center', color: TK.muted });
