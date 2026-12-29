@@ -408,6 +408,8 @@ dl.formulas dt { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     const rungs = Math.round(L / 0.3);
     for (let i = 1; i < rungs; i++) { const s = i / rungs, cx = ax + (bx - ax) * s, cy = ay + (by - ay) * s; ctx.moveTo(cx + nx, cy + ny); ctx.lineTo(cx - nx, cy - ny); }
     ctx.lineWidth = 2.5 * pr; ctx.stroke();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: enlarge the foot and wall contacts): a pad where each end of the ladder touches */
+    for (const [qx, qy] of [[bx, by], [ax, ay]]) { ctx.beginPath(); ctx.arc(qx, qy, 8 * pr, 0, 7); ctx.fillStyle = T.ink; ctx.fill(); ctx.lineWidth = 2.5 * pr; ctx.strokeStyle = T.canvas; ctx.stroke(); }
     /* angle at the foot */
     const th = Math.atan2(y, x), rA = 34 * pr; ctx.strokeStyle = T.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ax, ay, rA, Math.PI, Math.PI + th); ctx.stroke();
     label(ctx, `θ = ${fx(st.z, 1)}°`, ax - rA - 6 * pr, ay - 14 * pr, T.muted, 'right', 'middle', 12);
