@@ -519,10 +519,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (VG) VG.ball(c, t.sx, t.sy, r, ICOL[el], { glint: 0.7 }); else { c.fillStyle = ICOL[el]; c.beginPath(); c.arc(t.sx, t.sy, r, 0, 7); c.fill(); }
       c.restore();
       if (t.q.ref) { c.save(); c.strokeStyle = T.gold; c.lineWidth = 2.5 * p; c.beginPath(); c.arc(t.sx, t.sy, r + 3 * p, 0, 7); c.stroke(); c.restore(); } }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: outline the reference ion's nearest neighbors): dashed rings, drawn over the ions in front */
+    for (const t of pts) { if (Math.abs(Math.hypot(t.q.x, t.q.y, t.q.z) - 1) > 1e-6) continue; const r = Math.max(1.5, 0.55 * RAD[t.q.q > 0 ? s.cat : s.an] / s.r0 * sc * t.k);
+      c.save(); c.setLineDash([4 * p, 3 * p]); c.lineWidth = 1.8 * p; c.strokeStyle = T.gold; c.beginPath(); c.arc(t.sx, t.sy, r + 2 * p, 0, 7); c.stroke(); c.restore(); }
     /* labels and meters */
     lab(c, narrow ? `${s.name}: ${s.st === 'rs' ? 'NaCl' : 'CsCl'} structure` : `${s.name}: ${s.st === 'rs' ? 'sodium chloride structure (two interleaved fcc lattices)' : 'cesium chloride structure (two interleaved simple cubic lattices)'}`, 14 * p, 18 * p, { c: T.ink, w: 700, s: (narrow ? 10 : 11.5) * p });
     const ly = 38 * p; if (VG) { VG.ball(c, 22 * p, ly, 6 * p, ICOL[s.cat]); VG.ball(c, 22 * p, ly + 18 * p, 7 * p, ICOL[s.an]); }
-    lab(c, `${s.cat}⁺ (positive ion); ring: the reference ion`, 34 * p, ly); lab(c, `${s.an}⁻ (negative ion)`, 34 * p, ly + 18 * p);
+    lab(c, `${s.cat}⁺ (positive ion); ring: the reference ion`, 34 * p, ly);
+    lab(c, 'dashed rings: its nearest neighbors', 14 * p, ly + 36 * p);   /* graphics pass 2026-12-29 (GPT VF0-VF9: key for the neighbor rings) */ lab(c, `${s.an}⁻ (negative ion)`, 34 * p, ly + 18 * p);
     const foot = crMethod() === 'cube' ? 'faded ions sit on the cube: a face counts 1/2, an edge 1/4, a corner 1/8' : L.cut ? 'ions out to 4.6 r₀ drawn; the sum uses every shell' : 'every ion inside the dashed sphere is counted';
     { const I = window.VDI18N, ft = I ? I.t(foot) : foot, k = ft.indexOf(': '), fs = (narrow ? 9.5 : 10.5) * p;
       c.font = `400 ${fs}px ${T.ui}`;
