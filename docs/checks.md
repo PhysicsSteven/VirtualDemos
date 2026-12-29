@@ -106,6 +106,9 @@ bar) and **blank**. A flag is a place to look, not a bug: real physics can jump 
 pulsating star, a chapter change that is meant to be quick). Open the film strip (six frames around the flag) and decide.
 It found Star Slice's zoom steps, red flashes and the cut to the nebula (the version before 79d2d99) and passed Pendulum and
 Galaxy Collisions with no flags.
+One blind spot: on the page clock, `performance.now` stands still inside a frame, so a demo that runs "as many steps as fit in
+N ms" each frame hits its step cap and plays far faster than on a real computer. For such a demo (Condensates is one), rerun with
+`--work-ms 2`, which moves the clock 2 ms on at every `performance.now` call inside a frame, before calling a flag real.
 
 ## Tool details (moved from docs/tools.md)
 `source ~/.vd-env` sets `NODE_PATH` and `VD_THREE`, which every browser check needs in the cloud container.

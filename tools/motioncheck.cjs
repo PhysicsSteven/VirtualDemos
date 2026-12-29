@@ -16,7 +16,7 @@
    bug: real physics can jump or swing (a pendulum, a pulsating star, a supernova's flash). Look at the film strip around it.
 
    NODE_PATH=/opt/node-tools/node_modules VD_THREE=<three.min.js r128> node tools/motioncheck.cjs demo... | --all
-       [--jobs 2] [--out DIR] [--seconds 12] [--fps 20] [--setups 8] [--cap 20] [--file path/to/old-copy.html] [--strict]
+       [--jobs 2] [--out DIR] [--seconds 12] [--fps 20] [--setups 8] [--cap 20] [--file path/to/old-copy.html] [--work-ms 2] [--strict]
    node tools/motioncheck.cjs --reanalyse DIR   (the current flag rules on the frames an earlier run saved, no browser)
 
    For each demo, at 1280x800 in Night: the opening (pressing Play if nothing moves), then each setup or preset button in turn
@@ -30,11 +30,15 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
-const VALUED = ['--jobs', '--out', '--seconds', '--fps', '--setups', '--file', '--cap', '--reanalyse'];
+const VALUED = ['--jobs', '--out', '--seconds', '--fps', '--setups', '--file', '--cap', '--reanalyse', '--work-ms'];
 const OUT = opt('--out', path.join(process.env.VDCHECK_DIR || '/tmp/vdcheck', 'motion'));
 const JOBS = Math.max(1, +opt('--jobs', 1)), SECONDS = +opt('--seconds', 12), FPS = +opt('--fps', 20), MAXSET = +opt('--setups', 8);
 const FILE = opt('--file', null), CAP = +opt('--cap', 20);   /* minutes a demo at most */
 const STRICT = argv.includes('--strict');
+/* --work-ms W: under the page clock, performance.now stands still inside a frame, so a demo that does "as much as fits in N ms"
+   each frame hits its step cap and runs far faster than on a real computer (Condensates did). With W, every performance.now call
+   inside a frame moves the clock on by W ms (up to most of a frame), as if each piece of work took W ms. */
+const WORKMS = +opt('--work-ms', 0);
 const isRedirect = (d) => /http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, 'demos', d + '.html'), 'utf8'));
 let demos = argv.includes('--all') ? fs.readdirSync(path.join(ROOT, 'demos')).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5))
   : argv.filter((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
@@ -136,7 +140,7 @@ function analyse(F, fps) {
     const typL = med(F.slice(Math.max(1, i - 15), i).map((f, k, a) => (k ? Math.abs(f.L - a[k - 1].L) : NaN)));
     if ((dL > 0.05 || dC > 0.07) && Math.max(dL, dC) > 6 * Math.max(typL, 0.004)) add('flash', i, `brightness ${dL >= 0 ? 'changed' : ''} ${(dL * 100).toFixed(1)} %, color ${(dC * 100).toFixed(1)} % in one frame`, Math.max(dL, dC));
   }
-  const swings = (key, thr, win) => {
+  const swings = (key, thr, win, fast) => {
     /* direction reversals of a series, each swing at least thr, counted over a sliding window of win seconds */
     const s = F.map((f) => f[key]), ext = [];
     let dir = 0, piv = s[0], pivI = 0;
@@ -147,12 +151,18 @@ function analyse(F, fps) {
       if (dir >= 0 && piv - s[i] > thr) { ext.push(pivI); dir = -1; piv = s[i]; pivI = i; }
       else if (dir <= 0 && s[i] - piv > thr) { ext.push(pivI); dir = 1; piv = s[i]; pivI = i; }
     }
+    /* three or more turns within win seconds; with fast, each swing must also take at most fast seconds (a hue turning
+       smoothly through red, or a slow loop, is not a flash) */
     const hits = [];
-    for (let a = 0; a < ext.length; a++) { let b = a; while (b + 1 < ext.length && ext[b + 1] - ext[a] <= win * fps) b++; if (b - a + 1 >= 3) { hits.push([ext[a], ext[b], b - a + 1]); a = b; } }
+    for (let a = 0; a < ext.length; a++) {
+      let b = a;
+      while (b + 1 < ext.length && ext[b + 1] - ext[a] <= win * fps && (!fast || ext[b + 1] - ext[b] <= fast * fps)) b++;
+      if (b - a + 1 >= 3) { hits.push([ext[a], ext[b], b - a + 1]); a = b; }
+    }
     return hits;
   };
-  for (const [i, j, k] of swings('red', 0.02, 3)) add('flash', i, `the red part of the picture grew and shrank ${k} times in ${((j - i) / fps).toFixed(1)} s (red flashing)`, k);
-  for (const [i, j, k] of swings('L', 0.03, 3)) add('flash', i, `brightness went up and down ${k} times in ${((j - i) / fps).toFixed(1)} s (flicker or pulsing)`, k);
+  for (const [i, j, k] of swings('red', 0.02, 3, 0.3)) add('flash', i, `the red part of the picture grew and shrank ${k} times in ${((j - i) / fps).toFixed(1)} s (red flashing)`, k);
+  for (const [i, j, k] of swings('L', 0.03, 3, 0.3)) add('flash', i, `brightness went up and down ${k} times in ${((j - i) / fps).toFixed(1)} s (flicker or pulsing)`, k);
   /* zoom: smooth the per frame zoom rate a little (the estimate is coarse), then look for jolts, steps and back and forth */
   /* a zoom counts only where it explains most of the change: a turning striped drum or a moving pattern can fit a zoom loosely */
   const z = F.map((f) => (f.chg > 0.3 || !((f.zq ?? 0) < 0.8) ? 0 : f.zoom || 0)), zs = z.map((_, i) => { let s = 0, c = 0; for (let k = i - 2; k <= i + 2; k++) if (k >= 1 && k < n) { s += z[k]; c++; } return c ? s / c : 0; });
@@ -204,6 +214,11 @@ async function runDemo(browser, mp, base, d) {
   page.on('popup', (p) => p.close().catch(() => {}));
   const t0 = Date.now();
   await page.clock.install();
+  if (WORKMS > 0) await page.addInitScript(([w, cap]) => {
+    let extra = 0; const pn = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window);
+    performance.now = () => { extra = Math.min(cap, extra + w); return pn() + extra; };
+    window.requestAnimationFrame = (cb) => raf((t) => { extra = 0; cb(t); });
+  }, [WORKMS, 0.8 * 1000 / FPS]);
   await page.goto(base + 'demos/' + d + '.html', { waitUntil: 'load' });
   /* CSS transitions and animations run on the real clock, which the page clock does not stop: hold each one and move it on by
      the same step, so a 0.9 s fade still takes 0.9 s of demo time however slow the frames are drawn */
