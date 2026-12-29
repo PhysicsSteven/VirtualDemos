@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../demos/lib/theme.js"></script>
-<title>Nuclear Reactions, Fission and Fusion: teaching notes</title>
+<title>Nuclear Reactions and Binding Energy: teaching notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -66,16 +66,30 @@ footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line);
 <body class="notes">
 <header class="top" aria-label="Site"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-30 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(30 16 16)"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>Virtual Physics Demos</a><nav class="tabs" aria-label="Library"><a class="tab" href="../index.html#topics">Demos</a><a class="tab" href="../openstax.html">OpenStax</a><a class="tab" href="index.html" aria-current="page">Notes</a></nav><span class="hfind"></span><span data-vd-theme></span><a class="courses" href="../courses.html"><b>For a class</b> Courses</a></header>
 <main>
-<header><button class="print" type="button" onclick="print()">Print</button><p class="kicker">Teaching notes · Virtual Physics Demos</p><h1>Nuclear Reactions, Fission and Fusion</h1><ul class="meta"><li><a href="../demos/nuclear-reactions.html">Open the demo</a></li><li>Intro modern physics (nuclear reactions, fission, fusion, radiation dose)</li><li>20 to 40 minutes</li></ul></header><h2>What students should come away with</h2>
+<header><button class="print" type="button" onclick="print()">Print</button><p class="kicker">Teaching notes · Virtual Physics Demos</p><h1>Nuclear Reactions and Binding Energy</h1><ul class="meta"><li><a href="../demos/nuclear-reactions.html">Open the demo</a></li><li>Intro modern physics (nuclear reactions, binding energy, fission, fusion, radiation dose); intro astronomy (stellar fusion)</li><li>15 to 40 minutes a part</li></ul></header><p>The demo has two parts, switched under <strong>Part</strong> in the sidebar: <strong>Reactions, fission and fusion</strong> (Reactions, Chain reaction, Fusion and Dose; Q1 to Q9) and <strong>The curve of binding energy</strong> (Curve, Liquid drop, Shell effects, Chart and Build; Q10 to Q16). The second part was the separate demo Nuclear Binding Energy until December 2026. Many classes start with the curve: it shows why both fission and fusion release energy.</p>
+<h2>What students should come away with</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
 <ul>
 <li>A nuclear reaction conserves charge and nucleon number, and its energy comes from mass: Q = (Σm before − Σm after)c². Positive Q releases energy; negative Q needs a projectile above a threshold, which is more than |Q| because the products must keep moving.</li>
 <li>A chain reaction grows when each neutron leads to more than one new neutron (k &gt; 1). In a lump of metal neutrons escape through the surface, so there is a critical size: about 8.3 cm and 45 kg for bare ²³⁵U in the demo's model.</li>
 <li>Fusion happens far below the Coulomb barrier because a few nuclei in the Maxwell–Boltzmann tail tunnel through it. The product of the two factors, the Gamow peak, sets the energy at which stars and reactors actually fuse.</li>
 <li>Absorbed dose is energy per kilogram (Gy); equivalent dose weights it by the kind of radiation (Sv). Distance (1/r²), shielding (e^(−μx)) and time are the three ways to cut it.</li>
 </ul>
+<p><strong>The curve of binding energy</strong></p>
+<ul>
+<li>The binding energy B is the energy needed to pull a nucleus apart into free protons and neutrons. It shows up as missing mass: B = [Z m(¹H) + N m_n − m(atom)]c², computed here from measured masses.</li>
+<li>B/A rises steeply through the light nuclei, peaks at about 8.8 MeV near iron and nickel, and falls slowly to 7.6 MeV for uranium. Any reaction that moves nucleons toward the peak releases energy: fusion from the left, fission from the right.</li>
+<li>The energy released, Q, equals the binding energy gained (when the number of protons and neutrons is unchanged). A change of about 1 MeV per nucleon is a million times the energy per atom of chemistry.</li>
+<li>The liquid drop model explains the shape: every nucleon binds to its neighbors (volume), minus losses for nucleons at the surface, for proton repulsion, and for an excess of neutrons over protons.</li>
+<li>Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are bound more tightly than the smooth model predicts: closed shells.</li>
+</ul>
 <h2>Before class</h2>
-<p>Students should know E = mc², the atomic mass unit (931.5 MeV/c²), Z and A, and the idea of binding energy (§10.2). The demo has four views. <strong>Reactions</strong>: a scattering chamber where students choose a projectile, a target and the products; the panel checks ΣZ and ΣA, shows the masses (AME2020) and Q, and a detector at angle θ gives the energy of the light product. <strong>Chain reaction</strong>: generations with a chosen k and random numbers of neutrons per fission, or a Monte Carlo sphere of ²³⁵U or ²³⁹Pu where neutrons either cause fissions or escape. <strong>Fusion</strong>: the Coulomb barrier on log axes with the Gamow peak energy and the tunnel through the barrier, the Gamow peak itself, and ⟨σv⟩ against T for p + p and D + T. <strong>Dose</strong>: a γ source, a shield and a dose rate meter. It complements Binding Energy (where the energy comes from), Radioactive Decay (half lives) and Gamma Spectroscopy (detecting γ rays).</p>
+<p><strong>Reactions, fission and fusion</strong></p>
+<p>Students should know E = mc², the atomic mass unit (931.5 MeV/c²), Z and A, and the idea of binding energy (§10.2). The demo has four views. <strong>Reactions</strong>: a scattering chamber where students choose a projectile, a target and the products; the panel checks ΣZ and ΣA, shows the masses (AME2020) and Q, and a detector at angle θ gives the energy of the light product. <strong>Chain reaction</strong>: generations with a chosen k and random numbers of neutrons per fission, or a Monte Carlo sphere of ²³⁵U or ²³⁹Pu where neutrons either cause fissions or escape. <strong>Fusion</strong>: the Coulomb barrier on log axes with the Gamow peak energy and the tunnel through the barrier, the Gamow peak itself, and ⟨σv⟩ against T for p + p and D + T. <strong>Dose</strong>: a γ source, a shield and a dose rate meter. It complements the demo's other part, The curve of binding energy (where the energy comes from), Radioactive Decay (half lives) and Gamma Spectroscopy (detecting γ rays).</p>
+<p><strong>The curve of binding energy</strong></p>
+<p>Students should know E = mc², 1 u = 931.494 MeV/c², and Z, N and A. The demo uses mass excesses Δ = (M − A u)c², so B = ZΔ(¹H) + NΔ(n) − Δ(A, Z). Views: <strong>Curve</strong>, <strong>Liquid drop</strong>, <strong>Shell effects</strong> and <strong>Chart</strong>. Click a dot to select a nuclide; the <strong>Mass number A</strong> slider picks the most tightly bound nuclide of that A.</p>
 <h2>Running it in class</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
 <ol>
 <li><strong>Rutherford 1919.</strong> Ask Q1 first. Fire at 7.69 MeV, then lower K until the reaction stops (Q1). Switch to Fission of ²³⁵U and compare Q per nucleon with D–T fusion (Q2).</li>
 <li><strong>Pick ²³⁹Pu α decay</strong> from the Famous reactions list and read how the 5.24 MeV is shared (Q3). The Q of p + p (Q9) is a good follow up for the stronger students.</li>
@@ -84,7 +98,18 @@ footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line);
 <li><strong>The Sun's core</strong>, then <strong>D–T reactor</strong> (Q6, Q7).</li>
 <li><strong>¹³⁷Cs source</strong> and <strong>⁹⁹ᵐTc patient</strong> (Q8).</li>
 </ol>
+<p><strong>The curve of binding energy</strong></p>
+<ol>
+<li><strong>The curve of binding energy.</strong> Ask Q10 first. Each dot is a measured nuclide, blue if stable or found in nature. Click ⁴He, ¹²C and ¹⁶O: they sit above their neighbors. Point out the peak at ⁶²Ni (8.795 MeV) and the slow fall to uranium.</li>
+<li><strong>Fusion: D + T.</strong> The reaction arrow runs from two loosely bound nuclei up to ⁴He. Read <strong>Q from the masses</strong> (17.589 MeV) and <strong>Energy per kg of fuel</strong> (Q11, Q12).</li>
+<li><strong>Fission of uranium 235.</strong> The arrow runs from uranium up to the fragments. Q is 173 MeV at once, about ten times the D + T value per reaction, but less per kilogram (Q13).</li>
+<li><strong>The liquid drop model.</strong> Start with only <strong>Volume</strong> checked, then add <strong>Surface</strong>, <strong>Coulomb</strong>, <strong>Asymmetry</strong> and <strong>Pairing</strong> one at a time, and watch the model curve take the shape of the data. Ask the prediction in Q14 before removing the Coulomb term. <strong>Fit to AME2020</strong> shows how good five numbers can be.</li>
+<li><strong>Why iron is the end of the line.</strong> Near the peak, compare <strong>B/A measured</strong> and <strong>Mass per nucleon M/A</strong> for ⁶²Ni, ⁵⁸Fe and ⁵⁶Fe: the order is not the same (Q15).</li>
+<li><strong>Magic numbers.</strong> Measured B minus the fitted drop, against N, then <strong>Against Z</strong>. The spikes sit at the magic numbers; ²⁰⁸Pb is doubly magic (Q16).</li>
+<li><strong>Build.</strong> Start from ¹¹C and add or remove protons and neutrons one at a time: the chart around it shows which nuclei are stable (black or white), which β⁻ or β⁺ decay, which α decay, and which do not hold together at all. <strong>Let it decay</strong> follows the main decay mode; from ²³⁸U the arrows trace the uranium series down to ²⁰⁶Pb. Read the last neutron's separation energy S<sub>n</sub> as you add neutrons: it drops toward zero at the drip line.</li>
+</ol>
 <h2>Questions</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
 <div class="q"><p><strong>Q1.</strong> In Rutherford's reaction α + ¹⁴N → p + ¹⁷O, the products are heavier than the reactants by 0.0012795 u. What is Q, and what is the least kinetic energy the α particle needs? Why more than |Q|?</p></div>
 
 <div class="q"><p><strong>Q2.</strong> Compare the energy released per nucleon in n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n with that in D + T → ⁴He + n.</p></div>
@@ -101,8 +126,24 @@ footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line);
 
 <div class="q"><p><strong>Q8.</strong> A 1 GBq ¹³⁷Cs source gives 83 µSv/h at 1 m. What does it give at 2 m, and behind how much lead is the 1 m reading halved? A visitor sits 1 m from a patient given 740 MBq of ⁹⁹ᵐTc for 8 hours: how does the dose compare with background?</p></div>
 
-<div class="q"><p><strong>Q9.</strong> OpenStax Example 10.11 finds 25.7 MeV for the Sun's net reaction 4 ¹H → ⁴He + 2e⁺ + 2ν. Four hydrogen atoms outweigh a helium atom by 0.028697 u, or 26.73 MeV. Which is the energy the Sun gets, and why?</p></div>
+<div class="q"><p><strong>Q9.</strong> OpenStax Example 10.11 finds 25.7 MeV for the Sun's net reaction 4 ¹H → ⁴He + 2e⁺ + 2ν. Four hydrogen atoms outweigh a helium atom by 0.028697 u, or 26.73 MeV. Which is the energy the Sun gets, and why?</p>
+<p><strong>The curve of binding energy</strong></p></div>
+
+<div class="q"><p><strong>Q10.</strong> Predict: B/A for ²H is 1.1 MeV, for ⁴He 7.1 MeV, for ⁵⁶Fe 8.8 MeV and for ²³⁵U 7.6 MeV. Which of these releases energy: fusing two light nuclei, splitting a uranium nucleus, fusing two iron nuclei, splitting an iron nucleus? Explain using the shape of the curve.</p></div>
+
+<div class="q"><p><strong>Q11.</strong> The mass excesses are Δ(¹H) = 7.289 MeV, Δ(n) = 8.071 MeV and Δ(⁴He) = 2.425 MeV. Find the binding energy of ⁴He and its B/A. What fraction of the mass of two hydrogen atoms and two neutrons disappears when they form one ⁴He atom? Check with the demo.</p></div>
+
+<div class="q"><p><strong>Q12.</strong> For D + T → ⁴He + n, the mass excesses are Δ(²H) = 13.136 MeV and Δ(³H) = 14.950 MeV (with the values in Q11). Find Q. The deuterium and tritium are nearly at rest; how is Q shared between the neutron and the alpha particle, and why?</p></div>
+
+<div class="q"><p><strong>Q13.</strong> Uranium sits at 7.59 MeV per nucleon, and the fragments ¹⁴¹Ba and ⁹²Kr at about 8.33 and 8.51 MeV. Estimate the energy released in ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n from these numbers. Why does fission release about ten times more energy per reaction than D + T, but D + T about five times more per kilogram of fuel?</p></div>
+
+<div class="q"><p><strong>Q14.</strong> Predict, then check in <strong>Liquid drop</strong>: if protons did not repel each other (turn off the <strong>Coulomb</strong> term), what would the model curve of B/A do at large A? What does your answer say about why heavy nuclei can fission at all?</p></div>
+
+<div class="q"><p><strong>Q15.</strong> ⁶²Ni has the highest binding energy per nucleon, yet ⁵⁶Fe has the lowest mass per nucleon of any nucleus. Explain how both can be true. Use the <strong>Mass per nucleon M/A</strong> readout for both.</p></div>
+
+<div class="q"><p><strong>Q16.</strong> In <strong>Magic numbers</strong>, ²⁰⁸Pb (Z = 82, N = 126) is bound about 10 MeV more tightly than the fitted liquid drop. What does it mean for a nucleus to have a closed shell, and what is the chemical analogy? Find one more nuclide on the plot with an unusually large positive value and check whether its Z or N is magic.</p></div>
 <h2>Common misconceptions</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
 <ul>
 <li><strong>"Mass is converted to energy only in nuclear reactions."</strong> Every exothermic reaction loses mass; in chemistry it is a billionth of the mass and too small to weigh.</li>
 <li><strong>"An endothermic reaction just needs a projectile with K = |Q|."</strong> Momentum must be conserved, so the products keep moving and the threshold is larger: −Q(1 + m_a/m_A).</li>
@@ -110,18 +151,37 @@ footer { margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line);
 <li><strong>"Fusion needs the nuclei to go over the Coulomb barrier."</strong> Almost all fusions tunnel through it, at the Gamow peak far below its top.</li>
 <li><strong>"Gray and sievert are the same unit."</strong> They are equal for γ rays, but 1 Gy of α particles is 20 Sv.</li>
 </ul>
-<h2>Physics behind the demo</h2>
+<p><strong>The curve of binding energy</strong></p>
 <ul>
-<li><strong>Masses.</strong> AME2020 atomic mass excesses (the same table as Binding Energy); atomic masses make electrons cancel when the charge balances. Ground states only; electron binding energies (up to 0.8 MeV for uranium) stay in the atomic masses.</li>
+<li><strong>"Binding energy is energy stored in the nucleus that comes out in reactions."</strong> It is energy the nucleus does not have: the energy you must supply to take it apart. A more tightly bound nucleus has less mass, and the difference is what is released.</li>
+<li><strong>"Iron releases the most energy."</strong> Iron is the end point: nothing is gained by fusing or splitting nuclei near the peak.</li>
+<li><strong>"Fission releases energy because uranium is unstable."</strong> It releases energy because the fragments are bound about 0.7 MeV per nucleon more tightly.</li>
+</ul>
+<h2>Physics behind the demo</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
+<ul>
+<li><strong>Masses.</strong> AME2020 atomic mass excesses (the same table as The curve of binding energy); atomic masses make electrons cancel when the charge balances. Ground states only; electron binding energies (up to 0.8 MeV for uranium) stay in the atomic masses.</li>
 <li><strong>Kinematics.</strong> Exact relativistic two body kinematics with the target at rest; the threshold K_th = −Q(Σm before + Σm after)/(2m_target).</li>
 <li><strong>Chain reaction.</strong> Terrell's Gaussian distribution of ν (σ = 1.08), ν̄ = 2.4355 for thermal ²³⁵U. The sphere is a one speed Monte Carlo with Chadwick's (2021) ENDF/B-VIII.0 constants at 1.5 MeV, isotropic scattering, no capture, no reflector: a teaching model, which finds about 45 kg for ²³⁵U and 8.5 kg for α phase ²³⁹Pu against 46 kg and 10.2 kg from MCNP6.</li>
 <li><strong>Fusion.</strong> E_G = 2μc²(παZ₁Z₂)², E₀ = (E_G(kT)²/4)^(1/3). p + p with a constant S factor 4.01 × 10⁻²⁵ MeV b; D + T from the Bosch–Hale fit. No electron screening.</li>
 <li><strong>Dose.</strong> Narrow beam, no buildup, NIST μ/ρ and tissue μ_en/ρ, w_R = 1 for photons, the source decaying during the exposure.</li>
 </ul>
+<p><strong>The curve of binding energy</strong></p>
+<ul>
+<li>Masses: AME2020 ground state mass excesses (2550 nuclides with measured masses; values estimated from systematics are left out). B = ZΔ(¹H) + NΔ(n) − Δ(A, Z). Atomic masses count the electrons with the protons, so the electrons' own binding (at most 0.8 MeV for uranium, 0.04%) is left in B.</li>
+<li>Q = Σ Δ(before) − Σ Δ(after) for nuclei at rest in their ground states. For D + T, fission and triple alpha, Q equals the binding energy gained. For the pp chain, two protons become neutrons, so Q is less than the binding of ⁴He by 2(m_n − m_H)c² = 1.565 MeV.</li>
+<li>Fission uses one fragment pair; real fission gives a spread of pairs, and later beta decays bring the total to about 200 MeV.</li>
+<li>Liquid drop: B = a_V A − a_S A^(2/3) − a_C Z(Z−1)/A^(1/3) − a_A(N−Z)²/A ± a_P/A^(1/2), with the textbook values a_V = 15.75, a_S = 17.8, a_C = 0.711, a_A = 23.7, a_P = 11.18 MeV, or a least squares fit to every measured nucleus with A ≥ 16. The model curve follows its own valley of stability Z(A) and leaves out pairing; it is poor for light nuclei (dashed below A = 16).</li>
+</ul>
 <h2>Going further</h2>
+<p><strong>Reactions, fission and fusion</strong></p>
 <ul>
 <li>Homework: from your critical radius, find how much smaller the critical mass becomes if the metal is compressed to twice its density (the critical radius scales as 1/ρ, so the mass as 1/ρ²).</li>
-<li>Pair with <strong>Binding Energy</strong> (why fission and fusion release energy), <strong>Radioactive Decay</strong> and <strong>Gamma Spectroscopy</strong> (detecting the γ rays the Dose view counts).</li>
+<li>Pair with <strong>Radioactive Decay</strong> and <strong>Gamma Spectroscopy</strong> (detecting the γ rays the Dose view counts).</li>
+</ul>
+<p><strong>The curve of binding energy</strong></p>
+<ul>
+<li>Homework: from the masses, Q for 4 ¹H → ⁴He is 26.73 MeV but the binding energy of ⁴He is 28.30 MeV. Explain the difference, then estimate how many kilograms of hydrogen the Sun turns into helium each second from its luminosity, 3.8 × 10²⁶ W.</li>
 </ul><footer>Part of <a href="index.html">the teaching notes</a> for <a href="../index.html">Virtual Physics Demos</a>. © 2026 Steven Anderson. All rights reserved; see the <a href="../LICENSE.html">terms of use</a>.</footer>
 </main>
 </body>

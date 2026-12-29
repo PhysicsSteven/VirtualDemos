@@ -6632,7 +6632,10 @@
         "nuclear-reactions"
       ],
       "note": "Velocity, Momentum and Energy Near c (2026-10-24, Claude): Electron flight view after Bertozzi (1964), K = (γ − 1)mc² by time of flight and E² = (pc)² + (mc²)² with a bending magnet; worksheet relativistic-energy. Compton and binding energy also use E = mc². Volume 3 mapping (2026-10-24, Claude).",
-      "unit": "relativity"
+      "unit": "relativity",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,
@@ -7108,7 +7111,10 @@
         "rutherford"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Binding energy: chart of nuclides from AME2020 masses; Rutherford: scattering from a small nucleus.",
-      "unit": "nuclear"
+      "unit": "nuclear",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,
@@ -7125,7 +7131,10 @@
         "nuclear-reactions"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Curve of binding energy and the liquid drop model.",
-      "unit": "nuclear"
+      "unit": "nuclear",
+      "open": {
+        "nuclear-reactions": "scene=binding"
+      }
     },
     {
       "vol": 3,

@@ -2304,7 +2304,10 @@
      ],
      "worksheets": [
       "relativistic-energy"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     }
    ]
   },
@@ -2537,7 +2540,10 @@
      ],
      "worksheets": [
       "binding-energy"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     },
     {
      "sec": "31.4",
@@ -2571,7 +2577,10 @@
      ],
      "worksheets": [
       "binding-energy"
-     ]
+     ],
+     "open": {
+      "nuclear-reactions": "scene=binding"
+     }
     },
     {
      "sec": "31.7",
