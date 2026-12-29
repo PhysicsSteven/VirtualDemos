@@ -4196,7 +4196,10 @@ void main(){
          warm gas and dust the protostar heats (orange), each on its own stretch like a telescope filter */
       /* density on a log stretch over three decades below the densest gas in view, so the whole core shows */
       const lg = (a) => { const m = n3Max(a); return a.map((v) => (v > 0 ? clamp(0.05 + 0.6 * (1 + Math.log10(v / m) / 3), 0, 1) : 0)); };
-      ch[2] = lg(R.cold).map((v) => v * Math.min(1, 3 * BIRTH.clear)); ch[0] = norm(R.warm).map((v) => v * Math.min(1, BIRTH.lit)); cols[2] = [0.6, 0.24, 0.14]; cols[0] = [1, 0.62, 0.32];
+      ch[2] = lg(R.cold).map((v) => v * Math.min(1, 3 * BIRTH.clear)); /* the warm gas on its own scale in this frame, not eased: the birth changes smoothly, and as the view closes in on the star
+         its peak rises by decades, so an eased scale lagged and the whole view flashed bright */
+      const nowS = (a) => { const m = n3Max(a), A = Math.asinh(60); return a.map((v) => Math.min(1, Math.asinh((60 * v) / m) / A)); };
+      ch[0] = nowS(R.warm).map((v) => v * Math.min(1, BIRTH.lit)); cols[2] = [0.6, 0.24, 0.14]; cols[0] = [1, 0.62, 0.32];
     } else if (look.startsWith('el:')) {
       const e = idx(look.slice(3)); ch[0] = norm(R.el[e]); cols[0] = SNR_COL[e][1].map((v) => v / 255);
       ch[1] = norm(kind === 'sn' ? R.ism : R.neu).map((v) => v * 0.12); cols[1] = [0.5, 0.48, 0.45];
