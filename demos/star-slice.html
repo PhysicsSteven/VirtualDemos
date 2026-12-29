@@ -1093,13 +1093,18 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     const fromS = (sv, e) => { const j = Math.min(Math.floor(sv), e.length - 2), t = sv - j; return e[j] + t * (e[j + 1] - e[j]); };
     const P = { i, a, b, n, q, A: at(qa), B: at(qb), ma: q.map((sv) => fromS(sv, ea)), mb: q.map((sv) => fromS(sv, eb)) };
     let jump = !(a.R > 0 && b.R > 0) || Math.max(a.R / b.R, b.R / a.R) > 3 || Math.abs(a.M - b.M) > 0.05 * Math.max(a.M, b.M);
+    /* a temperature change over 0.5 dex at one mass (a shell that moved, an envelope that swelled) used to count as a jump
+       too, and the star then stepped from one saved model to the next: the steps read as pulsing while a star swells
+       (Steve 2026-12-29). The log blend follows such changes; only a radius change over 3× or a mass change over 5 % is
+       still a jump */
+    let tj = false;
     if (!jump && a.logT && b.logT) {
-      for (let j = 0; j < n && !jump; j++) {
+      for (let j = 0; j < n && !tj; j++) {
         const ta = lerpAt(a.logT, P.A, j), tb = lerpAt(b.logT, P.B, j);
-        if (ta != null && tb != null && Math.abs(ta - tb) > 0.5) jump = true;
+        if (ta != null && tb != null && Math.abs(ta - tb) > 0.5) tj = true;
       }
     }
-    P.jump = jump;
+    P.jump = jump; P.tjump = tj;
     if (cache.size > 40) cache.delete(cache.keys().next().value);   // keep the cache small; pairs are cheap to rebuild
     cache.set(i, P);
     return P;
@@ -1946,7 +1951,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       if (S.acc >= 1) { S.acc = 0; if (S.idx >= S.D.N - 1) { if (!SYS.drive && !sysOn()) setPlaying(false); } else setMoment(S.idx + 1, true); }
     }
     updateBlend();
-    { const sy = sysFrame(dt); if (sy) { if (chartsDirty) { drawCharts(); drawHR(); updatePanel(); chartsDirty = false; } if (S.playing || sy.easing) schedule(); return; } }
+    { const sy = sysFrame(dt); if (sy) { if (SYS.fadeIn < 1 && view === '3d' && V3.ok) frame3D(now, dt); if (chartsDirty) { drawCharts(); drawHR(); updatePanel(); chartsDirty = false; } if (S.playing || sy.easing) schedule(); return; } }
     if (view === '3d' && V3.ok) { frame3D(now, dt); return; }
     let growing = false;
     if (growOn()) { const mo = disp(); if (mo) { growing = growStep(mo.R, dt); if (growing || wasGrowing) statDirty = true; } }
@@ -2164,7 +2169,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     }`;
   // linear limb darkening I(μ) = 1 − u(1 − μ); granulation as moving Worley cells (bright granules, dark lanes)
   const SHELL_FS = `
-    uniform vec3 uCol; uniform vec3 uU; uniform float uGran; uniform float uCells; uniform float uTime; uniform float uBright; uniform float uK; uniform vec3 uInner;
+    uniform vec3 uCol; uniform vec3 uU; uniform float uGran; uniform float uCells; uniform float uCellB; uniform float uCellT; uniform float uTime; uniform float uBright; uniform float uK; uniform vec3 uInner;
     varying vec3 vN; varying vec3 vW; varying vec3 vP;
     vec3 hash3(vec3 p) {
       p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)));
@@ -2187,11 +2192,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       vec3 I = 1.0 - uU * (1.0 - mu);
       float g = 1.0;
       if (uGran > 0.5) {
-        vec3 q = normalize(vP) * uCells;
-        q += 0.3 * sin(q.yzx * 1.7 + vec3(1.3, 2.1, 0.7));      // a gentle warp so the cells are not regular polygons
-        vec2 w = worley(q);
-        float lane = smoothstep(0.0, 0.4, w.y - w.x);
-        g = 1.0 + uK * ((0.9 + 0.14 * (1.0 - w.x * w.x)) * mix(0.72, 1.0, lane) - 1.0);
+        /* two fixed cell sizes, an octave apart, cross faded: as the star's cells change size the pattern fades from one
+           to the other instead of sliding across the surface (a changing frequency made the cells boil and pulse) */
+        float gA = 1.0, gB = 1.0;
+        if (uCellT < 0.98) { vec3 q = normalize(vP) * uCells + fract(uCells * 0.618) * 40.0; q += 0.3 * sin(q.yzx * 1.7 + vec3(1.3, 2.1, 0.7));
+          vec2 w = worley(q); float lane = smoothstep(0.0, 0.4, w.y - w.x); gA = (0.9 + 0.14 * (1.0 - w.x * w.x)) * mix(0.72, 1.0, lane); }
+        if (uCellT > 0.02) { vec3 q = normalize(vP) * uCellB + fract(uCellB * 0.618) * 40.0; q += 0.3 * sin(q.yzx * 1.7 + vec3(1.3, 2.1, 0.7));
+          vec2 w = worley(q); float lane = smoothstep(0.0, 0.4, w.y - w.x); gB = (0.9 + 0.14 * (1.0 - w.x * w.x)) * mix(0.72, 1.0, lane); }
+        g = 1.0 + uK * (mix(gA, gB, uCellT) - 1.0);
       }
       // exposure and a soft shoulder: the bright center saturates toward white, the darker limb keeps its color
       vec3 lin = pow(uCol, vec3(2.2)) * I * g * uBright * 2.6;
@@ -2253,10 +2261,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
      spring (time constant GROW_TAU): its zoom speed changes gradually, so it never starts or stops with a jolt. */
   function follow(V, tgt, dt) {
     if (V.v == null) V.v = 0;
-    const h = Math.min(dt || 0, 0.1), w = 1 / GROW_TAU, d = tgt - V.lv;
+    const h = Math.min(dt || 0, 0.1), d = tgt - V.lv, w = (1 + 3 * Math.min(1, Math.abs(d) / 0.3)) / GROW_TAU;   /* stiffer when far behind */
     if (!(h > 0)) return Math.abs(d) > 0.002;
-    V.v += (w * w * d - 2 * w * V.v) * h; V.lv += V.v * h;
-    if (Math.abs(d) < 0.002 && Math.abs(V.v) < 0.003) { V.lv = tgt; V.v = 0; return false; }
+    /* the target's own speed (smoothed over 0.15 s) is fed forward at 80 %, so a star that swells steadily is followed with
+       little lag: it grows a little in the frame instead of overflowing it */
+    if (V.tl == null) { V.tl = tgt; V.tv = 0; }
+    V.tv += ((tgt - V.tl) / h - V.tv) * (1 - Math.exp(-h / 0.15)); V.tl = tgt;
+    V.v += (w * w * d + 2 * w * (0.8 * V.tv - V.v)) * h; V.lv += V.v * h;
+    if (Math.abs(d) < 0.002 && Math.abs(V.v) < 0.003 && Math.abs(V.tv) < 0.003) { V.lv = tgt; V.v = 0; return false; }
     return true;
   }
   let growV = null;   // { lv: log10 of the view radius now, tgt: where it is easing to, D: dataset }
@@ -2430,7 +2442,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
       const star = new THREE.Group(); scene.add(star);
       const shellMat = new THREE.ShaderMaterial({ vertexShader: SHELL_VS, fragmentShader: SHELL_FS,
         side: THREE.DoubleSide,
-        uniforms: { uCol: { value: new THREE.Vector3(1, 1, 1) }, uU: { value: new THREE.Vector3(0.55, 0.65, 0.8) }, uGran: { value: 0 }, uK: { value: 1 }, uCells: { value: 30 }, uTime: { value: 0 }, uBright: { value: 1 }, uInner: { value: new THREE.Vector3(0.1, 0.1, 0.1) } } });
+        uniforms: { uCol: { value: new THREE.Vector3(1, 1, 1) }, uU: { value: new THREE.Vector3(0.55, 0.65, 0.8) }, uGran: { value: 0 }, uK: { value: 1 }, uCells: { value: 30 }, uCellB: { value: 60 }, uCellT: { value: 0 }, uTime: { value: 0 }, uBright: { value: 1 }, uInner: { value: new THREE.Vector3(0.1, 0.1, 0.1) } } });
       const shell = new THREE.Mesh(new THREE.BufferGeometry(), shellMat); star.add(shell);
       TX.tex = makeTex(TX); TXI.tex = makeTex(TXI);
       const faceMat = new THREE.MeshBasicMaterial({ map: TX.tex, side: THREE.DoubleSide });
@@ -2554,7 +2566,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     // illustrative cell size d/R = 0.012 x^0.75 (0.008 to 0.5): a fine mottling on dwarfs, a few huge cells on giants;
     // small cells are drawn with lower contrast, as they would blur at this scale
     const cell = clamp(0.012 * Math.pow(x, 0.75), 0.008, 0.5);
-    V3.shellMat.uniforms.uCells.value = 1 / cell;
+    { const lf = Math.log2(1 / cell), a = Math.floor(lf), f = lf - a, U = V3.shellMat.uniforms;
+      U.uCells.value = 2 ** a; U.uCellB.value = 2 ** (a + 1); U.uCellT.value = f * f * (3 - 2 * f); }
     V3.shellMat.uniforms.uK.value = 0.3 + 0.7 * clamp((cell - 0.015) / 0.08, 0, 1);
     V3.haloMat.uniforms.uCol.value.set(col[0], col[1], col[2]);
     V3.light.color.setRGB(col[0], col[1], col[2]);
@@ -3753,7 +3766,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   // the cloud at time t (s after the center starts to fall)
   function birthAt(D, t) {
-    const B = birthModel(D), m = B.mStar(t), Md = B.Mdot(t);
+    const B = birthModel(D), m = B.mStar(t), Md = B.Mdot(Math.min(t, 0.999 * B.tf));   /* after the star is built, the infall region keeps its last profile and thins with the rest */
     /* infall has reached the radius holding twice the star's mass so far (for Shu's sphere exactly the expansion wave c_s t) */
     const rInf = Math.min(B.Rc, B.Rc * ((2 * m) / B.Mc) ** (1 / (3 - B.k)));
     const L = m > 0 ? (G_CGS * m * Md) / (3 * RSUN_CM) : 0;   /* accretion luminosity, protostar radius taken as 3 R☉ */
@@ -3792,7 +3805,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     $('sysFate').hidden = $('bhDiskLbl').hidden = $('nebLook').hidden = $('nebShape').hidden = $('nebLogLbl').hidden = true;
     const can = N3.ok !== false; $('neb3dLbl').hidden = !can; $('nebGL').hidden = !(can && $('tNeb3d').checked);
     if (S.playing) {
-      if (BIRTH.t < B.tEnd) BIRTH.t = Math.min(B.tEnd, BIRTH.t * 10 ** ((dt || 0) * 0.25 * S.speed));
+      if (BIRTH.t < B.tEnd) BIRTH.t = Math.min(B.tEnd, BIRTH.t * 10 ** ((dt || 0) * (BIRTH.t < B.tf ? 0.25 : 0.06) * S.speed));   /* the clearing slower, so the cloud thins over seconds */
       else if (BIRTH.zoom < 1) BIRTH.zoom = Math.min(1, BIRTH.zoom + (dt || 0) / (reduced ? 0.01 : 3.2));
       else { BIRTH.fade += (dt || 0) / 0.8; wrap.style.opacity = String(Math.max(0, 1 - BIRTH.fade)); if (BIRTH.fade >= 1) { birthStop(true); return { easing: true }; } }
     }
@@ -3851,7 +3864,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     { const st = layerMix(D.moments[0], D.moments[0].M * 0.999, D.moments[0].M), Z = st.tot > 0 ? 1 - ((st.sum.h1 || 0) + (st.sum.he4 || 0) + (st.sum.he3 || 0)) / st.tot : null;
       if (Z != null && Z > 0 && z === 0) lines.push([`The cloud's gas is the star's starting mix: ${(100 * Z).toFixed(1)} % heavy elements, made by earlier stars.`, T.muted]); }
     if (BIRTH.next && z === 0 && BIRTH.t < 0.3 * B.tf) lines.push(['The next star: ' + BIRTH.next + ' That gas mixes with far more gas already between the stars (a remnant sweeps up about a thousand times its own mass), so a new cloud is mostly older gas, with a little more of the heavy elements each generation. For a star of another mass, pick it on the slider and press Play.', T.pos]);
-    lines.push(['Birth: a model from published results (not MESA); time runs ×1.8 each second.', T.pos]);
+    lines.push([`Birth: a model from published results (not MESA); time runs ×${(10 ** ((BIRTH.t < B.tf ? 0.25 : 0.06) * S.speed)).toPrecision(2)} each second.`, T.pos]);
     drawNoteLines(c, lines, p, w);
   }
 
@@ -3893,7 +3906,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     return isNum(a) && a >= sysStart(D) && S.idx >= D.ageMonoFrom;
   }
   /* decades of time per second at 1×: slower through the first seconds of a collapse, so the bounce can be followed */
-  const sysRate = () => (sysKind(S.D) === 'sn' && SYS.tau * YR_S < 3 ? 0.12 : 0.25);
+  /* and slower again over the last months of a failed explosion, when most of the envelope falls in */
+  const sysRate = () => (sysKind(S.D) !== 'sn' ? 0.25 : SYS.tau * YR_S < 3 ? 0.12 : sysFails() && SYS.tau * YR_S > 0.3 * coreEvent(S.D).tAll ? 0.08 : 0.25);
   const SYS = { drive: false, held: false, tau: 0, view: null, parts: null };
   // where each planet ends up: its orbit widens as a ∝ 1/M (slow mass loss keeps a·M fixed), and it is swallowed at the
   // first saved moment when the star's radius reaches the orbit
@@ -4152,17 +4166,31 @@ void main(){
     return { el, ion, oiii, neu, ism, N, ionShare: allM > 0 ? ionM / allM : 0 };
   }
   /* channel weights change smoothly in time (time constant 0.6 s), so the cloud's colors never jump between frames */
-  const N3W = { w: [null, null], t: 0 };
+  const N3W = { w: [null, null], t: 0, tn: 0, m: {} };
   function n3Ease(j, target) {
     const now = performance.now(), dt = N3W.t ? Math.min(0.2, (now - N3W.t) / 1000) : 1; if (j === 0) N3W.t = now;
-    if (N3W.w[j] == null || reduced) N3W.w[j] = target; else N3W.w[j] += (target - N3W.w[j]) * (1 - Math.exp(-dt / 0.6));
+    /* two easings in a row (0.35 s each), so the glow starts to change gently instead of with its biggest step in the
+       first frame (the gas lighting up as the white dwarf gets hot read as a flash) */
+    N3W.v = N3W.v || [];
+    if (N3W.w[j] == null || reduced) N3W.w[j] = N3W.v[j] = target;
+    else { const k = 1 - Math.exp(-dt / 0.35); N3W.v[j] += (target - N3W.v[j]) * k; N3W.w[j] += (N3W.v[j] - N3W.w[j]) * k; }
     return N3W.w[j];
   }
   const n3Max = (a) => { let m = 1e-300; for (const v of a) m = Math.max(m, v); return m; };
   /* fill the four channels the shader reads, and their colors, for the chosen look */
   function n3Channels(D, kind, R, look) {
     const N = R.N, ch = [new Float64Array(N), new Float64Array(N), new Float64Array(N), new Float64Array(N)], cols = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
-    const idx = (k) => SNR_COL.findIndex((c) => c[0] === k), norm = (a) => { const m = n3Max(a), A = Math.asinh(60); return a.map((v) => Math.asinh((60 * v) / m) / A); };   /* a strong stretch, so thin outer gas shows */
+    /* a strong stretch, so thin outer gas shows. Each channel's scale (its brightest value) eases in time (0.8 s, in log),
+       so a new shell of gas between saved moments does not make the whole cloud jump in brightness */
+    const now = performance.now(), dtN = N3W.tn ? Math.min(0.25, (now - N3W.tn) / 1000) : 0; N3W.tn = now; let slot = 0;
+    const idx = (k) => SNR_COL.findIndex((c) => c[0] === k), norm = (a) => { const m0 = n3Max(a), A = Math.asinh(60), j = slot++, key = kind + look + j, lm = Math.log(m0);
+      N3W.mv = N3W.mv || {};
+      /* an empty channel (max 1e-300) holds its scale; a channel that was empty takes its first real scale at once (easing up
+         from "empty" made the first trace of glowing gas flash at full brightness) */
+      if (lm < -600) { if (N3W.m[key] == null) N3W.m[key] = N3W.mv[key] = lm; }
+      else if (N3W.m[key] == null || N3W.m[key] < -600 || reduced || !(dtN > 0) || !isFinite(N3W.m[key])) N3W.m[key] = N3W.mv[key] = lm;
+      else { const k = 1 - Math.exp(-dtN / 0.4); N3W.mv[key] += (lm - N3W.mv[key]) * k; N3W.m[key] += (N3W.mv[key] - N3W.m[key]) * k; }   /* two easings in a row: no first frame step */
+      const m = Math.exp(N3W.m[key]); return a.map((v) => Math.min(1, Math.asinh((60 * v) / m) / A)); };
     if (kind === 'birth') {
       /* a dark cloud: cold dust that blocks the stars behind it and glows faintly in the infrared (deep red here), and the
          warm gas and dust the protostar heats (orange), each on its own stretch like a telescope filter */
@@ -4363,11 +4391,14 @@ void main(){
     const edge = (mm) => { for (let i = 0; i < C.z.length; i++) if (C.z[i].m >= mm) return pos[i].r; return C.Rstar; };
     let focus = !bounced ? ffR(C.Rfe, C.Mfe, t) * 2.5 : revived ? rShock * 1.6 : edge(Macc + 0.4 * MSUN_G) * 1.5;
     focus = clamp(focus || 0, 300e5, C.Rstar * 1.15);
+    /* while the black hole swallows the star the view only widens (the infall edge steps between layers), and comes back
+       in once the whole star is in */
+    if (isBH && Macc < C.z[C.z.length - 1].m) { if (SYS.bhF && SYS.bhF.D === D) focus = Math.max(focus, SYS.bhF.f); SYS.bhF = { D, f: focus }; } else if (!isBH) SYS.bhF = null;
     const home = Math.log10(focus);
     /* first, a dive from the whole star down to its iron core (the clock waits), so there is no cut from the star view */
     if (!SYS.view || SYS.view.D !== D || SYS.view.kind !== 'core' + fails) {
       const fresh = !SYS.view || SYS.view.D !== D || !String(SYS.view.kind).startsWith('core');
-      SYS.view = { lv: fresh && !reduced ? Math.log10(C.Rstar * 1.15) : home, tgt: home, D, kind: 'core' + fails }; SYS.dive = fresh && !reduced && t < C.tB; SYS.diveT = 0;
+      SYS.view = { lv: fresh && !reduced ? Math.log10(C.Rstar * 1.15) : home, tgt: home, D, kind: 'core' + fails }; SYS.dive = fresh && !reduced && t < C.tB; SYS.diveT = 0; SYS.openV = null;
     }
     SYS.view.tgt = home;
     let easing = false;
@@ -4386,9 +4417,13 @@ void main(){
     if (SYS.view.lv0 == null) SYS.view.lv0 = SYS.dive ? SYS.view.lv : SYS.view.lv + 9;
     /* through the first part of the dive the scale turns from linear (as the 3D star is drawn) to log, and the cut opens
        from a quarter of the star (as in 3D) to the whole slice */
-    const gone = SYS.view.lv0 - SYS.view.lv, beta = clamp(gone / 1.4, 0, 1), open = SYS.dive ? clamp((SYS.diveT - 0.35) / 2.4, 0, 1) * clamp(gone / 0.5, 0.25, 1) : 1;
-    const Rv = 10 ** SYS.view.lv, r0 = 3e5, L0 = Math.log10(1 + Rv / r0), rhoMax = Math.hypot(w, h) / 2;
-    const rho = (x) => beta * ((Rpx * Math.log10(1 + x / r0)) / L0) + (1 - beta) * ((x / Rv) * Rpx);
+    const gone = SYS.view.lv0 - SYS.view.lv, beta = clamp(gone / 0.3, 0, 1);
+    /* the cut keeps opening after the dive hands over to the follow, instead of snapping open */
+    const open = SYS.dive ? (SYS.openV = clamp((SYS.diveT - 0.35) / 2.4, 0, 1) * clamp(gone / 0.5, 0.25, 1)) : (SYS.openV = SYS.openV == null || reduced ? 1 : Math.min(1, SYS.openV + (S.playing ? (dt || 0) : 1) / 0.6));
+    /* linear to log: the log scale's inner length r0 slides from far outside the star (where the map is linear) down to
+       3 km. Blending the two maps instead made the star's edge swell past the frame and come back during the dive */
+    const Rv = 10 ** SYS.view.lv, r0 = 10 ** ((1 - beta) * (SYS.view.lv0 + 3) + beta * Math.log10(3e5)), L0 = Math.log10(1 + Rv / r0), rhoMax = Math.hypot(w, h) / 2;
+    const rho = (x) => (Rpx * Math.log10(1 + x / r0)) / L0;
     c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#0b0a0e'; c.fillRect(0, 0, w, h);
     // the star's surface, as the 3D star shows it: its color with convection cells and a darker limb
     const rSurf = rho(pos[pos.length - 1].r);
@@ -4426,9 +4461,13 @@ void main(){
     // empty space left by gas that has fallen in (inside the stalled shock)
     if (bounced && !revived) { const rr = rho(R_STALL); c.fillStyle = 'rgba(11,10,14,0.92)'; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.fill(); }
     // neutrinos streaming out of the newborn neutron star
-    if (bounced && !isBH && !reduced) { const g = c.createRadialGradient(cx, cy, 0, cx, cy, rho(R_STALL) * 1.6); g.addColorStop(0, 'rgba(200,230,255,0.45)'); g.addColorStop(1, 'rgba(200,230,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rho(R_STALL) * 1.6, 0, 7); c.fill(); }
+    /* when the black hole forms, the neutrino glow and the stalled shock fade over half a second of screen time (in the
+       model they stop at once; the fade keeps the picture from flashing) */
+    SYS.nuA = !bounced ? 1 : clamp((SYS.nuA ?? 1) + (isBH ? -1 : 1) * (dt || 0) / 0.5, 0, 1);
+    if (rShock > 0) SYS.lastShock = rShock; else if (isBH && SYS.nuA > 0) rShock = SYS.lastShock || 0;
+    if (bounced && SYS.nuA > 0 && !reduced) { const g = c.createRadialGradient(cx, cy, 0, cx, cy, rho(R_STALL) * 1.6); g.addColorStop(0, `rgba(200,230,255,${0.45 * SYS.nuA})`); g.addColorStop(1, 'rgba(200,230,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rho(R_STALL) * 1.6, 0, 7); c.fill(); }
     // the stalled or moving shock
-    if (rShock > 0) { const rr = rho(rShock); c.strokeStyle = 'rgba(255,240,200,0.9)'; c.lineWidth = 2 * p; c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.stroke(); }
+    if (rShock > 0) { const rr = rho(rShock); c.strokeStyle = `rgba(255,240,200,${0.9 * (isBH ? SYS.nuA : 1)})`; c.lineWidth = 2 * p; c.beginPath(); c.arc(cx, cy, Math.min(rr, rhoMax), 0, 7); c.stroke(); }
     // the center: neutron star (to scale), or black hole horizon
     const Mbh = isBH ? Macc - (NS_MB_MAX - NS_MG_MAX) * MSUN_G : 0, Rs = (2 * G_CGS * Mbh) / C_CGS ** 2;
     $('bhDiskLbl').hidden = !isBH;
@@ -4622,7 +4661,13 @@ void main(){
     let fit = blast ? SA.Ro * 1.12 : Math.max(Rs * 1.6, 40 * AU_CM);
     if (logOn) fit = Math.max(fit, 40 * AU_CM);
     const home = Math.log10(fit);
-    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || SYS.view.kind !== kind + fails || reduced) SYS.view = { lv: home, tgt: home, D, log: logOn, kind: kind + fails };
+    if (!SYS.view || SYS.view.D !== D || SYS.view.log !== logOn || SYS.view.kind !== kind + fails || reduced) {
+      /* from the collapse view to the remnant: keep the zoom and its speed, and fade the last collapse picture out over
+         0.8 s, so the shock leaving the star does not cut to a new picture */
+      const fromCore = SYS.view && SYS.view.D === D && String(SYS.view.kind).startsWith('core') && !reduced;
+      if (fromCore) { const cv = document.createElement('canvas'); cv.width = c.canvas.width; cv.height = c.canvas.height; cv.getContext('2d').drawImage(c.canvas, 0, 0); SYS.xf = cv; SYS.xfA = 1; }
+      SYS.view = { lv: fromCore ? SYS.view.lv : home, v: fromCore ? SYS.view.v || 0 : 0, tgt: home, D, log: logOn, kind: kind + fails };
+    }
     SYS.view.tgt = home;
     let easing = false;
     if (follow(SYS.view, SYS.view.tgt, dt)) easing = true;
@@ -4776,6 +4821,7 @@ void main(){
     if (easing) lines.push([SYS.view.tgt > SYS.view.lv ? 'View zooming out to follow the gas' : 'View zooming in', T.pos, 700]);
     txt.push('Planets swallowed by the giant or supergiant are marked. With Log distance on, distance from the center is on a log scale.');
     { const el = $('sysNote'), s = (B3 && n3Extra ? n3Extra + ' ' : '') + txt.join(' '); if (el.dataset.t !== s) { el.dataset.t = s; el.textContent = s; } el.hidden = false; }
+    if (SYS.xf && SYS.xfA > 0) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = SYS.xfA; c.drawImage(SYS.xf, 0, 0); c.restore(); SYS.xfA -= (dt || 0) / 0.8; easing = true; if (SYS.xfA <= 0) SYS.xf = null; }
     drawNoteLines(c, lines, p, w);
     $('nebAge').textContent = kind === 'sn' && !fails ? fmtDur(tau) + ' after' : fmtDur(last.age);
     return easing;
@@ -4794,7 +4840,7 @@ void main(){
       return false;
     }
     if (NEB.kind !== 'sys') {
-      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false; SYS.fadeIn = S.playing && !reduced ? 0 : 1;
+      NEB.kind = 'sys'; NEB.open = true; wrap.hidden = false; SYS.fadeIn = S.playing && !reduced ? 0 : 1; wrap.style.opacity = SYS.fadeIn < 1 ? '0' : '';   /* not one frame at full strength before the fade starts */
       $('nebTitle').textContent = sysKind(S.D) === 'sn' ? 'Remnant and its gas' : 'Star and its gas'; $('nebT').hidden = $('nebPlay').hidden = true; $('nebAge').hidden = false;
       $('nebPulsar').hidden = true; $('nebLogLbl').hidden = false;
     }
@@ -5745,7 +5791,7 @@ void main(){
   }
   else $('msg').textContent = 'No datasets are embedded in this page. Use Load MESA file to open a .json.gz from extract_profiles.py.';
   /* for the break-it test (tools/breakit/star-slice.cjs) */
-  window.__ss = { S, SYS, get growV() { return growV; }, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, coreEvent, nebFitR, n3Radial, n3Channels, get view() { return view; } };
+  window.__ss = { pairOf, N3W, S, SYS, N3, BIRTH, get growV() { return growV; }, nebState, nebT0, nebRef, cur, disp, RSUN_KM, sci, grp, fmtRsun, nebOpen, selectDataset, setMoment, nebProfile, snModel, coreEvent, nebFitR, n3Radial, n3Channels, get view() { return view; } };
   /* what the picture shows now, for a screen reader (VD.describe): the star at the saved moment on show, from the run's own numbers; the 3D view is described when it is created */
   function srPic() {
     const D = S.D, mo = cur();

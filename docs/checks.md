@@ -22,6 +22,7 @@ to rebuild it (about 10 s).
 | Break-it, scripted | `node tools/breakit.cjs <demo>` (`--zoom-only` for just zoom and drag) | 30 s a demo | any interactive change; then try the odd sequences yourself |
 | Watch like a student | `node tools/watch.cjs <demo>` then look at `/tmp/vdcheck/watch/<demo>/*.png` | 40 s a demo | any change a student would see; judge the pictures (below) |
 | Jarring motion | `node tools/motioncheck.cjs <demo>` (`--seconds 30 --fps 30` for a long story; `--file old.html` checks an older copy from `git show`) | 3 to 15 min a demo (3D is slow in the cloud) | anything that plays, zooms, crossfades or changes view; look at each flag's film strip in `/tmp/vdcheck/motion/<demo>/` |
+| Star Slice full story | `node tools/smoothcheck.cjs --speed 4` (`--mass 1M,20M` about 8 min; `--shots` saves before and after pictures; `--again` rereads the saved logs) | about 25 min, every mass and both collapse endings | any change to Star Slice's zoom, views, birth, nebula or collapse; exceptions are ALLOW entries with reasons at the top of the script |
 | Frame rate over time | `node tools/perfcheck.cjs <demo>` (`--seconds 60`) | 70 s a demo | anything that animates, adds particles or tracks; run it alone |
 | Opening state | `node tools/opencheck.cjs <demo>` | 20 s | part of democheck; alone after a default change |
 | Start here setups | `node tools/startcheck.cjs [demo]` (`--lang es`; `--link <demo> click:<chip>` makes a setup string) | 15 s a step | after a change to `curriculum/start-here.json` or to a demo with a Start here; look at the pictures |
