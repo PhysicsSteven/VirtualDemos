@@ -474,7 +474,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.setLineDash([]);
       if (!reduce) { ctx.strokeStyle = T.wave; ctx.lineWidth = 2.2 * p; ctx.beginPath(); for (let i = 0; i <= 700; i++) { const mm = i / 700 * GW.len, w = travelingWave(mm, S.f); ctx.lineTo(X(mm), my - A * w.amp * Math.cos(ph - w.phase)); } ctx.stroke(); }
       ctx.strokeStyle = T.probe; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(xc), top - 8 * p); ctx.lineTo(X(xc), bot + 4 * p); ctx.stroke();
-      ctx.fillStyle = T.probe; ctx.beginPath(); ctx.moveTo(X(xc), top - 8 * p); ctx.lineTo(X(xc) - 6 * p, top - 18 * p); ctx.lineTo(X(xc) + 6 * p, top - 18 * p); ctx.closePath(); ctx.fill();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: the same place mark on the coil and the uncoiled tube) */
+      ctx.fillStyle = T.probe; ctx.beginPath(); ctx.arc(X(xc), top - 10 * p, 6 * p, 0, 7); ctx.fill(); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 * p; ctx.stroke();
     } else { ctx.strokeStyle = T.wave; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, my); ctx.lineTo(x1, my); ctx.stroke(); }
     /* scales: frequency (Greenwood) above, distance from the base below */
     ctx.font = mono(10); ctx.fillStyle = T.muted; ctx.strokeStyle = T.line; ctx.textAlign = 'center';
