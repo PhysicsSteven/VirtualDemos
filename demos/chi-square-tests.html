@@ -440,6 +440,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         if (S.ghost) { c.strokeStyle = TK.sim; c.lineWidth = 2 * p; c.beginPath(); c.moveTo(cx - bw / 2, Y(S.ghost[i])); c.lineTo(cx + bw / 2, Y(S.ghost[i])); c.stroke(); }
         const small = R.exp[i] < 5;
         c.strokeStyle = small ? TK.warn : TK.e; c.lineWidth = 2 * p; c.setLineDash([5 * p, 3 * p]); c.strokeRect(cx - bw / 2 - 3 * p, Y(R.exp[i]), bw + 6 * p, base - Y(R.exp[i])); c.setLineDash([]);
+        /* graphics pass 2026-12-29 (GPT VF0-VF9: expected cap visible when O is near E): a solid cap at the expected count, wider than the bar */
+        for (const [col, lw] of [[TK.canvas, 6], [small ? TK.warn : TK.e, 3]]) { c.strokeStyle = col; c.lineWidth = lw * p; c.beginPath(); c.moveTo(cx - bw / 2 - 9 * p, Y(R.exp[i])); c.lineTo(cx + bw / 2 + 9 * p, Y(R.exp[i])); c.stroke(); }
         c.fillStyle = TK.ink; c.font = `600 ${11 * p}px ${TK.mono}`; c.textAlign = 'center'; c.textBaseline = 'bottom'; lab(c, String(d.obs[i]), cx, Math.min(Y(d.obs[i]), Y(R.exp[i])) - 3 * p);
         if (small) { c.fillStyle = TK.warn; c.font = `700 ${10 * p}px ${TK.mono}`; lab(c, 'E < 5', cx, Math.min(Y(d.obs[i]), Y(R.exp[i])) - 17 * p); }
         c.fillStyle = TK.ink; c.font = `${11 * p}px ${TK.mono}`; c.textBaseline = 'top'; lab(c, fitText(c, VDI18N.t(d.cats[i]), gw - 4), cx, base + 4 * p);
