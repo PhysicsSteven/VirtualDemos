@@ -101,7 +101,8 @@ clock, so a slow cloud machine sees the same frames a laptop would; CSS fades ar
 (brightness, color, how much changed, the zoom from the frame before, the center of the picture) and flags: **cut** (most of
 the picture changes in one frame), **flash** (brightness or color jumps in a frame, or red or brightness pulses up and down),
 **lurch** (the zoom speed jumps), **pulse** (the view zooms out and in again and again), **shake**, **stall** (frozen for a
-second mid motion) and **blank**. A flag is a place to look, not a bug: real physics can jump or swing (a supernova, a
+second mid motion), **layout** (the picture moves down or resizes and back while playing, as when a label wraps the control
+bar) and **blank**. A flag is a place to look, not a bug: real physics can jump or swing (a supernova, a
 pulsating star, a chapter change that is meant to be quick). Open the film strip (six frames around the flag) and decide.
 It found Star Slice's zoom steps, red flashes and the cut to the nebula (the version before 79d2d99) and passed Pendulum and
 Galaxy Collisions with no flags.

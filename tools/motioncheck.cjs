@@ -8,6 +8,7 @@
      pulse    the zoom goes out and back in (or in and back out) again and again
      shake    the picture's center of mass jumps back and forth
      stall    the picture freezes for a while in the middle of a run and then moves again
+     layout   the picture moves down or changes size and back while playing (a control bar or label that wraps)
      blank    the stage is almost one flat color while playing
 
    Time is the page's own clock, stepped by Playwright (page.clock): every frame is 1/FPS s of demo time however slow the
@@ -182,6 +183,10 @@ function analyse(F, fps) {
       i = j;
     }
   }
+  { /* layout: the picture moves down or resizes and back again while playing (a control bar that wraps, a label that grows) */
+    const ch = []; for (let i = 1; i < n; i++) if (F[i].top != null && F[i - 1].top != null && (Math.abs(F[i].top - F[i - 1].top) > 3 || Math.abs(F[i].h - F[i - 1].h) > 3)) ch.push(i);
+    for (let a = 0; a + 1 < ch.length; a++) if (ch[a + 1] - ch[a] <= 5 * fps) { add('layout', ch[a], `the picture moved or changed size by ${Math.abs(F[ch[a]].top - F[ch[a] - 1].top) || Math.abs(F[ch[a]].h - F[ch[a] - 1].h)} px and back while playing (a bar or label that wraps?)`, ch.length); break; }
+  }
   /* blank: the stage is nearly one flat color */
   for (let i = 0; i < n; i++) if (F[i].flat > 0.985 && F[i].span < 0.06) { add('blank', i, 'the stage is almost one flat color', F[i].flat); }
   return flags;
@@ -241,6 +246,10 @@ async function runDemo(browser, mp, base, d) {
       await step(dt);
       let b; try { b = await page.screenshot({ clip, type: 'jpeg', quality: 70, scale: 'css', animations: 'allow', timeout: 20000 }); } catch (_) { errs.push('picture failed in ' + label); break; }
       const m = await mp.evaluate((u) => window.measure(u), b.toString('base64'));
+      /* where the biggest canvas sits: a stage that moves or resizes while playing is a layout jump */
+      const box = await page.evaluate(() => { const c = [...document.querySelectorAll('canvas')].filter((e) => e.offsetParent !== null)
+        .sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0]; if (!c) return null; const r = c.getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.height)]; }).catch(() => null);
+      if (box) { m.top = box[0]; m.h = box[1]; }
       F.push(m); jpgs.push(b);
       if (m.chg > 0.002) { moved = true; still = 0; } else if (++still >= 3 * FPS && (moved || i > 3 * FPS)) break;
     }
