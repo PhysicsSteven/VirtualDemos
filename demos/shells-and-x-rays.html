@@ -548,7 +548,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         lbl(sub, x, y + 2 * p + bs / 2, { s: 9.5 * p, m: true, c: differs ? T.diff : T.muted }); x += 18 * p;
         bx.forEach((b, i) => { const xx = x + i * bs, yy = y + 2 * p;
           ctx.fillStyle = k ? (dark() ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.7)') : 'transparent'; ctx.fillRect(xx, yy, bs, bs);
-          ctx.strokeStyle = differs ? T.diff : T.line; ctx.lineWidth = differs ? 1.6 : 1; ctx.strokeRect(xx + 0.5, yy + 0.5, bs - 1, bs - 1);
+          /* graphics pass 2026-12-29 (GPT VF0-VF9: the box grid recedes into the field): a clearer outline on every box, brighter where filled */
+          ctx.save(); ctx.globalAlpha = differs ? 1 : k ? 0.85 : 0.4; ctx.strokeStyle = differs ? T.diff : T.muted; ctx.lineWidth = differs ? 1.6 : 1; ctx.strokeRect(xx + 0.5, yy + 0.5, bs - 1, bs - 1); ctx.restore();
           if (b.up) arrow(ctx, xx + bs * 0.35, yy + bs * 0.85, xx + bs * 0.35, yy + bs * 0.15, T.up, 1.4 * p);
           if (b.down) arrow(ctx, xx + bs * 0.65, yy + bs * 0.15, xx + bs * 0.65, yy + bs * 0.85, T.down, 1.4 * p); });
         x += bx.length * bs + gapS;
