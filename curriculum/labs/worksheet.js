@@ -2241,7 +2241,8 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
         let m = 0, d = 0, label = '', part = 0;
         if (t.tables) {
           t.tables.forEach((T) => {
-            const need = T.tpl.length, runs = T.runs.filter((R) => !R.removed);
+            /* a row with nothing to fill in (a reference table of published values, Room Acoustics) is not work to do (GPT VS-02) */
+            const need = T.tpl.filter((r) => r.length < T.ncol || r.some((c) => !c)).length, runs = T.runs.filter((R) => !R.removed);
             /* a row counts once at least half the cells the student fills in it have something, not at its first entry, so one
                number a row is not "ready" (GPT VE7-VE9 E08, 2026-12-29), while a column some rows leave empty by design (nerve
                signals: the last column is for Part 4 only) still lets a row count; rows begun but short are listed. The student's
@@ -2280,11 +2281,12 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
       const pct = total ? Math.round(100 * done / total) : 0, ready = total > 0 && done === total;
       bar.style.width = pct + '%'; barBox.setAttribute('aria-valuenow', pct);
       nOut.textContent = VDI18N.t('{done} of {total} filled in · {pct} %', { done, total, pct });
-      handin.textContent = ready ? VDI18N.t('✓ Ready to hand in') : VDI18N.t('Ready to hand in?');
+      /* GPT VS-01 (2026-12-29): the count checks boxes, not graphs, files or every run, so the finished line says what it checked */
+      handin.textContent = ready ? VDI18N.t('✓ Every box filled in') : VDI18N.t('Ready to hand in?');
       handin.classList.toggle('ready', ready);
       missing.textContent = '';
       if (miss.length) { missing.appendChild(el('strong', { text: VDI18N.t('Still to do before you hand in:') })); missing.appendChild(el('ul', {}, miss.map((x) => el('li', { text: x })))); }
-      else { missing.appendChild(el('strong', { text: VDI18N.t('Everything is filled in.') })); missing.appendChild(document.createTextNode(' ' + VDI18N.t('Use Print or save as PDF, and say in your answers which data are simulated.'))); }
+      else { missing.appendChild(el('strong', { text: VDI18N.t('Everything is filled in.') })); missing.appendChild(document.createTextNode(' ' + VDI18N.t('Before you hand in, check What to hand in for the graphs, runs and files it asks for. Use Print or save as PDF, and say in your answers which data are simulated.'))); }
     };
   }
 
@@ -2576,13 +2578,22 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     }));
     download(fileBase() + '-data.csv', L.join('\r\n') + '\r\n', 'text/csv');
   }
-  function exportJSON() { save(); download(fileBase() + '-' + stamp() + '.json', JSON.stringify(collect(), null, 1), 'application/json'); setStatus(VDI18N.t('Save file downloaded. Open it with Open a saved file on any computer.')); }
+  function exportJSON() { /* GPT VS-03 (2026-12-29): the file holds the tables, not readings still waiting from the demo, so a student moving to
+       another computer is told before the file is made */
+    const nWait = (() => { try { return handBox.hidden ? 0 : handBox.querySelectorAll('.ws-btns').length; } catch (_) { return 0; } })();
+    if (nWait && !confirm(nWait > 1 ? VDI18N.t('{n} sets of readings from the demo are waiting at the top of this worksheet and are not in your tables yet, so this file will not hold them. Press Cancel and put them in your tables first, or OK to save without them.', { n: nWait })
+      : VDI18N.t('A set of readings from the demo is waiting at the top of this worksheet and is not in your tables yet, so this file will not hold it. Press Cancel and put it in your table first, or OK to save without it.'))) return;
+    save(); download(fileBase() + '-' + stamp() + '.json', JSON.stringify(collect(), null, 1), 'application/json'); setStatus(VDI18N.t('Save file downloaded. Open it with Open a saved file on any computer.')); }
   function openFile(input) {
     const file = input.files && input.files[0]; input.value = '';
     if (!file) return;
     file.text().then((txt) => {
       let S; try { S = JSON.parse(txt); } catch (_) { alert(VDI18N.t('That file is not a worksheet save file.')); return; }
       if (!S || !S.worksheet) { alert(VDI18N.t('That file is not a worksheet save file.')); return; }
+      /* GPT VS-05 (2026-12-29): a file with the worksheet's name but none of a save's parts (tables, answers, name box) would only
+         empty the page, so it is refused and the work on the page stays */
+      const part = (k) => S[k] && typeof S[k] === 'object';
+      if (!part('tables') && !part('answers') && !part('student')) { alert(VDI18N.t('That file has the worksheet\'s name but no tables, answers or name in it, so it was not opened. Your work on this page is unchanged.')); return; }
       if (S.worksheet !== SLUG && !confirm(VDI18N.t('That file is for a different worksheet ("{title}"). Open it here anyway?', { title: S.title || S.worksheet }))) return;
       if (!confirm(VDI18N.t('Replace what is on this page with the saved file?'))) return;
       replaceState(S);

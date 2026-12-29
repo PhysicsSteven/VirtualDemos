@@ -294,6 +294,54 @@ const cases = {
     assert.deepEqual(order, ['Argon', 'Nitrogen', 'Helium'], 'copies in the order the series were taken');
     assert.deepEqual(p.errors, []); await ctx.close();
   },
+  async VS02_referenceTableNotWork(browser) {
+    /* Room Acoustics: every box and editable cell filled; the published coefficient table has nothing to fill in */
+    const ctx = await newCtx(browser), p = await open(ctx, 'room-acoustics');
+    await p.evaluate(([CELL, ANS]) => { document.querySelectorAll(CELL + ', ' + ANS).forEach((f) => { f.value = f.closest('table') ? '1' : 'x'; f.dispatchEvent(new Event('input', { bubbles: true })); }); }, [CELL, ANS]);
+    await settle(p);
+    const t = await p.evaluate(() => document.querySelector('.ws-progress').textContent);
+    assert.match(t, /Every box filled in/, 'reaches the end: ' + t.slice(0, 300));
+    await ctx.close();
+  },
+  async VS03_saveWarnsWaiting(browser) {
+    const ctx = await newCtx(browser), p = await open(ctx, SLUG_GAS);
+    await setStore(p, 'vd-handoff:' + SLUG_GAS, gas('1', '2026-12-29T10:00:00.000Z', 'Argon', 21));
+    await p.reload(); await p.waitForSelector('.ws-hand:not([hidden])');
+    let msg = ''; p.removeAllListeners('dialog'); p.on('dialog', (d) => { msg = d.message(); d.dismiss(); });
+    let got = false; p.on('download', () => { got = true; });
+    await p.evaluate(() => [...document.querySelectorAll('.ws-panel .ws-btn')].find((b) => b.textContent === 'Save to a file').click());
+    await settle(p);
+    assert.match(msg, /waiting/, 'asks first: ' + msg); assert.equal(got, false, 'Cancel makes no file');
+    p.removeAllListeners('dialog'); p.on('dialog', (d) => d.accept());
+    await click(p, 'Put these readings in my table'); await settle(p);
+    msg = ''; p.on('dialog', (d) => { msg = d.message(); });
+    const S = await saveFile(p);
+    assert.equal(msg, '', 'no question once nothing waits');
+    assert.ok(JSON.stringify(S.tables).includes('Argon'), 'the file holds the readings');
+    await ctx.close();
+  },
+  async VS05_hollowFileRefused(browser) {
+    const ctx = await newCtx(browser), p = await open(ctx, SLUG_GAS);
+    await type(p, ANS, 0, 'mine'); await settle(p);
+    await openFile(p, { worksheet: SLUG_GAS, title: 'Heat' });
+    assert.equal((await answers(p))[0], 'mine', 'a file with only the name leaves the page as it was');
+    await openFile(p, { worksheet: SLUG_GAS, title: 'Heat', version: 1, student: { name: 'B' }, tables: [], answers: {} });
+    assert.equal((await answers(p))[0], '', 'a real blank save still opens');
+    await ctx.close();
+  },
+  async VS04_eyeCameraOneMode(browser) {
+    const ctx = await newCtx(browser), p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(BASE + '/demos/the-eye.html?ws=camera'); await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelector('.vd-readings .vd-rec').click()); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('#modeSeg [data-m="camera"]').click()); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('.vd-readings .vd-rec').click()); await p.waitForTimeout(150);
+    const r = await p.evaluate(() => [document.querySelectorAll('.vd-readings tbody .vd-del').length, document.querySelector('.vd-readings .status').textContent]);
+    assert.equal(r[0], 1, 'the Camera reading is not added to the Eye set'); assert.match(r[1], /Export to worksheet, then Clear/);
+    await p.evaluate(() => { window.confirm = () => true; document.querySelector('.vd-readings .vd-clear').click(); }); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('.vd-readings .vd-rec').click()); await p.waitForTimeout(150);
+    assert.equal(await p.evaluate(() => document.querySelectorAll('.vd-readings tbody .vd-del').length), 1, 'after Clear the Camera records');
+    assert.deepEqual(errs, []); await ctx.close();
+  },
   async E08_progress(browser) {
     /* extension items left blank do not hold back the count; one number a printed row is not "ready" */
     const ctx = await newCtx(browser), p = await open(ctx, 'nerve-signals');

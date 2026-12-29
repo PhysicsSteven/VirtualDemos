@@ -293,7 +293,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* a reading for the Readings section (tools/readings_panel.py); what Blind hides is left blank */
   window.vdVersion = EYE_VERSION;
   window.vdShowCols = [['eye', 'Eye'], ['glasses_D', 'Glasses (D)'], ['d_cm', 'Object (cm)'], ['seen', 'Seen']];
+  /* GPT VS-04 (2026-12-29): an Eye reading and a Camera reading in one set went to the Camera worksheet as a half empty first
+     row, so a set holds readings of one mode only: after switching modes, Export or Clear first */
+  let recMode = null;
   window.vdReadingRow = () => {
+    const nRec = document.querySelectorAll('.vd-readings tbody .vd-del').length;
+    if (!nRec) recMode = null;
+    if (recMode && recMode !== S.mode) return recMode === 'camera' ? 'These readings are from the Camera. Press Export to worksheet, then Clear, before you record the Eye.' : 'These readings are from the Eye. Press Export to worksheet, then Clear, before you record the Camera.';
+    recMode = S.mode;
     if (S.mode === 'camera') {
       const q = camState();
       return { camera: q.c.name, f_mm: +(q.c.f * 1000).toFixed(2), N: S.N, d_cm: isFinite(S.dc) ? +(S.dc * 100).toFixed(1) : 'far away', ds_mm: +(S.ds * 1000).toFixed(S.cam === 'phone' ? 4 : 3),
