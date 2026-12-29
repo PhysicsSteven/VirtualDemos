@@ -500,7 +500,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     /* tapes from each speaker to the microphone: a yellow measuring tape pulled straight */
     const mx = x0 + S.mx * ppm, my = yc - S.my * ppm;
     if (S.sand) sbsDraw(Gr, p, x0, yc, ppm, fy, fh, mx, my); else for (const s of [1, -1]) { if (s < 0 && !S.on2) continue; const ax = x0 + 18 * p, ay = yc - s * S.d / 2 * ppm;
-      ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 4.2 * p; ctx.beginPath(); ctx.moveTo(ax, ay + 1.2 * p); ctx.lineTo(mx, my + 1.2 * p); ctx.stroke();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: a dark edge keeps each path readable over the wave bands) */
+      ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(16,11,6,0.85)'; ctx.lineWidth = 6.4 * p; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mx, my); ctx.stroke();
       ctx.strokeStyle = Gr.dark() ? '#b89a3c' : '#f0cc4a'; ctx.lineWidth = 3.4 * p; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mx, my); ctx.stroke(); ctx.restore(); }
     if (!S.sand) for (const [s, on, name] of [[1, true, '1'], [-1, S.on2, '2']]) { const sy = yc - s * S.d / 2 * ppm, bw = 20 * p, bh = 28 * p;
       ctx.save(); if (!on) ctx.globalAlpha = 0.45;
@@ -514,6 +515,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
     Gr.shadow(ctx, mx + 3 * p, my + 4 * p, 18 * p, 14 * p, 0.8);
     ctx.strokeStyle = Gr.dark() ? '#aea69c' : '#4d463c'; ctx.lineWidth = 2 * p; ctx.lineCap = 'round';
     for (let i = 0; i < 3; i++) { const a = PI / 2 + i * 2 * PI / 3; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + Math.cos(a) * 15 * p, my + Math.sin(a) * 15 * p); ctx.stroke(); }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the microphone ringed, dark then light) */
+    ctx.strokeStyle = 'rgba(16,11,6,0.9)'; ctx.lineWidth = 5 * p; ctx.beginPath(); ctx.arc(mx, my, 11 * p, 0, 7); ctx.stroke(); ctx.strokeStyle = '#fff6e6'; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.arc(mx, my, 11 * p, 0, 7); ctx.stroke();
     let gm = ctx.createRadialGradient(mx - 2.5 * p, my - 2.5 * p, 0.5 * p, mx, my, 8 * p); gm.addColorStop(0, '#f7f5f2'); gm.addColorStop(0.5, '#bab2a8'); gm.addColorStop(1, '#5e564c');
     ctx.fillStyle = gm; ctx.beginPath(); ctx.arc(mx, my, 7.5 * p, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.strokeStyle = 'rgba(0,0,0,0.25)'; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(mx - 5 * p, my + i * 2.6 * p); ctx.lineTo(mx + 5 * p, my + i * 2.6 * p); ctx.stroke(); }
