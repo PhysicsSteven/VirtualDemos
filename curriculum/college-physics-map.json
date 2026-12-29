@@ -544,7 +544,6 @@
      "sec": "8.1",
      "title": "Linear Momentum and Force",
      "demos": [
-      "impulse",
       "collisions"
      ],
      "worksheets": [
@@ -555,7 +554,7 @@
      "sec": "8.2",
      "title": "Impulse",
      "demos": [
-      "impulse"
+      "collisions"
      ],
      "worksheets": [
       "impulse"
@@ -565,8 +564,7 @@
      "sec": "8.3",
      "title": "Conservation of Momentum",
      "demos": [
-      "collisions",
-      "center-of-mass"
+      "collisions"
      ],
      "worksheets": [
       "collisions",

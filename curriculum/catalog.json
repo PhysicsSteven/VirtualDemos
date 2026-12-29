@@ -1127,33 +1127,16 @@
      ]
     },
     {
-     "demo": "impulse",
-     "title": "Impulse and Momentum",
-     "desc": "Bounce a cart off a force sensor and show that the area under the force against time graph equals its change of momentum. Soft and stiff bumpers give the same impulse with very different forces.",
-     "tags": [
-      "impulse",
-      "momentum",
-      "force sensor",
-      "restitution"
-     ]
-    },
-    {
      "demo": "collisions",
-     "title": "Collisions and Momentum",
-     "desc": "Crash carts on an air track and pucks on an air table: momentum is always conserved, kinetic energy only when the bounce is elastic. Also an explosion and Newton's cradle.",
+     "title": "Collisions, Impulse and Center of Mass",
+     "desc": "Crash carts on an air track and pucks on an air table: momentum is always conserved, kinetic energy only when the bounce is elastic. Also an explosion, Newton's cradle and the ballistic pendulum. A second view slows one collision down: a cart bounces off a force sensor, and the area under the force against time graph equals its change of momentum, the same for soft and stiff bumpers with very different forces. A third finds the center of mass of masses on a plate or a plate bounded by curves, and shows it moving as if all the mass were there: a firework's pieces keep the original parabola, and a boat slides back as a person walks along it.",
      "tags": [
       "momentum",
       "coefficient of restitution",
       "center of mass",
-      "impulse"
-     ]
-    },
-    {
-     "demo": "center-of-mass",
-     "title": "Center of Mass",
-     "desc": "Find the center of mass of masses on a plate, watch a firework's pieces keep its center of mass on the original parabola, and walk along a boat that slides back.",
-     "tags": [
-      "center of mass",
+      "impulse",
+      "force sensor",
+      "restitution",
       "momentum conservation",
       "internal forces",
       "explosion"

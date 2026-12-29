@@ -217,10 +217,6 @@ window.VD_SHORTCUTS = {
     ["↑ ↓", "Tilt the view up or down (Horizon)", "on the sky picture"],
     ["− +", "Zoom out or in (Horizon)", "on the sky picture"]
   ],
-  "center-of-mass": [
-    ["1 2 3 4", "Pick a mass (Masses on a plate)", "on the picture"],
-    ["← → ↑ ↓", "Move the picked mass (Masses on a plate)", "on the picture"]
-  ],
   "charged-particles": [
     ["← → ↑ ↓", "Move the detector depth (Shift for bigger steps) (Beam in water)", "on the picture"],
     ["← → ↑ ↓", "Move the detector depth (Shift for 1 cm steps); in Why it peaks, move along the proton track (The Bragg peak in therapy)", "on the picture"]
@@ -266,7 +262,9 @@ window.VD_SHORTCUTS = {
     ["Delete", "Remove the picked cart (Sandbox)", "on the picture"],
     ["A", "Add a cart (Sandbox)", "on the picture"],
     ["V", "Turn Velcro on or off for the picked cart (Sandbox)", "on the picture"],
-    ["E Shift + E", "Lower or raise the elasticity e (Sandbox)", "on the picture"]
+    ["E Shift + E", "Lower or raise the elasticity e (Sandbox)", "on the picture"],
+    ["1 2 3 4", "Pick a mass (Center of mass view, Masses on a plate)", "on the picture"],
+    ["← → ↑ ↓", "Move the picked mass (Center of mass view, Masses on a plate)", "on the picture"]
   ],
   "color-vision": [
     ["← → ↑ ↓", "Move the probe ring (Stage lights)", "on the picture"]
@@ -505,7 +503,6 @@ window.VD_SHORTCUTS = {
     ["← →", "Move the right wall left or right (Shift for smaller steps)", "on the box"],
     ["K", "Play or pause", "on the box"]
   ],
-  "impulse": [],
   "induced-electric-field": [
     ["← → ↑ ↓", "Move the closed path", "on the picture"]
   ],
