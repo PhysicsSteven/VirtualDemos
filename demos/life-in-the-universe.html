@@ -324,7 +324,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     EVENTS.forEach((ev) => {
       const t = onClock(ev.ago, Ty, C), reached = now >= t - 1e-9, a = ang(t / C);
       if (!reached && S.blind) return;
-      ctx.fillStyle = reached ? K.life : K.line; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9, (reached ? 5 : 3) * p, 0, 7); ctx.fill();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: milestones readable on the eon band): a dark rim on reached events, a light ring on those to come */
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9, (reached ? 5.5 : 3.5) * p, 0, 7);
+      ctx.fillStyle = reached ? K.life : K.canvas; ctx.fill(); ctx.strokeStyle = reached ? K.canvas : K.ink; ctx.lineWidth = (reached ? 2 : 1.4) * p; ctx.stroke();
       if (reached) lab.push([ev, t]);
     });
     /* the last events reached, written on the face above the middle, newest at the bottom */
