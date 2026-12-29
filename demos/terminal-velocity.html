@@ -760,6 +760,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return out;
   });
   tokens(); applyPreset('spread'); new ResizeObserver(resize).observe($('scene')); new ResizeObserver(resize).observe(chart.parentElement); resize();
+  /* graphics pass 2026-12-29 (GPT VF0-VF9: give the velocity scale its own lane): the Tools button joins the bar after the first frame and
+     wrapped onto the speed readout, so redraw when the bar changes size */
+  new ResizeObserver(() => draw()).observe(document.querySelector('.viewbar'));
   /* on opening: ready to jump; the jump starts with the Jump button (Steve, 2026-10-24: demos do not start on their own). ?setup= picks a setup */
   const q = new URLSearchParams(location.search);
   if (q.get('setup') && PRESETS[q.get('setup')]) applyPreset(q.get('setup'));
