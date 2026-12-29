@@ -16,7 +16,7 @@ Textbook: OpenStax *University Physics*, Vol. 2, §§3.5 and 3.6, and Vol. 1, §
 - At rest the gas is at the atmosphere's pressure (101.325 kPa) plus the ball's weight on the tube's cross section.
 - A swing is too quick for heat to flow, so the gas is squeezed and stretched adiabatically. Friction and heat leaks make the swing die away with a time constant of 6 s (a chosen value); this lengthens the period by less than 0.1% for flasks up to 20 L.
 - A photogate at the ball's rest position times each full swing, as the time between two downward passes. The ball's swing is drawn 3 times larger than life.
-- Dry air uses $$\gamma = c_P/c_V = 1005/718 = 1.400$$, its value near room temperature; the other gases use $$C_V$$ from the textbook's Table 2.3.
+- Dry air uses $$\gamma = c_P/c_V = 1005/718 = 1.400$$ (the textbook's Table 1.3 gives 1015/721 = 1.408); the other gases use $$C_V$$ from Table 2.3.
 - Record reading stores the gas, the flask volume, the ball's mass, the tube's diameter, the gas pressure and the period of the last swing. It needs at least one full swing timed. Export to worksheet sends the readings to the Data table below; Clear starts a new series, which goes into a new copy of the table.
 - Blind hides $$\gamma$$ and the predicted period.
 
