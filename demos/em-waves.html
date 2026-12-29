@@ -1062,6 +1062,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.show.b) arrow2(c, g.cx, g.cy, X(-ey), Y(ex), T.bf, 2.6 * ps, 11 * ps);
     if (S.show.e) arrow2(c, g.cx, g.cy, X(ex), Y(ey), T.pos, 3 * ps, 12 * ps);
     c.fillStyle = T.ink; c.beginPath(); c.arc(g.cx, g.cy, 3 * ps, 0, 2 * Math.PI); c.fill();
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: each arrow named at its tip, so color only helps; a ring round the dot: the wave travels out of the page) */
+    c.strokeStyle = T.ink; c.lineWidth = 1.5 * ps; c.beginPath(); c.arc(g.cx, g.cy, 8 * ps, 0, 2 * Math.PI); c.stroke();
+    for (const [on, vx, vy, col, name] of [[S.show.e, ex, ey, T.pos, 'E'], [S.show.b, -ey, ex, T.bf, 'cB']]) { const L = Math.hypot(vx, vy); if (on && L > 0.25) label(c, name, X(vx) + vx / L * 15 * ps, Y(vy) - vy / L * 15 * ps, col, 'center', 'middle', true, 14); }
     // handles
     grip(c, X(a), Y(b), isHot('psi'));
     if (S.pol) { const ph = S.phi * DEG; grip(c, g.cx + Math.cos(ph) * g.R, g.cy - Math.sin(ph) * g.R, isHot('phi')); }
