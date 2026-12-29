@@ -387,6 +387,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* the star we study, behind the middle of the lane */
     const cx = wv * 0.5, cy = laneMid(cx / W) * H2, sn = seen(S.Ts, AV, law), r = 7 * p;
     star(cx, cy, r, sn.rgb, Math.max(0.04, Math.min(1, 0.15 + Math.pow(sn.f, 0.3))));
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: tell the studied star from the field): four short ticks round it, like a finder chart */
+    ctx.save(); ctx.strokeStyle = 'rgba(226,179,80,0.95)'; ctx.lineWidth = 2 * p; ctx.lineCap = 'round'; ctx.beginPath();
+    for (const [ux, uy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(cx + ux * 20 * p, cy + uy * 20 * p); ctx.lineTo(cx + ux * 30 * p, cy + uy * 30 * p); }
+    ctx.stroke(); ctx.restore();
     /* side by side: its color without the dust and through it, at the same exposure; above the footer, however many lines it takes */
     const ft = tr('{law} · brightness and color as a camera would record them', { law: law === 'air' ? tr('air molecules scatter as λ⁻⁴') : tr('dust: Cardelli, Clayton and Mathis, R_V = 3.1') });
     const sx = 18 * p, sy = H2 - 64 * p - (footLines(ft, sm) - 1) * sm.size * 1.35 * p, rr = 15 * p;
