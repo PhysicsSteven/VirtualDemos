@@ -247,6 +247,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       else if (tau <= 1) { ctx.fillStyle = 'rgba(255,240,180,0.95)'; ctx.fillRect(front - 3 * p, cy - R, 6 * p, 2 * R); }
       ctx.restore();
     }
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the ball had little structure): faint slices square to the line of sight every quarter of
+       D, each marked with how much later its light reaches us than the near side's (D/4c, D/2c, 3D/4c), the times the plot runs over */
+    { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip(); ctx.strokeStyle = 'rgba(255,214,140,0.32)'; ctx.lineWidth = 1 * p; ctx.setLineDash([4 * p, 4 * p]);
+      for (let k = 1; k <= 3; k++) { const x = cx + R - k * R / 2, hh = Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx))); ctx.beginPath(); ctx.moveTo(x, cy - R); ctx.lineTo(x, cy + hh - 19 * p); ctx.stroke(); }
+      ctx.restore(); ctx.setLineDash([]);
+      for (let k = 1; k <= 3; k++) { const x = cx + R - k * R / 2, hh = Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx)));
+        txt(ctx, `+${tWords(k / 4 * Dm() / C)}`, x, cy + hh - 10 * p, { a: 'center', s: 9.5, ui: true, c: T.skyMuted }); } }
     ctx.strokeStyle = 'rgba(255,214,140,0.8)'; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
     /* light heading to the observer: parallel rays from the slice now arriving */
     if (tau >= 0 && tau <= 1 + 1e-4) { ctx.strokeStyle = 'rgba(255,241,184,0.55)'; ctx.lineWidth = 1.2 * p; const hh = Math.sqrt(Math.max(0, R * R - (front - cx) * (front - cx)));
