@@ -1474,8 +1474,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     // current point
     for (let i = 0; i <= ns; i++) {
-      ctx.fillStyle = T.canvas; ctx.strokeStyle = spColor(i); ctx.lineWidth = 2 * ps;
-      ctx.beginPath(); ctx.arc(g.X(steps * dt), Y(H[i][steps]), 3.6 * ps, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: repeat a surviving nucleus on its trace): the parent's current point is the same lit ball as in the grid */
+      const cx = g.X(steps * dt), cy = Y(H[i][steps]);
+      ctx.fillStyle = i ? T.canvas : spColor(i); ctx.strokeStyle = i ? spColor(i) : T.canvas; ctx.lineWidth = 2 * ps;
+      ctx.beginPath(); ctx.arc(cx, cy, (i ? 3.6 : 6) * ps, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      if (!i) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.beginPath(); ctx.arc(cx - 1.7 * ps, cy - 1.7 * ps, 1.7 * ps, 0, 2 * Math.PI); ctx.fill(); }
     }
     ctx.restore();
     // labels for marks, peak and the log slope, kept from overlapping
