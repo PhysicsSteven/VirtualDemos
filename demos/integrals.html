@@ -660,6 +660,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* the sample points of the rectangle rules */
     if (!S.data && (S.rule === 'left' || S.rule === 'right' || S.rule === 'mid') && wide >= 9) {
       const h = (b - a) / n; ctx.fillStyle = color;
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: the sample point of each interval): a heavy stalk from the axis to the sampled height, when the pieces are wide */
+      if (Math.abs(X(a + h) - X(a)) >= 24 * p) { ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 3.5 * p;
+        for (let i = 0; i < n; i++) { const x = a + (S.rule === 'left' ? i : S.rule === 'right' ? i + 1 : i + 0.5) * h, y = S.fF(x); if (!isFinite(y)) continue; ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(y)); ctx.stroke(); }
+        ctx.restore(); }
       for (let i = 0; i < n; i++) { const x = a + (S.rule === 'left' ? i : S.rule === 'right' ? i + 1 : i + 0.5) * h, y = S.fF(x); if (!isFinite(y)) continue; const w = Y(y); if (w < -10 || w > H + 10) continue; ctx.beginPath(); ctx.arc(X(x), w, 3.2 * p, 0, 7); ctx.fill(); }
     }
   }
