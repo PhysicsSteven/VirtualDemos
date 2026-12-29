@@ -1473,6 +1473,16 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         if (sel) { c.fillStyle = T.scrRoi; rr(c, x - 4 * ps, box.T + 6 * ps, 8 * ps, 16 * ps, 2 * ps); c.fill(); c.strokeStyle = T.scr; c.lineWidth = 1; c.beginPath(); c.moveTo(x - 1.5 * ps, box.T + 10 * ps); c.lineTo(x - 1.5 * ps, box.T + 18 * ps); c.moveTo(x + 1.5 * ps, box.T + 10 * ps); c.lineTo(x + 1.5 * ps, box.T + 18 * ps); c.stroke(); }
       }
     });
+    /* the centroid locator: a fine line and a caret over the selected peak, at its fitted centroid, so a weak peak's reading is
+       pinned to the spectrum (GPT VF0-VF9, Gamma Spectroscopy, 2026-12-29). Same centroid as the ROI readout. */
+    rois.forEach((r, i) => {
+      if (i !== roiSel || spec.total === 0) return; const st = C.roiStats(spec.counts, r.a, r.b); if (!st || !isFinite(st.cen) || st.cen < r.a || st.cen > r.b + 1) return;
+      let top = 0; for (let j = Math.max(0, r.a); j <= Math.min(S.N - 1, r.b); j++) top = Math.max(top, spec.counts[j]);
+      const x = X(st.cen + 0.5), yp = Math.max(box.T + 16 * ps, Y(top) - 8 * ps); if (x < box.L || x > box.R) return;
+      c.strokeStyle = T.scrInk; c.lineWidth = 1 * ps; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(x + 0.5, yp); c.lineTo(x + 0.5, Y(top) + 2 * ps); c.stroke();
+      c.fillStyle = T.scrInk; c.beginPath(); c.moveTo(x, yp + 1); c.lineTo(x - 4 * ps, yp - 6 * ps); c.lineTo(x + 4 * ps, yp - 6 * ps); c.closePath(); c.fill(); c.globalAlpha = 1;
+      label(c, `centroid ch ${st.cen.toFixed(2)}`, x, yp - 13 * ps, T.scrInk, 'center', 'middle', false, ps, T.scr, 10);
+    });
     // ROI being dragged
     if (drag && drag.id === 'new') { const a = Math.min(drag.a, drag.b), b = Math.max(drag.a, drag.b); c.fillStyle = T.scrRoi; c.globalAlpha = 0.18; c.fillRect(X(a), box.T, X(b + 1) - X(a), box.B - box.T); c.globalAlpha = 1; }
     // calibration points
