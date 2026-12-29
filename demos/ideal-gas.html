@@ -1141,6 +1141,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     S.scene.add(VD3K.box(LX * K3 + 0.012, 0.036, 0.012, wallMat[2], LX * K3 / 2, 0, Z0 - 0.012));
     /* a thin plate on the piston face that glows like the fixed walls */
     const facePlate = VD3K.box(0.004, 0.034, LY * K3, wallMat[1], 0, 0, Z0); S.scene.add(facePlate);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: raise the moving wall edge): a self lit amber edge marks where the piston face is */
+    const faceEdge = new THREE.Group(), em = new THREE.MeshBasicMaterial({ color: 0xffb640 });
+    faceEdge.add(VD3K.box(0.006, 0.006, LY * K3, em, 0.002, -0.029, Z0), VD3K.box(0.006, 0.058, 0.006, em, 0.002, 0, Z0 + LY * K3 + 0.02)); S.scene.add(faceEdge);
     /* the piston: a block that slides inside, a rod out through a guide, and a handle */
     const piston = new THREE.Group(), face = VD3K.box(1, 0.03, LY * K3, alu, 0, 0, 0); face.geometry.translate(0.5, 0, 0); face.position.set(0, 0, Z0 + LY * K3 / 2); face.scale.x = RAM;
     const pRod = VD3K.rod([0, 0, 0], [1, 0, 0], 0.006, steel); pRod.geometry.translate(0, 0.5, 0); pRod.position.set(0, 0, 0); pRod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
@@ -1179,7 +1182,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     hLab.position.set(-0.04, -0.02, Z0 + LY * K3 / 2); S.scene.add(wLab, hLab);
     const follow = VD3K.follow({ x: 0.25, y: 0, z: Z0 + 0.15 }, 0.1);
     let pScale = 0;
-    G3 = { S, wallMat, facePlate, gScale: 1, gScaleB: 1, gas, gasB, divs, collar, rWall, gRod, holeLab, notches, mark, trailL, flashes, piston, face, pRod, knob, gauge, therm, tCable, wLab, follow, next: 0, setScale: (v) => { pScale = v; }, get pScale() { return pScale; } };
+    G3 = { S, wallMat, facePlate, faceEdge, gScale: 1, gScaleB: 1, gas, gasB, divs, collar, rWall, gRod, holeLab, notches, mark, trailL, flashes, piston, face, pRod, knob, gauge, therm, tCable, wLab, follow, next: 0, setScale: (v) => { pScale = v; }, get pScale() { return pScale; } };
     S.orbit(S.el, o3, () => { dirty = true; }, { grab: grab3, zMin: 0.6, zMax: 3 });
     S.el.addEventListener('pointermove', move3); S.el.addEventListener('pointerup', up3); S.el.addEventListener('pointercancel', up3);
     G3.hit = (side, at, dp) => {
@@ -1257,7 +1260,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     g.face.position.x = wx; g.pRod.scale.y = ROD; g.pRod.position.set(wx + RAM, 0, Z0 + LY * K3 / 2); g.knob.position.set(wx + RAM + ROD, 0, Z0 + LY * K3 / 2);
     g.knob.material.emissive = new THREE.Color(drag3 ? '#895a14' : '#000000');
     for (let w = 0; w < 4; w++) { const wg = wallGlow(w); g.wallMat[w].emissive.set(wg ? wg.color : '#000000'); g.wallMat[w].emissiveIntensity = wg ? 0.25 + 0.5 * wg.k : 0; }
-    g.facePlate.visible = !two; g.facePlate.position.x = wx + 0.002;
+    g.facePlate.visible = !two; g.facePlate.position.x = wx + 0.002; g.faceEdge.visible = !two; g.faceEdge.position.x = wx;
     /* on the front of the base: at y = -0.02 the width label sat inside the base and never showed (student view, 2026-11-15) */
     g.wLab.set(GS.wallX.toFixed(1) + ' nm'); g.wLab.position.set(wx / 2, -0.062, Z0 - 0.03);
     const showT = showTrail && tracer < N;
