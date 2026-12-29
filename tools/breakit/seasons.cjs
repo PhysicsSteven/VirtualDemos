@@ -16,7 +16,7 @@ const sd = `const D = window.__sd, M = window.__sdMode && window.__sdMode(); if 
   const S = D.S, txt = (el) => el.textContent.replace(/\\u2212/g, '-'), near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-12);
   const row = (name) => { for (const dt of document.querySelectorAll('#sdOut dt')) if (dt.textContent.indexOf(name) === 0) return txt(dt.nextElementSibling); return null; };
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "seasons: noon altitude and declination readouts equal the physics", fn: `(() => { ${seasons}
       const alt = 90 - Math.abs(phi - dec) / DEG, rd = parseFloat(txt('rAlt')), dd = parseFloat(txt('rDec'));
@@ -93,4 +93,17 @@ module.exports = {
       mode('seasons'); await w(200); mode('sidereal'); await w(100); mode('seasons'); await w(200);
     })()` }
   ]
+};
+
+/* Sun, Earth and Moon has a fourth view, Moon phases (merged from Moon Phases 2026-12-29). Its known values stay in seasons/moon.cjs,
+   written for the page it came from: here its element ids get the view's prefix (mo-), each check passes while the view is not on
+   show, and each step opens the view first and the Seasons view again after. */
+const ids = ['day', 'ecl', 'flag', 'hour', 'main', 'node', 'play', 'presets', 'speed', 'rFrac', 'rDay', 'rElong', 'rRise', 'rTransit', 'rSet', 'rPhase', 'rBeta', 'rNodeDist', 'rSeason', 'rElapsed', 'rDrift', 'nextNew', 'nextFull', 'eclBox', 'nodeOut', 'hourOut', 'dayOut', 'presetHint', 'tShadow', 'tRing', 'tArc', 'tSid'];
+const MO = require('./seasons/moon.cjs');
+const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + 'mo-' + id);
+const shown = "if (!window.__sdMode || window.__sdMode() !== 'moon') return true;", go = (m) => `document.querySelector('#modeSeg button[data-m="${m}"]').click(); await new Promise((r) => setTimeout(r, 400));`;
+module.exports = {
+  checks: [...own.checks, ...MO.checks.map((c) => ({ name: c.name + ' (Moon phases view)', fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) }))],
+  steps: [...own.steps, ...(MO.steps || []).map((st) => ({ name: st.name + ' (Moon phases view)', fn: fix(st.fn).replace('(async () => {', '(async () => { ' + go('moon'))
+    .replace(/\}\)\(\)\s*$/, '  ' + go('seasons') + '\n    })()') }))]
 };
