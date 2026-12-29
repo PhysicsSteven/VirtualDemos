@@ -2306,6 +2306,13 @@
      "do_es": "<b>Primeros tres minutos</b>: 2000 neutrones y protones. Lee <b>n/p en t_D</b> y predice la fracción de masa de helio con Y = 2(n/p)/(1 + n/p). Luego presiona <b>Iniciar</b> y, cuando el reloj pase de 3 minutos, lee <b>Y de la muestra</b>.",
      "see": "n/p = 0.1563 at 3 minutes gives Y = 0.2703 (<b>Predicted Y</b>), and the sample of 2000 gives 0.2840. Nearly every neutron left when deuterium survives ends up in helium 4, so about a quarter of the mass is helium, made in the first minutes, not in stars. The observed 0.245 ± 0.004 is a little lower; set <b>Freeze out at kT<sub>f</sub></b> to 0.75 MeV and the prediction drops to 0.2469.",
      "see_es": "n/p = 0.1563 a los 3 minutos da Y = 0.2703 (<b>Y predicho</b>), y la muestra de 2000 da 0.2840. Casi todos los neutrones que quedan cuando el deuterio sobrevive terminan en helio 4, así que cerca de una cuarta parte de la masa es helio, hecho en los primeros minutos y no en las estrellas. El valor observado, 0.245 ± 0.004, es un poco menor; pon <b>Congelamiento en kT<sub>f</sub></b> en 0.75 MeV y la predicción baja a 0.2469."
+    },
+    {
+     "setup": "scene=fate&setup=ours",
+     "do": "<b>From today to the end</b>: Gravity pulls every galaxy toward every other. So is the expansion of the universe slowing down? <b>Our universe</b>, the Expansion view. Decide whether the size of the universe grows ever more slowly, then press <b>Play</b> and watch the curve from near the Big Bang to the future. Read <b>Speeding up began</b> and <b>Dark energy overtook matter</b>.",
+     "do_es": "<b>De hoy hasta el final</b>: La gravedad jala cada galaxia hacia todas las demás. Entonces, ¿la expansión del universo se está frenando? <b>Nuestro universo</b>, la vista Expansión. Decide si el tamaño del universo crece cada vez más despacio, luego presiona <b>Iniciar</b> y observa la curva desde cerca de la Gran Explosión hasta el futuro. Lee <b>La aceleración empezó</b> y <b>La energía oscura superó a la materia</b>.",
+     "see": "The curve bends over at first, then turns upward: the expansion slowed while matter ruled and has been speeding up for the last 6.10 billion years. Dark energy overtook matter only 3.50 billion years ago; its push counts double, so the speeding up began first. The universe is 13.79 billion years old and will expand forever, faster and faster.",
+     "see_es": "La curva primero se dobla hacia abajo y luego hacia arriba: la expansión se frenó mientras dominaba la materia y se ha acelerado en los últimos 6.10 mil millones de años. La energía oscura superó a la materia hace apenas 3.50 mil millones de años; su empuje cuenta doble, así que la aceleración empezó antes. El universo tiene 13.79 mil millones de años y se expandirá para siempre, cada vez más rápido."
     }
    ]
   },
@@ -2429,16 +2436,6 @@
      "see_es": "El momento pasa completo a través de la captura: 3.00 kg·m/s le dan al bloque 1.49 m/s, y sube 11.4 cm (27.6°). La energía cinética no: 447.8 J de los 450.0 J, el 99.50 %, se van en la captura. Momento para la captura y luego energía para la oscilación: así mide un péndulo balístico la rapidez de una bala."
     }
    ]
-  },
-  "fate-of-the-universe": {
-   "q": "Gravity pulls every galaxy toward every other. So is the expansion of the universe slowing down?",
-   "q_es": "La gravedad jala cada galaxia hacia todas las demás. Entonces, ¿la expansión del universo se está frenando?",
-   "setup": "",
-   "do": "<b>Our universe</b>, the Expansion view. Decide whether the size of the universe grows ever more slowly, then press <b>Play</b> and watch the curve from near the Big Bang to the future. Read <b>Speeding up began</b> and <b>Dark energy overtook matter</b>.",
-   "do_es": "<b>Nuestro universo</b>, la vista Expansión. Decide si el tamaño del universo crece cada vez más despacio, luego presiona <b>Iniciar</b> y observa la curva desde cerca de la Gran Explosión hasta el futuro. Lee <b>La aceleración empezó</b> y <b>La energía oscura superó a la materia</b>.",
-   "see": "The curve bends over at first, then turns upward: the expansion slowed while matter ruled and has been speeding up for the last 6.10 billion years. Dark energy overtook matter only 3.50 billion years ago; its push counts double, so the speeding up began first. The universe is 13.79 billion years old and will expand forever, faster and faster.",
-   "see_es": "La curva primero se dobla hacia abajo y luego hacia arriba: la expansión se frenó mientras dominaba la materia y se ha acelerado en los últimos 6.10 mil millones de años. La energía oscura superó a la materia hace apenas 3.50 mil millones de años; su empuje cuenta doble, así que la aceleración empezó antes. El universo tiene 13.79 mil millones de años y se expandirá para siempre, cada vez más rápido.",
-   "explore": []
   },
   "gravitational-waves": {
    "q": "Two black holes merge 1.3 billion light years away. How much does their wave change the length of a 4 km LIGO arm?",

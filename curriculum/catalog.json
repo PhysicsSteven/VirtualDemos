@@ -366,18 +366,6 @@
      ]
     },
     {
-     "demo": "fate-of-the-universe",
-     "title": "The Fate of the Universe",
-     "desc": "Set how much matter and dark energy the universe holds and watch it slow down, recollapse, speed up or tear itself apart, from the Friedmann equation. Test each universe against 1,473 type Ia supernovae, the evidence from 1998 that the expansion is speeding up, draw giant triangles on flat, closed and open space, and follow each ending to its last chapter.",
-     "tags": [
-      "dark energy",
-      "Friedmann equation",
-      "supernovae",
-      "curvature",
-      "Big Rip"
-     ]
-    },
-    {
      "demo": "milky-way",
      "title": "The Milky Way and Spiral Arms",
      "desc": "Measure 141 real globular clusters, as Shapley did, and find that the Sun is far from the center of the Galaxy, and see how dust once fooled him. Sort the clusters into old metal poor and young metal rich populations, ride the Sun around the Galaxy for a galactic year and weigh the Galaxy from its orbit, then watch spiral arms wind up or move like a traffic jam.",
@@ -593,14 +581,19 @@
     },
     {
      "demo": "early-universe",
-     "title": "The Big Bang and the Early Universe",
-     "desc": "Watch every galaxy move away from every other as space stretches and time the distances to find Hubble's law and the age of the universe. Follow the temperature from the first instant to today, make the helium of the first three minutes, and stretch the glow of decoupling into the 2.7 K microwave background.",
+     "title": "The Big Bang and the Fate of the Universe",
+     "desc": "Watch every galaxy move away from every other as space stretches and find Hubble's law and the age of the universe. Follow the temperature back to the first instant, make the helium of the first three minutes and stretch the glow of decoupling into the 2.7 K microwave background. Then set how much matter and dark energy the universe holds and watch it slow down, recollapse, speed up or tear itself apart, tested against 1,473 type Ia supernovae and triangles on curved space.",
      "tags": [
       "Hubble's law",
       "scale factor",
       "early universe",
       "nucleosynthesis",
-      "cosmic microwave background"
+      "cosmic microwave background",
+      "dark energy",
+      "Friedmann equation",
+      "supernovae",
+      "curvature",
+      "Big Rip"
      ]
     },
     {

@@ -1,9 +1,9 @@
 'use strict';
-// The Fate of the Universe: the Friedmann equation with matter, radiation, dark energy (w) and curvature; the fates; ages and
+// The Fate of the Universe (the From today to the end part of early-universe.html since 2026-12-29): the Friedmann equation with matter, radiation, dark energy (w) and curvature; the fates; ages and
 // turnarounds; luminosity distance and the Pantheon+ supernova fit; triangles on curved space and the CMB spot size; the far future.
 const assert = require('node:assert');
 const { core } = require('./demo_source.cjs');
-const c = core('fate-of-the-universe', 'PLANCK,HUBBLE_GYR,C_KMS,GLY_PER_MPC,omegaRad,rhoCrit,atomsPerM3,model,planck,deTerm,E2,accel,qDecel,aMax,aMin,fate,history,aAt,hubbleAt,dist,distAt,mu,DLempty,SN,snFit,snBins,snGrid,curvR,triAngle,curvSign,spotDeg,evapYears,ripBefore,eventHorizon');
+const c = core('early-universe@fate', 'PLANCK,HUBBLE_GYR,C_KMS,GLY_PER_MPC,omegaRad,rhoCrit,atomsPerM3,model,planck,deTerm,E2,accel,qDecel,aMax,aMin,fate,history,aAt,hubbleAt,dist,distAt,mu,DLempty,SN,snFit,snBins,snGrid,curvR,triAngle,curvSign,spotDeg,evapYears,ripBefore,eventHorizon');
 let n = 0;
 const near = (a, b, tol, w) => assert(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${w || ''}: expected ${b}, got ${a}`);
 const rel = (a, b, tol, w) => assert(Math.abs(a / b - 1) <= tol, `${w || ''}: expected ${b}, got ${a}`);

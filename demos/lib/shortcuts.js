@@ -87,9 +87,6 @@ window.VD_SHORTCUTS = {
     ["↑ ↓ ← →", "Step the view shown on the scanner and the graph (Shift for ten)", "on the picture"],
     ["+ −", "Zoom the image in or out about its center", "on the picture"]
   ],
-  "fate-of-the-universe": [
-    ["← → ↑ ↓", "Move your universe on the map of matter against dark energy (Shift for bigger steps)", "on the picture"]
-  ],
   "series": [
     ["↑ ↓ ← →", "One more or one fewer term N (Shift for ten)", "on either graph"],
     ["+ −", "Zoom the n axis in or out about the middle (or scroll over a graph)", "on either graph"]
@@ -367,7 +364,8 @@ window.VD_SHORTCUTS = {
     ["← →", "Move the picked pointer or the eye (Shift for bigger steps)", "on the scale view"]
   ],
   "early-universe": [
-    ["H", "Make the Milky Way the home galaxy again (Expansion)", "on the picture"]
+    ["H", "Make the Milky Way the home galaxy again (Expansion)", "on the picture"],
+    ["← → ↑ ↓", "Move your universe on the map of matter against dark energy (Shift for bigger steps) (From today to the end)", "on the picture"]
   ],
   "eddy-currents": [],
   "electron-diffraction": [
