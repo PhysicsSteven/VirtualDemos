@@ -835,7 +835,7 @@
       dock = d.createElement('div'); dock.className = 'vd-fs-dock'; dock.setAttribute('data-vd-noshare', '');
       var ctl = mkBtn('vd-fs-ctl', t('Controls'), t('Show or hide the controls panel')); ctl.setAttribute('aria-pressed', 'true');
       var ex = mkBtn('vd-fs-exit', '✕ ' + t('Exit'), t('Leave fullscreen') + ' (Esc)'); ex.setAttribute('aria-label', t('Leave fullscreen'));
-      ctl.addEventListener('click', function () { setHidden(!rail.classList.contains('vd-fs-hide')); });
+      ctl.addEventListener('click', function () { setHidden(!rail.classList.contains('vd-fs-hide')); keep(); });
       ex.addEventListener('click', leave);
       var h1 = d.querySelector('h1'), ttl = d.createElement('span'); ttl.className = 'vd-fs-title'; ttl.textContent = h1 ? h1.textContent : d.title;
       dock.append(ttl, ctl, ex); bench.appendChild(dock);
@@ -843,13 +843,13 @@
         bar = d.createElement('div'); bar.className = 'vd-fs-bar'; bar.setAttribute('data-vd-noshare', '');
         var g = d.createElement('span'); g.className = 'vd-fs-grip'; g.textContent = t('Controls'); g.title = t('Drag to move the panel');
         var hide = mkBtn('vd-fs-hidebtn', t('Hide'), t('Hide the controls panel'));
-        hide.addEventListener('click', function () { setHidden(true); ctl.focus(); });
+        hide.addEventListener('click', function () { setHidden(true); keep(); ctl.focus(); });
         bar.append(g, hide); rail.insertBefore(bar, rail.firstChild);
         g.addEventListener('pointerdown', function (e) {
           if (e.button) return; e.preventDefault();
           var r = rail.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
           function mv(ev) { place(ev.clientX - ox, ev.clientY - oy); }
-          function up() { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); }
+          function up() { keep(); d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); }
           d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
         });
       } else ctl.hidden = true;
@@ -859,6 +859,11 @@
       x = Math.max(0, Math.min(W - Math.min(r.width, 120), x)); y = Math.max(0, Math.min(H - 40, y));
       pos = [x, y]; rail.style.left = x + 'px'; rail.style.top = y + 'px'; rail.style.right = 'auto'; rail.style.bottom = 'auto';
     }
+    /* the panel opens as the teacher last left it, shown or hidden and where it sat, in every demo (GPT classroom audit VT-04,
+       Steve 2026-12-29); kept as fractions of the screen so it lands in the same place on another screen size */
+    function kept() { try { return JSON.parse(localStorage.getItem('vd-fs-panel')) || null; } catch (_) { return null; } }
+    function keep() { if (!rail) return; try { localStorage.setItem('vd-fs-panel', JSON.stringify({ hidden: rail.classList.contains('vd-fs-hide'),
+      fx: pos ? pos[0] / window.innerWidth : null, fy: pos ? pos[1] / window.innerHeight : null })); } catch (_) {} }
     function setHidden(h) {
       if (!rail) return; rail.classList.toggle('vd-fs-hide', h);
       dock.querySelector('.vd-fs-ctl').setAttribute('aria-pressed', String(!h));
@@ -874,7 +879,9 @@
       if (on) return; on = true; build();
       inerted = others(); inerted.forEach(function (c) { c.inert = true; });
       root.classList.add('vd-fs'); btn.setAttribute('aria-pressed', 'true');
-      if (rail) setHidden(window.innerWidth <= 820 || window.innerHeight <= 520);   /* a phone opens on the picture; Controls brings the panel up */
+      var k = kept(), phone = window.innerWidth <= 820 || window.innerHeight <= 520;
+      if (rail) setHidden(phone || !!(k && k.hidden));   /* a phone opens on the picture; Controls brings the panel up */
+      if (rail && !pos && k && k.fx != null) pos = [k.fx * window.innerWidth, k.fy * window.innerHeight];
       if (rail && pos) place(pos[0], pos[1]);
       if (api) { try { var p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root); if (p && p.catch) p.catch(function () {}); } catch (_) {} }
       nudge();
