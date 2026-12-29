@@ -302,7 +302,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const pickM = M({ roughness: 0.4, metalness: 0.6 }, ['#8a6f55', '#a3876b']);
     for (const z of [1.35, -1.35]) { const c = mesh(new THREE.TorusGeometry(1.25, 0.06, 8, 48), pickM, true); c.position.z = z; app.add(c); }
     turn.add(VD3K.box(0.14, 0.1, 0.06, M({ roughness: 0.5 }, ['#2d2821', '#2d2821']), 1.1, 0, -0.03), VD3K.rod([1.18, 0, 0], [1.9, 0, 0], 0.025, steel), VD3K.rod([1.9, 0, 0], [1.9, 0, ZS + 0.25], 0.025, steel));
-    const lineM = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0 }), ghostM = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.28 });
+    const lineM = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0 }), ghostM = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.17 }); /* graphics pass 2026-12-29 (GPT VF0-VF9: fainter copies, so the sample reads) */
     const lines = new THREE.Group(); turn.add(lines);
     /* the three meters on the bench in front, with their leads to the top plate */
     const xm = xm3, zTop = (2 * ZS + 0.85) * KR;
@@ -333,7 +333,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     S3.place(G3.o, [-0.045, 0, (ZS + 0.5) * KR], 0.85 * Math.max(1, 1.2 / (wv / Math.max(1, H))));
     g.turn.rotation.z = G3.o.th + Math.PI / 2;
     const col = st.phase === 'normal' ? T.metal : st.phase === 'intermediate' ? T.onset : T.sc;
-    g.sphM.color.set(col); g.sphM.emissive = g.sphM.emissive || new THREE.Color(); g.sphM.emissive.set(col).multiplyScalar(st.phase === 'normal' ? 0.15 : 0.25);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: the sample shows solid once the field is kept out; lines still show through it when the field is inside) */
+    g.sphM.opacity = st.phase === 'normal' ? 0.55 : st.phase === 'intermediate' ? 0.7 : st.phase === 'meissner' ? 0.95 : 0.7;
+    g.sphM.color.set(col); g.sphM.emissive = g.sphM.emissive || new THREE.Color(); g.sphM.emissive.set(col).multiplyScalar(st.phase === 'normal' ? 0.15 : st.phase === 'meissner' ? 0.55 : 0.25);
     const key = [S.B, st.Bin, st.mu0M].join();
     if (g.key !== key) { g.key = key;
       for (const m of g.lines.children.slice()) { m.geometry.dispose(); g.lines.remove(m); }
