@@ -10,7 +10,7 @@
      #proj           beside it, Copy link (VD.share) and Fullscreen (VD.fullscreen); and the keyboard shortcuts Space, R, P, F, ? (the ? button lists them, VD.help)
      #vdPrefs        after it, the Preferences dialog (VD.prefs): theme, look, language, Reduce motion, Larger text, Projector
    Phones: a big picture takes two fingers and one finger scrolls the page (VD.twoFinger, below).
-   Helpers a demo calls itself: VD.projector, VD.setupCard, VD.fitStage, VD.split, VD.splitPanes, VD.typeIn, VD.typeAt, VD.knobAt, VD.knob, VD.knobs, VD.tools, VD.energy, VD.howTo. See demos/lib/README.md. Never change what an existing helper does:
+   Helpers a demo calls itself: VD.projector, VD.setupCard, VD.fitStage, VD.split, VD.splitPanes, VD.typeIn, VD.typeAt, VD.num, VD.knobAt, VD.knob, VD.knobs, VD.tools, VD.energy, VD.howTo. See demos/lib/README.md. Never change what an existing helper does:
    add an option or a new helper instead, and rerun tools/vdcheck.cjs on every moved demo after any edit here. */
 (function () {
   'use strict';
@@ -215,6 +215,18 @@
     return update;
   };
 
+  /* VD.numText(s): a typed number made plain for parsing, before any unit: − and – become -, commas between groups of three digits
+     are thousands separators and go ("12,000" and "1,215,500.5" as written on this site and in the readouts), and a lone comma with
+     no point is a decimal comma ("1,5"). The entry once turned every first comma into a point, so "12,000" was read as 12 with no
+     warning (2026-12-29). VD.num(s) is the number itself, NaN when the text is not one number (a unit after it is allowed). */
+  VD.numText = function (s) {
+    var t = String(s == null ? '' : s).replace(/[−–]/g, '-');
+    var m = /^(\s*[+-]?)(\d{1,3}(?:,\d{3})+)(\.\d*)?(?![\d,])/.exec(t);
+    if (m) return m[1] + m[2].replace(/,/g, '') + (m[3] || '') + t.slice(m[0].length);
+    m = /^(\s*[+-]?\d*),(\d+)(?![\d,.])/.exec(t);
+    return m ? m[1] + '.' + m[2] + t.slice(m[0].length) : t;
+  };
+  VD.num = function (s) { var m = VD.numText(s).match(/^\s*([+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?)\s*[^\d.,\s+-]*\s*$/i); return m ? +m[1] : NaN; };
   /* VD.typeIn(out, o): click or tap a readout (or focus it and press Enter, or just start typing) to type an exact value.
      o = { get, set, min, max, step, unit, label, can, knobs, seed }; min, max and step may be numbers or functions. The typed value is
      clamped to min..max and rounded to the step from min, then handed to set(v); a value that was out of range shows the range
@@ -226,7 +238,7 @@
   function entry(o, host) {
     var f = function (x) { return typeof x === 'function' ? x() : x; };
     var lab = o.label || 'value', unit = '', ed = null, field = null;
-    var num = function (s) { var m = String(s).replace(/[−–]/g, '-').replace(',', '.').match(/^\s*([+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?)(.*)$/i); return m ? { v: +m[1], rest: m[4].trim() } : null; };
+    var num = function (s) { var m = VD.numText(s).match(/^\s*([+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?)(.*)$/i); return m ? { v: +m[1], rest: m[4].trim() } : null; };
     function note(text) {
       var n = document.createElement('div'), r = host.rect();
       n.className = 'vd-typein-note'; n.textContent = text; document.body.appendChild(n);

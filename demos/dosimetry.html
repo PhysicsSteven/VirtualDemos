@@ -1041,7 +1041,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   $('steps').addEventListener('click', (e) => {
     const b = e.target.closest('[data-chk]'); if (!b) return;
-    const k = b.dataset.chk, v = parseFloat($('in_' + k).value.replace('−', '-').replace(',', '.')), a = calAnswers(), want = k === 'N' ? a.N * 1e-9 : k === 'Dw' ? a.true : a[k], say = $('say_' + k);
+    const k = b.dataset.chk, v = VD.num($('in_' + k).value), a = calAnswers(), want = k === 'N' ? a.N * 1e-9 : k === 'Dw' ? a.true : a[k], say = $('say_' + k);
     if (!isFinite(v)) { say.textContent = 'Type a number first.'; say.className = 'say'; return; }
     const ok = Math.abs(v / want - 1) <= TOL[k];
     say.className = 'say ' + (ok ? 'good' : 'bad');
