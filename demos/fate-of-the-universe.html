@@ -521,16 +521,19 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const [tl, al] = all[all.length - 1]; if (tl <= xs[1] + 1) pts.push([A.X(tl), A.Y(Math.min(isFinite(al) ? al : 1e9, yTop() * 3))]);
     return pts;
   }
+  function todayTick(c, x, y, h) { const p = proj(); c.save(); c.strokeStyle = T.ink; c.globalAlpha = 0.6; c.lineWidth = 1.8 * p; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.stroke(); c.restore(); }
   function drawGraph(c, g, xs, opt = {}) {
     const p = proj(), A = axes(c, g.x, g.y, g.w, g.h, xs, [0, yTop()], 'time from today t (Gyr)', 'size of the universe a (today = 1)', { ylX: 34 });
     c.save(); c.beginPath(); c.rect(g.x, g.y, g.w, g.h); c.clip();
-    c.setLineDash([2 * p, 3 * p]); c.strokeStyle = T.muted; c.beginPath(); c.moveTo(A.X(0), g.y); c.lineTo(A.X(0), g.y + g.h); c.moveTo(g.x, A.Y(1)); c.lineTo(g.x + g.w, A.Y(1)); c.stroke(); c.setLineDash([]);
+    c.setLineDash([2 * p, 3 * p]); c.strokeStyle = T.muted; c.beginPath(); c.moveTo(g.x, A.Y(1)); c.lineTo(g.x + g.w, A.Y(1)); c.stroke(); c.setLineDash([]);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: today is one firm tick on both time graphs, whatever the model) */
+    todayTick(c, A.X(0), g.y, g.h);
     if (!opt.noRef) { poly(c, curvePts(REF.matter, A, xs), T.matter, 1.4 * p, [6 * p, 4 * p]); poly(c, curvePts(REF.planck, A, xs), T.planck, 1.4 * p, [6 * p, 4 * p]); }
     poly(c, curvePts(X, A, xs), T.you, 3 * p);
     if (X.tTurn != null && !S.blind) { const x = A.X(X.tTurn); c.fillStyle = T.crunch; c.beginPath(); c.arc(x, A.Y(X.aTop), 3.5 * p, 0, 7); c.fill(); }
     const a = atT(); if (opt.cursor !== false && isFinite(a) && a >= 0) { c.fillStyle = T.ink; c.beginPath(); c.arc(A.X(S.t), A.Y(Math.min(a, yTop())), 5 * p, 0, 7); c.fill(); }
     c.restore();
-    txt(c, 'today', A.X(0) + 4 * p, g.y + g.h - 9 * p, { c: T.muted, s: 9.5 });
+    txt(c, 'today', A.X(0) + 5 * p, g.y + g.h - 10 * p, { c: T.ink, s: 11, w: 700 });
     /* the legend */
     let ly = g.y + 10 * p; const lx = g.x + g.w - 8 * p;
     txt(c, 'your universe', lx, ly, { c: T.youInk, a: 'right', w: 700, s: 10 }); ly += 14 * p;
@@ -571,6 +574,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (let i = 0; i < all.length; i += st) { const [t, a] = all[i]; if (!(a > 0) || !isFinite(a)) continue; mp.push([A.X(t), A.Y(Math.log10(M.Om / (a * a * a)))]); if (M.Ode > 0) dp.push([A.X(t), A.Y(Math.log10(deTerm(M, a)))]); }
     poly(c, mp, T.matter, 2.4 * p); if (dp.length) poly(c, dp, T.de, 2.4 * p);
     if (X.tEq != null && !S.blind) { const x = A.X(X.tEq); c.setLineDash([2 * p, 3 * p]); c.strokeStyle = T.de; c.beginPath(); c.moveTo(x, Tp); c.lineTo(x, Tp + ph); c.stroke(); c.setLineDash([]); }
+    todayTick(c, A.X(0), Tp, ph);
     const x = A.X(S.t); c.strokeStyle = T.ink; c.setLineDash([2 * p, 3 * p]); c.beginPath(); c.moveTo(x, Tp); c.lineTo(x, Tp + ph); c.stroke(); c.setLineDash([]);
     c.restore();
     txt(c, 'matter Ω_m/a³', L + 8 * p, Tp + 10 * p, { c: T.matter, w: 700, s: 10 });
