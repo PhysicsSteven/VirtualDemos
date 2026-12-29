@@ -551,7 +551,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       ctx.save(); ctx.setLineDash([5 * PS, 5 * PS]); ctx.globalAlpha = 0.8;
       ctx.beginPath(); ctx.arc(cx, cy, R, -rad(pn), -rad(pn) - Math.PI, false); ctx.stroke(); ctx.restore();
     } else {
-      ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.globalAlpha = 1;
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: sightline leads over the orbit): fainter orbit in the flat view too */
+      ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.globalAlpha = 1;
     }
 
     // phase ring: the Moon at eight positions, always lit from the Sun's side
@@ -632,7 +633,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.fillText('Earth', cx, cy + rE + 4 * PS);
 
     // sightline from Earth
-    ctx.save(); ctx.strokeStyle = T.accent; ctx.lineWidth = 1.2 * PS; ctx.globalAlpha = 0.55; ctx.setLineDash([3 * PS, 4 * PS]);
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: sightline leads over the orbit): heavier, brighter line from Earth to the Moon */
+    ctx.save(); ctx.strokeStyle = T.accent; ctx.lineWidth = 2.4 * PS; ctx.globalAlpha = 0.95; ctx.setLineDash([7 * PS, 4 * PS]);
     ctx.beginPath(); ctx.moveTo(cx + rE * Math.cos(er), cy - rE * Math.sin(er)); ctx.lineTo(mx - rM * Math.cos(er), my + rM * Math.sin(er)); ctx.stroke();
     ctx.restore();
 
@@ -814,7 +816,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const ghostM = new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0, transparent: true, opacity: 0.7 });
     for (let k = 0; k < 8; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(RM3 * 0.62, 24, 16), ghostM); m.layers.set(1); sc.add(m); M3.ring.push(m); }
     const lineG = () => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 121), 3)); return g; };
-    M3.orbit = new THREE.Line(lineG(), new THREE.LineBasicMaterial({ color: '#ada191', transparent: true, opacity: 0.85 }));
+    M3.orbit = new THREE.Line(lineG(), new THREE.LineBasicMaterial({ color: '#ada191', transparent: true, opacity: 0.55 }));   /* graphics pass 2026-12-29 (GPT VF0-VF9: sightline leads over the orbit): fainter orbit */
+   
     M3.orbitDash = new THREE.Line(lineG(), new THREE.LineDashedMaterial({ color: '#ada191', dashSize: 0.04, gapSize: 0.035, transparent: true, opacity: 0.6 }));
     M3.orbit.layers.set(1); M3.orbitDash.layers.set(1); sc.add(M3.orbit, M3.orbitDash);
     const cg = new THREE.CylinderGeometry(RE3, RE3 * 0.62, 1.45, 40, 1, true); cg.rotateZ(Math.PI / 2); cg.translate(-1.45 / 2, 0, 0);
@@ -958,7 +961,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const pe = P3([0, 0, -RE3]); ctx.fillStyle = T.muted; ctx.font = font(600, 11, 'ui'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText('Earth', pe[0], pe[1] + 6 * PS);
     const m = moonAt(e, pn), mu = Math.hypot(m[0], m[1], m[2]);
-    line([[m[0] * RE3 / mu, m[1] * RE3 / mu, m[2] * RE3 / mu], [m[0] * (1 - RM3 * 1.6), m[1] * (1 - RM3 * 1.6), m[2] * (1 - RM3 * 1.6)]], T.accent, 1.2, [3, 4], 0.7);
+    line([[m[0] * RE3 / mu, m[1] * RE3 / mu, m[2] * RE3 / mu], [m[0] * (1 - RM3 * 1.6), m[1] * (1 - RM3 * 1.6), m[2] * (1 - RM3 * 1.6)]], T.accent, 2.4, [7, 4], 1);   /* graphics pass 2026-12-29 (GPT VF0-VF9: sightline leads): heavier sightline */
     if (focusMain) { const pm = P3(m); ctx.save(); ctx.setLineDash([4 * PS, 3 * PS]); ctx.lineWidth = 1.5 * PS; ctx.strokeStyle = T.accent; ctx.beginPath(); ctx.arc(pm[0], pm[1], 22 * PS, 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); }
     // captions
     ctx.fillStyle = T.ink; ctx.font = font(700, 15, 'ui'); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
