@@ -1227,7 +1227,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const w = S.lam * G, lo = lowest(K);
     return { shape: arch() ? 'arch' : 'hanging', lambda_kg_m: S.lam, xA_m: mm(S.A[0]), yA_m: mm(disp(S.A[1])), xB_m: mm(S.B[0]), yB_m: mm(disp(S.B[1])), S_m: +S.S.toFixed(2),
       sag_m: mm(sagOf(K).d), a_m: mm(K.a), H_N: s5(w * K.a), TA_N: s5(w * Math.hypot(K.a, K.sA)), TB_N: s5(w * Math.hypot(K.a, K.sB)),
-      T_lowest_N: s5(w * Math.hypot(K.a, lo.s)), VA_N: s5(-w * K.sA), VB_N: s5(w * K.sB), weight_N: s5(w * K.S) };
+      T_lowest_N: s5(w * Math.hypot(K.a, lo.s)), VA_N: blind ? '' : s5(-w * K.sA), VB_N: blind ? '' : s5(w * K.sB), weight_N: s5(w * K.S) };
   };
   window.vdShowCols = [['S_m', 'S (m)'], ['sag_m', 'd (m)'], ['H_N', 'H (N)'], ['TA_N', 'T_A (N)'], ['TB_N', 'T_B (N)']];
 

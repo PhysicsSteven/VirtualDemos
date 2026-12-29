@@ -750,7 +750,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       c += wide(VDI18N.t('Nearest singular point'), `${cnum(p.re, p.im)} <span class="ok">(${kind}${pts[1] && Math.abs(pts[1].d - p.d) < 1e-9 * (1 + p.d) ? VDI18N.t(', and {z}', { z: cnum(pts[1].re, pts[1].im) }) : ''})</span>`);
     } else if (S.mode === 'expand' || (S.build && S.build.node)) c += wide(VDI18N.t('Nearest singular point'), `<span class="ok">${VDI18N.t('none: f is analytic everywhere')}</span>`);
     const rt = rootTest(S.c);
-    if (rt && n >= 2) c += wide(VDI18N.t('Root test |c<sub>n</sub>|<sup>−1/n</sup>'), `${g4(rt.R)} <span class="ok">(k = ${rt.k}; ${VDI18N.t('tends to R')})</span>`);
+    if (rt && n >= 2 && !hide) c += wide(VDI18N.t('Root test |c<sub>n</sub>|<sup>−1/n</sup>'), `${g4(rt.R)} <span class="ok">(k = ${rt.k}; ${VDI18N.t('tends to R')})</span>`);
     if (!hide) {
       const gd = good(), tolp = { '0.1': '10', '0.01': '1', '0.001': '0.1' }[$('tolSel').value];
       const lo = gd.lo == null ? '…' : g4(gd.lo), hi = gd.hi == null ? '…' : g4(gd.hi);
@@ -992,7 +992,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('aIn').addEventListener('change', () => { const v = parseFloat($('aIn').value); if (isFinite(v)) setA(v, true); });
   $('xIn').addEventListener('change', () => { const v = parseFloat($('xIn').value); if (isFinite(v)) { S.px = v; needText = true; need = true; } });
   for (const id of ['showBand', 'showGood', 'showConv', 'showOld', 'tolSel']) $(id).addEventListener('change', () => { needText = true; need = true; });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; needText = true; need = true; });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; needText = true; need = true; });
   function setRun(on) { S.run = on; $('play').textContent = on ? VDI18N.t('Pause') : VDI18N.t('Play'); $('play').classList.toggle('attn', !on); }
   /* the next order whose term is not zero (sin has only odd powers: Play goes 1, 3, 5, …) */
   function nextOrder() {
@@ -1107,8 +1107,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const x = S.px, fx = S.f(x), tx = polyAt(S.c, S.a, x), n = S.c.length - 1;
     const B = S.T ? lagrange(S.T, n, S.a, x) : NaN;
     const sg = (v) => (isFinite(v) ? String(Number(v.toPrecision(6))) : '');
-    return { f: S.mode === 'build' && S.build ? (S.build.node ? VDMATH.text(S.build.node) : S.build.name) : S.src, a: sg(S.a), n, x: sg(x), x_deg: S.unit === 'deg' ? sg(x * 180 / Math.PI) : '',
+    const row = { f: S.mode === 'build' && S.build ? (S.build.node ? VDMATH.text(S.build.node) : S.build.name) : S.src, a: sg(S.a), n, x: sg(x), x_deg: S.unit === 'deg' ? sg(x * 180 / Math.PI) : '',
       f_x: sg(fx), Tn_x: sg(tx), error: sg(fx - tx), rel_err_pct: fx ? sg(Math.abs((fx - tx) / fx) * 100) : '', bound: sg(B) };
+    if (S.blind) row.Tn_x = row.error = row.rel_err_pct = row.bound = '';
+    return row;
   };
   if (window.VD && VD.describe) VD.describe(can, () => {
     if (!S.f) return [];

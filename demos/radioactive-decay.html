@@ -2730,8 +2730,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (st.n < 2) return 'Count at least twice first (Play, or Count 100 times), so there is a mean and a spread to record.';
     window.vdShowCols = [['rate', 'R (1/s)'], ['dt', 'Δt (s)'], ['mean', 'x̄'], ['sd', 's']];
     const g = st.gof;
-    return { view: 'count', rate: R(), dt: K.dt, mu: +mu().toPrecision(6), n: st.n, mean: st.mean.toFixed(3), sd: st.s.toFixed(3), sqrt_mean: st.root.toFixed(3), var_ratio: st.ratio.toFixed(3),
-      chi2: g && g.df > 0 ? g.chi2.toFixed(2) : '', df: g && g.df > 0 ? g.df : '', p: g && g.df > 0 ? g.p.toFixed(3) : '',
+    return { view: 'count', rate: R(), dt: K.dt, mu: K.blind ? '' : +mu().toPrecision(6), n: st.n, mean: st.mean.toFixed(3), sd: st.s.toFixed(3), sqrt_mean: st.root.toFixed(3), var_ratio: st.ratio.toFixed(3),
+      chi2: !K.blind && g && g.df > 0 ? g.chi2.toFixed(2) : '', df: !K.blind && g && g.df > 0 ? g.df : '', p: !K.blind && g && g.df > 0 ? g.p.toFixed(3) : '',
       waits: ws.n, mean_wait_s: sig4(ws.mean), t0_s: +t0().toPrecision(6), longer: ws.nLeft, mean_left_s: ws.nLeft ? sig4(ws.meanLeft) : '', draw_set: K.seed };
   }
 

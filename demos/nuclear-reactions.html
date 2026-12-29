@@ -1447,11 +1447,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (window.vdRows && window.vdRows().some((r) => (r.rate_narrow_uSv_h !== undefined) !== mpDose())) return mpDose() ? 'These readings were taken with a narrow beam: export them to the Radiation Dose worksheet or clear them first.' : 'These readings were taken with the broad beam: export them to their worksheet or clear them first.';
     if (mpDose()) {
       if (d.src !== 'f18') return 'The broad beam worksheet uses the ¹⁸F source.';
-      const q = barNow(), x = d.sh === 'none' ? 0 : d.x, nb = doseRate(d.src, D.A, d.r, d.sh, x) * 1e6;
+      const hid = (v) => (S.blind ? '' : v), q = barNow(), x = d.sh === 'none' ? 0 : d.x, nb = doseRate(d.src, D.A, d.r, d.sh, x) * 1e6;
       window.vdShowCols = [['shield', 'shield'], ['x_cm', 'x (cm)'], ['rate_narrow_uSv_h', 'narrow'], ['rate_uSv_h', 'broad']];
       return { view: 'do', source: D.src.name, A_MBq: sig(D.A / 1e6, 4), r_m: f(d.r, 2), shield: d.sh === 'none' || x === 0 ? 'none' : d.sh, x_cm: f(x, 1), rate_narrow_uSv_h: sig(nb, 4), rate_uSv_h: sig(D.rate * 1e6, 4),
-        buildup: x > 0 && hasBroad(d.src, d.sh) ? f(D.rate * 1e6 / nb, 4) : '1', patients_wk: d.nw, t_h: f(d.th, 2), T: sig(OCCUPANCY[d.occ][0], 3), P_mSv_wk: NCRP_P[d.area], patient: d.patient ? 'yes' : 'no',
-        week_mSv: sig(q.week, 4), B_needed: q.B.toPrecision(4), lead_broad_mm: q.need ? f(q.leadBroad * 10, 2) : '0', lead_narrow_mm: q.need ? f(q.leadNarrow * 10, 2) : '0', concrete_broad_cm: q.need ? f(q.concBroad, 2) : '0', concrete_narrow_cm: q.need ? f(q.concNarrow, 2) : '0' };
+        buildup: hid(x > 0 && hasBroad(d.src, d.sh) ? f(D.rate * 1e6 / nb, 4) : '1'), patients_wk: d.nw, t_h: f(d.th, 2), T: sig(OCCUPANCY[d.occ][0], 3), P_mSv_wk: NCRP_P[d.area], patient: d.patient ? 'yes' : 'no',
+        week_mSv: sig(q.week, 4), B_needed: q.B.toPrecision(4), lead_broad_mm: hid(q.need ? f(q.leadBroad * 10, 2) : '0'), lead_narrow_mm: hid(q.need ? f(q.leadNarrow * 10, 2) : '0'), concrete_broad_cm: hid(q.need ? f(q.concBroad, 2) : '0'), concrete_narrow_cm: hid(q.need ? f(q.concNarrow, 2) : '0') };
     }
     return { view: 'do', source: D.src.name, A_MBq: sig(D.A / 1e6, 4), r_m: f(d.r, 2), shield: d.sh === 'none' || d.x === 0 ? 'none' : d.sh, x_cm: d.sh === 'none' ? '0.0' : f(d.x, 1), rate_uSv_h: sig(D.rate * 1e6, 4), time: D.tl, dose_mSv: sig(D.dose * 1000, 4) };
   };

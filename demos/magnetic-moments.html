@@ -715,8 +715,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (other) return `These readings are from the ${VNAME[other.view]} view: export them to its worksheet or clear them first.`;
     window.vdShowCols = SHOW[S.view];
     if (S.view === 'orbit') { const o = S.orb, b = bohrOrbit(o.n), q = orbital(o.l, o.m, o.B);
-      return { view: 'orbit', n: o.n, l: o.l, m_l: o.m, B_T: o.B, r_m: g6(b.r), v_m_s: g6(b.v), T_s: g6(b.T), I_A: g6(b.I), A_m2: g6(b.A), mu_Bohr_A_m2: g6(b.mu), L_Bohr_J_s: g6(b.L),
-        L_mag_hbar: g6(Math.sqrt(o.l * (o.l + 1))), Lz_hbar: o.m, mu_z_muB: -o.m, theta_deg: o.l ? g6(q.theta * 180 / Math.PI) : '', U_meV: g6(q.U / E * 1000) }; }
+      return { view: 'orbit', n: o.n, l: o.l, m_l: o.m, B_T: o.B, r_m: g6(b.r), v_m_s: g6(b.v), T_s: g6(b.T), I_A: g6(b.I), A_m2: g6(b.A), mu_Bohr_A_m2: S.blind ? '' : g6(b.mu), L_Bohr_J_s: S.blind ? '' : g6(b.L),
+        L_mag_hbar: g6(Math.sqrt(o.l * (o.l + 1))), Lz_hbar: o.m, mu_z_muB: S.blind ? '' : -o.m, theta_deg: !S.blind && o.l ? g6(q.theta * 180 / Math.PI) : '', U_meV: S.blind ? '' : g6(q.U / E * 1000) }; }
     if (S.view === 'sg') { const s = S.sg, a = ATOMS[atomKey()], c = spotCentres();
       if (!s.dots.length) return 'Start the beam first, so there is a deposit on the screen to measure.';
       const up = c.list.length ? Math.max(...c.list.map((q) => q.z)) : c.band, lo = c.list.length ? Math.min(...c.list.map((q) => q.z)) : -c.band;

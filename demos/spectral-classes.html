@@ -242,7 +242,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function classBar(x0, x1, y, h) {
     const p = proj(), X = (T) => x1 - (Math.log10(T) - LT0) / (LT1 - LT0) * (x1 - x0);   /* hot on the left, as in O B A F G K M */
     for (let px = x0; px <= x1; px += 2) { const T = Math.pow(10, LT0 + (x1 - px) / (x1 - x0) * (LT1 - LT0)), c = VDBB.color(T); ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; ctx.fillRect(px, y, 2.5, h); }
-    for (const [L, lo, hi] of CLASSES) { const a = X(Math.min(hi, 40000)), b = X(Math.max(lo, 2500)); ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(a, y + h); ctx.stroke(); label(ctx, L, (a + b) / 2, y + h / 2, { a: 'center', c: '#1a1208', s: 13, w: 700 }); }
+    for (const [L, lo, hi] of CLASSES) { const a = X(Math.min(hi, 40000)), b = X(Math.max(lo, 2500)); ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(a, y + h); ctx.stroke(); if (!S.blind) label(ctx, L, (a + b) / 2, y + h / 2, { a: 'center', c: '#1a1208', s: 13, w: 700 }); }
     for (const T of [3000, 5000, 10000, 20000, 40000]) label(ctx, group(T, 0), X(T), y + h + 11 * p, { a: T === 40000 ? 'left' : 'center', c: 'rgba(255,240,220,0.7)', s: 9.5, mono: true });
     const xm = X(S.T); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(xm, y - 2 * p); ctx.lineTo(xm - 7 * p, y - 12 * p); ctx.lineTo(xm + 7 * p, y - 12 * p); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(xm, y); ctx.lineTo(xm, y + h); ctx.stroke();
@@ -280,7 +280,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const cw = cardW(), w = W - cw, narrow = w < 560 * p;
     const R = Math.min(narrow ? 46 : 70, H * 0.14) * p, sx = 24 * p + R, sy = 22 * p + R + 8 * p;
     star(sx, sy, R, S.T);
-    label(ctx, `${classOf(S.T)} · ${group(S.T, 0)} K`, sx + R + 18 * p, sy - 10 * p, { c: '#fff4e2', s: 16, w: 700 });
+    label(ctx, S.blind ? `${group(S.T, 0)} K` : `${classOf(S.T)} · ${group(S.T, 0)} K`, sx + R + 18 * p, sy - 10 * p, { c: '#fff4e2', s: 16, w: 700 });
     label(ctx, tr('light peaks at {l} nm', { l: S.blind ? '?' : group(wienPeak(S.T), 0) }), sx + R + 18 * p, sy + 14 * p, { c: 'rgba(255,240,220,0.8)', s: 11 });
     const top = sy + R + 46 * p, x0 = 20 * p, x1 = w - 20 * p;
     if (S.mode === 'color' || S.mode === 'lines') {
@@ -347,7 +347,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       /* Payne's diagram: each line's absorbers on a log scale, relative to its own peak */
       const lo = Math.log10(2500), hi = Math.log10(40000), pe = peaks(S.Pe);
       Object.assign(o, { X: (lt) => o.x1 - (lt - lo) / (hi - lo) * (o.x1 - o.x0), Y: (v) => o.y0 + (-v) / 4 * (o.y1 - o.y0), xt: [3000, 5000, 10000, 20000, 40000].map(Math.log10), yt: [0, -1, -2, -3, -4], xl: tr('surface temperature (K), hot on the left'), yl: PW < 520 * p ? tr('atoms able to make each line (log, peak = 1)') : tr('atoms able to make each line, compared with that line\'s peak (log scale)'), xf: (v) => group(Math.pow(10, v), 0), yf: (v) => (v ? `10${SUP(v)}` : '1') });
-      for (const [L, a, b] of CLASSES) { const xa = o.X(Math.log10(Math.min(b, 40000))), xb = o.X(Math.log10(Math.max(a, 2500))); c.fillStyle = K.muted; c.font = `700 ${10 * p}px ${K.ui}`; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(L, (xa + xb) / 2, o.y1 - 2 * p); }
+      for (const [L, a, b] of CLASSES) { const xa = o.X(Math.log10(Math.min(b, 40000))), xb = o.X(Math.log10(Math.max(a, 2500))); c.fillStyle = K.muted; c.font = `700 ${10 * p}px ${K.ui}`; c.textAlign = 'center'; c.textBaseline = 'bottom'; if (!S.blind) c.fillText(L, (xa + xb) / 2, o.y1 - 2 * p); }
       axes(c, o); c.save(); c.beginPath(); c.rect(o.x0, o.y0, o.x1 - o.x0, o.y1 - o.y0); c.clip();
       for (const L of ALL) { c.strokeStyle = K.line[L.id]; c.lineWidth = 2 * p; c.beginPath(); let first = true; for (let lt = lo; lt <= hi + 1e-9; lt += 0.01) { const v = Math.log10(Math.max(1e-12, rel(L, Math.pow(10, lt), S.Pe))), x = o.X(lt), y = o.Y(v); if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y); } c.stroke();
         const T = L.tio ? 3000 : pe[L.id].T; c.fillStyle = K.line[L.id]; c.font = `700 ${10 * p}px ${K.ui}`; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(tr(L.name), Math.max(o.x0 + 30 * p, Math.min(o.x1 - 30 * p, o.X(Math.log10(T)))), o.Y(0) + 13 * p + (ALL.indexOf(L) % 3) * 11 * p); }
@@ -370,7 +370,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     h += dd('Electron pressure', `${sci(S.Pe)} N/m²`);
     $('out').innerHTML = h;
   }
-  function clock() { $('clock').textContent = tr('{T} K, class {c}', { T: group(S.T, 0), c: classOf(S.T) }); }
+  function clock() { $('clock').textContent = S.blind ? `${group(S.T, 0)} K` : tr('{T} K, class {c}', { T: group(S.T, 0), c: classOf(S.T) }); }
 
   /* ---------- controls ---------- */
   function cardW() { const sc = $('setupCard'); return getComputedStyle(sc).position === 'absolute' && !sc.classList.contains('away') ? sc.offsetWidth + 24 : 0; }
@@ -390,7 +390,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sT').addEventListener('input', (e) => { S.T = Math.round(Math.pow(10, +e.target.value)); custom(); sync(); redraw(); });
   $('sPe').addEventListener('input', (e) => { S.Pe = Math.pow(10, +e.target.value); custom(); sync(); redraw(); });
   $('play').addEventListener('click', () => setRun(!S.run)); $('reset').addEventListener('click', resetRun);
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); }); $('labStill').addEventListener('change', redraw);
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; redraw(); }); $('labStill').addEventListener('change', redraw);
   /* drag along the class bar */
   let drag = false;
   const tAt = (e) => { const r = can.getBoundingClientRect(), x = e.clientX - r.left, b = S.bar; return Math.round(Math.pow(10, Math.max(LT0, Math.min(LT1, LT0 + (b.x1 - x) / (b.x1 - b.x0) * (LT1 - LT0))))); };
@@ -423,12 +423,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.vdShowCols = [['T_K', 'T (K)'], ['class', 'Class'], ['peak_nm', 'Peak (nm)']];
   window.vdReadingRow = () => {
     const ca = stages('Ca', S.T, S.Pe), hs = hShares(S.T, S.Pe);
-    return { T_K: String(S.T), class: classOf(S.T), peak_nm: wienPeak(S.T).toFixed(0), CaI_pct: (100 * ca[0]).toFixed(1), CaII_pct: (100 * ca[1]).toFixed(1), CaIII_pct: (100 * ca[2]).toFixed(1),
-      H_ionized_pct: (100 * hs.fion).toFixed(2), H_level2_per_billion: hs.f2 * 1e9 >= 1000 ? String(Math.round(hs.f2 * 1e9)) : String(+(hs.f2 * 1e9).toPrecision(3)), Pe: String(+S.Pe.toPrecision(3)) };
+    const B = S.blind;   /* Blind: the class, the peak and level 2 are stored blank */
+    return { T_K: String(S.T), class: B ? '' : classOf(S.T), peak_nm: B ? '' : wienPeak(S.T).toFixed(0), CaI_pct: (100 * ca[0]).toFixed(1), CaII_pct: (100 * ca[1]).toFixed(1), CaIII_pct: (100 * ca[2]).toFixed(1),
+      H_ionized_pct: (100 * hs.fion).toFixed(2), H_level2_per_billion: B ? '' : hs.f2 * 1e9 >= 1000 ? String(Math.round(hs.f2 * 1e9)) : String(+(hs.f2 * 1e9).toPrecision(3)), Pe: String(+S.Pe.toPrecision(3)) };
   };
   window.__sc = { S, stages, saha, boltz, absorbers, hShares, peakT, wienPeak, classOf, tioShare, rel, peaks, LINES, PRESETS, applyPreset };
   if (window.VD && VD.panel) VD.panel({ play: '#play', reset: '#reset', clock: '#clock' });
-  if (window.VD && VD.describe) VD.describe(can, () => [tr(/[AFMO]/.test(classOf(S.T)) ? 'An {c} star at {T} K. Its light peaks at {l} nm.' : 'A {c} star at {T} K. Its light peaks at {l} nm.', { c: classOf(S.T), T: group(S.T, 0), l: group(wienPeak(S.T), 0) })]);
+  if (window.VD && VD.describe) VD.describe(can, () => [S.blind ? `A star at ${group(S.T, 0)} K. Its class and the peak of its light are hidden.` : tr(/[AFMO]/.test(classOf(S.T)) ? 'An {c} star at {T} K. Its light peaks at {l} nm.' : 'A {c} star at {T} K. Its light peaks at {l} nm.', { c: classOf(S.T), T: group(S.T, 0), l: group(wienPeak(S.T), 0) })]);
   tokens(); new ResizeObserver(resize).observe($('scene')); new ResizeObserver(resize).observe($('plotbox')); applyPreset('sun'); resize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(retheme);
   requestAnimationFrame(frame);

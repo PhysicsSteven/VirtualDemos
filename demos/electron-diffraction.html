@@ -921,10 +921,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const rowObj = (r) => ({ V: parseFloat(r.V), D: [parseFloat(r.D1), parseFloat(r.D2)], tool: r.tool });
   function analysisLR() { const L = parseFloat($('eL').value), R = parseFloat($('eR').value); return { L: L > 0 ? L : L_, R: R > 0 ? R : R_ }; }
   function capture() {
-    S.rows.push({ V: meterShown.toFixed(2), D1: markD(S.tool, 1).toFixed(1), D2: markD(S.tool, 2).toFixed(1), tool: S.tool, sim: false });
+    S.rows.push({ V: meterShown.toFixed(2), D1: markD(S.tool, 1).toFixed(1), D2: markD(S.tool, 2).toFixed(1), tool: S.tool, sim: false, blind: S.blind });
     renderTable();
   }
   const fmtD = (v) => isFinite(v) ? (v * 1e9).toFixed(4) : '—';
+  /* λ and the spacings worked out from it: hidden while Blind is on, and for a row recorded in Blind */
+  const rowHid = (r) => S.blind || !!r.blind;
   function renderTable() {
     const tb = $('tbl').querySelector('tbody'); tb.textContent = '';
     const { L, R } = analysisLR();
@@ -938,7 +940,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         `<td><input aria-label="D2 row ${i + 1}, mm" data-i="${i}" data-f="D2" value="${r.D2}"></td>` +
         `<td><button type="button" data-del="${i}" aria-label="Delete row ${i + 1}">×</button></td>`;
       const tc = document.createElement('tr'); tc.className = 'calc';
-      tc.innerHTML = `<td></td><td colspan="4">λ ${isFinite(lam) ? (lam * 1e12).toFixed(3) : '—'} pm · d₁ ${fmtD(dFromReading(o.D[0], lam, r.tool, S.method, L, R))} · d₂ ${fmtD(dFromReading(o.D[1], lam, r.tool, S.method, L, R))} nm</td>`;
+      tc.innerHTML = rowHid(r) ? '<td></td><td colspan="4">λ, d₁, d₂ hidden (Blind)</td>' : `<td></td><td colspan="4">λ ${isFinite(lam) ? (lam * 1e12).toFixed(3) : '—'} pm · d₁ ${fmtD(dFromReading(o.D[0], lam, r.tool, S.method, L, R))} · d₂ ${fmtD(dFromReading(o.D[1], lam, r.tool, S.method, L, R))} nm</td>`;
       tb.appendChild(tr); tb.appendChild(tc);
     });
     const ns = S.rows.filter((r) => r.sim).length, note = $('simNote');
@@ -956,6 +958,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const F = fits(), dl = $('fitOut'); let html = '';
     const pm = (f) => isFinite(f.se) ? `${(f.d * 1e9).toFixed(4)} ± ${(f.se * 1e9).toFixed(4)}` : (f.d * 1e9).toFixed(4);
     const otherName = S.method === 'exact' ? 'small angle' : 'exact';
+    if (S.blind && F.rows.length) { dl.innerHTML = '<div class="wide"><dt>Fit</dt><dd class="ok">hidden (Blind)</dd></div>'; drawPlot(F); return; }
     for (let i = 0; i < 2; i++) {
       const f = F.sel[i], o = F.other[i], sub = i ? '₂' : '₁';
       if (!f) continue;
@@ -977,6 +980,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const [W, H] = dims.plot; if (!W || !H) return;
     const ctx = ctxs.plot, d = dpr(); ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.fillStyle = T.canvas; ctx.fillRect(0, 0, W, H);
+    if (S.blind) { ctx.fillStyle = T.muted; ctx.font = `11px ${T.ui}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('hidden (Blind)', W / 2, H / 2); return; }   /* the points are at λ */
     const L = 40, R = W - 10, top = 10, bot = H - 30, col = [T.r1, T.r2];
     const pts = []; F.rows.forEach((r) => { const lam = lambdaDB(r.V * 1000, S.rel) * 1e12; for (let i = 0; i < 2; i++) if (isFinite(lam) && r.D[i] > 0) pts.push([lam, r.D[i], i]); });
     let x0 = 0, x1 = 30, y0 = 0, y1 = 60;
@@ -1014,9 +1018,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     S.rows.forEach((r, i) => {
       const o = rowObj(r), lam = lambdaDB(o.V * 1000, S.rel);
       const dd = [0, 1].map((k) => dFromReading(o.D[k], lam, r.tool, S.method, F.L, F.R));
-      L.push([i + 1, r.sim ? 'yes' : 'no', r.tool, r.V, r.D1, r.D2, isFinite(lam) ? (lam * 1e12).toFixed(4) : '', ...dd.map((v) => isFinite(v) ? (v * 1e9).toFixed(5) : '')].join(','));
+      const hid = rowHid(r);
+      L.push([i + 1, r.sim ? 'yes' : 'no', r.tool, r.V, r.D1, r.D2, !hid && isFinite(lam) ? (lam * 1e12).toFixed(4) : '', ...dd.map((v) => !hid && isFinite(v) ? (v * 1e9).toFixed(5) : '')].join(','));
     });
-    for (let i = 0; i < 2; i++) { const f = F.sel[i]; if (f) L.push(`# fit d${i + 1}_nm,${(f.d * 1e9).toFixed(5)},se_nm,${isFinite(f.se) ? (f.se * 1e9).toFixed(5) : ''},intercept${S.method === 'exact' ? '_pm' : '_mm'},${(S.method === 'exact' ? f.c * 1e12 : f.c).toFixed(4)},n,${f.n}`); }
+    for (let i = 0; i < 2; i++) { const f = S.rows.some(rowHid) ? null : F.sel[i]; if (f) L.push(`# fit d${i + 1}_nm,${(f.d * 1e9).toFixed(5)},se_nm,${isFinite(f.se) ? (f.se * 1e9).toFixed(5) : ''},intercept${S.method === 'exact' ? '_pm' : '_mm'},${(S.method === 'exact' ? f.c * 1e12 : f.c).toFixed(4)},n,${f.n}`); }
     return L.join('\n') + '\n';
   }
   function download(name, text) {
@@ -1591,7 +1596,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!S.rows.length) { say('No readings to export.'); return; }
     if (!edSeries) edSeries = Date.now();
     const cols = ['row', 'simulated', 'tool', 'meter_kV', 'D1_mm', 'D2_mm', 'lambda_pm'];
-    const rows = S.rows.map((r, i) => { const lam = lambdaDB(parseFloat(r.V) * 1000, S.rel); return [String(i + 1), r.sim ? 'yes' : 'no', r.tool, r.V, r.D1, r.D2, isFinite(lam) ? (lam * 1e12).toFixed(3) : '']; });
+    const rows = S.rows.map((r, i) => { const lam = lambdaDB(parseFloat(r.V) * 1000, S.rel); return [String(i + 1), r.sim ? 'yes' : 'no', r.tool, r.V, r.D1, r.D2, !rowHid(r) && isFinite(lam) ? (lam * 1e12).toFixed(3) : '']; });
     const txt = csvTable(), name = `electron-diffraction-readings-seed${inst.seed}.csv`;
     const hand = { v: 1, demo: 'electron-diffraction', series: edSeries, sent: new Date().toISOString(), columns: cols, rows, meta: { seed: String(inst.seed) },
       note: `Simulated data from the Electron Diffraction demo, tube seed ${inst.seed}; λ ${S.rel ? 'relativistic' : 'not relativistic'}, from the meter reading.`, csv: txt, csvName: name };
@@ -1654,7 +1659,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       S.mag.r >= MAG.rmax ? 'The bar magnet is away from the tube.' : `The bar magnet is ${S.mag.r} mm from the tube, with its ${S.mag.pole === 'N' ? 'north' : 'south'} pole toward the neck.`
     ];
     VD.describe(cans.scr, () => [
-      'The fluorescent screen shows a central spot and two rings, the inner ring from the graphite rows 0.213 nm apart and the outer ring from rows 0.123 nm apart.',
+      S.blind ? 'The fluorescent screen shows a central spot and two rings.' : 'The fluorescent screen shows a central spot and two rings, the inner ring from the graphite rows 0.213 nm apart and the outer ring from rows 0.123 nm apart.',
       ...tubeLines(),
       S.tool === 'arc' ? 'The measuring tool is the ruler, which reads the arc.' : 'The measuring tool is the caliper, which reads the chord.',
       `Your reading of the inner ring D₁ is ${markD(S.tool, 1).toFixed(1)} mm.`,

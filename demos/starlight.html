@@ -309,7 +309,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const g = ctx.createRadialGradient(sx, cy, 0, sx, cy, 26 * p); g.addColorStop(0, 'rgba(255,250,230,1)'); g.addColorStop(0.3, 'rgba(255,214,120,0.8)'); g.addColorStop(1, 'rgba(255,180,80,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, cy, 26 * p, 0, 2 * Math.PI); ctx.fill();
     label(ctx, tr('bulb'), sx, cy + 34 * p, { a: 'center', c: '#fff4e2', s: 10.5 });
     const top = P(S.d, side(S.d) / 2, side(S.d) / 2);
-    label(ctx, tr('screen at {d} units: {n} squares', { d: fx(S.d, 1), n: fx(S.d * S.d, S.d % 1 ? 2 : 0) }), Math.min(top[0], w - 10 * p), Math.max(16 * p, top[1] - 12 * p), { a: top[0] > w - 160 * p ? 'right' : 'center', c: '#ffe9c4', halo: 'rgba(0,0,0,0.6)', s: 11 });
+    label(ctx, tr('screen at {d} units: {n} squares', { d: fx(S.d, 1), n: S.blind ? '?' : fx(S.d * S.d, S.d % 1 ? 2 : 0) }), Math.min(top[0], w - 10 * p), Math.max(16 * p, top[1] - 12 * p), { a: top[0] > w - 160 * p ? 'right' : 'center', c: '#ffe9c4', halo: 'rgba(0,0,0,0.6)', s: 11 });
     label(ctx, tr('each square gets {f} of the light that went through the first', { f: S.blind ? '?' : fx(1 / (S.d * S.d), 3) }), 12 * p, h - 16 * p, { c: '#fff4e2', s: 11 });
     label(ctx, tr('the same light, spread over more area'), 12 * p, 16 * p, { c: 'rgba(255,240,220,0.75)', s: 10.5, w: 400 });
     function frame(d, col, grid, linesOnly) {
@@ -402,7 +402,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const xt = X(10); ctx.strokeStyle = K.accent; ctx.lineWidth = 2 * p; ctx.beginPath(); ctx.moveTo(xt, yl - 40 * p); ctx.lineTo(xt, yl + 28 * p); ctx.stroke();
     label(ctx, tr('10 pc: absolute magnitude'), xt, yl - 48 * p, { a: 'center', c: K.accent, s: 11 }); label(ctx, '10 pc', xt, yl + 38 * p, { a: 'center', c: K.accent, s: 10.5, mono: true });
     /* where it would just reach magnitude 6 */
-    const d6 = distOf(6, st.M); if (d6 < Math.pow(10, DX1)) { const x = Math.max(x0, X(d6)); ctx.fillStyle = 'rgba(120,120,140,0.16)'; ctx.fillRect(x, yl - 30 * p, x1 - x, 60 * p); if (x1 - x > 120 * p) label(ctx, tr('too faint for the eye out here'), Math.min(x1 - 6 * p, x + 8 * p), yl - 22 * p, { c: 'rgba(255,240,220,0.6)', s: 10, w: 400 }); }
+    const d6 = distOf(6, st.M); if (!S.blind && d6 < Math.pow(10, DX1)) { const x = Math.max(x0, X(d6)); ctx.fillStyle = 'rgba(120,120,140,0.16)'; ctx.fillRect(x, yl - 30 * p, x1 - x, 60 * p); if (x1 - x > 120 * p) label(ctx, tr('too faint for the eye out here'), Math.min(x1 - 6 * p, x + 8 * p), yl - 22 * p, { c: 'rgba(255,240,220,0.6)', s: 10, w: 400 }); }
     ctx.fillStyle = '#fff4e2'; ctx.beginPath(); ctx.ellipse(x0 - 16 * p, yl, 9 * p, 5 * p, 0, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#2a1d10'; ctx.beginPath(); ctx.arc(x0 - 14 * p, yl, 2.6 * p, 0, 2 * Math.PI); ctx.fill();
     const xs = X(S.dist); ctx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; ctx.beginPath(); ctx.arc(xs, yl, 7 * p, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 * p; ctx.stroke();
     label(ctx, tr(st.name), xs, yl - 18 * p, { a: xs > w - 90 * p ? 'right' : xs < 90 * p ? 'left' : 'center', c: '#fff4e2', s: 11.5 });
@@ -595,7 +595,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   on('sDist', (e) => { S.dist = Math.pow(10, +e.value); });
   on('sR', (e) => { S.r = +e.value; }); $('cEye').addEventListener('change', (e) => { S.eye = e.target.checked; custom(); sync(); redraw(); });
   $('play').addEventListener('click', () => setRun(!S.run)); $('reset').addEventListener('click', resetRun);
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); }); $('labStill').addEventListener('change', redraw);
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; redraw(); }); $('labStill').addEventListener('change', redraw);
   /* drag the star along the distance line (Absolute magnitude) */
   let drag = false;
   const distAt = (e) => { const r = can.getBoundingClientRect(), x = e.clientX - r.left, a = S.absX; if (!a) return null; return Math.pow(10, Math.max(DX0, Math.min(DX1, DX0 + (x - a.x0) / (a.x1 - a.x0) * (DX1 - DX0)))); };
@@ -636,13 +636,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.vdReadingRow = () => {
     if (S.mode !== 'census') return window.VDI18N ? VDI18N.t('Readings come from Census mode: choose Census, set the survey radius, then press Record reading.') : 'Readings come from Census mode: choose Census, set the survey radius, then press Record reading.';
     const cc = censusCounts(S.r, S.eye);
-    return { r_pc: fx(S.r, 1), stars: String(cc.n), M_dwarfs: String(cc.o.M || 0), luminous: String(cc.lum), eye_only: S.eye ? 'yes' : 'no' };
+    return { r_pc: fx(S.r, 1), stars: String(cc.n), M_dwarfs: S.blind ? '' : String(cc.o.M || 0), luminous: S.blind ? '' : String(cc.lum), eye_only: S.eye ? 'yes' : 'no' };
   };
   window.__sl = { S, brightRatio, equalDist, ratioFromMag, magFromRatio, appMag, distOf, sunMag, absFromL, seeDist, STARS, LADDER, PRESETS, applyPreset, censusCounts, allCount, skyCount };
   if (window.VD && VD.panel) VD.panel({ play: '#play', reset: '#reset', clock: '#clock' });
   if (window.VD && VD.describe) VD.describe(can, () => {
-    if (S.mode === 'square') return [`Light from a bulb spreads through a pyramid. The screen at ${fx(S.d, 1)} units covers ${fx(S.d * S.d, 2)} squares, so each square gets ${fx(1 / (S.d * S.d), 3)} of the light through the first square.`];
-    if (S.mode === 'two') { const v = { la: sci(S.LA), da: sci(S.dA), lb: sci(S.LB), db: sci(S.dB), r: sci(brightRatio(S.LA, S.dA, S.LB, S.dB)) }; return [window.VDI18N ? VDI18N.t('Star A, {la} L☉ at {da} pc, and star B, {lb} L☉ at {db} pc. A looks {r} times as bright as B.', v) : `Star A, ${v.la} L☉ at ${v.da} pc, and star B, ${v.lb} L☉ at ${v.db} pc. A looks ${v.r} times as bright as B.`]; }
+    if (S.mode === 'square') return [S.blind ? `Light from a bulb spreads through a pyramid to a screen at ${fx(S.d, 1)} units. How many squares it covers is hidden.` : `Light from a bulb spreads through a pyramid. The screen at ${fx(S.d, 1)} units covers ${fx(S.d * S.d, 2)} squares, so each square gets ${fx(1 / (S.d * S.d), 3)} of the light through the first square.`];
+    if (S.mode === 'two') { const v = { la: sci(S.LA), da: sci(S.dA), lb: sci(S.LB), db: sci(S.dB), r: sci(brightRatio(S.LA, S.dA, S.LB, S.dB)) }; if (S.blind) return [`Star A, ${v.la} L☉ at ${v.da} pc, and star B, ${v.lb} L☉ at ${v.db} pc. Which looks brighter is hidden.`]; return [window.VDI18N ? VDI18N.t('Star A, {la} L☉ at {da} pc, and star B, {lb} L☉ at {db} pc. A looks {r} times as bright as B.', v) : `Star A, ${v.la} L☉ at ${v.da} pc, and star B, ${v.lb} L☉ at ${v.db} pc. A looks ${v.r} times as bright as B.`]; }
     if (S.mode === 'mag') return [`The night sky over Ruston showing stars to magnitude ${fx(S.lim, 1)}: ${skyCount(S.lim)} above the horizon.`];
     if (S.mode === 'abs') return [`${STARS[S.star].name} at ${sci(S.dist)} pc looks magnitude ${fx(appMag(STARS[S.star].M, S.dist), 2)}.`];
     return [`A map of the ${NEAR.length} stars within 10 pc; the survey circle is ${fx(S.r, 1)} pc.`];

@@ -725,7 +725,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   for (const b of document.querySelectorAll('#ftSeg button')) b.addEventListener('click', () => { S.ft = b.dataset.ft; needHtml = true; });
   $('modBox').addEventListener('change', (e) => { S.modBox = e.target.checked; need = true; });
   $('kIn').addEventListener('input', (e) => { S.k = Math.max(1, Math.min(99, Math.round(+e.target.value))); needHtml = true; need = true; });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; needHtml = true; need = true; });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; needHtml = true; need = true; });
   $('levelSel').addEventListener('change', (e) => { if (S.preset === 'custom') { S.level = e.target.value; needHtml = true; } });
   const minStart = () => (S.vals.length ? Math.min(...S.vals) : S.start);
   function setBins(start, width) {
@@ -873,8 +873,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.shown !== Infinity) return tt('Wait for all the values to arrive, or press Reset.');
     const d = S.d, e = (S.vals.length !== S.orig.length || S.vals.some((v, i) => v !== S.orig[i]));
     const num = (s) => Number(String(s).replace(/,/g, '').replace('−', '-'));
-    return { setup: S.preset, data_set: SETS[S.preset].name, draw: SIM[S.preset] ? S.draw : '', edited: e ? 'yes' : 'no', n: st.n, mean: num(fmt(st.mean, dM())), median: num(fx(st.median, d)), sd: num(fmt(st.sd, dM())),
+    const row = { setup: S.preset, data_set: SETS[S.preset].name, draw: SIM[S.preset] ? S.draw : '', edited: e ? 'yes' : 'no', n: st.n, mean: num(fmt(st.mean, dM())), median: num(fx(st.median, d)), sd: num(fmt(st.sd, dM())),
       min: st.min, q1: num(fx(st.q1, d)), q3: num(fx(st.q3, d)), max: st.max, iqr: num(fx(st.iqr, d)), outliers: st.outliers.length ? st.outliers.map((v) => fx(v, d)).join('; ') : 'none', skew: num(fmt(st.skew, 3)) };
+    if (S.blind) for (const k of ['mean', 'median', 'sd', 'q1', 'q3', 'iqr', 'outliers', 'skew']) row[k] = '';
+    return row;
   };
   window.vdShowCols = [['data_set', 'Data set'], ['n', 'n'], ['mean', 'Mean'], ['median', 'Median'], ['sd', 's']];
   window.vdVersion = 'data-explorer@2026-11-19';

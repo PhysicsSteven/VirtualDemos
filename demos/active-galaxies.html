@@ -256,7 +256,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     txt(ctx, 'to us, far away', ox - 4 * p, cy - 24 * p, { a: 'right', s: 10.5, ui: true });
     /* a ruler across the ball: D and D/c */
     const y0 = cy + R + 26 * p; ctx.strokeStyle = T.skyInk; ctx.lineWidth = 1.2 * p; ctx.beginPath(); ctx.moveTo(cx - R, y0); ctx.lineTo(cx + R, y0); ctx.moveTo(cx - R, y0 - 5 * p); ctx.lineTo(cx - R, y0 + 5 * p); ctx.moveTo(cx + R, y0 - 5 * p); ctx.lineTo(cx + R, y0 + 5 * p); ctx.stroke();
-    txt(ctx, `D = ${lWords(Dm())}: light crosses it in ${tWords(Dm() / C)}`, cx, y0 + 16 * p, { a: 'center', s: 11, w: 700, ui: true });
+    txt(ctx, `${S.blind ? '' : `D = ${lWords(Dm())}: `}light crosses it in ${tWords(Dm() / C)}`, cx, y0 + 16 * p, { a: 'center', s: 11, w: 700, ui: true });
     txt(ctx, 'near side', cx + R, cy - R - 10 * p, { a: 'center', s: 10, ui: true, c: T.skyMuted }); txt(ctx, 'far side', cx - R, cy - R - 10 * p, { a: 'center', s: 10, ui: true, c: T.skyMuted });
     const tt = Math.max(0, tau) * Dm() / C;
     txt(ctx, tau < 0 ? 'the whole ball has just brightened; its light is on the way' : tau <= 1 ? `${tWords(tt)} after the first light: now arriving from the bright slice` : (S.fl.mode === 'flash' ? 'the flash is over: its light was spread over D/c' : 'every part is now seen lit'), 12 * p, 16 * p, { s: 11.5, w: 700, ui: true });
@@ -323,7 +323,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     for (const [k, col, dash] of [['fusion', T.muted, [3 * p, 4 * p]], [S.en.eta, T.curve, null]]) { cc.strokeStyle = col; cc.lineWidth = (dash ? 1.5 : 2.5) * p; cc.setLineDash(dash || []); cc.beginPath(); cc.moveTo(X(x0), Y(Math.log10(lum(Math.pow(10, x0), ETA[k])))); cc.lineTo(X(x1), Y(Math.log10(lum(Math.pow(10, x1), ETA[k])))); cc.stroke(); cc.setLineDash([]); }
     if (Le > y0 && Le < y1) { cc.strokeStyle = '#d2452b'; cc.lineWidth = 1.5 * p; cc.setLineDash([6 * p, 4 * p]); cc.beginPath(); cc.moveTo(L, Y(Le)); cc.lineTo(R, Y(Le)); cc.stroke(); cc.setLineDash([]);
       cc.fillStyle = '#d2452b'; cc.textAlign = 'left'; cc.textBaseline = 'bottom'; cc.font = `700 ${10 * p}px ${T.ui}`; cc.fillText('Eddington limit for this mass', L + 6 * p, Y(Le) - 2 * p); }
-    const lx = S.en.logMdot, ly = Math.log10(lum(Mdot(), etaV())); cc.fillStyle = T.curve; cc.beginPath(); cc.arc(X(lx), Y(Math.min(y1, Math.max(y0, ly))), 5 * p, 0, 7); cc.fill();
+    const lx = S.en.logMdot, ly = Math.log10(lum(Mdot(), etaV())); if (!S.blind) { cc.fillStyle = T.curve; cc.beginPath(); cc.arc(X(lx), Y(Math.min(y1, Math.max(y0, ly))), 5 * p, 0, 7); cc.fill(); }
     cc.fillStyle = T.ink; cc.textAlign = 'center'; cc.textBaseline = 'alphabetic'; cc.font = `700 ${10.5 * p}px ${T.ui}`;
     cc.fillText('Power L (W) against gas swallowed (solar masses a year); dashed: fusion at 0.7%', w / 2, 14 * p, w - 8 * p);
   }
@@ -401,7 +401,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     else { $('clockT').textContent = `t = ${f(S.jet.t, 2)} yr`; $('rateTag').textContent = `1 s = ${f(S.speed, 0)} yr`; }
   }
   function sync() {
-    const D = Dm(); $('sSize').value = S.fl.logD; $('oSize').textContent = `${lWords(D)} (${tWords(D / C)} of light)`;
+    const D = Dm(); $('sSize').value = S.fl.logD; $('oSize').textContent = S.blind ? `${tWords(D / C)} of light` : `${lWords(D)} (${tWords(D / C)} of light)`;
     for (const b of document.querySelectorAll('#flashSeg button')) b.setAttribute('aria-pressed', String(b.dataset.k === S.fl.mode));
     $('sM').value = S.en.logM; $('oM').textContent = `${sci(Mbh(), 3)} M☉`; $('sMdot').value = S.en.logMdot; $('oMdot').textContent = `${sci(Mdot(), 3)} M☉/yr`;
     for (const b of document.querySelectorAll('#etaSeg button')) b.setAttribute('aria-pressed', String(b.dataset.e === S.en.eta));
@@ -466,7 +466,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sTh').addEventListener('input', (e) => { S.jet.th = +e.target.value; S.jet.t = 0; custom(); });
   $('bestTh').addEventListener('click', () => { S.jet.th = Math.round(bestAngle(S.jet.beta) * 180 / Math.PI * 2) / 2; S.jet.t = 0; custom(); });
   $('pulses').addEventListener('change', (e) => { S.jet.pulses = e.target.checked; custom(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; sync(); redraw(); });
   $('rmToggle').checked = S.reduce; $('rmToggle').addEventListener('change', (e) => { S.reduce = e.target.checked; if (S.reduce) setRun(false); redraw(); });
   can.addEventListener('keydown', (e) => { if (e.key === ' ') { $('go').click(); e.preventDefault(); } });
 
@@ -483,7 +483,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(retheme);
   if (window.VD && VD.describe) {
     VD.describe(can, () => {
-      if (S.view === 'fl') return [`A glowing region ${lWords(Dm())} across; light crosses it in ${tWords(Dm() / C)}.`, S.run ? 'Playing.' : 'Paused.', S.blind ? '' : `A change seen in ${tWords(Dm() / C)} means a size of at most ${lWords(Dm())}.`];
+      if (S.view === 'fl') return [S.blind ? `A glowing region; light crosses it in ${tWords(Dm() / C)}.` : `A glowing region ${lWords(Dm())} across; light crosses it in ${tWords(Dm() / C)}.`, S.run ? 'Playing.' : 'Paused.', S.blind ? '' : `A change seen in ${tWords(Dm() / C)} means a size of at most ${lWords(Dm())}.`];
       if (S.view === 'en') { const L = lum(Mdot(), etaV()), Le = eddington(Mbh()); return [`A black hole of ${sci(Mbh(), 3)} solar masses swallowing ${sci(Mdot(), 3)} solar masses a year.`, S.blind ? '' : `Power ${sci(L, 3)} watts, ${f(L / Le, 2)} times the Eddington limit.`]; }
       return [`A blob moving at ${f(S.jet.beta, 3)} c, ${f(S.jet.th, 1)} degrees from our line of sight.`, S.run ? 'Playing.' : 'Paused.', S.blind ? '' : `It seems to cross the sky at ${f(apparent(S.jet.beta, S.jet.th * Math.PI / 180), 2)} c.`];
     });

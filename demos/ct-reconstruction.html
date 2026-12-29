@@ -620,12 +620,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   let pend = 0;
   function rescan() { S.run = false; if (S.scans) { if (!pend) pend = requestAnimationFrame(() => { pend = 0; computeAll(); full(); }); } else { setupScan(); clearImages(); S.done = 0; rebuildTruth(); paintImage(); paintSino(); } }
   function changed() { S.preset = 'custom'; full(); }
+  let hintText = '';   /* Blind drops the sentence that gives the view count */
+  const showHint = () => { $('presetHint').textContent = S.blind ? hintText.replace(/ The sampling rule asks.*$/, '') : hintText; };
   function newPhantom() { PH = phantom(S.ph); paintThumb(); U = null; S.roi = 0; }
   function applyPreset(k) {
     const c = PRESETS[k]; Object.assign(S, { preset: k, ph: c.ph, m: c.m, f: c.f, K: c.K, R: c.R, D: c.D, N: c.N, noise: c.noise, w: c.w, g: c.g, z: c.z, cx: 0, cy: 0, y: c.y || 0, img: 'recon', show: 0 });
     newPhantom(); S.done = 0; S.run = false; setupScan(); clearImages(); rebuildTruth();
     if (S.scans) computeAll(); else { paintImage(); paintSino(); }
-    $('presetHint').textContent = c.hint; full();
+    hintText = c.hint; showHint(); full();
   }
   for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
   $('selPh').addEventListener('change', (e) => { S.ph = e.target.value; newPhantom(); rescan(); changed(); });
@@ -641,7 +643,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('chkNoise').addEventListener('change', (e) => { S.noise = e.target.checked; rescan(); changed(); });
   $('sY').addEventListener('input', (e) => { S.y = +e.target.value; changed(); });
   $('selRoi').addEventListener('change', (e) => { S.roi = +e.target.value; if (S.done === S.K) finish(); changed(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; readouts(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; showHint(); readouts(); });
   const TI = (id, get, set, min, max, step, unit, label) => VD.typeIn($(id), { get, set: (v) => { set(v); rescan(); changed(); }, min, max, step, unit, label });
   TI('oK', () => S.K, (v) => { S.K = v; }, 2, 720, 1, '', 'Views');
   TI('oR', () => S.R, (v) => { S.R = v; }, 10, 180, 5, '°', 'Angular range');
@@ -705,7 +707,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const R = stats.roi, simple = S.m === 'simple';
     return Object.assign({ view: 'image' }, base0, { ROI: R.n, ROI_mean: simple ? f(stats.mean, 5) : f(hu(stats.mean), 1), ROI_SD: simple ? f(stats.sd, 5) : f(1000 * stats.sd / MU_W, 2),
       RMS_HU: isFinite(stats.rms) ? f(stats.rms, 2) : '', FWHM_mm: isFinite(stats.fw) && !simple ? f(stats.fw, 3) : '', dose_rel: S.noise ? f(Math.pow(10, S.N - 7) * S.K / 360 / S.D, 4) : '',
-      views_rule: f(viewsNeeded(WIDTH[S.ph], S.D / 10), 0) });
+      views_rule: S.blind ? '' : f(viewsNeeded(WIDTH[S.ph], S.D / 10), 0) });
   };
 
   $('about').textContent = 'Parallel beam over a 25.6 cm field: real scanners use a fan of rays and resort them into parallel sets, which this skips. The projections are exact line integrals through the phantoms\' ellipses (Kak and Slaney, Principles of Computerized Tomographic Imaging, 1988), averaged over each detector bin; the middle bin is centered on the axis of rotation. One X-ray energy, 60 keV, so there is no beam hardening (CT Numbers and Proton Range has it): μ_water = 0.2059 /cm, cortical bone 0.6044 /cm, tungsten 71.66 /cm (NIST SRD 126). '

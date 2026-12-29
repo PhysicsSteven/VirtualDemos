@@ -605,7 +605,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       else { const w = t.split(' '), k = Math.ceil(w.length / 2), put = () => two(w.slice(0, k).join(' '), w.slice(k).join(' '), xs[2], top + 14 * p);   /* Projector on a narrow pane: two lines */
         if (I && I.raw) I.raw(put); else put(); tl(Wt(out), xs[2], top + 38 * p, K.ink); } }
     two('ground radiates', S.blind ? 'σT⁴' : Wt(surf), xs[2], ground - 18 * p);
-    if (gh) two('air sends back', Wt(back), xs[3], mid + (ground - mid) * 0.35);
+    if (gh) two('air sends back', S.blind ? '?' : Wt(back), xs[3], mid + (ground - mid) * 0.35);
     c.font = `${10 * p}px ${K.ui}`; c.textAlign = 'left'; c.textBaseline = 'middle';
     const lt = gh ? (lay.kind === 'one' ? `air: like one layer absorbing ${fx(lay.eps * 100, 0)} % of the heat radiation` : `air: like ${sig(lay.n, 2)} layers each absorbing all of it${lay.n > 14 ? ' (14 drawn)' : ''}`)
       : (S.gh ? 'no greenhouse at this setting (e = 1)' : 'greenhouse off: all the heat radiation escapes');
@@ -775,7 +775,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('play').addEventListener('click', () => { S.run = !S.run; $('play').textContent = S.run ? 'Pause' : 'Play'; });
   /* the shared control panel (demos/lib/vdpanel.js): the time controls in one group at the left of the strip */
   if (window.VD && VD.panel) VD.panel({ cls: 'sysonly' });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; sync(); redraw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; sync(); redraw(); });
   VD.setupCard($('setupCard'));
   /* type an exact value into a readout: distances, luminosity and the rest to the precision shown */
   const typed = (id, o) => VD.typeIn($(id), Object.assign({ can: () => true }, o));
@@ -991,11 +991,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       return { view: 'Galaxy', R_kpc: fx(GS.R, 1), born_Gyr_ago: fx(GS.ago, 2), FeH: fx(q.feh, 3), P_metals: fx(q.pm, 4), P_safe: fx(q.pk, 4), SN_dose: sig(q.Nrel, 4),
         P_SN: fx(q.ps, 4), P_time: fx(q.pt, 4), P: fx(q.p, 4), p_Earth: fx(GS.pE, 2), g_dex_kpc: fx(GS.g, 3), t_life_Gyr: fx(GS.tLife, 1),
         zone_R_kpc: `${fx(z.z68.R[0], 1)} to ${fx(z.z68.R[1], 1)}`, zone_born_Gyr_ago: `${fx(z.z68.ago[0], 1)} to ${fx(z.z68.ago[1], 1)}`, share_pct: fx(100 * z.share, 2), older_pct: fx(100 * z.older, 1) }; }
-    const st = state(), z = st.z, gs = gasesNow(st.ts);
+    const st = state(), z = st.z, gs = gasesNow(st.ts), B = S.blind;   /* Blind: the model's results are stored blank */
     return { body: S.preset === 'custom' ? `${S.body}, changed` : S.body, star: S.star, L_Lsun: sig(S.L, 4), Tstar_K: String(Math.round(S.T)), d_AU: sig(S.d, 4), inv_d2: sig(1 / (S.d * S.d), 4),
       S_W_m2: sig(st.Sx, 4), S_rel: sig(st.rel, 4), albedo: fx(S.a, 3), spread: SP_NAME[S.sp], greenhouse: S.gh ? 'on' : 'off', e: S.gh ? sig(S.e, 3) : '1',
-      ...(S.body === 'Earth' && S.gh && S.co2On && S.co2 !== CO2_NOW ? { co2_ppm: String(S.co2) } : {}), T_bare_K: fx(st.tb, 1), T_surf_K: fx(st.ts, 1), T_meas_K: asSet() ? (S.meas.v ? String(S.meas.v) : `${S.meas.lo} to ${S.meas.hi}`) : '', warming_K: fx(st.ts - st.tb, 1),
-      hz_cons_AU: `${sig(z.rg, 3)} to ${sig(z.mg, 3)}`, hz_opt_AU: `${sig(z.rv, 3)} to ${sig(z.em, 3)}`, zone: ZSHORT[st.zone], vesc_kms: sig(S.v, 3), gases_kept: gs.kept.join(' ') || 'none' }; };
+      ...(S.body === 'Earth' && S.gh && S.co2On && S.co2 !== CO2_NOW ? { co2_ppm: String(S.co2) } : {}), T_bare_K: B ? '' : fx(st.tb, 1), T_surf_K: B ? '' : fx(st.ts, 1), T_meas_K: asSet() ? (S.meas.v ? String(S.meas.v) : `${S.meas.lo} to ${S.meas.hi}`) : '', warming_K: B ? '' : fx(st.ts - st.tb, 1),
+      hz_cons_AU: B ? '' : `${sig(z.rg, 3)} to ${sig(z.mg, 3)}`, hz_opt_AU: B ? '' : `${sig(z.rv, 3)} to ${sig(z.em, 3)}`, zone: B ? '' : ZSHORT[st.zone], vesc_kms: sig(S.v, 3), gases_kept: B ? '' : gs.kept.join(' ') || 'none' }; };
   $('about').textContent = 'Model: the planet absorbs the starlight on its disk that it does not reflect and radiates heat like a blackbody from the area that shares the heat. '
     + 'Approximations: one temperature for that whole area (real planets are warmer at the equator and on the day side); no heat from inside the planet (Jupiter gives out about as much again of its own); '
     + 'the greenhouse is one number e, chosen to match a measured temperature, standing for the simple layer models; Earth\'s CO₂ control changes e by the CO₂ forcing 5.35 ln(C/420 ppm) W/m² (Myhre et al. 1998) and gives the warming with no feedbacks (water vapor, ice and clouds roughly triple it); real air also carries heat up by convection, and clouds and ice change the albedo as the temperature changes, which the model holds fixed. '

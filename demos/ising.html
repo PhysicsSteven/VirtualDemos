@@ -766,7 +766,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
   }
   function capture() {
     const r = S.result; if (!r || S.captured) return;
-    S.rows.push(Object.assign({}, r)); S.captured = true;
+    S.rows.push(Object.assign({ blind: S.blind }, r)); S.captured = true;
     renderTable(); syncMeasureUI(); dirty.plot = true;
   }
   function renderTable() {
@@ -785,7 +785,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
     const lines = ['# Ising Model readings. Units: J = 1, k_B = 1; T in J/k_B; e and c per spin; time in sweeps (MC steps per spin).',
       '# Errors: one standard error. abs_m and e by blocking (Flyvbjerg and Petersen); c and chi by jackknife over 20 blocks. With J = -1 the order parameter is the staggered magnetization m_s.',
       'T,T_over_Tc,L,J,h,update,seed,discarded_sweeps,averaged_sweeps,abs_order,abs_order_err,e,e_err,c,c_err,chi,chi_err,tau_int_sweeps,errors_reliable'];
-    for (const r of S.rows) lines.push([r.T.toFixed(4), (r.T / TC).toFixed(5), r.L, r.J, r.h, r.method, r.seed, r.eq, r.sweeps,
+    for (const r of S.rows) lines.push([r.T.toFixed(4), r.blind || S.blind ? '' : (r.T / TC).toFixed(5), r.L, r.J, r.h, r.method, r.seed, r.eq, r.sweeps,
       r.absq.toPrecision(7), r.absqErr.toPrecision(3), r.e.toPrecision(7), r.eErr.toPrecision(3), r.c.toPrecision(6), r.cErr.toPrecision(3),
       r.chi.toPrecision(6), r.chiErr.toPrecision(3), r.tau.toPrecision(3), r.reliable ? 'yes' : 'no'].join(','));
     return lines.join('\n') + '\n';
@@ -1353,7 +1353,7 @@ table.rows button { font: inherit; font-size: 0.85rem; background: none; border:
     const l = document.createElement('a'); l.href = '../curriculum/labs/students/ising.html'; l.target = 'ising-worksheet'; l.textContent = 'Open the worksheet'; st.appendChild(l);
   });
   $('tbl').addEventListener('click', (e) => { const b = e.target.closest('button[data-del]'); if (b) { S.rows.splice(+b.dataset.del, 1); renderTable(); dirty.plot = true; } });
-  $('blind').addEventListener('change', (e) => { S.blind = e.target.checked; renderResult(); dirty.ui = dirty.plot = dirty.lat = true; });
+  $('blind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; renderResult(); dirty.ui = dirty.plot = dirty.lat = true; });
   $('exact').addEventListener('change', (e) => { S.exact = e.target.checked; dirty.ui = dirty.plot = true; });
   $('clu').addEventListener('change', (e) => { S.showClu = e.target.checked; dirty.lat = true; });
   $('stag').addEventListener('change', (e) => { S.stagger = e.target.checked; dirty.lat = true; });

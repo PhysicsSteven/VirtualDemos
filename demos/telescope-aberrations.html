@@ -976,7 +976,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       D_mm: +(E.D * 1000).toFixed(0), N: mys ? '' : +S.N.toFixed(1), field_arcmin: +S.th.toFixed(1), corrector: mys ? '' : (S.corr ? 'yes' : 'no'), filter: E.filter === 'white' ? 'white' : FILTERS[E.filter].short,
       lam_nm: E.filter === 'white' ? '' : +(lamC * 1e9).toFixed(1), focus_mm: +S.focus.toFixed(S.scopeStep || 3), mask_pct: S.iris,
       air: mys ? '' : S.air, r0_cm: !mys && S.air === 'ground' ? S.r0 : '', ao: !mys && S.air === 'ground' ? S.ao : '', exposure: E.air === 'ground' ? E.expo : '',
-      strehl: +R.strehl.toFixed(3), hpd_arcsec: +asec(R.hpd * pa).toPrecision(3), dl_arcsec: +asec(1.22 * lamC / Du).toPrecision(3), rms_waves: mys || E.air === 'ground' ? '' : +R.rmsW.toFixed(3) };   /* the air's own wavefront error changes from moment to moment, so it is left out */
+      strehl: +R.strehl.toFixed(3), hpd_arcsec: +asec(R.hpd * pa).toPrecision(3), dl_arcsec: S.blind ? '' : +asec(1.22 * lamC / Du).toPrecision(3), rms_waves: S.blind || mys || E.air === 'ground' ? '' : +R.rmsW.toFixed(3) };   /* the air's own wavefront error changes from moment to moment, so it is left out */
   };
   window.vdShowCols = [['telescope', 'Telescope'], ['focus_mm', 'Focus (mm)'], ['strehl', 'Strehl'], ['hpd_arcsec', 'Half light (″)']];
   /* How this works: a short video of one sample reading from the worksheet, made by tools/howto/ */

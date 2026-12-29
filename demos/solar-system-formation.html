@@ -717,9 +717,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const { X, Y } = logAxes(b.x, b.y, b.w, b.h, [0.3, 40], [1e-4, 1e3], { xl: 'distance from the Sun a (AU, log scale)', yl: 'mass (Earth masses, log scale)', fx: fmtNum, fy: (v) => (v >= 1 ? grp(v) : v === 0.1 ? '0.1' : v === 0.01 ? '0.01' : `10${['⁻⁴', '⁻³'][Math.round(-Math.log10(v)) - 3] || ''}`) });
     ctx.save(); ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip();
     const fl = frostLine(S.L);
-    ctx.fillStyle = K.ice; ctx.globalAlpha = 0.07; ctx.fillRect(X(fl), b.y, b.x + b.w - X(fl), b.h); ctx.globalAlpha = 1;
-    ctx.strokeStyle = K.ice; ctx.lineWidth = 1.5 * p; ctx.setLineDash([6 * p, 4 * p]); ctx.beginPath(); ctx.moveTo(X(fl), b.y); ctx.lineTo(X(fl), b.y + b.h); ctx.stroke(); ctx.setLineDash([]);
-    label(ctx, `frost line ${sig(fl, 3)} AU`, X(fl) + 6 * p, b.y + 14 * p, { col: K.ice, s: 10.5 });
+    if (!S.blind) {
+      ctx.fillStyle = K.ice; ctx.globalAlpha = 0.07; ctx.fillRect(X(fl), b.y, b.x + b.w - X(fl), b.h); ctx.globalAlpha = 1;
+      ctx.strokeStyle = K.ice; ctx.lineWidth = 1.5 * p; ctx.setLineDash([6 * p, 4 * p]); ctx.beginPath(); ctx.moveTo(X(fl), b.y); ctx.lineTo(X(fl), b.y + b.h); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, `frost line ${sig(fl, 3)} AU`, X(fl) + 6 * p, b.y + 14 * p, { col: K.ice, s: 10.5 }); }
     /* enough to pull in gas */
     ctx.strokeStyle = K.gas; ctx.lineWidth = 1.5 * p; ctx.beginPath(); ctx.moveTo(b.x, Y(CORE_GAS)); ctx.lineTo(b.x + b.w, Y(CORE_GAS)); ctx.stroke();
     label(ctx, `${CORE_GAS} Earth masses: enough to pull in gas`, b.x + 8 * p, Y(CORE_GAS) - 9 * p, { col: K.gas, s: 10.5 });
@@ -1160,12 +1161,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const C = SY.C, n = cloudCounts(C);
       if (!SY.started) return VDI18N.t('A cold cloud core of gas and dust, {d} AU across, turning once every {p} million years. Its own gravity is about to win: press Play.', { d: grp(2 * STORY.r0), p: STORY.P0 });
       if (n.fall > 0.6 * C.n) return VDI18N.t('Every parcel falls toward the center. Gas falling near the spin axis reaches the middle and builds the young Sun, a protostar.');
-      if (n.fall > 0) return VDI18N.t('Gas falling from the sides keeps its spin and cannot reach the center: it swings past and meets gas from the other side of the midplane. A flat disk forms, {r} AU in radius.', { r: grp(rd) });
-      return VDI18N.t('The collapse is over: {pc} % of the parcels fell onto the young Sun and the rest turn in a disk. The disk\'s edge goes around {k} times faster than the cloud did.', { pc: Math.round(100 * n.sun / C.n), k: grp(spinUp(STORY.r0, STORY.P0)) });
+      if (n.fall > 0) return VDI18N.t('Gas falling from the sides keeps its spin and cannot reach the center: it swings past and meets gas from the other side of the midplane. A flat disk forms, {r} AU in radius.', { r: S.blind ? '?' : grp(rd) });
+      return VDI18N.t('The collapse is over: {pc} % of the parcels fell onto the young Sun and the rest turn in a disk. The disk\'s edge goes around {k} times faster than the cloud did.', { pc: Math.round(100 * n.sun / C.n), k: S.blind ? '?' : grp(spinUp(STORY.r0, STORY.P0)) });
     }
     if (c === 'impacts') return impactCaption();
     if (c === 'moon') return moonCaption();
-    if (c === 'disk') return VDI18N.t('The young Sun warms the disk: hotter near it, colder far out. Inside the frost line ({fl} AU) only rock and metal can be solid; beyond it water freezes too, and there is about four times more solid material. The line uses condensation at 10⁻⁴ bar; the disk\'s own thinner gas would put it at {fn} AU (the Frost line stage shows why).', { fl: sig(fl, 3), fn: sig(frostLineP(STORY.L, 'neb'), 3) });
+    if (c === 'disk') return VDI18N.t('The young Sun warms the disk: hotter near it, colder far out. Inside the frost line ({fl} AU) only rock and metal can be solid; beyond it water freezes too, and there is about four times more solid material. The line uses condensation at 10⁻⁴ bar; the disk\'s own thinner gas would put it at {fn} AU (the Frost line stage shows why).', { fl: S.blind ? '?' : sig(fl, 3), fn: S.blind ? '?' : sig(frostLineP(STORY.L, 'neb'), 3) });
     const s = growthSummary({ B: SY.B.filter((b) => b.a < fl) }), giants = SY.B.filter((b) => b.giant).length;
     if (SY.gt < 3e4) return VDI18N.t('Dust grains stick together into planetesimals, kilometers across. The model starts with {n} of them, spread through the disk like its solids.', { n: N_START });
     if (SY.gt < STORY.tGas * 0.8) return giants ? VDI18N.t('A core beyond the frost line reached {m} Earth masses while the gas was still there: its gravity pulls in hydrogen and helium, and it becomes a giant planet.', { m: CORE_GAS })
@@ -1180,7 +1181,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (c === 'cloud') { const n = cloudCounts(SY.C);
       if (n.fall > 0) return VDI18N.t('Teal: the gas that falls straight onto the young Sun, the parcels near the spin axis with too little spin to swing past the center. Gas with more spin misses the center and builds the disk.');
       return VDI18N.t('The collapse is over: {pc} % of the parcels fell straight onto the young Sun. In this model the rest stays in the disk; in a real disk most of that gas later spirals inward onto the Sun, which ends with 99.86 % of the solar system\'s mass.', { pc: Math.round(100 * n.sun / SY.C.n) }); }
-    if (c === 'disk') return VDI18N.t('The young Sun is a protostar, still shrinking. It shines by the heat that gravity releases as it shrinks, not yet by fusion: at today\'s size and brightness that heat would last G M² / (R L) = {kh} million years (the Kelvin–Helmholtz time). Its light warms the disk and sets the frost line at {fl} AU.', { kh: Math.round(KH_YR / 1e6), fl: sig(frostLine(STORY.L), 3) });
+    if (c === 'disk') return VDI18N.t('The young Sun is a protostar, still shrinking. It shines by the heat that gravity releases as it shrinks, not yet by fusion: at today\'s size and brightness that heat would last G M² / (R L) = {kh} million years (the Kelvin–Helmholtz time). Its light warms the disk and sets the frost line at {fl} AU.', { kh: Math.round(KH_YR / 1e6), fl: S.blind ? '?' : sig(frostLine(STORY.L), 3) });
     if (c === 'grow') return SY.gt < STORY.tGas * 0.8 ? VDI18N.t('While the planets start to grow, the young Sun is still shrinking, spinning fast, with strong flares and a wind of charged gas.')
       : VDI18N.t('By about {t} million years (the model\'s gas lifetime) the young Sun\'s light and wind have cleared the gas from the disk: no planet can gather gas after this.', { t: sig(STORY.tGas / 1e6, 2) });
     const done = IMP() && SY.it >= IMP().tEnd;
@@ -1310,7 +1311,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     st.glow.visible = c === 'cloud' && rmax > 0; st.glow.scale.setScalar(2.4 * rmax * s); st.glow.material.opacity = 0.32;
     /* the disk and the frost line */
     st.disk.visible = fade > 0.01; st.disk.scale.setScalar(40 * s); st.disk.material.opacity = fade * (c === 'grow' ? 0.12 + 0.5 * gasLeftStory() : 1);
-    st.frost.visible = fade > 0.05; st.frost.scale.setScalar(fl * s); st.frost.material.opacity = 0.9 * fade;
+    st.frost.visible = !S.blind && fade > 0.05; st.frost.scale.setScalar(fl * s); st.frost.material.opacity = 0.9 * fade;
     for (const [n, a] of PLANETS) { const r = st.today[n]; r.visible = c === 'grow' || imp; r.scale.setScalar(a * s); }
     /* the bodies */
     const show = c === 'grow'; st.bodies.visible = show || imp; let h = 0;
@@ -1458,7 +1459,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       for (const b of B) if (b.giant && !(fi && fi.id === b.id)) { const q = pr(impPos(b).map((x) => x * s)); tag(VDI18N.t(b.id === 101 ? 'Jupiter' : 'Saturn'), q[0], q[1] - 16 * p, { a: 'center', col: '#f0c27a', haloCol: halo, w: 700 }); }
       const ye = diveU() > 0.3 ? youngEarth() : null; if (ye && !(SY.fol && SY.fol.fid === ye.id)) { const q = pr(impPos(ye).map((x) => x * s)), rr = Math.max(0.0016, trueRadius(ye.m) * s); const q2 = pr(impPos(ye).map((x) => x * s).map((x, i) => i === 1 ? x - rr : x)); tag(VDI18N.t('young Earth'), q[0], Math.max(q[1], q2[1]) + 18 * p, { a: 'center', col: '#e8b48a', haloCol: halo, w: 700 }); }
     }
-    if (c !== 'cloud' && c !== 'impacts') { const fl = frostLine(STORY.L), q = pr([0, -fl * s, 0]); if (fl * s > 0.04) tag(`frost line ${sig(fl, 3)} AU`, q[0], q[1] + 13 * p, { a: 'center', col: '#8cc8ff', haloCol: halo, w: 700, s: 11 }); }
+    if (!S.blind && c !== 'cloud' && c !== 'impacts') { const fl = frostLine(STORY.L), q = pr([0, -fl * s, 0]); if (fl * s > 0.04) tag(`frost line ${sig(fl, 3)} AU`, q[0], q[1] + 13 * p, { a: 'center', col: '#8cc8ff', haloCol: halo, w: 700, s: 11 }); }
     if (c === 'grow' || c === 'impacts') {
       const az = G3.o.th - Math.PI / 2;
       for (const [n, a] of PLANETS) { if (a * s < 0.04 || a * s > 1.4) continue; const q = pr([a * s * Math.cos(az), a * s * Math.sin(az), 0]); tag(VDI18N.t('{name} today', { name: VDI18N.t(n) }), q[0], q[1] - 8 * p, { a: 'center', col: 'rgba(237,230,221,0.75)', haloCol: halo, s: 9.5, w: 400 }); }
@@ -1517,11 +1518,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   function storyReadouts(dd) {
     const c = CHAPTERS[SY.ch].k, fl = frostLine(STORY.L); let h = dd('Chapter', `${SY.ch + 1} of ${CHAPTERS.length}: ${CHAPTERS[SY.ch].title}`, 'wide') + dd('Time since the cloud began to fall', yrs(storyTime()));
-    if (c === 'cloud') { const n = cloudCounts(SY.C); h += dd('Parcels falling, in the disk, on the young Sun', `${n.fall}, ${n.disk}, ${n.sun}`, 'wide') + dd('Disk radius (prediction)', fmtAU(diskRadius(STORY.r0, STORY.P0))) + dd('View across', fmtAU(+sig(2 * SY.view, 2))); }
-    else if (c === 'disk') { const fn = frostLineP(STORY.L, 'neb');
-      h += dd('Frost line', `${sig(fl, 3)} AU`) + dd('Temperature at 1 AU', `${sig(diskT(1, STORY.L), 3)} K`) + dd('Solids at 1 AU, at 5.2 AU', `${sig(sigmaSolid(1, STORY.f, STORY.L), 2)}, ${sig(sigmaSolid(5.2, STORY.fOut, STORY.L), 2)} g/cm²`, 'wide')
-        + dd('Gas pressure in the midplane', VDI18N.t('{a} at 1 AU, {b} at the frost line', { a: fmtBar(nebulaP(1, STORY.L, STORY.f)), b: fmtBar(nebulaP(fl, STORY.L, STORY.f)) }), 'wide')
-        + dd('Frost line at the midplane\'s own pressure', VDI18N.t('{r} AU, where water freezes at {T} K', { r: sig(fn, 3), T: sig(condenseT(WATER, nebulaP(fn, STORY.L, STORY.f)), 3) }), 'wide'); }
+    if (c === 'cloud') { const n = cloudCounts(SY.C); h += dd('Parcels falling, in the disk, on the young Sun', `${n.fall}, ${n.disk}, ${n.sun}`, 'wide') + dd('Disk radius (prediction)', S.blind ? '<span class="ok">hidden</span>' : fmtAU(diskRadius(STORY.r0, STORY.P0))) + dd('View across', fmtAU(+sig(2 * SY.view, 2))); }
+    else if (c === 'disk') { const fn = frostLineP(STORY.L, 'neb'), hide = '<span class="ok">hidden</span>';
+      h += dd('Frost line', S.blind ? hide : `${sig(fl, 3)} AU`) + dd('Temperature at 1 AU', `${sig(diskT(1, STORY.L), 3)} K`) + dd('Solids at 1 AU, at 5.2 AU', `${sig(sigmaSolid(1, STORY.f, STORY.L), 2)}, ${sig(sigmaSolid(5.2, STORY.fOut, STORY.L), 2)} g/cm²`, 'wide')
+        + dd('Gas pressure in the midplane', VDI18N.t('{a} at 1 AU, {b} at the frost line', { a: fmtBar(nebulaP(1, STORY.L, STORY.f)), b: S.blind ? '?' : fmtBar(nebulaP(fl, STORY.L, STORY.f)) }), 'wide')
+        + dd('Frost line at the midplane\'s own pressure', S.blind ? hide : VDI18N.t('{r} AU, where water freezes at {T} K', { r: sig(fn, 3), T: sig(condenseT(WATER, nebulaP(fn, STORY.L, STORY.f)), 3) }), 'wide'); }
     else if (c === 'moon') { const D = MOON(); if (!D) return h; const S1 = D.summary, end = SY.mt >= D.frames[D.frames.length - 1][0];
       h += dd('Time after contact', hoursAfter(SY.mt)) + dd('Earth and Theia', `${D.setup.Mt} and ${D.setup.Mi} Earth masses`) + dd('Particles', grp(D.n));
       if (end) h += dd('Disk around Earth', `${sig(S1.disk, 2)} Moon masses`) + dd('Escaped', `${sig(S1.escaped, 2)} Moon masses`) + dd('Moon it would make', `${sig(S1.moon, 2)} Moon masses`) + dd('Angular momentum', `${sig(S1.L, 3)} times today's Earth and Moon`, 'wide');
@@ -1561,7 +1562,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const s = growthSummary(GR.D), d = (b) => (b ? `${sig(b.m, 3)} Earth masses at ${sig(b.a, 3)} AU` : '—');
       h += dd('Disk mass', `${sig(S.f, 2)} × the minimum (${sig(diskMass(S.f), 2)} solar masses of gas)`, 'wide') + dd('Gas lasts', `${sig(S.gas, 2)} million yr`) + dd('Time', yrs(GR.t))
         + dd('Bodies', `${s.n} (from ${N_START} planetesimals)`) + dd('Largest rocky body', d(s.rock), 'wide') + dd('Largest icy body', d(s.ice), 'wide')
-        + dd('Giant planets (cores that pulled in gas)', String(s.giants)) + dd('Frost line', `${sig(frostLine(S.L), 3)} AU`)
+        + dd('Giant planets (cores that pulled in gas)', String(s.giants)) + dd('Frost line', B ? hide : `${sig(frostLine(S.L), 3)} AU`)
         + dd('Isolation mass at 1 AU, 5.2 AU', B ? hide : `${sig(isoMass(1, sigmaSolid(1, S.f, S.L)), 2)}, ${sig(isoMass(5.2, sigmaSolid(5.2, S.f, S.L)), 2)} Earth masses`, 'wide');
     } else {
       const run = ML.run, i = meltAt(run, ML.t);
@@ -1624,7 +1625,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('selSpeed').addEventListener('change', (e) => { S.speed = +e.target.value; });
   $('selFollow').addEventListener('change', (e) => { S.follow = e.target.value; SY.follow = S.follow; S.preset = S.follow === 'system' ? 'story' : PRESETS['follow' + S.follow[0].toUpperCase() + S.follow.slice(1)] ? 'follow' + S.follow[0].toUpperCase() + S.follow.slice(1) : 'custom'; pickFollow(); dirty3 = true; sync(); redraw(); });
   $('selChapter').addEventListener('change', (e) => { storyChapter(+e.target.value); setRun(false); redraw(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; dirty3 = true; redraw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; dirty3 = true; redraw(); });
   function setProbe(r) { S.r = Math.max(0.1, Math.min(100, r)); custom(); sync(); redraw(); }
   can.addEventListener('keydown', (e) => { if (S.st !== 'disk' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; const f = Math.pow(10, (e.shiftKey ? 0.1 : 0.01) * (e.key === 'ArrowRight' ? 1 : -1)); setProbe(S.r * f); e.preventDefault(); });
   /* drag the probe in the flat graph */
@@ -1678,7 +1679,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       return { stage: 'collapse', r0_AU: String(S.r0), P0_Myr: S.spin ? sig(S.P0, 3) : 'none', rdisk_AU: sig(q.s, 3), Pdisk_yr: sig(q.period, 3), t_yr: String(Math.round(C.t)) };
     }
     if (S.st === 'disk') { const pr = prNow(), sol = solidsAtP(S.r, S.L, pr);
-      return { stage: 'disk', L_Lsun: sig(S.L, 2), r_AU: sig(S.r, 3), T_K: sig(diskT(S.r, S.L), 3), solids: sol.length ? sol.map((c) => c.name.toLowerCase()).join(', ') : 'none', frost_AU: sig(lineOf(WATER), 3),
+      return { stage: 'disk', L_Lsun: sig(S.L, 2), r_AU: sig(S.r, 3), T_K: sig(diskT(S.r, S.L), 3), solids: sol.length ? sol.map((c) => c.name.toLowerCase()).join(', ') : 'none', frost_AU: S.blind ? '' : sig(lineOf(WATER), 3),
         P_bar: Number(pressAt(S.r, S.L, pr).toPrecision(2)).toString(), pressure: pr === 'neb' ? 'nebula' : 'set' }; }
     if (S.st === 'planets') { const s = growthSummary(GR.D);
       return { stage: 'planets', f: sig(S.f, 2), gas_Myr: sig(S.gas, 2), t_Myr: sig(GR.t / 1e6, 3), rock_Me: s.rock ? sig(s.rock.m, 3) : '', rock_AU: s.rock ? sig(s.rock.a, 3) : '', ice_Me: s.ice ? sig(s.ice.m, 3) : '', ice_AU: s.ice ? sig(s.ice.a, 3) : '', giants: String(s.giants) }; }
@@ -1743,8 +1744,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.st === 'story') {
       const c = CHAPTERS[SY.ch].k, fl = frostLine(STORY.L);
       out.push(`The whole story, chapter ${SY.ch + 1} of ${CHAPTERS.length}: ${CHAPTERS[SY.ch].title}.`, run, mv(`Time since the cloud began to fall ${yrs(storyTime())}.`));
-      if (c === 'cloud') { const n = cloudCounts(SY.C); out.push(mv(`${n.fall} parcels falling, ${n.disk} in the disk, ${n.sun} on the young Sun.`), `The predicted disk radius is ${fmtAU(diskRadius(STORY.r0, STORY.P0))}.`); }
-      else if (c === 'disk') out.push(`Frost line ${sig(fl, 3)} AU.`, `Temperature at 1 AU ${sig(diskT(1, STORY.L), 3)} K.`);
+      if (c === 'cloud') { const n = cloudCounts(SY.C); out.push(mv(`${n.fall} parcels falling, ${n.disk} in the disk, ${n.sun} on the young Sun.`), B ? 'The predicted disk radius is hidden.' : `The predicted disk radius is ${fmtAU(diskRadius(STORY.r0, STORY.P0))}.`); }
+      else if (c === 'disk') out.push(B ? 'The frost line is hidden.' : `Frost line ${sig(fl, 3)} AU.`, `Temperature at 1 AU ${sig(diskT(1, STORY.L), 3)} K.`);
       else if (c === 'moon') { const D = MOON(); if (D) out.push(mv(`${hoursAfter(SY.mt)}.`), `Earth and Theia, ${D.setup.Mt} and ${D.setup.Mi} Earth masses.`); }
       else if (c === 'impacts') { const rocky = impBodies().filter((b) => !b.giant); out.push(mv(`${rocky.length} rocky bodies.`)); }
       else { const inner = SY.B.filter((b) => b.a < fl); out.push(mv(`${inner.length} bodies inside the frost line.`), mv(`${SY.B.filter((b) => b.giant).length} giant planets.`), SY.gt < STORY.tGas ? 'The gas is still there.' : 'The gas is gone.'); }

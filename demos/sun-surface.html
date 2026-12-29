@@ -612,7 +612,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   on('sYear', (e) => { S.year = Math.round(+e.value * 12) / 12; });   /* whole months, so the Date readout and the month's numbers agree */
   on('sV', (e) => { S.v = +e.value; stormReset(); });
   $('play').addEventListener('click', () => setRun(!S.run)); $('reset').addEventListener('click', resetRun);
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); }); $('labStill').addEventListener('change', redraw);
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; redraw(); }); $('labStill').addEventListener('change', redraw);
   /* drag in the record to move the date */
   let drag = false;
   const yearAt = (e) => { const r = can.getBoundingClientRect(), x = e.clientX - r.left, c = S.cyc; if (!c) return null; return Math.max(1874.3, Math.min(2026.6, c.t0 + (x - c.left) / (c.right - c.left) * (c.t1 - c.t0))); };
@@ -662,10 +662,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.__ss = { S, fluxRatio, wienPeak, zeeman, period, synodic, turns, omega, spotMag, sunMag, cmeTime, lightTime, MINS, cycleNumber, snAt, PRESETS, applyPreset };
   if (window.VD && VD.panel) VD.panel({ play: '#play', reset: '#reset', clock: '#clock' });
   if (window.VD && VD.describe) VD.describe(can, () => {
-    if (S.mode === 'surface') return [`A patch of the Sun's surface ${group(PATCH, 0)} km across with boiling granules${S.B >= 1000 ? ` and a sunspot at ${group(S.Ts, 0)} K, giving ${fx(fluxRatio(S.Ts), 2)} of the surface's light per square meter` : ''}.`, S.alone ? 'The spot is shown alone against a black sky, and it glows orange.' : ''];
+    if (S.mode === 'surface') return [`A patch of the Sun's surface ${group(PATCH, 0)} km across with boiling granules${S.B >= 1000 ? ` and a sunspot at ${group(S.Ts, 0)} K${S.blind ? '' : `, giving ${fx(fluxRatio(S.Ts), 2)} of the surface's light per square meter`}` : ''}.`, S.alone ? 'The spot is shown alone against a black sky, and it glows orange.' : ''];
     if (S.mode === 'rotation') return [`The Sun after ${fx(S.rotT, 1)} days. ${S.solid ? 'Every latitude turns together.' : `The equator has made ${fx(turns(0, S.rotT), 2)} turns and the gas at ${S.lat}° ${fx(turns(S.lat, S.rotT), 2)}.`}`];
     if (S.mode === 'cycle') return [`The butterfly diagram from 1874 to 2013 and the sunspot number since 1749. The cursor is at ${monthName(S.year)}, cycle ${cycleNumber(S.year) || 'unknown'}.`];
-    return [S.flare < 0 ? 'A magnetic loop over a spot pair twists as the Sun turns.' : `The loop snapped ${fx(S.storm / 3600, 1)} hours ago. Light took 8.3 minutes; the CME at ${group(S.v, 0)} km/s takes ${fx(cmeTime(S.v) / 3600, 1)} hours.`];
+    return [S.flare < 0 ? 'A magnetic loop over a spot pair twists as the Sun turns.' : `The loop snapped ${fx(S.storm / 3600, 1)} hours ago. Light took 8.3 minutes; the CME ${S.blind ? `travels at ${group(S.v, 0)} km/s.` : `at ${group(S.v, 0)} km/s takes ${fx(cmeTime(S.v) / 3600, 1)} hours.`}`];
   });
   tokens(); new ResizeObserver(resize).observe($('scene')); new ResizeObserver(resize).observe($('plotbox')); applyPreset('spot'); resize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(retheme);

@@ -378,7 +378,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   ctl('rolls', 'rolls', 1); ctl('p6', 'p6', 1); ctl('nInt', 'nInt', 1); ctl('rate', 'rate', 1); ctl('dead', 'dead', 1); ctl('nDC', 'nDC', 1); ctl('nT', 'nT', 1); ctl('sigT', 'sigT', 1); ctl('tail', 'tail', 0);
   $('alpha').addEventListener('change', () => { S.alpha = +$('alpha').value; need = true; needHtml = true; });
   $('newData').addEventListener('click', () => { S.seed++; setRun(false); syncControls(); build(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; need = true; needHtml = true; });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').hidden = S.blind; need = true; needHtml = true; });
   function setRun(on) { S.run = on; $('play').textContent = on ? VDI18N.t('Pause') : VDI18N.t('Play'); $('play').classList.toggle('attn', !on); if (!on) S.ghost = null; }
   $('play').addEventListener('click', () => { setRun(!S.run); S.acc = Math.max(S.acc, 0.999); });
   $('reset').addEventListener('click', () => { setRun(false); resetSims(); });
@@ -629,14 +629,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.vdDataNote = () => { const c = PRESETS[S.preset] && PRESETS[S.preset].cite; return c ? citeText(c) : ''; };
   window.vdReadingRow = () => {
     const d = S.d, R = S.R, sim = S.nsim ? +simPNow().toFixed(4) : '';
-    if (d.kind === 'var') return { setup: S.preset, n: d.n, s: +d.s.toFixed(4), sigma0: d.sigma0, chi2: +R.chi2.toFixed(4), df: R.df, p: +R.p.toPrecision(4), sim_p: sim, sims: S.nsim };
-    return cellRows().map((r) => ({ setup: S.preset, cell: r.cell, O: r.O, E: +r.E.toFixed(3), contrib: +r.k.toFixed(4), chi2: +R.chi2.toFixed(4), df: R.df, p: +R.p.toPrecision(4), sim_p: sim, sims: S.nsim }));
+    const B = S.blind, x2 = B ? '' : +R.chi2.toFixed(4), pv = B ? '' : +R.p.toPrecision(4);
+    if (d.kind === 'var') return { setup: S.preset, n: d.n, s: +d.s.toFixed(4), sigma0: d.sigma0, chi2: x2, df: R.df, p: pv, sim_p: B ? '' : sim, sims: S.nsim };
+    return cellRows().map((r) => ({ setup: S.preset, cell: r.cell, O: r.O, E: +r.E.toFixed(3), contrib: B ? '' : +r.k.toFixed(4), chi2: x2, df: R.df, p: pv, sim_p: B ? '' : sim, sims: S.nsim }));
   };
   window.vdShowCols = [['cell', VDI18N.t('Cell')], ['O', 'O'], ['E', 'E'], ['contrib', '(O − E)²/E']];
   if (window.VD && VD.describe) VD.describe(cells, () => {
-    const R = S.R, out = [`Chi square ${f4(R.chi2)} with ${R.df} degrees of freedom; p ${fp(R.p)}.`];
+    const R = S.R, out = [S.blind ? `Chi square and p: hidden (Blind); ${R.df} degrees of freedom.` : `Chi square ${f4(R.chi2)} with ${R.df} degrees of freedom; p ${fp(R.p)}.`];
     if (S.d.kind !== 'var') out.push('Observed and expected: ' + cellRows().map((r) => `${r.cell} ${r.O} against ${f3(r.E)}`).join('; ') + '.');
-    if (S.nsim) out.push({ t: `${S.nsim} simulated data sets; simulated p ${f4(simPNow())}.`, live: !S.run });
+    if (S.nsim) out.push({ t: `${S.nsim} simulated data sets` + (S.blind ? '.' : `; simulated p ${f4(simPNow())}.`), live: !S.run });
     return out;
   });
   tokens();

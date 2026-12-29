@@ -612,11 +612,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.view === 'tr') {
       const r = trNow(), tr = S.tr; window.vdShowCols = [['Ns', 'N_S'], ['Vs_V', 'V_S (V)'], ['Is_A', 'I_S (A)']];
       return { view: 'transformer', model: tr.model, k: tr.model === 'real' ? tr.k : '', core: tr.core, f_Hz: tr.f, Np: tr.Np, Ns: tr.Ns, Vp_V: g6(cabs(r.Vp)), Vs_V: g6(cabs(r.Vs)),
-        Ip_A: g6(cabs(r.Ip)), Is_A: g6(cabs(r.Is)), R_ohm: isFinite(tr.RL) ? tr.RL : 'open', Pin_W: g6(r.Pin), Pout_W: g6(r.Pout), P_loss_W: '', B_peak_T: g6(r.Bpk) };
+        Ip_A: g6(cabs(r.Ip)), Is_A: g6(cabs(r.Is)), R_ohm: isFinite(tr.RL) ? tr.RL : 'open', Pin_W: S.blind ? '' : g6(r.Pin), Pout_W: S.blind ? '' : g6(r.Pout), P_loss_W: '', B_peak_T: g6(r.Bpk) };
     }
     const L = lnNow(), ln = S.ln; window.vdShowCols = [['Vs_V', 'V (V)'], ['Is_A', 'I (A)'], ['P_loss_W', 'loss (W)']];
     return { view: 'power line', model: 'ideal', k: '', core: '', f_Hz: '', Np: '', Ns: '', Vp_V: V_GEN, Vs_V: ln.VT, Ip_A: g6(L.Igen), Is_A: g6(L.I), R_ohm: ln.R,
-      Pin_W: ln.P, Pout_W: L.ok ? g6(L.delivered) : 'not possible', P_loss_W: L.ok ? g6(L.loss) : 'not possible', B_peak_T: '', V_house_V: L.ok ? g6(L.Vhouse) : '' };
+      Pin_W: ln.P, Pout_W: S.blind ? '' : L.ok ? g6(L.delivered) : 'not possible', P_loss_W: S.blind ? '' : L.ok ? g6(L.loss) : 'not possible', B_peak_T: '', V_house_V: S.blind || !L.ok ? '' : g6(L.Vhouse) };
   };
 
   // ---------- about ----------

@@ -871,7 +871,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('chkAhead').addEventListener('change', (e) => { L.ahead = e.target.checked; dirty3 = true; redraw(); });
   $('chkReal').addEventListener('change', (e) => { L.real = e.target.checked; dirty3 = true; redraw(); });
   $('chkLines').addEventListener('change', (e) => { L.lines = e.target.checked; dirty3 = true; redraw(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; readouts(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; readouts(); });
   top.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stepDays(e.shiftKey ? 10 : 1); e.preventDefault(); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stepDays(e.shiftKey ? -10 : -1); e.preventDefault(); } else if (e.key === ' ') { $('play').click(); e.preventDefault(); } });
   /* the sky strip: drag to look along it, wheel or + and − to zoom */
   let drag = null;
@@ -1001,7 +1001,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return { date: iso(S.jd), days: (S.jd - first).toFixed(1), planet: EL[k].name, model: MODEL_NAME[S.model], lambda_deg: q.lam.toFixed(2), beta_deg: q.beta.toFixed(2),
       motion: Math.abs(rt) < 0.004 ? 'stationary' : rt > 0 ? 'east (direct)' : 'west (retrograde)', rate_deg_day: (Math.abs(rt) < 0.0005 ? 0 : rt).toFixed(3), elong_deg: (q.elong <= -179.95 ? 180 : q.elong).toFixed(1), /* opposition reads +180.0, not −180.0 */
       dist_AU: q.d != null ? q.d.toFixed(3) : '', lit_pct: (q.lit * 100).toFixed(1), size_arcsec: q.size != null ? q.size.toFixed(1) : '', size_rel: q.rel.toFixed(2),
-      phase: phaseName(q.lit, q.alpha), event: ev, constellation: constellationAt(q.lam, q.beta), off_real_deg: S.model !== 'kepler' ? real.toFixed(2) : '', jd: S.jd.toFixed(4) };
+      phase: phaseName(q.lit, q.alpha), event: ev, constellation: constellationAt(q.lam, q.beta), off_real_deg: !S.blind && S.model !== 'kepler' ? real.toFixed(2) : '', jd: S.jd.toFixed(4) };
   };
 
   /* ---------- loop, sizes, theme ---------- */

@@ -810,7 +810,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   for (const b of document.querySelectorAll('#shadeSeg button')) b.addEventListener('click', () => { S.shade = b.dataset.shade; syncInputs(); need = true; });
   for (const id of ['showArrows', 'showTracers', 'showPot']) $(id).addEventListener('change', () => { need = true; });
   for (const id of ['showPaddle', 'showBox']) $(id).addEventListener('change', () => { readouts(); need = true; });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; formulas(); readouts(); verdict(); need = true; });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; formulas(); readouts(); verdict(); need = true; });
   function zoom(f) { S.s = Math.min(50, Math.max(1e-5, S.s * f)); need = true; afterView(); }
   let viewTimer = 0;
   function afterView() { clearTimeout(viewTimer); viewTimer = setTimeout(readouts, 120); }
@@ -919,7 +919,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (pa.closed) { o.center_x = shape === 'free' ? '' : r4(S.C[0]); o.center_y = shape === 'free' ? '' : r4(S.C[1]); o.radius = shape === 'free' ? '' : r4(S.R); }
       else { o.A_x = r4(S.A[0]); o.A_y = r4(S.A[1]); o.B_x = r4(S.B[0]); o.B_y = r4(S.B[1]); }
       o.W = r4(pr[pr.length - 1]);
-      if (pa.closed && G) { o.circulation = r4(G.circ); o.curl_sum = r4(G.orient * G.curlSum); o.flux = r4(G.flux); o.div_sum = r4(G.divSum); }
+      if (pa.closed && G) { o.circulation = r4(G.circ); o.curl_sum = r4(G.orient * G.curlSum); o.flux = r4(G.flux); o.div_sum = S.blind ? '' : r4(G.divSum); }
       return o;
     };
     const out = [row(path, S.shape, pre)]; if (path2) out.push(row(path2, S.shape2, pre2));

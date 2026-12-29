@@ -144,7 +144,7 @@ fresh=0;say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksh
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
       <section>
         <details class="fold"><summary>Lab</summary><div class="foldbody">
-        <label class="check"><input type="checkbox" id="labBlind"><span>Blind: hide the answers (period, field, density, pulse width, age)</span></label>
+        <label class="check"><input type="checkbox" id="labBlind"><span>Blind: hide the answers (period, field, density, pulse width, age). In the collapse only the final star is hidden; the values partway show the pattern</span></label>
         <details class="more"><summary>The model and its formulas</summary>
           <p class="formula">density ρ = M / (4/3 π R³)</p>
           <p class="formula">spin kept (I = k M R², same shape): P = P₀ (R/R₀)²</p>

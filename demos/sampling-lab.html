@@ -496,10 +496,12 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c.strokeStyle = T.line; c.beginPath(); c.moveTo(x, y + h + 0.5); c.lineTo(x + w, y + h + 0.5); c.stroke();
     c.fillStyle = T.muted; c.font = `${Math.round(11 * f)}px ${T.mono}`; c.textBaseline = 'top';
     c.textAlign = 'left'; c.fillText(val(lo, -1), x, y + h + 3); c.textAlign = 'right'; c.fillText(val(lo + nb * step, -1) + unit(), x + w, y + h + 3);
-    const mx = X(P.mu); c.strokeStyle = T.truth; c.lineWidth = 2; c.beginPath(); c.moveTo(mx, y); c.lineTo(mx, y + h); c.stroke();
-    c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(P.mu - P.sigma), y + 10 * f); c.lineTo(X(P.mu + P.sigma), y + 10 * f); c.stroke();
+    if (!S.blind) {
+      const mx = X(P.mu); c.strokeStyle = T.truth; c.lineWidth = 2; c.beginPath(); c.moveTo(mx, y); c.lineTo(mx, y + h); c.stroke();
+      c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(P.mu - P.sigma), y + 10 * f); c.lineTo(X(P.mu + P.sigma), y + 10 * f); c.stroke();
+    }
     c.fillStyle = T.truth; c.textAlign = 'right'; c.textBaseline = 'top'; c.font = `700 ${Math.round(11 * f)}px ${T.mono}`;
-    c.fillText(`μ = ${val(P.mu)}`, x + w, y + 4 * f); c.fillText(`σ = ${val(P.sigma)}`, x + w, y + 20 * f);
+    c.fillText(S.blind ? 'μ = ?' : `μ = ${val(P.mu)}`, x + w, y + 4 * f); c.fillText(`σ = ${val(P.sigma)}`, x + w, y + 20 * f);
   }
 
   /* ---------- the lower graph ---------- */
@@ -634,7 +636,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     } else {
       const st = cltStats(), sum = S.stat === 'sum';
       h += dd(t('Sample size n'), String(S.n)) + dd(t('Samples drawn'), fmtN(st.count, 0));
-      h += dd(t('Population μ'), val(P.mu) + unit()) + dd(t('Population σ'), val(P.sigma) + unit());
+      h += dd(t('Population μ'), hide ? '?' : val(P.mu) + unit()) + dd(t('Population σ'), val(P.sigma) + unit());
       h += dd(t(sum ? 'This sample\'s sum' : 'This sample\'s mean x̄'), S.cltLast ? val(sum ? S.cltLast.sum : S.cltLast.mean, 1) + unit() : '—');
       h += dd(t(sum ? 'Mean of the sums' : 'Mean of the x̄\'s'), st.count ? val(st.mean, 1) + unit() : '—');
       h += dd(t(sum ? 'Spread, s of the sums' : 'Spread, s of the x̄\'s'), st.count > 1 ? val(st.sd, 1) + unit() : '—');
@@ -770,7 +772,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const r4 = (v) => (isFinite(v) ? Number(v.toFixed(dv() + 1)) : '');
     if (S.view === 'methods') {
       const rows = [];
-      for (const m of METHODS) { const sm = summary(S.est[m], P.mu); if (sm.n) rows.push({ view: 'methods', population: S.pop, method: METHNAME[m], samples: sm.n, mean_xbar: r4(sm.mean), mu: r4(P.mu), bias: r4(sm.bias), sd_xbar: sm.n > 1 ? r4(sm.sd) : '' }); }
+      for (const m of METHODS) { const sm = summary(S.est[m], P.mu); if (sm.n) rows.push({ view: 'methods', population: S.pop, method: METHNAME[m], samples: sm.n, mean_xbar: r4(sm.mean), mu: S.blind ? '' : r4(P.mu), bias: S.blind ? '' : r4(sm.bias), sd_xbar: sm.n > 1 ? r4(sm.sd) : '' }); }
       return rows.length ? rows : VDI18N.t('Draw some samples first: Play, or Draw 100.');
     }
     if (S.view === 'experiment') {
@@ -785,7 +787,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const st = cltStats(); if (st.count < 2) return VDI18N.t('Draw some samples first: Play, Draw 1,000 or Draw 10,000.');
     const sum = S.stat === 'sum';
     return { view: 'clt', population: S.pop, stat: sum ? 'sum' : 'mean', n: S.n, inv_sqrt_n: Number((1 / Math.sqrt(S.n)).toFixed(4)), sqrt_n: Number(Math.sqrt(S.n).toFixed(4)), samples: st.count,
-      mean: r4(st.mean), sd: r4(st.sd), se_theory: r4(st.se), skew: Number(st.skew.toFixed(3)), within1: Number((100 * st.w1).toFixed(1)), within2: Number((100 * st.w2).toFixed(1)) };
+      mean: r4(st.mean), sd: r4(st.sd), se_theory: S.blind ? '' : r4(st.se), skew: Number(st.skew.toFixed(3)), within1: S.blind ? '' : Number((100 * st.w1).toFixed(1)), within2: S.blind ? '' : Number((100 * st.w2).toFixed(1)) };
   };
   window.vdVersion = 'sampling-lab@2026-11-19';
   if (window.VD && VD.describe) VD.describe(can, () => {

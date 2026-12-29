@@ -1920,7 +1920,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     /* hits within w/2 of each cursor: a window of 1/200 of the screen range */
     const near = (c) => { let n = 0; for (let i = 0; i < nHits; i++) if (Math.abs(hitY[i] - c) <= w / 2) n++; return String(n); };
     const um = (v) => String(Number((v * 1e6).toPrecision(6)));
-    return { particle: { photon: 'photons', electron: 'electrons', c60: 'C60' }[S.kind], lam_nm: String(Number((p.lam * 1e9).toPrecision(6))),
+    return { particle: { photon: 'photons', electron: 'electrons', c60: 'C60' }[S.kind], lam_nm: S.blind && S.kind !== 'photon' ? '' : String(Number((p.lam * 1e9).toPrecision(6))),
       a_mm: mm(S.a), d_mm: mm(S.d), L_m: String(S.L), slits: S.open[0] && S.open[1] ? 'both' : S.open[0] ? '1 only' : S.open[1] ? '2 only' : 'none',
       detector: S.det ? Math.round(S.eta * 100) + '%' : 'off', hits: String(nHits), A_mm: mm(S.cA), B_mm: mm(S.cB), BA_mm: mm(S.cB - S.cA),
       V_kV: S.kind === 'electron' ? String(Number((Math.pow(10, S.src) / 1000).toPrecision(4))) : '', v_m_s: S.kind === 'c60' ? String(Math.round(S.src)) : '',

@@ -850,7 +850,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       out.push(`A beam of ${sig(S.e, 4)} MeV protons enters ${lcName(Mm.name)}, and the graph shows the dose against depth as a percent of the peak.`);
       out.push(S.blind ? 'The range, peak depth and falloff are hidden.' : `The dose peaks at a depth of ${lenTxt(q.peak)}, and falls to 80 percent at ${lenTxt(q.R80)}.`);
       if (!S.blind) out.push(`The peak is ${f(q.pe, 2)} times the entrance dose.`);
-      out.push(S.blind ? 'The dose at the detector is hidden.' : `At the detector, ${lenTxt(S.z)} deep, the dose is ${f(detDose(S.D), 1)} percent of the peak.`);
+      out.push(`At the detector, ${lenTxt(S.z)} deep, the dose is ${f(detDose(S.D), 1)} percent of the peak.`);
     } else {
       const q = sobpFacts(), cmp = S.view === 'compare';
       out.push(`A spread out peak of ${S.L.length} proton energy layers in ${lcName(Mm.name)}, with the target from ${lenTxt(S.zp)} to ${lenTxt(S.zd)} deep.`);
@@ -861,7 +861,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         const pb = meanOver(S.P.z, S.P.n, 0, S.zp);
         out.push(`The mean dose in front of the target is ${f(100 * q.before, 1)} percent for protons and ${f(100 * pb, 1)} percent for photons.`);
       }
-      out.push(S.blind ? 'The dose at the detector is hidden.' : cmp ? `At the detector, ${lenTxt(S.z)} deep, protons give ${f(detDose(S.D), 1)} percent and photons ${f(detDose(S.P), 1)} percent.` : `At the detector, ${lenTxt(S.z)} deep, the dose is ${f(detDose(S.D), 1)} percent of the target's mean.`);
+      out.push(cmp ? `At the detector, ${lenTxt(S.z)} deep, protons give ${f(detDose(S.D), 1)} percent and photons ${f(detDose(S.P), 1)} percent.` : `At the detector, ${lenTxt(S.z)} deep, the dose is ${f(detDose(S.D), 1)} percent of the target's mean.`);
     }
     out.push(S.run ? 'The beam is on.' : 'The beam is off.');
     return out;

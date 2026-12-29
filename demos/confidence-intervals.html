@@ -488,7 +488,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('nDown').addEventListener('click', () => { setRun(false); setN(S.n - 1); custom(); refresh(); });
   for (const b of document.querySelectorAll('#tabSeg button')) b.addEventListener('click', () => { S.tab = b.dataset.t; refresh(); });
   $('seedIn').addEventListener('change', () => { setRun(false); S.seed = Math.max(1, Math.min(9999, Math.round(+$('seedIn').value) || 1)); restart(); refresh(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; refresh(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; refresh(); });
   $('draw1').addEventListener('click', () => { setRun(false); S.reveal = 0; S.revealT = 0; draw(1); });
   $('draw100').addEventListener('click', () => { setRun(false); S.reveal = 1; draw(100); });
   $('draw1000').addEventListener('click', () => { setRun(false); S.reveal = 1; draw(1000); });
@@ -537,8 +537,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!S.samples.length) return VDI18N.t('Draw some intervals first: Play, or Draw 100.');
     const rows = [], one = (kind) => {
       const cv = coverage(Pp, S.samples, kind, cl());
-      rows.push({ population: S.pop, interval: KINDNAME[kind], kind, cl: S.cl, n: S.n, inv_sqrt_n: Number((1 / Math.sqrt(S.n)).toFixed(4)), intervals: cv.count, captured: cv.hit,
-        captured_pct: Number((100 * cv.rate).toFixed(1)), mean_width: Number(cv.meanWidth.toFixed(Pp.dec + 1)), truth: Number(Pp.truth.toFixed(Pp.dec + 1)) });
+      rows.push({ population: S.pop, interval: KINDNAME[kind], kind, cl: S.cl, n: S.n, inv_sqrt_n: Number((1 / Math.sqrt(S.n)).toFixed(4)), intervals: cv.count, captured: S.blind ? '' : cv.hit,
+        captured_pct: S.blind ? '' : Number((100 * cv.rate).toFixed(1)), mean_width: Number(cv.meanWidth.toFixed(Pp.dec + 1)), truth: S.blind ? '' : Number(Pp.truth.toFixed(Pp.dec + 1)) });
     };
     one(S.kind); if (S.compare && S.kind === 't' && !isProp()) one('zs');
     return rows.length > 1 ? rows : rows[0];

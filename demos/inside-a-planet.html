@@ -794,7 +794,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.fillStyle = 'rgba(255,140,90,0.9)'; for (const o of ions) ctx.fillRect(X(o.x) - 1.3 * p, Y(o.y) - 1.3 * p, 2.6 * p, 2.6 * p);
     if (m.r0 <= 1 && info.air) label(ctx, 'ions swept away from the upper air', X(1.2), Y(-1.15), { col: '#ffb08a', haloCol: '#070a12', size: 11 });
     label(ctx, `${PLANETS[S.mp].name}: cut through its poles, the solar wind from the left`, G.A.x0 + 14 * p, 20 * p, { w: 700, size: 13, col: '#f4f0ea', haloCol: '#070a12' });
-    label(ctx, m.r0 > 1 ? `nose of the magnetopause: ${f(m.r0, 2)} planet radii (to scale)` : m.B0 > 0 ? 'the field is too weak: the wind reaches the surface' : 'no global field: nothing holds the wind off', G.A.x0 + 14 * p, 38 * p, { size: 11, col: '#cfc6ba', haloCol: '#070a12', w: 400 });
+    label(ctx, m.r0 > 1 ? `nose of the magnetopause: ${S.blind ? '?' : f(m.r0, 2)} planet radii (to scale)` : m.B0 > 0 ? 'the field is too weak: the wind reaches the surface' : 'no global field: nothing holds the wind off', G.A.x0 + 14 * p, 38 * p, { size: 11, col: '#cfc6ba', haloCol: '#070a12', w: 400 });
   }
 
   /* ---------- the graph under the picture ---------- */
@@ -843,11 +843,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const m = mag(), lp0 = -1, lp1 = 2.3, rmax = Math.max(4, standoff(m.B0, 1e-10) * 1.1, m.r0 * 1.15);
       const ax = axes(x0, y0, x1, y1, [lp0, lp1], [0, rmax], 'solar wind pressure at the planet (nPa, ten times per step)', 'nose (planet radii)', [-1, 0, 1, 2], ticks(0, rmax, 4));
       c.save(); c.setLineDash([4 * p, 4 * p]); c.strokeStyle = K.muted; c.beginPath(); c.moveTo(ax.X(lp0), ax.Y(1)); c.lineTo(ax.X(lp1), ax.Y(1)); c.stroke(); c.restore();
-      if (m.B0 > 0) { c.strokeStyle = K.model; c.lineWidth = 2.2 * p; c.beginPath(); for (let k = 0; k <= 100; k++) { const lp = lp0 + ((lp1 - lp0) * k) / 100, r = standoff(m.B0, 10 ** lp * 1e-9); k ? c.lineTo(ax.X(lp), ax.Y(r)) : c.moveTo(ax.X(lp), ax.Y(r)); } c.stroke(); }
+      if (!S.blind && m.B0 > 0) { c.strokeStyle = K.model; c.lineWidth = 2.2 * p; c.beginPath(); for (let k = 0; k <= 100; k++) { const lp = lp0 + ((lp1 - lp0) * k) / 100, r = standoff(m.B0, 10 ** lp * 1e-9); k ? c.lineTo(ax.X(lp), ax.Y(r)) : c.moveTo(ax.X(lp), ax.Y(r)); } c.stroke(); }
       c.fillStyle = K.canvas; c.fillRect(x0 - 2, y1 + 3 * p, x1 - x0 + 4, 14 * p); c.font = `${10.5 * p}px ${K.mono}`; c.fillStyle = K.muted; c.textAlign = 'center'; c.textBaseline = 'top';
       for (const v of [-1, 0, 1, 2]) c.fillText(['0.1', '1', '10', '100'][v + 1], ax.X(v), y1 + 4 * p);
-      const lpn = Math.log10(m.P * 1e9); if (lpn > lp0 && lpn < lp1) { c.fillStyle = K.meas; c.beginPath(); c.arc(ax.X(lpn), ax.Y(Math.max(m.r0, 0)), 5 * p, 0, 7); c.fill(); }
-      legendAt([[K.model, 'nose of the magnetopause', false], [K.muted, 'the surface (1 radius)', true]], x1 + 12 * p, y0 + 6 * p);
+      const lpn = Math.log10(m.P * 1e9); if (!S.blind && lpn > lp0 && lpn < lp1) { c.fillStyle = K.meas; c.beginPath(); c.arc(ax.X(lpn), ax.Y(Math.max(m.r0, 0)), 5 * p, 0, 7); c.fill(); }
+      legendAt(S.blind ? [[K.muted, 'the surface (1 radius)', true]] : [[K.model, 'nose of the magnetopause', false], [K.muted, 'the surface (1 radius)', true]], x1 + 12 * p, y0 + 6 * p);
     }
   }
   function legendTop(items) {
@@ -998,7 +998,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('sWn').addEventListener('input', (e) => { S.wn = +(10 ** +e.target.value).toPrecision(2); mchg(); });
   $('sWv').addEventListener('input', (e) => { S.wv = +e.target.value; mchg(); });
   $('chkLines').addEventListener('change', (e) => { S.lines = e.target.checked; redraw(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; redraw(); });
   /* click a readout on the card to type an exact value (the sliders shown as powers of ten are left to the slider) */
   for (const id of ['sCore', 'sRhoC', 'sRhoM', 'sHeat', 'sTc', 'sRc', 'sTo', 'sRo', 'sRm']) {
     const inp = $(id), out = document.querySelector(`output[for="${id}"]`), lab = document.querySelector(`label[for="${id}"]`);
@@ -1184,11 +1184,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.vdVersion = 'inside-a-planet@2026-10-25';
   window.vdReadingRow = () => {
     if (S.mode === 'layers') {
-      const P = PLANETS[S.lp], t = twoLayer(P.R, S.rc, S.rhoC, S.rhoM);
+      const P = PLANETS[S.lp], t = twoLayer(P.R, S.rc, S.rhoC, S.rhoM), B = S.blind;   /* Blind: the values to compare with are stored blank */
       return { part: 'layers', planet: P.name, core_km: S.rc, core_volume_pct: +(100 * t.q3).toFixed(2), rho_core: S.rhoC, rho_mantle: S.rhoM, rho_mean_model: Math.round(t.rho), k_model: +t.k.toFixed(4),
-        rho_mean_measured: P.rho, k_measured: P.k, core_mass_pct: +(100 * t.coreMass).toFixed(1) };
+        rho_mean_measured: B ? '' : P.rho, k_measured: B ? '' : P.k, core_mass_pct: +(100 * t.coreMass).toFixed(1) };
     }
-    if (S.mode === 'magnet') { const m = mag(); return { part: 'magnet', planet: PLANETS[S.mp].name, wind_n_cm3: S.wn, wind_v_kms: S.wv, pressure_nPa: +(m.P * 1e9).toFixed(3), B0_uT: +(m.B0 * 1e6).toFixed(4), nose_radii: m.r0 > 1 ? +m.r0.toFixed(2) : 0, aurora_lat_deg: m.r0 > 1 ? +auroraLat(m.r0).toFixed(1) : '' }; }
+    if (S.mode === 'magnet') { const m = mag(); return { part: 'magnet', planet: PLANETS[S.mp].name, wind_n_cm3: S.wn, wind_v_kms: S.wv, pressure_nPa: +(m.P * 1e9).toFixed(3), B0_uT: +(m.B0 * 1e6).toFixed(4), nose_radii: S.blind ? '' : m.r0 > 1 ? +m.r0.toFixed(2) : 0, aurora_lat_deg: !S.blind && m.r0 > 1 ? +auroraLat(m.r0).toFixed(1) : '' }; }
     if (S.mode === 'convect') {
       if (!B || B.t <= 0) return 'Start the mantle first: record a reading once it has been running for a while.';
       const pb = document.querySelector(`#presets [data-p="${S.preset}"]`);
@@ -1196,8 +1196,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         mantle_T_pct: Math.round(100 * M.Tmean), plumes: plumeN, lid: M.mobility > 0.6 ? 'moves' : M.mobility > 0.15 ? 'creeps' : 'still', mobility: +M.mobility.toFixed(2), log_Ra: S.ra, H: S.heat };
     }
     const cb = floatBlock(S.tc, S.rcr, S.rm), ob = floatBlock(S.to, S.ro, S.rm);
-    return [{ part: 'crust', block: 'Continent', thickness_km: S.tc, density: S.rcr, mantle_density: S.rm, above_km: +cb.above.toFixed(2), root_km: +cb.below.toFixed(2) },
-      { part: 'crust', block: 'Ocean floor', thickness_km: S.to, density: S.ro, mantle_density: S.rm, above_km: +ob.above.toFixed(2), root_km: +ob.below.toFixed(2) }];
+    return [{ part: 'crust', block: 'Continent', thickness_km: S.tc, density: S.rcr, mantle_density: S.rm, above_km: S.blind ? '' : +cb.above.toFixed(2), root_km: +cb.below.toFixed(2) },
+      { part: 'crust', block: 'Ocean floor', thickness_km: S.to, density: S.ro, mantle_density: S.rm, above_km: S.blind ? '' : +ob.above.toFixed(2), root_km: +ob.below.toFixed(2) }];
   };
 
   tokens(); newBox();
@@ -1256,7 +1256,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     });
     VD.describe($('plot'), () => {
       if (S.mode === 'crust') return [];
-      if (S.mode === 'magnet') { const m = mag(); return ['Graph of the nose of the magnetopause in planet radii against the solar wind pressure, 0.1 to 200 nPa on a scale of powers of ten.', m.B0 > 0 ? `A dot marks now: ${f(m.P * 1e9, 2)} nPa, ${m.r0 > 1 ? f(m.r0, 2) + ' radii' : 'at the surface'}.` : 'No field: no curve.']; }
+      if (S.mode === 'magnet') { const m = mag(); return ['Graph of the nose of the magnetopause in planet radii against the solar wind pressure, 0.1 to 200 nPa on a scale of powers of ten.', S.blind ? 'The nose distance is hidden.' : m.B0 > 0 ? `A dot marks now: ${f(m.P * 1e9, 2)} nPa, ${m.r0 > 1 ? f(m.r0, 2) + ' radii' : 'at the surface'}.` : 'No field: no curve.']; }
       if (S.mode === 'layers') {
         const P = PLANETS[S.lp], t = twoLayer(P.R, S.rc, S.rhoC, S.rhoM), out = [];
         out.push('Graph of density in kg/m³ against distance from the center in km, from 0 to ' + `${fs(P.R)} km.`);

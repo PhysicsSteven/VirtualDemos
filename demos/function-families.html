@@ -707,6 +707,7 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .g { color: var(--fg-g); }
     $('fbar').hidden = S.mode === 'circle';
     const P = phasor(S.A, S.w, S.ph, S.t);
     $('thSlide').value = P.th; $('thOut').textContent = S.blind ? '?' : f4(P.th) + ' rad';
+    if (S.blind) $('thSlide').setAttribute('aria-valuetext', 'hidden (Blind)'); else $('thSlide').removeAttribute('aria-valuetext');
     for (const [k, s, n] of [['A', 'sA', 'nA'], ['w', 'sW', 'nW'], ['ph', 'sPh', 'nPh'], ['a', 'sa', 'na'], ['b', 'sb', 'nb'], ['c', 'sc', 'nc'], ['d', 'sd', 'nd']]) {
       $(s).value = S[k]; if (document.activeElement !== $(n)) { $(n).value = f4(S[k]).replace('−', '-'); $(n).classList.remove('bad'); }
     }
@@ -791,7 +792,7 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .g { color: var(--fg-g); }
     $(n).addEventListener('change', () => syncControls());
     $(n).addEventListener('focus', () => { if ('abcd'.includes(k)) { S.act = k; syncControls(); } });
   }
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; refresh(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; refresh(); });
   function setRun(on) { S.run = on; $('play').textContent = on ? VDI18N.t('Pause') : VDI18N.t('Play'); $('play').classList.toggle('attn', !on); }
   $('play').addEventListener('click', () => { setRun(!S.run); need = true; });
   $('reset').addEventListener('click', () => { setRun(false); resetMotion(); refresh(); });
@@ -943,12 +944,12 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .g { color: var(--fg-g); }
     const t = VDI18N.t, live = !S.run, out = [];
     if (S.mode === 'circle') {
       const P = phasor(S.A, S.w, S.ph, S.t);
-      out.push({ t: t('The point is at angle {a} radians on a circle of radius {r}: cos θ = {c}, sin θ = {s}.', { a: f4(P.th), r: f4(S.A), c: f4(Math.cos(P.th)), s: f4(Math.sin(P.th)) }), live });
+      out.push({ t: S.blind ? t('The point P is on a circle of radius {r}. The angle, cos θ and sin θ: hidden (Blind).', { r: f4(S.A) }) : t('The point is at angle {a} radians on a circle of radius {r}: cos θ = {c}, sin θ = {s}.', { a: f4(P.th), r: f4(S.A), c: f4(Math.cos(P.th)), s: f4(Math.sin(P.th)) }), live });
     } else if (S.f && S.mode === 'transform') {
       out.push(t('f({v}) = {e}; g = a·f(b({v} − c)) + d with a = {a}, b = {b}, c = {c}, d = {d}.', { v: S.v, e: M.text(S.node), a: f4(S.a), b: f4(S.b), c: f4(S.c), d: f4(S.d) }));
     } else if (S.f) {
       work(); out.push(t('f({v}) = {e} on the domain from {lo} to {hi}, and its mirror image in y = x.', { v: S.v, e: M.text(S.node), lo: f4(S.lo), hi: f4(S.hi) }));
-      out.push({ t: t('P = ({x}, {y}) with slope {m}; its image Q has slope {k}.', { x: f4(S.x0), y: f4(S.f(S.x0)), m: f4(S.df ? S.df(S.x0) : NaN), k: f4(S.df ? 1 / S.df(S.x0) : NaN) }), live });
+      out.push({ t: S.blind ? t('P is at x = {x}. Its height, its image Q and the slopes: hidden (Blind).', { x: f4(S.x0) }) : t('P = ({x}, {y}) with slope {m}; its image Q has slope {k}.', { x: f4(S.x0), y: f4(S.f(S.x0)), m: f4(S.df ? S.df(S.x0) : NaN), k: f4(S.df ? 1 / S.df(S.x0) : NaN) }), live });
     }
     return out;
   });

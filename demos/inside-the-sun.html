@@ -698,7 +698,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('cOsc').addEventListener('change', (e) => { S.osc = e.target.checked; custom(); nuStart(); sync(); redraw(); });
   $('play').addEventListener('click', () => setRun(!S.run));
   $('reset').addEventListener('click', resetRun);
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; redraw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; redraw(); });
   $('labStill').addEventListener('change', () => redraw());
   /* drag the core's edge (Thermostat), or tap the walk box to start the walkers again */
   let drag = false;
@@ -759,14 +759,14 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   window.vdReadingRow = () => {
     if (S.mode !== 'fuel') return window.VDI18N ? VDI18N.t('Readings come from Fuel mode: choose Fuel, set a star, then press Record reading.') : 'Readings come from Fuel mode: choose Fuel, set a star, then press Record reading.';
     const b = document.querySelector(`#presets button[data-p="${S.preset}"]`);
-    return { star: b ? b.textContent.trim() : (window.VDI18N ? VDI18N.t('your star') : 'your star'), M_Msun: S.M.toFixed(2), L_Lsun: Math.pow(10, S.L).toPrecision(3), lifetime_Gyr: (lifetime(S.M * M_SUN, Math.pow(10, S.L) * L_SUN) / (1e9 * YR)).toPrecision(3) };
+    return { star: b ? b.textContent.trim() : (window.VDI18N ? VDI18N.t('your star') : 'your star'), M_Msun: S.M.toFixed(2), L_Lsun: Math.pow(10, S.L).toPrecision(3), lifetime_Gyr: S.blind ? '' : (lifetime(S.M * M_SUN, Math.pow(10, S.L) * L_SUN) / (1e9 * YR)).toPrecision(3) };
   };
   window.__its = { S, fusionRatio, xEq, relaxTime, lifetime, massLoss, hydrogenRate, heliumRate, walkTime, firstPassage, walkSteps, thomsonTime, nuFlux, tauPP, nuPP, Q_MEV, MASS_FRAC, EGRAV, tank: () => tank, PRESETS, setMode, applyPreset };
   if (window.VD && VD.panel) VD.panel({ play: '#play', reset: '#reset', clock: '#clock' });
   if (window.VD && VD.describe) VD.describe(can, () => {
     if (S.mode === 'thermo') return [`The Sun cut open. The core is ${fx(100 * (S.x - 1), 1)} % ${S.x >= 1 ? 'larger' : 'smaller'} than today's, at ${fx(S.th * TC0 / 1e6, 2)} million K, and fusion makes ${fx(lf(), 2)} times the light that leaves.`, Math.abs(lf() - 1) < 2e-3 ? 'The core is balanced.' : lf() > 1 ? (S.lid ? 'The heat is trapped and the core heats up.' : 'The core expands and cools.') : 'The core contracts and heats.'];
     if (S.mode === 'fuel') return ['The proton–proton chain: four hydrogen nuclei become one helium nucleus. On the scale, four hydrogen atoms outweigh one helium atom by 0.71 %: that mass is the energy.'];
-    if (S.mode === 'walk') return [`${WALKERS} walkers after ${S.walkN} random steps. Their typical distance from the start is about √N = ${fx(Math.sqrt(S.walkN), 1)} steps.`];
+    if (S.mode === 'walk') return [`${WALKERS} walkers after ${S.walkN} random steps. ${S.blind ? 'Their typical distance from the start is hidden.' : `Their typical distance from the start is about √N = ${fx(Math.sqrt(S.walkN), 1)} steps.`}`];
     return [`A neutrino has traveled for ${fx(S.nuT, 1)} s: it leaves the Sun after 2.3 s and reaches Earth after 499 s. The chlorine tank has caught ${tank.cl} and the heavy water tank ${tank.sno}.`];
   });
   tokens(); new ResizeObserver(resize).observe($('scene')); new ResizeObserver(resize).observe($('plotbox')); walkReset(); applyPreset('squeeze'); resize();

@@ -1263,7 +1263,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   const numIn = (id, fn) => $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (isFinite(v) && v > 0 && v < 1e4) { fn(v); custom(); recompute(); } });
   numIn('dimA', (v) => { S.d[BODY[S.shape].dims[0][0]] = v; }); numIn('dimB', (v) => { const d = BODY[S.shape].dims[1]; if (d) S.d[d[0]] = v; }); numIn('mIn', (v) => { S.M = v; });
   for (const id of ['showSurf', 'showCells', 'showElem', 'cut']) $(id).addEventListener('change', () => { dirty3 = true; need = true; });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; readouts(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; readouts(); });
   $('play').addEventListener('click', () => {
     if (!S.run) {
       const m = S.mode;
@@ -1358,8 +1358,8 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   if (window.VD && VD.describe) VD.describe(can, () => {
     if (!res) return [];
     const T = VDI18N.t, m = S.mode, out = [];
-    if (m === 'mass') { if (isFinite(res.I)) out.push(T('The body has mass {M} kg and moment of inertia {I} kg·m² about the axis.', { M: fmt(S.M, 4), I: fmt(res.I, 5) })); }
-    else if (isFinite(res.v)) out.push(T('The integral is {v}.', { v: fmt(res.v, 6) }));
+    if (m === 'mass') { if (isFinite(res.I)) out.push(S.blind ? T('The body has mass {M} kg. Its moment of inertia: hidden (Blind).', { M: fmt(S.M, 4) }) : T('The body has mass {M} kg and moment of inertia {I} kg·m² about the axis.', { M: fmt(S.M, 4), I: fmt(res.I, 5) })); }
+    else if (isFinite(res.v)) out.push(S.blind ? T('The exact integral: hidden (Blind).') : T('The integral is {v}.', { v: fmt(res.v, 6) }));
     else out.push(T('The integral could not be found for this input.'));
     if (cellsNow && isFinite(cellsNow.sum)) out.push(T('The sum over {n} cells is {s}.', { n: cellsNow.list.length, s: fmt(cellsNow.sum, 6) }));
     out.push(is3d ? T('Shown in 3D.') : T('Shown flat.'));

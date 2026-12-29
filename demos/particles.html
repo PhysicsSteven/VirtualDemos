@@ -1173,14 +1173,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.view === 'qk') {
       const b = qkBuild(), live = S.qk.slots.filter((s) => s.f); if (!live.length) return 'Choose some quarks first.';
       const ok = b.neutral && b.matches.length;
+      const hide = (v) => (S.blind ? '' : v);
       return { view: 'qk', quarks: live.map((s) => s.f + (s.anti ? '̄' : '')).join(' '), spins: live.map((s) => (s.up ? '↑' : '↓')).join(''), colours: live.map((s) => (s.anti ? 'anti' : '') + ({ r: 'red', g: 'green', b: 'blue' })[s.col]).join(' '),
-        J: b.kind === 'none' ? '' : spinTxt(b.J), Q: sgn(b.Q).replace(MINUS, '-'), B: sgn(b.B).replace(MINUS, '-'), S: sgn(b.S).replace(MINUS, '-'), I3: String(b.I3 + 0), neutral: b.kind !== 'none' && b.neutral ? 'yes' : 'no',
-        hadron: ok ? b.matches.map((id) => BY[id].txt).join(' or ') : 'none', mass_MeV: ok ? b.matches.map((id) => String(BY[id].m)).join(' or ') : '' };
+        J: hide(b.kind === 'none' ? '' : spinTxt(b.J)), Q: hide(sgn(b.Q).replace(MINUS, '-')), B: hide(sgn(b.B).replace(MINUS, '-')), S: hide(sgn(b.S).replace(MINUS, '-')), I3: hide(String(b.I3 + 0)), neutral: b.kind !== 'none' && b.neutral ? 'yes' : 'no',
+        hadron: hide(ok ? b.matches.map((id) => BY[id].txt).join(' or ') : 'none'), mass_MeV: hide(ok ? b.matches.map((id) => String(BY[id].m)).join(' or ') : '') };
     }
     const m = dtMeasure();
     if (!m.fp || !m.fm || m.th == null) return 'Fit a circle to the positive track and to the negative track (3 or more points each) and measure the opening angle at the vertex first.';
     const row = { view: 'dt', event: D.n, B_T: f(D.B, 1), p_beam_MeV: D.pb, r_plus_cm: f(m.fp.r, 1), r_minus_cm: f(m.fm.r, 1), theta_deg: f(m.th * 180 / Math.PI, 1), points_plus: D.fits['+'].length, points_minus: D.fits['-'].length };
-    if (!S.blind) Object.assign(row, { p_plus_MeV: f(m.pp, 0), p_minus_MeV: f(m.pm, 0), M_pipi_MeV: f(m.Mpp, 0), M_ppi_MeV: f(m.Mppi, 0) });
+    Object.assign(row, S.blind ? { p_plus_MeV: '', p_minus_MeV: '', M_pipi_MeV: '', M_ppi_MeV: '' } : { p_plus_MeV: f(m.pp, 0), p_minus_MeV: f(m.pm, 0), M_pipi_MeV: f(m.Mpp, 0), M_ppi_MeV: f(m.Mppi, 0) });
     return row;
   };
 

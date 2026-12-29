@@ -498,8 +498,9 @@
     if (S.mode !== 'vec') return [];
     const k = scales(), u = S.units, n = S.names, one = (kk, unit) => `1 ${VDI18N.t('grid unit')} = ${fmt(1 / kk, 3)}${un(unit)}`;
     if (k.same && !u[0]) return [];
-    if (k.same) return [`${n[0]}, ${n[1]}: ${one(k.ka, u[0])}`, `${n[2]}: ${one(k.kc, u[2])}`];
-    return [`${n[0]}: ${one(k.ka, u[0])}`, `${n[1]}: ${one(k.kb, u[1])}`, `${n[2]}: ${one(k.kc, u[2])}`];
+    const out = k.same ? [`${n[0]}, ${n[1]}: ${one(k.ka, u[0])}`] : [`${n[0]}: ${one(k.ka, u[0])}`, `${n[1]}: ${one(k.kb, u[1])}`];
+    if (!S.blind) out.push(`${n[2]}: ${one(k.kc, u[2])}`);   /* the product's scale gives its size away */
+    return out;
   }
 
   /* ---------- the 3D view: the same primitives as three.js objects, made again only when one changes ---------- */
@@ -644,6 +645,7 @@
       v = { rect: VDI18N.t('x, y and z fixed: three planes, each parallel to two axes.'), cyl: VDI18N.t('ρ fixed: a cylinder about z. φ fixed: a half plane. z fixed: a horizontal plane.'), sph: VDI18N.t('r fixed: a sphere. θ fixed: a cone about z. φ fixed: a half plane.') }[S.sys];
     }
     $('out').innerHTML = h; $('verdict').textContent = v;
+    $('presetHint').parentNode.hidden = S.blind && S.mode !== 'coord';   /* the setup text quotes the products, the meeting point and the traces */
   }
   const sg = (v) => (v < 0 ? '−' : '+');
   const KINDS = { ellipse: 'an ellipse', circle: 'a circle', hyperbola: 'a hyperbola', parabola: 'a parabola', point: 'a single point', none: 'empty: the plane misses the surface', 'two crossing lines': 'two crossing lines', 'two parallel lines': 'two parallel lines', line: 'a line', plane: 'the whole plane' };
@@ -743,7 +745,7 @@
   if (window.VD && VD.panel) VD.panel({ play: '#play', reset: '#reset', speed: '#speed' });
   if (window.VD && VD.describe) VD.describe(can, () => {
     const f3 = (q) => fmt(q, 3).replace('−', '-');
-    if (S.mode === 'vec') return [`Vectors ${S.names[0]} = (${S.a.map(f3).join(', ')}) and ${S.names[1]} = (${S.b.map(f3).join(', ')}).`, { t: `Their cross product is (${spCross(S.a, S.b).map(f3).join(', ')}).`, live: !S.run }];
+    if (S.mode === 'vec') return [`Vectors ${S.names[0]} = (${S.a.map(f3).join(', ')}) and ${S.names[1]} = (${S.b.map(f3).join(', ')}).`, { t: S.blind ? 'Their products: hidden (Blind).' : `Their cross product is (${spCross(S.a, S.b).map(f3).join(', ')}).`, live: !S.run }];
     if (S.mode === 'coord') return [{ t: `The point is at (${S.P.map(f3).join(', ')}).`, live: !S.run }];
     if (S.mode === 'quad') return [`The surface ${quadText(quadNow())}, cut by the plane ${S.ax} = ${f3(+$('qk').value)}.`];
     return ['A line and a plane in space.'];

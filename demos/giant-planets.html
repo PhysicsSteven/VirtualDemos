@@ -1263,7 +1263,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('restart').addEventListener('click', () => { S.t = 0; if (S.mode === 'clouds') S.lp = Math.log(CLOUD_PL[S.planet].bottom * 0.999); if (S.mode === 'rings') pileReset(); if (S.stripe != null) S.stripe = 0; setRun(false); readouts(); clock(); draw(); });
   $('zIn').addEventListener('click', () => { S.zoom[S.mode] = Math.min(4, S.zoom[S.mode] + 1); draw(); });
   $('zOut').addEventListener('click', () => { S.zoom[S.mode] = Math.max(-3, S.zoom[S.mode] - 1); draw(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; readouts(); draw(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').closest('details').hidden = S.blind; readouts(); draw(); });
   /* the wheel zooms the flat picture too, about its center, as − and + do; it ran only in 3D (student view calls, 2026-11-15) */
   can.addEventListener('wheel', (e) => { if (view3 && view3.is3d() && S.mode !== 'clouds') return; e.stopImmediatePropagation();
     if (S.mode === 'clouds' || S.mode === 'io') return; e.preventDefault(); S.zoom[S.mode] = Math.max(-3, Math.min(4, S.zoom[S.mode] - e.deltaY * 0.0012 / Math.log(1.5))); draw(); }, { passive: false, capture: true });
@@ -1329,13 +1329,13 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (nbOn()) { nbTo(S.t); Object.assign(row, { computed: S.noEu ? 'without Europa' : 'moons pull on each other', t_d: f(S.t / DAY, 2), e_Io: f(galEcc(NB, 0), 5) }); }
       return row; }
     if (S.mode === 'rings') { const p = P(S.planet);
-      return { mode: 'Rings', object: `${f(S.rho / 1000, 2)} g/cm³ moon`, value: `${f(S.dist, 2)} R: ${f(100 * S.piece, 0)} %`, planet: p.name, rho_moon_gcc: f(S.rho / 1000, 2), d_Rp: f(S.dist, 2), roche_Rp: f(rocheLimit(p, S.rho, ROCHE_FLUID) / p.Req, 2), orbits: f(PL.Om * S.t / (2 * Math.PI), 2), piece_pct: f(100 * S.piece, 0) }; }
-    if (S.mode === 'clouds') { const m = clModel(), lv = m.lev[clAt(m, S.lp)], b = (k) => { const q = m.bases.find((x) => x.k === k); return q ? q.P.toPrecision(3) : ''; };
-      return { mode: 'Clouds', object: P(S.planet).name, value: m.bases.map((q) => `${CL_NAME[q.k]} ${barTxt(q.P)}`).join('; '), planet: P(S.planet).name, T1bar_K: m.d.T1,
+      return { mode: 'Rings', object: `${f(S.rho / 1000, 2)} g/cm³ moon`, value: `${f(S.dist, 2)} R: ${f(100 * S.piece, 0)} %`, planet: p.name, rho_moon_gcc: f(S.rho / 1000, 2), d_Rp: f(S.dist, 2), roche_Rp: S.blind ? '' : f(rocheLimit(p, S.rho, ROCHE_FLUID) / p.Req, 2), orbits: f(PL.Om * S.t / (2 * Math.PI), 2), piece_pct: f(100 * S.piece, 0) }; }
+    if (S.mode === 'clouds') { const m = clModel(), lv = m.lev[clAt(m, S.lp)], b = (k) => { const q = m.bases.find((x) => x.k === k); return q && !S.blind ? q.P.toPrecision(3) : ''; };
+      return { mode: 'Clouds', object: P(S.planet).name, value: S.blind ? '' : m.bases.map((q) => `${CL_NAME[q.k]} ${barTxt(q.P)}`).join('; '), planet: P(S.planet).name, T1bar_K: m.d.T1,
         O_sun: f(m.air.sun.h2o, 2), S_sun: f(m.air.sun.h2s, 2), N_sun: f(m.air.sun.nh3, 2), C_sun: f(m.air.sun.ch4, 2),
         water_base_bar: b('h2o'), nh4sh_base_bar: b('nh4sh'), nh3_base_bar: b('nh3'), h2s_base_bar: b('h2s'), ch4_base_bar: b('ch4'), parcel_bar: lv.P.toPrecision(3), parcel_K: f(lv.T, 1) }; }
     const io = MOONS.jupiter[0], J = P('jupiter'), Ed = tidalHeat(IO_K2Q, J.M, io.R, io.a, io.P, S.e);
-    return { mode: 'Io', object: 'Io', value: `e ${f(S.e, 4)}`, e: f(S.e, 4), heat_W: Ed ? Ed.toExponential(3) : '0', flux_W_m2: f(Ed / (4 * Math.PI * Math.pow(io.R * 1e3, 2)), 3) };
+    return { mode: 'Io', object: 'Io', value: `e ${f(S.e, 4)}`, e: f(S.e, 4), heat_W: S.blind ? '' : Ed ? Ed.toExponential(3) : '0', flux_W_m2: S.blind ? '' : f(Ed / (4 * Math.PI * Math.pow(io.R * 1e3, 2)), 3) };
   };
   /* what the picture shows now, for a screen reader (VD.describe): the planets, the rings with the test moon, a planet's moons, Io's tide
      or the cloud decks, whichever the picture is set to show */

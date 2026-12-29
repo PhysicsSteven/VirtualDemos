@@ -2194,7 +2194,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const sol = S.sol, r6 = (v) => +(+v).toPrecision(6), nc = (Q) => (Math.abs(Q / NC) < 5e-7 ? 0 : r6(Q / NC));   /* charges to 10⁻⁶ nC: below that is rounding in the solution */
     return { setup: SETUP[S.preset], step: S.step >= 0 ? `${S.step + 1} of ${STEPS[S.preset].length}` : 'own arrangement', q_rod_nC: S.preset === 'contact' ? '' : S.q, d_cm: S.preset === 'contact' ? '' : r6(S.d), rB_cm: S.rB, gap_cm: S.gap < 0.1 ? 'touching' : S.gap,
       rod: S.rod ? 'present' : 'removed', rod_kind: S.preset === 'contact' ? '' : S.kind === 'glass' ? 'glass (rubbed with silk)' : 'rubber (rubbed with fur)', connections: [S.wire ? 'A and B joined' : '', S.gA ? 'A grounded' : '', S.gB ? 'B grounded' : ''].filter(Boolean).join(', ') || 'none',
-      QA_nC: nc(sol.QA), QB_nC: nc(sol.QB), R_over_R_plus_d: S.preset === 'contact' ? '' : r6(5 / (5 + S.d)), VA_V: r6(sol.VA), VB_V: r6(sol.VB),
+      QA_nC: S.blind ? '' : nc(sol.QA), QB_nC: S.blind ? '' : nc(sol.QB), R_over_R_plus_d: S.preset === 'contact' ? '' : r6(5 / (5 + S.d)), VA_V: S.blind ? '' : r6(sol.VA), VB_V: S.blind ? '' : r6(sol.VB),
       rod_angle_deg: S.preset === 'contact' || !S.rod ? '' : r6(180 - Math.abs(S.ang) * 180 / Math.PI) };
   };
   window.vdWorksheet = () => (S.preset === 'polar' ? 'neutral-attraction' : 'induction');

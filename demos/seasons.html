@@ -2046,7 +2046,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     const s = sdSun(S.date + 0.5, S.e, S.tilt), L = sdDayLength(S.date, S.e, S.tilt);
     const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d);
-    return { date: dateName(S.date), 'equation of time (min)': fx(s.eot, 2), 'solar day − 24 h (s)': fx(L - SD_D, 1), 'declination (°)': fx(s.dec, 2), e: S.e.toFixed(4), 'tilt (°)': S.tilt.toFixed(2) };
+    return { date: dateName(S.date), 'equation of time (min)': S.blind ? '' : fx(s.eot, 2), 'solar day − 24 h (s)': S.blind ? '' : fx(L - SD_D, 1),   /* Blind: stored blank */ 'declination (°)': fx(s.dec, 2), e: S.e.toFixed(4), 'tilt (°)': S.tilt.toFixed(2) };
   };
   Object.defineProperty(window, 'vdShowCols', { configurable: true, set() {}, get: () => (S.mode === 'seasons' ? seasonsCols : S.view === 'orbit' ? [['planet', 'planet'], ['time (h)', 't (h)'], ['turns against the star', 'turns'], ['noons', 'noons']] : [['date', 'date'], ['equation of time (min)', 'EoT'], ['solar day − 24 h (s)', 'day − 24 h']]) });
   /* the worksheet for the two day modes (VD.ws still answers the ?ws= worksheet when the page was opened from one) */

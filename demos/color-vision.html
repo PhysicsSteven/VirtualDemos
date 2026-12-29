@@ -661,8 +661,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* the Set up card floats over the picture on wide screens: grow the stage so a tall card (Stage lights, Projector) never hangs below it */
   function fitCard() { const st = $('stage'), card = $('setupCard'); if (getComputedStyle(card).position !== 'absolute') { st.style.minHeight = ''; return; }
     st.style.minHeight = ''; const need = card.offsetTop + card.offsetHeight + 12; if (need > st.offsetHeight) st.style.minHeight = need + 'px'; }
+  let hintText = '';   /* the setup notes name the color seen, so Blind hides them */
+  const showHint = () => { $('presetHint').textContent = S.blind ? 'hidden (Blind)' : hintText; };
   function applyPreset(k) { const c = PRESETS[k]; Object.assign(S, { preset: k, msg: '', photons: [] }, BASE(), c); delete S.hint;
-    if (c.parts) S.parts = Object.assign(BASE().parts, c.parts); if (c.probe) S.probe = c.probe.slice(); $('presetHint').textContent = c.hint; status(); sync(); drawAll(); }
+    if (c.parts) S.parts = Object.assign(BASE().parts, c.parts); if (c.probe) S.probe = c.probe.slice(); hintText = c.hint; showHint(); status(); sync(); drawAll(); }
   for (const b of document.querySelectorAll('#presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
   const DEF = { rgb: 'white', mono: 'y580', bulb: 'redf', paint: 'paintCY', stage: 'stageShadows' };
   for (const b of document.querySelectorAll('#modeSeg button')) b.addEventListener('click', () => { const v = S.view; applyPreset(DEF[b.dataset.m]); S.view = v; sync(); });
@@ -685,7 +687,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   can.addEventListener('keydown', (e) => { if (S.mode !== 'stage') return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault();
     const sg = stageGeo(), top = (sg.floorY - geo.y0) / sg.k, half = geo.rw / 2 / sg.k; S.probe = [Math.max(-half, Math.min(half, S.probe[0] + 0.05 * d[0])), Math.max(0, Math.min(top, S.probe[1] + 0.05 * d[1]))]; drawAll(); });
   $('cFilt').addEventListener('change', (e) => { S.filt = e.target.checked; custom(); sync(); drawAll(); });
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; drawAll(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; showHint(); drawAll(); });
   /* the match: lamp levels with the same three cone signals as this wavelength, dimmed together if a lamp would pass 100% */
   $('match').addEventListener('click', () => {
     const lv = cvMatch(cache.xyz), lam = S.lam, before = cache.lms.slice(), neg = lv.findIndex((v) => v < -0.005), names = ['red', 'green', 'blue'];

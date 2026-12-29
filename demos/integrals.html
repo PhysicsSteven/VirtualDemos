@@ -801,15 +801,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const im = S.imp;
     if (!im || !im.A.length || im.status === 'undefined') { note(VDI18N.t('f is not defined at a, so there is no area to follow.')); return; }
     let lo = Infinity, hi = -Infinity; for (const y of im.A) if (isFinite(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); }
-    lo = Math.min(lo, 0); hi = Math.max(hi, 0); if (isFinite(im.limit)) hi = Math.max(hi, im.limit);
+    lo = Math.min(lo, 0); hi = Math.max(hi, 0); if (isFinite(im.limit) && !S.blind) hi = Math.max(hi, im.limit);
     if (hi - lo < 1e-12) { lo -= 1; hi += 1; }
     const v = { x0: -1.2, x1: 12.3, y0: lo - 0.1 * (hi - lo), y1: hi + 0.22 * (hi - lo) };
     const XX = (x) => (x - v.x0) / (v.x1 - v.x0) * LW, YY = (y) => LH - (y - v.y0) / (v.y1 - v.y0) * LH;
     grid(c, v, LW, LH, p, S.units ? VDI18N.t('b − a ({u})', { u: S.units.x }) : VDI18N.t('b − a'), S.units ? VDI18N.t('area ({u})', { u: S.units.area }) : VDI18N.t('area'), true, false);
     if (isFinite(im.limit)) {
-      c.strokeStyle = T.ink; c.setLineDash([6 * p, 5 * p]); c.lineWidth = 1.4 * p; c.beginPath(); c.moveTo(0, YY(im.limit)); c.lineTo(LW, YY(im.limit)); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = T.ink; c.setLineDash([6 * p, 5 * p]); c.lineWidth = 1.4 * p; c.beginPath(); c.moveTo(0, YY(im.limit)); c.lineTo(LW, YY(im.limit)); if (!S.blind) c.stroke(); c.setLineDash([]);
       c.fillStyle = T.ink; c.font = `${12 * p}px ${T.mono}`; c.textAlign = 'center'; c.textBaseline = 'bottom';
-      labelOn(c, S.blind ? VDI18N.t('limit: ?') : VDI18N.t('limit {L}', { L: f6(im.limit) + uA() }), LW * 0.55, YY(im.limit) - 4 * p);
+      labelOn(c, S.blind ? VDI18N.t('limit: ?') : VDI18N.t('limit {L}', { L: f6(im.limit) + uA() }), LW * 0.55, S.blind ? 22 * p : YY(im.limit) - 4 * p);
     }
     const xs = im.us.map((u) => Math.log10(u));
     c.strokeStyle = T.area; c.lineWidth = 2.6 * p; c.beginPath();
@@ -968,7 +968,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('nUp').addEventListener('click', () => setN(S.n + 1));
   $('nDown').addEventListener('click', () => setN(S.n - 1));
   $('nTwice').addEventListener('click', () => setN(S.n * 2));
-  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; refresh(); });
+  $('labBlind').addEventListener('change', (e) => { S.blind = e.target.checked; $('presetHint').parentNode.hidden = S.blind; refresh(); });
   function setRun(on) { S.run = on; playClock = 0; $('play').textContent = on ? VDI18N.t('Pause') : VDI18N.t('Play'); $('play').classList.toggle('attn', !on); }
   $('play').addEventListener('click', () => {
     if (!S.run) {   /* from the end, Play starts over */
@@ -1126,8 +1126,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.data) return { setup: 'table', rule: RNAME[S.rule], n: nUsed(), sum: Number(sum.toPrecision(8)), integral: '', error: '', abs_error: '', unit: S.units ? S.units.area : '' };
     if (S.tab !== 'error') return VDI18N.t('Switch the lower graph to Error against n to record a sum.');
     const I = S.ex.value, e = sum - I;
-    return { setup: S.preset === 'custom' ? M.text(S.node) : S.preset, rule: RNAME[S.rule], n: nUsed(), sum: Number(sum.toPrecision(10)),
+    const row = { setup: S.preset === 'custom' ? M.text(S.node) : S.preset, rule: RNAME[S.rule], n: nUsed(), sum: Number(sum.toPrecision(10)),
       integral: isFinite(I) ? Number(I.toPrecision(10)) : '', error: isFinite(e) ? Number(e.toPrecision(4)) : '', abs_error: isFinite(e) ? Number(Math.abs(e).toPrecision(4)) : '', unit: S.units ? S.units.area : '' };
+    if (S.blind) row.integral = row.error = row.abs_error = '';
+    return row;
   };
   window.vdShowCols = [['rule', 'Rule'], ['n', 'n'], ['sum', 'Sum'], ['error', 'Error']];
   window.vdVersion = 'integrals@2026-11-19';
