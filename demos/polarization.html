@@ -1444,6 +1444,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       if (narrow) { label(ctx, `${i + 1} ${SHORT[e.type]} ${fmtDeg(e.ang, 0)}`, x, y - 4 * ps, sel ? T.accent : T.ink, 'center', 'middle', true, 10); return; }
       label(ctx, `${i + 1} · ${ELNAME[e.type]}`, x, y - 8 * ps, sel ? T.accent : T.ink, 'center', 'middle', true);
       label(ctx, `${e.type === 'pol' ? 'axis' : 'fast'} ${fmtDeg(e.ang, 0)}`, x, y + 7 * ps, sel ? T.accent : T.muted, 'center', 'middle');
+      /* graphics pass 2026-12-29 (GPT VF0-VF9: a face on axis mark beside each holder): a small dial, seen facing the beam, counterclockwise from vertical */
+      { const r = 9.5 * ps, dx = x + 45 * ps, dy = y + 10 * ps, ux = -Math.sin(e.ang * Math.PI / 180), uy = -Math.cos(e.ang * Math.PI / 180); ctx.save();
+        ctx.beginPath(); ctx.arc(dx, dy, r, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(16,13,10,0.85)'; ctx.fill(); ctx.lineWidth = 1.2 * ps; ctx.strokeStyle = sel ? T.accent : 'rgba(240,233,225,0.6)'; ctx.stroke();
+        ctx.lineWidth = 2.4 * ps; ctx.strokeStyle = sel ? '#ffc766' : '#f3eee8'; ctx.beginPath(); ctx.moveTo(dx - ux * r, dy - uy * r); ctx.lineTo(dx + ux * r, dy + uy * r); ctx.stroke(); ctx.restore(); }
     });
     states.forEach((s, j) => { const [x, y] = P3((j + 0.5) * SP, 0, ZB - 0.062); if (y < h - 30 * ps) label(ctx, j === 0 ? 'I₀' : `${fmtI(s.S[0] / I0)} I₀`, x, y, T.ink, 'center', 'middle', true, narrow ? 10 : 11); });
     if (!narrow) { const [x, y] = P3(-0.12, -0.05, RAILZ + 0.07), d = describe(states[0].S); label(ctx, S.input.kind === 'lin' ? `Lamp, polarizer ${fmtDeg(S.input.ang, 0)}` : `Lamp: ${shortDesc(d)}`, x, y, S.sel === -1 && S.input.kind === 'lin' ? T.accent : T.ink, 'center', 'middle', true); }
