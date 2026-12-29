@@ -13,7 +13,7 @@ time: 30 to 50 minutes (a full lab)
 
 ## Before class
 
-Students need v = fλ and the idea of a standing wave on a string with fixed ends (nodes and antinodes, λ = 2L/n). The **Standing Waves** demo's **Harmonics of a string** setup is a good warm up. **Blind** hides μ, the wave speed, the predicted resonance and μ from the fit; the **Unknown string** hides them for good (choosing another string afterwards shows the unknown value in the status line).
+Students need v = fλ and the idea of a standing wave on a string with fixed ends (nodes and antinodes, λ = 2L/n). The **Standing Waves** demo's **Harmonics of a string** setup is a good warm up. The same demo's second far end, **Into an absorber: traveling waves**, measures the power a wave carries (its own notes: [Energy and Power of a Wave](wave-power.html)). **Blind** hides μ, the wave speed, the predicted resonance and μ from the fit; the **Unknown string** hides them for good (choosing another string afterwards shows the unknown value in the status line).
 
 ## Running it in class
 

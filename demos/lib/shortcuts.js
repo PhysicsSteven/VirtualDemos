@@ -888,7 +888,8 @@ window.VD_SHORTCUTS = {
   ],
   "string-density": [
     ["← →", "Raise or lower the driver frequency by 0.1 Hz (Shift: 1 Hz)", "on the picture"],
-    ["↑ ↓", "Add a 1 g mass or take off the last mass", "on the picture"]
+    ["↑ ↓", "Add a 1 g mass or take off the last mass", "on the picture (At the pulley view)"],
+    ["↑ ↓", "Raise or lower the vibrator amplitude by 0.05 mm", "on the picture (Into an absorber view)"]
   ],
   "sun-surface": [
     ["← →", "Move the date a month in Cycle (Shift for a year)", "on the picture"]
@@ -955,10 +956,6 @@ window.VD_SHORTCUTS = {
   ],
   "viscometer": [
     ["↑ ↓", "Open or close the outlet valve by 1 percent (Shift: 10 percent)", "on the picture (Pipe experiment)"]
-  ],
-  "wave-power": [
-    ["← →", "Lower or raise the driver frequency by 0.1 Hz (Shift: 1 Hz)", "on the picture"],
-    ["↑ ↓", "Raise or lower the vibrator amplitude by 0.05 mm", "on the picture"]
   ],
   "white-dwarf-cooling": [
     ["← →", "Make the star younger or older (Shift: five times as much)", "on the picture"],

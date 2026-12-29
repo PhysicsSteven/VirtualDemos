@@ -5603,7 +5603,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "wave-power"
+        "string-density"
       ],
       "note": "Energy and Power of a Wave (2026-10-23, Claude): P = ½ μ A² ω² v measured on a string ending in a matched absorber.",
       "unit": "waves"
@@ -11281,13 +11281,19 @@
     {
       "demo": "string-density",
       "course": [
-        "physics-2"
+        "physics-2",
+        "acoustics"
       ],
       "sections": [
         {
           "vol": 1,
           "sec": "16.3",
           "title": "Wave Speed on a Stretched String"
+        },
+        {
+          "vol": 1,
+          "sec": "16.4",
+          "title": "Energy and Power of a Wave"
         },
         {
           "vol": 1,
@@ -11298,11 +11304,12 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT).",
-      "title": "Linear Density of a String",
+      "note": "New 2026-10-23 (Claude), Steve's first PHYS 202 lab. A string from a vibrator over a pulley to a hanging mass (T = mg, g = 9.80 m/s²): Sweep frequency, fixed mass (f against n) or Add masses, fixed frequency (T against 1/n²); Strings A, B, C and an Unknown string; Record, fit with residuals, Export to worksheet. Exact steady state of the damped wave equation with a displacement driven end; resonances 0.60 Hz wide (chosen). Student handout pending (GPT). MERGED 2026-12-29 with Energy and Power of a Wave (Acoustics module, 2026-10-23: the same apparatus with a dashpot absorber and a power meter; P against A, f and T), now the \"Into an absorber\" view (?scene=power, ids wp-); wave-power.html forwards there.",
+      "title": "Linear Density and Wave Power",
       "url": "demos/string-density.html",
       "handouts": [
-        "string-density"
+        "string-density",
+        "wave-power"
       ]
     },
     {
@@ -11835,28 +11842,6 @@
       "note": "New 2026-10-31 (Claude, Steve asked after a video of beads sorting in a rotating drum and a sand picture): a soft contact model of grains with Coulomb friction, rolling resistance and liquid drag in five apparatus (rotating drum, shaken box, shear box, landslide, sand picture in glycerol). Sand kinds set by the student: number, diameter, size spread, color, friction, shape, material. No worksheet (Steve: just a demo). Tests in test_granular_flow.cjs.",
       "title": "Granular Flow: Sorting and Landslides",
       "url": "demos/granular-flow.html"
-    },
-    {
-      "demo": "wave-power",
-      "course": [
-        "acoustics"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "16.4",
-          "title": "Energy and Power of a Wave"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "Acoustics module (2026-10-23): the Linear Density of a String apparatus with a dashpot absorber and a power meter; P against A, f and T.",
-      "title": "Energy and Power of a Wave",
-      "url": "demos/wave-power.html",
-      "handouts": [
-        "wave-power"
-      ]
     },
     {
       "demo": "white-dwarf-cooling",

@@ -1698,13 +1698,17 @@
     },
     {
      "demo": "string-density",
-     "title": "Linear Density of a String",
-     "desc": "Hang masses on a string driven by a vibrator, or sweep the driving frequency with a fixed mass, find the resonances and count the loops, then get the string's mass per meter from the slope of f against n or T against 1/n².",
+     "title": "Linear Density and Wave Power",
+     "desc": "One string from a vibrator over a pulley to a hanging mass, with two far ends. At the pulley the waves reflect: find the resonances, count the loops and get the string's mass per meter from f against n or T against 1/n². Into an absorber the waves travel: read the power meter as you change the amplitude, the frequency and the tension.",
      "tags": [
       "linear density",
       "T = mg",
       "standing waves",
-      "resonance"
+      "resonance",
+      "wave power",
+      "P ∝ A²f²",
+      "impedance",
+      "absorber"
      ]
     },
     {
@@ -1810,17 +1814,6 @@
       "resonance",
       "nodal lines",
       "sound"
-     ]
-    },
-    {
-     "demo": "wave-power",
-     "title": "Energy and Power of a Wave",
-     "desc": "Send waves along a string into an absorber and read the power meter as you change the amplitude, the frequency and the tension, then find how the power a wave carries depends on each.",
-     "tags": [
-      "wave power",
-      "P ∝ A²f²",
-      "impedance",
-      "absorber"
      ]
     },
     {
