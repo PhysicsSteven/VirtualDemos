@@ -509,5 +509,9 @@ VDI18N.add('es', 'demo/multiple-integrals', {
 "The integral is undefined.":
   "La integral es indefinida.",
 "The sum over {#} cells is undefined.":
-  "La suma sobre {#} celdas es indefinida."
+  "La suma sobre {#} celdas es indefinida.",
+"Add up a quantity spread over an area or a volume. Integrals are computed numerically; derivatives and Jacobians are exact.":
+  "Suma una cantidad repartida sobre un área o un volumen. Las integrales se calculan numéricamente; las derivadas y los jacobianos son exactos.",
+"Boxes under a surface turn into a double integral as the grid gets finer; slices taken in either order give the same answer; polar wedges, cylindrical and spherical cells fill round regions; the same sums give the mass, center of mass and moment of inertia of a body; and a change of variables stretches a grid by its Jacobian.":
+  "Las cajas bajo una superficie se vuelven una integral doble al afinar la cuadrícula; las rebanadas tomadas en cualquier orden dan la misma respuesta; las cuñas polares y las celdas cilíndricas y esféricas llenan regiones redondas; las mismas sumas dan la masa, el centro de masa y el momento de inercia de un cuerpo; y un cambio de variables estira una cuadrícula según su jacobiano."
 });

@@ -23,7 +23,7 @@
 :root[data-theme="dark"] { --cm-curve: #e8a440; --cm-v: #5eead4; --cm-a: #f0abfc; --cm-at: #fdba74; --cm-an: #c4b5fd; --cm-osc: #bef264; --cm-area: #f59e0b; --cm-area2: #a3e635; --cm-frame: #e5e7eb; --cm-sun: #fcd34d; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.fbar { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.fbar { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); }
 .fbar .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .fbar .frow[hidden] { display: none; }
 .fbar label.fl { font-family: var(--font-mono); font-weight: 600; font-size: 1rem; color: var(--cm-curve); white-space: nowrap; min-width: 4.6em; }
@@ -38,7 +38,8 @@
 .fbar .status { font-size: 0.84rem; color: var(--muted); min-height: 1.3em; }
 .fbar .status.bad { color: var(--red); }
 .fbar .conicf { font-family: var(--font-mono); font-size: 0.95rem; color: var(--cm-curve); }
-.pane { position: relative; flex: 1 1 auto; min-height: 500px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(400px, min(500px, calc(100svh - 240px))); }   /* whole picture in view on a laptop (800 px tall: 500 px) */
+html.vd-fs .pane { min-height: max(400px, calc(100svh - 120px)); }   /* fullscreen: the picture fills the screen */
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
 .pane canvas.hid { visibility: hidden; }
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
@@ -70,7 +71,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   <header class="bar">
     <div>
       <h1>Curves and Motion</h1>
-      <p>Type a path as x(t) and y(t), as a polar curve r(θ), or as a curve in space, and watch a point move along it with its velocity and acceleration. The acceleration splits into a tangential part that changes the speed and a normal part that turns the motion, set by the curvature. Arc length and swept area build up as it goes, and the conics come from a focus and a directrix.</p>
+      <p>Type a path as x(t) and y(t), as a polar curve r(θ), or as a curve in space, and watch a point move along it with its velocity and acceleration.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -93,12 +94,13 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <option value="4">× 4</option>
         </select>
         <span class="mono" id="tclock" style="font-size:0.84rem"></span>
+        <div class="seg" role="group" aria-label="Kind of curve" id="modeSeg"><button type="button" data-mode="xy" aria-pressed="true">x(t), y(t)</button><button type="button" data-mode="polar" aria-pressed="false">Polar r(θ)</button><button type="button" data-mode="xyz" aria-pressed="false">Space x, y, z</button><button type="button" data-mode="conic" aria-pressed="false">Conic orbit</button></div>
         <div class="seg" role="group" aria-label="Perspective" id="dimSeg" hidden><button type="button" data-dim="3d" aria-pressed="false">3D</button><button type="button" data-dim="flat" aria-pressed="true">Flat</button></div>
       </div>
+      <div class="pane" id="pane">
+        <canvas id="can" tabindex="0" role="img" aria-label="The curve, with the moving point and its velocity and acceleration arrows. Left and right arrows move the point; plus and minus zoom; Space plays or pauses."></canvas>
+      </div>
       <div class="fbar" id="fbar">
-        <div class="frow">
-          <div class="seg" role="group" aria-label="Kind of curve" id="modeSeg"><button type="button" data-mode="xy" aria-pressed="true">x(t), y(t)</button><button type="button" data-mode="polar" aria-pressed="false">Polar r(θ)</button><button type="button" data-mode="xyz" aria-pressed="false">Space x, y, z</button><button type="button" data-mode="conic" aria-pressed="false">Conic orbit</button></div>
-        </div>
         <div class="frow" id="rowX"><label class="fl" for="fx" id="lbX" translate="no">x(t) =</label><input type="text" id="fx" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"></div>
         <div class="frow" id="rowY"><label class="fl" for="fy" id="lbY" translate="no">y(t) =</label><input type="text" id="fy" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"></div>
         <div class="frow" id="rowZ" hidden><label class="fl" for="fz" id="lbZ" translate="no">z(t) =</label><input type="text" id="fz" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"></div>
@@ -112,9 +114,6 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <div class="sl"><div class="slider-head"><label for="sQ">Closest distance to the Sun q</label><output id="oQ" for="sQ"></output></div><input type="range" id="sQ" min="0.2" max="2" step="0.05" value="0.6"></div></div>
         <div class="frow" id="rowC" hidden><span class="conicf" id="conicF" translate="no"></span></div>
         <div class="status" id="fStatus" role="status" aria-live="polite"></div>
-      </div>
-      <div class="pane" id="pane">
-        <canvas id="can" tabindex="0" role="img" aria-label="The curve, with the moving point and its velocity and acceleration arrows. Left and right arrows move the point; plus and minus zoom; Space plays or pauses."></canvas>
       </div>
       <div class="shelf" id="shelf">
         <div class="shelf-card" role="group" aria-label="What to show">
@@ -134,6 +133,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <span class="hint" id="viewNote">Drag the point along the curve, or drag elsewhere to pan. Scroll or pinch to zoom.</span>
         </div>
       </div>
+      <p class="vd-about">The acceleration splits into a tangential part that changes the speed and a normal part that turns the motion, set by the curvature. Arc length and swept area build up as it goes, and the conics come from a focus and a directrix.</p>
     </div>
 
     <aside class="rail">

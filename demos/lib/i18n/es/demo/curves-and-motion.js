@@ -369,5 +369,9 @@ VDI18N.add('es', 'demo/curves-and-motion', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para la física</a>",
 "<span><a><span>←</span> <span>Numerical Methods for Motion</span></a></span>":
-  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>"
+  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>",
+"Type a path as x(t) and y(t), as a polar curve r(θ), or as a curve in space, and watch a point move along it with its velocity and acceleration.":
+  "Escribe una trayectoria como x(t) y y(t), como una curva polar r(θ) o como una curva en el espacio, y observa cómo un punto la recorre con su velocidad y su aceleración.",
+"The acceleration splits into a tangential part that changes the speed and a normal part that turns the motion, set by the curvature. Arc length and swept area build up as it goes, and the conics come from a focus and a directrix.":
+  "La aceleración se divide en una parte tangencial, que cambia la rapidez, y una parte normal, que hace girar el movimiento y depende de la curvatura. La longitud de arco y el área barrida crecen a medida que avanza, y las cónicas salen de un foco y una directriz."
 });

@@ -371,5 +371,9 @@ VDI18N.add('es', 'demo/taylor', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para física</a>",
 "<span><a><span>←</span> <span>Numerical Methods for Motion</span></a></span>":
-  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>"
+  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>",
+"Type any function and add the terms of its Taylor polynomial one at a time.":
+  "Escribe cualquier función y agrega los términos de su polinomio de Taylor uno a uno.",
+"Watch the polynomial hug the curve near the center a, see how far it stays within {#}%, and find the error bound. The radius of convergence comes from the complex plane. Then build new series from known ones by substitution, differentiation and integration.":
+  "Mira cómo el polinomio se ciñe a la curva cerca del centro a, qué tan lejos se mantiene dentro del {#}% y encuentra la cota del error. El radio de convergencia viene del plano complejo. Luego construye series nuevas a partir de otras conocidas por sustitución, derivación e integración."
 });

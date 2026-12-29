@@ -24,9 +24,10 @@
 .stage-ctl .zoom button { min-width: 2.2em; }
 .work { display: flex; flex: 1 0 auto; min-height: min-content; }
 .stage .work[data-vd-free][data-vd-free] { min-height: min-content; }   /* the divider never squeezes the controls column below its content */
+html.vd-fs .stage .work, html.vd-fs .stage .work[data-vd-free][data-vd-free] { min-height: calc(100svh - 110px); }   /* fullscreen: the picture fills the screen; the image controls and graph sit below */
 .scene { position: relative; flex: 1 1 auto; min-width: 0; min-height: 440px; }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
-.setup-col { flex: none; width: 260px; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-left: 1px solid var(--line); background: var(--surface); }
+.setup-col { flex: none; width: 260px; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-left: 1px solid var(--line); background: var(--surface); }
 .setup-col .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 .setup-col .sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; border-top: 1px solid var(--line); padding-top: 6px; }
 .setup-col select { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; width: 100%; }
@@ -34,6 +35,12 @@
 .setup-col .pick label, .setup-col .pick .lbl { font-size: 0.8rem; color: var(--muted); }
 .setup-col .seg { align-self: flex-start; flex-wrap: wrap; }
 .setup-col .chk { display: flex; gap: 6px; align-items: center; font-size: 0.82rem; color: var(--ink); }
+.lookbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 18px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); }   /* moved out of the setup column so the picture opens in view (2026-12-29) */
+.lookbar .card-title { flex: 1 1 100%; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.lookbar .pick { display: flex; flex-direction: column; gap: 4px; }
+.lookbar .pick label, .lookbar .pick .lbl { font-size: 0.8rem; color: var(--muted); }
+.lookbar select { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.lookbar > div:last-child { flex: 1 1 220px; max-width: 340px; }
 .plotbox { position: relative; flex: none; height: 260px; border-top: 1px solid var(--line); }
 .plotbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .plotbar { position: absolute; z-index: 2; top: 6px; right: 10px; }
@@ -48,7 +55,7 @@
   <header class="bar">
     <div>
       <h1>CT Image Reconstruction</h1>
-      <p>A CT scanner never sees the inside of a patient: it measures how much each ray is weakened on its way through. Watch those measurements pile up into a sinogram, rebuild the image by backprojection, and see why the projections have to be filtered first. Then find out what the number of views, the angles covered, the detector bins and the photon count do to streaks, sharpness and noise.</p>
+      <p>A CT scanner never sees the inside of a patient: it measures how much each ray is weakened on its way through.</p>
     </div>
     <div class="bar-right">
       <div class="units mono">positions in cm · CT numbers in HU</div>
@@ -92,18 +99,21 @@
           <div><div class="slider-head"><label for="sD">Detector bin width</label><output id="oD" class="mono" for="sD"></output></div><input type="range" id="sD" min="0.5" max="4" step="0.25" data-unit="mm"></div>
           <div><div class="slider-head"><label for="sN">Photons per bin per view</label><output id="oN" class="mono" for="sN"></output></div><input type="range" id="sN" min="3" max="8" step="0.1"></div>
           <label class="chk"><input type="checkbox" id="chkNoise" checked> Photon noise</label>
-          <span class="sub">Looking at the image</span>
-          <div class="pick"><span class="lbl" id="winLbl">Display window</span><div class="seg" role="group" aria-labelledby="winLbl" id="winSeg">
-            <button type="button" data-w="narrow" aria-pressed="true">Narrow</button><button type="button" data-w="wide" aria-pressed="false">Wide</button></div></div>
-          <div class="pick"><label for="selRoi">Region of interest</label><select id="selRoi"></select></div>
-          <div><div class="slider-head"><label for="sY">Profile line height</label><output id="oY" class="mono" for="sY"></output></div><input type="range" id="sY" min="-12" max="12" step="0.1" data-unit="cm"></div>
         </div>
+      </div>
+      <div class="lookbar" role="group" aria-label="Looking at the image">
+        <span class="card-title">Looking at the image</span>
+        <div class="pick"><span class="lbl" id="winLbl">Display window</span><div class="seg" role="group" aria-labelledby="winLbl" id="winSeg">
+          <button type="button" data-w="narrow" aria-pressed="true">Narrow</button><button type="button" data-w="wide" aria-pressed="false">Wide</button></div></div>
+        <div class="pick"><label for="selRoi">Region of interest</label><select id="selRoi"></select></div>
+        <div><div class="slider-head"><label for="sY">Profile line height</label><output id="oY" class="mono" for="sY"></output></div><input type="range" id="sY" min="-12" max="12" step="0.1" data-unit="cm"></div>
       </div>
       <div class="plotbox" id="plotbox">
         <div class="plotbar"><div class="seg" role="group" aria-label="What the graph shows" id="graphSeg">
           <button type="button" data-g="proj" aria-pressed="true">Projection</button><button type="button" data-g="profile" aria-pressed="false">Profile</button><button type="button" data-g="filter" aria-pressed="false">Filter</button></div></div>
         <canvas id="plot" role="img" aria-label="The graph: the projection of the view shown with its filtered version, a profile along the line drawn across the image, or the filter against spatial frequency."></canvas>
       </div>
+      <p class="vd-about">Watch those measurements pile up into a sinogram, rebuild the image by backprojection, and see why the projections have to be filtered first. Then find out what the number of views, the angles covered, the detector bins and the photon count do to streaks, sharpness and noise.</p>
     </div>
 
     <aside class="rail">

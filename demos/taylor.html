@@ -21,7 +21,7 @@
 :root[data-theme="dark"] { --fg-f: #e8a440; --fg-t: #5eead4; --fg-old: #4b5f5c; --fg-good: #bef264; --fg-conv: #d8b4fe; --fg-sing: #fca5a5; --fg-err: #fdba74; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }   /* its own row under the buttons, so Record and Export sit on the first */
 .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .fbar label.fx { font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; color: var(--fg-f); white-space: nowrap; }
 .fbar input[type="text"] { flex: 1 1 260px; min-width: 0; font-family: var(--font-mono); font-size: 1.1rem; padding: 7px 10px; color: var(--ink); background: var(--canvas);
@@ -42,7 +42,8 @@
 .nbar output { font-family: var(--font-mono); font-weight: 600; min-width: 2.4em; color: var(--fg-t); }
 .nbar input[type="number"] { width: 6.4em; font: inherit; font-family: var(--font-mono); font-size: 0.9rem; padding: 3px 6px; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; }
 .nbar .btn { min-width: 2.2em; padding: 3px 8px; }
-.pane { position: relative; flex: 1 1 auto; min-height: 460px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(330px, min(460px, calc(100svh - 380px))); }   /* whole graph in view on a laptop (800 px tall: 420 px) */
+html.vd-fs .pane { min-height: max(330px, calc(100svh - 272px)); }   /* fullscreen: the picture fills the screen */
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: crosshair; }
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .shelf-card { flex: 1 1 230px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); min-width: 0; }
@@ -80,7 +81,7 @@
   <header class="bar">
     <div>
       <h1>Taylor Polynomials and Series</h1>
-      <p>Type any function and add the terms of its Taylor polynomial one at a time: watch the polynomial hug the curve near the center a, see how far it stays within 1%, and find the error bound. The radius of convergence comes from the complex plane. Then build new series from known ones by substitution, differentiation and integration.</p>
+      <p>Type any function and add the terms of its Taylor polynomial one at a time.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -158,6 +159,7 @@
           <div class="row"><button type="button" class="btn" id="zin">Zoom in</button><button type="button" class="btn" id="zout">Zoom out</button><button type="button" class="btn" id="fitY">Fit y to f</button><button type="button" class="btn" id="homeView">Reset view</button></div>
         </div>
       </div>
+      <p class="vd-about">Watch the polynomial hug the curve near the center a, see how far it stays within 1%, and find the error bound. The radius of convergence comes from the complex plane. Then build new series from known ones by substitution, differentiation and integration.</p>
     </div>
 
     <aside class="rail">

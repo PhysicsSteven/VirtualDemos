@@ -347,5 +347,9 @@ VDI18N.add('es', 'demo/vector-fields', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para la física</a>",
 "<span><a><span>←</span> <span>Numerical Methods for Motion</span></a></span>":
-  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>"
+  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>",
+"Type a field F(x, y) = (P, Q) and see its arrows and the flow it makes. Derivatives are exact; integrals are computed numerically.":
+  "Escribe un campo F(x, y) = (P, Q) y ve sus flechas y el flujo que produce. Las derivadas son exactas; las integrales se calculan numéricamente.",
+"Add up the work ∫F·dr along a path, test whether it depends on the route, find the potential of a conservative field, measure the curl with a paddle wheel and the divergence with a small box, and check Green's theorem around a loop.":
+  "Suma el trabajo ∫F·dr a lo largo de una trayectoria, comprueba si depende de la ruta, encuentra el potencial de un campo conservativo, mide el rotacional con una rueda de paletas y la divergencia con una caja pequeña, y verifica el teorema de Green alrededor de un lazo."
 });

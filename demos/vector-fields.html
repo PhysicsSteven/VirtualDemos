@@ -20,7 +20,7 @@
 :root[data-theme="dark"] { --vf-arrow: #cbbca4; --vf-path: #e8a440; --vf-path2: #f0abfc; --vf-plus: #fb8c4c; --vf-minus: #5eead4; --vf-tracer: #f3dfb8; --vf-pot: #e2b350; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }   /* its own row under the buttons, so Record and Export sit on the first */
 .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); }
 .fbar .lab { font-weight: 600; font-size: 1.05rem; color: var(--vf-path); white-space: nowrap; }
 .fbar .pq { display: flex; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 0; }
@@ -32,7 +32,8 @@
 .fbar input.bad { border-color: var(--red); }
 .fbar .status { flex: 1 1 100%; font-family: var(--font-body, inherit); font-size: 0.84rem; color: var(--muted); min-height: 1.3em; }
 .fbar .status.bad { color: var(--red); }
-.pane { position: relative; flex: 1 1 auto; min-height: 500px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(360px, min(500px, calc(100svh - 370px))); }   /* whole picture in view on a laptop (800 px tall: 430 px) */
+html.vd-fs .pane { min-height: max(360px, calc(100svh - 222px)); }   /* fullscreen: the picture fills the screen */
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .shelf-card { flex: 1 1 230px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
@@ -62,7 +63,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   <header class="bar">
     <div>
       <h1>Vector Fields, Work and Curl</h1>
-      <p>Type a field F(x, y) = (P, Q) and see its arrows and the flow it makes. Add up the work ∫F·dr along a path, test whether it depends on the route, find the potential of a conservative field, measure the curl with a paddle wheel and the divergence with a small box, and check Green's theorem around a loop. Derivatives are exact; integrals are computed numerically.</p>
+      <p>Type a field F(x, y) = (P, Q) and see its arrows and the flow it makes. Derivatives are exact; integrals are computed numerically.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -137,6 +138,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <div class="row"><button type="button" class="btn" id="zin">Zoom in</button><button type="button" class="btn" id="zout">Zoom out</button><button type="button" class="btn" id="homeView">Reset view</button></div>
         </div>
       </div>
+      <p class="vd-about">Add up the work ∫F·dr along a path, test whether it depends on the route, find the potential of a conservative field, measure the curl with a paddle wheel and the divergence with a small box, and check Green's theorem around a loop.</p>
     </div>
 
     <aside class="rail">

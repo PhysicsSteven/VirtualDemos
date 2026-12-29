@@ -373,5 +373,11 @@ VDI18N.add('es', 'demo/ct-reconstruction', {
 "hidden":
   "oculto",
 "Nyquist frequency 1/(2 × bin width) = {f} per cm":
-  "Frecuencia de Nyquist 1/(2 × ancho de celda) = {f} por cm"
+  "Frecuencia de Nyquist 1/(2 × ancho de celda) = {f} por cm",
+"A CT scanner never sees the inside of a patient: it measures how much each ray is weakened on its way through.":
+  "Un tomógrafo (TC) nunca ve el interior de un paciente: mide cuánto se debilita cada rayo a su paso.",
+"Watch those measurements pile up into a sinogram, rebuild the image by backprojection, and see why the projections have to be filtered first. Then find out what the number of views, the angles covered, the detector bins and the photon count do to streaks, sharpness and noise.":
+  "Observa cómo esas mediciones se acumulan en un sinograma, reconstruye la imagen por retroproyección y descubre por qué primero hay que filtrar las proyecciones. Después averigua qué efecto tienen el número de vistas, los ángulos cubiertos, las celdas del detector y la cantidad de fotones sobre las rayas, la nitidez y el ruido.",
+"Looking at the image":
+  "Al mirar la imagen"
 });

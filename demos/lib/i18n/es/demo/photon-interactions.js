@@ -573,5 +573,9 @@ VDI18N.add('es', 'demo/photon-interactions', {
 "Sample photons colored by energy; each stops in a filter with the chance {#} − e^(−μx) at its energy. Slowed down.":
   "Fotones de muestra coloreados por energía; cada uno se detiene en un filtro con probabilidad {#} − e^(−μx) a su energía. Ralentizado.",
 "Close":
-  "Cerrar"
+  "Cerrar",
+"A photon crossing matter is scattered coherently, scattered by an electron (Compton), absorbed by an atom (photoelectric) or turned into an electron and a positron (pair production).":
+  "Un fotón que atraviesa la materia se dispersa coherentemente, es dispersado por un electrón (Compton), es absorbido por un átomo (fotoeléctrico) o se convierte en un electrón y un positrón (producción de pares).",
+"Read each process's share of the attenuation coefficient from the NIST tables for any element or tissue from {#} keV to {#} MeV, see which one wins at each energy and atomic number, send a beam through a slab to see narrow and broad beam attenuation and buildup, and harden an X-ray beam to measure its half value layers.":
+  "Lee la parte de cada proceso en el coeficiente de atenuación a partir de las tablas del NIST para cualquier elemento o tejido de {#} keV a {#} MeV, mira cuál domina a cada energía y número atómico, envía un haz a través de una placa para ver la atenuación de haz estrecho y de haz ancho y la acumulación, y endurece un haz de rayos X para medir sus capas hemirreductoras."
 });

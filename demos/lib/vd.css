@@ -387,3 +387,9 @@ html.vd-fs .vd-fs-dock { display: flex; align-items: center; gap: 6px; position:
   html.vd-fs .vd-fs-dock { top: max(5px, env(safe-area-inset-top, 0px)); }
   html.vd-fs .bench > .rail { top: 48px; max-height: calc(100% - 56px); }
 }
+
+/* The rest of a demo's introduction, moved under the picture so the picture and its first controls open in view on a laptop
+   (2026-12-29, demos whose top bar pushed the picture below 800 px). The top bar keeps the first sentence.
+   It sits as the last row of the stage, under the controls. */
+.stage > .vd-about { flex: none; margin: 0; padding: 10px 14px 14px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); line-height: 1.5; }
+html.vd-fs .stage > .vd-about { display: none; }

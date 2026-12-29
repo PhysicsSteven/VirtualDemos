@@ -23,8 +23,8 @@
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .stage-ctl .seg { flex-wrap: wrap; }
-.stage-ctl .note { flex: 1 1 100%; font-size: 0.8rem; color: var(--muted); }
-.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); font-family: var(--font-mono); }
 .fbar .pq { display: flex; align-items: center; gap: 6px; flex: 1 1 260px; min-width: 0; }
 .fbar .pq[hidden], .fbar .bounds[hidden], .fbar .brow[hidden] { display: none; }
 .fbar label { font-weight: 600; color: var(--mi-surf); white-space: nowrap; }
@@ -41,7 +41,8 @@
 .fbar .brow { display: contents; }
 .fbar .status { flex: 1 1 100%; font-family: var(--font-body, inherit); font-size: 0.84rem; color: var(--muted); min-height: 1.3em; }
 .fbar .status.bad { color: var(--mi-bad); }
-.pane { position: relative; flex: 1 1 auto; min-height: 520px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(400px, min(520px, calc(100svh - 270px))); }   /* whole picture in view on a laptop (800 px tall: 520 px; 720 px: 450 px) */
+html.vd-fs .pane { min-height: max(400px, calc(100svh - 145px)); }   /* fullscreen: the picture fills the screen */
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
 .pane #can { cursor: grab; }
 .pane.is3d #can { pointer-events: none; }
@@ -63,7 +64,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
 .rail ul.typing { margin: 6px 0 0; padding-left: 1.2em; font-size: 0.86rem; color: var(--muted); }
 .rail ul.typing code { font-family: var(--font-mono); color: var(--ink); }
 .chips .grp { flex: 1 1 100%; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
-@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: max(780px, 100%); } }
+@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: 100%; } }
 @media (max-width: 820px) { .pane { min-height: 0; height: 430px; flex: none; } .shelf-card { flex: 1 1 100%; } }
 @media (max-width: 520px) { .fbar .pq, .fbar .bounds { flex-basis: 100%; } .pane { height: 400px; } }
 .shelf-card .seg { flex-wrap: wrap; max-width: 100%; }   /* a switch wraps rather than run past the stage (360 px phones, projector) */
@@ -75,7 +76,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
   <header class="bar">
     <div>
       <h1>Multiple Integrals</h1>
-      <p>Add up a quantity spread over an area or a volume. Boxes under a surface turn into a double integral as the grid gets finer; slices taken in either order give the same answer; polar wedges, cylindrical and spherical cells fill round regions; the same sums give the mass, center of mass and moment of inertia of a body; and a change of variables stretches a grid by its Jacobian. Integrals are computed numerically; derivatives and Jacobians are exact.</p>
+      <p>Add up a quantity spread over an area or a volume. Integrals are computed numerically; derivatives and Jacobians are exact.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -100,6 +101,9 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
         <button type="button" class="btn" id="reset" title="Back to the start of this run: the coarse grid, the first slice, no cells yet">Reset</button>
         <span class="note" id="note"></span>
       </div>
+      <div class="pane" id="pane">
+        <canvas id="can" tabindex="0" role="img" aria-label="The region, its cells and the surface above it. Drag to pan or turn, scroll or pinch to zoom, plus and minus zoom, Space plays or pauses."></canvas>
+      </div>
       <div class="fbar" id="fbar">
         <div class="pq" id="mapRow"><label for="xIn" translate="no">x =</label><input type="text" id="xIn" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"><label for="yIn" translate="no">y =</label><input type="text" id="yIn" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"></div>
         <div class="pq" id="fRow"><label for="fIn" id="fLab" translate="no">f(x, y) =</label><input type="text" id="fIn" translate="no" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="fStatus"></div>
@@ -115,9 +119,6 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <div class="brow"><input type="text" id="c2lo" translate="no" spellcheck="false" autocomplete="off" aria-label="Lower bound of x, inner"><span class="bv" translate="no">≤ x ≤</span><input type="text" id="c2hi" translate="no" spellcheck="false" autocomplete="off" aria-label="Upper bound of x, inner"></div>
         </div>
         <div class="status" id="fStatus" role="status" aria-live="polite"></div>
-      </div>
-      <div class="pane" id="pane">
-        <canvas id="can" tabindex="0" role="img" aria-label="The region, its cells and the surface above it. Drag to pan or turn, scroll or pinch to zoom, plus and minus zoom, Space plays or pauses."></canvas>
       </div>
       <div class="shelf" id="shelf">
         <div class="shelf-card" role="group" aria-label="The grid">
@@ -168,6 +169,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.86rem; o
           <div class="row"><button type="button" class="btn" id="zin">Zoom in</button><button type="button" class="btn" id="zout">Zoom out</button><button type="button" class="btn" id="homeView">Reset view</button></div>
         </div>
       </div>
+      <p class="vd-about">Boxes under a surface turn into a double integral as the grid gets finer; slices taken in either order give the same answer; polar wedges, cylindrical and spherical cells fill round regions; the same sums give the mass, center of mass and moment of inertia of a body; and a change of variables stretches a grid by its Jacobian.</p>
     </div>
 
     <aside class="rail">
