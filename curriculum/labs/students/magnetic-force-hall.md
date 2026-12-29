@@ -45,7 +45,7 @@ Follow the real apparatus limits for magnet current and Hall sample current. Swi
 
 ## Procedure
 
-**Hall strip.** Choose the setup "Hall effect", with Blind on, Sample A under Strip and Thickness t (along B) at 1 mm; keep them fixed. After each change wait until the Hall voltage now readout stops changing, then press Record reading. At Current I = 20 mA and ⊗ Into page, set the Field at the strip slider to 0.10, 0.20, 0.30, 0.40 and 0.50 T. Press ⊙ Out and repeat 0.20 and 0.40 T. Then, at 0.30 T into the page, set Current I to 10, 30 and 50 mA. Compare samples: at 20 mA and 0.30 T into the page, record Sample B and Sample C, then one of them at a thickness of 2 mm. Draw the current, field direction, top edge and bottom edge.
+**Hall strip.** Choose the setup "Hall effect", with Blind on, Sample B under Strip and Thickness t (along B) at 1 mm; keep them fixed. After each change wait until the Hall voltage now readout stops changing, then press Record reading. At Current I = 20 mA and ⊗ Into page, set the Field at the strip slider to 0.10, 0.20, 0.30, 0.40 and 0.50 T. Press ⊙ Out and repeat 0.20 and 0.40 T. These seven readings are the field scan: press Export to worksheet, then Clear, before you change anything else. Then, at 0.30 T into the page, set Current I to 10, 30 and 50 mA, and export and clear again. Compare samples: at 20 mA and 0.30 T into the page, record Sample A and Sample C, then Sample B again at a thickness of 2 mm, and export this last series. Each series now has its own copy of the Data table. Draw the current, field direction, top edge and bottom edge.
 
 **Using the virtual apparatus.** Choose **"Hall effect"** and use **Current I**, **Field at the strip** (the field magnitude), **Thickness t (along B)** and **⊗ Into page** / **⊙ Out**. Blind gives anonymous samples; leave it on until you infer the carrier sign and density. **Hall voltage now, V<sub>top</sub> − V<sub>bottom</sub>** is the strip's voltmeter. **Record reading** stores the readouts shown and **Export to worksheet** sends the Hall rows to the Data table.
 
@@ -61,7 +61,7 @@ Each Hall reading fills $$I$$, signed $$B_z$$ (out of the page positive), $$t$$ 
 
 ## Analysis
 
-1. Plot $$V_H$$ against signed $$B_z$$, taking out of the page as positive. Use the current direction and meter polarity to derive the slope's sign before identifying carriers.
+1. Plot $$V_H$$ against signed $$B_z$$ for the field scan copy only (the seven readings at 20 mA and 1 mm), taking out of the page as positive. Readings at other currents, samples or thicknesses do not lie on this line, so leave them out of the fit. Use the current direction and meter polarity to derive the slope's sign before identifying carriers.
 2. Infer $$n$$ from the slope magnitude $$I/(n\lvert q\rvert t)$$, taking $$\lvert q\rvert = e$$. Check the current and thickness scalings and reveal the sample labels afterward.
 
 ## Questions
