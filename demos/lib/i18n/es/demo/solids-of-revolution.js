@@ -399,5 +399,9 @@ VDI18N.add('es', 'demo/solids-of-revolution', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para la física</a>",
 "<span><a><span>←</span> <span>Sequences and Series</span></a></span>":
-  "<span><a><span>←</span> <span>Sucesiones y series</span></a></span>"
+  "<span><a><span>←</span> <span>Sucesiones y series</span></a></span>",
+"Spin a region under any curve around an axis and slice the solid into disks, washers or shells you can count.":
+  "Gira una región bajo cualquier curva alrededor de un eje y corta el sólido en discos, arandelas o capas cilíndricas que puedes contar.",
+"Raise n and the sum closes in on the integral. Stand squares or semicircles on a base, lay a chain along a curve for its length and bands for its surface area, and add up a cone's or a sphere's moment of inertia slice by slice.":
+  "Aumenta n y la suma se acerca a la integral. Levanta cuadrados o semicírculos sobre una base, tiende una cadena a lo largo de una curva para su longitud y bandas para el área de su superficie, y suma rebanada por rebanada el momento de inercia de un cono o de una esfera."
 });

@@ -391,5 +391,9 @@ VDI18N.add('es', 'demo/slope-fields', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para la física</a>",
 "<span><a><span>←</span> <span>Numerical Methods for Motion</span></a></span>":
-  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>"
+  "<span><a><span>←</span> <span>Métodos numéricos para el movimiento</span></a></span>",
+"Type a differential equation dy/dt = f(t, y) and see its slope field: a short line at each point with the slope the equation gives there.":
+  "Escribe una ecuación diferencial dy/dt = f(t, y) y mira su campo de pendientes: una línea corta en cada punto con la pendiente que da ahí la ecuación.",
+"Click to start a solution curve, step along it with Euler's method, and compare with the accurate solution. The phase line beside the field marks the equilibria and whether they are stable.":
+  "Haz clic para iniciar una curva solución, avanza por ella con el método de Euler y compárala con la solución precisa. La línea de fase junto al campo marca los equilibrios y si son estables."
 });

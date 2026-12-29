@@ -441,5 +441,9 @@ VDI18N.add('es', 'demo/surface-tension', {
 "The surface holds it.":
   "La superficie lo sostiene.",
 "It sinks.":
-  "Se hunde."
+  "Se hunde.",
+"A liquid's surface pulls like a stretched sheet.":
+  "La superficie de un líquido jala como una lámina estirada.",
+"Watch it lift water up thin glass tubes and push mercury down, squeeze the air inside drops and bubbles until a small bubble empties into a big one, hold up a steel needle and a water strider, and drag a sliding wire with a force that does not grow as the soap film stretches.":
+  "Mira cómo sube el agua por tubos delgados de vidrio y empuja el mercurio hacia abajo, aprieta el aire dentro de gotas y burbujas hasta que una burbuja chica se vacía en una grande, sostiene una aguja de acero y un zapatero de agua, y jala un alambre deslizante con una fuerza que no crece al estirarse la película de jabón."
 });

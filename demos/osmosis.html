@@ -22,7 +22,8 @@
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .stage-ctl select { font: inherit; font-size: 0.84rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
 .stage-ctl .clock { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
-.scene { position: relative; flex: 1 1 auto; min-height: 560px; background: var(--slide); }
+.scene { position: relative; flex: 1 1 auto; min-height: max(420px, min(560px, calc(100svh - 260px))); background: var(--slide); }   /* the picture in view on a laptop (2026-12-29) */
+html.vd-fs .scene { min-height: calc(100svh - 120px); }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
 .scene canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .setup-card { position: absolute; z-index: 3; right: 14px; top: 14px; width: 262px; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px;
@@ -30,7 +31,7 @@
 .setup-card select { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; width: 100%; }
 .setup-card .pick { display: flex; flex-direction: column; gap: 4px; }
 .readout .hl dd { color: var(--out); }
-@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: max(680px, 100%); } }
+@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: 100%; } }
 @media (max-width: 820px) { .scene { min-height: 0; height: 460px; flex: none; } .setup-card { position: static; width: auto; margin: 8px; max-height: none; } }
 @media (max-width: 420px) { .scene { height: 420px; } }
 @media (max-width: 480px) { #sceneSeg { flex-wrap: wrap; max-width: 100%; } }   /* the four experiment names do not fit on one line at 360 px */
@@ -44,7 +45,7 @@
   <header class="bar">
     <div>
       <h1>Diffusion and Osmosis</h1>
-      <p>Molecules wander at random, so spreading out takes four times as long to go twice as far. Watch a drop spread and a layer leak through, then let water cross a membrane that holds back sugar or salt: it lifts a column of liquid, swells a red blood cell until it bursts, and moves fluid out of a capillary at one end and back in at the other.</p>
+      <p>Molecules wander at random, so spreading out takes four times as long to go twice as far.</p>
     </div>
     <div class="bar-right">
       <div class="units mono">SI units · x_rms = √(2Dt) · J = DΔC/L · Π = iMRT</div>
@@ -102,6 +103,7 @@
           <div><div class="slider-head"><label for="sPiif">Tissue fluid protein pressure</label><output id="oPiif" class="mono" for="sPiif"></output></div><input type="range" id="sPiif" min="0" max="15" step="0.5"></div>
         </div>
       </div>
+      <p class="vd-about">Watch a drop spread and a layer leak through, then let water cross a membrane that holds back sugar or salt: it lifts a column of liquid, swells a red blood cell until it bursts, and moves fluid out of a capillary at one end and back in at the other.</p>
     </div>
 
     <aside class="rail">

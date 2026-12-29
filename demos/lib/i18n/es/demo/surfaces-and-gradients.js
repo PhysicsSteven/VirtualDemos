@@ -583,5 +583,9 @@ VDI18N.add('es', 'demo/surfaces-and-gradients', {
 "<span>Blind: hide the second derivative test, λ and the values along the paths, to predict them first</span>":
   "<span>A ciegas: oculta el criterio de la segunda derivada, λ y los valores a lo largo de los caminos, para predecirlos primero</span>",
 "D_uf = ∇f · u":
-  "D_uf = ∇f · u"
+  "D_uf = ∇f · u",
+"Type a function z = f(x, y) and see it as a surface beside its contour map. Derivatives are exact.":
+  "Escribe una función z = f(x, y) y mírala como una superficie junto a su mapa de contorno. Las derivadas son exactas.",
+"Cut it with planes to read the partial derivatives as slopes, lay a tangent plane on it, turn a direction arrow to read the directional derivative, and see the gradient point straight uphill, across the level curves. Find peaks, pits and saddles with the second derivative test, slide along a constraint until it touches a level curve (Lagrange multipliers), approach a point along different paths, and walk a point along a path to see the chain rule.":
+  "Córtala con planos para leer las derivadas parciales como pendientes, coloca un plano tangente sobre ella, gira una flecha de dirección para leer la derivada direccional y ve cómo el gradiente apunta directo cuesta arriba, a través de las curvas de nivel. Encuentra cimas, hondonadas y puntos silla con el criterio de la segunda derivada, deslízate por una restricción hasta que toque una curva de nivel (multiplicadores de Lagrange), acércate a un punto por distintos caminos y haz avanzar un punto por un camino para ver la regla de la cadena."
 });

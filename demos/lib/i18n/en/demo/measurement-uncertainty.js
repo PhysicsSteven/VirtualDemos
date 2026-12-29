@@ -11,7 +11,7 @@ VDI18N.add('en', 'demo/measurement-uncertainty', [
 "Measurement Uncertainty",
 "<a>Measurements and vectors</a>",
 "<a><span>←</span> <span>Units, Scales and Estimates</span></a><a><span>Vectors and Relative Motion</span> <span>→</span></a>",
-"Measure g with a pendulum, and find out what your data can and cannot tell you. Time the swings by hand or with a photogate, time one swing or many, read the length to the right place or the wrong one, and release from a small angle or a big one. Random scatter shrinks when you repeat; a bias does not.",
+"Measure g with a pendulum, and find out what your data can and cannot tell you.",
 "Time the same swings {#} more times at once, as if you had released and timed it {#} times",
 "Repeat {#} times",
 "Time the same swings {#} more times at once, with random draws of their own",
@@ -49,6 +49,7 @@ VDI18N.add('en', 'demo/measurement-uncertainty', [
 "Center of the bob",
 "Bottom of the bob",
 "The length runs from the pivot to the center of the bob (diameter {#} cm), read to the nearest millimeter.",
+"Time the swings by hand or with a photogate, time one swing or many, read the length to the right place or the wrong one, and release from a small angle or a big one. Random scatter shrinks when you repeat; a bias does not.",
 "<a>Worksheet {#}: Random Scatter and Bias</a>",
 "<a>Worksheet {#}: Is g Really {#}? Statistics on a Pendulum</a>",
 "<span>Show fewer</span>",
@@ -159,5 +160,5 @@ VDI18N.add('en', 'demo/measurement-uncertainty', [
 "A histogram of {#} timings at this setup with the normal curve of the same mean, {#} s, and s, {#} s: {#} lie within ±s and {#} within ±2s. Below it, a normal quantile plot with correlation {#}.",
 "Every timing is the same: there is no spread for a normal curve.",
 "A histogram of {#} timings at this setup, all the same.",
-"Readings cleared."
+"Clear {#} readings that were never sent to the worksheet? They cannot be brought back."
 ]);

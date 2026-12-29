@@ -211,5 +211,9 @@ VDI18N.add('es', 'demo/millikan', {
 "top −":
   "arriba −",
 "top +":
-  "arriba +"
+  "arriba +",
+"Spray tiny drops of oil between two charged plates and watch them through a telescope.":
+  "Rocía gotas diminutas de aceite entre dos placas cargadas y obsérvalas a través de un telescopio.",
+"Time a drop falling with the plates off, then rising or falling with them on: air drag tells you how big it is, and the field tells you its charge. Charge comes in whole numbers of one smallest amount, e.":
+  "Mide el tiempo de una gota que cae con las placas apagadas, y luego subiendo o cayendo con ellas encendidas: el arrastre del aire te dice qué tan grande es, y el campo te dice su carga. La carga viene en números enteros de una cantidad mínima, e."
 });

@@ -21,7 +21,7 @@
 :root[data-theme="dark"] { --sf-exact: #e8a440; --sf-euler: #5eead4; --sf-iso: #f0abfc; --sf-field: #b9ad9c; --sf-stable: #a3e07a; --sf-unstable: #ff8a7a; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }   /* its own row, so Record and Export share the first row with Play */
 .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .fbar label { font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; color: var(--sf-exact); white-space: nowrap; }
 .fbar input { flex: 1 1 260px; min-width: 0; font-family: var(--font-mono); font-size: 1.1rem; padding: 7px 10px; color: var(--ink); background: var(--canvas);
@@ -31,7 +31,8 @@
 .fbar input.bad { border-color: var(--red); }
 .fbar .status { flex: 1 1 100%; font-size: 0.84rem; color: var(--muted); min-height: 1.3em; overflow-wrap: anywhere; }
 .fbar .status.bad { color: var(--red); }
-.pane { position: relative; flex: 1 1 auto; min-height: 480px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(340px, min(480px, calc(100svh - 357px))); }   /* whole graph in view on a laptop (2026-12-29) */
+html.vd-fs .pane { min-height: max(340px, calc(100svh - 200px)); }
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: pan-y; cursor: crosshair; }
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .shelf-card { flex: 1 1 230px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
@@ -59,7 +60,7 @@
   <header class="bar">
     <div>
       <h1>Slope Fields and Euler's Method</h1>
-      <p>Type a differential equation dy/dt = f(t, y) and see its slope field: a short line at each point with the slope the equation gives there. Click to start a solution curve, step along it with Euler's method, and compare with the accurate solution. The phase line beside the field marks the equilibria and whether they are stable.</p>
+      <p>Type a differential equation dy/dt = f(t, y) and see its slope field: a short line at each point with the slope the equation gives there.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -110,6 +111,7 @@
           <div class="row"><button type="button" class="btn" id="zin">Zoom in</button><button type="button" class="btn" id="zout">Zoom out</button><button type="button" class="btn" id="homeView">Reset view</button></div>
         </div>
       </div>
+      <p class="vd-about">Click to start a solution curve, step along it with Euler's method, and compare with the accurate solution. The phase line beside the field marks the equilibria and whether they are stable.</p>
     </div>
 
     <aside class="rail">

@@ -23,7 +23,8 @@
 :root[data-projector="on"] .stage { min-height: min-content; }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .stage-ctl .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
-.pane { position: relative; flex: 1 1 auto; min-height: 520px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(400px, min(520px, calc(100svh - 300px))); }   /* the picture in view on a laptop (2026-12-29) */
+html.vd-fs .pane { min-height: calc(100svh - 120px); }
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: pan-y; }
 #can { z-index: 1; }
 .pane canvas.sc3 { z-index: 0; }
@@ -44,7 +45,7 @@
   <header class="bar">
     <div>
       <h1>Condensates: Interference and Vortices</h1>
-      <p>A Bose–Einstein condensate is one wave shared by thousands of atoms, so it does what waves do. Release two condensates and they overlap in stripes, like light through two slits. Stir one and it cannot simply turn: it fills with tiny whirlpools, each carrying exactly one quantum of circulation. Every frame here is a solution of the Gross–Pitaevskii equation for rubidium atoms in a flat trap.</p>
+      <p>A Bose–Einstein condensate is one wave shared by thousands of atoms, so it does what waves do.</p>
     </div>
     <div class="bar-right">
       <div class="units mono">SI units</div>
@@ -88,6 +89,7 @@
           <label class="check"><input type="checkbox" id="chkTrace" checked><span>Graph against time</span></label>
         </div>
       </div>
+      <p class="vd-about">Release two condensates and they overlap in stripes, like light through two slits. Stir one and it cannot simply turn: it fills with tiny whirlpools, each carrying exactly one quantum of circulation. Every frame here is a solution of the Gross–Pitaevskii equation for rubidium atoms in a flat trap.</p>
     </div>
 
     <aside class="rail">

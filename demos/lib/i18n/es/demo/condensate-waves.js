@@ -201,5 +201,9 @@ VDI18N.add('es', 'demo/condensate-waves', {
 "Expected π/ω (breathing at {#}ω)":
   "Esperado π/ω (respiración a {#}ω)",
 "Close":
-  "Cerrar"
+  "Cerrar",
+"A Bose–Einstein condensate is one wave shared by thousands of atoms, so it does what waves do.":
+  "Un condensado de Bose–Einstein es una sola onda compartida por miles de átomos, así que hace lo que hacen las ondas.",
+"Release two condensates and they overlap in stripes, like light through two slits. Stir one and it cannot simply turn: it fills with tiny whirlpools, each carrying exactly one quantum of circulation. Every frame here is a solution of the Gross–Pitaevskii equation for rubidium atoms in a flat trap.":
+  "Suelta dos condensados y se traslapan en franjas, como la luz a través de dos rendijas. Agita uno y no puede simplemente girar: se llena de diminutos remolinos, cada uno con exactamente un cuanto de circulación. Cada cuadro aquí es una solución de la ecuación de Gross–Pitaevskii para átomos de rubidio en una trampa plana."
 });

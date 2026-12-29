@@ -331,5 +331,9 @@ VDI18N.add('es', 'demo/measurement-uncertainty', {
 "Not counted: the bob passes the circle twice in each swing, once each way, and this press caught it moving the other way. The stopwatch started again from this press.":
   "No cuenta: la lenteja pasa por el círculo dos veces en cada oscilación, una en cada sentido, y esta pulsación la tomó moviéndose en el otro sentido. El cronómetro volvió a empezar desde esta pulsación.",
 "Not counted: that was {#} swings, and Swings per timing is {#}. The stopwatch started again from this press.":
-  "No cuenta: fueron {#} oscilaciones, y Oscilaciones por cronometraje es {#}. El cronómetro volvió a empezar desde esta pulsación."
+  "No cuenta: fueron {#} oscilaciones, y Oscilaciones por cronometraje es {#}. El cronómetro volvió a empezar desde esta pulsación.",
+"Measure g with a pendulum, and find out what your data can and cannot tell you.":
+  "Mide g con un péndulo y descubre qué pueden y qué no pueden decirte tus datos.",
+"Time the swings by hand or with a photogate, time one swing or many, read the length to the right place or the wrong one, and release from a small angle or a big one. Random scatter shrinks when you repeat; a bias does not.":
+  "Cronometra las oscilaciones a mano o con una fotocompuerta, cronometra una oscilación o varias, lee la longitud en el lugar correcto o en el equivocado, y suelta desde un ángulo pequeño o uno grande. La dispersión aleatoria se reduce al repetir; un sesgo no."
 });

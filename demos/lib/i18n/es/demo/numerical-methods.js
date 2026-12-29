@@ -257,5 +257,9 @@ VDI18N.add('es', 'demo/numerical-methods', {
 "RK4: error {#}×{#}⁻⁴, largest error {#}×{#}⁻⁴, energy error −{#}×{#}⁻⁴.":
   "RK4: error {#}×{#}⁻⁴, error máximo {#}×{#}⁻⁴, error de energía −{#}×{#}⁻⁴.",
 "Euler: error {#}, largest error {#}, energy down by {#} of the start.":
-  "Euler: error {#}, error máximo {#}, la energía baja {#} de la inicial."
+  "Euler: error {#}, error máximo {#}, la energía baja {#} de la inicial.",
+"A computer cannot solve F = ma exactly: it takes small steps in time.":
+  "Una computadora no puede resolver F = ma de forma exacta: avanza dando pequeños pasos en el tiempo.",
+"Run four common step rules side by side on a spring, a pendulum and an orbit, and see which errors come from the method and which from the physics.":
+  "Corre cuatro reglas de paso comunes lado a lado en un resorte, un péndulo y una órbita, y observa qué errores vienen del método y cuáles de la física."
 });

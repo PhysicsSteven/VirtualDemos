@@ -431,5 +431,9 @@ VDI18N.add('es', 'demo/derivatives', {
 "Zoom in or out (or scroll over the graph)":
   "Acercar o alejar (o usar la rueda sobre la gráfica)",
 "Close":
-  "Cerrar"
+  "Cerrar",
+"Type or paste a function and see it graphed with its first and second derivatives on the same axes, updating as you type.":
+  "Escribe o pega una función y mírala graficada junto con su primera y segunda derivada en los mismos ejes, actualizándose mientras escribes.",
+"Turn on the third derivative or the integral too. The derivatives are worked out exactly, by the rules of calculus; the integral is computed numerically.":
+  "También puedes activar la tercera derivada o la integral. Las derivadas se calculan de forma exacta, con las reglas del cálculo; la integral se calcula numéricamente."
 });

@@ -583,5 +583,9 @@ VDI18N.add('es', 'demo/series', {
 "<a>Math for physics</a>":
   "<a>Matemáticas para la física</a>",
 "<span><a><span>←</span> <span>Vector Fields, Work and Curl</span></a></span>":
-  "<span><a><span>←</span> <span>Campos vectoriales, trabajo y rotacional</span></a></span>"
+  "<span><a><span>←</span> <span>Campos vectoriales, trabajo y rotacional</span></a></span>",
+"Type the terms a(n) of any series and add them up one at a time: the terms as bars above, the running total below.":
+  "Escribe los términos a(n) de cualquier serie y súmalos uno a la vez: los términos como barras arriba y el total acumulado abajo.",
+"A bouncing ball that stops in finite time, a harmonic sum that passes every bound, a crystal's Madelung constant, and the tests that tell you which sums settle.":
+  "Una pelota que rebota y se detiene en un tiempo finito, una suma armónica que rebasa cualquier cota, la constante de Madelung de un cristal y los criterios que te dicen qué sumas se estabilizan."
 });

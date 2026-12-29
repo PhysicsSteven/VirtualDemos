@@ -317,5 +317,9 @@ VDI18N.add('es', 'demo/bose-einstein', {
 "Paused.":
   "En pausa.",
 "Close":
-  "Cerrar"
+  "Cerrar",
+"A gas of atoms in a box, cooled toward absolute zero.":
+  "Un gas de átomos en una caja, enfriado hacia el cero absoluto.",
+"Hot, each atom is a small wave packet darting about on its own. As the gas cools the packets grow to the thermal de Broglie wavelength, overlap, and the atoms pile into the lowest quantum state: one wavefunction shared by all of them, the condensate. Every occupation here comes from the Bose–Einstein distribution for the box's levels.":
+  "Caliente, cada átomo es un pequeño paquete de ondas que se mueve por su cuenta. Al enfriarse el gas, los paquetes crecen hasta la longitud de onda térmica de de Broglie, se traslapan, y los átomos se acumulan en el estado cuántico más bajo: una sola función de onda compartida por todos, el condensado. Cada ocupación aquí sale de la distribución de Bose–Einstein para los niveles de la caja."
 });

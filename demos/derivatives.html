@@ -20,8 +20,8 @@
 :root[data-theme="dark"] { --fg-f: #e8a440; --fg-d1: #5eead4; --fg-d2: #f0abfc; --fg-d3: #bef264; --fg-int: #93c5fd; --fg-sec: #fb7185; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
-.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }   /* its own row, so Record and Export share the first row with Play */
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .fbar label { font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; color: var(--fg-f); white-space: nowrap; }
 .fbar input { flex: 1 1 260px; min-width: 0; font-family: var(--font-mono); font-size: 1.1rem; padding: 7px 10px; color: var(--ink); background: var(--canvas);
   border: 2px solid var(--line2, var(--line)); border-radius: 8px; }
@@ -30,7 +30,8 @@
 .fbar input.bad { border-color: var(--red); }
 .fbar .status { flex: 1 1 100%; font-size: 0.84rem; color: var(--muted); min-height: 1.3em; }
 .fbar .status.bad { color: var(--red); }
-.pane { position: relative; flex: 1 1 auto; min-height: 480px; }
+.pane { position: relative; flex: 1 1 auto; min-height: max(340px, min(480px, calc(100svh - 316px))); }   /* whole graph in view on a laptop (2026-12-29) */
+html.vd-fs .pane { min-height: max(340px, calc(100svh - 220px)); }
 .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: pan-y; cursor: crosshair; }
 .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .shelf-card { flex: 1 1 230px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
@@ -72,7 +73,7 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .d1 { color: var(--fg-d1); } 
   <header class="bar">
     <div>
       <h1>Functions and Their Derivatives</h1>
-      <p>Type or paste a function and see it graphed with its first and second derivatives on the same axes, updating as you type. Turn on the third derivative or the integral too. The derivatives are worked out exactly, by the rules of calculus; the integral is computed numerically.</p>
+      <p>Type or paste a function and see it graphed with its first and second derivatives on the same axes, updating as you type.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -137,6 +138,7 @@ dl.formulas .f { color: var(--fg-f); } dl.formulas .d1 { color: var(--fg-d1); } 
           <span class="hint">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f′(x<sub>n</sub>): follow the tangent at x<sub>n</sub> down to the axis. The point is the start x<sub>0</sub>: drag it to start somewhere else. Play takes one step a second.</span>
         </div>
       </div>
+      <p class="vd-about">Turn on the third derivative or the integral too. The derivatives are worked out exactly, by the rules of calculus; the integral is computed numerically.</p>
     </div>
 
     <aside class="rail">

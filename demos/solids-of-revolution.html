@@ -22,10 +22,10 @@
 :root[data-theme="dark"] { --fg-f: #e8a440; --fg-g: #5eead4; --slice: #fb923c; --slice2: #fdba74; --axisline: #fb7185; --ghost: #78716c; --exact: #c4b5fd; }
 .stage { position: relative; display: flex; flex-direction: column; min-height: min-content; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
 .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .note { flex: 1 1 100%; font-size: 0.8rem; color: var(--muted); }
+.stage-ctl .note { flex: 1 1 100%; order: 30; font-size: 0.8rem; color: var(--muted); }
 .stage-ctl .nrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.86rem; }
 .stage-ctl input[type="number"], .fbar input.num { width: 5.4em; font: inherit; font-size: 0.86rem; font-family: var(--font-mono); padding: 3px 6px; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; }
-.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); }
 .fbar .frow { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.88rem; }
 .fbar .frow[hidden], .fbar [hidden] { display: none; }
 .fbar label.fn { font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
@@ -37,7 +37,8 @@
 .fbar .bad { border-color: var(--red) !important; }
 .fbar .status { flex: 1 1 100%; font-size: 0.84rem; color: var(--muted); min-height: 1.3em; }
 .fbar .status.bad { color: var(--red); border: 0; }
-.views { position: relative; flex: 1 1 auto; display: flex; min-height: 300px; }
+.views { position: relative; flex: 1 1 auto; display: flex; min-height: max(300px, min(520px, calc(100svh - 300px))); }   /* the picture in view on a laptop (2026-12-29) */
+html.vd-fs .views { min-height: calc(100svh - 150px); }
 .scene3, .pane { position: relative; flex: 1 1 50%; min-width: 0; }
 .scene3 { border-right: 1px solid var(--line); }
 .scene3[hidden] { display: none; }
@@ -54,7 +55,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
 .rail ul.typing { margin: 6px 0 0; padding-left: 1.2em; font-size: 0.86rem; color: var(--muted); }
 .rail ul.typing code { font-family: var(--font-mono); color: var(--ink); }
 .seg.wrap { flex-wrap: wrap; }
-@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: max(700px, 100%); } }
+@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: 100%; } }
 @media (max-width: 820px) { .views { flex-direction: column; min-height: 0; flex: none; } .scene3 { height: 300px; flex: none; border-right: 0; border-bottom: 1px solid var(--line); } .pane { height: 280px; flex: none; } .lower { height: 190px; } }
 </style>
 <link rel="stylesheet" id="vd-paper" href="lib/paper.css">
@@ -64,7 +65,7 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
   <header class="bar">
     <div>
       <h1>Solids of Revolution</h1>
-      <p>Spin a region under any curve around an axis and slice the solid into disks, washers or shells you can count. Raise n and the sum closes in on the integral. Stand squares or semicircles on a base, lay a chain along a curve for its length and bands for its surface area, and add up a cone's or a sphere's moment of inertia slice by slice.</p>
+      <p>Spin a region under any curve around an axis and slice the solid into disks, washers or shells you can count.</p>
     </div>
     <div class="bar-right">
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
@@ -94,6 +95,12 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
         <div class="seg dimseg" role="group" aria-label="Perspective" id="dimSeg"><button type="button" data-dim="3d" aria-pressed="false">3D</button><button type="button" data-dim="flat" aria-pressed="true">Flat</button></div>
         <span class="note" id="note"></span>
       </div>
+      <div class="views" id="views">
+        <div class="scene3" id="scene3" hidden><div class="cap" id="cap3" aria-hidden="true"></div><div class="hint3" id="hint3" aria-hidden="true">Drag to turn, scroll to zoom</div></div>
+        <div class="pane" id="pane">
+          <canvas id="can" tabindex="0" role="img" aria-label="The region between f and g, the axis it turns about and the slices, drawn in the plane. Up and down arrows change n; plus and minus zoom; Space plays or pauses."></canvas>
+        </div>
+      </div>
       <div class="fbar">
         <div class="frow">
           <label for="fx" class="fn f" translate="no">f(x) =</label>
@@ -115,15 +122,10 @@ dl.formulas dd { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; o
         </div>
         <div class="status" id="fxStatus" role="status" aria-live="polite"></div>
       </div>
-      <div class="views" id="views">
-        <div class="scene3" id="scene3" hidden><div class="cap" id="cap3" aria-hidden="true"></div><div class="hint3" id="hint3" aria-hidden="true">Drag to turn, scroll to zoom</div></div>
-        <div class="pane" id="pane">
-          <canvas id="can" tabindex="0" role="img" aria-label="The region between f and g, the axis it turns about and the slices, drawn in the plane. Up and down arrows change n; plus and minus zoom; Space plays or pauses."></canvas>
-        </div>
-      </div>
       <div class="lower" id="lower">
         <canvas id="low" tabindex="0" role="img" aria-label="The sum of n slices against n on a log axis, closing in on the integral. Up and down arrows change n; plus and minus magnify the sums about the integral."></canvas>
       </div>
+      <p class="vd-about">Raise n and the sum closes in on the integral. Stand squares or semicircles on a base, lay a chain along a curve for its length and bands for its surface area, and add up a cone's or a sphere's moment of inertia slice by slice.</p>
     </div>
 
     <aside class="rail">

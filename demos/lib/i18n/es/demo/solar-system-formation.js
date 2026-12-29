@@ -941,5 +941,9 @@ VDI18N.add('es', 'demo/solar-system-formation', {
 "Following Sun.":
   "Siguiendo al Sol.",
 "Following the Sun":
-  "Siguiendo al Sol"
+  "Siguiendo al Sol",
+"Watch a slowly turning cloud of gas and dust collapse into the young Sun and a spinning disk, then follow it all the way to planets.":
+  "Mira cómo una nube de gas y polvo que gira lentamente se derrumba en el Sol joven y un disco que gira, y síguela hasta los planetas.",
+"The whole story runs each step for one cloud and zooms from the cloud's scale down to the planets'; Follow keeps one planet's material in view. The four stages are labs for each step: the collapse, the frost line, how planetesimals grow, and how early ones melt so their iron sinks to a core.":
+  "La historia completa recorre cada paso con una sola nube y se acerca desde la escala de la nube hasta la de los planetas; Seguir mantiene a la vista el material de un planeta. Las cuatro etapas son laboratorios de cada paso: el colapso, la línea de hielo, cómo crecen los planetesimales y cómo los primeros se funden para que su hierro se hunda en un núcleo."
 });
