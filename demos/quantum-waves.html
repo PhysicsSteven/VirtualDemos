@@ -1039,7 +1039,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function cohSigma() { return Math.sqrt(KIN / S.params.h); }   // √(ħ/2mω)
 
   function afterPrepare() {
-    t = 0; absL = 0; absR = 0; measured = false; acc = 0; touched = false;
+    t = 0; absL = 0; absR = 0; measured = false; acc = 0; touched = false; rtPlot = null;
     prepared = { re: Float64Array.from(sim.re), im: Float64Array.from(sim.im) };
     lastObs = observe(sim, split());
     let mx = 0; for (let i = 0; i < sim.N; i++) mx = Math.max(mx, sim.re[i] * sim.re[i] + sim.im[i] * sim.im[i]);
@@ -1167,7 +1167,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
   let nsPerPt = 12;
   /* has the packet reached the step or barrier yet? R and T mean nothing before it has */
-  let touched = false;
+  let touched = false, rtPlot = null;   /* R and T for labels on the wave picture, set once the packet has split */
   function nearZone() { let near = 0; const zone = zoneFor(); for (let i = 0; i < sim.N; i++) if (sim.x[i] > zone[0] && sim.x[i] < zone[1]) near += sim.re[i] * sim.re[i] + sim.im[i] * sim.im[i]; return near * sim.dx; }
   function normSides() {
     let n = 0, wl = 0, wr = 0; const re = sim.re, im = sim.im, W = sim.W, x = sim.x, xs = split();
@@ -1541,6 +1541,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     ctx.beginPath(); ctx.moveTo(L, bot);
     for (let px = L; px <= R + 0.5; px += 1) { const v = Math.min(Vf(invX(px, W)), yt * 2); ctx.lineTo(px, bot - v / yt * (bot - top) * 0.92); }
     ctx.lineTo(R, bot); ctx.closePath(); ctx.fillStyle = T.pot; ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1;
+    /* graphics pass 2026-12-29 (GPT flagship list): a crisp edge on the potential's outline, so where the barrier or step starts
+       and ends reads at a glance; the region itself stays a faint shade (the wave is not drawn as leaking through a wall) */
+    ctx.beginPath(); let onV = false;
+    for (let px = L; px <= R + 0.5; px += 1) { const v = Math.min(Vf(invX(px, W)), yt * 2), y = bot - v / yt * (bot - top) * 0.92; if (v > 1e-9) { onV ? ctx.lineTo(px, y) : (ctx.moveTo(px, bot), ctx.lineTo(px, y)); onV = true; } else if (onV) { ctx.lineTo(px, bot); onV = false; } }
+    ctx.strokeStyle = T.potEdge; ctx.lineWidth = 1.2 * ps; ctx.globalAlpha = 0.85; ctx.stroke(); ctx.globalAlpha = 1;
     ctx.restore();
 
     // y scale
@@ -1571,6 +1576,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     ctx.fillStyle = T.ink; ctx.font = `600 ${11 * ps}px ${T.mono}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
     ctx.fillText(amp ? 'ψ (nm⁻½), band ±|ψ|' : '|ψ|² (nm⁻¹)', L, top - 6 * ps);
+    if (amp && W >= 640 * ps) { let lx = L + ctx.measureText('ψ (nm⁻½), band ±|ψ|').width + 14 * ps;   /* a key for the two curves */
+      for (const [on, txt, col] of [[layers.re, 'Re ψ', T.pos], [layers.im, 'Im ψ', T.neg]]) { if (!on) continue;
+        ctx.strokeStyle = col; ctx.lineWidth = 2 * ps; ctx.beginPath(); ctx.moveTo(lx, top - 11 * ps); ctx.lineTo(lx + 14 * ps, top - 11 * ps); ctx.stroke();
+        ctx.fillStyle = col; ctx.fillText(txt, lx + 18 * ps, top - 6 * ps); lx += 18 * ps + ctx.measureText(txt).width + 12 * ps; } }
 
     ctx.save(); ctx.beginPath(); ctx.rect(L, top, R - L, bot - top); ctx.clip();
     // sample ψ at each column (linear interpolation)
@@ -1602,14 +1611,27 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       const a = Math.sqrt(sc);
       for (let c = 0; c <= cols; c++) { const y = mid - Math.hypot(pr[c], pi[c]) / a * hgt; c ? ctx.lineTo(xs[c], y) : ctx.moveTo(xs[c], y); }
       for (let c = cols; c >= 0; c--) ctx.lineTo(xs[c], mid + Math.hypot(pr[c], pi[c]) / a * hgt);
-      ctx.closePath(); ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.closePath(); ctx.globalAlpha = 0.3; ctx.fill(); ctx.globalAlpha = 1;   /* fainter band, so Re ψ and Im ψ read on top of it */
+      ctx.strokeStyle = T.ink; ctx.globalAlpha = 0.35; ctx.lineWidth = 1 * ps; ctx.stroke(); ctx.globalAlpha = 1;
       const curve = (arr, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = 1.8 * ps; ctx.beginPath();
+        ctx.beginPath();
         for (let c = 0; c <= cols; c++) { const y = mid - arr[c] / a * hgt; c ? ctx.lineTo(xs[c], y) : ctx.moveTo(xs[c], y); }
-        ctx.stroke();
+        ctx.strokeStyle = T.canvas; ctx.globalAlpha = 0.7; ctx.lineWidth = 3.6 * ps; ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8 * ps; ctx.stroke();
       };
       if (layers.re) curve(pr, T.pos);
       if (layers.im) curve(pi, T.neg);
+    }
+    /* once the packet has split, each part carries its share: reflected R over the part that came back, transmitted T over the
+       part that went through (the same numbers as the readouts) */
+    if (rtPlot && !hist) {
+      const sx = X(rtPlot.xs, W), side = (lft) => { let w = 0, wx = 0, hm = 0; for (let c = 0; c <= cols; c++) { if ((xs[c] < sx) !== lft) continue; const d = pr[c] * pr[c] + pi[c] * pi[c]; w += d; wx += d * xs[c]; hm = Math.max(hm, amp ? Math.sqrt(d) / Math.sqrt(sc) * hgt : d / sc * hgt); } return w > 0 ? [wx / w, hm] : [lft ? L + 60 * ps : R - 60 * ps, 0]; };
+      const lab = (txt, lft, col) => { const [cx, hm] = side(lft), y = Math.max(top + 14 * ps, (amp ? mid : bot) - hm - 10 * ps);
+        ctx.font = `600 ${11.5 * ps}px ${T.mono}`; const w = ctx.measureText(txt).width, x = Math.max(L + 4 * ps, Math.min(R - w - 4 * ps, cx - w / 2));
+        ctx.fillStyle = T.canvas; ctx.globalAlpha = 0.8; ctx.fillRect(x - 4 * ps, y - 9 * ps, w + 8 * ps, 17 * ps); ctx.globalAlpha = 1;
+        ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y); };
+      const fromLeft = rtPlot.from > 0;
+      lab(`reflected R = ${pct(rtPlot.R)}`, fromLeft, T.ink); lab(`transmitted T = ${pct(rtPlot.T)}`, !fromLeft, T.ink);
     }
     // histogram of measured copies
     if (hist && copies > 0) {
@@ -1753,6 +1775,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('rNorm').title = sim.xl !== undefined ? `${o.norm.toFixed(4)} still in the grid, ${absorbed.toFixed(4)} absorbed at the edges` : '';
     $('rSpeed').textContent = (speedBase >= 10 ? speedBase.toFixed(0) : speedBase.toFixed(1)) + ' fs/s';
     // scattering
+    if (!(cfg().kind === 'scatter' && PIECES[S.preset])) rtPlot = null;
     if (cfg().kind === 'scatter' && PIECES[S.preset]) {
       const xs = split();
       const L = o.left + absL, Rr = o.right + absR;
@@ -1771,6 +1794,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       else if (!touched) status = 'The packet has not reached the ' + (S.preset === 'step' ? 'step' : 'barrier') + ' yet.';
       else if (near > Math.max(1e-5, 0.01 * Math.min(Tv, Rv)) || (Tv + Rv) < 0.5) status = 'The packet is still at the ' + (S.preset === 'step' ? 'step' : 'barrier') + '; R and T are still changing.';
       else status = `The packet has split. Simulated T = ${pct(Tv)}, against ${pct(Tavg)} predicted for this packet and ${pct(Tpw)} for a plane wave at E₀.`;
+      rtPlot = (!measured && touched && t > 1e-9 && (Tv + Rv) >= 0.5 && !(near > Math.max(1e-5, 0.01 * Math.min(Tv, Rv)))) ? { R: Rv, T: Tv, xs, from } : null;
       $('scatStatus').textContent = status;
     }
     if (full) updateLevelInfo();
@@ -1952,7 +1976,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   $('reset').addEventListener('click', () => {
     if (!prepared) return;
     sim.re.set(prepared.re); sim.im.set(prepared.im);
-    t = 0; absL = 0; absR = 0; measured = false; acc = 0; ticks = []; touched = false;
+    t = 0; absL = 0; absR = 0; measured = false; acc = 0; ticks = []; touched = false; rtPlot = null;
     lastObs = observe(sim, split()); psiScale = psiBase; clearHist(); computeKView(); updateReadouts(true);
   });
   const playBtn = $('play');
