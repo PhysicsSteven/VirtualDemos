@@ -598,10 +598,6 @@ window.VD_SHORTCUTS = {
   "molecules": [
     ["← → ↑ ↓", "Change the separation of the atoms in 0.001 nanometer steps, the level in Energy levels, or the cursor in the HCl spectrum (Shift for bigger steps)", "on the picture or the graph"]
   ],
-  "moon-phases": [
-    ["← → ↑ ↓", "Move the Moon by one day (Shift for a tenth of a day)", "on the orbit picture"],
-    ["← → ↑ ↓", "Change the time of day by 15 minutes (Shift for 1 hour)", "on the sky clock"]
-  ],
   "motion-graphs": [
     ["← →", "Move the time marker (Shift for bigger steps)", "on the picture"],
     ["← →", "Push the cart left or right during a run (Walk the graph, Shift for faster)", "on the picture"]
@@ -775,7 +771,9 @@ window.VD_SHORTCUTS = {
   ],
   "seasons": [
     ["← →", "Step the date back or forward one day (Shift: ten days)", "on the orbit picture or the yearly chart"],
-    ["↑ ↓", "Raise or lower the observer's latitude by half a degree (Shift: 5 degrees)", "on the Earth closeup"]
+    ["↑ ↓", "Raise or lower the observer's latitude by half a degree (Shift: 5 degrees)", "on the Earth closeup"],
+    ["← → ↑ ↓", "Move the Moon by one day (Shift for a tenth of a day)", "on the orbit picture (Moon phases view)"],
+    ["← → ↑ ↓", "Change the time of day by 15 minutes (Shift for 1 hour)", "on the sky clock (Moon phases view)"]
   ],
   "shells-and-x-rays": [
     ["↑ ↓", "Add or remove a proton", "on the picture (Build an atom view)"],

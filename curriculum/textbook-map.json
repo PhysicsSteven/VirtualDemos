@@ -2095,7 +2095,6 @@
           "demos": [
             "celestial-sphere",
             "seasons",
-            "moon-phases",
             "retrograde-motion",
             "rainbows",
             "rotating-frames"
@@ -2223,7 +2222,6 @@
             "solar-system-scale",
             "celestial-sphere",
             "seasons",
-            "moon-phases",
             "gyroscope"
           ],
           "dates": "Dec 2 to 7",
@@ -9766,24 +9764,6 @@
       "url": "demos/molecules.html"
     },
     {
-      "demo": "moon-phases",
-      "course": [
-        "astro",
-        "astro-2203"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet moon-phases (elongation against time for the synodic month, lit fraction against (1 − cos E)/2, moonrise against elongation, eclipse seasons from the drift of the line of nodes) with a key from real runs in TeacherKeys.",
-      "title": "Moon Phases",
-      "url": "demos/moon-phases.html",
-      "handouts": [
-        "moon-phases",
-        "intro-moon"
-      ]
-    },
-    {
       "demo": "celestial-sphere",
       "course": [
         "astro-2203",
@@ -10742,13 +10722,15 @@
       "role": "demo",
       "beyond_book": true,
       "status": "usable",
-      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet seasons (noon altitude against declination, insolation against 1/r² with no tilt, the yearly swing from tilt against distance, the June solstice by latitude) with a key from real runs in TeacherKeys. 2026-10-31 (Claude): two more switches, Sidereal and solar days (a planet's spin against the stars and the Sun, real planets from the NASA fact sheets) and Sundial and clock (equation of time, length of the solar day, analemma), with the Astro 2203 worksheet intro-sidereal-day (NAAP/UNL parity).",
-      "title": "Reasons for Seasons",
+      "note": "Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet seasons (noon altitude against declination, insolation against 1/r² with no tilt, the yearly swing from tilt against distance, the June solstice by latitude) with a key from real runs in TeacherKeys. 2026-10-31 (Claude): two more switches, Sidereal and solar days (a planet's spin against the stars and the Sun, real planets from the NASA fact sheets) and Sundial and clock (equation of time, length of the solar day, analemma), with the Astro 2203 worksheet intro-sidereal-day (NAAP/UNL parity). Merged 2026-12-29 (Steve, condensing overlapping demos) with Moon Phases as the Moon phases view (?mode=moon, control ids mo-; Astronomy module, sky unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet moon-phases (elongation against time for the synodic month, lit fraction against (1 − cos E)/2, moonrise against elongation, eclipse seasons from the drift of the line of nodes) with a key from real runs in TeacherKeys.); the old page forwards there.",
+      "title": "Sun, Earth and Moon",
       "url": "demos/seasons.html",
       "handouts": [
         "seasons",
         "intro-seasons",
-        "intro-sidereal-day"
+        "intro-sidereal-day",
+        "moon-phases",
+        "intro-moon"
       ]
     },
     {

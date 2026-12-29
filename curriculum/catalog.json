@@ -7,13 +7,17 @@
    "demos": [
     {
      "demo": "seasons",
-     "title": "Reasons for Seasons",
-     "desc": "Earth's tilted axis, the Sun's path across your sky, day length and sunlight through the year, and why distance from the Sun is not the reason.",
+     "title": "Sun, Earth and Moon",
+     "desc": "Why we have seasons (Earth's tilt, not its distance), the Sun's path and day length through the year, sidereal and solar days and the sundial against the clock, and the Moon's phases, rise and set times and eclipse seasons.",
      "tags": [
       "axial tilt",
       "solar declination",
       "day length",
-      "insolation"
+      "insolation",
+      "lunar phases",
+      "synodic month",
+      "line of nodes",
+      "eclipses"
      ]
     },
     {
@@ -28,17 +32,6 @@
       "ecliptic",
       "precession",
       "star chart"
-     ]
-    },
-    {
-     "demo": "moon-phases",
-     "title": "Moon Phases",
-     "desc": "Drag the Moon around Earth and see its phase from the ground, when it rises and sets, and why eclipses only happen in eclipse seasons.",
-     "tags": [
-      "lunar phases",
-      "synodic month",
-      "line of nodes",
-      "eclipses"
      ]
     },
     {

@@ -1,7 +1,12 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'../..');
+/* name@part: one view's script of a page that holds several, from its "========== <Part> view" heading to the end of that script
+   (seasons@moon: the Moon phases view of Sun, Earth and Moon, merged from Moon Phases 2026-12-29), so pick() finds that view's names */
 function readDemo(name){
+ const at=name.indexOf('@');
+ if(at>0){const src=readDemo(name.slice(0,at)),part=name.slice(at+1),i=src.search(new RegExp(`/\\* =+ ${part} [a-z ]*view`,'i'));
+  if(i<0)throw Error(`${name}: no view heading`);return src.slice(i,src.indexOf('</script>',i));}
  const file=`demos/${name}.html`;
  return process.env.DEMO_REF?cp.execFileSync('git',['show',`${process.env.DEMO_REF}:${file}`],{cwd:root,encoding:'utf8',maxBuffer:8e6}):fs.readFileSync(path.join(root,file),'utf8');
 }

@@ -132,7 +132,7 @@
      "demos": [
       "retrograde-motion",
       "gyroscope",
-      "moon-phases"
+      "seasons"
      ],
      "worksheets": [
       "intro-precession"
@@ -263,7 +263,7 @@
      "sec": "4.4",
      "title": "The Calendar",
      "demos": [
-      "moon-phases"
+      "seasons"
      ],
      "worksheets": [
       "moon-phases"
@@ -273,7 +273,7 @@
      "sec": "4.5",
      "title": "Phases and Motions of the Moon",
      "demos": [
-      "moon-phases"
+      "seasons"
      ],
      "worksheets": [
       "intro-moon"
@@ -294,7 +294,7 @@
      "sec": "4.7",
      "title": "Eclipses of the Sun and Moon",
      "demos": [
-      "moon-phases"
+      "seasons"
      ],
      "worksheets": [
       "intro-moon"
