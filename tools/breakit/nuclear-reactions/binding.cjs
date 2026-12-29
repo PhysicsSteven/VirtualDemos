@@ -1,4 +1,4 @@
-/* Known values for the break-it test (tools/breakit.cjs), binding-energy. Hook: window.__be (S, reaction, build, ...).
+/* Known values for the break-it test (tools/breakit.cjs), Nuclear Binding Energy, now The curve of binding energy part of nuclear-reactions (read by ../nuclear-reactions.cjs, which prefixes the ids be-). Hook: window.__be (S, reaction, build, ...).
    The selected nucleus: the B and B/A readouts equal B = Z m_H + N m_n − Δ (from the mass excess) and B/A; ⁴He has B = 28.296 MeV,
    ⁵⁶Fe has B/A = 8.790 MeV, ¹H has B = 0. The reaction box: Q from the masses equals the change in total B (D-T: 17.589 MeV, and
    4 ¹H → ⁴He: Q = 26.73 MeV counted from the neutral atoms). The Build view never holds a negative count. */

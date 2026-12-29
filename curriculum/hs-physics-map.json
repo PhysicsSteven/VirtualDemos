@@ -337,7 +337,6 @@
      "sec": "8.1",
      "title": "Linear Momentum, Force, and Impulse",
      "demos": [
-      "impulse",
       "collisions"
      ],
      "worksheets": [
@@ -429,7 +428,7 @@
       "spacetime",
       "relativistic-motion",
       "gps-clocks",
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "gps-clocks",
@@ -953,7 +952,7 @@
      "title": "Nuclear Forces and Radioactivity",
      "demos": [
       "radioactive-decay",
-      "binding-energy"
+      "nuclear-reactions"
      ]
     },
     {
@@ -972,7 +971,6 @@
      "sec": "22.4",
      "title": "Nuclear Fission and Fusion",
      "demos": [
-      "binding-energy",
       "nuclear-reactions"
      ],
      "worksheets": [

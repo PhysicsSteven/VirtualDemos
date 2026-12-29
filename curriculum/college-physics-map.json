@@ -543,7 +543,6 @@
      "sec": "8.1",
      "title": "Linear Momentum and Force",
      "demos": [
-      "impulse",
       "collisions"
      ],
      "worksheets": [
@@ -554,7 +553,7 @@
      "sec": "8.2",
      "title": "Impulse",
      "demos": [
-      "impulse"
+      "collisions"
      ],
      "worksheets": [
       "impulse"
@@ -564,8 +563,7 @@
      "sec": "8.3",
      "title": "Conservation of Momentum",
      "demos": [
-      "collisions",
-      "center-of-mass"
+      "collisions"
      ],
      "worksheets": [
       "collisions",
@@ -2139,7 +2137,7 @@
      "title": "Aberrations",
      "demos": [
       "optics-bench",
-      "telescope-aberrations"
+      "resolution"
      ]
     }
    ]
@@ -2302,7 +2300,7 @@
      "title": "Relativistic Energy",
      "demos": [
       "relativistic-motion",
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "relativistic-energy"
@@ -2534,7 +2532,7 @@
      "sec": "31.3",
      "title": "Substructure of the Nucleus",
      "demos": [
-      "binding-energy",
+      "nuclear-reactions",
       "rutherford"
      ],
      "worksheets": [
@@ -2569,7 +2567,7 @@
      "sec": "31.6",
      "title": "Binding Energy",
      "demos": [
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "binding-energy"
@@ -2643,7 +2641,6 @@
      "title": "Fusion",
      "demos": [
       "nuclear-reactions",
-      "binding-energy",
       "inside-the-sun"
      ],
      "worksheets": [
@@ -2655,8 +2652,7 @@
      "sec": "32.6",
      "title": "Fission",
      "demos": [
-      "nuclear-reactions",
-      "binding-energy"
+      "nuclear-reactions"
      ],
      "worksheets": [
       "nuclear-reactions",
@@ -2776,7 +2772,7 @@
      "sec": "34.4",
      "title": "Dark Matter and Closure",
      "demos": [
-      "rotation-curves",
+      "milky-way",
       "galaxy-clusters",
       "early-universe"
      ],

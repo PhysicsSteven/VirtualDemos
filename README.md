@@ -17,7 +17,7 @@ Interactive physics demonstrations for introductory courses. Each demo is a sing
 | [Cosmic Distance Ladder](demos/distance-ladder.html) | Astronomy | Parallax, Cepheid period luminosity, Type Ia supernovae and Hubble's law, each rung calibrating the next |
 | [Tides](demos/tides.html) | Astronomy | Differential gravity, the two tidal bulges, a city's water level over a day, and spring and neap tides from the Sun and Moon |
 | [Star Slice](demos/star-slice.html) | Astronomy | Cross section of a MESA stellar model: composition, convection, burning shells and white dwarf crystallization (data tools in `tools/star-slice`) |
-| [Galaxy Rotation Curves](demos/rotation-curves.html) | Astronomy | Rotation curves from a bulge, exact exponential disk, gas and dark matter halo, measured by Doppler shifts, against the Milky Way and NGC 3198 |
+| [The Milky Way and Galaxy Rotation Curves](demos/milky-way.html) | Astronomy | Shapley's clusters, stellar populations, the galactic year and spiral arms; rotation curves from a bulge, exact exponential disk, gas and dark matter halo, measured by Doppler shifts, against the Milky Way and NGC 3198 |
 | [Black Holes and Lensing](demos/black-holes.html) | Astronomy | Point lens images and microlensing, an exact Schwarzschild ray traced shadow, and clocks, redshift and tides near real black holes |
 | [Lagrange Points](demos/lagrange-points.html) | Astronomy | The exact restricted three body problem in the rotating frame: Lagrange points, zero velocity curves, Trojans, tadpoles and horseshoes |
 | [White Dwarf Cooling](demos/white-dwarf-cooling.html) | Astronomy | Mestel cooling, crystallization at Γ = 175 with latent heat, a schematic Gaia HR diagram and the white dwarf age clock |

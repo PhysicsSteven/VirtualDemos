@@ -381,8 +381,7 @@
      "demos": [
       "instrument-builder",
       "optics-bench",
-      "resolution",
-      "telescope-aberrations"
+      "resolution"
      ],
      "worksheets": [
       "intro-telescope",
@@ -394,7 +393,6 @@
      "sec": "6.2",
      "title": "Telescopes Today",
      "demos": [
-      "telescope-aberrations",
       "resolution"
      ],
      "worksheets": [
@@ -428,15 +426,14 @@
      "title": "Observations outside Earth’s Atmosphere",
      "demos": [
       "em-waves",
-      "telescope-aberrations"
+      "resolution"
      ]
     },
     {
      "sec": "6.6",
      "title": "The Future of Large Telescopes",
      "demos": [
-      "resolution",
-      "telescope-aberrations"
+      "resolution"
      ],
      "worksheets": [
       "intro-seeing"
@@ -903,7 +900,6 @@
      "title": "Mass, Energy, and the Theory of Relativity",
      "demos": [
       "nuclear-reactions",
-      "binding-energy",
       "inside-the-sun"
      ],
      "worksheets": [
@@ -1251,7 +1247,7 @@
      "demos": [
       "hr-diagram",
       "star-slice",
-      "binding-energy"
+      "nuclear-reactions"
      ]
     }
    ]
@@ -1276,7 +1272,7 @@
      "title": "Evolution of Massive Stars: An Explosive Finish",
      "demos": [
       "star-slice",
-      "binding-energy",
+      "nuclear-reactions",
       "neutron-stars"
      ],
      "worksheets": [
@@ -1421,7 +1417,6 @@
      "sec": "25.3",
      "title": "The Mass of the Galaxy",
      "demos": [
-      "rotation-curves",
       "milky-way"
      ],
      "worksheets": [
@@ -1487,7 +1482,7 @@
      "sec": "26.3",
      "title": "Properties of Galaxies",
      "demos": [
-      "rotation-curves",
+      "milky-way",
       "galaxy-clusters"
      ]
     },
@@ -1588,7 +1583,7 @@
      "title": "The Challenge of Dark Matter",
      "demos": [
       "galaxy-clusters",
-      "rotation-curves",
+      "milky-way",
       "black-holes"
      ],
      "worksheets": [

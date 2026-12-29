@@ -78,7 +78,7 @@ MERGED = {}
 SAME_AS = {c['id']: c['same_as'] for c in json.loads(MAP.read_text())['courses'] if c.get('same_as')}
 INCLUDED = {'astro-2203': 'astro'}
 MERGE_PLACE = {'units': 'sky', 'gyroscope': 'sky', 'rotation': 'gravitation',
-               'instrument-builder': 'telescopes-light', 'optics-bench': 'telescopes-light', 'resolution': 'telescopes-light', 'telescope-aberrations': 'telescopes-light',
+               'instrument-builder': 'telescopes-light', 'optics-bench': 'telescopes-light', 'resolution': 'telescopes-light',
                'em-waves': 'telescopes-light', 'blackbody': 'telescopes-light', 'spectra': 'telescopes-light',
                'radioactive-decay': 'planets', 'fluids': 'planets', 'ideal-gas': 'planets', 'doppler': 'telescopes-light'}   # doppler: Astro 2203 Weeks 3 and 10 (Doppler shift, wobble method), 2026-11-18
 MERGE_UNITS = {'telescopes-light': ('gravitation', {'id': 'telescopes-light', 'title': 'Telescopes and light', 'short': 'Telescopes and light',

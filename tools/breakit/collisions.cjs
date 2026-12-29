@@ -9,7 +9,7 @@ const pre = `const C = window.__col; if (!C || !C.run || !C.S) return true;
   if (run.ballistic !== (M === 'ballistic') || (M === 'sandbox')) return true;
   const sum = (vs, ms, k) => vs.reduce((s, v, i) => s + ms[i] * v[k], 0), KE = (vs, ms) => vs.reduce((s, v, i) => s + 0.5 * ms[i] * (v[0] * v[0] + v[1] * v[1]), 0);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "momentum conserved through the collision (before, after, and the bodies' velocities at the current time)", fn: `(() => { ${pre}
       if (M === 'ballistic' || M === 'cradle' || !run.bodies.length) return true;
@@ -76,3 +76,21 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Collisions, Impulse and Center of Mass has three views (merged 2026-12-29). The checks above are the collisions view's; the
+   Impulse view (from Impulse and Momentum) and the Center of mass view (from Center of Mass) keep their known values in
+   collisions/impulse.cjs and collisions/cm.cjs, written for the pages they came from. Here their element ids get the view's
+   prefix (im-, cm-), each check passes while its view is not on show, and each step opens its view first and the collisions
+   view again after. The collisions view's checks likewise pass while another view shows. */
+const view = (part, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id);
+  const shown = `if (!window.__mom || window.__mom.part !== '${part}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${part} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${part} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.__mom.setPart('${part}'); await new Promise((r) => setTimeout(r, 400));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__mom.setPart('col'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const colOnly = `if (window.__mom && window.__mom.part !== 'col') return true;`;
+const IMP = view('impulse', 'im-', ['out', 'bumpSeg', 'sM', 'sV', 'speedSeg', 'go', 'capture', 'rateSeg'], require('./collisions/impulse.cjs'));
+const CM = view('cm', 'cm-', ['out', 'modeSeg', 'sKick', 'sAng', 'sRatio', 'go', 'sPm', 'sBm', 'addM', 'delM', 'lamPappus', 'axisSeg', 'sStrips', 'lamF', 'lamG', 'lamA', 'lamB'], require('./collisions/cm.cjs'));
+module.exports = { checks: [...own.checks.map((c) => ({ ...c, fn: c.fn.replace('(() => {', '(() => { ' + colOnly) })), ...IMP.checks, ...CM.checks], steps: [...own.steps, ...IMP.steps, ...CM.steps] };

@@ -2179,7 +2179,6 @@
             }
           ],
           "demos": [
-            "rotation-curves",
             "milky-way",
             "galaxy-collisions",
             "active-galaxies",
@@ -2259,7 +2258,6 @@
           "demos": [
             "optics-bench",
             "resolution",
-            "telescope-aberrations",
             "instrument-builder",
             "em-waves",
             "blackbody",
@@ -2478,7 +2476,6 @@
           "sections": [],
           "demos": [
             "radioactive-decay",
-            "binding-energy",
             "nuclear-reactions",
             "shells-and-x-rays"
           ],
@@ -3424,8 +3421,7 @@
       "requirement": "required",
       "status": "usable",
       "demos": [
-        "collisions",
-        "impulse"
+        "collisions"
       ],
       "unit": "momentum"
     },
@@ -3442,7 +3438,6 @@
       "status": "usable",
       "demos": [
         "collisions",
-        "impulse",
         "integrals"
       ],
       "unit": "momentum",
@@ -3510,7 +3505,6 @@
       "status": "usable",
       "demos": [
         "collisions",
-        "center-of-mass",
         "multiple-integrals"
       ],
       "unit": "momentum",
@@ -5527,7 +5521,7 @@
       "demos": [
         "optics-bench",
         "instrument-builder",
-        "telescope-aberrations"
+        "resolution"
       ],
       "unit": "optics",
       "note": "Optics bench: Microscope preset (m_obj, M_eye = 25 cm/f_eye, net M measured from traced rays and the -(16 cm)(25 cm)/(f_obj f_eye) estimate) and Telescope with M = -f_obj/f_eye measured. Added by Claude 2026-10-23."
@@ -6441,8 +6435,7 @@
       "status": "usable",
       "demos": [
         "resolution",
-        "diffraction-grating",
-        "telescope-aberrations"
+        "diffraction-grating"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Circular Apertures and Resolution demo (2026-10-24): exact Airy pattern, first dark ring, Rayleigh criterion; pinhole and screen, two sources, the eye and headlights, Hubble, a camera lens, mystery pinhole. The single slit worksheet of the Diffraction Grating demo points here for round openings (Steve, 2026-10-25).",
       "unit": "wave-optics"
@@ -6636,7 +6629,7 @@
       "demos": [
         "relativistic-motion",
         "compton",
-        "binding-energy"
+        "nuclear-reactions"
       ],
       "note": "Velocity, Momentum and Energy Near c (2026-10-24, Claude): Electron flight view after Bertozzi (1964), K = (γ − 1)mc² by time of flight and E² = (pc)² + (mc²)² with a bending magnet; worksheet relativistic-energy. Compton and binding energy also use E = mc². Volume 3 mapping (2026-10-24, Claude).",
       "unit": "relativity"
@@ -7111,7 +7104,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
+        "nuclear-reactions",
         "rutherford"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Binding energy: chart of nuclides from AME2020 masses; Rutherford: scattering from a small nucleus.",
@@ -7129,7 +7122,7 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy"
+        "nuclear-reactions"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Curve of binding energy and the liquid drop model.",
       "unit": "nuclear"
@@ -7183,9 +7176,8 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
-        "energy-sources",
-        "nuclear-reactions"
+        "nuclear-reactions",
+        "energy-sources"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Nuclear Reactions, Fission and Fusion: Q of ²³⁵U splits and Example 10.9 from masses (worksheet nuclear-reactions); a chain reaction by generations with Terrell's random ν, and a Monte Carlo bare sphere of ²³⁵U or ²³⁹Pu metal in which students find the critical radius and mass (worksheet critical-mass). Binding energy curve and energy sources (200 MeV per fission) as before.",
       "unit": "nuclear"
@@ -7203,9 +7195,8 @@
       "requirement": "module",
       "status": "usable",
       "demos": [
-        "binding-energy",
-        "star-slice",
-        "nuclear-reactions"
+        "nuclear-reactions",
+        "star-slice"
       ],
       "note": "Volume 3 mapping (2026-10-24, Claude). Nuclear Reactions, Fission and Fusion: D–T and D–D Q values (worksheet nuclear-reactions); the Coulomb barrier, the Gamow peak from the Maxwell–Boltzmann tail and tunneling, ⟨σv⟩ for p + p and D + T against temperature, why the Sun is 1.5 × 10⁷ K and reactors 10⁸ K (worksheet fusion-gamow). Binding energy curve and star slice as before.",
       "unit": "nuclear",
@@ -7380,49 +7371,6 @@
       ]
     },
     {
-      "demo": "binding-energy",
-      "course": [
-        "modern",
-        "medical-physics"
-      ],
-      "sections": [
-        {
-          "vol": 3,
-          "sec": "5.9",
-          "title": "Relativistic Energy"
-        },
-        {
-          "vol": 3,
-          "sec": "10.1",
-          "title": "Properties of Nuclei"
-        },
-        {
-          "vol": 3,
-          "sec": "10.2",
-          "title": "Nuclear Binding Energy"
-        },
-        {
-          "vol": 3,
-          "sec": "10.5",
-          "title": "Fission"
-        },
-        {
-          "vol": 3,
-          "sec": "10.6",
-          "title": "Nuclear Fusion"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "Binding energies of every nuclide with a measured mass (AME2020), the liquid drop model with its terms, shell effects and the chart of nuclides; Q values of D + T, uranium 235 fission, the proton chain and triple alpha. Readings and Export to worksheet added 2026-10-24 (Claude): worksheet The Curve of Binding Energy, key in TeacherKeys.",
-      "title": "Nuclear Binding Energy",
-      "url": "demos/binding-energy.html",
-      "handouts": [
-        "binding-energy"
-      ]
-    },
-    {
       "demo": "black-holes",
       "course": [
         "astro"
@@ -7585,28 +7533,6 @@
       ],
       "title": "Hanging Chains and Arches",
       "url": "demos/catenary.html"
-    },
-    {
-      "demo": "center-of-mass",
-      "course": [
-        "physics-1"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "9.6",
-          "title": "Center of Mass"
-        }
-      ],
-      "role": "demo",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-10-22 (Claude). Masses on a plate (drag, add, remove, set mass), exploding firework (mass split, explosion speed and direction) and walking on a boat (masses); CM marker and coordinates; Blind hides the CM.",
-      "handouts": [
-        "center-of-mass"
-      ],
-      "title": "Center of Mass",
-      "url": "demos/center-of-mass.html"
     },
     {
       "demo": "chladni",
@@ -7833,11 +7759,13 @@
       "role": "lab",
       "beyond_book": false,
       "status": "usable",
-      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open.",
+      "note": "OpenStax student handout and matching private guide aligned on 2026-10-22; current controls and numerical reference checks passed. Browser/classroom acceptance remains open. 2026-12-29 (Steve: one big demo with everything relevant beats several for similar things): Impulse and Momentum (new 2026-10-22: a cart into a bumper on a force sensor, stiff spring, soft spring or clay, sample rates 200 Hz to 10 kHz, exact F(t), readings and per run F(t) CSV, Blind hides the area, the momentum change and the peak force) became this demo's Impulse view (?scene=impulse, ids im-), and Center of Mass (new 2026-10-22: masses on a plate, an exploding firework, walking on a boat, and since 2026-11-19 a plate bounded by curves with strips, Pappus and a pin to balance it on) its Center of mass view (?scene=cm, ids cm-); impulse.html and center-of-mass.html forward. Each view sends its readings to its own worksheet.",
       "handouts": [
-        "collisions"
+        "collisions",
+        "impulse",
+        "center-of-mass"
       ],
-      "title": "Collisions and Momentum",
+      "title": "Collisions, Impulse and Center of Mass",
       "url": "demos/collisions.html"
     },
     {
@@ -9335,33 +9263,6 @@
       ]
     },
     {
-      "demo": "impulse",
-      "course": [
-        "physics-1"
-      ],
-      "sections": [
-        {
-          "vol": 1,
-          "sec": "9.1",
-          "title": "Linear Momentum"
-        },
-        {
-          "vol": 1,
-          "sec": "9.2",
-          "title": "Impulse and Collisions"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-10-22 (Claude). Cart into a bumper on a force sensor: stiff spring, soft spring or clay; cart mass and launch speed; sample rate 200 Hz/1 kHz/10 kHz; motion detector velocities; exact F(t); Capture, readings CSV and per-run F(t) CSV; Blind hides the area, Δp and peak force. Student/private instructor lab completed 2026-10-22, including signed impulse, independent force CSV integration, bumper comparison and sensor sampling. Source/core/reference checks only; browser/classroom acceptance pending.",
-      "handouts": [
-        "impulse"
-      ],
-      "title": "Impulse and Momentum",
-      "url": "demos/impulse.html"
-    },
-    {
       "demo": "induced-electric-field",
       "course": [
         "physics-2"
@@ -9819,6 +9720,21 @@
       "sections": [
         {
           "vol": 3,
+          "sec": "5.9",
+          "title": "Relativistic Energy"
+        },
+        {
+          "vol": 3,
+          "sec": "10.1",
+          "title": "Properties of Nuclei"
+        },
+        {
+          "vol": 3,
+          "sec": "10.2",
+          "title": "Nuclear Binding Energy"
+        },
+        {
+          "vol": 3,
           "sec": "10.4",
           "title": "Nuclear Reactions"
         },
@@ -9841,15 +9757,16 @@
       "role": "lab",
       "beyond_book": true,
       "status": "usable",
-      "note": "New 2026-10-24 (Claude). Four views: Reactions (balance Z and A, Q from AME2020 atomic masses, thresholds, relativistic two body kinematics; famous reactions and OpenStax Examples 10.7 and 10.9); Chain reaction (generations with factor k and Terrell's ν distribution, and a Monte Carlo bare sphere with Chadwick 2021 one group constants for finding the critical size); Fusion (Coulomb barrier, Gamow peak, ⟨σv⟩ for p + p and D + T, beyond the book); Dose (γ point source, inverse square, NIST attenuation, Gy and Sv, background). Four worksheets with keys from real runs in TeacherKeys.",
+      "note": "New 2026-10-24 (Claude). Four views: Reactions (balance Z and A, Q from AME2020 atomic masses, thresholds, relativistic two body kinematics; famous reactions and OpenStax Examples 10.7 and 10.9); Chain reaction (generations with factor k and Terrell's ν distribution, and a Monte Carlo bare sphere with Chadwick 2021 one group constants for finding the critical size); Fusion (Coulomb barrier, Gamow peak, ⟨σv⟩ for p + p and D + T, beyond the book); Dose (γ point source, inverse square, NIST attenuation, Gy and Sv, background). Four worksheets with keys from real runs in TeacherKeys. 2026-12-29 (Steve, condensing overlapping demos: one demo with everything relevant beats two for similar things): Nuclear Binding Energy became this page's second part, The curve of binding energy (?scene=binding, ids be-): binding energies of every nuclide with a measured mass (AME2020), the liquid drop model with its terms, shell effects, the chart of nuclides and Build a nucleus (NUBASE2020); Q values of D + T, uranium 235 fission, the proton chain and triple alpha. Worksheet binding-energy. demos/binding-energy.html forwards there.",
       "handouts": [
         "nuclear-reactions",
         "critical-mass",
         "fusion-gamow",
         "radiation-dose",
-        "mp-shielding-barrier"
+        "mp-shielding-barrier",
+        "binding-energy"
       ],
-      "title": "Nuclear Reactions, Fission and Fusion",
+      "title": "Nuclear Reactions and Binding Energy",
       "url": "demos/nuclear-reactions.html"
     },
     {
@@ -10424,30 +10341,6 @@
       "sections": [
         {
           "vol": 3,
-          "sec": "4.5",
-          "title": "Circular Apertures and Resolution"
-        }
-      ],
-      "role": "lab",
-      "beyond_book": false,
-      "status": "usable",
-      "note": "New 2026-10-24 (Claude). Exact Airy pattern I = I0[2J1(x)/x]^2 (J1 from Bessel's integral, tested against its tabulated zeros), first dark ring at sin θ = 1.2197 λ/D, two incoherent sources and Rayleigh's criterion with a line profile and cursor. Setups: laser through a pinhole onto a screen, two point sources and an iris, headlights and the eye (3.00 mm pupil, 1.30 m, textbook Chapter 4 problem), Hubble (2.40 m, 2.0 million ly, textbook example), a 50 mm camera lens by f-number, mystery pinhole. Worksheet resolution with a key from a real run in TeacherKeys.",
-      "handouts": [
-        "resolution",
-        "intro-resolution"
-      ],
-      "title": "Circular Apertures and Resolution",
-      "url": "demos/resolution.html"
-    },
-    {
-      "demo": "telescope-aberrations",
-      "course": [
-        "astro-2203",
-        "physics-2"
-      ],
-      "sections": [
-        {
-          "vol": 3,
           "sec": "2.8",
           "title": "Microscopes and Telescopes"
         },
@@ -10458,15 +10351,17 @@
         }
       ],
       "role": "lab",
-      "beyond_book": true,
+      "beyond_book": false,
       "status": "usable",
-      "note": "New 2026-11-01 (Claude), Steve's idea: an aberrations puzzle. The star's image is |FFT|² of the aperture with a ray traced wavefront error (exact conic mirror; exact spherical lens surfaces with Snell's law and Schott Sellmeier glass), Kolmogorov phase screens with subharmonics, and adaptive optics removing Zernike shapes. Setups: moving air, perfect, out of focus, spherical mirror, coma, pinched mirror, single lens, achromat, Hubble 1990 and 1993, adaptive optics, mystery telescope (diagnose the cause, then fix it). Tests against Airy, Seidel, Abbe numbers, the Allen report and Noll's residuals. Worksheet intro-aberrations (Astro 2203 Week 3, supplementary) with a key in TeacherKeys.",
+      "note": "New 2026-10-24 (Claude). Exact Airy pattern I = I0[2J1(x)/x]^2 (J1 from Bessel's integral, tested against its tabulated zeros), first dark ring at sin θ = 1.2197 λ/D, two incoherent sources and Rayleigh's criterion with a line profile and cursor. Setups: laser through a pinhole onto a screen, two point sources and an iris, headlights and the eye (3.00 mm pupil, 1.30 m, textbook Chapter 4 problem), Hubble (2.40 m, 2.0 million ly, textbook example), a 50 mm camera lens by f-number, mystery pinhole. Worksheet resolution with a key from a real run in TeacherKeys. Merged 2026-12-29 with Telescope Aberrations (Steve: one demo with everything relevant beats several for similar things): two views, Light through a hole (?scene=hole) and A star through a telescope (?scene=telescope, ids ta-). New 2026-11-01 (Claude), Steve's idea: an aberrations puzzle. The star's image is |FFT|² of the aperture with a ray traced wavefront error (exact conic mirror; exact spherical lens surfaces with Snell's law and Schott Sellmeier glass), Kolmogorov phase screens with subharmonics, and adaptive optics removing Zernike shapes. Setups: moving air, perfect, out of focus, spherical mirror, coma, pinched mirror, single lens, achromat, Hubble 1990 and 1993, adaptive optics, mystery telescope (diagnose the cause, then fix it). Tests against Airy, Seidel, Abbe numbers, the Allen report and Noll's residuals. Worksheet intro-aberrations (Astro 2203 Week 3, supplementary) with a key in TeacherKeys.",
       "handouts": [
+        "resolution",
+        "intro-resolution",
         "intro-aberrations",
         "intro-seeing"
       ],
-      "title": "Telescope Aberrations",
-      "url": "demos/telescope-aberrations.html"
+      "title": "Resolution and Star Images",
+      "url": "demos/resolution.html"
     },
     {
       "demo": "resonators",
@@ -10606,22 +10501,6 @@
       "url": "demos/rotation.html",
       "handouts": [
         "rotation"
-      ]
-    },
-    {
-      "demo": "rotation-curves",
-      "course": [
-        "astro"
-      ],
-      "sections": [],
-      "role": "demo",
-      "beyond_book": true,
-      "status": "usable",
-      "note": "Astronomy module, galaxies and cosmology unit. 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet rotation-curves (the Sun's mass from v² against 1/r, the Milky Way's mass inside r against the visible mass, 21 cm and Hα Doppler speeds) with a key from real runs in TeacherKeys.",
-      "title": "Galaxy Rotation Curves",
-      "url": "demos/rotation-curves.html",
-      "handouts": [
-        "rotation-curves"
       ]
     },
     {
@@ -12454,11 +12333,12 @@
       "role": "demo",
       "beyond_book": true,
       "status": "usable",
-      "note": "Astronomy module, galaxies and cosmology unit. New 2026-11-17 (Claude, group C). Views: Shapley's clusters (157 globular clusters from Harris 1996, 2010 edition, measured brightest first with RR Lyrae at the book's 50 L☉ and dust corrected or not; the median center), Two populations ([Fe/H] split), Galactic year (R₀ = 8.178 kpc, v = 229 km/s, Eilers et al. 2019 rotation curve against Kepler), Spiral arms (material arms wind up; a density wave slows stars in the arms). Notes milky-way; worksheet galaxy-center (2026-11-17).",
-      "title": "The Milky Way and Spiral Arms",
+      "note": "Astronomy module, galaxies and cosmology unit. New 2026-11-17 (Claude, group C). Views: Shapley's clusters (157 globular clusters from Harris 1996, 2010 edition, measured brightest first with RR Lyrae at the book's 50 L☉ and dust corrected or not; the median center), Two populations ([Fe/H] split), Galactic year (R₀ = 8.178 kpc, v = 229 km/s, Eilers et al. 2019 rotation curve against Kepler), Spiral arms (material arms wind up; a density wave slows stars in the arms). Notes milky-way; worksheet galaxy-center (2026-11-17). 2026-12-29 (Steve's merge): Galaxy Rotation Curves is now this page's second part, Rotation curves and dark matter (?scene=curves, ids rc-): 2026-10-24 (Claude): Record reading and Export to worksheet; interactive worksheet rotation-curves (the Sun's mass from v² against 1/r, the Milky Way's mass inside r against the visible mass, 21 cm and Hα Doppler speeds) with a key from real runs in TeacherKeys.",
+      "title": "The Milky Way and Galaxy Rotation Curves",
       "url": "demos/milky-way.html",
       "handouts": [
-        "galaxy-center"
+        "galaxy-center",
+        "rotation-curves"
       ]
     },
     {

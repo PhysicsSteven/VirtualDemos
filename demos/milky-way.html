@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="lib/vd.css">
 <script src="lib/vd.js"></script>
 <script src="lib/vdpanel.js"></script>
-<title>The Milky Way and Spiral Arms</title>
+<title>The Milky Way and Galaxy Rotation Curves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -17,25 +17,64 @@
 :root { --sky: #0b0f18; --sky-ink: #e9e4dc; --sky-muted: #a49d92; --poor: #e08a2c; --rich: #3fae8c; --young: #8fc4ff; --sunc: #ffcf4a; --gas: #d8607a; --pick: #ffffff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --poor: #ffab55; --rich: #5fd6ae; } }
 :root[data-theme="dark"] { --poor: #ffab55; --rich: #5fd6ae; }
-.stage { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
-.stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.stage-ctl .count { margin-left: auto; font-size: 0.82rem; color: var(--muted); }
-#rateTag { margin-left: 0.6em; font-size: 0.74rem; opacity: 0.85; }.pane { position: relative; flex: 1 1 auto; min-height: 400px; background: var(--sky); }
-.pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
-.pane canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.curvebox { position: relative; flex: none; height: 220px; border-top: 1px solid var(--line); background: var(--canvas); }
-.curvebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
-.shelf-card { flex: 1 1 520px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-content: start; gap: 8px 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
-.shelf-card > .card-title { grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-.shelf-card > .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-.shelf-card .lab { font-size: 0.8rem; color: var(--muted); }
-.shelf-card .slider-head output { white-space: nowrap; }
+#stage { position: relative; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); }
+#stage .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
+#stage .stage-ctl .count { margin-left: auto; font-size: 0.82rem; color: var(--muted); }
+#rateTag { margin-left: 0.6em; font-size: 0.74rem; opacity: 0.85; }#stage .pane { position: relative; flex: 1 1 auto; min-height: 400px; background: var(--sky); }
+#stage .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+#stage .pane canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#stage .curvebox { position: relative; flex: none; height: 220px; border-top: 1px solid var(--line); background: var(--canvas); }
+#stage .curvebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#stage .shelf { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
+#stage .shelf-card { flex: 1 1 520px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-content: start; gap: 8px 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
+#stage .shelf-card > .card-title { grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+#stage .shelf-card > .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+#stage .shelf-card .lab { font-size: 0.8rem; color: var(--muted); }
+#stage .shelf-card .slider-head output { white-space: nowrap; }
 .seg { flex-wrap: wrap; }
 .readout .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
-@media (max-width: 820px) { .pane { min-height: 0; height: 420px; flex: none; } .curvebox { height: 210px; } .shelf-card { flex: 1 1 100%; } }
-@media (max-width: 520px) { .shelf-card { grid-template-columns: minmax(0, 1fr); } .pane { height: 380px; } .curvebox { height: 220px; } }
-@media (min-width: 821px) { .bench > .stage { align-self: start; min-height: max(760px, 100%); } :root[data-projector="on"] .bench > .stage { min-height: max(440px, 100%); } }
+@media (max-width: 820px) { #stage .pane { min-height: 0; height: 420px; flex: none; } #stage .curvebox { height: 210px; } #stage .shelf-card { flex: 1 1 100%; } }
+@media (max-width: 520px) { #stage .shelf-card { grid-template-columns: minmax(0, 1fr); } #stage .pane { height: 380px; } #stage .curvebox { height: 220px; } }
+@media (min-width: 821px) { .bench > #stage { align-self: start; min-height: max(760px, 100%); } :root[data-projector="on"] .bench > #stage { min-height: max(440px, 100%); } }
+/* ---------- the rotation curves part (#rc-stage and its sidebar, .rc-scn): Galaxy Rotation Curves' own styles until 2026-12-29 ---------- */
+#rc-stage { --gas: #12714f; --halo: #7a4cc0; --sun: #d99a0b; --sky: #111926; --sky-ink: #e1e7ef; --sky-muted: #8f9cb0; --sky-accent: #7fb0ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rc-stage { --gas: #4fd1a0; --halo: #b896ff; --sun: #f5c451; --sky: #080c12; } }
+:root[data-theme="dark"] #rc-stage { --gas: #4fd1a0; --halo: #b896ff; --sun: #f5c451; --sky: #080c12; }
+#rc-stage { position: relative; min-height: 540px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--canvas); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#rc-stage .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+#rc-stage .count { margin-left: auto; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+#rc-stage .pane { position: relative; min-height: 0; }
+#rc-can { touch-action: none; outline: none; display: block; }
+#rc-can:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rc-scn h3 { margin: 4px 0 0; font-size: 0.86rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+#rc-stage .btn, .rc-scn .btn { font-weight: 700; }
+.rc-scn .inline .lab { font-size: 0.88rem; }
+.rc-scn input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+.rc-scn .comp { display: flex; flex-direction: column; gap: 8px; padding-left: 10px; border-left: 3px solid var(--c, var(--line)); }
+.rc-scn .comp.off > div { opacity: 0.5; }
+.rc-scn .readout dd small, .rc-scn .ok { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+.rc-scn .parts { font-size: 0.86rem !important; }
+.rc-scn .formula { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; line-height: 1.6; }
+.rc-scn .toggles input, .rc-scn .check input { accent-color: var(--accent); margin: 0; }
+.rc-scn .swatch.tot { border-color: var(--ink); border-top-width: 3px; }
+.rc-scn .swatch.vis { border-color: var(--ink); border-top-style: dashed; }
+.rc-scn .swatch.kep { border-color: var(--muted); border-top-style: dotted; border-top-width: 2px; }
+.rc-scn .swatch.b { border-color: var(--pos); }
+.rc-scn .swatch.d { border-color: var(--equi); }
+.rc-scn .swatch.g { border-color: #12714f; }
+.rc-scn .swatch.h { border-color: #7a4cc0; }
+:root[data-theme="dark"] .rc-scn .swatch.g { border-color: #4fd1a0; } :root[data-theme="dark"] .rc-scn .swatch.h { border-color: #b896ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rc-scn .swatch.g { border-color: #4fd1a0; } :root:not([data-theme="light"]) .rc-scn .swatch.h { border-color: #b896ff; } }
+.rc-scn .swatch.dat { width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; margin: 0 6px; }
+.rc-scn .swatch.spec { width: 10px; height: 10px; border: 0; background: var(--accent); transform: rotate(45deg); margin: 0 6px; }
+@media (min-width: 821px) and (max-height: 820px) { :root[data-projector="on"] #rc-stage { min-height: 440px; } }
+@media (max-width: 820px) {
+  #rc-stage .btn, #rc-stage .seg button, .rc-scn .chips button, .rc-scn .btn, .rc-scn .seg button { min-height: 36px; }
+  .rc-scn input[type="range"] { min-height: 28px; }
+  #rc-stage { height: 86vh; min-height: 680px; }
+}
+/* the part switch */
+#partSeg { flex-direction: column; width: 100%; } #partSeg button { text-align: left; }
 </style>
 <link rel="stylesheet" id="vd-look" href="lib/look.css">
 <script id="vd-gear" src="lib/gear.js"></script>
@@ -45,11 +84,11 @@
 <div class="app">
   <header class="bar">
     <div>
-      <h1>The Milky Way and Spiral Arms</h1>
-      <p>We live inside a flat disk of stars, so mapping it is like mapping a forest from inside, in fog. Use the real globular clusters to find the center as Shapley did, sort the stars into two populations, time the Sun's lap around the Galaxy, and see why the spiral arms are a traffic jam rather than a fixed string of stars.</p>
+      <h1>The Milky Way and Galaxy Rotation Curves</h1>
+      <p>We live inside a flat disk of stars, so mapping it is like mapping a forest from inside, in fog. Find the center as Shapley did, sort the stars into two populations, time the Sun's lap and see why the spiral arms are a traffic jam. Then weigh a galaxy from how fast it turns: the outer stars move too fast for the matter we can see, and the extra pull comes from a halo of dark matter.</p>
     </div>
     <div class="bar-right">
-      <div class="units mono" id="units">1 kpc = 3,262 ly · R₀ = 8.178 kpc</div>
+      <div class="units mono" id="units" data-mw="1 kpc = 3,262 ly · R₀ = 8.178 kpc">1 kpc = 3,262 ly · R₀ = 8.178 kpc</div>
       <!-- vd-reset --><button type="button" class="proj vd-reset" id="vdReset" title="Put every control, preset and the simulation back the way the page opened">Reset all</button><!-- /vd-reset -->
       <button type="button" class="proj" id="proj" aria-pressed="false">Projector</button>
       <!-- vd-qr --><button type="button" class="vd-qr" data-url="https://physicssteven.github.io/VirtualDemos/demos/milky-way.html" title="Show a large QR code to open this demo on a phone" aria-label="Show QR code for phones"><svg viewBox="0 0 41 41" role="img" aria-label="QR code for https://physicssteven.github.io/VirtualDemos/demos/milky-way.html" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M2 2h7v1h-7zM10 2h3v1h-3zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h1v1h-1zM26 2h5v1h-5zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h4v1h-4zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h2v1h-2zM16 4h2v1h-2zM19 4h7v1h-7zM28 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h2v1h-2zM20 5h2v1h-2zM25 5h5v1h-5zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h2v1h-2zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM29 6h2v1h-2zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM15 7h1v1h-1zM18 7h1v1h-1zM20 7h5v1h-5zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM19 9h4v1h-4zM24 9h2v1h-2zM28 9h1v1h-1zM30 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM15 10h2v1h-2zM20 10h2v1h-2zM24 10h3v1h-3zM30 10h6v1h-6zM38 10h1v1h-1zM2 11h3v1h-3zM6 11h2v1h-2zM9 11h4v1h-4zM14 11h2v1h-2zM18 11h1v1h-1zM21 11h3v1h-3zM27 11h1v1h-1zM29 11h2v1h-2zM34 11h4v1h-4zM3 12h1v1h-1zM6 12h3v1h-3zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM22 12h3v1h-3zM28 12h2v1h-2zM31 12h1v1h-1zM33 12h2v1h-2zM2 13h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM14 13h3v1h-3zM19 13h1v1h-1zM23 13h2v1h-2zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h2v1h-2zM36 13h2v1h-2zM2 14h2v1h-2zM5 14h2v1h-2zM8 14h3v1h-3zM14 14h4v1h-4zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h4v1h-4zM29 14h4v1h-4zM36 14h3v1h-3zM4 15h4v1h-4zM9 15h1v1h-1zM14 15h1v1h-1zM16 15h4v1h-4zM21 15h1v1h-1zM24 15h2v1h-2zM28 15h3v1h-3zM34 15h2v1h-2zM5 16h1v1h-1zM7 16h4v1h-4zM12 16h2v1h-2zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM29 16h1v1h-1zM32 16h6v1h-6zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h3v1h-3zM15 17h1v1h-1zM17 17h1v1h-1zM21 17h3v1h-3zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM33 17h2v1h-2zM36 17h1v1h-1zM38 17h1v1h-1zM4 18h1v1h-1zM7 18h2v1h-2zM11 18h1v1h-1zM13 18h2v1h-2zM18 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM31 18h3v1h-3zM35 18h2v1h-2zM38 18h1v1h-1zM6 19h1v1h-1zM11 19h2v1h-2zM20 19h2v1h-2zM24 19h1v1h-1zM26 19h4v1h-4zM33 19h3v1h-3zM37 19h1v1h-1zM2 20h2v1h-2zM5 20h1v1h-1zM7 20h8v1h-8zM16 20h2v1h-2zM19 20h3v1h-3zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h6v1h-6zM3 21h5v1h-5zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h4v1h-4zM21 21h3v1h-3zM25 21h2v1h-2zM28 21h4v1h-4zM36 21h2v1h-2zM2 22h2v1h-2zM6 22h3v1h-3zM12 22h2v1h-2zM19 22h1v1h-1zM22 22h5v1h-5zM29 22h1v1h-1zM31 22h3v1h-3zM36 22h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM16 23h3v1h-3zM22 23h2v1h-2zM25 23h1v1h-1zM29 23h3v1h-3zM33 23h2v1h-2zM37 23h1v1h-1zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h2v1h-2zM14 24h1v1h-1zM17 24h3v1h-3zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h6v1h-6zM2 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM17 25h1v1h-1zM19 25h4v1h-4zM24 25h1v1h-1zM26 25h1v1h-1zM29 25h2v1h-2zM33 25h2v1h-2zM36 25h1v1h-1zM38 25h1v1h-1zM3 26h1v1h-1zM6 26h1v1h-1zM8 26h3v1h-3zM15 26h2v1h-2zM20 26h1v1h-1zM24 26h3v1h-3zM29 26h4v1h-4zM35 26h3v1h-3zM2 27h3v1h-3zM9 27h2v1h-2zM12 27h2v1h-2zM15 27h2v1h-2zM18 27h1v1h-1zM21 27h2v1h-2zM25 27h1v1h-1zM27 27h4v1h-4zM34 27h2v1h-2zM5 28h1v1h-1zM7 28h2v1h-2zM10 28h3v1h-3zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h3v1h-3zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h4v1h-4zM36 28h1v1h-1zM6 29h2v1h-2zM9 29h1v1h-1zM19 29h2v1h-2zM23 29h4v1h-4zM30 29h1v1h-1zM33 29h2v1h-2zM36 29h1v1h-1zM2 30h2v1h-2zM7 30h3v1h-3zM13 30h3v1h-3zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h3v1h-3zM25 30h2v1h-2zM29 30h6v1h-6zM36 30h1v1h-1zM38 30h1v1h-1zM10 31h2v1h-2zM13 31h2v1h-2zM18 31h3v1h-3zM25 31h2v1h-2zM28 31h1v1h-1zM30 31h1v1h-1zM34 31h1v1h-1zM2 32h7v1h-7zM10 32h1v1h-1zM13 32h2v1h-2zM16 32h3v1h-3zM20 32h1v1h-1zM22 32h4v1h-4zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM12 33h1v1h-1zM17 33h1v1h-1zM23 33h1v1h-1zM26 33h1v1h-1zM30 33h1v1h-1zM34 33h3v1h-3zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h6v1h-6zM17 34h2v1h-2zM22 34h1v1h-1zM25 34h2v1h-2zM30 34h8v1h-8zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM14 35h1v1h-1zM16 35h1v1h-1zM20 35h2v1h-2zM23 35h3v1h-3zM27 35h1v1h-1zM29 35h5v1h-5zM35 35h2v1h-2zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM12 36h1v1h-1zM15 36h3v1h-3zM19 36h1v1h-1zM21 36h1v1h-1zM25 36h1v1h-1zM28 36h3v1h-3zM32 36h1v1h-1zM36 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h2v1h-2zM14 37h1v1h-1zM17 37h10v1h-10zM28 37h2v1h-2zM32 37h1v1h-1zM34 37h1v1h-1zM36 37h2v1h-2zM2 38h7v1h-7zM10 38h2v1h-2zM19 38h1v1h-1zM22 38h3v1h-3zM26 38h1v1h-1zM29 38h1v1h-1zM32 38h2v1h-2zM36 38h3v1h-3z"/></svg></button><!-- /vd-qr -->
@@ -57,7 +96,7 @@
   </header>
 
   <main class="bench">
-    <div class="stage" id="stage">
+    <div class="stage" id="stage" data-scene="milky">
       <div class="stage-ctl">
         <div class="seg" role="group" aria-label="View" id="viewSeg">
           <button type="button" data-v="sh" aria-pressed="true">Shapley's clusters</button>
@@ -112,6 +151,7 @@
           <div class="wide">
             <label class="check"><input type="checkbox" id="measured" checked><span>Speed from the measured rotation curve</span></label>
             <label class="check"><input type="checkbox" id="ghost"><span>Ghost: if all the mass sat inside the Sun's orbit</span></label>
+            <button type="button" class="btn" id="toCurve" title="Open the rotation curves part on the Milky Way setup: the same measured curve, built from the bulge, the disks and a dark matter halo">Weigh the Milky Way from its rotation curve</button>
           </div>
         </div>
         <div class="shelf-card" id="cardArm" role="group" aria-label="The spiral arms" hidden>
@@ -134,8 +174,36 @@
       </div>
     </div>
 
+    <div class="stage" id="rc-stage" data-scene="curves" hidden>
+      <div class="stage-ctl">
+        <div class="seg" role="group" aria-label="Galaxy view">
+          <button type="button" id="rc-vFace" aria-pressed="true">Face on</button>
+          <button type="button" id="rc-vEdge" aria-pressed="false">Edge on, Doppler</button>
+        </div>
+        <div class="seg" role="group" aria-label="Perspective" id="rc-viewSeg">
+          <button type="button" data-dim="3d" aria-pressed="true">3D</button>
+          <button type="button" data-dim="flat" aria-pressed="false">Flat</button>
+        </div>
+        <button type="button" class="btn" id="rc-play" data-vd-key="play">Pause</button>
+        <button type="button" class="btn" id="rc-reset" data-vd-key="reset">Reset</button>
+        <span class="count mono" id="rc-clock" aria-live="off"></span>
+      </div>
+      <div class="pane" id="rc-pane">
+        <canvas id="rc-can" tabindex="0" aria-label="Left: a galaxy drawn from the mass model, face on with tracer stars and their speeds, or edge on with a spectrograph slit and the spectrum it records. Right: the rotation curve, orbital speed against radius, with each mass component, the prediction of the visible matter alone, and measured points. Drag the dashed ring or the vertical line to choose a radius; drag the round handles on the component curves to change their mass and size. Keys: left and right move the radius, up and down change the halo density, space plays or pauses, V switches the view, H turns the halo on or off, R resets the clock."></canvas>
+      </div>
+    </div>
+
     <aside class="rail">
-      <!-- vd-handout --><a class="handout" href="../curriculum/labs/students/galaxy-center.html" target="galaxy-center-worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Handout and worksheet</a><!-- /vd-handout -->
+      <!-- vd-handout --><details class="handout-menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Handouts and worksheets</summary><ul><li><a href="../curriculum/labs/students/galaxy-center.html" target="galaxy-center-worksheet">Worksheet 1: Finding the Center of the Galaxy and Weighing It</a></li><li><a href="../curriculum/labs/students/rotation-curves.html" target="rotation-curves-worksheet">Worksheet 2: Weighing a Galaxy</a></li></ul></details><!-- /vd-handout -->
+      <section>
+        <h2>Part</h2>
+        <div class="seg full" role="group" aria-label="Part" id="partSeg">
+          <button type="button" data-part="milky" aria-pressed="true">Our galaxy, the Milky Way</button>
+          <button type="button" data-part="curves" aria-pressed="false">Rotation curves and dark matter</button>
+        </div>
+        <p class="hint" id="partLine"></p>
+      </section>
+      <div class="scn" data-scene="milky">
       <section>
         <h2>Setups</h2>
         <div class="chips" id="presets">
@@ -156,7 +224,23 @@
         <h2>Readouts</h2>
         <dl class="readout" id="out"></dl>
       </section>
-      <!-- vd-readings --><section class="vd-readings" data-ws="galaxy-center" data-title="The Milky Way and Spiral Arms" data-demo="milky-way">
+      </div>
+      <div class="scn rc-scn" data-scene="curves" hidden>
+      <section>
+        <h2>Setups</h2>
+        <div class="chips" id="rc-presets">
+          <button type="button" data-p="sun" aria-pressed="false">Solar system (Kepler)</button>
+          <button type="button" data-p="vis" aria-pressed="false">Visible matter only</button>
+          <button type="button" data-p="halo" aria-pressed="false">Add a dark matter halo</button>
+          <button type="button" data-p="mw" aria-pressed="true">Milky Way</button>
+          <button type="button" data-p="dop" aria-pressed="false">Measure with Doppler</button>
+          <button type="button" data-p="n3198" aria-pressed="false">NGC 3198</button>
+        </div>
+        <details class="more"><summary>About this setup</summary><p class="hint" id="rc-presetHint"></p></details>
+      </section>
+
+      </div>
+      <!-- vd-readings --><section class="vd-readings" data-ws="galaxy-center" data-title="The Milky Way and Galaxy Rotation Curves" data-demo="milky-way">
         <h2>Readings</h2>
         <div class="btnrow"><button type="button" class="btn primary vd-rec">Record reading</button><button type="button" class="btn vd-export">Export to worksheet</button><button type="button" class="btn vd-clear">Clear</button></div>
         <p class="status" aria-live="polite"></p>
@@ -177,6 +261,7 @@ var hand={v:1,demo:demo,series:series,sent:new Date().toISOString(),columns:['ro
 try{VD.handoff('vd-handoff:'+slug,JSON.stringify(hand));}catch(_){try{var u=URL.createObjectURL(new Blob([txt],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}catch(_){}say('This browser blocks storage, so the readings were saved as a CSV file instead.');return;}
 fresh=0;say(rows.length+' reading'+(rows.length===1?'':'s')+' sent to the worksheet. ');var l=document.createElement('a');l.href='../curriculum/labs/students/'+slug+'.html';l.target=slug+'-worksheet';l.textContent='Open the worksheet';l.style.color='var(--accent)';q('.status').appendChild(l);});
 window.vdReadings=function(){return rows.length;};window.vdRows=function(){return rows.slice();};render();window.addEventListener('load',render);})(document.currentScript.previousElementSibling);</script><style>.vd-readings .vd-del{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.vd-readings .twrap{margin-top:6px}</style><!-- /vd-readings -->
+      <div class="scn" data-scene="milky">
       <section>
         <details class="fold"><summary>Lab</summary><div class="foldbody">
         <label class="check"><input type="checkbox" id="labBlind"><span>Blind: hide the center, the masses and the periods</span></label>
@@ -189,12 +274,162 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
         </details>
         </div></details>
       </section>
+      </div>
+      <div class="scn rc-scn" data-scene="curves" hidden>
+      <section>
+        <h2 id="rc-selTitle">At the selected radius</h2>
+        <div>
+          <div class="slider-head"><label for="rc-rs">Radius r</label><output id="rc-rsOut" class="mono" for="rc-rs"></output></div>
+          <input type="range" id="rc-rs" min="0.2" max="30" step="0.05" value="8.2">
+        </div>
+        <dl class="readout">
+          <div class="big"><dt>Orbital speed v</dt><dd id="rc-oV">—</dd></div>
+          <div class="big" id="rc-oVisRow"><dt>Visible matter alone</dt><dd id="rc-oVis">—</dd></div>
+          <div class="wide"><dt>Mass inside r from the curve, M(&lt;r) = v²r/G</dt><dd id="rc-oMdyn">—</dd></div>
+          <div class="wide" id="rc-oMvisRow"><dt>Visible mass inside r (stars and gas)</dt><dd id="rc-oMvis">—</dd></div>
+          <div class="wide" id="rc-oDmRow"><dt>Dark matter share of v² at r, v<sub>halo</sub>²/v²</dt><dd id="rc-oDm">—</dd></div>
+          <div class="wide"><dt>Orbital period 2πr/v</dt><dd id="rc-oP">—</dd></div>
+          <div class="wide" id="rc-oSunRow"><dt>The Sun's orbit at 8.2 kpc in this model</dt><dd id="rc-oSun">—</dd></div>
+          <div class="wide" id="rc-oPartsRow"><dt>Each part on its own (they add as v² = v<sub>b</sub>² + v<sub>d</sub>² + v<sub>g</sub>² + v<sub>h</sub>²)</dt><dd id="rc-oParts" class="parts">—</dd></div>
+        </dl>
+        <p class="hint" id="rc-selHint">Drag the dashed ring on the galaxy or the vertical line on the plot. The spherical estimate v²r/G is exact for the bulge and halo. A flat disk pulls harder in its own plane than a sphere of the same mass, so for the disk it reads high: up to 35% near three scale lengths, 25% at five.</p>
+      </section>
+
+      <section id="rc-secModel">
+        <h2>Mass model</h2>
+        <div class="comp" id="rc-cB" style="--c: var(--pos)">
+          <h3><label class="check"><input type="checkbox" id="rc-onB" checked>Bulge (Hernquist sphere)</label></h3>
+          <div>
+            <div class="slider-head"><label for="rc-bM">Mass</label><output id="rc-bMOut" class="mono" for="rc-bM"></output></div>
+            <input type="range" id="rc-bM" min="8" max="11" step="0.01" value="9.95">
+          </div>
+          <div>
+            <div class="slider-head"><label for="rc-bA">Scale radius a</label><output id="rc-bAOut" class="mono" for="rc-bA"></output></div>
+            <input type="range" id="rc-bA" min="0.1" max="3" step="0.05" value="0.6">
+          </div>
+        </div>
+        <div class="comp" id="rc-cD" style="--c: var(--equi)">
+          <h3><label class="check"><input type="checkbox" id="rc-onD" checked>Stellar disk (exponential)</label></h3>
+          <div>
+            <div class="slider-head"><label for="rc-dM">Mass</label><output id="rc-dMOut" class="mono" for="rc-dM"></output></div>
+            <input type="range" id="rc-dM" min="9" max="11.5" step="0.01" value="10.6">
+          </div>
+          <div>
+            <div class="slider-head"><label for="rc-dR">Scale length R<sub>d</sub></label><output id="rc-dROut" class="mono" for="rc-dR"></output></div>
+            <input type="range" id="rc-dR" min="0.5" max="8" step="0.05" value="2.6">
+          </div>
+        </div>
+        <div class="comp" id="rc-cG" style="--c: var(--gas)">
+          <h3><label class="check"><input type="checkbox" id="rc-onG" checked>Gas disk (exponential)</label></h3>
+          <div>
+            <div class="slider-head"><label for="rc-gM">Mass</label><output id="rc-gMOut" class="mono" for="rc-gM"></output></div>
+            <input type="range" id="rc-gM" min="8" max="11" step="0.01" value="10">
+          </div>
+          <div>
+            <div class="slider-head"><label for="rc-gR">Scale length R<sub>g</sub></label><output id="rc-gROut" class="mono" for="rc-gR"></output></div>
+            <input type="range" id="rc-gR" min="1" max="15" step="0.1" value="7">
+          </div>
+        </div>
+        <div class="comp" id="rc-cH" style="--c: var(--halo)">
+          <h3><label class="check"><input type="checkbox" id="rc-onH" checked>Dark matter halo</label></h3>
+          <div class="seg" role="group" aria-label="Halo profile">
+            <button type="button" id="rc-hIso" aria-pressed="false">Pseudo isothermal</button>
+            <button type="button" id="rc-hNfw" aria-pressed="true">NFW</button>
+          </div>
+          <div>
+            <div class="slider-head"><label for="rc-hRho" id="rc-hRhoLab">Density scale ρ<sub>s</sub></label><output id="rc-hRhoOut" class="mono" for="rc-hRho"></output></div>
+            <input type="range" id="rc-hRho" min="-3" max="0.5" step="0.01" value="-1.7">
+          </div>
+          <div>
+            <div class="slider-head"><label for="rc-hR" id="rc-hRLab">Scale radius r<sub>s</sub></label><output id="rc-hROut" class="mono" for="rc-hR"></output></div>
+            <input type="range" id="rc-hR" min="0.5" max="40" step="0.1" value="11.5">
+          </div>
+          <p class="formula" id="rc-hFormula"></p>
+        </div>
+        <dl class="readout">
+          <div><dt>Visible mass, total</dt><dd id="rc-mVisTot">—</dd></div>
+          <div><dt id="rc-mHaloLab">Halo mass inside the plot</dt><dd id="rc-mHalo">—</dd></div>
+        </dl>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">Drag the round handle on each component's curve: sideways changes its size, up and down its mass (or density for the halo).</p>
+        </details>
+      </section>
+
+      <section id="rc-secPlot">
+        <h2>Plot and data</h2>
+        <div class="inline">
+          <span class="lab">Measured</span>
+          <div class="seg" role="group" aria-label="Measured rotation curve">
+            <button type="button" id="rc-dNone" aria-pressed="false">None</button>
+            <button type="button" id="rc-dMw" aria-pressed="true">Milky Way</button>
+            <button type="button" id="rc-dN3198" aria-pressed="false">NGC 3198</button>
+          </div>
+        </div>
+        <div>
+          <div class="slider-head"><label for="rc-rm">Plot out to</label><output id="rc-rmOut" class="mono" for="rc-rm"></output></div>
+          <input type="range" id="rc-rm" min="10" max="100" step="1" value="30">
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="rc-tParts" checked>Components</label>
+          <label><input type="checkbox" id="rc-tKep" checked>Kepler line</label>
+          <label><input type="checkbox" id="rc-tInset" checked>Solar system inset</label>
+        </div>
+        <p class="hint" id="rc-dataHint"></p>
+      </section>
+
+      <section id="rc-secDop" hidden>
+        <h2>Doppler measurement</h2>
+        <div class="inline">
+          <span class="lab">Spectral line</span>
+          <div class="seg" role="group" aria-label="Spectral line">
+            <button type="button" id="rc-lHa" aria-pressed="false">Hα 656.28 nm</button>
+            <button type="button" id="rc-lHi" aria-pressed="true">21 cm</button>
+          </div>
+        </div>
+        <dl class="readout">
+          <div class="wide big"><dt id="rc-dopShiftLab">Shift of the line's edge at +r</dt><dd id="rc-dopShift">—</dd></div>
+          <div class="wide"><dt>Speed from the shift</dt><dd id="rc-dopV">—</dd></div>
+        </dl>
+        <p class="hint" id="rc-dopHint"></p>
+      </section>
+
+      <section>
+        <h2>Time</h2>
+        <div>
+          <div class="slider-head"><label for="rc-ts">Time speed</label><output id="rc-tsOut" class="mono" for="rc-ts"></output></div>
+          <input type="range" id="rc-ts" min="0" max="100" step="1" value="61">
+        </div>
+        <p class="hint" id="rc-timeHint">The spiral arms are a pattern that turns slowly at one rate; the stars move through it at their own orbital speeds and brighten while they cross an arm.</p>
+      </section>
+
+      <section>
+        <details class="fold"><summary>Key and model</summary><div class="foldbody">
+        <div class="key">
+          <span><i class="swatch tot"></i>Total, with the halo</span>
+          <span><i class="swatch vis"></i>Visible matter only (bulge, disk, gas)</span>
+          <span><i class="swatch kep"></i>Kepler: all visible mass at the center, v ∝ r<sup>−1/2</sup></span>
+          <span><i class="swatch b"></i>Bulge</span>
+          <span><i class="swatch d"></i>Stellar disk</span>
+          <span><i class="swatch g"></i>Gas disk</span>
+          <span><i class="swatch h"></i>Dark matter halo</span>
+          <span><i class="swatch dat"></i>Measured (approximate values)</span>
+          <span><i class="swatch spec"></i>Read from the spectrum (edge on view)</span>
+        </div>
+        <details class="more"><summary>The model and its formulas</summary>
+          <p class="formula">Disk (Freeman 1970): v² = 2GM y²[I₀(y)K₀(y) − I₁(y)K₁(y)]/R<sub>d</sub>, y = R/2R<sub>d</sub><br>Bulge: v² = GMr/(r + a)²<br>Pseudo isothermal: v² = 4πGρ₀r<sub>c</sub>²[1 − (r<sub>c</sub>/r) arctan(r/r<sub>c</sub>)]<br>NFW: v² = 4πGρ<sub>s</sub>r<sub>s</sub>³[ln(1 + x) − x/(1 + x)]/r, x = r/r<sub>s</sub></p>
+          <p class="hint">Circular orbits in the midplane. The disks are infinitely thin, the bulge and halo are spheres, and the speeds add in quadrature because their potentials add. The modified Bessel functions are computed from their integral forms to about 15 digits. The gas disk is modeled as exponential, while real neutral hydrogen is flatter and often thin in the center. Visible masses include helium for the gas.</p>
+          <p class="hint">The galaxy is an illustration: its stars are drawn from the model's mass distribution and move at the model's speeds; bulge stars are drawn on circles too, though real ones move on random orbits. In the edge on view each sightline through the disk collects gas at many radii, so the line spreads toward zero; its outer edge comes from the tangent point and gives v(r). Shifts use Δλ/λ = v/c, a line width of 10 km/s is added, and the galaxy's own recession is removed.</p>
+        </details>
+        </div></details>
+      </section>
+      </div>
     </aside>
   </main>
 </div>
 
 <script>
 (() => {
+  const MWW = window.__mww = {};   /* the readings hooks of this part; the part switch below hands the page the ones on show */
   // ==CORE START==
   /* The Milky Way and Spiral Arms. Runnable in Node (curriculum/validation/test_milky-way.cjs).
      Constants as in demos/lib/constants.js: pc (IAU 2015 B2), au (IAU 2012 B2), Julian year and light year, G (CODATA 2022),
@@ -795,7 +1030,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const retheme = () => { tokens(); SKY = null; redraw(); };
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme); } catch (_) {}
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  VD.projector({ onChange: resize });
+  VD.projector({ onChange: () => { resize(); if (window.__rc) window.__rc.resize(); } });
   tokens(); buildArms();
   const qs = new URLSearchParams(location.search); applyPreset(PRESETS[qs.get('setup')] ? qs.get('setup') : 'center');
   new ResizeObserver(resize).observe($('pane')); new ResizeObserver(resize).observe(cur.parentElement); resize();
@@ -817,10 +1052,11 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   /* type the star's distance exactly (the galaxy-center worksheet names round distances) */
   if (window.VD && VD.typeIn) VD.typeIn($('oR'), { get: () => S.yr.r, set: (v) => { S.yr.r = Math.round(v); S.yr.t = 0; custom(); }, min: () => +$('sR').min, max: () => +$('sR').max, step: () => 100, label: "Star's distance from the center r", unit: 'ly', knobs: [$('sR')] });
   /* readings for the worksheet: the star's orbit in the Galactic year view */
-  window.vdVersion = 'milky-way@2026-11-17';
-  if (window.VD && VD.howTo) VD.howTo({ src: 'media/how-this-works/galaxy-center.mp4', poster: 'media/how-this-works/galaxy-center.jpg' });
-  window.vdShowCols = [['r_ly', 'r (ly)'], ['v_km_s', 'v (km/s)'], ['M_Msun', 'M (M☉)']];
-  window.vdReadingRow = () => {
+  MWW.vdVersion = 'milky-way@2026-11-17';
+  /* How this works: each part's own video (the galaxy-center reading here, the solar system reading at Mercury's distance in the rotation curves part) */
+  if (window.VD && VD.howTo) VD.howTo({ src: () => `media/how-this-works/${window.__vdScene === 'curves' ? 'rotation-curves' : 'galaxy-center'}.mp4`, poster: () => `media/how-this-works/${window.__vdScene === 'curves' ? 'rotation-curves' : 'galaxy-center'}.jpg` });
+  MWW.vdShowCols = [['r_ly', 'r (ly)'], ['v_km_s', 'v (km/s)'], ['M_Msun', 'M (M☉)']];
+  MWW.vdReadingRow = () => {
     if (S.view !== 'yr') return 'Readings are the star\'s orbit: switch to the Galactic year view first.';
     if (S.blind) return 'Blind mode hides the lap and the mass: turn it off to record.';
     const rK = lyToKpc(S.yr.r), v = yrV(), P = periodMyr(rK, v);
@@ -831,9 +1067,1197 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   requestAnimationFrame(frame);
 })();
 </script>
+<script>
+/* ========== Curves view: rotation curves and dark matter (the Galaxy Rotation Curves demo until 2026-12-29; control ids rc-,
+   setup ids unchanged; the Readings section and the Projector button are shared with the Milky Way part) ========== */
+(() => {
+  const RCW = window.__rcw = {};   /* the readings hooks of this part; the part switch hands the page the ones on show */
+  // ==CORE START==
+  // Units: r in kpc, v in km/s, M in solar masses, density in M_sun/kpc³, time in Myr.
+  const G = 4.30091e-6;                         // kpc (km/s)² / M_sun
+  const MYR = 3.0856775814913673e16 / 3.15576e13; // Myr per kpc/(km/s) = 977.79
+  const C_KMS = 299792.458;
+  const GM_SUN = 1.32712440018e20, AU_M = 1.495978707e11, YR_S = 3.15576e7;
+  const G_AU = GM_SUN / AU_M / 1e6;             // AU (km/s)² / M_sun, so v(1 AU) = √G_AU = 29.78 km/s
+  const LAMBDA_HA = 656.28;                     // nm, in air
+  const LAMBDA_HI = 21.106114;                  // cm
+  const F_HI = 1420.405751768;                  // MHz
+
+  // Modified Bessel functions, scaled to avoid overflow: Ie(ν, x) = e^(−x) I_ν(x), Ke(ν, x) = e^(x) K_ν(x), ν = 0 or 1.
+  // Ie: power series for x < 1, else the integral (1/π)∫₀^π e^(x(cos θ − 1)) cos νθ dθ by the trapezoid rule, which
+  // converges geometrically for a smooth periodic integrand. Ke: ∫₀^∞ e^(−x(cosh t − 1)) cosh νt dt, trapezoid rule
+  // with step 0.1 (narrower for large x, where the integrand's width shrinks as 1/√x); its error falls like e^(−π²/2h).
+  function besselIe(nu, x) {
+    if (x < 1) {
+      const q = x * x / 4; let term = nu ? x / 2 : 1, s = term;
+      for (let k = 1; k < 40; k++) { term *= q / (k * (k + nu)); s += term; if (term < 1e-18 * s) break; }
+      return s * Math.exp(-x);
+    }
+    const N = Math.ceil(0.5 * Math.sqrt(80 * x)) + 12, h = Math.PI / N;
+    let s = 0.5 * (1 + (nu ? -1 : 1) * Math.exp(-2 * x));
+    for (let k = 1; k < N; k++) { const t = k * h, e = Math.exp(x * (Math.cos(t) - 1)); s += nu ? e * Math.cos(t) : e; }
+    return s / N;
+  }
+  function besselKe(nu, x) {
+    const h = 0.1 * Math.min(1, 2.5 / Math.sqrt(x)); let s = 0.5;
+    for (let k = 1; k < 4000; k++) {
+      const ch = Math.cosh(k * h), e = Math.exp(-x * (ch - 1)), term = nu ? e * ch : e;
+      s += term; if (term < 1e-17 * s) break;
+    }
+    return s * h;
+  }
+  const besselI = (nu, x) => besselIe(nu, x) * Math.exp(x);
+  const besselK = (nu, x) => besselKe(nu, x) * Math.exp(-x);
+  // y²[I₀K₀ − I₁K₁] at y = R/2R_d; the exponential scalings cancel in each product
+  function diskF(y) {
+    if (y < 1e-9) return 0;
+    return y * y * (besselIe(0, y) * besselKe(0, y) - besselIe(1, y) * besselKe(1, y));
+  }
+  const vDisk2 = (R, M, Rd) => 2 * G * M / Rd * diskF(R / (2 * Rd));
+  const mDisk = (R, M, Rd) => { const x = R / Rd; return M * (1 - (1 + x) * Math.exp(-x)); };
+  const vHern2 = (r, M, a) => G * M * r / ((r + a) * (r + a));
+  const mHern = (r, M, a) => M * r * r / ((r + a) * (r + a));
+  function mIso(r, rho, rc) { const u = r / rc, g = u < 1e-3 ? u * u * u / 3 - Math.pow(u, 5) / 5 : u - Math.atan(u); return 4 * Math.PI * rho * rc * rc * rc * g; }
+  function mNfw(r, rho, rs) { const x = r / rs, g = x < 1e-4 ? x * x / 2 - 2 * x * x * x / 3 + 3 * x * x * x * x / 4 : Math.log1p(x) - x / (1 + x); return 4 * Math.PI * rho * rs * rs * rs * g; }
+  const vIso2 = (r, rho, rc) => (r > 0 ? G * mIso(r, rho, rc) / r : 0);
+  const vNfw2 = (r, rho, rs) => (r > 0 ? G * mNfw(r, rho, rs) / r : 0);
+  const rhoIso = (r, rho, rc) => rho / (1 + (r / rc) * (r / rc));
+  const rhoNfw = (r, rho, rs) => { const x = r / rs; return rho / (x * (1 + x) * (1 + x)); };
+  const rhoHern = (r, M, a) => M * a / (2 * Math.PI * r * Math.pow(r + a, 3));
+
+  // Where each component's own curve peaks, so a handle can sit there. Disk: maximize y²[I₀K₀ − I₁K₁].
+  function goldenMax(f, a, b) { const g = (Math.sqrt(5) - 1) / 2; let c = b - g * (b - a), d = a + g * (b - a); for (let i = 0; i < 90; i++) { if (f(c) > f(d)) b = d; else a = c; c = b - g * (b - a); d = a + g * (b - a); } return (a + b) / 2; }
+  const DISK_YPK = goldenMax(diskF, 0.5, 2), DISK_FPK = diskF(DISK_YPK);          // R_peak = 2 y_pk R_d
+  const gN = (x) => Math.log1p(x) - x / (1 + x);
+  const NFW_XPK = goldenMax((x) => gN(x) / x, 0.5, 5), NFW_GPK = gN(NFW_XPK) / NFW_XPK;
+
+  // A model: { b: {on, M, a}, d: {on, M, R}, g: {on, M, R}, h: {on, type: 'iso'|'nfw', rho, r} }
+  function parts2(P, r) {
+    return {
+      b: P.b.on ? vHern2(r, P.b.M, P.b.a) : 0,
+      d: P.d.on ? vDisk2(r, P.d.M, P.d.R) : 0,
+      g: P.g.on ? vDisk2(r, P.g.M, P.g.R) : 0,
+      h: P.h.on ? (P.h.type === 'nfw' ? vNfw2(r, P.h.rho, P.h.r) : vIso2(r, P.h.rho, P.h.r)) : 0
+    };
+  }
+  function vTotal(P, r) { const p = parts2(P, r); return Math.sqrt(p.b + p.d + p.g + p.h); }
+  function vVisible(P, r) { const p = parts2(P, r); return Math.sqrt(p.b + p.d + p.g); }
+  // Visible mass inside radius r: the bulge inside a sphere, the disks inside a cylinder (thin disks, so the same thing in the plane)
+  function mVisible(P, r) { return (P.b.on ? mHern(r, P.b.M, P.b.a) : 0) + (P.d.on ? mDisk(r, P.d.M, P.d.R) : 0) + (P.g.on ? mDisk(r, P.g.M, P.g.R) : 0); }
+  function mVisTotal(P) { return (P.b.on ? P.b.M : 0) + (P.d.on ? P.d.M : 0) + (P.g.on ? P.g.M : 0); }
+  function mHalo(P, r) { return P.h.on ? (P.h.type === 'nfw' ? mNfw(r, P.h.rho, P.h.r) : mIso(r, P.h.rho, P.h.r)) : 0; }
+  const mDyn = (v, r) => v * v * r / G;                         // M(<r) = v²r/G
+  const periodMyr = (r, v) => 2 * Math.PI * r / v * MYR;       // r in kpc, v in km/s
+  const vKepler = (r, M) => Math.sqrt(G * M / r);
+  const isoAsym = (rho, rc) => Math.sqrt(4 * Math.PI * G * rho) * rc;   // v as r → ∞
+  const dopplerNm = (v, lam) => lam * v / C_KMS;
+  // Edge on: the largest line of sight speed along the sightline at slit position x, from gas out to radius Rout
+  function terminalV(vf, x, Rout, n = 2000) {
+    const ax = Math.abs(x); if (ax >= Rout) return NaN;
+    const ym = Math.sqrt(Rout * Rout - ax * ax); let best = 0;
+    for (let i = 0; i <= n; i++) { const y = ym * i / n, R = Math.hypot(ax, y); best = Math.max(best, vf(R) * ax / R); }
+    return best;
+  }
+  // Solar system: semi major axes in AU; circular speed √(GM/a), period a^(3/2) years (planet masses neglected)
+  const PLANETS = [['Mercury', 0.3871], ['Venus', 0.7233], ['Earth', 1.0], ['Mars', 1.5237], ['Jupiter', 5.2029], ['Saturn', 9.537], ['Uranus', 19.189], ['Neptune', 30.07]];
+  const vPlanet = (a) => Math.sqrt(G_AU / a);
+  const periodYr = (a) => 2 * Math.PI * a * AU_M / (vPlanet(a) * 1e3) / YR_S;
+  // ==CORE END==
+
+  if (typeof document === 'undefined') {
+    globalThis.RC = { G, MYR, C_KMS, G_AU, LAMBDA_HA, F_HI, besselIe, besselKe, besselI, besselK, diskF, vDisk2, mDisk, vHern2, mHern, mIso, mNfw, vIso2, vNfw2, rhoIso, rhoNfw, rhoHern,
+      DISK_YPK, DISK_FPK, NFW_XPK, NFW_GPK, parts2, vTotal, vVisible, mVisible, mVisTotal, mHalo, mDyn, periodMyr, vKepler, isoAsym, dopplerNm, terminalV, PLANETS, vPlanet, periodYr };
+    return;
+  }
+
+  const $ = (id) => document.getElementById('rc-' + id);   /* this part's control ids carry the prefix rc- */
+  /* the measuring tools: a stopwatch on the simulated clock (years for the solar system, millions of years for a galaxy) */
+  /* only while this part is on show: the Milky Way part has no measuring tools */
+  VD.tools({ el: $('can'), strip: '#rc-stage .stage-ctl', time: () => (S.sys === 'sun' && !$('stage').hidden ? S.t : null), timeUnit: 'yr' });
+  VD.tools({ el: $('can'), strip: '#rc-stage .stage-ctl', time: () => (S.sys === 'sun' || $('stage').hidden ? null : S.t), timeUnit: 'Myr' });
+  const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
+
+  // ---------- presets ----------
+  const MW_B = { b: { on: true, M: 0.9e10, a: 0.6 }, d: { on: true, M: 4.0e10, R: 2.6 }, g: { on: true, M: 1.0e10, R: 7 } };
+  const PRESETS = {
+    /* tsp 27 = 0.25 yr per second: Mercury laps in about 1 s and Earth in 4 s; at 1.3 yr/s Mercury lapped 5 times a second and strobed (student view, 2026-11-15) */
+    sun: { sys: 'sun', rs: 1, tsp: 27,
+      hint: 'Nearly all the solar system\'s mass is in the Sun, so each planet\'s speed is √(GM/r) and falls as r^−1/2: Neptune moves at about a ninth of Mercury\'s speed. Every planet gives the same M(<r) = v²r/G, one solar mass.' },
+    vis: { sys: 'gal', view: 'face', P: { ...MW_B, h: { on: false, type: 'iso', rho: 0.25e9, r: 1.6 } }, rmax: 30, rs: 20, data: 'mw',
+      hint: 'Stars and gas of a Milky Way like galaxy, nothing else. Their curve peaks near 5 kpc and then falls, heading for Kepler\'s r^−1/2. The measured speeds (circles) stay near 200 to 230 km/s out to 25 kpc.' },
+    halo: { sys: 'gal', view: 'face', P: { ...MW_B, h: { on: true, type: 'iso', rho: 0.25e9, r: 1.6 } }, rmax: 30, rs: 20, data: 'mw',
+      hint: 'Add a halo whose density falls as 1/r² far out. Its mass inside r grows in proportion to r, so its own speed levels off and the total stays flat. Toggle the halo to compare; at 20 kpc most of the pull is dark matter.' },
+    mw: { sys: 'gal', view: 'face', P: { ...MW_B, h: { on: true, type: 'nfw', rho: 0.02e9, r: 11.5 } }, rmax: 30, rs: 8.2, data: 'mw',
+      hint: 'A Milky Way model with an NFW halo, fitted for this demo to the measured curve. The Sun, 8.2 kpc out, moves at about 230 km/s and takes about 220 Myr to go around once, a "galactic year".' },
+    dop: { sys: 'gal', view: 'edge', P: { ...MW_B, h: { on: true, type: 'nfw', rho: 0.02e9, r: 11.5 } }, rmax: 30, rs: 12, data: 'none', line: 'hi',
+      hint: 'Seen edge on, one side of the disk comes toward us and the other moves away. A slit along the disk records a line that is blueshifted on one side and redshifted on the other; the line\'s outer edge at each position gives v(r).' },
+    n3198: { sys: 'gal', view: 'face', P: { b: { on: false, M: 1e9, a: 0.5 }, d: { on: true, M: 2.5e10, R: 2.7 }, g: { on: true, M: 0.8e10, R: 8 }, h: { on: true, type: 'iso', rho: 0.0115e9, r: 6.3 } }, rmax: 35, rs: 25, data: 'n3198',
+      hint: 'The spiral galaxy whose flat curve, traced in 21 cm emission out to about 30 kpc, made the case for dark halos in the 1980s. The disk and gas alone fall to about 71 km/s at 30 kpc; the measured speed stays near 150 km/s.' }
+  };
+  // Approximate measured curves. Milky Way: the linear fit of Eilers et al. (2019), v = 229 − 1.7 (R − 8.122) km/s for 5 to 25 kpc.
+  // NGC 3198: rounded values read from the curve of Begeman (1989) at D ≈ 9.4 Mpc, good to about ±10 km/s; not the published table.
+  const DATA = {
+    mw: { name: 'Milky Way', pts: [5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25].map((R) => [R, 229 - 1.7 * (R - 8.122)]) },
+    n3198: { name: 'NGC 3198', pts: [[3, 120], [6, 145], [10, 150], [15, 152], [20, 150], [25, 150], [30, 150]] }
+  };
+  const DATA_HINT = {
+    mw: 'Milky Way circles: the linear fit of Eilers et al. (2019) to stars from 5 to 25 kpc, 229 km/s at the Sun falling by 1.7 km/s per kpc. Earlier work used 220 km/s at the Sun; these are approximate values.',
+    n3198: 'NGC 3198 circles: approximate values rounded from the 21 cm curve of Begeman (1989), good to about ±10 km/s. For real fits use the published table.',
+    none: 'No measured points shown.'
+  };
+
+  // ---------- state ----------
+  const S = {
+    preset: 'mw', sys: 'gal', view: 'face', rmax: 30, rs: 8.2, rsAU: 1, data: 'mw', line: 'hi', tsp: 61,
+    P: JSON.parse(JSON.stringify(PRESETS.mw.P)), parts: true, kep: true, inset: true, t: 0
+  };
+  let playing = !reduce;
+  const AU_MAX = 35;
+
+  // ---------- curves (recomputed when the model changes) ----------
+  const NC = 400;
+  let CV = null;
+  function recompute() {
+    const P = S.P, n = NC, rmax = S.rmax * 1.5;     // a margin past the plot edge for the edge on sightlines
+    const r = new Float64Array(n + 1), b = new Float64Array(n + 1), d = new Float64Array(n + 1), g = new Float64Array(n + 1), h = new Float64Array(n + 1), tot = new Float64Array(n + 1), vis = new Float64Array(n + 1);
+    for (let i = 0; i <= n; i++) {
+      const R = rmax * i / n; r[i] = R;
+      if (i === 0) continue;
+      const p = parts2(P, R);
+      b[i] = Math.sqrt(p.b); d[i] = Math.sqrt(p.d); g[i] = Math.sqrt(p.g); h[i] = Math.sqrt(p.h);
+      vis[i] = Math.sqrt(p.b + p.d + p.g); tot[i] = Math.sqrt(p.b + p.d + p.g + p.h);
+    }
+    CV = { rmax, r, b, d, g, h, tot, vis };
+    pvDirty = true; glowDirty = true; placeParticles();
+  }
+  function interp(arr, R) {
+    const f = R / CV.rmax * NC; if (f <= 0) return arr[0];
+    const i = Math.floor(f); if (i >= NC) return arr[NC];
+    return arr[i] + (arr[i + 1] - arr[i]) * (f - i);
+  }
+  const vAt = (R) => interp(CV.tot, R);
+
+  // ---------- particles for the drawing (fixed random numbers, radii from the current model) ----------
+  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const NB = 520, ND = 4200, NG = 1000;
+  const PT = [];
+  (function makeParticles() {
+    const rnd = mulberry(20260917);
+    const expX = (u) => { let x = 1.7; for (let i = 0; i < 40; i++) { const f = 1 - (1 + x) * Math.exp(-x) - u, df = x * Math.exp(-x); x = Math.max(1e-6, x - f / df); } return x; };
+    for (let i = 0; i < NB; i++) {
+      const u = Math.min(0.97, rnd()), su = Math.sqrt(u), mu = 2 * rnd() - 1;
+      PT.push({ k: 0, s: su / (1 - su), mu, ph0: 2 * Math.PI * rnd(), q: rnd() });
+    }
+    for (let i = 0; i < ND; i++) {
+      const u = 0.995 * rnd(), w = rnd();
+      PT.push({ k: 1, s: expX(u), z: 0.5 * Math.log(w / (1 - w + 1e-9) + 1e-9), ph0: 2 * Math.PI * rnd(), young: rnd() < 0.45, q: rnd() });
+    }
+    for (let i = 0; i < NG; i++) {
+      const u = 0.995 * rnd(), w = rnd();
+      PT.push({ k: 2, s: expX(u), z: 0.5 * Math.log(w / (1 - w + 1e-9) + 1e-9), ph0: 2 * Math.PI * rnd(), q: rnd() });
+    }
+  })();
+  function placeParticles() {
+    const P = S.P;
+    for (const p of PT) {
+      if (p.k === 0) { const r3 = P.b.a * p.s; p.R = r3 * Math.sqrt(1 - p.mu * p.mu); p.Z = r3 * p.mu; p.on = P.b.on; }
+      else if (p.k === 1) { p.R = P.d.R * p.s; p.Z = 0.1 * P.d.R * p.z; p.on = P.d.on; }
+      else { p.R = P.g.R * p.s; p.Z = 0.05 * P.g.R * p.z; p.on = P.g.on; }
+      p.w = p.R > 1e-4 ? vAt(Math.min(p.R, CV.rmax)) / p.R / MYR : 0;     // rad per Myr
+    }
+  }
+  // pattern speed of the arms: corotation at 2.8 disk scale lengths
+  const patternW = () => { const Rc = Math.min(2.8 * S.P.d.R, S.rmax * 0.8); return vAt(Rc) / Rc / MYR; };
+
+  // ---------- theme, canvas, geometry ----------
+  let T = null, dpr = 1;
+  function tokens() {
+    const cs = getComputedStyle($('stage'));   /* this part's colors are set on its stage */
+    const g = (n) => cs.getPropertyValue(n).trim();
+    T = { canvas: g('--canvas'), surface: g('--surface'), ink: g('--ink'), muted: g('--muted'), line: g('--line'), grid: g('--grid'),
+      gridStrong: g('--grid-strong'), pos: g('--pos'), neg: g('--neg'), equi: g('--equi'), accent: g('--accent'), gas: g('--gas'), halo: g('--halo'),
+      sun: g('--sun'), sky: g('--sky'), skyInk: g('--sky-ink'), skyMuted: g('--sky-muted'), skyAccent: g('--sky-accent'),
+      mono: g('--font-mono') || 'monospace', ui: g('--font-ui') || 'sans-serif' };
+  }
+  const can = $('can'), pane = $('pane'), ctx = can.getContext('2d');
+  let W = 0, Hh = 0, LY = null;
+  /* the divider between the pieces (VD.split, demos/lib/vd.js); a browser with an older cached vd.js keeps the default */
+  const SPL = (VD.split || ((el, o) => ({ f: () => o.def(o.axis()), place() {}, set() {} })))(can, { key: 'galaxy', axis: () => (W >= 700 ? 'x' : 'y'), def: () => 0.47, min: 0.3, max: 0.7, label: 'Divider between the galaxy and the graph', onChange: () => resize() });
+  const projOn = () => document.documentElement.getAttribute('data-projector') === 'on';
+  // label scale: larger in projector mode, but capped by the size of the panes so labels do not pile up
+  let PS = 1;
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    const r = pane.getBoundingClientRect();
+    W = r.width; Hh = r.height;
+    can.width = Math.max(1, Math.round(W * dpr)); can.height = Math.max(1, Math.round(Hh * dpr));
+    can.style.width = W + 'px'; can.style.height = Hh + 'px';
+    LY = layout(W, Hh);
+    const small = LY.wide ? Math.min(LY.gal.w, Hh) : Math.min(W, LY.gal.h * 1.4);
+    PS = projOn() ? Math.min(1.4, Math.max(1, small / 330)) : 1;
+    pvDirty = true; glowDirty = true;
+    drawAll();
+  }
+  function layout(W, H) {
+    const wide = W >= 700;
+    let gal, plot;
+    if (wide) { const gw = Math.round(W * SPL.f()); gal = { x: 0, y: 0, w: gw, h: H }; plot = { x: gw, y: 0, w: W - gw, h: H }; }
+    else { const gh = Math.round(H * SPL.f()); gal = { x: 0, y: 0, w: W, h: gh }; plot = { x: 0, y: gh, w: W, h: H - gh }; }
+    // inset strip under the main plot
+    const ih = plot.h > 360 ? Math.round(Math.min(170, Math.max(112, plot.h * 0.27))) : 0;
+    const main = { x: plot.x, y: plot.y, w: plot.w, h: plot.h - ih }, inset = ih ? { x: plot.x, y: plot.y + plot.h - ih, w: plot.w, h: ih } : null;
+    return { wide, gal, plot, main, inset };
+  }
+
+  // ---------- text helpers: "_{...}" is drawn as a subscript, "^{...}" as a superscript ----------
+  function richParts(s) { const out = []; const re = /([_^])\{([^}]*)\}/g; let i = 0, m; while ((m = re.exec(s))) { if (m.index > i) out.push([s.slice(i, m.index), 0]); out.push([m[2], m[1] === '_' ? 1 : -1]); i = re.lastIndex; } if (i < s.length) out.push([s.slice(i), 0]); return out; }
+  function richWidth(c, s) {
+    const f = c.font, px = +(/([\d.]+)px/.exec(f) || [0, 11])[1], sf = f.replace(/([\d.]+)px/, (px * 0.72).toFixed(2) + 'px'); let w = 0;
+    for (const [t, k] of richParts(s)) { c.font = k ? sf : f; w += c.measureText(t).width; }
+    c.font = f; return w;
+  }
+  function richText(c, s, x, y) {
+    if (!/[_^]\{/.test(s)) { c.fillText(s, x, y); return; }
+    const f = c.font, px = +(/([\d.]+)px/.exec(f) || [0, 11])[1], sf = f.replace(/([\d.]+)px/, (px * 0.72).toFixed(2) + 'px');
+    const al = c.textAlign, w = richWidth(c, s); let x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+    c.textAlign = 'left';
+    for (const [t, k] of richParts(s)) { c.font = k ? sf : f; c.fillText(t, x0, y + (k === 1 ? px * 0.3 : k === -1 ? -px * 0.38 : 0)); x0 += c.measureText(t).width; }
+    c.font = f; c.textAlign = al;
+  }
+  // a label on a halo box, drawn after the curves it might cross
+  let LBOUND = null;
+  function label(c, txt, x, y, col, align = 'left', base = 'middle', bold = false, bg = null, size = 11) {
+    const ps = PS;
+    c.font = `${bold ? '600 ' : ''}${size * ps}px ${T.mono}`; c.textAlign = align; c.textBaseline = base;
+    const w = richWidth(c, txt), h = 15 * ps * size / 11;
+    let x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+    let y0 = base === 'middle' ? y - h / 2 : base === 'bottom' ? y - h : y;
+    if (LBOUND) {   // keep the label inside its pane
+      const dx = Math.max(LBOUND.x + 4 - x0, 0) + Math.min(LBOUND.x + LBOUND.w - 4 - (x0 + w), 0);
+      const dy = Math.max(LBOUND.y + 4 - y0, 0) + Math.min(LBOUND.y + LBOUND.h - 4 - (y0 + h), 0);
+      x0 += dx; x += dx; y0 += dy; y += dy;
+    }
+    c.fillStyle = bg || T.canvas; c.globalAlpha = 0.82; c.fillRect(x0 - 3, y0, w + 6, h); c.globalAlpha = 1;
+    c.fillStyle = col; richText(c, txt, x, y + (base === 'middle' ? 0.5 : 0));
+    return { x0: x0 - 3, y0, w: w + 6, h };
+  }
+  const trim = (s) => (s.includes('e') ? s : s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
+  function niceUp(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; for (const s of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m <= s + 1e-9) return s * p; return 10 * p; }
+  function nice(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const sup = (n) => String(n).split('').map((ch) => SUP[ch] || ch).join('');
+  function fmtMass(m, html = true) {
+    if (!(m > 0)) return '0';
+    const e = Math.floor(Math.log10(m)), mant = m / Math.pow(10, e);
+    const u = html ? ' M<sub>sun</sub>' : ' M_{sun}';
+    return `${mant.toFixed(2)} × 10${sup(e)}${u}`;
+  }
+  const fmtR = (r) => `${r < 10 ? r.toFixed(2) : r.toFixed(1)} kpc`;
+
+  // ---------- drawing ----------
+  let vTopHold = null;
+  function vTop() {
+    if (vTopHold) return vTopHold;
+    if (S.sys === 'sun') return 60;
+    let m = 50;
+    for (let i = 1; i <= NC; i++) { if (CV.r[i] > S.rmax) break; m = Math.max(m, CV.tot[i], CV.vis[i]); }
+    if (S.data !== 'none') for (const [R, v] of DATA[S.data].pts) if (R <= S.rmax) m = Math.max(m, v);
+    return niceUp(m * 1.12);
+  }
+  function drawAll() {
+    if (!T || !LY || !CV || W < 2 || Hh < 2) return;   /* hidden while the other part is on show */
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = T.canvas; ctx.fillRect(0, 0, W, Hh);
+    if (S.sys === 'sun') drawSolar(); else if (S.view === 'edge') drawEdge(); else drawFace();
+    drawPlot();
+    if (LY.inset && S.inset && S.sys === 'gal') drawInset(LY.inset);
+    ctx.strokeStyle = T.line; ctx.lineWidth = 1; ctx.beginPath();
+    if (LY.wide) { ctx.moveTo(LY.plot.x + 0.5, 0); ctx.lineTo(LY.plot.x + 0.5, Hh); } else { ctx.moveTo(0, LY.plot.y + 0.5); ctx.lineTo(W, LY.plot.y + 0.5); }
+    if (LY.inset && S.inset && S.sys === 'gal') { ctx.moveTo(LY.inset.x + 12, LY.inset.y + 0.5); ctx.lineTo(LY.inset.x + LY.inset.w - 12, LY.inset.y + 0.5); }
+    ctx.stroke();
+  }
+
+  // face on geometry: center and px per kpc
+  // 3D: the face on picture tilted toward us by TILT.inc (drag on the sky to change it), seen from far away (no perspective),
+  // so every star keeps its model radius, speed and height; Flat is exactly face on. ci = cos(inc) squeezes the disk, si lifts by height.
+  const TILT = { on: true, inc: 58 * Math.PI / 180 };
+  try { if (new URLSearchParams(location.search).get('view') === 'flat') TILT.on = false; } catch (_) {}
+  const incNow = () => (TILT.on && S.view === 'face' && S.sys !== 'sun' ? TILT.inc : 0);
+  function faceGeom() {
+    const g = LY.gal, ps = PS, ci = Math.cos(incNow()), si = Math.sin(incNow());
+    const cx = g.x + g.w / 2, cy = g.y + g.h / 2 + 6 * ps;
+    const rad = Math.min(g.w / 2 - 14 * ps, (g.h / 2 - 30 * ps) / Math.max(ci, 0.72));
+    return { g, cx, cy, rad, sc: rad / S.rmax, ps, ci, si };
+  }
+  // offscreen glow, rebuilt when the model or size changes
+  const glow = document.createElement('canvas'), gctx = glow.getContext('2d');
+  let glowDirty = true;
+  // face on surface brightness of the disks (radial image) and the bulge (drawn on top as a gradient)
+  function buildGlow(fg) {
+    const P = S.P, n = 256, sz = 2 * n;
+    glow.width = sz; glow.height = sz;
+    const img = gctx.createImageData(sz, sz), D = img.data, kpcPx = S.rmax / n;
+    const Sd = P.d.on ? P.d.M / (2 * Math.PI * P.d.R * P.d.R) : 0, Sg = P.g.on ? P.g.M / (2 * Math.PI * P.g.R * P.g.R) : 0;
+    const ref = Math.max(Sd, Sg, 1e-9);
+    for (let j = 0; j < sz; j++) for (let i = 0; i < sz; i++) {
+      const R = Math.hypot(i - n + 0.5, j - n + 0.5) * kpcPx, k = 4 * (j * sz + i);
+      if (R > S.rmax) { D[k + 3] = 0; continue; }
+      const st = Sd ? Sd * Math.exp(-R / P.d.R) : 0, gs = Sg ? 0.5 * Sg * Math.exp(-R / P.g.R) : 0;
+      const a = Math.min(1, Math.pow((st + gs) / ref, 0.42)), f = (st + 1e-30) / (st + gs + 1e-30);
+      D[k] = Math.round(140 + 115 * f); D[k + 1] = Math.round(200 + 26 * f); D[k + 2] = Math.round(215 - 35 * f); D[k + 3] = Math.round(255 * 0.62 * a);
+    }
+    gctx.putImageData(img, 0, 0);
+    glowDirty = false;
+  }
+  function bulgeGlow(c, x, y, rx, ry) {
+    const P = S.P; if (!P.b.on) return;
+    const r = Math.max(4 * PS, 3.2 * P.b.a * rx);
+    c.save(); c.translate(x, y); c.scale(1, ry / rx);
+    const gr = c.createRadialGradient(0, 0, 0, 0, 0, r);
+    gr.addColorStop(0, 'rgba(255,236,200,0.95)'); gr.addColorStop(0.25, 'rgba(255,220,160,0.55)'); gr.addColorStop(1, 'rgba(255,210,150,0)');
+    c.fillStyle = gr; c.beginPath(); c.arc(0, 0, r, 0, 2 * Math.PI); c.fill(); c.restore();
+  }
+  function armBright(R, phi, t) {
+    const P = S.P, pitch = 0.26;      // about 15° pitch angle
+    const ph = 2 * (phi - patternW() * t) - 2 * Math.log(Math.max(R, 0.05) / P.d.R) / Math.tan(pitch);
+    const c = 0.5 + 0.5 * Math.cos(ph); return c * c * c * c;
+  }
+  // stars and gas clouds, batched by color and brightness
+  function drawParticles(c, project, t) {
+    const buckets = new Map();
+    const pw = patternW();
+    const add = (key, x, y, s) => { let b = buckets.get(key); if (!b) { b = []; buckets.set(key, b); } b.push(x, y, s); };
+    for (const p of PT) {
+      if (!p.on || p.R > S.rmax * 1.02) continue;
+      const phi = p.ph0 + p.w * t, pt = project(p, phi);
+      if (!pt) continue;
+      let lev, col;
+      if (p.k === 0) { col = 'b'; lev = 2 + Math.floor(p.q * 2); }
+      else if (p.k === 1) {
+        if (p.young) { const a = armBright(p.R, phi, t); lev = Math.min(3, Math.floor(a * 4.2)); col = 'y'; if (lev === 0 && p.q < 0.6) continue; }
+        else { col = 'o'; lev = 1 + Math.floor(p.q * 2); }
+      } else { const a = armBright(p.R, phi, t); lev = Math.min(3, Math.floor((0.3 + 0.7 * a) * 3.6)); col = 'g'; }
+      add(col + lev, pt[0], pt[1], p.k === 0 ? 1.4 : p.young ? 1.7 : p.k === 2 ? 2.2 : 1.2);
+    }
+    const COLS = { b: '#ffd9a0', o: '#ffe9c4', y: '#bcd6ff', g: '#6fd6b3' };
+    const ALPHA = { b: [0.3, 0.45, 0.6, 0.8], o: [0.25, 0.4, 0.55, 0.7], y: [0.2, 0.5, 0.75, 1], g: [0.12, 0.28, 0.45, 0.65] };
+    for (const [key, arr] of buckets) {
+      const col = key[0], lev = +key[1];
+      c.fillStyle = COLS[col]; c.globalAlpha = ALPHA[col][lev]; c.beginPath();
+      for (let i = 0; i < arr.length; i += 3) { const s = arr[i + 2] * Math.max(1, PS * 0.9); c.rect(arr[i] - s / 2, arr[i + 1] - s / 2, s, s); }
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+  const TRACE_F = [0.12, 0.32, 0.55, 0.8];
+  function arrow(c, x, y, dx, dy, col, lw) {
+    const L = Math.hypot(dx, dy); if (L < 1) return;
+    const ux = dx / L, uy = dy / L, hd = Math.min(8 * PS, L * 0.45);
+    c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx - ux * hd * 0.6, y + dy - uy * hd * 0.6); c.stroke();
+    c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + dx - ux * hd - uy * hd * 0.45, y + dy - uy * hd + ux * hd * 0.45); c.lineTo(x + dx - ux * hd + uy * hd * 0.45, y + dy - uy * hd - ux * hd * 0.45); c.closePath(); c.fill();
+  }
+  function hotId(id) { return (drag && drag.id === id) || (!drag && hoverId === id); }
+  function drawFace() {
+    const fg = faceGeom(), c = ctx, g = fg.g, ps = PS, t = S.t;
+    c.save(); c.beginPath(); c.rect(g.x, g.y, g.w, g.h); c.clip();
+    c.fillStyle = T.sky; c.fillRect(g.x, g.y, g.w, g.h);
+    const ci = fg.ci, si = fg.si, tilted = si > 1e-6;
+    // the dark matter halo: round from every side, so drawn as a soft sphere (it gives no light; the color is only a marker)
+    if (tilted && S.P.h.on) {
+      const hr = S.rmax * fg.sc, gr = c.createRadialGradient(fg.cx, fg.cy, 0, fg.cx, fg.cy, hr);
+      gr.addColorStop(0, 'rgba(150,120,255,0.20)'); gr.addColorStop(0.6, 'rgba(150,120,255,0.10)'); gr.addColorStop(1, 'rgba(150,120,255,0)');
+      c.fillStyle = gr; c.beginPath(); c.arc(fg.cx, fg.cy, hr, 0, 2 * Math.PI); c.fill();
+    }
+    if (glowDirty) buildGlow();
+    c.save(); c.translate(fg.cx, fg.cy); c.scale(1, ci); c.drawImage(glow, -fg.rad, -fg.rad, 2 * fg.rad, 2 * fg.rad); c.restore();
+    bulgeGlow(c, fg.cx, fg.cy, fg.sc, fg.sc);
+    LBOUND = g;
+    const project = (p, phi) => [fg.cx + p.R * fg.sc * Math.cos(phi), fg.cy - p.R * fg.sc * Math.sin(phi) * ci - (p.Z || 0) * fg.sc * si];
+    drawParticles(c, project, t);
+    // outer edge of the plotted range
+    c.strokeStyle = T.skyMuted; c.globalAlpha = 0.35; c.lineWidth = 1; c.setLineDash([2, 5]);
+    c.beginPath(); c.ellipse(fg.cx, fg.cy, S.rmax * fg.sc, S.rmax * fg.sc * ci, 0, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+    // tracer stars: start lined up on a spoke, so differential rotation shows as the spoke shears
+    const vt = vTop(), Lref = Math.min(fg.rad * 0.34, 70 * ps), labs = [];
+    const tracer = (R, col, big, name) => {
+      const v = vAt(R), w = R > 0 ? v / R / MYR : 0, phi = w * t;
+      const x = fg.cx + R * fg.sc * Math.cos(phi), y = fg.cy - R * fg.sc * Math.sin(phi) * ci;
+      const L = v / vt * Lref * (big ? 1.15 : 1);
+      arrow(c, x, y, -Math.sin(phi) * L, -Math.cos(phi) * L * ci, col, (big ? 2.4 : 1.8) * ps);
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, (big ? 4.5 : 3.5) * ps, 0, 2 * Math.PI); c.fill();
+      c.strokeStyle = T.sky; c.lineWidth = 1; c.stroke();
+      labs.push({ x, y, phi, txt: `${name ? name + ' ' : ''}${Math.round(v)} km/s`, col, big });
+    };
+    for (const f of TRACE_F) tracer(f * S.rmax, T.skyInk, false);
+    const sunHere = S.data === 'mw' && S.rmax >= 8.2, sunSel = sunHere && Math.abs(S.rs - 8.2) < 0.6;
+    if (sunHere && !sunSel) tracer(8.2, T.sun, false, 'Sun');
+    // selected radius: dashed ring (draggable) and its tracer
+    const hot = hotId('ring');
+    c.strokeStyle = T.skyAccent; c.lineWidth = (hot ? 2.6 : 1.5) * ps; c.setLineDash([6, 5]);
+    c.beginPath(); c.ellipse(fg.cx, fg.cy, S.rs * fg.sc, S.rs * fg.sc * ci, 0, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+    if (hot) { c.globalAlpha = 0.3; c.lineWidth = 8 * ps; c.stroke(); c.globalAlpha = 1; }
+    gripRing(c, fg.cx, fg.cy, S.rs * fg.sc, -Math.PI / 4, hot, ci);
+    tracer(S.rs, T.skyAccent, true, sunSel && Math.abs(S.rs - 8.2) < 0.03 ? 'Sun' : '');
+    // labels last, on halo boxes
+    const gx = fg.cx + S.rs * fg.sc * Math.cos(-Math.PI / 4), gy = fg.cy - S.rs * fg.sc * Math.sin(-Math.PI / 4) * ci;
+    c.font = `600 ${11 * ps}px ${T.mono}`; const rh = 15 * ps;   /* the ring's r label is placed first, so no speed label lands on it */
+    /* graphics pass 2026-12-29 (GPT VF0-VF9: central labels crowd the bright bulge): the bright middle is kept clear, so a speed
+       label for a star there moves out past it on a thin leader line */
+    const core = S.P.b.on || S.P.d.on ? Math.min(fg.rad * 0.3, Math.max(S.P.b.on ? 3.2 * S.P.b.a : 0, S.P.d.on ? 1.6 * S.P.d.R : 0) * fg.sc) : 0;
+    const keep = core > 14 * ps ? { cx: fg.cx, cy: fg.cy, r: core, ci } : null;
+    placeTracerLabels(c, labs, 10.5, [[gx + 10 * ps, gy + 10 * ps - rh / 2, richWidth(c, `r = ${fmtR(S.rs)}`), rh]], keep);
+    label(c, `r = ${fmtR(S.rs)}`, gx + 10 * ps, gy + 10 * ps, T.skyAccent, 'left', 'middle', true, T.sky);
+    // captions and scale bar
+    c.font = `${10.5 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('Illustration: stars drawn from the model', g.x + 10 * ps, g.y + 10 * ps);
+    c.fillText('Arrows: orbital speed', g.x + 10 * ps, g.y + 25 * ps);
+    if (tilted) {
+      c.fillText(`Tilted ${Math.round(TILT.inc * 180 / Math.PI)}°: drag the sky to tilt`, g.x + 10 * ps, g.y + 40 * ps);
+      if (S.P.h.on) { c.fillStyle = 'rgba(190,170,255,0.9)'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(g.w < 420 * ps ? 'violet: dark matter halo' : 'violet: dark matter halo (drawn; it gives no light)', g.x + g.w - 10 * ps, g.y + g.h - 28 * ps); }
+    }
+    scaleBar(c, g, fg.sc, T.skyInk, 'kpc');
+    c.restore(); LBOUND = null;
+  }
+  // tracer labels: try outward, then beside the star (behind its motion), then inward; take the first spot that is free
+  function placeTracerLabels(c, labs, size, seed, keep) {
+    const ps = PS, boxes = seed ? seed.slice() : [], sorted = labs.slice().sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0));
+    for (const L of sorted) {
+      const sz = L.big ? size + 1 : size;
+      c.font = `${L.big ? '600 ' : ''}${sz * ps}px ${T.mono}`;
+      const w = richWidth(c, L.txt) + 6, h = 15 * ps * sz / 11;
+      const ox = Math.cos(L.phi), oy = -Math.sin(L.phi), tx = Math.sin(L.phi), ty = Math.cos(L.phi);   // outward, and backward along the orbit
+      /* inside the kept clear middle, first try spots just outside it, straight out from the center (a leader line joins them) */
+      const inK = (x, y) => keep && Math.hypot(x - keep.cx, (y - keep.cy) / keep.ci) < keep.r;
+      const far = inK(L.x, L.y) ? [1.15, 1.5].map((k) => { const ex = L.x - keep.cx, ey = (L.y - keep.cy) / keep.ci, n = Math.hypot(ex, ey) || 1;
+        return [ex / n, ey / n * keep.ci, Math.max(10 * ps, keep.r * k - n)]; }) : [];
+      const cand = [...far, [ox, oy], [tx, ty], [-ox, -oy], [-tx, -ty], [ox + tx, oy + ty], [ox - tx, oy - ty], [-ox + tx, -oy + ty], [-ox - tx, -oy - ty]].map(([dx, dy, dd]) => {
+        const n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, d = dd || 10 * ps;
+        const ax = L.x + ux * d, ay = L.y + uy * d, al = ux > 0.3 ? 'left' : ux < -0.3 ? 'right' : 'center';
+        const yy = ay + (Math.abs(uy) > 0.6 ? uy * h * 0.4 : 0), x0 = al === 'left' ? ax - 3 : al === 'right' ? ax - w + 3 : ax - w / 2;
+        /* test the box where label() will draw it, after it is pushed back inside the pane: Neptune's label, pushed in
+           from the edge, used to land on Uranus's (student view, 2026-11-15) */
+        const sx = LBOUND ? Math.max(LBOUND.x + 1 - x0, 0) + Math.min(LBOUND.x + LBOUND.w - 1 - (x0 + w), 0) : 0;
+        return { ax, ay: yy, al, b: [x0 + sx, yy - h / 2, w, h], lead: dd ? d : 0 };
+      });
+      const hit = (b) => boxes.some((q) => b[0] < q[0] + q[2] && q[0] < b[0] + b[2] && b[1] < q[1] + q[3] && q[1] < b[1] + b[3]);
+      /* the four diagonals and, when every spot is taken, the least covered one: Saturn, Uranus and Neptune start in a row
+         and their labels used to sit on top of each other (student view, 2026-11-15) */
+      const cover = (b) => boxes.reduce((s, q) => s + Math.max(0, Math.min(b[0] + b[2], q[0] + q[2]) - Math.max(b[0], q[0])) * Math.max(0, Math.min(b[1] + b[3], q[1] + q[3]) - Math.max(b[1], q[1])), 0);
+      const inKb = (b) => inK(b[0] + 2, b[1] + 2) || inK(b[0] + b[2] - 2, b[1] + 2) || inK(b[0] + 2, b[1] + b[3] - 2) || inK(b[0] + b[2] - 2, b[1] + b[3] - 2);
+      const pick = cand.find((k) => !hit(k.b) && !inKb(k.b)) || cand.find((k) => !hit(k.b)) || cand.reduce((a, k) => (cover(k.b) < cover(a.b) ? k : a));
+      boxes.push(pick.b);
+      if (pick.lead) { const n = Math.hypot(pick.ax - L.x, pick.ay - L.y) || 1, ux = (pick.ax - L.x) / n, uy = (pick.ay - L.y) / n;
+        c.save(); c.strokeStyle = L.col; c.globalAlpha = 0.7; c.lineWidth = 1 * ps; c.beginPath(); c.moveTo(L.x + ux * 6 * ps, L.y + uy * 6 * ps); c.lineTo(pick.ax - ux * 2 * ps, pick.ay - uy * 2 * ps); c.stroke(); c.restore(); }
+      label(c, L.txt, pick.ax, pick.ay, L.col, pick.al, 'middle', L.big, T.sky, sz);
+    }
+  }
+  function gripRing(c, cx, cy, r, ang, hot, ci = 1) {
+    const x = cx + r * Math.cos(ang), y = cy - r * Math.sin(ang) * ci, ps = PS;
+    c.fillStyle = T.sky; c.strokeStyle = T.skyAccent; c.lineWidth = (hot ? 2.4 : 1.6) * ps;
+    c.beginPath(); c.arc(x, y, (hot ? 7 : 5.5) * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+    // three bars across the ring direction
+    const ux = Math.cos(ang), uy = -Math.sin(ang);
+    c.lineWidth = 1.2 * ps; c.beginPath();
+    for (let k = -1; k <= 1; k++) { const px = x + ux * k * 2.4 * ps, py = y + uy * k * 2.4 * ps; c.moveTo(px - uy * 3 * ps, py + ux * 3 * ps); c.lineTo(px + uy * 3 * ps, py - ux * 3 * ps); }
+    c.stroke();
+  }
+  function scaleBar(c, g, sc, col, unit) {
+    const ps = PS, L = nice(g.w * 0.2 / sc), px = L * sc, x0 = g.x + 12 * ps, y0 = g.y + g.h - 14 * ps;
+    c.strokeStyle = col; c.lineWidth = 1.5 * ps; c.beginPath();
+    c.moveTo(x0, y0 - 4 * ps); c.lineTo(x0, y0); c.lineTo(x0 + px, y0); c.lineTo(x0 + px, y0 - 4 * ps); c.stroke();
+    c.fillStyle = col; c.font = `${10.5 * ps}px ${T.mono}`; c.textAlign = 'left'; c.textBaseline = 'bottom';
+    c.fillText(`${trim(String(L))} ${unit}`, x0 + px + 6 * ps, y0 + 3 * ps);
+  }
+
+  // ---------- edge on view with slit and spectrum ----------
+  function edgeGeom() {
+    const g = LY.gal, ps = PS;
+    const top = { x: g.x, y: g.y, w: g.w, h: Math.round(g.h * 0.36) };
+    const spec = { x: g.x, y: top.y + top.h, w: g.w, h: g.h - top.h };
+    const L = g.x + 50 * ps, R = g.x + g.w - 50 * ps;
+    const cx = (L + R) / 2, sc = (R - L) / 2 / S.rmax;
+    const box = { L, R, T: spec.y + 46 * ps, B: spec.y + spec.h - 40 * ps };
+    return { g, top, spec, cx, cy: top.y + top.h * 0.56, sc, box, ps };
+  }
+  let pvDirty = true;
+  const pvCan = document.createElement('canvas'), pvCtx = pvCan.getContext('2d');
+  let PV = null;
+  function lineSetup() {
+    const P = S.P;
+    if (S.line === 'ha') return { Rs: P.d.R, Rout: Math.min(S.rmax, 4 * P.d.R), name: 'Hα', rgb: [255, 120, 100] };
+    return { Rs: Math.max(P.g.R, 0.5), Rout: S.rmax, name: '21 cm', rgb: [150, 225, 255] };
+  }
+  function buildPV(vr) {
+    const nc = 200, nr = 150, ls = lineSetup(), img = new Float64Array(nc * nr);
+    for (let i = 0; i < nc; i++) {
+      const x = (-1 + 2 * (i + 0.5) / nc) * S.rmax, ax = Math.abs(x);
+      if (ax >= ls.Rout) continue;
+      const ym = Math.sqrt(ls.Rout * ls.Rout - ax * ax), ny = 320, dy = 2 * ym / ny;
+      for (let j = 0; j < ny; j++) {
+        const y = -ym + (j + 0.5) * dy, R = Math.hypot(x, y), vl = vAt(R) * x / R, wgt = Math.exp(-R / ls.Rs) * dy;
+        const f = (vl + vr) / (2 * vr) * nr - 0.5, k = Math.floor(f), a = f - k;
+        if (k >= 0 && k < nr) img[i * nr + k] += wgt * (1 - a);
+        if (k + 1 >= 0 && k + 1 < nr) img[i * nr + k + 1] += wgt * a;
+      }
+    }
+    // line width: Gaussian of σ = 10 km/s (gas motions and the instrument)
+    const sig = 10 / (2 * vr) * nr, hw = Math.ceil(3 * sig), ker = [];
+    for (let k = -hw; k <= hw; k++) ker.push(Math.exp(-0.5 * k * k / (sig * sig)));
+    const out = new Float64Array(nc * nr); let mx = 0;
+    for (let i = 0; i < nc; i++) for (let j = 0; j < nr; j++) {
+      let s = 0; for (let k = -hw; k <= hw; k++) { const jj = j + k; if (jj >= 0 && jj < nr) s += img[i * nr + jj] * ker[k + hw]; }
+      out[i * nr + j] = s; if (s > mx) mx = s;
+    }
+    pvCan.width = nc; pvCan.height = nr;
+    const id = pvCtx.createImageData(nc, nr), D = id.data, [r0, g0, b0] = ls.rgb;
+    for (let i = 0; i < nc; i++) for (let j = 0; j < nr; j++) {
+      const v = mx > 0 ? Math.pow(out[i * nr + j] / mx, 0.45) : 0, k = 4 * ((nr - 1 - j) * nc + i);
+      D[k] = r0; D[k + 1] = g0; D[k + 2] = b0; D[k + 3] = Math.round(255 * Math.min(1, v * 1.25));
+    }
+    pvCtx.putImageData(id, 0, 0);
+    // points read from the spectrum: the largest line of sight speed at each slit position
+    const pts = [];
+    for (let k = 1; k <= 14; k++) { const x = ls.Rout * (k - 0.5) / 14; if (x > S.rmax) break; pts.push([x, terminalV(vAt, x, ls.Rout, 600)]); }
+    PV = { vr, ls, pts }; pvDirty = false;
+  }
+  const SKY_RED = '#ff8f7a', SKY_BLUE = '#8fb8ff';
+  function drawEdge() {
+    const eg = edgeGeom(), c = ctx, g = eg.g, ps = PS, t = S.t, top = eg.top, b = eg.box;
+    c.save(); c.beginPath(); c.rect(g.x, g.y, g.w, g.h); c.clip();
+    c.fillStyle = T.sky; c.fillRect(g.x, g.y, g.w, g.h);
+    // edge on galaxy: x = R cos φ along the slit, z up; the right side moves away from us
+    // thickness drawn 3 times too large so the thin disk shows
+    const zsc = eg.sc * 3, rad = S.rmax * eg.sc;
+    if (glowDirty) buildGlow();
+    c.drawImage(glow, eg.cx - rad, eg.cy - rad * 0.035, 2 * rad, 2 * rad * 0.035);
+    bulgeGlow(c, eg.cx, eg.cy, eg.sc, eg.sc * 1.6);
+    LBOUND = g;
+    const project = (p, phi) => { const y = eg.cy - p.Z * (p.k === 0 ? eg.sc : zsc); if (y < top.y + 4 || y > top.y + top.h - 4) return null; return [eg.cx + p.R * eg.sc * Math.cos(phi), y]; };
+    drawParticles(c, project, t);
+    // slit
+    c.strokeStyle = T.skyInk; c.lineWidth = 1.2 * ps; c.globalAlpha = 0.85;
+    c.strokeRect(b.L, eg.cy - 4 * ps, b.R - b.L, 8 * ps); c.globalAlpha = 1;
+    c.font = `${10.5 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('Illustration, edge on, with a slit', g.x + 10 * ps, g.y + 10 * ps);
+    label(c, 'toward us', b.L + 2 * ps, eg.cy + 16 * ps, SKY_BLUE, 'left', 'middle', true, T.sky, 10.5);
+    label(c, 'away from us', b.R - 2 * ps, eg.cy + 16 * ps, SKY_RED, 'right', 'middle', true, T.sky, 10.5);
+    // spectrum
+    const vr = vTop();
+    if (pvDirty || !PV || PV.vr !== vr || PV.ls.name !== lineSetup().name) buildPV(vr);
+    const Y = (v) => (b.T + b.B) / 2 - v / vr * (b.B - b.T) / 2, X = (x) => eg.cx + x * eg.sc;
+    c.strokeStyle = 'rgba(172,159,143,0.25)'; c.lineWidth = 1; c.strokeRect(b.L + 0.5, b.T + 0.5, b.R - b.L, b.B - b.T);
+    c.imageSmoothingEnabled = true;
+    c.drawImage(pvCan, 0, 0, pvCan.width, pvCan.height, X(-S.rmax), b.T, X(S.rmax) - X(-S.rmax), b.B - b.T);
+    // rest wavelength
+    c.strokeStyle = T.skyMuted; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(b.L, Y(0) + 0.5); c.lineTo(b.R, Y(0) + 0.5); c.stroke(); c.setLineDash([]);
+    // velocity axis (left) and shift axis (right)
+    const vs = nice(vr / 2.5); c.font = `${10 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textBaseline = 'middle';
+    const ha = S.line === 'ha';
+    for (let v = -Math.floor(vr / vs) * vs; v <= vr + 1e-9; v += vs) {
+      const y = Y(v); c.textAlign = 'right'; c.fillText(trim(String(v)), b.L - 4 * ps, y);
+      c.textAlign = 'left'; c.fillText(ha ? (v === 0 ? '0' : (v > 0 ? '+' : '') + dopplerNm(v, LAMBDA_HA).toFixed(2)) : (v === 0 ? '0' : (v > 0 ? '−' : '+') + (F_HI * Math.abs(v) / C_KMS).toFixed(2)), b.R + 4 * ps, y);
+    }
+    c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillStyle = T.skyInk; c.font = `600 ${10.5 * ps}px ${T.mono}`;
+    c.fillText(`Spectrum along the slit, ${PV.ls.name} line`, g.x + 10 * ps, b.T - 24 * ps);
+    c.font = `${10 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textBaseline = 'bottom';
+    c.textAlign = 'left'; c.fillText('v (km/s)', g.x + 4 * ps, b.T - 6 * ps);
+    c.textAlign = 'right'; c.fillText(ha ? 'Δλ (nm)' : 'Δf (MHz)', g.x + g.w - 4 * ps, b.T - 6 * ps);
+    c.textBaseline = 'top';
+    c.textAlign = 'center'; c.fillText('position along the slit (kpc)', eg.cx, b.B + 22 * ps);
+    for (let x = -S.rmax; x <= S.rmax + 1e-9; x += nice(S.rmax / 2)) { c.fillText(trim(String(Math.round(x))), X(x), b.B + 6 * ps); }
+    // selected radius: lines at ±r through galaxy and spectrum
+    const hot = hotId('slit'), v = vAt(S.rs);
+    for (const sg of [-1, 1]) {
+      const x = X(sg * S.rs);
+      c.strokeStyle = T.skyAccent; c.lineWidth = (hot ? 2.4 : 1.4) * ps; c.setLineDash([5, 4]);
+      const seg = () => { c.beginPath(); c.moveTo(x, top.y + 34 * ps); c.lineTo(x, top.y + top.h); c.moveTo(x, b.T); c.lineTo(x, b.B); };
+      seg(); c.stroke(); c.setLineDash([]);
+      if (hot) { c.globalAlpha = 0.3; c.lineWidth = 8 * ps; seg(); c.stroke(); c.globalAlpha = 1; }
+      c.fillStyle = T.skyAccent; c.beginPath(); c.arc(x, Y(sg * v), 4 * ps, 0, 2 * Math.PI); c.fill();
+      // grip at the slit
+      c.fillStyle = T.sky; c.strokeStyle = T.skyAccent; c.lineWidth = (hot ? 2.4 : 1.6) * ps;
+      c.beginPath(); c.arc(x, eg.cy, (hot ? 7 : 5.5) * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+      c.lineWidth = 1.2 * ps; c.beginPath(); for (let k = -1; k <= 1; k++) { c.moveTo(x + k * 2.4 * ps, eg.cy - 3 * ps); c.lineTo(x + k * 2.4 * ps, eg.cy + 3 * ps); } c.stroke();
+    }
+    const shiftTxt = ha ? `${dopplerNm(v, LAMBDA_HA) >= 0 ? '+' : ''}${dopplerNm(v, LAMBDA_HA).toFixed(3)} nm` : `−${(F_HI * v / C_KMS).toFixed(3)} MHz`;
+    const xr = X(S.rs), right = xr < b.R - 120 * ps;
+    label(c, `redshift ${shiftTxt}`, xr + (right ? 8 : -8) * ps, Y(v) - 12 * ps, SKY_RED, right ? 'left' : 'right', 'middle', true, T.sky, 10.5);
+    const xl = X(-S.rs), left = xl > b.L + 120 * ps;
+    label(c, 'blueshift', xl + (left ? -8 : 8) * ps, Y(-v) + 12 * ps, SKY_BLUE, left ? 'right' : 'left', 'middle', true, T.sky, 10.5);
+    label(c, `rest ${ha ? '656.28 nm' : '1420.41 MHz'}`, b.L + 4 * ps, Y(0) - 10 * ps, T.skyMuted, 'left', 'middle', false, T.sky, 10);
+    c.restore(); LBOUND = null;
+  }
+
+  // ---------- solar system view ----------
+  function solarGeom() {
+    const g = LY.gal, ps = PS, cx = g.x + g.w / 2, cy = g.y + g.h / 2 + 6 * ps, rad = Math.min(g.w / 2 - 14 * ps, g.h / 2 - 30 * ps);
+    return { g, cx, cy, rad, R: (a) => rad * Math.sqrt(a / AU_MAX), inv: (px) => AU_MAX * (px / rad) * (px / rad) };
+  }
+  function drawSolar() {
+    const sg = solarGeom(), c = ctx, g = sg.g, ps = PS, t = S.t;    // t in years here
+    c.save(); c.beginPath(); c.rect(g.x, g.y, g.w, g.h); c.clip();
+    c.fillStyle = T.sky; c.fillRect(g.x, g.y, g.w, g.h);
+    c.strokeStyle = T.skyMuted; c.globalAlpha = 0.4; c.lineWidth = 1;
+    for (const [, a] of PLANETS) { c.beginPath(); c.arc(sg.cx, sg.cy, sg.R(a), 0, 2 * Math.PI); c.stroke(); }
+    c.globalAlpha = 1;
+    c.fillStyle = T.sun; c.beginPath(); c.arc(sg.cx, sg.cy, 6 * ps, 0, 2 * Math.PI); c.fill();
+    const labs = [], Lref = Math.min(sg.rad * 0.3, 64 * ps);
+    const body = (a, col, big, name) => {
+      /* start on a spiral, √a radians round, not on one spoke: in a row the outer planets' labels sat on top of each other
+         for most of a minute (student view, 2026-11-15) */
+      const v = vPlanet(a), phi = Math.sqrt(a) + 2 * Math.PI * t / periodYr(a), r = sg.R(a);
+      const x = sg.cx + r * Math.cos(phi), y = sg.cy - r * Math.sin(phi), L = v / 60 * Lref;
+      arrow(c, x, y, -Math.sin(phi) * L, -Math.cos(phi) * L, col, (big ? 2.4 : 1.6) * ps);
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, (big ? 4.5 : 3.2) * ps, 0, 2 * Math.PI); c.fill();
+      labs.push({ x, y, phi, txt: name ? `${name} ${v.toFixed(1)}${big ? " km/s" : ""}` : `${v.toFixed(1)} km/s`, col, big });
+    };
+    for (const [n, a] of PLANETS) if (Math.abs(a - S.rsAU) > 0.02 * a) body(a, T.skyInk, false, a >= 5 ? n : '');
+    const hot = hotId('ring');
+    c.strokeStyle = T.skyAccent; c.lineWidth = (hot ? 2.6 : 1.5) * ps; c.setLineDash([6, 5]);
+    c.beginPath(); c.arc(sg.cx, sg.cy, sg.R(S.rsAU), 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+    if (hot) { c.globalAlpha = 0.3; c.lineWidth = 8 * ps; c.stroke(); c.globalAlpha = 1; }
+    gripRing(c, sg.cx, sg.cy, sg.R(S.rsAU), -Math.PI / 4, hot);
+    const named = PLANETS.find(([, a]) => Math.abs(a - S.rsAU) <= 0.02 * a);
+    body(S.rsAU, T.skyAccent, true, named ? named[0] : '');
+    LBOUND = g;
+    placeTracerLabels(c, labs, 10);
+    c.font = `${10.5 * ps}px ${T.mono}`; c.fillStyle = T.skyMuted; c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('Solar system, seen from above', g.x + 10 * ps, g.y + 10 * ps);
+    c.fillText('Distance from the Sun on a square root scale', g.x + 10 * ps, g.y + 25 * ps);
+    c.fillText('Arrows: orbital speed (km/s)', g.x + 10 * ps, g.y + 40 * ps);
+    c.restore(); LBOUND = null;
+  }
+
+  // ---------- rotation curve plot ----------
+  let PB = null;   // plot box and scales, for dragging
+  function drawPlot() {
+    const p = LY.main, ps = PS, c = ctx, sun = S.sys === 'sun';
+    const box = { L: p.x + 50 * ps, R: p.x + p.w - 18 * ps, T: p.y + 36 * ps, B: p.y + p.h - 40 * ps };
+    if (box.R - box.L < 60 || box.B - box.T < 60) { PB = null; return; }
+    const xMax = sun ? AU_MAX : S.rmax, yTop = vTop();
+    const X = (r) => box.L + r / xMax * (box.R - box.L), Y = (v) => box.B - v / yTop * (box.B - box.T);
+    PB = { box, X, Y, xMax, yTop, invX: (px) => (px - box.L) / (box.R - box.L) * xMax, invY: (py) => (box.B - py) / (box.B - box.T) * yTop };
+    // title
+    c.fillStyle = T.ink; c.font = `600 ${11.5 * ps}px ${T.mono}`; c.textAlign = 'left'; c.textBaseline = 'bottom';
+    c.fillText(sun ? 'Rotation curve of the solar system' : 'Rotation curve: orbital speed against radius', box.L - 42 * ps, box.T - 14 * ps);
+    // grid
+    c.font = `${10.5 * ps}px ${T.mono}`; c.fillStyle = T.muted; c.lineWidth = 1;
+    const ys = nice(yTop / 5); c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let v = 0; v <= yTop + 1e-9; v += ys) { const y = Math.round(Y(v)) + 0.5; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(box.L, y); c.lineTo(box.R, y); c.stroke(); c.fillText(trim(String(+v.toPrecision(6))), box.L - 5, y); }
+    const xs = nice(xMax / (box.R - box.L > 380 ? 6 : 4)); c.textAlign = 'center'; c.textBaseline = 'top';
+    for (let r = 0; r <= xMax + 1e-9; r += xs) { const x = Math.round(X(r)) + 0.5; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(x, box.T); c.lineTo(x, box.B); c.stroke(); c.fillText(trim(String(+r.toPrecision(6))), x, box.B + 5); }
+    c.textAlign = 'right'; c.fillText(sun ? 'r (AU)' : 'r (kpc)', box.R, box.B + 20 * ps);
+    c.save(); c.translate(p.x + 12 * ps, (box.T + box.B) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('v (km/s)', 0, 0); c.restore();
+    c.save(); c.beginPath(); c.rect(box.L, box.T - 3, box.R - box.L, box.B - box.T + 6); c.clip();
+    const curve = (fn, col, lw, dash = []) => {
+      c.strokeStyle = col; c.lineWidth = lw * ps; c.setLineDash(dash); c.beginPath();
+      const n = 300; let on = false;
+      for (let i = 0; i <= n; i++) { const r = xMax * i / n, v = fn(r); if (!isFinite(v)) { on = false; continue; } const y = Math.max(box.T - 40, Y(v)); on ? c.lineTo(X(r), y) : c.moveTo(X(r), y); on = true; }
+      c.stroke(); c.setLineDash([]);
+    };
+    const labs = [];
+    if (sun) {
+      curve((a) => (a > 0 ? vPlanet(a) : NaN), T.ink, 2.6);
+      for (const [n, a] of PLANETS) {
+        const x = X(a), y = Y(vPlanet(a));
+        c.fillStyle = T.canvas; c.strokeStyle = T.ink; c.lineWidth = 1.6 * ps; c.beginPath(); c.arc(x, y, 4 * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+        if (!['Venus', 'Mars', 'Mercury'].includes(n) || (n === 'Mercury' && box.R - box.L > 200)) labs.push([n, x, y, n === 'Mercury' || n === 'Earth']);
+      }
+    } else {
+      const P = S.P, it = (arr) => (r) => interp(arr, r);
+      const anyHalo = P.h.on;
+      if (S.parts) {
+        if (P.b.on) curve(it(CV.b), T.pos, 1.6);
+        if (P.d.on) curve(it(CV.d), T.equi, 1.6);
+        if (P.g.on) curve(it(CV.g), T.gas, 1.6);
+        if (P.h.on) curve(it(CV.h), T.halo, 1.8);
+      }
+      const Mv = mVisTotal(P);
+      if (S.kep && Mv > 0) curve((r) => (r > 0 ? vKepler(r, Mv) : NaN), T.muted, 1.4, [2, 4]);
+      if (anyHalo) curve(it(CV.vis), T.ink, 2, [7, 5]);
+      curve(it(CV.tot), T.ink, 2.8);
+      // measured points
+      if (S.data !== 'none') {
+        for (const [R, v] of DATA[S.data].pts) {
+          if (R > xMax) continue;
+          c.fillStyle = T.canvas; c.strokeStyle = T.ink; c.lineWidth = 1.6 * ps;
+          c.beginPath(); c.arc(X(R), Y(v), 4.2 * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+        }
+      }
+      if (S.view === 'edge' && PV) {
+        c.fillStyle = T.accent;
+        for (const [R, v] of PV.pts) { const x = X(R), y = Y(v), s = 4.2 * ps; c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s, y); c.lineTo(x, y + s); c.lineTo(x - s, y); c.closePath(); c.fill(); }
+      }
+      // Sun
+      if (S.data === 'mw' && 8.2 <= xMax) { const x = X(8.2); c.fillStyle = T.sun; c.beginPath(); c.moveTo(x, box.B - 1); c.lineTo(x - 5 * ps, box.B + 0); c.lineTo(x, box.B - 9 * ps); c.lineTo(x + 5 * ps, box.B); c.closePath(); c.fill(); }
+    }
+    c.restore();
+    // selected radius line and its point on the total curve
+    const rSel = sun ? S.rsAU : S.rs, vSel = sun ? vPlanet(S.rsAU) : vAt(S.rs), xs0 = X(rSel), hot = hotId('pline');
+    c.strokeStyle = T.accent; c.lineWidth = (hot ? 2.4 : 1.4) * ps; c.setLineDash([5, 4]);
+    c.beginPath(); c.moveTo(xs0, box.T); c.lineTo(xs0, box.B); c.stroke(); c.setLineDash([]);
+    if (hot) { c.globalAlpha = 0.3; c.lineWidth = 8 * ps; c.beginPath(); c.moveTo(xs0, box.T); c.lineTo(xs0, box.B); c.stroke(); c.globalAlpha = 1; }
+    c.fillStyle = T.canvas; c.strokeStyle = T.accent; c.lineWidth = (hot ? 2.4 : 1.6) * ps;
+    const gy = box.B - 14 * ps; c.beginPath(); c.arc(xs0, gy, (hot ? 7 : 5.5) * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+    c.lineWidth = 1.2 * ps; c.beginPath(); for (let k = -1; k <= 1; k++) { c.moveTo(xs0 + k * 2.4 * ps, gy - 3 * ps); c.lineTo(xs0 + k * 2.4 * ps, gy + 3 * ps); } c.stroke();
+    c.fillStyle = T.accent; c.beginPath(); c.arc(xs0, Y(vSel), 5 * ps, 0, 2 * Math.PI); c.fill();
+    // component handles (galaxy only)
+    if (!sun) for (const h of compHandles()) {
+      const hh = hotId(h.id);
+      c.fillStyle = T.canvas; c.strokeStyle = h.col; c.lineWidth = (hh ? 2.6 : 1.8) * ps;
+      c.beginPath(); c.arc(h.pt[0], h.pt[1], (hh ? 7 : 5.5) * ps, 0, 2 * Math.PI); c.fill(); c.stroke();
+      c.lineWidth = 1.1 * ps; c.beginPath(); c.moveTo(h.pt[0] - 2.5 * ps, h.pt[1]); c.lineTo(h.pt[0] + 2.5 * ps, h.pt[1]); c.moveTo(h.pt[0], h.pt[1] - 2.5 * ps); c.lineTo(h.pt[0], h.pt[1] + 2.5 * ps); c.stroke();
+      if (hh) labs.push([h.name, h.pt[0], h.pt[1] - 4 * ps, false, h.col]);
+    }
+    // labels last
+    if (sun) for (const [n, x, y, below, col] of labs) label(c, n, x + 7 * ps, y + (below ? 12 : -12) * ps, col || T.ink, 'left', 'middle', false, null, 10);
+    else {
+      for (const [n, x, y, , col] of labs) label(c, n, x, y - 12 * ps, col, 'center', 'middle', true, null, 10.5);
+      curveLabels(box, X, Y, xMax);
+    }
+    const right = xs0 > (box.L + box.R) / 2;
+    label(c, `${Math.round(vSel)} km/s`, xs0 + (right ? -9 : 9) * ps, Math.max(box.T + 9 * ps, Y(vSel) - 14 * ps), T.accent, right ? 'right' : 'left', 'middle', true);
+    c.strokeStyle = T.gridStrong; c.lineWidth = 1; c.strokeRect(box.L + 0.5, box.T + 0.5, box.R - box.L, box.B - box.T);
+  }
+  // name the main curves near the right edge, pushed apart so they do not overlap
+  function curveLabels(box, X, Y, xMax) {
+    const P = S.P, ps = PS, r = xMax * 0.97, items = [];
+    const at = (arr) => interp(arr, r);
+    items.push({ t: P.h.on ? 'total' : 'visible only', v: at(CV.tot), col: T.ink });
+    if (P.h.on) items.push({ t: 'visible only', v: at(CV.vis), col: T.ink });
+    if (S.parts) {
+      if (P.h.on) items.push({ t: 'halo', v: at(CV.h), col: T.halo });
+      if (P.d.on) items.push({ t: 'disk', v: at(CV.d), col: T.equi });
+      if (P.g.on) items.push({ t: 'gas', v: at(CV.g), col: T.gas });
+      if (P.b.on) items.push({ t: 'bulge', v: at(CV.b), col: T.pos });
+    }
+    if (S.kep && mVisTotal(P) > 0) items.push({ t: 'Kepler', v: vKepler(r, mVisTotal(P)), col: T.muted });
+    for (const it of items) it.y = Y(it.v) - 9 * ps;
+    items.sort((a, b) => a.y - b.y);
+    const gap = 15.5 * ps;
+    for (let k = 0; k < 30; k++) { let moved = false; for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < gap) { const m = (gap - (items[i].y - items[i - 1].y)) / 2; items[i].y += m; items[i - 1].y -= m; moved = true; } if (!moved) break; }
+    /* held above the bottom edge, still a gap apart: gas and bulge used to land on one spot there on a phone */
+    let floor = box.B - 26 * ps; for (let i = items.length - 1; i >= 0; i--) { items[i].y = Math.min(items[i].y, floor); floor = items[i].y - gap; }
+    for (const it of items) { const y = Math.max(box.T + 8 * ps, Math.min(box.B - 26 * ps, it.y)); label(ctx, it.t, box.R - 4 * ps, y, it.col, 'right', 'middle', it.t === 'total', null, 10.5); }
+  }
+  // handles at each component's own peak: drag sideways for its size, up and down for its mass or density
+  function compHandles() {
+    if (!PB || S.sys === 'sun') return [];
+    const P = S.P, out = [], { X, Y, xMax, yTop } = PB;
+    const push = (id, name, col, r, v, set) => { if (r > 0 && r <= xMax && v > 0 && v <= yTop) out.push({ id, name, col, pt: [X(r), Y(v)], set }); };
+    if (P.b.on) push('hb', 'bulge', T.pos, P.b.a, Math.sqrt(G * P.b.M / (4 * P.b.a)), (r, v) => { setSlider('bA', r); setSlider('bM', Math.log10(4 * r * v * v / G)); });
+    if (P.d.on) { const Rp = 2 * DISK_YPK * P.d.R; push('hd', 'disk', T.equi, Rp, Math.sqrt(2 * G * P.d.M / P.d.R * DISK_FPK), (r, v) => { const Rd = r / (2 * DISK_YPK); setSlider('dR', Rd); const Rq = +$('dR').value; setSlider('dM', Math.log10(v * v * Rq / (2 * G * DISK_FPK))); }); }
+    if (P.g.on) { const Rp = 2 * DISK_YPK * P.g.R; push('hg', 'gas', T.gas, Rp, Math.sqrt(2 * G * P.g.M / P.g.R * DISK_FPK), (r, v) => { setSlider('gR', r / (2 * DISK_YPK)); const Rq = +$('gR').value; setSlider('gM', Math.log10(v * v * Rq / (2 * G * DISK_FPK))); }); }
+    if (P.h.on) {
+      if (P.h.type === 'iso') { const k = 1 - Math.PI / 4; push('hh', 'halo', T.halo, P.h.r, Math.sqrt(4 * Math.PI * G * P.h.rho * P.h.r * P.h.r * k), (r, v) => { setSlider('hR', r); const rq = +$('hR').value; setSlider('hRho', Math.log10(v * v / (4 * Math.PI * G * rq * rq * k) / 1e9)); }); }
+      else push('hh', 'halo', T.halo, NFW_XPK * P.h.r, Math.sqrt(4 * Math.PI * G * P.h.rho * P.h.r * P.h.r * NFW_GPK), (r, v) => { setSlider('hR', r / NFW_XPK); const rq = +$('hR').value; setSlider('hRho', Math.log10(v * v / (4 * Math.PI * G * rq * rq * NFW_GPK) / 1e9)); });
+    }
+    return out;
+  }
+  function drawInset(p) {
+    const c = ctx, ps = PS;
+    const box = { L: p.x + 50 * ps, R: p.x + p.w - 18 * ps, T: p.y + 30 * ps, B: p.y + p.h - 26 * ps };
+    if (box.B - box.T < 40) return;
+    const X = (a) => box.L + a / 32 * (box.R - box.L), Y = (v) => box.B - v / 50 * (box.B - box.T);
+    c.fillStyle = T.ink; c.font = `600 ${10.5 * ps}px ${T.mono}`; c.textAlign = 'left'; c.textBaseline = 'bottom';
+    richText(c, 'Solar system, for contrast: v = √(GM_{sun}/r) ∝ r^{−1/2}', box.L - 42 * ps, box.T - 9 * ps);
+    c.font = `${10 * ps}px ${T.mono}`; c.fillStyle = T.muted; c.lineWidth = 1;
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (const v of [0, 25, 50]) { const y = Math.round(Y(v)) + 0.5; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(box.L, y); c.lineTo(box.R, y); c.stroke(); c.fillText(String(v), box.L - 5, y); }
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (const a of [0, 10, 20, 30]) { const x = Math.round(X(a)) + 0.5; c.strokeStyle = T.grid; c.beginPath(); c.moveTo(x, box.T); c.lineTo(x, box.B); c.stroke(); c.fillText(String(a), x, box.B + 4); }
+    c.textAlign = 'right'; c.fillText('AU', box.R, box.B + 4 + 12 * ps);
+    c.save(); c.beginPath(); c.rect(box.L, box.T, box.R - box.L, box.B - box.T); c.clip();
+    c.strokeStyle = T.muted; c.lineWidth = 1.8 * ps; c.beginPath();
+    for (let i = 1; i <= 200; i++) { const a = 32 * i / 200, y = Y(vPlanet(a)); i === 1 ? c.moveTo(X(a), y) : c.lineTo(X(a), y); }
+    c.stroke();
+    for (const [, a] of PLANETS) { c.fillStyle = T.ink; c.beginPath(); c.arc(X(a), Y(vPlanet(a)), 2.8 * ps, 0, 2 * Math.PI); c.fill(); }
+    c.restore();
+    label(c, 'Earth 29.8 km/s', X(1) + 8 * ps, Y(vPlanet(1)) + 2 * ps, T.muted, 'left', 'middle', false, null, 10);
+    label(c, 'Neptune 5.4', X(30.07) - 6 * ps, Y(vPlanet(30.07)) - 11 * ps, T.muted, 'right', 'middle', false, null, 10);
+    c.strokeStyle = T.gridStrong; c.lineWidth = 1; c.strokeRect(box.L + 0.5, box.T + 0.5, box.R - box.L, box.B - box.T);
+  }
+
+  // ---------- readouts ----------
+  function readouts() {
+    const sun = S.sys === 'sun';
+    const tsp = timeRate();
+    $('tsOut').textContent = sun ? `${tsp < 1 ? tsp.toFixed(2) : tsp.toFixed(1)} yr per second` : `${Math.round(tsp)} Myr per second`;
+    if (sun) {
+      const a = S.rsAU, v = vPlanet(a);
+      $('rsOut').textContent = `${a.toFixed(2)} AU`;
+      $('oV').textContent = `${v.toFixed(2)} km/s`;
+      $('oMdyn').innerHTML = `${(v * v * a / G_AU).toFixed(4)} M<sub>sun</sub> <small>(G = 887.1 AU (km/s)²/M<sub>sun</sub>)</small>`;
+      const P = periodYr(a);
+      $('oP').textContent = P < 2 ? `${P.toFixed(3)} yr = ${(P * 365.25).toFixed(1)} days` : `${P.toFixed(1)} yr`;
+      return;
+    }
+    const P = S.P, r = S.rs, p = parts2(P, r), v2 = p.b + p.d + p.g + p.h, v = Math.sqrt(v2), vis = Math.sqrt(p.b + p.d + p.g);
+    $('rsOut').textContent = fmtR(r);
+    $('oV').textContent = `${v.toFixed(1)} km/s`;
+    $('oVis').textContent = `${vis.toFixed(1)} km/s`;
+    const md = mDyn(v, r), mv = mVisible(P, r);
+    $('oMdyn').innerHTML = fmtMass(md);
+    $('oMvis').innerHTML = `${fmtMass(mv)} <small>${(100 * mv / md).toFixed(0)}% of v²r/G</small>`;
+    $('oDm').innerHTML = P.h.on ? `${(100 * p.h / v2).toFixed(1)}% <small>halo alone ${Math.sqrt(p.h).toFixed(1)} km/s</small>` : '0% <small>halo off</small>';
+    $('oP').textContent = `${periodMyr(r, v).toFixed(0)} Myr`;
+    const vs = vTotal(P, 8.2);
+    $('oSun').innerHTML = `${vs.toFixed(1)} km/s, period ${periodMyr(8.2, vs).toFixed(0)} Myr <small>(at 230 km/s it would be ${periodMyr(8.2, 230).toFixed(0)} Myr)</small>`;
+    $('oParts').innerHTML = `v<sub>b</sub> ${Math.sqrt(p.b).toFixed(0)}, v<sub>d</sub> ${Math.sqrt(p.d).toFixed(0)}, v<sub>g</sub> ${Math.sqrt(p.g).toFixed(0)}, v<sub>h</sub> ${Math.sqrt(p.h).toFixed(0)} km/s`;
+    // model
+    $('bMOut').innerHTML = fmtMass(P.b.M); $('bAOut').textContent = `${P.b.a.toFixed(2)} kpc`;
+    $('dMOut').innerHTML = fmtMass(P.d.M); $('dROut').textContent = `${P.d.R.toFixed(2)} kpc`;
+    $('gMOut').innerHTML = fmtMass(P.g.M); $('gROut').textContent = `${P.g.R.toFixed(1)} kpc`;
+    const rho = P.h.rho / 1e9;
+    $('hRhoOut').innerHTML = `${rho < 0.01 ? rho.toFixed(4) : rho < 0.1 ? rho.toFixed(3) : rho.toFixed(2)} M<sub>sun</sub>/pc³`;
+    $('hROut').textContent = `${P.h.r.toFixed(1)} kpc`;
+    const iso = P.h.type === 'iso';
+    $('hRhoLab').innerHTML = iso ? 'Central density ρ<sub>0</sub>' : 'Density scale ρ<sub>s</sub>';
+    $('hRLab').innerHTML = iso ? 'Core radius r<sub>c</sub>' : 'Scale radius r<sub>s</sub>';
+    $('hFormula').innerHTML = iso
+      ? `ρ = ρ<sub>0</sub>/(1 + r²/r<sub>c</sub>²); far out v → √(4πGρ<sub>0</sub>) r<sub>c</sub> = ${isoAsym(P.h.rho, P.h.r).toFixed(0)} km/s`
+      : `ρ = ρ<sub>s</sub>/[(r/r<sub>s</sub>)(1 + r/r<sub>s</sub>)²]; its own speed peaks at r = ${NFW_XPK.toFixed(2)} r<sub>s</sub>`;
+    $('mVisTot').innerHTML = fmtMass(mVisTotal(P));
+    $('mHaloLab').textContent = `Halo mass inside ${S.rmax} kpc`;
+    $('mHalo').innerHTML = P.h.on ? fmtMass(mHalo(P, S.rmax)) : '0';
+    $('rmOut').textContent = `${S.rmax} kpc`;
+    for (const [id, on] of [['cB', P.b.on], ['cD', P.d.on], ['cG', P.g.on], ['cH', P.h.on]]) $(id).classList.toggle('off', !on);
+    $('dataHint').textContent = DATA_HINT[S.data];
+    // Doppler
+    if (S.view === 'edge') {
+      const ha = S.line === 'ha', ls = lineSetup();
+      $('dopShiftLab').textContent = ha ? `Shift of the line's edge at +r, Δλ = λ₀v/c (λ₀ = 656.28 nm)` : `Shift of the line's edge at +r, Δf = −f₀v/c (f₀ = 1420.41 MHz)`;
+      const vt = r < ls.Rout ? terminalV(vAt, r, ls.Rout, 1500) : NaN;
+      if (isFinite(vt)) {
+        $('dopShift').textContent = ha ? `+${dopplerNm(vt, LAMBDA_HA).toFixed(3)} nm` : `−${(F_HI * vt / C_KMS * 1000).toFixed(0)} kHz`;
+        $('dopV').innerHTML = `${vt.toFixed(1)} km/s <small>model v(r) = ${v.toFixed(1)} km/s</small>`;
+      } else { $('dopShift').textContent = 'no emission here'; $('dopV').innerHTML = `<small>${ls.name} gas ends at ${ls.Rout.toFixed(1)} kpc</small>`; }
+      $('dopHint').textContent = ha
+        ? 'Hα light comes from gas lit by young stars, so it fades beyond about four disk scale lengths (drawn to there). Switch to 21 cm to follow the neutral hydrogen much farther out, where the dark matter dominates.'
+        : 'The 21 cm line of neutral hydrogen reaches far beyond the starlight, which is why radio telescopes found the flat curves. For a disk tilted by an angle i from face on, the shift is v sin i, so measured speeds are divided by sin i.';
+    }
+  }
+  const clockTxt = () => (S.sys === 'sun' ? `t = ${S.t.toFixed(1)} <small>yr</small>` : `t = ${Math.round(S.t)} <small>Myr</small>`);
+
+  // ---------- controls ----------
+  const SL = { bM: ['b', 'M', true], bA: ['b', 'a', false], dM: ['d', 'M', true], dR: ['d', 'R', false], gM: ['g', 'M', true], gR: ['g', 'R', false], hRho: ['h', 'rho', 'rho'], hR: ['h', 'r', false] };
+  function fromSlider(id) { const [c, k, lg] = SL[id], v = +$(id).value; S.P[c][k] = lg === 'rho' ? Math.pow(10, v) * 1e9 : lg ? Math.pow(10, v) : v; }
+  function toSlider(id) { const [c, k, lg] = SL[id], x = S.P[c][k]; $(id).value = lg === 'rho' ? Math.log10(x / 1e9) : lg ? Math.log10(x) : x; }
+  // set a slider from a dragged value: clamp to its range and snap to its step, then update the model
+  function setSlider(id, val) {
+    const el = $(id), mn = +el.min, mx = +el.max, st = +el.step;
+    if (!isFinite(val)) return;
+    let v = Math.max(mn, Math.min(mx, val)); v = mn + Math.round((v - mn) / st) * st; v = +v.toFixed(4);
+    el.value = v; fromSlider(id);
+  }
+  for (const id of Object.keys(SL)) $(id).addEventListener('input', () => { fromSlider(id); custom(); changed(); });
+  for (const [id, c] of [['onB', 'b'], ['onD', 'd'], ['onG', 'g'], ['onH', 'h']]) $(id).addEventListener('change', (e) => { S.P[c].on = e.target.checked; custom(); changed(); });
+  function setHaloType(tp) {
+    if (S.P.h.type === tp) return;
+    // keep a sensible halo when switching: refit the new profile to the old one's speed at two radii
+    const P = S.P, Pon = { ...P, h: { ...P.h, on: true } }, r1 = S.rmax * 0.3, r2 = S.rmax * 0.9, v1 = Math.sqrt(parts2(Pon, r1).h), v2 = Math.sqrt(parts2(Pon, r2).h);
+    P.h.type = tp;
+    let best = null;
+    for (let lr = Math.log10(0.5); lr <= Math.log10(40); lr += 0.01) {
+      const rs = Math.pow(10, lr), f1 = tp === 'nfw' ? vNfw2(r1, 1, rs) : vIso2(r1, 1, rs), f2 = tp === 'nfw' ? vNfw2(r2, 1, rs) : vIso2(r2, 1, rs);
+      const rho = (v1 * v1 / f1 + v2 * v2 / f2) / 2, e = Math.abs(Math.sqrt(rho * f1) - v1) + Math.abs(Math.sqrt(rho * f2) - v2);
+      if (!best || e < best.e) best = { e, rs, rho };
+    }
+    if (best) { setSlider('hR', best.rs); P.h.r = +$('hR').value; setSlider('hRho', Math.log10(best.rho / 1e9)); }
+    custom(); syncUI(); changed();
+  }
+  $('hIso').addEventListener('click', () => setHaloType('iso'));
+  $('hNfw').addEventListener('click', () => setHaloType('nfw'));
+  $('rs').addEventListener('input', (e) => { if (S.sys === 'sun') S.rsAU = +e.target.value; else S.rs = +e.target.value; readouts(); drawAll(); });
+  $('rm').addEventListener('input', (e) => { S.rmax = +e.target.value; S.rs = Math.min(S.rs, S.rmax); custom(); syncUI(); changed(); });
+  $('ts').addEventListener('input', (e) => { S.tsp = +e.target.value; readouts(); });
+  $('tParts').addEventListener('change', (e) => { S.parts = e.target.checked; drawAll(); });
+  $('tKep').addEventListener('change', (e) => { S.kep = e.target.checked; drawAll(); });
+  $('tInset').addEventListener('change', (e) => { S.inset = e.target.checked; drawAll(); });
+  for (const [id, d] of [['dNone', 'none'], ['dMw', 'mw'], ['dN3198', 'n3198']]) $(id).addEventListener('click', () => { S.data = d; custom(); syncUI(); readouts(); drawAll(); });
+  for (const [id, l] of [['lHa', 'ha'], ['lHi', 'hi']]) $(id).addEventListener('click', () => { S.line = l; pvDirty = true; syncUI(); readouts(); drawAll(); });
+  function setView(v) { if (S.sys === 'sun') return; S.view = v; custom(); syncUI(); readouts(); drawAll(); }
+  $('vFace').addEventListener('click', () => setView('face'));
+  $('vEdge').addEventListener('click', () => setView('edge'));
+  const timeRate = () => (S.sys === 'sun' ? Math.pow(10, -1.3 + 2.6 * S.tsp / 100) : Math.pow(10, 2.3 * S.tsp / 100));
+
+  function syncUI() {
+    const sun = S.sys === 'sun', P = S.P;
+    for (const id of Object.keys(SL)) toSlider(id);
+    $('onB').checked = P.b.on; $('onD').checked = P.d.on; $('onG').checked = P.g.on; $('onH').checked = P.h.on;
+    $('hIso').setAttribute('aria-pressed', String(P.h.type === 'iso')); $('hNfw').setAttribute('aria-pressed', String(P.h.type === 'nfw'));
+    $('dNone').setAttribute('aria-pressed', String(S.data === 'none')); $('dMw').setAttribute('aria-pressed', String(S.data === 'mw')); $('dN3198').setAttribute('aria-pressed', String(S.data === 'n3198'));
+    $('lHa').setAttribute('aria-pressed', String(S.line === 'ha')); $('lHi').setAttribute('aria-pressed', String(S.line === 'hi'));
+    $('vFace').setAttribute('aria-pressed', String(S.view === 'face' || sun)); $('vEdge').setAttribute('aria-pressed', String(S.view === 'edge' && !sun));
+    $('vEdge').disabled = sun;
+    $('rm').value = S.rmax;
+    const rs = $('rs');
+    if (sun) { rs.min = 0.2; rs.max = AU_MAX; rs.step = 0.01; rs.value = S.rsAU; }
+    else { rs.min = 0.2; rs.max = S.rmax; rs.step = 0.05; rs.value = S.rs; }
+    $('ts').value = S.tsp;
+    $('secModel').hidden = sun; $('secPlot').hidden = sun; $('secDop').hidden = sun || S.view !== 'edge';
+    for (const id of ['oVisRow', 'oMvisRow', 'oDmRow', 'oSunRow', 'oPartsRow']) $(id).hidden = sun;
+    $('selTitle').textContent = sun ? 'At the selected distance' : 'At the selected radius';
+    $('selHint').textContent = sun
+      ? 'Drag the dashed ring or the line on the plot. The Sun holds 99.9% of the solar system\'s mass, so v²r/G gives one solar mass at every distance: v falls as r^−1/2.'
+      : 'Drag the dashed ring on the galaxy or the vertical line on the plot. The spherical estimate v²r/G is exact for the bulge and halo. A flat disk pulls harder in its own plane than a sphere of the same mass, so for the disk it reads high: up to 35% near three scale lengths, 25% at five.';
+    $('timeHint').textContent = sun
+      ? 'Mercury goes around 680 times for each orbit of Neptune. Planets are on circles at their mean distances.'
+      : 'The spiral arms are a pattern that turns slowly at one rate; the stars move through it at their own orbital speeds and brighten while they cross an arm.';
+  }
+  function markPreset(name) {
+    S.preset = name;
+    for (const b of document.querySelectorAll('#rc-presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === name));
+    $('presetHint').textContent = name && PRESETS[name] ? PRESETS[name].hint : 'Your own setup. Pick a preset to return to a known one.';
+  }
+  function custom() { if (S.preset) markPreset(null); }
+  function changed() { recompute(); readouts(); drawAll(); }
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    S.sys = p.sys;
+    if (p.sys === 'sun') { S.rsAU = p.rs; S.tsp = p.tsp; }
+    else {
+      S.view = p.view; S.P = JSON.parse(JSON.stringify(p.P)); S.rmax = p.rmax; S.rs = p.rs; S.data = p.data;
+      if (p.line) S.line = p.line;
+      S.tsp = 61;
+    }
+    S.t = 0;
+    syncUI();   /* the model keeps the preset's exact masses (9.0e9, not the slider step 8.91e9); a slider drag snaps it (break-it test, 2026-11-09) */
+    markPreset(name);
+    recompute(); readouts(); drawAll();
+    if (!reduce) setPlaying(true);
+  }
+  for (const b of document.querySelectorAll('#rc-presets button')) b.addEventListener('click', () => applyPreset(b.dataset.p));
+  const playBtn = $('play');
+  function setPlaying(on) { playing = on; playBtn.textContent = on ? 'Pause' : 'Play'; playBtn.classList.toggle('primary', !on); }
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  $('reset').addEventListener('click', () => { S.t = 0; drawAll(); });
+
+  // ---------- dragging on the drawing ----------
+  let drag = null, hoverId = null;
+  function setRsel(r) {
+    const el = $('rs'), mn = +el.min, mx = +el.max, st = +el.step;
+    let v = Math.max(mn, Math.min(mx, r)); v = +(mn + Math.round((v - mn) / st) * st).toFixed(4);
+    if (S.sys === 'sun') S.rsAU = v; else S.rs = v;
+    el.value = v; readouts(); drawAll();
+  }
+  /* type the radius exactly (AU in the solar system, kpc in a galaxy; the unit comes from the readout) */
+  VD.typeIn($('rsOut'), { get: () => (S.sys === 'sun' ? S.rsAU : S.rs), set: setRsel, min: () => +$('rs').min, max: () => +$('rs').max, step: () => +$('rs').step, label: 'Radius r', knobs: [$('rs')] });
+  function dragHandles() {
+    if (!LY) return [];
+    const out = [];
+    for (const h of compHandles()) out.push({ id: h.id, pt: h.pt, cursor: 'move', set: (x, y) => { if (!PB) return; h.set(Math.max(1e-3, PB.invX(x)), Math.max(1e-3, PB.invY(y))); custom(); changed(); } });
+    if (PB) { const x = PB.X(S.sys === 'sun' ? S.rsAU : S.rs); out.push({ id: 'pline', seg: [x, PB.box.T, x, PB.box.B], cursor: 'ew-resize', set: (px) => setRsel(PB.invX(px)) }); }
+    if (S.sys === 'sun') { const sg = solarGeom(); out.push({ id: 'ring', ring: [sg.cx, sg.cy, sg.R(S.rsAU)], cursor: 'ew-resize', set: (x, y) => setRsel(sg.inv(Math.hypot(x - sg.cx, y - sg.cy))) }); }
+    else if (S.view === 'face') { const fg = faceGeom(); out.push({ id: 'ring', ring: [fg.cx, fg.cy, S.rs * fg.sc], ci: fg.ci, cursor: 'ew-resize', set: (x, y) => setRsel(Math.hypot(x - fg.cx, (y - fg.cy) / fg.ci) / fg.sc) }); }
+    else { const eg = edgeGeom(); for (const sg of [-1, 1]) { const x = eg.cx + sg * S.rs * eg.sc; out.push({ id: 'slit', seg: [x, eg.top.y + 8 * PS, x, eg.box.B], cursor: 'ew-resize', set: (px) => setRsel(Math.abs(px - eg.cx) / eg.sc) }); } }
+    return out;
+  }
+  function handleAt(ev) {
+    const r = can.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    const tol = 8 * PS * (ev.pointerType === 'touch' ? 2 : 1);
+    let best = null, bd = tol;
+    for (const h of dragHandles()) {
+      let d = Infinity;
+      if (h.pt) d = Math.hypot(x - h.pt[0], y - h.pt[1]) - 4 * PS;        // round handles win near their center
+      else if (h.seg) { const [x1, y1, , y2] = h.seg; if (y >= y1 - 4 && y <= y2 + 4) d = Math.abs(x - x1) + 1; }
+      else if (h.ring) d = Math.abs(Math.hypot(x - h.ring[0], (y - h.ring[1]) / (h.ci || 1)) - h.ring[2]) * (h.ci ? Math.max(h.ci, 0.5) : 1) + 1;
+      if (d < bd) { bd = d; best = h; }
+    }
+    return best;
+  }
+  let dragQ = null, dragFrame = false;
+  can.addEventListener('pointermove', (ev) => {
+    if (drag) {
+      const r = can.getBoundingClientRect(); dragQ = [ev.clientX - r.left, ev.clientY - r.top];
+      if (!dragFrame) { dragFrame = true; requestAnimationFrame(() => { dragFrame = false; if (!drag || !dragQ) return; const h = dragHandles().find((k) => k.id === drag.id); if (h) h.set(dragQ[0], dragQ[1]); dragQ = null; }); }
+      return;
+    }
+    const h = handleAt(ev); const id = h ? h.id : null;
+    if (id !== hoverId) { hoverId = id; if (!playing) drawAll(); }
+    can.style.cursor = h ? h.cursor : 'default';
+  });
+  // 3D face on view: a drag on the galaxy's sky that misses every handle tilts the disk
+  let tiltDrag = null;
+  can.addEventListener('pointerdown', (ev) => {
+    if (handleAt(ev) || !incNow() || !LY) return;
+    const r = can.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, g = LY.gal;
+    if (x < g.x || x > g.x + g.w || y < g.y || y > g.y + g.h) return;
+    tiltDrag = { y, inc: TILT.inc }; try { can.setPointerCapture(ev.pointerId); } catch (_) {}
+    ev.preventDefault(); ev.stopImmediatePropagation();
+  }, true);
+  can.addEventListener('pointermove', (ev) => {
+    if (!tiltDrag) return; ev.stopImmediatePropagation();
+    const r = can.getBoundingClientRect(), y = ev.clientY - r.top;
+    TILT.inc = Math.max(5, Math.min(80, (tiltDrag.inc + (y - tiltDrag.y) * 0.006) * 180 / Math.PI)) * Math.PI / 180;
+    if (!playing) drawAll();
+  }, true);
+  const endTilt = (ev) => { if (tiltDrag) { tiltDrag = null; ev.stopImmediatePropagation(); } };
+  can.addEventListener('pointerup', endTilt, true); can.addEventListener('pointercancel', endTilt, true);
+  const syncTilt = () => { for (const b of document.querySelectorAll('#rc-viewSeg button')) b.setAttribute('aria-pressed', String((b.dataset.dim === '3d') === TILT.on)); };
+  $('viewSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-dim]'); if (!b) return; TILT.on = b.dataset.dim === '3d'; syncTilt(); drawAll(); });
+  syncTilt();
+  can.addEventListener('pointerdown', (ev) => {
+    const h = handleAt(ev); if (!h) return;
+    drag = { id: h.id }; hoverId = h.id;
+    if (h.pt) vTopHold = vTop();     // keep the axis still while a curve is dragged
+    try { can.setPointerCapture(ev.pointerId); } catch (_) {}
+    ev.preventDefault(); drawAll();
+  });
+  const endDrag = () => { if (!drag) return; drag = null; vTopHold = null; pvDirty = true; drawAll(); };
+  can.addEventListener('pointerup', endDrag);
+  can.addEventListener('pointercancel', endDrag);
+  can.addEventListener('pointerleave', () => { if (!drag) { hoverId = null; if (!playing) drawAll(); } });
+  can.addEventListener('keydown', (e) => {
+    const big = e.shiftKey ? 5 : 1, sun = S.sys === 'sun';
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const dir = e.key === 'ArrowRight' ? 1 : -1, span = sun ? AU_MAX : S.rmax;
+      setRsel((sun ? S.rsAU : S.rs) + dir * big * span / 100);
+    } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !sun) {
+      setSlider('hRho', +$('hRho').value + (e.key === 'ArrowUp' ? 1 : -1) * big * 0.02); custom(); changed();
+    } else if (e.key === ' ') setPlaying(!playing);
+    else if (e.key === 'v' || e.key === 'V') setView(S.view === 'edge' ? 'face' : 'edge');
+    else if ((e.key === 'h' || e.key === 'H') && !sun) { S.P.h.on = !S.P.h.on; $('onH').checked = S.P.h.on; custom(); changed(); }
+    else if (e.key === 'r' || e.key === 'R') { S.t = 0; drawAll(); }
+    else return;
+    e.preventDefault();
+  });
+
+  /* projector mode: the page's Projector button (VD.projector) sets data-projector; this part lays out again */
+  new MutationObserver(() => requestAnimationFrame(() => resize())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-projector'] });
+
+  const retheme = () => { tokens(); glowDirty = true; drawAll(); };
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme); } catch (_) {}
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------- loop ----------
+  let last = performance.now(), lastRead = 0, frameMs = 0;
+  function loop(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    const t0 = performance.now();
+    if (playing && !$('stage').hidden) { S.t += dt * timeRate(); drawAll(); }
+    frameMs = 0.9 * frameMs + 0.1 * (performance.now() - t0);
+    if (now - lastRead > 150) { $('clock').innerHTML = clockTxt(); lastRead = now; }
+    requestAnimationFrame(loop);
+  }
+  // readings for the worksheet: the speed and the masses at the selected radius, and the Doppler reading in the edge on view
+  const SETUP_NAME = { sun: 'Solar system', vis: 'Visible matter only', halo: 'Add a dark matter halo', mw: 'Milky Way', dop: 'Measure with Doppler', n3198: 'NGC 3198' };
+  RCW.vdVersion = 'rotation-curves@2026-10-24';
+  RCW.vdShowCols = [['r', 'r'], ['v_km_s', 'v (km/s)'], ['M_dyn', 'M(<r)']];
+  RCW.vdReadingRow = () => {
+    const g = (x, n) => String(+x.toPrecision(n)), name = SETUP_NAME[S.preset] || (S.sys === 'sun' ? 'Solar system' : 'Own galaxy model');
+    if (S.sys === 'sun') {
+      const a = S.rsAU, v = vPlanet(a);
+      return { setup: name, r: a.toFixed(3), r_unit: 'AU', v_km_s: v.toFixed(3), v_vis: '', M_dyn: (v * v * a / G_AU).toFixed(5), M_vis: '', dm_pct: '', period: g(periodYr(a), 5), period_unit: 'yr', line: '', shift: '', v_shift: '' };
+    }
+    const P = S.P, r = S.rs, p = parts2(P, r), v2 = p.b + p.d + p.g + p.h, v = Math.sqrt(v2);
+    const row = { setup: name, r: r.toFixed(2), r_unit: 'kpc', v_km_s: v.toFixed(2), v_vis: Math.sqrt(p.b + p.d + p.g).toFixed(2), M_dyn: mDyn(v, r).toExponential(3), M_vis: mVisible(P, r).toExponential(3),
+      dm_pct: P.h.on ? (100 * p.h / v2).toFixed(1) : '0', period: periodMyr(r, v).toFixed(1), period_unit: 'Myr', line: '', shift: '', v_shift: '' };
+    if (S.view === 'edge') {
+      const ha = S.line === 'ha', ls = lineSetup(), vt = r < ls.Rout ? terminalV(vAt, r, ls.Rout, 1500) : NaN;
+      row.line = ha ? 'Hα 656.28 nm' : '21 cm';
+      if (isFinite(vt)) Object.assign(row, { shift: ha ? `+${dopplerNm(vt, LAMBDA_HA).toFixed(4)} nm` : `−${(F_HI * vt / C_KMS * 1000).toFixed(1)} kHz`, v_shift: vt.toFixed(2) });
+      else row.shift = 'no emission';
+    }
+    return row;
+  };
+
+
+  window.__rc = { resize, get playing() { return playing; }, get frameMs() { return frameMs; }, get S() { return S; }, get PV() { return PV; }, setPlaying, applyPreset, vAt: (r) => vAt(r),
+    handles() { return dragHandles().map((h) => ({ id: h.id, pt: h.pt, seg: h.seg, ring: h.ring })); } };
+
+  /* what the picture shows now, for a screen reader (VD.describe): the system, the mass model, the selected radius and its readings, the
+     Doppler measurement; the time runs on by itself, so it is read on demand and never announced */
+  if (window.VD && VD.describe) VD.describe($('can'), () => {
+    const out = [], txt = (m) => fmtMass(m).replace(' M<sub>sun</sub>', ' solar masses');
+    if (S.sys === 'sun') {
+      const a = S.rsAU, v = vPlanet(a), Py = periodYr(a);
+      out.push('The solar system: planets circle the Sun, with a graph of orbital speed against distance.', `Selected distance ${a.toFixed(2)} AU.`, `Orbital speed ${v.toFixed(2)} km/s.`,
+        `Mass inside the orbit from the speed ${(v * v * a / G_AU).toFixed(4)} solar masses.`, Py < 2 ? `Orbital period ${Py.toFixed(3)} years, ${(Py * 365.25).toFixed(1)} days.` : `Orbital period ${Py.toFixed(1)} years.`);
+    } else {
+      const P = S.P, r = S.rs, p = parts2(P, r), v2 = p.b + p.d + p.g + p.h, v = Math.sqrt(v2), vis = Math.sqrt(p.b + p.d + p.g), md = mDyn(v, r), mv = mVisible(P, r);
+      out.push('A galaxy built from a mass model, with a graph of orbital speed against radius.');
+      out.push(S.view === 'edge' ? `The galaxy is seen edge on, with a spectrograph slit recording the ${S.line === 'ha' ? 'Hα' : '21 cm'} line.` : 'The galaxy is seen face on, with tracer stars and their speeds.');
+      out.push(P.b.on ? `The bulge has mass ${txt(P.b.M)} and scale radius ${P.b.a.toFixed(2)} kpc.` : 'The bulge is off.', P.d.on ? `The stellar disk has mass ${txt(P.d.M)} and scale length ${P.d.R.toFixed(2)} kpc.` : 'The stellar disk is off.',
+        P.g.on ? `The gas disk has mass ${txt(P.g.M)} and scale length ${P.g.R.toFixed(1)} kpc.` : 'The gas disk is off.');
+      out.push(P.h.on ? (P.h.type === 'iso' ? `The dark matter halo is pseudo isothermal, with core radius ${P.h.r.toFixed(1)} kpc.` : `The dark matter halo is an NFW halo, with scale radius ${P.h.r.toFixed(1)} kpc.`) : 'The dark matter halo is off.');
+      out.push(S.data === 'mw' ? 'The measured Milky Way curve is shown.' : S.data === 'n3198' ? 'The measured NGC 3198 curve is shown.' : 'No measured curve is shown.', `The graph runs out to ${S.rmax} kpc.`);
+      out.push(`Selected radius ${fmtR(r)}.`, `Orbital speed ${v.toFixed(1)} km/s.`, `Visible matter alone gives ${vis.toFixed(1)} km/s.`, `Mass inside the radius from the curve ${txt(md)}.`,
+        `Visible mass inside the radius ${txt(mv)}, ${(100 * mv / md).toFixed(0)}% of that.`, P.h.on ? `Dark matter supplies ${(100 * p.h / v2).toFixed(1)}% of the speed squared.` : 'The halo is off, so dark matter supplies none of the speed squared.',
+        `Orbital period ${periodMyr(r, v).toFixed(0)} million years.`);
+      if (S.view === 'edge') {
+        const ha = S.line === 'ha', ls = lineSetup(), vt = r < ls.Rout ? terminalV(vAt, r, ls.Rout, 1500) : NaN;
+        out.push(isFinite(vt) ? (ha ? `The line's edge at the selected radius is shifted by ${dopplerNm(vt, LAMBDA_HA).toFixed(3)} nm.` : `The line's edge at the selected radius is shifted by ${(F_HI * vt / C_KMS * 1000).toFixed(0)} kHz.`) : `There is no emission at the selected radius: the ${ls.name} gas ends at ${ls.Rout.toFixed(1)} kpc.`,
+          isFinite(vt) ? `The measured speed is ${vt.toFixed(1)} km/s.` : '');
+      }
+    }
+    out.push(playing ? 'The motion is running.' : 'The motion is paused.', { t: S.sys === 'sun' ? `Time ${S.t.toFixed(1)} years.` : `Time ${Math.round(S.t)} million years.`, live: false });
+    return out;
+  }, { label: 'Describe the galaxy and rotation curve' });
+  tokens();
+  recompute();
+  const ro = new ResizeObserver(() => resize());
+  ro.observe(pane);
+  resize();
+  applyPreset('mw');
+  setPlaying(!reduce);
+  if (reduce) S.t = 60;      // a still picture with the spoke of tracers already sheared
+  $('clock').innerHTML = clockTxt();
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawAll());
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ========== one demo, two parts (2026-12-29) ==========
+   The Milky Way and Spiral Arms and Galaxy Rotation Curves were two demos about how a galaxy turns and what it weighs; since Steve's
+   2026-12-29 merge they are the two parts of this page. Our galaxy, the Milky Way (?scene=milky, the default): Shapley's clusters,
+   Two populations, Galactic year and Spiral arms. Rotation curves and dark matter (?scene=curves): the mass model, the measured curves,
+   the Doppler view and the solar system for contrast, its control ids prefixed rc-. Each part keeps its own picture, strip, setups and
+   readouts; the Readings section, the How this works button and Projector are shared and follow the part on show. A hidden part never runs.
+   Old addresses: ?setup=<chip id> opens the part that has that setup (the ids did not change), ?ws=rotation-curves opens the curves
+   part, and rotation-curves.html forwards here with ?scene=curves. Each part still sends its readings to its own worksheet. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const PARTS = {
+    milky: { line: 'Map the Galaxy from inside it: find its center, sort its stars by age, time the Sun\'s lap and watch the spiral arms.', units: '1 kpc = 3,262 ly · R₀ = 8.178 kpc' },
+    curves: { line: 'Build a galaxy from a bulge, two disks and a dark matter halo, and compare its rotation curve with the measured ones.', units: 'r in kpc · v in km/s · M in M☉ · G = 4.30091 × 10⁻⁶ kpc (km/s)²/M☉ · 1 kpc/(km/s) = 977.8 Myr' } };
+  const MWW = window.__mww, RCW = window.__rcw;
+  const OWN = { 'galaxy-center': 'milky', 'rotation-curves': 'curves' };
+  const wsQ = (/[?&]ws=([a-z0-9-]+)/.exec(location.search) || [])[1] || '';
+  let part = 'milky';
+  const hooks = () => (part === 'curves' ? RCW : MWW);
+  /* the Readings section asks these: the ones of the part on show. A ?ws= naming one of this demo's own worksheets only picks the
+     part to open (vd.js would send every part there); another worksheet's ?ws= still takes every reading. */
+  const def = (k, get) => { try { Object.defineProperty(window, k, { configurable: true, get, set: () => {} }); } catch (_) {} };
+  def('vdShowCols', () => hooks().vdShowCols);
+  def('vdReadingRow', () => hooks().vdReadingRow);
+  def('vdVersion', () => hooks().vdVersion);
+  def('vdWorksheet', () => (wsQ && !OWN[wsQ] ? () => wsQ : part === 'curves' ? () => 'rotation-curves' : () => 'galaxy-center'));
+  function setPart(p) {
+    if (!PARTS[p]) return;
+    part = p; window.__vdScene = p;
+    for (const b of document.querySelectorAll('#partSeg button')) b.setAttribute('aria-pressed', String(b.dataset.part === p));
+    for (const el of document.querySelectorAll('[data-scene]')) el.hidden = el.dataset.scene !== p;
+    $('partLine').textContent = PARTS[p].line; $('units').textContent = PARTS[p].units;
+    if (p === 'curves') window.__mw.setRun(false); else if (window.__rc.playing) window.__rc.setPlaying(false);   /* the part left behind stops, and waits paused */
+    if (!(window.vdRows && window.vdRows().length)) window.dispatchEvent(new Event('load'));   /* the readings table takes this part's columns */
+    requestAnimationFrame(() => { window.__mw.redraw(); window.__rc.resize(); window.dispatchEvent(new Event('resize')); });   /* the part just shown lays out, and the Record dock finds its place */
+  }
+  for (const b of document.querySelectorAll('#partSeg button')) b.addEventListener('click', () => { if (b.dataset.part !== part) setPart(b.dataset.part); });
+  /* Galactic year: the same measured Milky Way curve, built from its masses in the other part */
+  $('toCurve').addEventListener('click', () => { setPart('curves'); window.__rc.applyPreset('mw'); });
+  window.__parts = { setPart, get part() { return part; } };
+  const q = new URLSearchParams(location.search), sc = q.get('scene'), setup = q.get('setup');
+  const MWSET = ['center', 'herschel', 'shapley', 'pops', 'sunyear', 'outer', 'halfway', 'wind', 'jam', 'corot'];
+  setPart(PARTS[sc] ? sc : wsQ === 'rotation-curves' || (setup && MWSET.indexOf(setup) < 0 && document.querySelector(`#rc-presets [data-p="${CSS.escape(setup)}"]`)) ? 'curves' : 'milky');
+  if (part === 'curves' && setup && document.querySelector(`#rc-presets [data-p="${CSS.escape(setup)}"]`)) window.__rc.applyPreset(setup);
+})();
+</script>
 <script>/* dividers between the panes (VD.splitPanes in demos/lib/vd.js) */
-(function () { if (!window.VD || !VD.splitPanes) return; var q = function (s) { return document.querySelector(s); }; VD.splitPanes(q("#pane"), q(".curvebox"), { key: 'curve', label: 'Divider between the picture and the graph' }); })();</script>
+(function () { if (!window.VD || !VD.splitPanes) return; var q = function (s) { return document.querySelector(s); }; VD.splitPanes(q("#pane"), q("#stage .curvebox"), { key: 'curve', label: 'Divider between the picture and the graph' }); })();</script>
 <script>/* the shared control panel (demos/lib/vdpanel.js) */
-if (window.VD && VD.panel) VD.panel({ play: '#go', reset: '#restart', speed: '#speedSeg', clock: '#clock' });</script>
+if (window.VD && VD.panel) { VD.panel({ play: '#go', reset: '#restart', speed: '#speedSeg', clock: '#clock' }); VD.panel({ play: '#rc-play', reset: '#rc-reset', speed: '#rc-ts', clock: '#rc-clock', step: true }); }</script>
 </body>
 </html>

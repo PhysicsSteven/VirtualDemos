@@ -14,7 +14,7 @@ const pre = `const R = window.__rs; if (!R) return true; const S = R.S, c = S.cf
   const near = (a, b, t) => Math.abs(a - b) <= t * Math.max(Math.abs(b), 1e-12);
   const hide = (v) => v == null || /hidden|unknown/.test(v);
 `;
-module.exports = {
+const own = {
   checks: [
     { name: "far field: I/I₀ at the cursor is the sum of Airy patterns; the first dark ring is the first zero of J₁", fn: `(() => { ${pre}
       if (fr) return true;
@@ -93,3 +93,19 @@ module.exports = {
     })()` },
   ],
 };
+
+/* Resolution and Star Images has two views (merged 2026-12-29). The checks above are the Light through a hole view's; A star through a
+   telescope (from Telescope Aberrations) keeps its known values in resolution/telescope.cjs, written for the page it came from. Here
+   its element ids get the view's prefix (ta-), each check passes while its view is not on show, and each step opens its view first
+   and the hole view again after. The hole view's checks likewise pass while the other view shows. */
+const view = (part, pfx, ids, cfg) => {
+  const re = new RegExp("(['\"])(#?)(" + ids.join('|') + ")(?![\\w-])", 'g'), fix = (s) => s.replace(re, (m, q, h, id) => q + h + pfx + id);
+  const shown = `if (!window.__res2 || window.__res2.part !== '${part}') return true;`;
+  return {
+    checks: cfg.checks.map((c) => ({ name: c.name + ` (${part} view)`, fn: fix(c.fn).replace('(() => {', '(() => { ' + shown) })),
+    steps: (cfg.steps || []).map((st) => ({ name: st.name + ` (${part} view)`, fn: fix(st.fn).replace('(async () => {', `(async () => { window.__res2.setPart('${part}'); await new Promise((r) => setTimeout(r, 300));`)
+      .replace(/\}\)\(\)\s*$/, `  window.__res2.setPart('hole'); await new Promise((r) => setTimeout(r, 300));\n    })()`) })) };
+};
+const holeOnly = `if (window.__res2 && window.__res2.part !== 'hole') return true;`;
+const SCOPE = view('telescope', 'ta-', ['out', 'presets', 'play', 'sD', 'sN', 'sR0', 'sFocus', 'sIris', 'sTh', 'starTest'], require('./resolution/telescope.cjs'));
+module.exports = { checks: [...own.checks.map((c) => ({ ...c, fn: c.fn.replace('(() => {', '(() => { ' + holeOnly) })), ...SCOPE.checks], steps: [...(own.steps || []), ...SCOPE.steps] };
