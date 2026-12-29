@@ -77,8 +77,8 @@ const cases = {
     await p.reload(); await p.waitForSelector('.ws-hand:not([hidden])');
     await p.evaluate(() => { window.__fault = true; });
     const btns = await handButtons(p);
-    /* the earlier run: the second Put button */
-    await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].filter((b) => /Put these readings|Update my table/.test(b.textContent))[1].click());
+    /* the earlier run: the first Put button (oldest first, GPT VL-08) */
+    await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].filter((b) => /Put these readings|Update my table/.test(b.textContent))[0].click());
     await settle(p);
     const st = await status(p);
     assert.ok((await cells(p)).some((v) => /Argon/.test(v)), 'the earlier readings show in the table');
@@ -90,7 +90,7 @@ const cases = {
     await p.reload(); await p.waitForSelector('.ws-hand:not([hidden])');
     const b2 = await handButtons(p);
     assert.equal(b2.filter((t) => /Put these readings|Update my table/.test(t)).length, 2, 'both runs are offered again: ' + b2.join(' / '));
-    await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].filter((b) => /Put these readings|Update my table/.test(b.textContent))[1].click());
+    await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].filter((b) => /Put these readings|Update my table/.test(b.textContent))[0].click());
     await settle(p);
     await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].filter((b) => /Put these readings|Update my table/.test(b.textContent))[0].click());
     await settle(p); await p.reload(); await settle(p);
@@ -276,6 +276,23 @@ const cases = {
       assert.ok(!(await cells(p)).some((v) => /undefined|NaN/.test(v)), slug + ': no undefined cells');
       await ctx.close();
     }
+  },
+  async VL08_oldestFirst(browser) {
+    /* three series waiting, sent in the same minute: taking the top offer each time fills the copies in the order taken */
+    const ctx = await newCtx(browser), p = await open(ctx, SLUG_GAS);
+    const g = ['Argon', 'Nitrogen', 'Helium'].map((n, k) => gas(String(k + 1), '2026-12-29T10:00:0' + (2 * k) + '.000Z', n, 20 + k));
+    await setStore(p, 'vd-handoff-waiting:' + SLUG_GAS, g.slice(0, 2)); await setStore(p, 'vd-handoff:' + SLUG_GAS, g[2]);
+    await p.reload(); await p.waitForSelector('.ws-hand:not([hidden])');
+    const shown = await p.evaluate(() => document.querySelector('.ws-hand').textContent);
+    assert.ok(/:00:00/.test(shown) && /:00:02/.test(shown), 'times show seconds: ' + shown);
+    for (let k = 0; k < 3; k++) {
+      await p.evaluate(() => [...document.querySelectorAll('.ws-hand button')].find((b) => /Put these readings|Update my table/.test(b.textContent)).click());
+      await settle(p);
+    }
+    await p.reload(); await settle(p);
+    const order = (await cells(p)).map((v) => (v.match(/^(Argon|Nitrogen|Helium)\b/) || [])[1]).filter(Boolean);
+    assert.deepEqual(order, ['Argon', 'Nitrogen', 'Helium'], 'copies in the order the series were taken');
+    assert.deepEqual(p.errors, []); await ctx.close();
   },
   async E08_progress(browser) {
     /* extension items left blank do not hold back the count; one number a printed row is not "ready" */

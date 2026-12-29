@@ -2861,7 +2861,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
   const WKEY = 'vd-handoff-waiting:' + SLUG;
   function readWaiting() { try { const w = JSON.parse(localStorage.getItem(WKEY) || '[]'); return Array.isArray(w) ? w.filter(okHand) : []; } catch (_) { return []; } }
   function dropWaiting(h) { try { const w = readWaiting().filter((x) => x.sent !== h.sent); if (w.length) localStorage.setItem(WKEY, JSON.stringify(w)); else localStorage.removeItem(WKEY); } catch (_) {} }
-  const sentWhen = (h) => { const t = new Date(h.sent).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }), n = h.rows.length;
+  const sentWhen = (h) => { const t = new Date(h.sent).toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' }), n = h.rows.length;
     return n === 1 ? VDI18N.t('1 row, sent {when}.', { when: t }) : VDI18N.t('{n} rows, sent {when}.', { n, when: t }); };
   const srcOf = (h) => h.demo + ':' + (h.series || '');
   const handTarget = (h) => { for (const T of tables) { const R = T && T.runs.find((x) => x.source === srcOf(h)); if (R) return R; } return null; };
@@ -2884,9 +2884,11 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
     if (!dT) return;
     handBox.innerHTML = '';
     const h = readHand(), fresh = h && h.sent !== received && h.sent !== handHidden;
-    const waiting = readWaiting().filter((x) => x.sent !== received && (!h || x.sent !== h.sent)).reverse();
+    /* GPT VL-08 (2026-12-29): oldest first, as Ground State does, so a student who takes the top offer each time gets the copies
+       in the order the series were taken (Copy 1 is the first series); the newest set comes last. Times show seconds, since
+       several series are often sent within a minute. */
+    const waiting = readWaiting().filter((x) => x.sent !== received && (!h || x.sent !== h.sent));
     if (!fresh && !waiting.length) { handBox.hidden = true; return; }
-    if (fresh) showFresh(h);
     waiting.forEach((w) => {
       const target = handTarget(w), fit = fits(w);
       handBox.appendChild(el('p', { class: 'ws-hand-old' }, [el('strong', { text: VDI18N.t('Earlier readings, not yet in your table: ') }), sentWhen(w)]));
@@ -2896,6 +2898,7 @@ details.ws-help p, details.ws-help ul { margin: 6px 0; } details.ws-help code { 
         el('button', { type: 'button', class: 'ws-btn', text: VDI18N.t('Download them as CSV'), on: { click: () => download(w.csvName || SLUG + '-readings.csv', w.csv || '', 'text/csv') } }),
         el('button', { type: 'button', class: 'ws-btn ws-quiet', text: VDI18N.t('Discard'), on: { click: () => { if (confirm(VDI18N.t('Discard these readings? They cannot be brought back.'))) { dropWaiting(w); checkHand(); } } } })]));
     });
+    if (fresh) showFresh(h);
     handBox.hidden = false;
   }
   function misfit(fit) {
