@@ -364,6 +364,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
           if ((q3[2] >= 0) !== front || hidden) { pen = false; continue; }
           if (pen) ctx.lineTo(q3[0], q3[1]); else { ctx.moveTo(q3[0], q3[1]); pen = true; }
         }
+        /* graphics pass 2026-12-29 (GPT VF0-VF9: a narrow dark edge under the lines that cross in front of the bright star) */
+        if (front) { ctx.save(); ctx.globalAlpha = 0.85; ctx.strokeStyle = 'rgba(28,14,4,1)'; ctx.lineWidth = 4 * p; ctx.stroke(); ctx.restore(); ctx.globalAlpha = 1; }
         ctx.stroke();
       }
       ctx.restore();
