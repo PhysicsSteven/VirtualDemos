@@ -735,7 +735,7 @@ table.rows td input { width: 7ch; font: inherit; font-family: var(--font-mono); 
     const t = Math.max(6 * p, 0.7 * sc), steel = dark() ? '#948b7f' : '#aea69c';
     if (window.VDGear) { VDGear.box(ctx, x - 2 * p, y - t, w + 4 * p, t, { color: steel, r: 2, shadow: false }); VDGear.rod(ctx, x + w / 2, y - t, x + w / 2, y - t - 24 * p, 3 * p); }
     else { ctx.fillStyle = steel; ctx.fillRect(x, y - t, w, t); }
-    gauge(ctx, x + w / 2, y - t - 24 * p - 15 * p, 15 * p);   /* a "magic" piston: it pushes with the set pressure, no weights needed */
+    gauge(ctx, x + w / 2, y - t - 24 * p - 19 * p, 20 * p);   /* graphics pass 2026-12-29 (GPT VF0-VF9: a larger dial) */   /* a "magic" piston: it pushes with the set pressure, no weights needed */
   }
   /* the piston's pressure gauge, 0 to 30 atm */
   function gauge(c, cx, cy, r) {
@@ -1249,8 +1249,8 @@ table.rows td input { width: 7ch; font: inherit; font-family: var(--font-mono); 
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 4, 16), steel); rod.rotation.x = Math.PI / 2; rod.position.z = 2.8; piston.add(rod);
     /* a "magic" piston: a gauge on top shows the pressure it pushes with, so it looks the same at every pressure */
     const dialCv = document.createElement('canvas'); dialCv.width = dialCv.height = 256; const dialTex = new THREE.CanvasTexture(dialCv); dialTex.center.set(0.5, 0.5); dialTex.rotation = Math.PI / 2;
-    const dial = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.5, 40).rotateX(Math.PI / 2), [steel, new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.5 }), steel]);
-    dial.position.set(0, 0, 6.4); piston.add(dial);
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.5, 40) /* graphics pass 2026-12-29 (GPT VF0-VF9: a larger dial) */ .rotateX(Math.PI / 2), [steel, new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.5 }), steel]);
+    dial.position.set(0, 0, 6.7); piston.add(dial);
     scene.add(piston);
     const hx = md.Lx / 2 + 0.05, hy = md.Ly / 2 + 0.05, brk = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-hx, -hy, ZB), new THREE.Vector3(hx, -hy, ZB), new THREE.Vector3(hx, hy, ZB), new THREE.Vector3(-hx, hy, ZB)]),
       new THREE.LineDashedMaterial({ color: 0x3a7bd5, dashSize: 0.5, gapSize: 0.35 })); brk.computeLineDistances(); scene.add(brk);   /* where the squeezed height scale starts */
@@ -1302,7 +1302,7 @@ table.rows td input { width: 7ch; font: inherit; font-family: var(--font-mono); 
     g.glow.color.set(S.heat > 0 ? 0xff7a3c : 0x5c9cff); g.glow.intensity = gl * 1.6;
     const hv = zd(S.avg.h), need = Math.max((hv + 13) / 0.575, 19 / (0.575 * g.cam.aspect));   /* fit the column and its weights (tan 16° = 0.287) */
     const tgt = { x: 0, y: 0, z: hv * 0.5 + 3 }; VD3.place(g.cam, orb, tgt, need * 1.05);
-    g.dial.up.set(0, 0, 1); g.dial.lookAt(g.cam.position.x, g.cam.position.y, hz + 6.4);   /* the gauge faces the viewer */
+    g.dial.up.set(0, 0, 1); g.dial.lookAt(g.cam.position.x, g.cam.position.y, hz + 6.7);   /* the gauge faces the viewer */
     g.sun.position.set(-20, -30, top + 50); g.sun.target.position.set(0, 0, top * 0.3);
     g.r.render(g.scene, g.cam);
   }
