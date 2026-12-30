@@ -1129,7 +1129,7 @@ VDI18N.add('en', 'common', [
 "Move the cursor along the spectrum (Shift: larger steps)",
 "on the spectrum graph (X-ray tube view)",
 "Move the probe in or out (Shift: larger steps)",
-"on the picture (2 Frost line stage)",
+"on the picture (Frost line lab)",
 "Move the meter toward or away from the speaker by 0.1 m (Shift: 1 m)",
 "Double or halve the distance r",
 "Strike the materials in the Race view, or clap in the Time of flight view",

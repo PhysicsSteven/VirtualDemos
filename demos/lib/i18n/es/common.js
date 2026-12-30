@@ -2258,8 +2258,8 @@ VDI18N.add('es', 'common', {
   "en la gráfica del espectro (vista Tubo de rayos X)",
 "Move the probe in or out (Shift: larger steps)":
   "Mover la sonda hacia dentro o hacia fuera (Shift: pasos más grandes)",
-"on the picture (2 Frost line stage)":
-  "en la imagen (etapa 2 Línea de congelación)",
+"on the picture (Frost line lab)":
+  "en la imagen (laboratorio Línea de congelación)",
 "Move the meter toward or away from the speaker by 0.1 m (Shift: 1 m)":
   "Acercar o alejar el medidor del altavoz 0.1 m (Shift: 1 m)",
 "Double or halve the distance r":

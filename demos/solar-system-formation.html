@@ -32,6 +32,7 @@
   background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; max-height: calc(100% - 28px); overflow: auto; transition: opacity 0.35s ease, visibility 0.35s; }
 .setup-card select { font: inherit; font-size: 0.84rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; min-width: 0; max-width: 100%; }
 .setup-card .lbl { font-size: 0.8rem; color: var(--muted); }
+#stageSeg .seg-lab { align-self: center; margin: 0 2px 0 8px; padding-left: 10px; border-left: 1px solid var(--line); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 #boxStory > div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: center; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { .setup-card { transition: none; } }
 @media (min-width: 821px) { .stage { min-height: min(700px, calc(100svh - 180px)); } }
@@ -62,10 +63,11 @@
       <div class="stage-ctl" id="strip">
         <div class="seg" role="group" aria-label="Stage of the story" id="stageSeg">
           <button type="button" data-st="story" aria-pressed="true">The whole story</button>
-          <button type="button" data-st="collapse" aria-pressed="false">1 Collapse</button>
-          <button type="button" data-st="disk" aria-pressed="false">2 Frost line</button>
-          <button type="button" data-st="planets" aria-pressed="false">3 Planets grow</button>
-          <button type="button" data-st="melt" aria-pressed="false">4 Iron cores</button>
+          <span class="seg-lab" aria-hidden="true">Labs</span>
+          <button type="button" data-st="collapse" aria-pressed="false" aria-label="Collapse lab">Collapse</button>
+          <button type="button" data-st="disk" aria-pressed="false" aria-label="Frost line lab">Frost line</button>
+          <button type="button" data-st="planets" aria-pressed="false" aria-label="Planets grow lab">Planets grow</button>
+          <button type="button" data-st="melt" aria-pressed="false" aria-label="Iron cores lab">Iron cores</button>
         </div>
         <button type="button" class="spin attn" id="play">Play</button>
         <button type="button" class="btn" id="restart" title="Put this stage back to its beginning">Reset</button>
@@ -83,7 +85,7 @@
         <div id="boxStory">
           <div><label class="lbl" for="selChapter">Chapter</label> <select id="selChapter"><option value="0">1 The cloud falls in</option><option value="1">2 A spinning disk and its frost line</option><option value="2">3 Planetesimals grow into protoplanets</option><option value="3">4 Giant impacts build the rocky planets</option><option value="4">5 A giant impact makes the Moon</option></select></div>
           <div><label class="lbl" for="selFollow">Follow</label> <select id="selFollow"><option value="system">the whole system</option><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option><option value="sun">the Sun</option></select></div>
-          <p class="note">Follow shows the material that ends up near that planet's orbit in teal, from the falling cloud to the protoplanets.</p>
+          <p class="note" id="followNote" hidden>Teal: the material that ends up in it. Reset replays the story from the cloud.</p>
         </div>
         <div id="boxCollapse" hidden>
           <div><div class="slider-head"><label for="sR0">Cloud radius r₀</label><output id="oR0" class="mono" for="sR0"></output></div><input type="range" id="sR0" min="1000" max="10000" step="250"></div>
@@ -108,7 +110,7 @@
           <div><div class="slider-head"><label for="sTf">Forms after the first solids</label><output id="oTf" class="mono" for="sTf"></output></div><input type="range" id="sTf" min="0" max="5" step="0.1"></div>
         </div>
       </div>
-      <p class="vd-about">The whole story runs each step for one cloud and zooms from the cloud's scale down to the planets'; Follow keeps one planet's material in view. The four stages are labs for each step: the collapse, the frost line, how planetesimals grow, and how early ones melt so their iron sinks to a core.</p>
+      <p class="vd-about">The whole story runs each step for one cloud and zooms from the cloud's scale down to the planets'; Follow keeps one planet's (or the Sun's) material in view. The four labs beside it take one step at a time: the collapse, the frost line, how planetesimals grow, and how early ones melt so their iron sinks to a core.</p>
     </div>
 
     <aside class="rail">
@@ -117,15 +119,15 @@
         <h2>Setups</h2>
         <div class="chips" id="presets">
           <button type="button" data-p="story" aria-pressed="true">The whole story</button>
-          <button type="button" data-p="followMercury" aria-pressed="false">Follow Mercury</button>
-          <button type="button" data-p="followVenus" aria-pressed="false">Follow Venus</button>
-          <button type="button" data-p="followEarth" aria-pressed="false">Follow Earth</button>
-          <button type="button" data-p="followMars" aria-pressed="false">Follow Mars</button>
-          <button type="button" data-p="followJupiter" aria-pressed="false">Follow Jupiter</button>
-          <button type="button" data-p="followSaturn" aria-pressed="false">Follow Saturn</button>
-          <button type="button" data-p="followUranus" aria-pressed="false">Follow Uranus</button>
-          <button type="button" data-p="followNeptune" aria-pressed="false">Follow Neptune</button>
-          <button type="button" data-p="followSun" aria-pressed="false">Follow the Sun</button>
+          <button type="button" data-p="followMercury" aria-pressed="false" hidden data-vd-retired>Follow Mercury</button>
+          <button type="button" data-p="followVenus" aria-pressed="false" hidden data-vd-retired>Follow Venus</button>
+          <button type="button" data-p="followEarth" aria-pressed="false" hidden data-vd-retired>Follow Earth</button>
+          <button type="button" data-p="followMars" aria-pressed="false" hidden data-vd-retired>Follow Mars</button>
+          <button type="button" data-p="followJupiter" aria-pressed="false" hidden data-vd-retired>Follow Jupiter</button>
+          <button type="button" data-p="followSaturn" aria-pressed="false" hidden data-vd-retired>Follow Saturn</button>
+          <button type="button" data-p="followUranus" aria-pressed="false" hidden data-vd-retired>Follow Uranus</button>
+          <button type="button" data-p="followNeptune" aria-pressed="false" hidden data-vd-retired>Follow Neptune</button>
+          <button type="button" data-p="followSun" aria-pressed="false" hidden data-vd-retired>Follow the Sun</button>
           <button type="button" data-p="nebula" aria-pressed="false">Our solar nebula</button>
           <button type="button" data-p="slow" aria-pressed="false">Slow spin</button>
           <button type="button" data-p="fast" aria-pressed="false">Fast spin</button>
@@ -1631,6 +1633,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('cardTitle').textContent = CARD[S.st];
     for (const b of document.querySelectorAll('#stageSeg button')) b.setAttribute('aria-pressed', String(b.dataset.st === S.st));
     for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
+    $('followNote').hidden = S.follow === 'system';
     const timed = S.st !== 'disk'; for (const id of ['play', 'restart', 'skip', 'selSpeed']) $(id).hidden = !timed; document.querySelector('label[for="selSpeed"]').hidden = !timed;
     /* the frost line stage has no clock: hide the time controls' group too, not only its buttons, so no empty box is left on the strip (student view, 2026-11-15) */
     const tg = $('play').closest('.vd-tg'); if (tg) tg.hidden = !timed;

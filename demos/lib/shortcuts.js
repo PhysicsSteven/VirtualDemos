@@ -767,7 +767,7 @@ window.VD_SHORTCUTS = {
     ["← →", "Lower or raise the photon energy (Shift for bigger steps)", "on the picture (Photons in matter)"]
   ],
   "solar-system-formation": [
-    ["← →", "Move the probe in or out (Shift: larger steps)", "on the picture (2 Frost line stage)"]
+    ["← →", "Move the probe in or out (Shift: larger steps)", "on the picture (Frost line lab)"]
   ],
   "sound-intensity": [
     ["← →", "Move the meter toward or away from the speaker by 0.1 m (Shift: 1 m)", "on the picture"],
