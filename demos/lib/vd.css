@@ -222,6 +222,7 @@ header.bar h1:has(+ .vd-beta) { display: inline; }
 .vd-split { position: absolute; z-index: 3; width: 16px; margin-left: -8px; cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; display: flex; align-items: center; justify-content: center; }
 .vd-split.vd-split-y { z-index: 2; width: auto; height: 16px; margin-left: 0; margin-top: -8px; cursor: row-resize; }   /* under a crossing column divider, whose grip sits at the crossing (Moon Phases, Seasons) */
 .vd-split[hidden], .vd-split-marks[hidden] { display: none; }
+[data-vd-fold] { position: absolute !important; left: 0 !important; top: 0 !important; visibility: hidden !important; pointer-events: none; }   /* a pane folded away by the fullscreen Panels button (VD.splitPanes fold) */
 .stage [data-vd-free="y"][data-vd-free] { min-height: 0; }   /* VD.splitPanes: panes it sizes along y or x */
 .stage [data-vd-free="x"][data-vd-free] { min-width: 0; }
 .vd-split::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0; transition: opacity 0.15s; }
@@ -367,6 +368,7 @@ html.vd-fs .bench > .vd-size { display: none !important; }
 html.vd-fs-leaving .bench > .stage canvas { max-width: 100% !important; }
 html.vd-fs .bench > .rail { position: fixed; top: 54px; right: 12px; width: 310px; max-height: calc(100% - 68px); overflow-y: auto; z-index: 920; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45); background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 html.vd-fs .bench > .rail.vd-fs-hide { display: none; }
+html.vd-fs.vd-fs-noctl .bench > .stage .setup-card, html.vd-fs.vd-fs-noctl .bench > .stage .vd-card { display: none !important; }   /* cards of controls over the picture go with Controls */
 html.vd-fs .rail > .handout-menu, html.vd-fs .rail > .handout, html.vd-fs .rail > .vd-howto-btn, html.vd-fs .rail .vd-howto-open { display: none; }
 html.vd-fs .vd-fs-bar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 2; padding: 6px 8px 6px 12px; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
 .vd-fs-grip { flex: 1; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }

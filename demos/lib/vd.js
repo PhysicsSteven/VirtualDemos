@@ -140,6 +140,7 @@
   VD.setupCard = function (card, o) {
     o = o || {};
     var grip = typeof o.grip === 'string' ? card.querySelector(o.grip) : o.grip || card.firstElementChild, dx = 0, dy = 0;
+    card.classList.add('vd-card');   /* the fullscreen view hides it with Controls */
     var box = function () { return (typeof o.within === 'string' ? document.querySelector(o.within) : o.within) || card.offsetParent || card.parentElement; };
     var floating = function () { return getComputedStyle(card).position === 'absolute'; };
     function place(x, y) {
@@ -866,8 +867,12 @@
       var ex = mkBtn('vd-fs-exit', '✕ ' + t('Exit'), t('Leave fullscreen') + ' (Esc)'); ex.setAttribute('aria-label', t('Leave fullscreen'));
       ctl.addEventListener('click', function () { setHidden(!rail.classList.contains('vd-fs-hide')); keep(); });
       ex.addEventListener('click', leave);
+      /* Panels (Steve 2026-12-30: "toggle on/off the panels that aren't the demo environment"): the graphs and charts beside
+         the picture (the second pane of each VD.splitPanes divider) fold away and the picture takes their room */
+      var pan = mkBtn('vd-fs-pan', t('Panels'), t('Show or hide the graphs and panels beside the picture')); pan.setAttribute('aria-pressed', 'true');
+      pan.addEventListener('click', function () { setPanes(!panesOff); keep(); });
       var h1 = d.querySelector('h1'), ttl = d.createElement('span'); ttl.className = 'vd-fs-title'; ttl.textContent = h1 ? h1.textContent : d.title;
-      dock.append(ttl, ctl, ex); bench.appendChild(dock);
+      dock.append(ttl, pan, ctl, ex); bench.appendChild(dock);
       if (rail) {
         bar = d.createElement('div'); bar.className = 'vd-fs-bar'; bar.setAttribute('data-vd-noshare', '');
         var g = d.createElement('span'); g.className = 'vd-fs-grip'; g.textContent = t('Controls'); g.title = t('Drag to move the panel');
@@ -881,7 +886,14 @@
           function up() { keep(); d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); }
           d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
         });
-      } else ctl.hidden = true;
+      } else if (!cards()) ctl.hidden = true;
+    }
+    function panes() { return (VD.splitPanes.all || []).filter(function (s) { return bench.contains(s.second); }); }
+    function cards() { return !!bench.querySelector('.stage .setup-card, .stage .vd-card'); }
+    var panesOff = false;
+    function setPanes(h) {
+      panesOff = h; dock.querySelector('.vd-fs-pan').setAttribute('aria-pressed', String(!h));
+      panes().forEach(function (s) { s.fold(h); });
     }
     function place(x, y) {   /* keep the panel's bar on screen */
       var r = rail.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
@@ -891,11 +903,15 @@
     /* the panel opens as the teacher last left it, shown or hidden and where it sat, in every demo (GPT classroom audit VT-04,
        Steve 2026-12-29); kept as fractions of the screen so it lands in the same place on another screen size */
     function kept() { try { return JSON.parse(localStorage.getItem('vd-fs-panel')) || null; } catch (_) { return null; } }
-    function keep() { if (!rail) return; try { localStorage.setItem('vd-fs-panel', JSON.stringify({ hidden: rail.classList.contains('vd-fs-hide'),
-      fx: pos ? pos[0] / window.innerWidth : null, fy: pos ? pos[1] / window.innerHeight : null })); } catch (_) {} }
+    function keep() { var k = kept() || {}; try { localStorage.setItem('vd-fs-panel', JSON.stringify({ hidden: rail ? rail.classList.contains('vd-fs-hide') : root.classList.contains('vd-fs-noctl'),
+      fx: pos ? pos[0] / window.innerWidth : rail ? null : k.fx, fy: pos ? pos[1] / window.innerHeight : rail ? null : k.fy, panes: panes().length ? panesOff : !!k.panes })); } catch (_) {} }
+    /* Controls shows or hides the floating panel and, with it, the cards of controls floating over the picture (Steve
+       2026-12-30: the card of sliders "should just be part of the already hidden controls menu") */
     function setHidden(h) {
-      if (!rail) return; rail.classList.toggle('vd-fs-hide', h);
+      if (rail) rail.classList.toggle('vd-fs-hide', h);
+      root.classList.toggle('vd-fs-noctl', h);
       dock.querySelector('.vd-fs-ctl').setAttribute('aria-pressed', String(!h));
+      window.dispatchEvent(new Event('resize'));   /* a demo that fits its stage to a card measures again */
     }
     var inerted = [];
     function others() {   /* everything on the page outside the view, kept out of Tab order and screen readers while it is on */
@@ -909,7 +925,8 @@
       inerted = others(); inerted.forEach(function (c) { c.inert = true; });
       root.classList.add('vd-fs'); btn.setAttribute('aria-pressed', 'true');
       var k = kept(), phone = window.innerWidth <= 820 || window.innerHeight <= 520;
-      if (rail) setHidden(phone || !!(k && k.hidden));   /* a phone opens on the picture; Controls brings the panel up */
+      setHidden(phone || !!(k && k.hidden));   /* a phone opens on the picture; Controls brings the panel up */
+      dock.querySelector('.vd-fs-pan').hidden = !panes().length; if (panes().length) setPanes(!!(k && k.panes));
       if (rail && !pos && k && k.fx != null) pos = [k.fx * window.innerWidth, k.fy * window.innerHeight];
       if (rail && pos) place(pos[0], pos[1]);
       if (api) { try { var p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root); if (p && p.catch) p.catch(function () {}); } catch (_) {} }
@@ -920,6 +937,7 @@
       inerted.forEach(function (c) { c.inert = false; }); inerted = [];
       root.classList.remove('vd-fs'); btn.setAttribute('aria-pressed', 'false');
       if (rail) { ['left', 'top', 'right', 'bottom'].forEach(function (k) { rail.style[k] = ''; }); rail.classList.remove('vd-fs-hide'); }
+      root.classList.remove('vd-fs-noctl'); if (panesOff) panes().forEach(function (s) { s.fold(false); }); panesOff = false;
       fit();
       /* a demo that sizes its canvas from the pane the canvas sits in would keep the full screen width (the canvas holds the
          pane open): let the pictures shrink with their panes for a moment (a percentage max width frees a pane from its canvas), then size them again */
@@ -1234,22 +1252,27 @@
      leaves the panes as the CSS has them (no divider), e.g. on phones; onChange(f) for a demo that also needs to redraw.
      Returns the VD.split object. */
   VD.splitPanes = function (a, b, o) {
+    if (!VD.splitPanes.all) VD.splitPanes.all = [];
     o = o || {}; var c = a.parentElement, ax = 'y', nat = 0.5, on = false, s = null;
     var wide = function () { return o.when ? o.when() : window.innerWidth > 820; };
     function px(v) { return parseFloat(v) || 0; }
-    var mine = {};   /* only what this divider set is cleared, never a template the demo set itself */
+    var mine = {}, was = {}, off = false;   /* only what this divider set is cleared, never a template the demo set itself; was: the tracks it set last; off: the second pane folded away (fullscreen Panels) */
     function clear() { ['gridTemplateRows', 'gridTemplateColumns'].forEach(function (k) { if (mine[k] && c.style[k] === mine[k]) c.style[k] = ''; mine[k] = ''; });
       if (mine.flex) { a.style.flex = ''; b.style.flex = ''; mine.flex = false; }
-      a.removeAttribute('data-vd-free'); b.removeAttribute('data-vd-free'); }
+      a.removeAttribute('data-vd-free'); b.removeAttribute('data-vd-free');
+      if (mine.fold) { b.removeAttribute('data-vd-fold'); b.style.width = mine.fold[0]; b.style.height = mine.fold[1]; mine.fold = null; } }
     function measure() {
       clear(); var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       ax = rb.left >= ra.right - 2 ? 'x' : 'y';
       var sa = ax === 'x' ? ra.width : ra.height, sb = ax === 'x' ? rb.width : rb.height;
       on = wide() && sa > 0 && sb > 0 && !a.hidden && !b.hidden; nat = on ? sa / (sa + sb) : 0.5;
+      /* folded: out of the flow (vd.css), unseen, at the size it had, so its demo never draws into a box of no size (Milky Way's
+         chart drew a circle of negative radius); where the divider works, its grid track or flex share goes to 0 (apply) */
+      if (off && rb.width && rb.height) { mine.fold = [b.style.width, b.style.height]; b.style.width = rb.width + 'px'; b.style.height = rb.height + 'px'; b.setAttribute('data-vd-fold', ''); }
       return { ra: ra, rb: rb, sa: sa, sb: sb };
     }
     function apply(f) {
-      var m = measure(); if (!on || Math.abs(f - nat) < 0.002) { if (o.onChange) o.onChange(f); return; }
+      var m = measure(); if (on && off) f = 1; else if (!on || Math.abs(f - nat) < 0.002) { if (o.onChange) o.onChange(f); return; }
       var cs = getComputedStyle(c);
       if (/grid/.test(cs.display)) {
         var prop = ax === 'x' ? 'gridTemplateColumns' : 'gridTemplateRows', list = cs[prop].split(/\s+/).map(px), gap = px(ax === 'x' ? cs.columnGap : cs.rowGap);
@@ -1257,7 +1280,10 @@
         var i = -1, pos = 0; for (var k = 0; k < list.length; k++) { if (Math.abs(pos - start) < 2) { i = k; break; } pos += list[k] + gap; }
         if (i < 0 || i + 1 >= list.length) return;
         var tot = list[i] + list[i + 1]; list[i] = tot * f; list[i + 1] = tot * (1 - f);
-        c.style[prop] = list.map(function (v) { return v.toFixed(2) + 'px'; }).join(' '); mine[prop] = c.style[prop];
+        /* tracks within 2 px of the ones set last time stay as they were: a demo that grows its stage to fit a card (Planet
+           Temperatures) and this divider once moved each other a pixel or two, back and forth, without end (Steve 2026-12-30) */
+        var old = (was[prop] || '').split(/\s+/).map(px), same = was.f === f && old.length === list.length && list.every(function (v, k) { return Math.abs(v - old[k]) < 2; });
+        c.style[prop] = same ? was[prop] : list.map(function (v) { return v.toFixed(2) + 'px'; }).join(' '); mine[prop] = was[prop] = c.style[prop]; was.f = f;
       } else {   /* a px basis, so a box whose size follows its content keeps the panes' total; any spare room is shared in the same ratio */
         var tot = m.sa + m.sb; a.style.flex = f + ' ' + f + ' ' + (tot * f).toFixed(2) + 'px'; b.style.flex = (1 - f) + ' ' + (1 - f) + ' ' + (tot * (1 - f)).toFixed(2) + 'px'; mine.flex = true;
         a.setAttribute('data-vd-free', ax); b.setAttribute('data-vd-free', ax);   /* vd.css lifts a CSS floor on the panes (min-height: 400px) so the divider can move; a floor set inline (the picture size grip) stays */ }
@@ -1266,9 +1292,14 @@
     var box = function () { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), l = Math.min(ra.left, rb.left), t = Math.min(ra.top, rb.top), r = Math.max(ra.right, rb.right), btm = Math.max(ra.bottom, rb.bottom);
       return { left: l, top: t, right: r, bottom: btm, width: r - l, height: btm - t }; };
     measure();
-    s = VD.split(c, { key: o.key || 'panes', host: c, box: box, axis: function () { return on ? ax : null; }, def: function () { return nat; },
+    s = VD.split(c, { key: o.key || 'panes', host: c, box: box, axis: function () { return on && !off ? ax : null; }, def: function () { return nat; },
       min: o.min, max: o.max, snaps: o.snaps, label: o.label || 'Divider between the two panes', onChange: function (f) { apply(f); s.place(); } });
     function again() { measure(); apply(s.f()); s.place(); }   /* measured first, so a default follows the panes as the CSS has them now */
+    /* fold the second pane (a graph or chart beside the picture) away so the picture takes its room, and back (the Panels
+       button of the fullscreen view, Steve 2026-12-30); the divider hides while it is folded, and the share chosen is kept */
+    s.fold = function (v) { if (off === !!v) return; off = !!v; again(); if (o.onChange) o.onChange(s.f()); window.dispatchEvent(new Event('resize')); };
+    s.folded = function () { return off; }; s.second = b;
+    VD.splitPanes.all.push(s);
     window.addEventListener('resize', again);
     new MutationObserver(again).observe(document.documentElement, { attributes: true, attributeFilter: ['data-projector'] });
     var queued = false; function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; again(); }); } }
