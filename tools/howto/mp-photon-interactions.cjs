@@ -11,28 +11,28 @@ require('./lib.cjs')({ demo: 'shells-and-x-rays', title: 'Atoms, X-Rays and Phot
   await r.secs(2.4);
 
   state.caption = 'In the Coefficients view, choose water with the scale in cm²/g';
-  await r.click('#viewSeg [data-v="coef"]');
+  await r.click('#pi-viewSeg [data-v="coef"]');
   await r.secs(0.3);
-  const sel = await r.box('#selMat');
+  const sel = await r.box('#pi-selMat');
   state.zoom = [0, Math.max(0, sel[1] - 120), 640, 360];
-  state.arrow = { rect: await r.box('#selMat') };
+  state.arrow = { rect: await r.box('#pi-selMat') };
   await r.secs(1.0);
-  const yb = await r.box('#ySeg [data-y="mass"]');
+  const yb = await r.box('#pi-ySeg [data-y="mass"]');
   state.arrow = { rect: yb };
   await r.moveTo(yb[0] + yb[2] / 2, yb[1] + yb[3] / 2, 0.6);
   await r.secs(0.8);
   state.arrow = null;
 
   state.caption = 'Set the energy to 10 keV: drag the slider, then the arrow keys for the last step';
-  r.check.E = await r.slide('#sE', E, 10, 0.0001, 0.05);
+  r.check.E = await r.slide('#pi-sE', E, 10, 0.0001, 0.05);
   await r.secs(0.8);
   state.zoom = null;
 
-  const ro = (i) => p.evaluate((i) => document.querySelector(`#out > div:nth-child(${i})`).lastChild.textContent.trim(), i);
+  const ro = (i) => p.evaluate((i) => document.querySelector(`#pi-out > div:nth-child(${i})`).lastChild.textContent.trim(), i);
   r.check.photo = await ro(6); r.check.mu = await ro(9);
   state.caption = `The readouts split μ/ρ = ${r.check.mu.replace(' cm²/g', '')} cm²/g by process: photoelectric ${r.check.photo.replace(/.*· /, '')} at 10 keV`;
-  await r.scrollRail('#out > div:nth-child(4)');
-  const co = await r.box('#out > div:nth-child(4)'), pe = await r.box('#out > div:nth-child(6)'), mu = await r.box('#out > div:nth-child(9)');
+  await r.scrollRail('#pi-out > div:nth-child(4)');
+  const co = await r.box('#pi-out > div:nth-child(4)'), pe = await r.box('#pi-out > div:nth-child(6)'), mu = await r.box('#pi-out > div:nth-child(9)');
   state.zoom = [W - 600, Math.max(0, Math.min(co[1] - 60, r.H - 337.5)), 600, 337.5];
   state.arrow = { rect: pe };
   await r.secs(1.8);
