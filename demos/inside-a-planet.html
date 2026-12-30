@@ -83,7 +83,7 @@
         <span class="card-title" id="cardTitle">The planet's layers</span>
         <div id="layersBox">
           <div class="pick"><label for="selLPlanet">Planet</label><select id="selLPlanet">
-            <option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth" selected>Earth</option><option value="moon">Moon</option><option value="mars">Mars</option></select></div>
+            <option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth" selected>Earth</option><option value="moon">Moon</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option></select></div>
           <div><div class="slider-head"><label for="sCore">Core radius</label><output id="oCore" class="mono" for="sCore"></output></div><input type="range" id="sCore" min="0" max="6000" step="10"></div>
           <div><div class="slider-head"><label for="sRhoC">Core density</label><output id="oRhoC" class="mono" for="sRhoC"></output></div><input type="range" id="sRhoC" min="2500" max="15000" step="1"></div>
           <div><div class="slider-head"><label for="sRhoM">Mantle density</label><output id="oRhoM" class="mono" for="sRhoM"></output></div><input type="range" id="sRhoM" min="2500" max="6000" step="1"></div>
@@ -425,7 +425,24 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     earth: { name: 'Earth', R: 6371.0, rho: 5514, k: 0.3307, kErr: 0, rc: 3480, rcErr: 0 },
     moon: { name: 'Moon', R: 1737.4, rho: 3344, k: 0.3929, kErr: 0.0009, rc: 330, rcErr: 20 },
     mars: { name: 'Mars', R: 3389.5, rho: 3934, k: 0.3644, kErr: 0.0005, rc: 1830, rcErr: 40 },
+    jupiter: { name: 'Jupiter', R: 69911, rho: 1326, k: 0.2882, kErr: 0.0006, rc: 35000, rcErr: 0, fam: 'gas' },
+    saturn: { name: 'Saturn', R: 58232, rho: 687, k: 0.2346, kErr: 0, rc: 34900, rcErr: 0, fam: 'gas' },
+    uranus: { name: 'Uranus', R: 25362, rho: 1270, k: 0.2298, kErr: 0, rc: 17750, rcErr: 0, fam: 'ice' },
+    neptune: { name: 'Neptune', R: 24622, rho: 1638, k: 0.2409, kErr: 0, rc: 17240, rcErr: 0, fam: 'ice' },
   };
+  /* The giants (fam): no rock mantle and no solid surface. R mean radius and ρ̄ from the NSSDCA fact sheets. Their C/MR² comes from
+     interior models fitted to the measured gravity field (J2, J4 ...) and is normalized by the equatorial radius (Jupiter 71,492,
+     Saturn 60,268, Uranus 25,559, Neptune 24,764 km); here it is turned to the mean radius, as the model uses, by (Req/R)²:
+     Jupiter 0.2756 ± 0.0006 (Ni 2018, Astron. Astrophys. 613, A32, from Juno) → 0.2882; Saturn 0.2190 (Mankovich, Dewberry and Fuller
+     2023, Planet. Sci. J. 4, 59, ring seismology) → 0.2346; Uranus 0.2263 and Neptune 0.2381 (middle of the empirical models of
+     Neuenschwander and Helled 2022, Mon. Not. R. Astron. Soc. 512, 3124) → 0.2298 and 0.2409.
+     Inner layer: Jupiter's dilute core, heavy elements mixed into hydrogen out to about half the radius (Wahl et al. 2017, Geophys.
+     Res. Lett. 44, 4649), so 35,000 km; Saturn's diffuse core out to about 0.6 of the radius (Mankovich and Fuller 2021, Nature
+     Astronomy 5, 1103), so 34,900 km. Uranus and Neptune: the water rich interior (water, ammonia and methane with rock) under the
+     hydrogen and helium; models put the change near 0.76 to 0.79 R for Uranus and 0.6 to 0.9 R for Neptune (Nettelmann et al. 2013,
+     Planet. Space Sci. 77, 143). Two even layers cannot fit there (the outer layer comes out with no mass, because the real
+     hydrogen is squeezed denser with depth), so the setups use 0.70 R, the deepest the uncertain range allows with a sensible fit. */
+  const GIANT = (lp) => (PLANETS[lp] && PLANETS[lp].fam) || '';
   /* PREM, the Preliminary Reference Earth Model (Dziewonski and Anderson 1981, Table 1): density in g/cm³ as a polynomial in
      x = r / 6371 km in each shell [outer radius km, a0, a1, a2, a3]; seismic waves fix it, and it gives Earth's mass and C/MR² */
   const PREM = [[1221.5, [13.0885, 0, -8.8381, 0]], [3480, [12.5815, -1.2638, -3.6426, -5.5281]], [5701, [7.9565, -6.4761, 5.5283, -3.0807]],
@@ -503,6 +520,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     mercury2: { planet: 'mercury', fit: true, hint: 'Mercury, with the core radius from its gravity field and spin (2020 ± 30 km, Hauck et al. 2013). The core fills 83% of the radius and holds about three quarters of the mass.' },
     venus2: { planet: 'venus', fit: true, hint: 'Venus, with a core of about 3500 km (Margot et al. 2021). Its C/MR² is measured only to ±0.024, so this core radius is uncertain by more than 500 km.' },
     mars2: { planet: 'mars', fit: true, hint: 'Mars, with the core radius found by the InSight seismometer (1830 ± 40 km, Stähler et al. 2021). Its core is less dense than iron: it holds light elements such as sulfur.' },
+    jupiter2: { planet: 'jupiter', fit: true, hint: "Jupiter, mostly hydrogen and helium, fluid all the way down: no solid surface and no rock mantle. Deep down the hydrogen is squeezed into a metal that conducts electricity, which makes Jupiter's strong field. Juno's gravity data show heavy elements mixed through the inner half of the radius, a dilute core with no sharp edge (Wahl et al. 2017), so its size here is uncertain. Two even layers are a rough picture: real hydrogen gets several times denser with depth." },
+    saturn2: { planet: 'saturn', fit: true, hint: "Saturn: hydrogen and helium, fluid all through, with a mean density less than water's. Waves in its rings, driven by its interior, show a diffuse core of heavy elements stirred into hydrogen out to about 60% of the radius (Mankovich and Fuller 2021), so the edge drawn here is uncertain. Two even layers are a rough picture: the real hydrogen gets denser with depth." },
+    uranus2: { planet: 'uranus', fit: true, hint: "Uranus: an outer layer of hydrogen and helium over a hot, dense fluid of water, ammonia and methane (astronomers call these ices, though they are not frozen) mixed with rock. Models put the change at about 0.77 of the radius (Nettelmann et al. 2013); two even layers can only fit it a little deeper, so it is set at 0.70. How much rock sits in the middle is not known: Uranus has been visited once, by Voyager 2." },
+    neptune2: { planet: 'neptune', fit: true, hint: "Neptune: like Uranus, hydrogen and helium over a hot, dense fluid of water, ammonia and methane with rock. Its higher mean density says it holds more of the heavy fluid. Models put the change anywhere from 0.6 to 0.9 of the radius (Nettelmann et al. 2013), so the line drawn at 0.70 is uncertain. Neptune has been visited once, by Voyager 2." },
     moon2: { planet: 'moon', fit: true, hint: "The Moon, with a core of 330 km (Weber et al. 2011, from Apollo seismometers). Its C/MR² of 0.3929 is close to 0.4: the Moon is nearly even all through. The fit asks for a core denser than iron, which is the two layer model failing: the Moon's light crust (about 2550 kg/m³ and 34 to 43 km thick, Wieczorek et al. 2013) lowers its C/MR² too, and the model has no crust." },
   };
   /* convection setups. ra = log10 Ra (hot rock at the base), visc = log10 of how much stiffer the coldest rock is, yld = log10 of the
@@ -565,7 +586,19 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     mars: { top: '#5e4a40', deep: '#7c5442', c1: '#c9a46a', c0: '#8f6a3a' },
     mercury: { top: '#5d5852', deep: '#6f625a', c1: '#c4ad84', c0: '#8a7656' },
     moon: { top: '#6b6864', deep: '#77716a', c1: '#c2b9a8', c0: '#5c5750' },
+    /* the giants are fluid all through, hotter with depth (Jupiter's center is about 20,000 K): cream hydrogen and helium warming
+       to orange deep down, the dilute cores drawn with soft edges because they have none. Uranus and Neptune: pale blue green
+       hydrogen and helium (methane in the air) over a deep blue water rich fluid. */
+    jupiter: { top: '#cdb995', deep: '#d98a4e', c1: '#e7a259', c0: '#c0672f', fuzzy: true, rock: false },
+    saturn: { top: '#dccb9e', deep: '#d6955a', c1: '#e3a463', c0: '#bd6f38', fuzzy: true, rock: false },
+    uranus: { top: '#a9d9dc', deep: '#7fbcc8', c1: '#3f86a8', c0: '#245c80', rock: false },
+    neptune: { top: '#8fb8e6', deep: '#5d8fd0', c1: '#3a64b8', c0: '#223f86', rock: false },
   };
+  /* what to call the two layers, and the line under the title, for each kind of world */
+  const NAMES = { '': { core: 'core', mantle: 'mantle', note: 'solid rock mantles; warmer is hotter' },
+    gas: { core: 'dilute core', mantle: 'hydrogen and helium', note: 'all fluid; the core has no sharp edge' },
+    ice: { core: 'water, ammonia, methane, rock', mantle: 'hydrogen and helium', note: 'all fluid; the inner boundary is uncertain' } };
+  const names = (lp) => NAMES[(PLANETS[lp] && PLANETS[lp].fam) || ''];
   /* a fixed rock grain laid over the cut faces (light and dark flecks, the same every visit), so rock reads as rock */
   let GRAIN = null;
   function grain(c) {
@@ -627,13 +660,23 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - h * Math.cos(a - 0.45), y1 - h * Math.sin(a - 0.45)); c.lineTo(x1 - h * Math.cos(a + 0.45), y1 - h * Math.sin(a + 0.45)); c.closePath(); c.fill();
   }
 
+  /* the inner layer: a lit ball, or for a dilute core a glow that fades into the envelope, with a dashed line at the radius set */
+  function paintCore(c, cx, cy, rc, IC, w) {
+    if (IC.fuzzy) {
+      const gc = c.createRadialGradient(cx, cy, 0, cx, cy, rc * 1.25); gc.addColorStop(0, IC.c1); gc.addColorStop(0.55, IC.c0); gc.addColorStop(1, IC.c0 + '00');
+      c.fillStyle = gc; c.beginPath(); c.arc(cx, cy, rc * 1.25, 0, 2 * Math.PI); c.fill();
+      c.save(); c.setLineDash([5 * w, 5 * w]); c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1.2 * w; c.beginPath(); c.arc(cx, cy, rc, 0, 2 * Math.PI); c.stroke(); c.restore();
+      return;
+    }
+    const gc = c.createRadialGradient(cx - rc * 0.3, cy - rc * 0.3, rc * 0.05, cx, cy, rc); gc.addColorStop(0, IC.c1); gc.addColorStop(1, IC.c0); c.fillStyle = gc; c.beginPath(); c.arc(cx, cy, rc, 0, 2 * Math.PI); c.fill();
+  }
   function drawLayers() {
     const p = proj(), A = area(), P = PLANETS[S.lp], cx = A.x0 + A.w / 2, cy = H / 2 + 8 * p, R = Math.max(40, Math.min(A.w * 0.36, H * 0.42)), rc = (R * S.rc) / P.R;
     const IC = ICOL[S.lp] || ICOL.earth, g = ctx.createRadialGradient(cx, cy, rc, cx, cy, R);
     g.addColorStop(0, IC.deep); g.addColorStop(1, IC.top);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = grain(ctx); ctx.fill();
-    if (rc > 0.5) { const gc = ctx.createRadialGradient(cx - rc * 0.3, cy - rc * 0.3, rc * 0.05, cx, cy, rc); gc.addColorStop(0, IC.c1); gc.addColorStop(1, IC.c0); ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(cx, cy, rc, 0, 2 * Math.PI); ctx.fill(); }
-    ctx.strokeStyle = K.crust; ctx.lineWidth = 3 * p; ctx.beginPath(); ctx.arc(cx, cy, R - 1.5 * p, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill(); if (IC.rock !== false) { ctx.fillStyle = grain(ctx); ctx.fill(); }
+    if (rc > 0.5) paintCore(ctx, cx, cy, rc, IC, p);
+    if (IC.rock !== false) { ctx.strokeStyle = K.crust; ctx.lineWidth = 3 * p; ctx.beginPath(); ctx.arc(cx, cy, R - 1.5 * p, 0, 2 * Math.PI); ctx.stroke(); }
     if (S.lp === 'earth' && S.prem) {
       ctx.save(); ctx.setLineDash([5 * p, 4 * p]); ctx.strokeStyle = K.prem; ctx.lineWidth = 1.6 * p;
       for (const r of [1221.5, 3480]) { ctx.beginPath(); ctx.arc(cx, cy, (R * r) / P.R, 0, 2 * Math.PI); ctx.stroke(); }
@@ -644,8 +687,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     label(ctx, `${P.name}, cut through the middle (drawn to scale)`, A.x0 + 14 * p, 20 * p, { w: 700, size: 13 });
     const lx = cx + R + 16 * p, room = A.x0 + A.w - lx > 150 * p;
     const tag = (r, s, col) => { const y = cy - r * 0.62; if (room) { ctx.strokeStyle = K.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx + r * 0.75, y); ctx.lineTo(lx - 4 * p, y); ctx.stroke(); label(ctx, s, lx, y, { col }); } else label(ctx, s, cx, cy - r + 14 * p, { a: 'center', col }); };
-    if (rc > 0.5) tag(rc, `core: ${fs(S.rc)} km, ${fs(S.rhoC)} kg/m³`, K.ink);
-    tag(R, `mantle: ${fs(S.rhoM)} kg/m³`, K.ink);
+    const NM = names(S.lp);
+    if (rc > 0.5) tag(rc, `${NM.core}: ${fs(S.rc)} km, ${fs(S.rhoC)} kg/m³`, K.ink);
+    tag(R, `${NM.mantle}: ${fs(S.rhoM)} kg/m³`, K.ink);
     if (!room) return;
     label(ctx, `radius ${fs(P.R)} km`, lx, cy + R * 0.7, { col: K.muted });
   }
@@ -941,6 +985,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function sync() {
     const P = PLANETS[S.lp];
     $('selLPlanet').value = S.lp; $('sCore').max = Math.round(P.R * 0.95 / 10) * 10; $('sCore').value = S.rc; $('oCore').textContent = `${fs(S.rc)} km`;
+    const gi = !!P.fam; $('sRhoC').min = gi ? 1000 : 2500; $('sRhoM').min = gi ? 100 : 2500; $('sRhoM').max = gi ? 2500 : 6000;
+    document.querySelector('label[for="sRhoM"]').textContent = gi ? 'Envelope density' : 'Mantle density';
     $('sRhoC').value = S.rhoC; $('oRhoC').textContent = `${fs(S.rhoC)} kg/m³`; $('sRhoM').value = S.rhoM; $('oRhoM').textContent = `${fs(S.rhoM)} kg/m³`;
     $('chkPrem').checked = S.prem; $('premBox').hidden = S.lp !== 'earth';
     $('selCPlanet').value = S.cp; $('sRa').value = S.ra; $('oRa').textContent = pow10(S.ra); $('sVisc').value = S.visc; $('oVisc').textContent = S.visc ? `× ${pow10(S.visc)}` : '× 1 (even)';
@@ -1031,7 +1077,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     crust: [['block', 'block'], ['thickness_km', 't (km)'], ['above_km', 'up (km)'], ['root_km', 'root (km)']] };
   const ABOUT = {
     magnet: 'Model: a dipole field (the real fields are tilted and, at Mercury, shifted north; left out) held off by the solar wind\'s pressure ρv², with the field doubled at the boundary (Chapman and Ferraro): the nose sits at r/R = (2B0²/μ0ρv²)^(1/6). The shape of the boundary is the Shue et al. 1997 fit for Earth, used for every planet; the bow shock is drawn 1.3 times farther out, not computed. The field lines are a dipole inside the boundary; the tail lines and the flow of the wind round the boundary are drawn, not computed. The aurorae are put where the field line that reaches the nose meets the ground (cos²λ = R/r0), the edge of the polar cap. The wind\'s density and speed are inputs: about 5 per cm³ and 400 km/s at 1 au are typical of a quiet day, and they fall as 1/d² (density) and stay the same (speed) farther out. Without a global field, the wind meets the upper air directly (Venus, Mars) or the ground (the Moon); the ions drawn leaving are an illustration of what MAVEN and Venus Express measured, not a computed rate.',
-    layers: 'Model: a core and a mantle, each of one density. Real rock and iron are squeezed denser with depth (PREM shows how much in Earth), and a planet has a light crust too, so a two layer model fitted to the mean density and C/MR² gives a core a little too dense and a mantle a little too light. The measured C/MR² values are normalized by slightly different radii (Earth\'s by its equatorial radius); the differences are under 0.5%. Sources: mean radius and density from the NASA NSSDCA fact sheets; C/MR² from Margot et al. 2012 (Mercury), Margot et al. 2021 (Venus), Yoder 1995 (Earth), Konopliv et al. 1998 (Moon) and Konopliv et al. 2011 (Mars); core radii from Hauck et al. 2013, Margot et al. 2021, PREM (Dziewonski and Anderson 1981), Weber et al. 2011 and Stähler et al. 2021.',
+    layers: 'Model: a core and a mantle, each of one density. Real rock and iron are squeezed denser with depth (PREM shows how much in Earth), and a planet has a light crust too, so a two layer model fitted to the mean density and C/MR² gives a core a little too dense and a mantle a little too light. The measured C/MR² values are normalized by slightly different radii (Earth\'s by its equatorial radius); the differences are under 0.5%. Sources: mean radius and density from the NASA NSSDCA fact sheets; C/MR² from Margot et al. 2012 (Mercury), Margot et al. 2021 (Venus), Yoder 1995 (Earth), Konopliv et al. 1998 (Moon) and Konopliv et al. 2011 (Mars); core radii from Hauck et al. 2013, Margot et al. 2021, PREM (Dziewonski and Anderson 1981), Weber et al. 2011 and Stähler et al. 2021. The giants have no rock mantle: the outer layer is hydrogen and helium, and the inner one is a dilute core (Jupiter, Saturn) or a hot fluid of water, ammonia and methane with rock (Uranus, Neptune). Their C/MR² comes from interior models fitted to their gravity fields (Ni 2018; Mankovich, Dewberry and Fuller 2023; Neuenschwander and Helled 2022), turned from the equatorial to the mean radius, which changes it by 1 to 7%; where their inner layers end is uncertain (Wahl et al. 2017; Mankovich and Fuller 2021; Nettelmann et al. 2013), and their hydrogen is squeezed several times denser with depth, so two even layers are only a rough picture of them. Surfaces: the Moon from NASA LRO (LROC color mosaic), Jupiter from NASA Cassini (PIA07782).',
     convect: 'Model: a real convection calculation, in 2D. A slab of mantle as deep as the planet\'s mantle and half its circumference wide, its base held at the core\'s temperature and its top at the surface\'s, heated also from inside by radioactive decay (H), its sides insulating. The rock is a very stiff fluid (no inertia, the Boussinesq approximation); each step solves for the flow exactly from the temperatures, then carries and conducts the heat. Cold rock is stiffer by up to 10⁵ (the linearized Arrhenius law), and the lid breaks where the stress passes its strength (a yield stress, Moresi and Solomatov 1998). Simplified: 2D, not a sphere (the bent picture wraps the flat slab round the core, so its inner edge is drawn shorter than in the model); 32 cells deep (about 90 km each for Earth), so the thinnest hot and cold layers are only two or three cells thick; Rayleigh numbers of at most 10⁷, while Earth\'s mantle is about 10⁷ to 10⁹, so the model\'s plates move a few times slower than Earth\'s (2 to 10 cm/yr). The constant viscosity flow matches the community benchmark (Blankenbach et al. 1989) to 0.2% in heat flow; with a viscosity that changes a thousandfold with temperature (the benchmark\'s case 2a) this grid gives about 15% too much heat flow, so the numbers are a guide to the regimes, not exact values. Times and speeds use the mantle\'s depth (Earth 2891, Venus 2552, Mars 1560 km) and a thermal diffusivity of 10⁻⁶ m²/s (Turcotte and Schubert 2014).',
     crust: 'Model: Airy isostasy. Each block of crust sinks into the mantle until it has pushed aside its own weight of mantle rock: a fraction ρcrust/ρmantle of it lies below the mantle\'s level. The mantle is solid but flows over millions of years, which is why this works. Left out: the ocean\'s water on the ocean floor, and the cold, dense mantle rock that travels with each plate, which also differ between continents and oceans. Data: crust thickness from Huang et al. 2013, continental crust density from Christensen and Mooney 1995, ocean crust and upper mantle densities from PREM; Earth\'s heights from the ETOPO1 global relief model (Eakins and Sharman 2010).',
   };
@@ -1040,7 +1086,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const G3 = { o: { th: -Math.PI / 2 + 0.8, ph: 1.12, zoom: 1 } };
   let g3 = null, view3 = null, dirty3 = true;
   const use3 = () => !!(g3 && view3 && view3.is3d()) && S.mode !== 'magnet';
-  const PCOL = { mercury: '#8f877d', venus: '#d8bf8a', earth: '#6d8fb3', moon: '#a2a09a', mars: '#b8613c' };
+  const PCOL = { mercury: '#8f877d', venus: '#d8bf8a', earth: '#6d8fb3', moon: '#a2a09a', mars: '#b8613c', jupiter: '#c9b393', saturn: '#d8c69a', uranus: '#9fd6dc', neptune: '#5b86d6' };
   function init3D() {
     const S3 = VD3K.stage($('scene'), { before: can, fov: 30, sky: '#04070d', near: 0.05, far: 60 }); if (!S3) return false;
     S3.el.classList.add('ip3'); S3.r.localClippingEnabled = true;
@@ -1050,9 +1096,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), new THREE.MeshStandardMaterial({ color: '#888888', roughness: 0.92, metalness: 0, clippingPlanes: clip, side: THREE.DoubleSide }));
     ball.rotation.x = Math.PI / 2;
     /* the Moon's real face: NASA's LRO LROC color map (CGI Moon Kit, SVS 4720), loaded once; other worlds stay one color for now */
-    let moonMap = null;
-    const useMap = () => new THREE.TextureLoader().load(window.VD_MOON_MAP, (t) => { moonMap = t; dirty3 = true; draw(); });
-    if (window.VD_MOON_MAP) useMap(); else { const sc0 = document.createElement('script'); sc0.src = 'inside-a-planet-data/moon-color.js'; sc0.onload = useMap; document.head.appendChild(sc0); }
+    const maps = {};
     const planet = new THREE.Group(); planet.add(ball); sc.add(planet);
     const fc = document.createElement('canvas'); fc.width = fc.height = 512;
     const ftex = new THREE.CanvasTexture(fc); ftex.minFilter = THREE.LinearFilter;
@@ -1066,8 +1110,17 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     const slab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1, 1), mM), cb = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 1), cM), ob = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 1), oM);
     crust.add(slab, cb, ob);
     VD3.orbit(S3.el, G3.o, () => draw(), { phMin: 0.15, phMax: 2.95, zMin: 0.5, zMax: 3 });
-    g3 = { S3, planet, ball, get moonMap() { return moonMap; }, face, fc, fctx: fc.getContext('2d'), ftex, get earth() { return earthBall; }, crust, slab, cb, ob };
+    g3 = { S3, planet, ball, maps, face, fc, fctx: fc.getContext('2d'), ftex, get earth() { return earthBall; }, crust, slab, cb, ob };
     return true;
+  }
+  /* real surfaces, each a NASA color map kept as a data address (so the offline copy draws them from a file), loaded the first
+     time that world is shown: the Moon (LRO LROC, CGI Moon Kit SVS 4720) and Jupiter (Cassini, PIA07782). The others stay one color. */
+  const MAPFILE = { moon: 'inside-a-planet-data/moon-color.js', jupiter: 'inside-a-planet-data/jupiter-color.js' };
+  function surfaceMap(lp) {
+    const m = g3.maps; if (!MAPFILE[lp]) return null; if (m[lp] !== undefined) return m[lp]; m[lp] = null;
+    const use = () => { const u = (window.VD_MAPS || {})[lp]; if (u) new THREE.TextureLoader().load(u, (t) => { m[lp] = t; dirty3 = true; draw(); }); };
+    if ((window.VD_MAPS || {})[lp]) use(); else { const sc0 = document.createElement('script'); sc0.src = MAPFILE[lp]; sc0.onload = use; document.head.appendChild(sc0); }
+    return null;
   }
   function paintFace() {
     const g = g3, c = g.fctx, N = 512, h = N / 2;
@@ -1075,9 +1128,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (S.mode === 'layers') {
       const P = PLANETS[S.lp], rc = (h * S.rc) / P.R;
       const IC = ICOL[S.lp] || ICOL.earth, gm = c.createRadialGradient(h, h, rc, h, h, h); gm.addColorStop(0, IC.deep); gm.addColorStop(1, IC.top);
-      c.fillStyle = gm; c.beginPath(); c.arc(h, h, h, 0, 2 * Math.PI); c.fill(); c.fillStyle = grain(c); c.fill();
-      if (rc > 0.5) { const gc = c.createRadialGradient(h - rc * 0.25, h - rc * 0.25, 2, h, h, rc); gc.addColorStop(0, IC.c1); gc.addColorStop(1, IC.c0); c.fillStyle = gc; c.beginPath(); c.arc(h, h, rc, 0, 2 * Math.PI); c.fill(); }
-      c.strokeStyle = '#7d6f5f'; c.lineWidth = 6; c.beginPath(); c.arc(h, h, h - 3, 0, 2 * Math.PI); c.stroke();
+      c.fillStyle = gm; c.beginPath(); c.arc(h, h, h, 0, 2 * Math.PI); c.fill(); if (IC.rock !== false) { c.fillStyle = grain(c); c.fill(); }
+      if (rc > 0.5) { c.save(); c.beginPath(); c.arc(h, h, h, 0, 2 * Math.PI); c.clip(); paintCore(c, h, h, rc, IC, 2); c.restore(); }
+      if (IC.rock !== false) { c.strokeStyle = '#7d6f5f'; c.lineWidth = 6; c.beginPath(); c.arc(h, h, h - 3, 0, 2 * Math.PI); c.stroke(); }
       if (S.lp === 'earth' && S.prem) { c.setLineDash([10, 8]); c.strokeStyle = '#d9c8ff'; c.lineWidth = 3; for (const r of [1221.5, 3480]) { c.beginPath(); c.arc(h, h, (h * r) / P.R, 0, 2 * Math.PI); c.stroke(); } c.setLineDash([]); }
     } else {
       const m = MANTLE[S.cp], rc = (h * m.rc) / m.R, img = c.createImageData(N, N), d = img.data;
@@ -1107,7 +1160,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     } else {
       const lp = S.mode === 'layers' ? S.lp : S.cp, isE = lp === 'earth' && g.earth;
       g.ball.visible = !isE; if (g.earth) g.earth.visible = !!isE;
-      const map = lp === 'moon' ? g.moonMap : null;
+      const map = surfaceMap(lp);
       if (g.ball.material.map !== map) { g.ball.material.map = map; g.ball.material.needsUpdate = true; }
       g.ball.material.color.set(map ? '#ffffff' : PCOL[lp]);
       if (dirty3 || S.mode === 'convect') paintFace();
@@ -1148,14 +1201,15 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     if (!crustMode) {
       const P = S.mode === 'layers' ? PLANETS[S.lp] : PLANETS[S.cp], rcf = S.mode === 'layers' ? S.rc / P.R : MANTLE[S.cp].rc / MANTLE[S.cp].R;
       const pc = S3.project([0, 0, 0]), pm = S3.project([0, 0, (1 + rcf) / 2]), pr = S3.project([0, 0, 1.12]);
-      if (pc[2] < 1 && rcf > 0.08) label(ctx, 'core', pc[0], pc[1], { a: 'center', w: 700, col: '#3a2a08', haloCol: '#ffe9a6' });
-      if (pm[2] < 1) label(ctx, 'mantle', pm[0], pm[1], { a: 'center', w: 700, col: '#fff', haloCol: '#4a2216' });
+      const NM = S.mode === 'layers' ? names(S.lp) : NAMES[''], icy = S.mode === 'layers' && GIANT(S.lp) === 'ice';
+      if (pc[2] < 1 && rcf > 0.08) label(ctx, NM.core, pc[0], pc[1], { a: 'center', w: 700, col: icy ? '#fff' : '#3a2a08', haloCol: icy ? '#16304f' : '#ffe9a6' });
+      if (pm[2] < 1) label(ctx, NM.mantle, pm[0], pm[1], { a: 'center', w: 700, col: '#fff', haloCol: icy ? '#16304f' : '#4a2216' });
       label(ctx, `${P.name}, cut in half${S.mode === 'convect' ? ': the mantle churning' : ''}`, area().x0 + 14 * p, 20 * p, { w: 700, size: 13, col: '#f4f0ea', haloCol: '#0b0906' });
       /* every world is drawn the same size, so say so: Mars looked as big as Earth (student view calls, 2026-11-15) */
       /* under the color key when Convection draws one at 34 to 56 px (it overlapped the key's words, 2026-11-16) */
       const keyOn = S.mode === 'convect' && B && S3.cam.position.y < 0;
       label(ctx, 'every world drawn the same size', area().x0 + 14 * p, (keyOn ? 72 : 38) * p, { size: 10.5, col: '#cfc6ba', haloCol: '#0b0906' });
-      if (S.mode === 'layers') label(ctx, 'solid rock mantles; warmer is hotter', area().x0 + 14 * p, 54 * p, { size: 10.5, col: '#cfc6ba', haloCol: '#0b0906' });
+      if (S.mode === 'layers') label(ctx, names(S.lp).note, area().x0 + 14 * p, 54 * p, { size: 10.5, col: '#cfc6ba', haloCol: '#0b0906' });
       void pr;
     } else {
       const s = 1.2 / Math.max(30, Math.max(S.tc, S.to) * 1.2), cb = floatBlock(S.tc, S.rcr, S.rm), ob = floatBlock(S.to, S.ro, S.rm);

@@ -55,7 +55,8 @@ let n = 0; const ok = (s) => { n++; console.log(`ok ${n} ${s}`); };
   for (const [k, P] of Object.entries(C.PLANETS)) {
     const f = C.fitTwoLayer(P.R, P.rc, P.rho, P.k), t = C.twoLayer(P.R, P.rc, f.rhoC, f.rhoM);
     near(t.rho, P.rho, 1e-12, `${k}: fitted mean density`); near(t.k, P.k, 1e-12, `${k}: fitted C/MR²`);
-    assert.ok(f.rhoC > f.rhoM && f.rhoM > 2900, `${k}: a core denser than a rock mantle`);
+    if (P.fam) assert.ok(f.rhoC > f.rhoM && f.rhoM > 100 && f.rhoM < P.rho, `${k}: an inner layer denser than a hydrogen and helium envelope of positive mass`);
+    else assert.ok(f.rhoC > f.rhoM && f.rhoM > 2900, `${k}: a core denser than a rock mantle`);
   }
   const q = C.twoLayer(3389.5, 1000, 6580, 3440); near(q.rho, 3440 + (6580 - 3440) * (1000 / 3389.5) ** 3, 1e-12, 'mean density is linear in the core volume share');
   ok('two layers: C/MR² = 0.4 for one density; each planet\'s fit returns its measured mean density and C/MR²');
