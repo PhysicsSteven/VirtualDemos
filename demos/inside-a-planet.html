@@ -554,6 +554,18 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   }
 
   /* ---------- colors ---------- */
+  /* the Layers cut: each world's own rock and iron colors, warmer only where it is hotter inside. Every mantle is solid rock (it
+     flows only over millions of years), so none is drawn glowing. Earth and Venus: hot deep mantles (about 2500 to 4000 K at the
+     core) over a hot liquid outer core. Mars and Mercury: cooler mantles, liquid iron cores (Stähler et al. 2021; Margot et al.
+     2012). The Moon: a cold, thick rock shell over a small, partly liquid core near 1700 K (Weber et al. 2011), so grey rock and
+     dull iron. top/deep: the mantle at the crust and at the core; c1/c0: the core's lit edge and its body. */
+  const ICOL = {
+    earth: { top: '#7e4632', deep: '#a9603d', c1: '#f0cc6a', c0: '#c48f22' },
+    venus: { top: '#7e4632', deep: '#a9603d', c1: '#f0cc6a', c0: '#c48f22' },
+    mars: { top: '#5e4a40', deep: '#7c5442', c1: '#c9a46a', c0: '#8f6a3a' },
+    mercury: { top: '#5d5852', deep: '#6f625a', c1: '#c4ad84', c0: '#8a7656' },
+    moon: { top: '#6b6864', deep: '#77716a', c1: '#c2b9a8', c0: '#5c5750' },
+  };
   let K = null;
   function tokens() {
     const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
@@ -609,10 +621,10 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
 
   function drawLayers() {
     const p = proj(), A = area(), P = PLANETS[S.lp], cx = A.x0 + A.w / 2, cy = H / 2 + 8 * p, R = Math.max(40, Math.min(A.w * 0.36, H * 0.42)), rc = (R * S.rc) / P.R;
-    const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-    g.addColorStop(0, K.mantleF); g.addColorStop(1, K.mantle);
+    const IC = ICOL[S.lp] || ICOL.earth, g = ctx.createRadialGradient(cx, cy, rc, cx, cy, R);
+    g.addColorStop(0, IC.deep); g.addColorStop(1, IC.top);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
-    if (rc > 0.5) { const gc = ctx.createRadialGradient(cx - rc * 0.3, cy - rc * 0.3, rc * 0.05, cx, cy, rc); gc.addColorStop(0, K.core2); gc.addColorStop(1, K.core); ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(cx, cy, rc, 0, 2 * Math.PI); ctx.fill(); }
+    if (rc > 0.5) { const gc = ctx.createRadialGradient(cx - rc * 0.3, cy - rc * 0.3, rc * 0.05, cx, cy, rc); gc.addColorStop(0, IC.c1); gc.addColorStop(1, IC.c0); ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(cx, cy, rc, 0, 2 * Math.PI); ctx.fill(); }
     ctx.strokeStyle = K.crust; ctx.lineWidth = 3 * p; ctx.beginPath(); ctx.arc(cx, cy, R - 1.5 * p, 0, 2 * Math.PI); ctx.stroke();
     if (S.lp === 'earth' && S.prem) {
       ctx.save(); ctx.setLineDash([5 * p, 4 * p]); ctx.strokeStyle = K.prem; ctx.lineWidth = 1.6 * p;
@@ -1050,9 +1062,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     c.clearRect(0, 0, N, N);
     if (S.mode === 'layers') {
       const P = PLANETS[S.lp], rc = (h * S.rc) / P.R;
-      c.fillStyle = K3.mantle; c.beginPath(); c.arc(h, h, h, 0, 2 * Math.PI); c.fill();
-      const gm = c.createRadialGradient(h, h, rc, h, h, h); gm.addColorStop(0, 'rgba(255,220,180,0.25)'); gm.addColorStop(1, 'rgba(0,0,0,0.15)'); c.fillStyle = gm; c.fill();
-      if (rc > 0.5) { const gc = c.createRadialGradient(h - rc * 0.25, h - rc * 0.25, 2, h, h, rc); gc.addColorStop(0, '#f6d77a'); gc.addColorStop(1, '#c48f22'); c.fillStyle = gc; c.beginPath(); c.arc(h, h, rc, 0, 2 * Math.PI); c.fill(); }
+      const IC = ICOL[S.lp] || ICOL.earth, gm = c.createRadialGradient(h, h, rc, h, h, h); gm.addColorStop(0, IC.deep); gm.addColorStop(1, IC.top);
+      c.fillStyle = gm; c.beginPath(); c.arc(h, h, h, 0, 2 * Math.PI); c.fill();
+      if (rc > 0.5) { const gc = c.createRadialGradient(h - rc * 0.25, h - rc * 0.25, 2, h, h, rc); gc.addColorStop(0, IC.c1); gc.addColorStop(1, IC.c0); c.fillStyle = gc; c.beginPath(); c.arc(h, h, rc, 0, 2 * Math.PI); c.fill(); }
       c.strokeStyle = '#7d6f5f'; c.lineWidth = 6; c.beginPath(); c.arc(h, h, h - 3, 0, 2 * Math.PI); c.stroke();
       if (S.lp === 'earth' && S.prem) { c.setLineDash([10, 8]); c.strokeStyle = '#d9c8ff'; c.lineWidth = 3; for (const r of [1221.5, 3480]) { c.beginPath(); c.arc(h, h, (h * r) / P.R, 0, 2 * Math.PI); c.stroke(); } c.setLineDash([]); }
     } else {
@@ -1068,7 +1080,6 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     }
     g.ftex.needsUpdate = true;
   }
-  const K3 = { mantle: '#b5583a' };
   function draw3() {
     const g = g3, S3 = g.S3, p = proj(), card = narrow() ? 0 : $('setupCard').offsetWidth + 28, wv = W - card;
     S3.size(W, H); S3.cam.setViewOffset(W, H, card / 2, 0, W, H);
@@ -1130,6 +1141,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       /* under the color key when Convection draws one at 34 to 56 px (it overlapped the key's words, 2026-11-16) */
       const keyOn = S.mode === 'convect' && B && S3.cam.position.y < 0;
       label(ctx, 'every world drawn the same size', area().x0 + 14 * p, (keyOn ? 72 : 38) * p, { size: 10.5, col: '#cfc6ba', haloCol: '#0b0906' });
+      if (S.mode === 'layers') label(ctx, 'solid rock mantles; warmer is hotter', area().x0 + 14 * p, 54 * p, { size: 10.5, col: '#cfc6ba', haloCol: '#0b0906' });
       void pr;
     } else {
       const s = 1.2 / Math.max(30, Math.max(S.tc, S.to) * 1.2), cb = floatBlock(S.tc, S.rcr, S.rm), ob = floatBlock(S.to, S.ro, S.rm);
