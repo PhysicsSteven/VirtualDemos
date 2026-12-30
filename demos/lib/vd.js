@@ -623,6 +623,17 @@
      shows the video for the one its controls are on.
      The video loads only when the popup opens, and plays at once unless Reduce motion is on in the device. Esc, ✕ or a click
      outside closes it and stops it. */
+  /* How this works videos HIDDEN for now (Steve 2026-12-30: videos paused; these show a page from before the 29-30 Dec merges and
+     simpler openings). The recordings stay in demos/media/how-this-works/ and come back when a name leaves this list after a
+     retake. The same list is in demos/lib/vd.js (VD.howTo) and curriculum/labs/worksheet.js; tools/rules.cjs checks they match. */
+  var HOWTO_HIDDEN = (
+    'intro-kepler intro-resolution planet-temperatures solar-system-formation moon-phases seasons kepler-orbits ' +
+    'resolution bragg-peak charged-particles string-density wave-power bose-einstein-condensation big-bang-helium ' +
+    'cosmic-expansion cosmic-fate thermal-history collisions impulse center-of-mass binding-energy critical-mass ' +
+    'fusion-gamow nuclear-reactions radiation-dose shielding-barrier mp-photon-interactions mp-x-ray-filtration ' +
+    'periodic-table x-ray-spectra galaxy-center rotation-curves galactic-habitable-zone meissner-effect timbre ' +
+    'sampling-aliasing color-vision projectile-drag hs-projectiles proton-qa ac-circuits dc-circuits ' +
+    'hs-series-parallel rc-circuits rlc-transients').split(' ');
   VD.howTo = function (o) {
     var rail = document.querySelector('.rail'); if (!rail || document.getElementById('vdHowTo')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'vd-howto-btn'; b.id = 'vdHowTo';
@@ -632,6 +643,12 @@
     if (menu) menu.insertAdjacentElement('afterend', b); else rail.insertBefore(b, rail.firstChild);
     var dlg = null, vid = null, val = function (v) { return typeof v === 'function' ? v() : v; };
     function close() { if (dlg && dlg.open) dlg.close(); }
+    /* a hidden video (HOWTO_HIDDEN) takes its button away; a demo whose video follows its view or worksheet checks again after
+       each click or change, and once the page has set itself up from the address */
+    var sync = function () { var n = ''; try { n = String(val(o.src) || '').replace(/^.*\//, '').replace(/\.mp4.*$/, ''); } catch (e) {}
+      b.style.display = HOWTO_HIDDEN.indexOf(n) >= 0 ? 'none' : ''; };
+    sync(); setTimeout(sync, 0); setTimeout(sync, 900);
+    if (typeof o.src === 'function') ['click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(sync, 0); }, true); });
     b.addEventListener('click', function () {
       if (!dlg) {
         dlg = document.createElement('dialog'); dlg.className = 'vd-howto';

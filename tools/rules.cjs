@@ -209,6 +209,16 @@ rule('howto-video', 'Every worksheet has its How this works video: demos/media/h
   return SHEETS.filter((s) => !NO_VIDEO[s] && !have.has(map[s] || s)).map((s) => ['curriculum/labs/students/' + s + '.md', 0, '', 'no video ' + (map[s] || s) + '.mp4']);
 });
 
+rule('howto-hidden', 'The hidden How this works videos (HOWTO_HIDDEN) are the same list in demos/lib/vd.js and curriculum/labs/worksheet.js, '
+  + 'and each still has its recording, so it can come back.', 'demos/lib/vd.js, worksheet.js', () => {
+  const get = (f) => { const m = read(f).match(/HOWTO_HIDDEN = (?:new Set\()?\(([\s\S]*?)\)\.split/); return m ? new Function('return (' + m[1] + ')')().split(' ').filter(Boolean) : null; };
+  const a = get('demos/lib/vd.js'), b = get('curriculum/labs/worksheet.js'), bad = [];
+  if (!a || !b) return [['demos/lib/vd.js', 0, '', 'HOWTO_HIDDEN not found']];
+  if (a.slice().sort().join(' ') !== b.slice().sort().join(' ')) bad.push(['curriculum/labs/worksheet.js', 0, '', 'HOWTO_HIDDEN differs from vd.js']);
+  a.forEach((n) => { if (!fs.existsSync(path.join(ROOT, 'demos/media/how-this-works', n + '.mp4'))) bad.push(['demos/lib/vd.js', 0, '', 'hidden video ' + n + '.mp4 is missing']); });
+  return bad;
+});
+
 /* Constants: demos/lib/constants.js holds every physical constant the demos use. A number in demo code that is close to one of
    them but is neither that value nor that value rounded (6.674e-11 is fine for G, 1.989e30 is not for the solar mass) is a stale or
    mistyped copy. Only numbers with 4 or more significant figures are compared, on code lines (strings and comments left out);

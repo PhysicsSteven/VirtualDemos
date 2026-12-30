@@ -1696,6 +1696,17 @@
     'springs-driven': 'springs', 'springs-series-parallel': 'springs', 'integrals-error-order': 'integrals', 'derivatives-reading-graphs': 'derivatives' };
   /* worksheets with no How this works video (tools/rules.cjs NO_VIDEO): no probe, so the console shows no missing file */
   const NO_HOWTO = new Set(['intro-stellarium-sky']);
+  /* How this works videos HIDDEN for now (Steve 2026-12-30: videos paused; these show a page from before the 29-30 Dec merges and
+     simpler openings). The recordings stay in demos/media/how-this-works/ and come back when a name leaves this list after a
+     retake. The same list is in demos/lib/vd.js (VD.howTo) and curriculum/labs/worksheet.js; tools/rules.cjs checks they match. */
+  const HOWTO_HIDDEN = new Set((
+    'intro-kepler intro-resolution planet-temperatures solar-system-formation moon-phases seasons kepler-orbits ' +
+    'resolution bragg-peak charged-particles string-density wave-power bose-einstein-condensation big-bang-helium ' +
+    'cosmic-expansion cosmic-fate thermal-history collisions impulse center-of-mass binding-energy critical-mass ' +
+    'fusion-gamow nuclear-reactions radiation-dose shielding-barrier mp-photon-interactions mp-x-ray-filtration ' +
+    'periodic-table x-ray-spectra galaxy-center rotation-curves galactic-habitable-zone meissner-effect timbre ' +
+    'sampling-aliasing color-vision projectile-drag hs-projectiles proton-qa ac-circuits dc-circuits ' +
+    'hs-series-parallel rc-circuits rlc-transients').split(' '));
   /* QoL sweep (2026-11-08): the theme's site title ("VirtualDemos", a second h1 above the worksheet's own) becomes a plain link
      with the site's name, so the worksheet title is the page's only h1; and on a worksheet the link to its demo is a button, the
      first thing a student needs. Screen only: print.css still prints the link spelled out. */
@@ -1730,7 +1741,7 @@
     const vid = d.querySelector('video');
     d.addEventListener('toggle', () => { if (d.open) { if (!vid.getAttribute('src')) vid.src = v + '.mp4'; } else vid.pause(); });
     /* only where the video is there (a worksheet without a demo, such as the Stellarium one, has none) */
-    if (NO_HOWTO.has(slug)) return;
+    if (NO_HOWTO.has(slug) || HOWTO_HIDDEN.has(HOWTO_VIDEO[slug] || slug)) return;
     fetch(v + '.jpg', { method: 'HEAD' }).then((r) => { if (r.ok && !document.getElementById('wsHowTo')) { vid.poster = v + '.jpg'; after.insertAdjacentElement('afterend', d); } }).catch(() => {});
     const st = document.createElement('style');
     st.textContent = 'details.ws-howto { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--hd-line, #d0d7de); border-radius: 8px; }' +

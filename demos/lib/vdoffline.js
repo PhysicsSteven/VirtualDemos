@@ -119,7 +119,7 @@
     o = o || {};
     var F = fetcher(o.onProgress), files = Object.create(null), pages = Object.create(null), order = [];
     var langs = Object.keys((window.VDI18N && VDI18N.langs) || {}).filter(function (l) { return l !== 'en' && l !== 'qps'; });
-    var vids = null, embeds = Object.create(null), missed = [];
+    var vids = null, hidden = Object.create(null), embeds = Object.create(null), missed = [];
     function add(path, data) { if (!(path in files)) order.push(path); files[path] = data; }
     function want(path) { return !(path in files) && !(path in pending); }
     var pending = Object.create(null), jobs = [];
@@ -198,7 +198,7 @@
         /* How this works videos: the demo's own, each worksheet's, and the worksheet.js names that differ */
         var m = path.match(/^(?:demos|curriculum\/labs\/students)\/([a-z0-9-]+)\.html$/);
         if (m) job(videos().then(function (map) {
-          [m[1], map[m[1]]].filter(Boolean).forEach(function (n) {
+          [m[1], map[m[1]]].filter(function (n) { return n && !hidden[n]; }).forEach(function (n) {   /* not a hidden one (HOWTO_HIDDEN) */
             ['mp4', 'jpg'].forEach(function (x) {
               var abs = SITE + 'demos/media/how-this-works/' + n + '.' + x;
               job(F.exists(abs).then(function (ok) { if (ok) resource(abs); }));
@@ -211,6 +211,8 @@
       return vids || (vids = F.get(SITE + 'curriculum/labs/worksheet.js', 'text').then(function (s) {
         var m = s && s.match(/HOWTO_VIDEO = (\{[\s\S]*?\});/), map = {};
         if (m) m[1].replace(/'([a-z0-9-]+)':\s*'([a-z0-9-]+)'/g, function (_, k, v) { map[k] = v; });
+        var h = s && s.match(/HOWTO_HIDDEN = new Set\(\(([\s\S]*?)\)\.split/);
+        if (h) h[1].replace(/'([^']*)'/g, function (_, w) { w.split(' ').forEach(function (n) { if (n) hidden[n] = 1; }); });
         return map;
       }));
     }

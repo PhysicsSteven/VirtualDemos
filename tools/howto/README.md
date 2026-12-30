@@ -43,3 +43,7 @@ Everything comes from a script, so when a demo changes, rerun both steps:
 Every worksheet also shows its video (Steve, 2026-10-31): `curriculum/labs/worksheet.js` folds it under the link to the demo,
 from `demos/media/how-this-works/<worksheet slug>.mp4`, or the name in its `HOWTO_VIDEO` map when the video is named after the
 demo instead. So a new worksheet needs a video under its own name (or a map entry); the box only appears when the poster exists.
+
+Hiding a video (Steve 2026-12-30, videos paused): a name in `HOWTO_HIDDEN` (the same list in `demos/lib/vd.js` and
+`curriculum/labs/worksheet.js`, checked by `tools/rules.cjs`) takes away the demo's button and the worksheet's box, and leaves
+the video out of offline downloads. The recording stays. After a retake, take its name out of both lists.
