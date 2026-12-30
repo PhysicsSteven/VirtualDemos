@@ -76,9 +76,9 @@ No hazards in the virtual lab. In a real treatment room, nobody stays in the roo
 
 **Part 2: Range against energy.** Choose "Energy 0.5 % high, at 150 MeV". Click the QA energy value and type 70 MeV, press Run QA and record a reading; do the same at 150 and 226.7 MeV. Export the readings to the worksheet before you clear them. The Range against energy table takes $$\Delta R$$ from the R90 − baseline column; write the baseline R90 from the R90 (baseline … cm) readout at each energy.
 
-**Part 3: A drifting machine.** Choose the "Output drifting" setup (30 mornings already run) and press Record reading once (it stores every morning). Export the readings to the worksheet.
+**Part 3: A drifting machine.** Press **Drift over weeks** above the picture, then choose the "Output drifting" setup (30 mornings already run) and press Record reading once (it stores every morning). Export the readings to the worksheet.
 
-**Part 4: Patient QA.** Each patient QA: press Run QA, then Record reading (it stores all three gamma criteria). (1) Choose "Patient QA, clean delivery" (a square target, Measurement depth 11 cm, in the middle of the target), run and record. (2) Set Spot shift, x to 1.0, 2.0 and 3.0 mm (click its value to type), running and recording each. (3) Set Spot shift, x back to 0 and Range error to +3 mm; run and record at Measurement depth 11 cm and again at 14.2 cm (the distal edge). (4) Choose "Patient QA, spots 20 % larger", run and record. Export the readings to the worksheet.
+**Part 4: Patient QA.** Each patient QA: press Run QA, then Record reading (it stores all three gamma criteria). (1) Press **Patient QA** above the picture and choose "Patient QA, clean delivery" (a square target, Measurement depth 11 cm, in the middle of the target), run and record. (2) Set Spot shift, x to 1.0, 2.0 and 3.0 mm (click its value to type), running and recording each. (3) Set Spot shift, x back to 0 and Range error to +3 mm; run and record at Measurement depth 11 cm and again at 14.2 cm (the distal edge). (4) Choose "Patient QA, spots 20 % larger", run and record. Export the readings to the worksheet.
 
 ## Data
 

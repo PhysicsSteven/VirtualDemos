@@ -374,26 +374,6 @@ body[data-nc] #unitsG, body[data-nc] #unitsF, body:not([data-nc]) #ncUnits { dis
       </section>
 
       <section>
-        <h2>Compare</h2>
-        <div class="chips" id="compare">
-          <button type="button" data-c="mass">Mass</button>
-          <button type="button" data-c="size">Size</button>
-          <button type="button" data-c="cd">C<sub>d</sub></button>
-          <button type="button" data-c="air">Air density</button>
-          <button type="button" data-c="angle">Angle</button>
-        </div>
-        <p class="hint" id="cmpHint">Each button fires a set of shots that differ in one setting only, starting from the current settings, and races them. The set replaces the shots on screen.</p>
-      </section>
-
-      <section>
-        <div class="shots-head"><h2>Shots</h2><span id="shotCount" class="mono"></span></div>
-        <ol class="shots" id="shotList" aria-label="Shots on screen"></ol>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">R range, H highest point, T flight time. Settings that differ between shots are in bold. Click a shot to load its settings into the controls. Up to 8 shots; the oldest drops off.</p>
-        </details>
-      </section>
-
-      <section>
         <h2>Launch</h2>
         <div>
           <div class="slider-head"><label for="speed">Launch speed v₀</label><output id="speedOut" class="mono" for="speed"></output></div>
@@ -410,6 +390,157 @@ body[data-nc] #unitsG, body[data-nc] #unitsF, body:not([data-nc]) #ncUnits { dis
         <details class="more"><summary>More about this</summary>
           <p class="hint">Drag in the view to aim, drag the arrow tip to change the speed too, and drag the hub up to raise the launcher. On the view, arrow keys change the angle, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> the height, <kbd>Enter</kbd> launches.</p>
         </details>
+      </section>
+
+      <section>
+        <h2>Air</h2>
+        <div class="slider-head" style="align-items: center"><span>Air resistance</span>
+          <div class="chips" id="dragSw" role="group" aria-label="Air resistance">
+            <button type="button" data-d="on" aria-pressed="true">On</button>
+            <button type="button" data-d="off" aria-pressed="false">Off</button>
+          </div>
+        </div>
+        <div class="chips" id="airs">
+          <button type="button" data-a="sea" aria-pressed="true">Sea level</button>
+          <button type="button" data-a="denver" aria-pressed="false">Denver</button>
+          <button type="button" data-a="moon" aria-pressed="false">Moon (no air)</button>
+        </div>
+        <div>
+          <div class="slider-head"><label for="rho">Air density ρ</label><output id="rhoOut" class="mono" for="rho"></output></div>
+          <input type="range" id="rho" min="0" max="1.4" step="0.005" value="1.225">
+        </div>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">Turning air resistance off keeps you on Earth with the same ball and the same air; only the drag force is switched off. Moon removes the air itself but keeps Earth's g<span id="airG"> = 9.81 m/s²</span>. A drag coefficient of 0 does the same thing gradually. Sea level is the standard atmosphere, 1.225 kg/m³ (101.3 kPa, 15 °C); Denver is 1.0 kg/m³, the standard pressure at 1609 m (83.4 kPa) at about 17 °C.</p>
+        </details>
+      </section>
+
+      <section>
+        <div class="shots-head"><h2>Shots</h2><span id="shotCount" class="mono"></span></div>
+        <ol class="shots" id="shotList" aria-label="Shots on screen"></ol>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">R range, H highest point, T flight time. Settings that differ between shots are in bold. Click a shot to load its settings into the controls. Up to 8 shots; the oldest drops off.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Compare</h2>
+        <div class="chips" id="compare">
+          <button type="button" data-c="mass">Mass</button>
+          <button type="button" data-c="size">Size</button>
+          <button type="button" data-c="cd">C<sub>d</sub></button>
+          <button type="button" data-c="air">Air density</button>
+          <button type="button" data-c="angle">Angle</button>
+        </div>
+        <p class="hint" id="cmpHint">Each button fires a set of shots that differ in one setting only, starting from the current settings, and races them. The set replaces the shots on screen.</p>
+      </section>
+
+      <section id="secMeasure">
+        <details class="fold"><summary>Measure</summary><div class="foldbody">
+        <div class="slider-head"><span>Dot interval</span></div>
+        <div class="seg wrap" id="strobeSeg" role="group" aria-label="Time between dots">
+          <button type="button" data-dt="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-dt="0.05" aria-pressed="false">0.05 s</button>
+          <button type="button" data-dt="0.1" aria-pressed="false">0.1 s</button>
+          <button type="button" data-dt="0.2" aria-pressed="false">0.2 s</button>
+          <button type="button" data-dt="0.5" aria-pressed="false">0.5 s</button>
+        </div>
+        <dl class="readout" id="cursorOut">
+          <div><dt>Shot</dt><dd id="mShot">—</dd></div>
+          <div><dt>Time t</dt><dd id="mT">—</dd></div>
+          <div><dt>Position x</dt><dd id="mX">—</dd></div>
+          <div><dt>Height y</dt><dd id="mY">—</dd></div>
+          <div class="wide"><dt>Landing point, range R</dt><dd id="mR">—</dd></div>
+        </dl>
+        <div class="btnrow">
+          <button type="button" class="btn" id="dotPrev">Earlier dot</button>
+          <button type="button" class="btn" id="dotNext">Later dot</button>
+          <button type="button" class="btn" id="dotHide">Hide cursor</button>
+        </div>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">The time cursor sits on a dot of the selected shot: t is a whole number of dot intervals after launch. Click a time graph to place it, or use the buttons, or <kbd>,</kbd> and <kbd>.</kbd> on the view (<kbd>Home</kbd>, <kbd>End</kbd> jump to launch and the last dot). x and y read to 1 cm from the launcher's foot; R is where the ball lands, to 1 cm.</p>
+        </details>
+        </div></details>
+      </section>
+
+      <section id="secReadings">
+        <h2>Readings</h2>
+        <div class="btnrow">
+          <button type="button" class="vd-rec btn primary" id="capture">Record reading</button>
+          <button type="button" class="vd-export btn" id="expCsv">Export to worksheet</button>
+          <button type="button" class="btn" id="clearRows">Clear</button>
+        </div>
+        <p class="hint status" id="labStatus" aria-live="polite"></p>
+        <div class="twrap"><table class="rows" id="tbl"><caption class="sr-only">Captured readings: launch angle, cursor time, height and range</caption><thead><tr><th>#</th><th>θ (°)</th><th>t (s)</th><th>y (m)</th><th>R (m)</th><th><span class="sr-only">Delete</span></th></tr></thead><tbody></tbody></table></div>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">Record reading stores what you read for the selected shot: its settings as displayed, the cursor's t, x and y, and its range R. Cells can be edited; rows stay through preset changes until Clear. The CSV also has x and every setting.</p>
+        </details>
+        <div class="seg" id="plotSeg" role="group" aria-label="What to plot">
+          <button type="button" data-plot="yt" aria-pressed="true">y against t</button>
+          <button type="button" data-plot="rs" aria-pressed="false">R against sin 2θ</button>
+        </div>
+        <details class="plotfold"><summary>Plot and fit</summary><div class="foldbody">
+        <div class="plotbox" id="fitBox"><canvas id="fitPlot" role="img" aria-label="Plot of your readings with a least squares fit and a strip of residuals underneath."></canvas></div>
+        <dl class="readout" id="fitOut"></dl>
+        <button type="button" class="btn" id="dataBtn" aria-expanded="false" aria-controls="dataWrap">Show data table</button>
+        <div class="twrap" id="dataWrap" hidden><table class="rows" id="dataTbl"></table></div>
+        </div></details>
+      </section>
+
+      <section id="secEnergy">
+        <h2>Energy</h2>
+        <details class="plotfold"><summary>Energy bars</summary><div class="foldbody">
+        <div class="plotbox ebox"><canvas id="eBars" aria-label="Energy bars"></canvas></div>
+        <p class="hint">The selected shot at the time shown: kinetic energy ½mv², gravitational potential energy mgy (zero at the ground), and the energy drag has taken so far, which is the launch energy minus the other two. Without drag that bar stays at zero and the total never changes; with drag the total still never changes, because the lost energy is counted.</p>
+        </div></details>
+      </section>
+
+      <section id="secBall">
+        <details class="fold"><summary>Ball</summary><div class="foldbody">
+        <div>
+          <div class="slider-head"><label for="mass">Mass</label><output id="massOut" class="mono" for="mass"></output></div>
+          <input type="range" id="mass" min="0" max="1" step="0.001" value="0.5">
+        </div>
+        <div>
+          <div class="slider-head"><label for="diam">Diameter</label><output id="diamOut" class="mono" for="diam"></output></div>
+          <input type="range" id="diam" min="1" max="30" step="0.1" value="7.4">
+        </div>
+        <div>
+          <div class="slider-head"><label for="cd">Drag coefficient C<sub>d</sub></label><output id="cdOut" class="mono" for="cd"></output></div>
+          <input type="range" id="cd" min="0" max="1.2" step="0.01" value="0.35">
+        </div>
+        <p class="hint">Each setup under Projectile fills these in. Change one to try a ball of your own.</p>
+        </div></details>
+      </section>
+
+      <section id="secPred">
+        <details class="fold"><summary>Current settings</summary><div class="foldbody">
+        <dl class="readout">
+          <div class="big"><dt>Range, with drag</dt><dd id="rR">—</dd></div>
+          <div class="big"><dt>Range, vacuum</dt><dd id="rRv">—</dd></div>
+          <div><dt>Max height</dt><dd id="rH">—</dd></div>
+          <div><dt>Flight time</dt><dd id="rT">—</dd></div>
+          <div><dt>Impact speed</dt><dd id="rV">—</dd></div>
+          <div><dt>Impact angle</dt><dd id="rA">—</dd></div>
+          <div><dt>Best angle, drag</dt><dd id="rOpt">—</dd></div>
+          <div><dt>Best angle, vacuum</dt><dd id="rOptV">—</dd></div>
+        </dl>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">What the next shot will do. Each shot in the list keeps its own numbers.</p>
+        </details>
+        </div></details>
+      </section>
+
+      <section id="secVt">
+        <details class="fold"><summary>Terminal speed</summary><div class="foldbody">
+        <dl class="readout">
+          <div class="big"><dt>v<sub>t</sub> = √(2mg / ρC<sub>d</sub>A)</dt><dd id="rVt">—</dd></div>
+          <div class="big"><dt>v₀ / v<sub>t</sub></dt><dd id="rRatio">—</dd></div>
+        </dl>
+        <p class="hint" id="dragHint"></p>
+        <details class="more"><summary>More about this</summary>
+          <p class="hint">Drag matters when the launch speed is comparable to or larger than v<sub>t</sub>.</p>
+        </details>
+        </div></details>
       </section>
 
       <section id="secMany">
@@ -452,135 +583,6 @@ body[data-nc] #unitsG, body[data-nc] #unitsF, body:not([data-nc]) #ncUnits { dis
         <dl class="readout" id="mkOut"></dl>
         <details class="more"><summary>More about this</summary>
           <p class="hint">The classic demonstration: a toy monkey hangs from a branch, the launcher points straight at it, and the monkey lets go the instant the ball leaves. Without air both fall the same distance ½gt² below where they would have been, so the ball meets the monkey at any speed fast enough to cross the gap before the monkey lands. With air the ball reaches the monkey's line later, and drag also slows its fall, so in that time it drops less than the freely falling monkey and passes above it. The monkey is a 0.5 m target that falls without drag (stated); a hit means the ball passes within 0.25 m of its center. The readings come from the selected shot.</p>
-        </details>
-        </div></details>
-      </section>
-
-      <section id="secMeasure">
-        <details class="fold"><summary>Measure</summary><div class="foldbody">
-        <div class="slider-head"><span>Dot interval</span></div>
-        <div class="seg wrap" id="strobeSeg" role="group" aria-label="Time between dots">
-          <button type="button" data-dt="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-dt="0.05" aria-pressed="false">0.05 s</button>
-          <button type="button" data-dt="0.1" aria-pressed="false">0.1 s</button>
-          <button type="button" data-dt="0.2" aria-pressed="false">0.2 s</button>
-          <button type="button" data-dt="0.5" aria-pressed="false">0.5 s</button>
-        </div>
-        <dl class="readout" id="cursorOut">
-          <div><dt>Shot</dt><dd id="mShot">—</dd></div>
-          <div><dt>Time t</dt><dd id="mT">—</dd></div>
-          <div><dt>Position x</dt><dd id="mX">—</dd></div>
-          <div><dt>Height y</dt><dd id="mY">—</dd></div>
-          <div class="wide"><dt>Landing point, range R</dt><dd id="mR">—</dd></div>
-        </dl>
-        <div class="btnrow">
-          <button type="button" class="btn" id="dotPrev">Earlier dot</button>
-          <button type="button" class="btn" id="dotNext">Later dot</button>
-          <button type="button" class="btn" id="dotHide">Hide cursor</button>
-        </div>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">The time cursor sits on a dot of the selected shot: t is a whole number of dot intervals after launch. Click a time graph to place it, or use the buttons, or <kbd>,</kbd> and <kbd>.</kbd> on the view (<kbd>Home</kbd>, <kbd>End</kbd> jump to launch and the last dot). x and y read to 1 cm from the launcher's foot; R is where the ball lands, to 1 cm.</p>
-        </details>
-        </div></details>
-      </section>
-
-      <section id="secEnergy">
-        <h2>Energy</h2>
-        <details class="plotfold"><summary>Energy bars</summary><div class="foldbody">
-        <div class="plotbox ebox"><canvas id="eBars" aria-label="Energy bars"></canvas></div>
-        <p class="hint">The selected shot at the time shown: kinetic energy ½mv², gravitational potential energy mgy (zero at the ground), and the energy drag has taken so far, which is the launch energy minus the other two. Without drag that bar stays at zero and the total never changes; with drag the total still never changes, because the lost energy is counted.</p>
-        </div></details>
-      </section>
-
-      <section id="secReadings">
-        <h2>Readings</h2>
-        <div class="btnrow">
-          <button type="button" class="vd-rec btn primary" id="capture">Record reading</button>
-          <button type="button" class="vd-export btn" id="expCsv">Export to worksheet</button>
-          <button type="button" class="btn" id="clearRows">Clear</button>
-        </div>
-        <p class="hint status" id="labStatus" aria-live="polite"></p>
-        <div class="twrap"><table class="rows" id="tbl"><caption class="sr-only">Captured readings: launch angle, cursor time, height and range</caption><thead><tr><th>#</th><th>θ (°)</th><th>t (s)</th><th>y (m)</th><th>R (m)</th><th><span class="sr-only">Delete</span></th></tr></thead><tbody></tbody></table></div>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">Record reading stores what you read for the selected shot: its settings as displayed, the cursor's t, x and y, and its range R. Cells can be edited; rows stay through preset changes until Clear. The CSV also has x and every setting.</p>
-        </details>
-        <div class="seg" id="plotSeg" role="group" aria-label="What to plot">
-          <button type="button" data-plot="yt" aria-pressed="true">y against t</button>
-          <button type="button" data-plot="rs" aria-pressed="false">R against sin 2θ</button>
-        </div>
-        <details class="plotfold"><summary>Plot and fit</summary><div class="foldbody">
-        <div class="plotbox" id="fitBox"><canvas id="fitPlot" role="img" aria-label="Plot of your readings with a least squares fit and a strip of residuals underneath."></canvas></div>
-        <dl class="readout" id="fitOut"></dl>
-        <button type="button" class="btn" id="dataBtn" aria-expanded="false" aria-controls="dataWrap">Show data table</button>
-        <div class="twrap" id="dataWrap" hidden><table class="rows" id="dataTbl"></table></div>
-        </div></details>
-      </section>
-
-      <section>
-        <h2>Ball</h2>
-        <div>
-          <div class="slider-head"><label for="mass">Mass</label><output id="massOut" class="mono" for="mass"></output></div>
-          <input type="range" id="mass" min="0" max="1" step="0.001" value="0.5">
-        </div>
-        <div>
-          <div class="slider-head"><label for="diam">Diameter</label><output id="diamOut" class="mono" for="diam"></output></div>
-          <input type="range" id="diam" min="1" max="30" step="0.1" value="7.4">
-        </div>
-        <div>
-          <div class="slider-head"><label for="cd">Drag coefficient C<sub>d</sub></label><output id="cdOut" class="mono" for="cd"></output></div>
-          <input type="range" id="cd" min="0" max="1.2" step="0.01" value="0.35">
-        </div>
-      </section>
-
-      <section>
-        <h2>Air</h2>
-        <div class="slider-head" style="align-items: center"><span>Air resistance</span>
-          <div class="chips" id="dragSw" role="group" aria-label="Air resistance">
-            <button type="button" data-d="on" aria-pressed="true">On</button>
-            <button type="button" data-d="off" aria-pressed="false">Off</button>
-          </div>
-        </div>
-        <div class="chips" id="airs">
-          <button type="button" data-a="sea" aria-pressed="true">Sea level</button>
-          <button type="button" data-a="denver" aria-pressed="false">Denver</button>
-          <button type="button" data-a="moon" aria-pressed="false">Moon (no air)</button>
-        </div>
-        <div>
-          <div class="slider-head"><label for="rho">Air density ρ</label><output id="rhoOut" class="mono" for="rho"></output></div>
-          <input type="range" id="rho" min="0" max="1.4" step="0.005" value="1.225">
-        </div>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">Turning air resistance off keeps you on Earth with the same ball and the same air; only the drag force is switched off. Moon removes the air itself but keeps Earth's g<span id="airG"> = 9.81 m/s²</span>. A drag coefficient of 0 does the same thing gradually. Sea level is the standard atmosphere, 1.225 kg/m³ (101.3 kPa, 15 °C); Denver is 1.0 kg/m³, the standard pressure at 1609 m (83.4 kPa) at about 17 °C.</p>
-        </details>
-      </section>
-
-      <section id="secPred">
-        <details class="fold"><summary>Current settings</summary><div class="foldbody">
-        <dl class="readout">
-          <div class="big"><dt>Range, with drag</dt><dd id="rR">—</dd></div>
-          <div class="big"><dt>Range, vacuum</dt><dd id="rRv">—</dd></div>
-          <div><dt>Max height</dt><dd id="rH">—</dd></div>
-          <div><dt>Flight time</dt><dd id="rT">—</dd></div>
-          <div><dt>Impact speed</dt><dd id="rV">—</dd></div>
-          <div><dt>Impact angle</dt><dd id="rA">—</dd></div>
-          <div><dt>Best angle, drag</dt><dd id="rOpt">—</dd></div>
-          <div><dt>Best angle, vacuum</dt><dd id="rOptV">—</dd></div>
-        </dl>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">What the next shot will do. Each shot in the list keeps its own numbers.</p>
-        </details>
-        </div></details>
-      </section>
-
-      <section id="secVt">
-        <details class="fold"><summary>Terminal speed</summary><div class="foldbody">
-        <dl class="readout">
-          <div class="big"><dt>v<sub>t</sub> = √(2mg / ρC<sub>d</sub>A)</dt><dd id="rVt">—</dd></div>
-          <div class="big"><dt>v₀ / v<sub>t</sub></dt><dd id="rRatio">—</dd></div>
-        </dl>
-        <p class="hint" id="dragHint"></p>
-        <details class="more"><summary>More about this</summary>
-          <p class="hint">Drag matters when the launch speed is comparable to or larger than v<sub>t</sub>.</p>
         </details>
         </div></details>
       </section>

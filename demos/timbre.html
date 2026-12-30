@@ -266,7 +266,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
         </details>
       </section>
 
-      <section>
+      <section id="vowSec" hidden>
         <h2>Voice and vowels</h2>
         <div class="chips" id="vowChips" role="group" aria-label="Vowel"></div>
         <div>
@@ -1829,6 +1829,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   }
   function markPreset(id) {
     presetId = id;
+    /* the vowels and their formants show only once the Vowels setup is picked, and stay while its bars are edited (GPT simplification report, 2026-12-30) */
+    if (id) $('vowSec').hidden = id !== 'vowel';
     for (const b of $('presets').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.p === id));
     $('presetHint').textContent = id ? PRESETS[id].hint : morph !== null ? 'Spectrum set by the instrument slider below. Pick a preset to start again from one of the shapes.' : 'Your own spectrum. Pick a preset to start again from one of the shapes.';
   }

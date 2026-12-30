@@ -29,6 +29,10 @@
 .setup-card { position: absolute; z-index: 3; right: 14px; top: 14px; width: 270px; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px;
   background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; max-height: calc(100% - 28px); overflow: auto; transition: opacity 0.35s ease, visibility 0.35s; }
 .setup-card .sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: 2px; border-top: 1px solid var(--line); padding-top: 6px; }
+/* the planted faults start folded away, so the morning QA opens on the measurement and not on its answer (2026-12-30) */
+#faultFold > summary { display: list-item; cursor: pointer; }
+#faultFold > summary::marker { color: var(--muted); }
+#faultFold > .foldbody { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .setup-card select { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; width: 100%; }
 .setup-card .pick { display: flex; flex-direction: column; gap: 4px; }
 .setup-card .pick label, .setup-card .pick .lbl { font-size: 0.8rem; color: var(--muted); }
@@ -83,13 +87,14 @@
         <div class="pick" id="chkBox"><span class="lbl" id="chkLbl">The graph shows</span><div class="seg" role="group" aria-labelledby="chkLbl" id="chkSeg">
           <button type="button" data-chk="output" aria-pressed="true">Output</button><button type="button" data-chk="range" aria-pressed="false">Range</button><button type="button" data-chk="spots" aria-pressed="false">Spots</button></div></div>
         <div id="faultBox">
-          <span class="sub">Machine faults (the physicist does not know them)</span>
+          <details id="faultFold"><summary class="sub">Machine faults (for the instructor: the physicist does not know them)</summary><div class="foldbody">
           <div><div class="slider-head"><label for="sFe">Energy calibration error</label><output id="oFe" class="mono" for="sFe"></output></div><input type="range" id="sFe" min="-1" max="1" step="0.01" data-unit="%"></div>
           <div><div class="slider-head"><label for="sFo">Output error</label><output id="oFo" class="mono" for="sFo"></output></div><input type="range" id="sFo" min="-5" max="5" step="0.1" data-unit="%"></div>
           <div><div class="slider-head"><label for="sFx">Spot offset, x</label><output id="oFx" class="mono" for="sFx"></output></div><input type="range" id="sFx" min="-3" max="3" step="0.1" data-unit="mm"></div>
           <div><div class="slider-head"><label for="sFy">Spot offset, y</label><output id="oFy" class="mono" for="sFy"></output></div><input type="range" id="sFy" min="-3" max="3" step="0.1" data-unit="mm"></div>
           <div><div class="slider-head"><label for="sFg">Scanning magnet gain error</label><output id="oFg" class="mono" for="sFg"></output></div><input type="range" id="sFg" min="-4" max="4" step="0.1" data-unit="%"></div>
           <div><div class="slider-head"><label for="sFs">Spot size error</label><output id="oFs" class="mono" for="sFs"></output></div><input type="range" id="sFs" min="-25" max="25" step="1" data-unit="%"></div>
+          </div></details>
         </div>
         <div id="driftBox">
           <span class="sub">The machine over the weeks</span>
@@ -744,7 +749,8 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     $('play').textContent = v === 'drift' ? 'Run today\'s QA' : 'Run QA';
     for (const b of document.querySelectorAll('#chkSeg button')) b.setAttribute('aria-pressed', String(b.dataset.chk === S.chk));
     for (const b of document.querySelectorAll('#critSeg button')) b.setAttribute('aria-pressed', String(b.dataset.crit === S.crit));
-    for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(b.dataset.p === S.preset));
+    /* Setups lists only the setups of the QA on show (Daily QA, Drift over weeks or Patient QA), as Color Vision does for its light sources (2026-12-30) */
+    for (const b of document.querySelectorAll('#presets button')) { b.setAttribute('aria-pressed', String(b.dataset.p === S.preset)); b.hidden = PRESETS[b.dataset.p].view !== v; }
     for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
     window.vdShowCols = v === 'daily' ? [['E_MeV', 'E (MeV)'], ['output_pct', 'output (%)'], ['dR90_mm', 'ΔR90 (mm)'], ['spot_err_mm', 'spot (mm)'], ['dsigma_pct', 'Δσ (%)']]
       : v === 'drift' ? [['day', 'day'], ['output_pct', 'output (%)'], ['dR90_mm', 'ΔR90 (mm)'], ['spot_err_mm', 'spot (mm)'], ['dsigma_pct', 'Δσ (%)']]
