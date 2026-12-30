@@ -15,7 +15,11 @@
 <script>(function () {
   var raw = location.search.replace(/^\?/, ''), dec = decodeURIComponent(raw.replace(/\+/g, ' '));
   if (/modeSeg~disk|presets~(real|lessonDisk)\b/.test(dec)) {
-    location.replace('solar-system-formation.html?set=g%3Apresets~nebula' + location.hash); return;
+    /* the disk stage: Building a Solar System's "Our solar nebula" at the old setup's spin (Disk: a real core turned once in 5 Myr,
+       the lesson's core once in 1 Myr); every other part of the query (?ws=, ?course=, ...) and the #hash go along (GPT VD-R01) */
+    var p0 = /presets~lessonDisk\b/.test(dec) ? 1 : 5, keep = raw.split('&').filter(function (x) { return x && !/^(set|scene)=/.test(x); });
+    if (!keep.some(function (x) { return /^ws=/.test(x); })) keep.push('ws=star-formation');   /* Star Birth's readings always went to this sheet */
+    location.replace('solar-system-formation.html?' + ['set=g%3Apresets~nebula!sP0~' + p0].concat(keep).join('&') + location.hash); return;
   }
   var P = 'sb-', q = raw.split('&').filter(Boolean).filter(function (x) { return !/^scene=/.test(x); });
   q = q.map(function (x) {
