@@ -231,7 +231,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   <header class="bar">
     <div>
       <h1>Sun, Earth and Moon</h1>
-      <p id="lede">Seasons come from the tilt of Earth's axis, not from its distance to the Sun. Earth is closest to the Sun in January. The same orbit and tilt make a solar day longer than one turn against the stars, and make a sundial run ahead of or behind a clock.</p>
+      <p id="lede">Seasons come from the tilt of Earth's axis, not from its distance to the Sun: Earth is closest to the Sun in early January, in northern winter. Watch how high the noon Sun climbs and how long the day lasts through the year.</p>
     </div>
     <div class="bar-right">
       <div class="units mono">AU · W/m² · S₀ = 1361 W/m² · e = 0.0167 · ε = 23.44°</div>
@@ -509,7 +509,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
           <label><input type="checkbox" id="tSeasons" checked>Season markers</label>
           <label><input type="checkbox" id="tPaths" checked>Solstice paths</label>
           <label><input type="checkbox" id="tExag">Stretch ellipse</label>
-          <label><input type="checkbox" id="tMonths" checked>Month labels</label>
+          <label><input type="checkbox" id="tMonths">Month labels</label>
         </div>
         <details class="more"><summary>More about this</summary>
           <p class="hint">Stretch ellipse draws the orbit with e = 0.25 so its shape is visible. Timing and readouts still use the real orbit, e = 0.0167, which looks like a circle.</p>
@@ -575,7 +575,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
       <section class="mo-only" hidden>
         <details class="fold"><summary>Layers</summary><div class="foldbody">
         <div class="toggles">
-          <label><input type="checkbox" id="mo-tShadow" checked>Earth's shadow</label>
+          <label><input type="checkbox" id="mo-tShadow">Earth's shadow</label>
           <label><input type="checkbox" id="mo-tRing" checked>Phase ring</label>
           <label><input type="checkbox" id="mo-tArc" checked>Elongation</label>
           <label><input type="checkbox" id="mo-tSid">Sidereal vs synodic</label>
@@ -671,7 +671,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     return doy + 0.5;
   }
   const S = { T: todayT(), tilt: 23.44, lat: 32.5, running: !reduce, speed: 15, chart: 'day', dist: false, preset: null };
-  const layers = { seasons: true, paths: true, exag: false, months: true };
+  const layers = { seasons: true, paths: true, exag: false, months: false };   /* month names crowded the season markers (2026-12-30) */
   const view = { yaw: -90 * DEG, el: 24 * DEG };
   let year = null;
 
@@ -1730,7 +1730,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   const INIT = { T: 3, phiN0: 70, hour: 18, speed: 2 };
   let startT = INIT.T;   /* where Reset rewinds to (student view calls, 2026-11-15) */
   const S = { T: INIT.T, phiN0: INIT.phiN0, hour: INIT.hour, speed: INIT.speed, playing: !reduce && OPEN_HERE,
-              eclipse: false, sidereal: false, shadow: true, ring: true, arc: true };
+              eclipse: false, sidereal: false, shadow: false, ring: true, arc: true };
+  /* Earth's shadow is drawn only with the eclipse view (or its Layers box): drawn in the plain phases picture it suggested the
+     shadow makes the phases, the idea students bring (GPT simplification report, 2026-12-30) */
 
   const E = () => mod(360 * S.T / P_SYN, 360);                       // elongation, east of Sun
   const phiN = () => mod(S.phiN0 - 360 * S.T / EC_YEAR, 360);        // ascending node, from Sun line
@@ -2678,7 +2680,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
   function setEclipse(on) {
     S.eclipse = on; eclBtn.setAttribute('aria-pressed', String(on));
     eclBtn.textContent = on ? 'Hide tilted orbit and nodes' : 'Show tilted orbit and nodes';
-    eclBox.hidden = !on; requestDraw();
+    eclBox.hidden = !on; const shB = $('tShadow'); if (shB) shB.checked = S.shadow = on; requestDraw();
   }
   eclBtn.addEventListener('click', () => { setEclipse(!S.eclipse); setPreset(null); });
   function stepTo(half) {
@@ -3277,7 +3279,9 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
      of its own (#mo-stage). The mode switch, and the Record dock beside it, move into the strip of the stage on show, so they stay
      at the top of the picture in every mode; a hidden view never runs. */
   const MODE_VIEW = { sidereal: 'orbit', sundial: 'year' }, stage = document.getElementById('stage'), moStage = document.getElementById('mo-stage');
-  const ledeEl = $('lede'), LEDE = { seasons: ledeEl ? ledeEl.textContent : '', moon: 'Sunlight always lights half the Moon. The phase is how much of that lit half faces Earth. Drag the Moon around its orbit.' };
+  const ledeEl = $('lede'), LEDE = { seasons: ledeEl ? ledeEl.textContent : '', moon: 'Sunlight always lights half the Moon. The phase is how much of that lit half faces Earth. Drag the Moon around its orbit.',
+    sidereal: 'One turn against the stars is not one day from noon to noon. A planet also moves along its orbit, so it must turn a little more to face the Sun again: Earth\'s solar day is about 4 minutes longer than its turn against the stars.',
+    sundial: 'A sundial and a clock disagree by up to about 16 minutes through the year, because Earth\'s orbit is an ellipse and its axis is tilted. Together the two make the equation of time and the analemma.' };
   const unitsEl = document.querySelector('.bar .units'), UNITS = { seasons: unitsEl ? unitsEl.textContent : '', moon: 'synodic month 29.53 d · sidereal 27.32 d · orbit tilt 5.1° · nodes 18.6 yr' };
   function placeStrip(on) {
     const ctl = on.querySelector('.stage-ctl'), seg = $('modeSeg'), dock = document.querySelector('.vd-rd');
@@ -3293,7 +3297,7 @@ window.vdReadings=function(){return rows.length;};window.vdRows=function(){retur
     stage.hidden = moOn; if (moStage) moStage.hidden = !moOn;
     placeStrip(moOn ? moStage : stage);
     if (unitsEl) unitsEl.textContent = moOn ? UNITS.moon : UNITS.seasons;
-    if (ledeEl) ledeEl.textContent = moOn ? LEDE.moon : LEDE.seasons;
+    if (ledeEl) ledeEl.textContent = LEDE[m] || LEDE.seasons;   /* each view says its own one idea (2026-12-30) */
     stage.classList.toggle('sdmode', sdOn);
     for (const sec of document.querySelectorAll('aside.rail > section')) if (!sec.classList.contains('vd-readings'))
       sec.hidden = sec.classList.contains('mo-only') ? !moOn : sec.classList.contains('sd-only') ? !sdOn : sdOn || moOn;
